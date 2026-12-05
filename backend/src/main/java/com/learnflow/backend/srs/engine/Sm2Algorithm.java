@@ -49,10 +49,8 @@ public final class Sm2Algorithm {
     private static double reviewInterval(double interval, Rating rating, double ease) {
         return switch (rating) {
             case HARD -> Math.max(GRADUATING_DAYS, interval * HARD_MULTIPLIER);
-            case GOOD ->
-                    interval < SECOND_INTERVAL_DAYS && interval <= GRADUATING_DAYS
-                            ? SECOND_INTERVAL_DAYS
-                            : interval * ease;
+            // The first review after graduating jumps to 6 days, as in classic SM-2.
+            case GOOD -> interval <= GRADUATING_DAYS ? SECOND_INTERVAL_DAYS : interval * ease;
             case EASY -> Math.max(SECOND_INTERVAL_DAYS, interval * ease) * EASY_BONUS;
             case AGAIN -> throw new IllegalStateException("handled above");
         };

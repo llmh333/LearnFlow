@@ -7,12 +7,41 @@ import com.learnflow.backend.srs.domain.CardState;
 import com.learnflow.backend.srs.domain.Rating;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 
 class Sm2AlgorithmTest {
 
     private static Schedule review(double interval, double ease) {
         return new Schedule(CardState.REVIEW, interval, ease);
+    }
+
+    /** Every rating × every state: resulting state and interval (ease 2.5, interval 10 days). */
+    @ParameterizedTest(name = "{0} + {1} -> {2}, {3} days")
+    @CsvSource({
+        "NEW,        AGAIN, LEARNING,   0.006944444444444444",
+        "NEW,        HARD,  REVIEW,     1",
+        "NEW,        GOOD,  REVIEW,     1",
+        "NEW,        EASY,  REVIEW,     4",
+        "LEARNING,   AGAIN, LEARNING,   0.006944444444444444",
+        "LEARNING,   HARD,  REVIEW,     1",
+        "LEARNING,   GOOD,  REVIEW,     1",
+        "LEARNING,   EASY,  REVIEW,     4",
+        "REVIEW,     AGAIN, RELEARNING, 0.006944444444444444",
+        "REVIEW,     HARD,  REVIEW,     12",
+        "REVIEW,     GOOD,  REVIEW,     25",
+        "REVIEW,     EASY,  REVIEW,     34.45",
+        "RELEARNING, AGAIN, RELEARNING, 0.006944444444444444",
+        "RELEARNING, HARD,  REVIEW,     1",
+        "RELEARNING, GOOD,  REVIEW,     1",
+        "RELEARNING, EASY,  REVIEW,     4",
+    })
+    void everyRatingInEveryState(
+            CardState state, Rating rating, CardState expectedState, double expectedDays) {
+        Schedule next = Sm2Algorithm.next(new Schedule(state, 10, 2.5), rating);
+
+        assertThat(next.state()).isEqualTo(expectedState);
+        assertThat(next.intervalDays()).isCloseTo(expectedDays, within(1e-9));
     }
 
     @ParameterizedTest
