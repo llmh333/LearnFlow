@@ -32,6 +32,9 @@ const DUE: DueCards = {
       state: 'NEW',
       questionType: 'KANA_TO_ROMAJI',
       kana: kana(1, 'あ', 'a'),
+      word: null,
+      character: null,
+      answer: 'a',
       options: ['a', 'i', 'u', 'e'],
     },
     {
@@ -39,6 +42,9 @@ const DUE: DueCards = {
       state: 'REVIEW',
       questionType: 'AUDIO_TO_KANA',
       kana: kana(2, 'い', 'i'),
+      word: null,
+      character: null,
+      answer: 'い',
       options: ['あ', 'い', 'う', 'え'],
     },
     {
@@ -46,6 +52,9 @@ const DUE: DueCards = {
       state: 'REVIEW',
       questionType: 'WRITE_KANA',
       kana: kana(3, 'う', 'u'),
+      word: null,
+      character: null,
+      answer: 'う',
       options: [],
     },
   ],
@@ -98,5 +107,68 @@ describe('ReviewPage', () => {
       questionType: 'WRITE_KANA',
       rating: 'HARD',
     })
+  })
+
+  it('asks word cards by meaning and by typing the reading', async () => {
+    const word = {
+      id: 7,
+      key: 'ja.word.kitte',
+      language: 'ja',
+      written: '切手',
+      reading: 'きって',
+      meaningsVi: ['tem (thư)'],
+      partOfSpeech: ['noun'],
+      level: 'n5',
+      note: null,
+    }
+    DUE.cards = [
+      {
+        cardId: 20,
+        state: 'NEW',
+        questionType: 'WORD_TO_MEANING',
+        kana: null,
+        word,
+        character: null,
+        answer: 'tem (thư)',
+        options: ['tem (thư)', 'vé', 'trường học', 'một chút'],
+      },
+      {
+        cardId: 21,
+        state: 'REVIEW',
+        questionType: 'MEANING_TO_KANA',
+        kana: null,
+        word,
+        character: null,
+        answer: 'きって',
+        options: [],
+      },
+    ]
+    DUE.totalDue = 2
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    render(
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter>
+          <ReviewPage />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    )
+
+    fireEvent.click(await screen.findByRole('button', { name: 'tem (thư)' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'kitte' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+
+    expect(await screen.findByText('Done: 2 cards reviewed.')).toBeInTheDocument()
+    expect(submitReview).toHaveBeenNthCalledWith(
+      1,
+      20,
+      expect.objectContaining({ questionType: 'WORD_TO_MEANING', correct: true }),
+    )
+    expect(submitReview).toHaveBeenNthCalledWith(
+      2,
+      21,
+      expect.objectContaining({ questionType: 'MEANING_TO_KANA', correct: true }),
+    )
   })
 })

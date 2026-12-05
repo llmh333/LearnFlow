@@ -50,7 +50,7 @@ describe('KanaPage', () => {
 
     expect(await screen.findByRole('link', { name: 'Hàng か' })).toHaveAttribute(
       'href',
-      '/kana/lessons/ja.kana.u01.l02',
+      '/lessons/ja.kana.u01.l02',
     )
     expect(screen.getByRole('link', { name: 'Hàng あ' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Hàng さ/ })).not.toBeInTheDocument()

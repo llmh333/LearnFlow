@@ -24,6 +24,7 @@ import { isMockMode, setMockMode } from '@/mock'
 import { useUiStore } from '@/stores/uiStore'
 
 const NAV_ITEMS = [
+  { to: '/courses', label: 'Courses', icon: IconBook, emoji: '🗺️' },
   { to: '/kana', label: 'Kana', icon: IconBook, emoji: 'あ' },
   { to: '/review', label: 'Review', icon: IconBook, emoji: '🔁' },
   { to: '/ai-tutor', label: 'AI Tutor', icon: IconBot, emoji: '💬', badge: 'Live' },

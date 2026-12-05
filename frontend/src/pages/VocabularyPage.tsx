@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import {
   Alert,
   Button,
+  message,
   Card,
   Empty,
   Input,
@@ -19,6 +20,7 @@ import {
   AppstoreOutlined,
   FilterOutlined,
   InfoCircleOutlined,
+  PlusOutlined,
   RobotOutlined,
   SearchOutlined,
   ThunderboltOutlined,
@@ -29,6 +31,7 @@ import { ApiError } from '@/api/client'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { WordStrokeOrder } from '@/components/review/WordStrokeOrder'
 import { useLevelCounts, useWordDetail, useWords } from '@/hooks/useDictionary'
+import { useAddWordToReview } from '@/hooks/useReviews'
 import { useLanguages } from '@/hooks/useLanguages'
 import { useUiStore } from '@/stores/uiStore'
 import type { LevelCount, WordSummary } from '@/types/domain'
@@ -118,6 +121,7 @@ export function VocabularyPage() {
   })
 
   const { data: wordDetail, isLoading: isDetailLoading } = useWordDetail(selectedWordId)
+  const addToReview = useAddWordToReview()
 
   const totalWordsCount = (levelCounts ?? []).reduce((sum, item) => sum + item.wordCount, 0)
 
@@ -707,6 +711,22 @@ export function VocabularyPage() {
                     Phiên âm: {wordDetail.reading}
                   </p>
                 )}
+                <Button
+                  size="small"
+                  icon={<PlusOutlined />}
+                  loading={addToReview.isPending}
+                  onClick={() =>
+                    addToReview.mutate(wordDetail.id, {
+                      onSuccess: (result) =>
+                        message.success(
+                          result.created ? 'Added to your reviews' : 'Already in your reviews',
+                        ),
+                      onError: () => message.error('Could not add this word to your reviews'),
+                    })
+                  }
+                >
+                  Add to review
+                </Button>
               </div>
 
               <div className="hidden sm:block">

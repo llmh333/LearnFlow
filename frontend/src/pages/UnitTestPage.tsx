@@ -3,28 +3,30 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Alert, Flex, Spin } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
-import { KanaQuiz } from '@/components/learning/KanaQuiz'
+import { QuizRunner } from '@/components/learning/QuizRunner'
 import { useTestOutUnit, useUnitTest } from '@/hooks/useLearning'
-import { KANA_COURSE_KEY, buildRomajiQuiz, scorePercent } from '@/lib/kanaQuiz'
+import { scorePercent } from '@/lib/kanaQuiz'
+import { coursePath } from '@/lib/learningPaths'
+import { MAX_QUESTIONS, buildUnitTestQuiz } from '@/lib/lessonQuiz'
 
-/** How many kana a placement test asks, sampled from the whole unit. */
-export const TEST_QUESTION_COUNT = 10
-
-/** Placement test: pass it to skip a whole unit. */
+/** Placement test: pass it to skip a whole unit of any course. */
 export function UnitTestPage() {
-  const { unitKey = '' } = useParams()
+  const { courseKey = '', unitKey = '' } = useParams()
   const navigate = useNavigate()
-  const test = useUnitTest(KANA_COURSE_KEY, unitKey)
+  const test = useUnitTest(courseKey, unitKey)
   const testOut = useTestOutUnit()
   const [started, setStarted] = useState(false)
   const questions = useMemo(
-    () => (test.data ? buildRomajiQuiz(test.data.kana, test.data.kana, TEST_QUESTION_COUNT) : []),
+    () => (test.data ? buildUnitTestQuiz(test.data.kana, test.data.words) : []),
     [test.data],
   )
 
   const back = (
-    <Link to="/kana" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
-      <ArrowLeftOutlined /> Back to Kana
+    <Link
+      to={coursePath(courseKey)}
+      className="flex items-center gap-2 text-sm font-semibold text-slate-500"
+    >
+      <ArrowLeftOutlined /> Back to the course
     </Link>
   )
 
@@ -35,7 +37,7 @@ export function UnitTestPage() {
       </Flex>
     )
   }
-  if (test.isError || !test.data) {
+  if (test.isError || !test.data || questions.length === 0) {
     return (
       <Flex vertical gap={16} className="mx-auto w-full max-w-xl px-4 py-6">
         {back}
@@ -65,9 +67,9 @@ export function UnitTestPage() {
             type="button"
             variant="primary"
             className="w-full"
-            onClick={() => navigate('/kana')}
+            onClick={() => navigate(coursePath(courseKey))}
           >
-            Back to Kana
+            Back to the course
           </Button>
         </Flex>
       ) : started ? (
@@ -76,23 +78,19 @@ export function UnitTestPage() {
             <Spin />
           </Flex>
         ) : (
-          <KanaQuiz
-            questions={questions}
+          <QuizRunner
+            items={questions}
             onFinish={(correct, total) =>
-              testOut.mutate({
-                courseKey: KANA_COURSE_KEY,
-                unitKey,
-                score: scorePercent(correct, total),
-              })
+              testOut.mutate({ courseKey, unitKey, score: scorePercent(correct, total) })
             }
           />
         )
       ) : (
         <Flex vertical gap={16}>
           <p className="text-slate-600 dark:text-slate-300">
-            Answer {Math.min(TEST_QUESTION_COUNT, test.data.kana.length)} questions. Score{' '}
-            {test.data.passScore}% or more to skip every lesson of this unit; those kana still come
-            back in your reviews.
+            Answer {Math.min(MAX_QUESTIONS, questions.length)} questions. Score{' '}
+            {test.data.passScore}% or more to skip every lesson of this unit; what it teaches still
+            comes back in your reviews.
           </p>
           <Button type="button" variant="primary" onClick={() => setStarted(true)}>
             Start the test

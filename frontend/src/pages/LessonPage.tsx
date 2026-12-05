@@ -4,16 +4,20 @@ import { ArrowLeftOutlined } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
 import { LessonPlayer } from '@/components/learning/LessonPlayer'
 import { useCompleteLesson, useLesson } from '@/hooks/useLearning'
+import { coursePath } from '@/lib/learningPaths'
 
-function BackLink() {
+function BackLink({ courseKey }: { courseKey?: string }) {
   return (
-    <Link to="/kana" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
-      <ArrowLeftOutlined /> Back to Kana
+    <Link
+      to={courseKey ? coursePath(courseKey) : '/courses'}
+      className="flex items-center gap-2 text-sm font-semibold text-slate-500"
+    >
+      <ArrowLeftOutlined /> Back to the course
     </Link>
   )
 }
 
-/** Plays one lesson full screen and saves the result. */
+/** Plays one lesson of any course full screen and saves the result (D28). */
 export function LessonPage() {
   const { lessonKey = '' } = useParams()
   const navigate = useNavigate()
@@ -45,12 +49,13 @@ export function LessonPage() {
     )
   }
 
+  const { courseKey } = lesson.data
   const limitError =
     complete.error instanceof ApiError && complete.error.status === 409 ? complete.error : null
 
   return (
     <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
-      <BackLink />
+      <BackLink courseKey={lesson.data.courseKey} />
       <h1 lang="ja" className="text-xl font-extrabold text-slate-800 dark:text-slate-100">
         {lesson.data.title}
       </h1>
@@ -66,7 +71,7 @@ export function LessonPage() {
         <Alert type="error" showIcon message="Could not save the lesson. Please try again." />
       )}
       <LessonPlayer
-        kana={lesson.data.kana}
+        lesson={lesson.data}
         saving={complete.isPending}
         onComplete={(score) =>
           complete.mutate(
@@ -74,9 +79,9 @@ export function LessonPage() {
             {
               onSuccess: (result) => {
                 if (result.newCards > 0) {
-                  message.success(`${result.newCards} new kana added to your reviews`)
+                  message.success(`${result.newCards} new items added to your reviews`)
                 }
-                navigate('/kana')
+                navigate(coursePath(courseKey))
               },
             },
           )

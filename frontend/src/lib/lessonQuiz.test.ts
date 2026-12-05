@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vitest'
+import { buildLessonQuiz, buildUnitTestQuiz } from './lessonQuiz'
+import type { HanCharacterItem, LessonDetail, SentenceItem, WordItem } from '@/types/domain'
+
+function seeded(seed: number) {
+  let s = seed
+  return () => {
+    s = (s * 9301 + 49297) % 233280
+    return s / 233280
+  }
+}
+
+function word(id: number, written: string | null, reading: string, meaning: string): WordItem {
+  return {
+    id,
+    key: `ja.word.${id}`,
+    language: 'ja',
+    written,
+    reading,
+    meaningsVi: [meaning],
+    partOfSpeech: [],
+    level: 'n5',
+    note: null,
+  }
+}
+
+function kanji(id: number, character: string, meaning: string): HanCharacterItem {
+  return {
+    id,
+    key: `ja.kanji.${character}`,
+    language: 'ja',
+    character,
+    meaningsVi: [meaning],
+    hanViet: [],
+    onReadings: [],
+    kunReadings: [],
+    strokeCount: null,
+    level: 'n5',
+  }
+}
+
+function sentence(id: number, text: string, translation: string): SentenceItem {
+  return {
+    id,
+    key: `ja.sentence.${id}`,
+    text,
+    reading: null,
+    translationVi: translation,
+    sourceAuthor: null,
+  }
+}
+
+const LESSON: LessonDetail = {
+  key: 'ja.n5.u01.l01',
+  title: 'Lesson',
+  unitKey: 'ja.n5.u01',
+  courseKey: 'ja.course.n5',
+  state: 'AVAILABLE',
+  kana: [],
+  words: [
+    word(1, '本', 'ほん', 'sách'),
+    word(2, null, 'これ', 'cái này'),
+    word(3, '辞書', 'じしょ', 'từ điển'),
+    word(4, '雑誌', 'ざっし', 'tạp chí'),
+  ],
+  characters: [kanji(10, '本', 'sách, gốc')],
+  grammar: [],
+  sentences: [
+    sentence(20, 'これは本です。', 'Đây là sách.'),
+    sentence(21, 'それは辞書です。', 'Đó là từ điển.'),
+  ],
+}
+
+describe('buildLessonQuiz', () => {
+  it('asks every kind of item with its answer among distinct options', () => {
+    const quiz = buildLessonQuiz(LESSON, seeded(1))
+
+    expect(quiz.map((q) => q.kind).sort()).toEqual([
+      'kanji',
+      'sentence',
+      'sentence',
+      'word',
+      'word',
+      'word',
+      'word',
+    ])
+    for (const q of quiz) {
+      expect(q.options).toContain(q.answer)
+      expect(new Set(q.options).size).toBe(q.options.length)
+      expect(q.options.length).toBeGreaterThanOrEqual(2)
+    }
+  })
+
+  it('shows furigana for words written with kanji only', () => {
+    const quiz = buildLessonQuiz(LESSON, seeded(2))
+
+    expect(quiz.find((q) => q.text === '本' && q.kind === 'word')?.reading).toBe('ほん')
+    expect(quiz.find((q) => q.text === 'これ')?.reading).toBeNull()
+  })
+
+  it('never offers a distractor that overlaps the answer', () => {
+    const kanjiQuestion = buildLessonQuiz(LESSON, seeded(6)).find((q) => q.kind === 'kanji')!
+
+    expect(kanjiQuestion.answer).toBe('sách, gốc')
+    expect(kanjiQuestion.options).not.toContain('sách')
+  })
+
+  it('caps the number of questions', () => {
+    expect(buildLessonQuiz(LESSON, seeded(3), 3)).toHaveLength(3)
+  })
+
+  it('drops questions that would have a single option', () => {
+    const lonely: LessonDetail = {
+      ...LESSON,
+      words: [LESSON.words[0]],
+      characters: [],
+      sentences: [],
+    }
+
+    expect(buildLessonQuiz(lonely, seeded(4))).toEqual([])
+  })
+})
+
+describe('buildUnitTestQuiz', () => {
+  it('samples kana and words up to the limit', () => {
+    expect(buildUnitTestQuiz([], LESSON.words, seeded(5), 2)).toHaveLength(2)
+  })
+})

@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import * as reviewsApi from '@/api/reviews'
 import type { ReviewAnswer } from '@/types/domain'
 
@@ -21,5 +21,13 @@ export function useSubmitReview() {
   return useMutation({
     mutationFn: ({ cardId, answer }: { cardId: number; answer: ReviewAnswer }) =>
       reviewsApi.submitReview(cardId, answer),
+  })
+}
+
+export function useAddWordToReview() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: reviewsApi.addWordToReview,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: reviewKeys.all }),
   })
 }
