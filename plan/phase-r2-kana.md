@@ -5,7 +5,7 @@
 > Mục tiêu: người mới học xong Kana — bảng chữ, bài theo hàng, nhận diện, viết theo nét, SRS cho Kana.
 > Xong khi: một người dùng thử, bắt đầu từ con số 0, học hết các bài Hiragana và đọc được toàn bộ Hiragana
 > trong phiên ôn.
-> Trạng thái: **đề xuất, chờ duyệt** (2026-12-05). Các quyết định Q1–Q4 bên dưới cần chốt trước khi code.
+> Trạng thái: **đã chốt, sẵn sàng làm** (2026-12-05). Quyết định D19–D22 đã ghi vào decision log.
 
 ## Hiện trạng (sau R0, R1, D18)
 
@@ -20,14 +20,14 @@
 **Phụ thuộc quan trọng:** prod chỉ import mục `reviewed` (`app.content.include-drafts=false`). Kana và các bài
 Kana phải được người duyệt chuyển sang `reviewed` (R1 mục G) thì R2 mới dùng được trên prod.
 
-## Quyết định cần chốt
+## Quyết định đã chốt (2026-12-05)
 
-| # | Câu hỏi | Đề xuất | Lý do |
+| # | Câu hỏi | Quyết định | Lý do |
 |---|---|---|---|
-| Q1 | `lesson_progress` (mở khoá tuần tự) làm ở R2 hay đợi R3? | **Làm ở R2** | Bài Kana cần thứ tự (あ → か → …) và "bỏ qua bằng bài kiểm tra" cho người đã biết Hiragana (§4.1). R3 dùng lại nguyên bảng. |
-| Q2 | `srs_card` tạo cột nào? | `kana_id`, `word_id`, `han_character_id`, `grammar_point_id` ngay; `user_word_id` thêm ở R3 cùng bảng `user_word` | Tránh sửa CHECK exclusive arc nhiều lần; `user_word` chưa tồn tại nên chưa có FK được. |
-| Q3 | Viết tay ở R2 | Xem nét (animation) → tự viết ra giấy/màn hình → **tự đánh giá** | Chấm nét vẽ tự động là việc lớn, không cần để đạt "đọc được Hiragana". Ghi lại để làm sau. |
-| Q4 | Cách quy câu trả lời ra điểm SM-2 | Trắc nghiệm: sai → `AGAIN`, đúng → `GOOD`, đúng và nhanh (< 3 s) → `EASY`. Viết: người dùng tự chọn `AGAIN/HARD/GOOD/EASY` | Người dùng không phải tự chấm câu trắc nghiệm; ngưỡng thời gian là hằng số trong engine, dễ chỉnh. |
+| D19 | `lesson_progress` (mở khoá tuần tự) làm ở R2 hay đợi R3? | **Làm ở R2** | Bài Kana cần thứ tự (あ → か → …) và "bỏ qua bằng bài kiểm tra" cho người đã biết Hiragana (§4.1). R3 dùng lại nguyên bảng. |
+| D20 | `srs_card` tạo cột nào? | `kana_id`, `word_id`, `han_character_id`, `grammar_point_id` ngay; `user_word_id` thêm ở R3 cùng bảng `user_word` | Tránh sửa CHECK exclusive arc nhiều lần; `user_word` chưa tồn tại nên chưa có FK được. |
+| D21 | Viết tay ở R2 | Xem nét (animation) → tự viết trên giấy → **tự đánh giá** 4 mức. Không có canvas vẽ | Chấm nét vẽ tự động là việc lớn, không cần để đạt "đọc được Hiragana". Canvas không chấm thì không thêm giá trị so với giấy. Chấm nét để sau R7. |
+| D22 | Quy câu trả lời ra điểm SM-2 | Trắc nghiệm: sai → `AGAIN`; đúng nhưng chậm (> 8 s) → `HARD`; đúng → `GOOD`. **Không tự cho `EASY`**. Viết (tự đánh giá): người dùng chọn `AGAIN/HARD/GOOD/EASY` | Trắc nghiệm 4 lựa chọn có 25% đoán trúng, nên `EASY` tự động sẽ đẩy khoảng ôn quá xa. Ngưỡng 8 s là hằng số trong engine, chỉnh được khi có dữ liệu `response_ms`. |
 
 ## Thiết kế
 
@@ -124,7 +124,7 @@ Từ `dev`, mỗi branch một PR:
 ### G. Cổng kiểm tra và đóng phase
 - [ ] `./mvnw verify` (có Docker) + `npm run format:check && npm run lint && npm run build && npm run test`
 - [ ] Chạy thật: người dùng mới học hết Hiragana, ôn được, bảng chữ hiện độ thuộc
-- [ ] Cập nhật decision log (Q1–Q4) trong `plan/2026-11-17-japanese-learning-path-refactor.md`
+- [ ] Cập nhật decision log nếu D19–D22 đổi trong lúc làm
 
 ## Rủi ro
 
