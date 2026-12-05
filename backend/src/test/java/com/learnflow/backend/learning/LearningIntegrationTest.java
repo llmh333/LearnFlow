@@ -250,7 +250,7 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
         assertThat(lesson.kana()).isEmpty();
         assertThat(lesson.words())
                 .extracting(w -> w.reading())
-                .containsExactly("きって", "きっぷ", "がっこう", "いっしょ", "ちょっと", "もっと");
+                .containsExactly("きって", "きっぷ", "がっこう", "いっしょ", "ちょっと", "もっと", "コップ", "ポケット");
         assertThat(lesson.words().getFirst().meaningsVi()).isNotEmpty();
     }
 }

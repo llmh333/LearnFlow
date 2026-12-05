@@ -178,7 +178,7 @@ class ReviewIntegrationTest extends AbstractIntegrationTest {
     void completedN5Lesson_wordCardsAreDueAsMeaningQuestions() {
         DueCardsResponse due = due(userWithFirstN5LessonDone());
 
-        assertThat(due.totalDue()).isEqualTo(6);
+        assertThat(due.totalDue()).isEqualTo(8);
         ReviewCardResponse first = due.cards().getFirst();
         assertThat(first.questionType()).isEqualTo(QuestionType.WORD_TO_MEANING);
         assertThat(first.word()).isNotNull();
