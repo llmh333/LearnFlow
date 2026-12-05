@@ -16,6 +16,8 @@ public record CourseProgressResponse(
             String key,
             String title,
             String description,
+            /** "Bây giờ bạn có thể…" statements of the unit (D34). */
+            List<String> canDo,
             /** The unit's first lesson is open and some lesson in it is not done yet. */
             boolean canTestOut,
             List<LessonProgressResponse> lessons) {}

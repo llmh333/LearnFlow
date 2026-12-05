@@ -81,6 +81,10 @@ public final class ApiPaths {
             public static final String LESSON = "/lessons/{lessonKey}";
             public static final String LESSON_COMPLETE = "/lessons/{lessonKey}/complete";
             public static final String KANA = "/kana";
+            public static final String TODAY = "/today";
+            public static final String PROGRESS = "/progress";
+            public static final String COURSE_TEST = "/courses/{courseKey}/test";
+            public static final String COURSE_TEST_OUT = "/courses/{courseKey}/test-out";
 
             private Learning() {}
         }

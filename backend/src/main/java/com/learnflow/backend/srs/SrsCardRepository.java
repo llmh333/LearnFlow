@@ -17,6 +17,8 @@ public interface SrsCardRepository extends JpaRepository<SrsCard, Long> {
 
     long countByUserIdAndDueAtLessThanEqual(Long userId, Instant now);
 
+    List<SrsCard> findByUserId(Long userId);
+
     List<SrsCard> findByUserIdAndKanaIdIn(Long userId, Collection<Long> kanaIds);
 
     List<SrsCard> findByUserIdAndWordIdIn(Long userId, Collection<Long> wordIds);

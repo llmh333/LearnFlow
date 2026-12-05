@@ -24,6 +24,8 @@ import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
+import com.learnflow.backend.learning.domain.ActivityLog;
+import com.learnflow.backend.learning.domain.ActivityType;
 import com.learnflow.backend.learning.domain.LessonProgress;
 import com.learnflow.backend.learning.domain.LessonState;
 import com.learnflow.backend.learning.domain.Mastery;
@@ -37,12 +39,14 @@ import com.learnflow.backend.srs.domain.CardTarget;
 import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
@@ -61,6 +65,7 @@ class LearningServiceTest {
     private static final KanaResponse KA = kana(3L, "か", "ka");
 
     @Mock private LessonProgressRepository progressRepository;
+    @Mock private ActivityLogRepository activityRepository;
     @Mock private CurriculumService curriculumService;
     @Mock private SrsService srsService;
     @Mock private AccountService accountService;
@@ -70,7 +75,12 @@ class LearningServiceTest {
 
     private LearningService service() {
         return new LearningService(
-                progressRepository, curriculumService, srsService, accountService, CLOCK);
+                progressRepository,
+                activityRepository,
+                curriculumService,
+                srsService,
+                accountService,
+                CLOCK);
     }
 
     private static KanaResponse kana(Long id, String character, String romaji) {
@@ -196,7 +206,7 @@ class LearningServiceTest {
     void lockedLesson_cannotBeOpenedOrCompleted() {
         assertThatThrownBy(() -> service().getLesson(1L, "l12"))
                 .isInstanceOf(ConflictException.class);
-        assertThatThrownBy(() -> service().completeLesson(1L, "l12", 90))
+        assertThatThrownBy(() -> service().completeLesson(1L, "l12", 90, 60))
                 .isInstanceOf(ConflictException.class);
         verify(srsService, never()).createCards(any(), any(), anyList(), anyBoolean());
     }
@@ -205,7 +215,7 @@ class LearningServiceTest {
     void completeLesson_createsCardsAndOpensTheNextLesson() {
         when(srsService.createCards(1L, CardTarget.KANA, List.of(1L, 2L), false)).thenReturn(2);
 
-        CompleteLessonResponse result = service().completeLesson(1L, "l11", 90);
+        CompleteLessonResponse result = service().completeLesson(1L, "l11", 90, 60);
 
         assertThat(result.state()).isEqualTo(LessonState.COMPLETED);
         assertThat(result.newCards()).isEqualTo(2);
@@ -217,7 +227,7 @@ class LearningServiceTest {
     void completeLesson_atDailyNewItemLimit_is409() {
         when(srsService.newCardsToday(1L)).thenReturn(10L);
 
-        assertThatThrownBy(() -> service().completeLesson(1L, "l11", 90))
+        assertThatThrownBy(() -> service().completeLesson(1L, "l11", 90, 60))
                 .isInstanceOf(ConflictException.class)
                 .hasMessageContaining("limit");
         assertThat(stored).isEmpty();
@@ -225,10 +235,10 @@ class LearningServiceTest {
 
     @Test
     void completeLessonAgain_keepsBestScoreWithoutNewCardsOrLimitCheck() {
-        service().completeLesson(1L, "l11", 90);
+        service().completeLesson(1L, "l11", 90, 60);
         when(srsService.newCardsToday(1L)).thenReturn(99L);
 
-        CompleteLessonResponse again = service().completeLesson(1L, "l11", 60);
+        CompleteLessonResponse again = service().completeLesson(1L, "l11", 60, 60);
 
         assertThat(again.score()).isEqualTo(90);
         assertThat(again.newCards()).isZero();
@@ -236,7 +246,7 @@ class LearningServiceTest {
 
     @Test
     void testOut_belowPassScore_storesNothing() {
-        TestOutResponse result = service().testOutUnit(1L, COURSE, "ja.kana.u01", 79);
+        TestOutResponse result = service().testOutUnit(1L, COURSE, "ja.kana.u01", 79, 120);
 
         assertThat(result.passed()).isFalse();
         assertThat(stored).isEmpty();
@@ -245,7 +255,7 @@ class LearningServiceTest {
 
     @Test
     void testOut_passed_skipsTheUnitWithKnownCardsAndOpensTheNextUnit() {
-        TestOutResponse result = service().testOutUnit(1L, COURSE, "ja.kana.u01", 85);
+        TestOutResponse result = service().testOutUnit(1L, COURSE, "ja.kana.u01", 85, 120);
 
         assertThat(result.passed()).isTrue();
         assertThat(result.testedOutLessonKeys()).containsExactly("l11", "l12");
@@ -265,7 +275,7 @@ class LearningServiceTest {
     void testOut_lockedUnit_is409() {
         assertThatThrownBy(() -> service().getUnitTest(1L, COURSE, "ja.kana.u02"))
                 .isInstanceOf(ConflictException.class);
-        assertThatThrownBy(() -> service().testOutUnit(1L, COURSE, "ja.kana.u02", 100))
+        assertThatThrownBy(() -> service().testOutUnit(1L, COURSE, "ja.kana.u02", 100, 120))
                 .isInstanceOf(ConflictException.class);
     }
 
@@ -327,6 +337,51 @@ class LearningServiceTest {
         when(srsService.createCards(1L, CardTarget.HAN_CHARACTER, List.of(8L), false))
                 .thenReturn(1);
 
-        assertThat(service().completeLesson(1L, "l11", 80).newCards()).isEqualTo(2);
+        assertThat(service().completeLesson(1L, "l11", 80, 60).newCards()).isEqualTo(2);
+    }
+
+    @Test
+    void completeLesson_logsTheActivityWithItsDurationCappedAtAnHour() {
+        when(accountService.today(1L)).thenReturn(LocalDate.of(2026, 1, 1));
+
+        service().completeLesson(1L, "l11", 90, 99_999);
+
+        ArgumentCaptor<ActivityLog> log = ArgumentCaptor.forClass(ActivityLog.class);
+        verify(activityRepository).save(log.capture());
+        assertThat(log.getValue().getActivityType()).isEqualTo(ActivityType.LESSON);
+        assertThat(log.getValue().getLessonId()).isEqualTo(11L);
+        assertThat(log.getValue().getCourseId()).isEqualTo(100L);
+        assertThat(log.getValue().getLocalDate()).isEqualTo(LocalDate.of(2026, 1, 1));
+        assertThat(log.getValue().getDurationSeconds()).isEqualTo(ActivityLog.MAX_DURATION_SECONDS);
+    }
+
+    @Test
+    void failedTestOut_stillCountsAsStudying() {
+        service().testOutUnit(1L, COURSE, "ja.kana.u01", 50, 90);
+
+        ArgumentCaptor<ActivityLog> log = ArgumentCaptor.forClass(ActivityLog.class);
+        verify(activityRepository).save(log.capture());
+        assertThat(log.getValue().getActivityType()).isEqualTo(ActivityType.TEST_OUT);
+        assertThat(log.getValue().getDurationSeconds()).isEqualTo(90);
+    }
+
+    @Test
+    void courseTest_listsTheKanaOfEveryUnfinishedLesson() {
+        service().completeLesson(1L, "l11", 90, null);
+
+        assertThat(service().getCourseTest(1L, COURSE).kana())
+                .extracting(KanaResponse::character)
+                .containsExactly("か");
+    }
+
+    @Test
+    void passedCourseTestOut_skipsEveryUnfinishedLessonOfTheCourse() {
+        TestOutResponse result = service().testOutCourse(1L, COURSE, 90, 300);
+
+        assertThat(result.passed()).isTrue();
+        assertThat(result.testedOutLessonKeys()).containsExactly("l11", "l12", "l21");
+        assertThat(result.nextLessonKey()).isNull();
+        assertThatThrownBy(() -> service().getCourseTest(1L, COURSE))
+                .isInstanceOf(ConflictException.class);
     }
 }
