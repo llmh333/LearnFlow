@@ -5,7 +5,8 @@
 > Mục tiêu: người mới học xong Kana — bảng chữ, bài theo hàng, nhận diện, viết theo nét, SRS cho Kana.
 > Xong khi: một người dùng thử, bắt đầu từ con số 0, học hết các bài Hiragana và đọc được toàn bộ Hiragana
 > trong phiên ôn.
-> Trạng thái: **đã chốt, sẵn sàng làm** (2026-12-05). Quyết định D19–D22 đã ghi vào decision log.
+> Trạng thái: **code đã merge** (PR #58, #59, #60 — 2026-12-05; CI 167 test xanh). Còn mở: SVG nét Kana, người
+> duyệt nội dung, chạy thật với backend. Quyết định D19–D23 trong decision log.
 
 ## Hiện trạng (sau R0, R1, D18)
 
@@ -84,49 +85,51 @@ Từ `dev`, mỗi branch một PR:
 ## Checklist
 
 ### A. Nội dung
-- [ ] `content/ja/kana-units.yaml`: 6 unit, bài theo hàng, `items` trỏ key kana; `ContentBundleTest` xanh
-- [ ] `content-reviewer` cho file unit Kana
+- [x] `content/ja/kana-units.yaml`: 6 unit, bài theo hàng, `items` trỏ key kana; `ContentBundleTest` xanh
+- [x] `content-reviewer` cho file unit Kana
 - [ ] SVG thứ tự nét đủ 208 chữ Kana (script đọc từ `kana.yaml`)
 - [ ] (Người làm) duyệt Kana + unit Kana sang `reviewed` — trùng R1 mục G
 
 ### B. Schema (mỗi bảng một migration)
-- [ ] `V34__create_srs_card_table.sql`: exclusive arc 4 cột FK, unique một phần theo từng loại, CHECK
+- [x] `V34__create_srs_card_table.sql`: exclusive arc 4 cột FK, unique một phần theo từng loại, CHECK
       `state`, `ease_factor >= 1.3`, `UNIQUE (id, user_id)`, index `(user_id, due_at)`
-- [ ] `V35__create_review_log_table.sql`: FK kép `(card_id, user_id)`, CHECK `rating`, `question_type`, index
+- [x] `V35__create_review_log_table.sql`: FK kép `(card_id, user_id)`, CHECK `rating`, `question_type`, index
       `(user_id, local_date)`
-- [ ] `V36__create_lesson_progress_table.sql`: PK `(user_id, lesson_id)`, CHECK `status`,
+- [x] `V36__create_lesson_progress_table.sql`: PK `(user_id, lesson_id)`, CHECK `status`,
       `completed_at` bắt buộc khi khác `STARTED`, `score BETWEEN 0 AND 100`
 
 ### C. Module `srs`
-- [ ] Entity `SrsCard`, `ReviewLog`; repository
-- [ ] `engine/Sm2Algorithm` + `Sm2AlgorithmTest` (mọi rating × mọi state, ease không dưới 1.3, học lại 10 phút)
-- [ ] `engine/QuestionPicker` + test
-- [ ] `SrsService`: `createCards`, `due`, `review` (dùng `Clock`, `local_date` theo timezone) + unit test
+- [x] Entity `SrsCard`, `ReviewLog`; repository
+- [x] `engine/Sm2Algorithm` + `Sm2AlgorithmTest` (mọi rating × mọi state, ease không dưới 1.3, học lại 10 phút)
+- [x] `engine/QuestionPicker` + test
+- [x] `SrsService`: `createCards`, `due`, `review` (dùng `Clock`, `local_date` theo timezone) + unit test
 
 ### D. Module `learning`
-- [ ] Entity `LessonProgress`; repository
-- [ ] `LearningService`: trạng thái bài, hoàn thành bài (tạo thẻ, tôn trọng giới hạn mục mới/ngày), mở khoá
+- [x] Entity `LessonProgress`; repository
+- [x] `LearningService`: trạng thái bài, hoàn thành bài (tạo thẻ, tôn trọng giới hạn mục mới/ngày), mở khoá
       tuần tự, test-out, bảng Kana kèm độ thuộc + unit test
-- [ ] ArchUnit: `learning`/`srs` không dùng repository của module khác; `ai` không phụ thuộc `srs`
+- [x] ArchUnit: `learning`/`srs` không dùng repository của module khác; `ai` không phụ thuộc `srs`
 
 ### E. API + integration test
-- [ ] Hằng số trong `ApiPaths.V1.Learning`, `ApiPaths.V1.Reviews`; controller ở `api/v1/`
-- [ ] `LearningIntegrationTest`: 401, bài bị khoá → 409, hoàn thành bài tạo thẻ, mở bài kế, test-out
-- [ ] `ReviewIntegrationTest`: thẻ đến hạn theo `Clock` cố định, ghi lần ôn đổi `due_at`, thẻ của người
-      khác → 404, ranh giới ngày theo giờ VN
+- [x] Hằng số trong `ApiPaths.V1.Learning`, `ApiPaths.V1.Reviews`; controller ở `api/v1/`
+- [x] `LearningIntegrationTest`: 401, bài bị khoá → 409, hoàn thành bài tạo thẻ, mở bài kế, test-out
+- [x] `ReviewIntegrationTest`: thẻ đến hạn theo `Clock` cố định, ghi lần ôn đổi `due_at`, thẻ của người
+      khác → 404, ranh giới ngày theo giờ VN — integration test chạy với đồng hồ thật; ranh giới ngày giờ VN kiểm
+      bằng `Clock.fixed` ở `AccountServiceTest` và `SrsServiceTest`
 
 ### F. Frontend
-- [ ] `types/domain.ts`, `api/learning.ts`, `api/reviews.ts`, `hooks/useLearning.ts`, `hooks/useReviews.ts`
+- [x] `types/domain.ts`, `api/learning.ts`, `api/reviews.ts`, `hooks/useLearning.ts`, `hooks/useReviews.ts`
       (`learningKeys`, `reviewKeys`)
-- [ ] Mock cho các endpoint mới
-- [ ] `KanaGrid`, `KanaChoice`, `ListeningChoice`, `StrokePractice`, `LessonPlayer` (Kana)
-- [ ] Trang `/kana`, `/review`; thêm vào menu
-- [ ] Test: lưới Kana, luyện nhận diện chấm đúng/sai, bài bị khoá không mở được, phiên ôn gửi đúng dữ liệu
+- [x] Mock cho các endpoint mới
+- [x] `KanaGrid`, `KanaChoice`, `ListeningChoice`, `StrokePractice`, `LessonPlayer` (Kana) — nhận diện và nghe gộp
+      thành `ChoiceQuestion` + `KanaPrompt`/`ListenPrompt`; thêm `KanaQuiz`
+- [x] Trang `/kana`, `/review`; thêm vào menu
+- [x] Test: lưới Kana, luyện nhận diện chấm đúng/sai, bài bị khoá không mở được, phiên ôn gửi đúng dữ liệu
 
 ### G. Cổng kiểm tra và đóng phase
-- [ ] `./mvnw verify` (có Docker) + `npm run format:check && npm run lint && npm run build && npm run test`
+- [x] `./mvnw verify` (có Docker) + `npm run format:check && npm run lint && npm run build && npm run test`
 - [ ] Chạy thật: người dùng mới học hết Hiragana, ôn được, bảng chữ hiện độ thuộc
-- [ ] Cập nhật decision log nếu D19–D22 đổi trong lúc làm
+- [x] Cập nhật decision log nếu D19–D22 đổi trong lúc làm
 
 ## Rủi ro
 
