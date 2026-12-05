@@ -103,6 +103,7 @@ class CurriculumIntegrationTest extends AbstractIntegrationTest {
                 .extracting(CourseResponse.LessonSummaryResponse::position)
                 .containsExactly(1, 2, 3);
         assertThat(n5.units().getFirst().lessons().getFirst().itemCount()).isEqualTo(8);
+        assertThat(n5.units().getFirst().canDo()).isNotEmpty();
     }
 
     @Test

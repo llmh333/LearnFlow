@@ -219,6 +219,7 @@ public final class ContentBundle {
                                         u.position(),
                                         u.title(),
                                         u.description(),
+                                        u.canDo(),
                                         u.status(),
                                         lessonsOf(u).stream()
                                                 .filter(l -> reviewed.test(l.status()))

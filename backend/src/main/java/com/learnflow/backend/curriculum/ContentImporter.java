@@ -289,6 +289,7 @@ public class ContentImporter implements ApplicationRunner {
                                         courses.get(d.course()),
                                         d.title(),
                                         d.description(),
+                                        d.canDo() == null ? List.of() : d.canDo(),
                                         d.position(),
                                         d.status()));
 

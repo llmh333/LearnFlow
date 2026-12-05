@@ -34,6 +34,8 @@ units:
     course: ja.course.n5
     position: 1
     title: Chào hỏi
+    canDo:                        # tuỳ chọn: câu "bây giờ bạn có thể…" (D34), mở đầu "<động từ> được"
+      - 'Chào được theo thời điểm trong ngày, cảm ơn và xin lỗi.'
     status: draft
     lessons:                      # vị trí bài = thứ tự trong list
       - key: ja.n5.u01.l01
@@ -60,7 +62,9 @@ words:
 | `sentences` | `text`, `translationVi` | `reading`, `translationEn`, `sourceRef`, `sourceAuthor` (bắt buộc với Tatoeba) |
 
 Mọi mục đều cần `key`, `status`, `source`. Course cần `language`; `level` để trống với khoá ngoài khung cấp
-(Kana).
+(Kana). Unit có thể có `canDo`: danh sách câu tiếng Việt mô tả người học làm được gì sau unit (D34), hiện trên trang
+tiến độ khi mọi bài của unit đã xong; viết cụ thể, đo được, mở đầu bằng "<động từ> được", và ví dụ chỉ dùng
+chữ/âm đã dạy tới unit đó (không vượt nội dung unit dạy).
 
 ## Đa ngôn ngữ (D18)
 

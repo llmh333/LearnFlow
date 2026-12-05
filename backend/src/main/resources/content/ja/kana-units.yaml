@@ -6,6 +6,9 @@ units:
     position: 1
     title: Hiragana cơ bản
     description: 46 chữ Hiragana cơ bản, học theo từng hàng.
+    canDo:
+      - 'Đọc và viết được 46 chữ Hiragana cơ bản.'
+      - 'Đọc được những từ ngắn viết bằng Hiragana, như さくら, ねこ.'
     status: draft
     lessons:
       - key: ja.kana.u01.l01
@@ -99,6 +102,9 @@ units:
     position: 2
     title: Hiragana âm đục và bán đục
     description: Âm đục (dấu ゛) và âm bán đục (dấu ゜) của Hiragana.
+    canDo:
+      - 'Đọc được Hiragana có dấu ゛ và ゜ (が, ざ, ぱ…).'
+      - 'Phân biệt được か/が, は/ば/ぱ khi đọc và khi nghe.'
     status: draft
     lessons:
       - key: ja.kana.u02.l01
@@ -151,6 +157,9 @@ units:
     position: 3
     title: Hiragana âm ghép
     description: Âm ghép với ゃ・ゅ・ょ nhỏ của Hiragana.
+    canDo:
+      - 'Đọc được âm ghép Hiragana như きゃ, しゅ, ちょ.'
+      - 'Đọc được những từ có âm ghép như おちゃ, じしょ.'
     status: draft
     lessons:
       - key: ja.kana.u03.l01
@@ -211,6 +220,9 @@ units:
     position: 4
     title: Katakana cơ bản
     description: 46 chữ Katakana cơ bản, học theo từng hàng.
+    canDo:
+      - 'Đọc và viết được 46 chữ Katakana cơ bản.'
+      - 'Đọc được tên nước viết bằng Katakana cơ bản, như タイ, ロシア.'
     status: draft
     lessons:
       - key: ja.kana.u04.l01
@@ -304,6 +316,9 @@ units:
     position: 5
     title: Katakana âm đục và bán đục
     description: Âm đục (dấu ゛) và âm bán đục (dấu ゜) của Katakana.
+    canDo:
+      - 'Đọc được Katakana có dấu ゛ và ゜ (ガ, ザ, パ…).'
+      - 'Đọc được từ mượn như テレビ, ペン.'
     status: draft
     lessons:
       - key: ja.kana.u05.l01
@@ -356,6 +371,9 @@ units:
     position: 6
     title: Katakana âm ghép
     description: Âm ghép với ャ・ュ・ョ nhỏ của Katakana.
+    canDo:
+      - 'Đọc được âm ghép Katakana như キャ, シュ, チョ.'
+      - 'Đọc được từ mượn có âm ghép như シャツ, ジャム.'
     status: draft
     lessons:
       - key: ja.kana.u06.l01

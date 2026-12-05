@@ -9,6 +9,10 @@ units:
     description: >-
       Đọc っ/ッ nhỏ (âm ngắt), trường âm (nguyên âm dài: おかあさん, ー) và các tổ hợp Katakana như
       ティ, フォ trong những từ N5 thường gặp.
+    canDo:
+      - 'Đọc đúng từ có âm ngắt っ/ッ, như きって, コップ.'
+      - 'Đọc đúng trường âm trong おかあさん và dấu ー trong コーヒー.'
+      - 'Đọc được Katakana mở rộng như ティ, フォ trong từ mượn.'
     status: draft
     lessons:
       - key: ja.n5.u00.l01

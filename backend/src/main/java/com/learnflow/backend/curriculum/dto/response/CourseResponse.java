@@ -24,6 +24,8 @@ public record CourseResponse(
             int position,
             String title,
             String description,
+            /** "Bây giờ bạn có thể…" statements (D34); empty when the unit has none. */
+            List<String> canDo,
             ContentStatus status,
             List<LessonSummaryResponse> lessons) {
 
@@ -34,6 +36,7 @@ public record CourseResponse(
                     u.getPosition(),
                     u.getTitle(),
                     u.getDescription(),
+                    List.copyOf(u.getCanDo()),
                     u.getStatus(),
                     u.getLessons().stream().map(LessonSummaryResponse::from).toList());
         }
