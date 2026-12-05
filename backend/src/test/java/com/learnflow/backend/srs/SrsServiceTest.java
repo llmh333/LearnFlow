@@ -376,4 +376,11 @@ class SrsServiceTest {
         assertThat(service().addWord(1L, 1L)).isTrue();
         assertThat(service().addWord(1L, 1L)).isFalse();
     }
+
+    @Test
+    void overlappingMeanings_areNeverOfferedAsDistractors() {
+        assertThat(SrsService.overlapsAny("sách", List.of("sách, gốc"))).isTrue();
+        assertThat(SrsService.overlapsAny("Sách vở", List.of("sách"))).isTrue();
+        assertThat(SrsService.overlapsAny("núi", List.of("sách, gốc"))).isFalse();
+    }
 }

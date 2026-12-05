@@ -32,6 +32,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -281,7 +282,7 @@ public class SrsService {
                                         pool.stream()
                                                 .filter(p -> !p.id().equals(w.id()))
                                                 .map(p -> p.meaningsVi().getFirst())
-                                                .filter(m -> !w.meaningsVi().contains(m))
+                                                .filter(m -> !overlapsAny(m, w.meaningsVi()))
                                                 .toList(),
                                         random));
                 case WORD_TO_READING ->
@@ -337,7 +338,7 @@ public class SrsService {
                             meaning,
                             pool.stream()
                                     .map(p -> p.meaningsVi().getFirst())
-                                    .filter(m -> !h.meaningsVi().contains(m))
+                                    .filter(m -> !overlapsAny(m, h.meaningsVi()))
                                     .toList(),
                             random));
         }
@@ -396,6 +397,17 @@ public class SrsService {
             return Map.of();
         }
         return load.apply(ids).stream().collect(Collectors.toMap(id, Function.identity()));
+    }
+
+    /**
+     * Whether a candidate distractor overlaps any meaning of the answer item, e.g. "sách" and
+     * "sách, gốc": such a pair reads as two right answers, so it is never offered.
+     */
+    static boolean overlapsAny(String candidate, List<String> meanings) {
+        String c = candidate.toLowerCase(Locale.ROOT);
+        return meanings.stream()
+                .map(m -> m.toLowerCase(Locale.ROOT))
+                .anyMatch(m -> m.contains(c) || c.contains(m));
     }
 
     private static Schedule scheduleOf(SrsCard card) {
