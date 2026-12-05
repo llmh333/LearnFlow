@@ -98,6 +98,7 @@ class LearningServiceTest {
                         1,
                         "Unit 1",
                         null,
+                        List.of(),
                         ContentStatus.DRAFT,
                         List.of(lesson(11L, "l11", 1), lesson(12L, "l12", 2)));
         UnitResponse u2 =
@@ -107,6 +108,7 @@ class LearningServiceTest {
                         2,
                         "Unit 2",
                         null,
+                        List.of(),
                         ContentStatus.DRAFT,
                         List.of(lesson(21L, "l21", 1)));
         when(curriculumService.getCourse(COURSE))

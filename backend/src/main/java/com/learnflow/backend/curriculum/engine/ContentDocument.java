@@ -55,6 +55,8 @@ public record ContentDocument(
             Integer position,
             String title,
             String description,
+            /** "Bây giờ bạn có thể…" statements, Vietnamese (D34); optional. */
+            List<String> canDo,
             ContentStatus status,
             List<LessonDef> lessons) {}
 

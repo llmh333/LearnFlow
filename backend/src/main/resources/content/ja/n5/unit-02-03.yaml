@@ -6,6 +6,9 @@ units:
     position: 3
     title: Đồ vật quanh ta
     description: Hỏi và nói đồ vật là gì, của ai — これ・それ・あれ, この・その・あの, の.
+    canDo:
+      - 'Hỏi và trả lời một đồ vật là gì: 「これは何ですか」.'
+      - 'Nói đồ vật là của ai bằng の, như 「わたしの本です」.'
     status: draft
     lessons:
       - key: ja.n5.u02.l01
@@ -58,6 +61,9 @@ units:
     position: 4
     title: Nơi chốn
     description: Hỏi và chỉ đường trong trường, trong thành phố — ここ・そこ・あそこ・どこ, も.
+    canDo:
+      - 'Hỏi một nơi ở đâu bằng 「〜はどこですか」.'
+      - 'Chỉ chỗ bằng ここ, そこ, あそこ.'
     status: draft
     lessons:
       - key: ja.n5.u03.l01

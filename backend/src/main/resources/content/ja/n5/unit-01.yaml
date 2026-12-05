@@ -5,6 +5,9 @@ units:
     position: 2
     title: Chào hỏi
     description: Chào hỏi hằng ngày và tự giới thiệu bản thân.
+    canDo:
+      - 'Chào hỏi theo thời điểm trong ngày, cảm ơn và xin lỗi.'
+      - 'Tự giới thiệu tên, quốc tịch và nghề nghiệp bằng 「わたしは〜です」.'
     status: draft
     lessons:
       - key: ja.n5.u01.l01
