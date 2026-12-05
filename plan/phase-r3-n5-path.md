@@ -5,7 +5,8 @@
 > kiểu hỏi.
 > Xong khi: một người dùng thử học trọn Unit 1 N5 từ đầu tới cuối (giới thiệu → luyện → lưu bài → ôn được các từ
 > vừa học).
-> Trạng thái: **đã chốt, sẵn sàng làm** (2026-12-05). Quyết định D24–D28 trong decision log.
+> Trạng thái: **code đã merge** (PR #62, #63, #64 — 2026-12-05; CI xanh, gồm integration test R3). Còn mở: người
+> duyệt nội dung, SVG nét Kana, chạy thật với backend. Quyết định D24–D28 trong decision log.
 
 ## Hiện trạng (sau R2)
 
@@ -70,41 +71,43 @@ Từ `dev`, mỗi branch một PR, merge theo thứ tự:
 ## Checklist
 
 ### A. Nội dung
-- [ ] `content/ja/n5/unit-00.yaml`: 3 bài っ, trường âm, Katakana mở rộng; `ContentBundleTest` xanh
-- [ ] Đổi `position` u01–u03 → 2–4 (key giữ nguyên)
-- [ ] `content-reviewer` cho unit-00
+- [x] `content/ja/n5/unit-00.yaml`: 3 bài っ, trường âm, Katakana mở rộng; `ContentBundleTest` xanh
+- [x] Đổi `position` u01–u03 → 2–4 (key giữ nguyên)
+- [x] `content-reviewer` cho unit-00
 - [ ] (Người làm) duyệt N5 Unit 0–1 sang `reviewed` (kèm Kana, Waller — R1/R2 còn mở)
 
 ### B. Schema
-- [ ] `V37__widen_question_type_review_log.sql`
+- [x] `V37__widen_question_type_review_log.sql`
 
 ### C. curriculum + srs
-- [ ] `LessonContentResponse` đủ 5 loại mục; DTO mục; repository đọc theo id/cấp
-- [ ] `QuestionPicker.forWord`, `forHanCharacter` + test (mọi trạng thái, xen kẽ theo id, từ không có chữ Hán)
-- [ ] Đáp án nhiễu cho nghĩa/cách đọc: không trùng đáp án, cùng cấp + test
-- [ ] `SrsService`: tạo thẻ từ/chữ Hán, `due` 3 loại thẻ + unit test
+- [x] `LessonContentResponse` đủ 5 loại mục; DTO mục; repository đọc theo id/cấp
+- [x] `QuestionPicker.forWord`, `forHanCharacter` + test (mọi trạng thái, xen kẽ theo id, từ không có chữ Hán)
+- [x] Đáp án nhiễu cho nghĩa/cách đọc: không trùng đáp án, cùng cấp + test
+- [x] `SrsService`: tạo thẻ từ/chữ Hán, `due` 3 loại thẻ + unit test
 
 ### D. learning + API
-- [ ] Hoàn thành bài/test-out tạo thẻ cho cả từ và chữ Hán + unit test
-- [ ] `POST /api/v1/reviews/words/{wordId}` (404 từ không tồn tại, gọi lại không tạo thẻ thứ hai)
-- [ ] Integration test: chơi bài N5 Unit 1 bài 1 → thẻ từ đến hạn với kiểu `WORD_TO_MEANING`; 401; 404
+- [x] Hoàn thành bài/test-out tạo thẻ cho cả từ và chữ Hán + unit test
+- [x] `POST /api/v1/reviews/words/{wordId}` (404 từ không tồn tại, gọi lại không tạo thẻ thứ hai)
+- [x] Integration test: chơi bài N5 Unit 1 bài 1 → thẻ từ đến hạn với kiểu `WORD_TO_MEANING`; 401; 404 — chạy bằng bài
+      `ja.n5.u00.l01` (bài N5 đầu tiên sau khi thêm unit 0)
 
 ### E. Frontend
-- [ ] `types/domain.ts`, `api/learning.ts`, `api/reviews.ts`, hooks; mock cho bài N5 và thẻ từ
-- [ ] `lib/romajiToKana.ts` + test
-- [ ] `RubyText`, `TypingAnswer`, thẻ giới thiệu 4 loại mục; `LessonPlayer` chung
-- [ ] `CoursePage`, trang danh sách khoá ("Lộ trình"), `LessonPage` ở `/lessons/:key` (+ chuyển hướng route cũ)
-- [ ] `/review` hỏi 6 kiểu mới; từ điển "Thêm vào ôn tập"
-- [ ] Test: gõ romaji ra kana và chấm đúng, bài N5 đi qua đủ 4 loại mục, ôn thẻ từ gửi đúng dữ liệu
+- [x] `types/domain.ts`, `api/learning.ts`, `api/reviews.ts`, hooks; mock cho bài N5 và thẻ từ
+- [x] `lib/romajiToKana.ts` + test
+- [x] `RubyText`, `TypingAnswer`, thẻ giới thiệu 4 loại mục; `LessonPlayer` chung
+- [x] `CoursePage`, trang danh sách khoá ("Lộ trình"), `LessonPage` ở `/lessons/:key` (+ chuyển hướng route cũ)
+- [x] `/review` hỏi 6 kiểu mới; từ điển "Thêm vào ôn tập"
+- [x] Test: gõ romaji ra kana và chấm đúng, bài N5 đi qua đủ 4 loại mục, ôn thẻ từ gửi đúng dữ liệu — đủ loại mục kiểm
+      ở `lessonQuiz.test.ts`; `LessonPlayer.test.tsx` chơi trọn một bài từ vựng
 
 ### F. Việc R2 còn mở
 - [ ] Vendor SVG nét chữ Kana (cần đồng ý tải ~180 file từ CDN AnimCJK)
 - [ ] Chạy thật với backend: người dùng mới học hết Hiragana, ôn được (cần Docker cho Postgres local)
 
 ### G. Cổng kiểm tra và đóng phase
-- [ ] `./mvnw verify` (CI) + `npm run format:check && npm run lint && npm run build && npm run test`
+- [x] `./mvnw verify` (CI) + `npm run format:check && npm run lint && npm run build && npm run test`
 - [ ] Chạy thật: học trọn N5 Unit 1, ôn được từ vừa học
-- [ ] Cập nhật decision log nếu D24–D28 đổi trong lúc làm
+- [x] Cập nhật decision log nếu D24–D28 đổi trong lúc làm
 
 ## Rủi ro
 
