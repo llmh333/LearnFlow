@@ -22,6 +22,22 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      # cache: maven above only covers ~/.m2/repository. The Maven distribution that mvnw downloads
+      # lives in ~/.m2/wrapper; without this, every run fetches it from repo.maven.apache.org and a
+      # network blip fails the job before any test runs.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
+      # On a cache miss, retry the wrapper download a few times before giving up.
+      - name: Download Maven via wrapper
+        run: |
+          for attempt in 1 2 3; do
+            ./mvnw -B -q --version && exit 0
+            echo "Maven download failed (attempt $attempt), retrying in 15s"
+            sleep 15
+          done
+          exit 1
       - run: ./mvnw -B verify
 
   frontend:
