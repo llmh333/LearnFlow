@@ -3,7 +3,7 @@
 units:
   - key: ja.n5.u02
     course: ja.course.n5
-    position: 2
+    position: 3
     title: Đồ vật quanh ta
     description: Hỏi và nói đồ vật là gì, của ai — これ・それ・あれ, この・その・あの, の.
     status: draft
@@ -55,7 +55,7 @@ units:
           - ja.sentence.tatoeba-8389362
   - key: ja.n5.u03
     course: ja.course.n5
-    position: 3
+    position: 4
     title: Nơi chốn
     description: Hỏi và chỉ đường trong trường, trong thành phố — ここ・そこ・あそこ・どこ, も.
     status: draft
