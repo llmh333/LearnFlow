@@ -41,6 +41,7 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D20 | Cột của `srs_card` (2026-12-05) | Tạo ở R2 với 4 cột FK exclusive arc: `kana_id`, `word_id`, `han_character_id`, `grammar_point_id`. `user_word_id` thêm ở R3 cùng bảng `user_word` | Tránh sửa CHECK `num_nonnulls` nhiều lần; `user_word` chưa có nên chưa tạo FK được. |
 | D21 | Luyện viết ở R2 (2026-12-05) | Xem animation thứ tự nét → viết trên giấy → **tự đánh giá** 4 mức. Không có canvas, không chấm nét tự động | Đủ cho mục tiêu "đọc được Kana"; chấm nét vẽ là việc lớn, để sau R7. |
 | D22 | Câu trả lời → điểm SM-2 (2026-12-05) | Trắc nghiệm: sai → `AGAIN`, đúng nhưng > 8 s → `HARD`, đúng → `GOOD`; **không tự cho `EASY`**. Câu tự đánh giá: người dùng chọn 4 mức | Trắc nghiệm 4 lựa chọn có 25% đoán trúng; `EASY` tự động đẩy khoảng ôn quá xa. Ngưỡng là hằng số trong `srs/engine`, chỉnh khi có dữ liệu `response_ms`. |
+| D23 | Phạm vi khoá Kana (2026-12-05) | Khoá Kana gồm bảng chữ cơ bản, âm đục/bán đục, âm ghép (208 chữ, 40 bài). っ nhỏ, trường âm ー và Katakana mở rộng (ティ, ファ, ヴ…) dạy ở unit đầu khoá N5 trong **R3** | Ba thứ này chỉ có nghĩa khi gặp trong từ thật; content-reviewer lưu ý thiếu chúng thì khó đọc từ N5. |
 
 ## 3. Nguồn nội dung tiếng Nhật
 

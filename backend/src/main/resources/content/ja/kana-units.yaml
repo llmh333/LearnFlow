@@ -88,7 +88,7 @@ units:
           - ja.kana.hira.re
           - ja.kana.hira.ro
       - key: ja.kana.u01.l10
-        title: Hàng わ を ん
+        title: Hàng わ を và chữ ん
         status: draft
         items:
           - ja.kana.hira.wa
@@ -97,8 +97,8 @@ units:
   - key: ja.kana.u02
     course: ja.course.kana
     position: 2
-    title: Hiragana biến âm
-    description: Âm đục (゛) và bán đục (゜) của Hiragana.
+    title: Hiragana âm đục và bán đục
+    description: Âm đục (dấu ゛) và âm bán đục (dấu ゜) của Hiragana.
     status: draft
     lessons:
       - key: ja.kana.u02.l01
@@ -150,11 +150,11 @@ units:
     course: ja.course.kana
     position: 3
     title: Hiragana âm ghép
-    description: Âm ghép với や・ゆ・よ nhỏ của Hiragana.
+    description: Âm ghép với ゃ・ゅ・ょ nhỏ của Hiragana.
     status: draft
     lessons:
       - key: ja.kana.u03.l01
-        title: Âm ghép きゃ・しゃ・ちゃ
+        title: Hàng きゃ・しゃ・ちゃ
         status: draft
         items:
           - ja.kana.hira.kya
@@ -167,7 +167,7 @@ units:
           - ja.kana.hira.chu
           - ja.kana.hira.cho
       - key: ja.kana.u03.l02
-        title: Âm ghép にゃ・ひゃ・みゃ・りゃ
+        title: Hàng にゃ・ひゃ
         status: draft
         items:
           - ja.kana.hira.nya
@@ -176,14 +176,18 @@ units:
           - ja.kana.hira.hya
           - ja.kana.hira.hyu
           - ja.kana.hira.hyo
+      - key: ja.kana.u03.l03
+        title: Hàng みゃ・りゃ
+        status: draft
+        items:
           - ja.kana.hira.mya
           - ja.kana.hira.myu
           - ja.kana.hira.myo
           - ja.kana.hira.rya
           - ja.kana.hira.ryu
           - ja.kana.hira.ryo
-      - key: ja.kana.u03.l03
-        title: Âm ghép ぎゃ・じゃ
+      - key: ja.kana.u03.l04
+        title: Hàng ぎゃ・じゃ
         status: draft
         items:
           - ja.kana.hira.gya
@@ -192,8 +196,8 @@ units:
           - ja.kana.hira.ja
           - ja.kana.hira.ju
           - ja.kana.hira.jo
-      - key: ja.kana.u03.l04
-        title: Âm ghép びゃ・ぴゃ
+      - key: ja.kana.u03.l05
+        title: Hàng びゃ・ぴゃ
         status: draft
         items:
           - ja.kana.hira.bya
@@ -289,7 +293,7 @@ units:
           - ja.kana.kata.re
           - ja.kana.kata.ro
       - key: ja.kana.u04.l10
-        title: Hàng ワ ヲ ン
+        title: Hàng ワ ヲ và chữ ン
         status: draft
         items:
           - ja.kana.kata.wa
@@ -298,8 +302,8 @@ units:
   - key: ja.kana.u05
     course: ja.course.kana
     position: 5
-    title: Katakana biến âm
-    description: Âm đục (゛) và bán đục (゜) của Katakana.
+    title: Katakana âm đục và bán đục
+    description: Âm đục (dấu ゛) và âm bán đục (dấu ゜) của Katakana.
     status: draft
     lessons:
       - key: ja.kana.u05.l01
@@ -351,11 +355,11 @@ units:
     course: ja.course.kana
     position: 6
     title: Katakana âm ghép
-    description: Âm ghép với や・ゆ・よ nhỏ của Katakana.
+    description: Âm ghép với ャ・ュ・ョ nhỏ của Katakana.
     status: draft
     lessons:
       - key: ja.kana.u06.l01
-        title: Âm ghép キャ・シャ・チャ
+        title: Hàng キャ・シャ・チャ
         status: draft
         items:
           - ja.kana.kata.kya
@@ -368,7 +372,7 @@ units:
           - ja.kana.kata.chu
           - ja.kana.kata.cho
       - key: ja.kana.u06.l02
-        title: Âm ghép ニャ・ヒャ・ミャ・リャ
+        title: Hàng ニャ・ヒャ
         status: draft
         items:
           - ja.kana.kata.nya
@@ -377,14 +381,18 @@ units:
           - ja.kana.kata.hya
           - ja.kana.kata.hyu
           - ja.kana.kata.hyo
+      - key: ja.kana.u06.l03
+        title: Hàng ミャ・リャ
+        status: draft
+        items:
           - ja.kana.kata.mya
           - ja.kana.kata.myu
           - ja.kana.kata.myo
           - ja.kana.kata.rya
           - ja.kana.kata.ryu
           - ja.kana.kata.ryo
-      - key: ja.kana.u06.l03
-        title: Âm ghép ギャ・ジャ
+      - key: ja.kana.u06.l04
+        title: Hàng ギャ・ジャ
         status: draft
         items:
           - ja.kana.kata.gya
@@ -393,8 +401,8 @@ units:
           - ja.kana.kata.ja
           - ja.kana.kata.ju
           - ja.kana.kata.jo
-      - key: ja.kana.u06.l04
-        title: Âm ghép ビャ・ピャ
+      - key: ja.kana.u06.l05
+        title: Hàng ビャ・ピャ
         status: draft
         items:
           - ja.kana.kata.bya

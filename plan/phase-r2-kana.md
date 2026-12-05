@@ -35,8 +35,10 @@ Kana phải được người duyệt chuyển sang `reviewed` (R1 mục G) thì
 - Khoá Kana chia 6 unit: Hiragana cơ bản · Hiragana biến âm · Hiragana âm ghép · Katakana cơ bản · Katakana
   biến âm · Katakana âm ghép.
 - Mỗi bài là một hàng theo trường `row` của `kana.yaml` (あ, か, さ, …; ん đi cùng hàng わ). Âm ghép có 11
-  hàng 3 chữ, nên gộp 2–3 hàng một bài. Mỗi bảng chữ khoảng 19 bài (10 cơ bản + 5 biến âm + 4 âm ghép), tổng
-  khoảng 38 bài. `items` là key kana.
+  hàng 3 chữ, gộp 2–3 hàng một bài (tối đa 9 chữ). Mỗi bảng chữ 20 bài (10 cơ bản + 5 âm đục/bán đục + 5 âm
+  ghép), tổng 40 bài. `items` là key kana.
+- Ngoài phạm vi R2 (D23): っ nhỏ (âm ngắt), trường âm ー và Katakana mở rộng (ティ, ファ, ヴ…). Dạy ở unit đầu của
+  khoá N5 trong R3, cần thêm mục vào `kana.yaml`.
 - File `content/ja/kana-units.yaml`, `status: draft`, qua `content-reviewer`.
 
 ### Backend
