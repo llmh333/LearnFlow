@@ -53,6 +53,10 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D32 | Khoá đang học và xếp lớp (2026-12-05) | Khoá đang học = khoá đầu tiên còn bài chưa xong. Onboarding: "Chưa biết gì" → Kana; "Đọc được Kana" → bài xếp lớp 10 câu, ≥ 80% thì cả khoá Kana `TESTED_OUT`. "Đã học N5" để R7 | Dùng lại test-out; chưa có khoá sau N5. |
 | D33 | Điều hướng (2026-12-05) | Mobile: thanh dưới 4 mục Today · Path · Review · Me; desktop: sidebar cùng 4 mục; các trang khác vào từ "Me". App mở vào `/today`; bỏ số liệu giả trong layout | §6. |
 | D34 | Câu can-do (2026-12-05) | Trường `canDo` tuỳ chọn của unit trong YAML (cột `unit.can_do TEXT[]`), hiện ở trang tiến độ khi unit xong; viết cho Kana u01–u06 và N5 u00–u03 | §4.9; nội dung vẫn là YAML được duyệt. |
+| D35 | Hạ tầng prod (2026-12-05) | Giữ VPS 1 vCPU / 1 GB hiện tại, 3 container, Postgres tự host; thêm swap 2 GB, `mem_limit` từng container, tinh chỉnh Postgres cho 1 GB | Chi phí cố định nhỏ nhất. Oracle Always Free có rủi ro thu hồi máy "idle"; Hetzner Singapore đắt. Plan: `plan/2026-12-05-deploy-low-cost.md`. |
+| D36 | Nội dung nháp trên prod (2026-12-05) | Beta kín: `APP_CONTENT_INCLUDE_DRAFTS=true` qua biến môi trường, đăng ký mở cho nhóm nhỏ, nhãn "Beta" trên UI; tắt trước khi mở công khai | Prod chỉ import mục `reviewed`, chưa mục nào được duyệt → không có bài học. |
+| D37 | AI trên prod (2026-12-05) | Groq free tier làm provider mặc định, `app.ai.daily-quota` = 20; Claude giữ cho người dùng trả phí sau này | AI là chi phí biến đổi duy nhất; đổi provider không cần build lại. |
+| D38 | Dịch vụ ngoài (2026-12-05) | Brevo free (SMTP, 300/ngày), Cloudflare DNS (DNS only), sao lưu ngoài máy lên object storage free bằng `rclone`, uptime check miễn phí trên `/api/v1/health` | Gói free đủ cho beta; bản sao chỉ trên VPS thì mất cùng VPS. |
 
 ## 3. Nguồn nội dung tiếng Nhật
 
