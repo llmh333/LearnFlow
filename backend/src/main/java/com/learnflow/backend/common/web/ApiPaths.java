@@ -89,6 +89,7 @@ public final class ApiPaths {
             public static final String BASE = V1.ROOT + "/reviews";
             public static final String DUE = "/due";
             public static final String CARD = "/{cardId}";
+            public static final String WORD = "/words/{wordId}";
 
             private Reviews() {}
         }

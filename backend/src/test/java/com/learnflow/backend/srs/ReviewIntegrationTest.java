@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
 import com.learnflow.backend.common.AbstractIntegrationTest;
+import com.learnflow.backend.learning.dto.response.LessonResponse;
 import com.learnflow.backend.srs.domain.CardState;
 import com.learnflow.backend.srs.domain.QuestionType;
 import com.learnflow.backend.srs.domain.Rating;
@@ -159,5 +160,73 @@ class ReviewIntegrationTest extends AbstractIntegrationTest {
                 .expectBody()
                 .jsonPath("$.errors.rating")
                 .exists();
+    }
+
+    private String userWithFirstN5LessonDone() {
+        String token = register();
+        client().post()
+                .uri("/api/v1/learning/lessons/ja.n5.u00.l01/complete")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("score", 100))
+                .exchange()
+                .expectStatus()
+                .isOk();
+        return token;
+    }
+
+    @Test
+    void completedN5Lesson_wordCardsAreDueAsMeaningQuestions() {
+        DueCardsResponse due = due(userWithFirstN5LessonDone());
+
+        assertThat(due.totalDue()).isEqualTo(6);
+        ReviewCardResponse first = due.cards().getFirst();
+        assertThat(first.questionType()).isEqualTo(QuestionType.WORD_TO_MEANING);
+        assertThat(first.word()).isNotNull();
+        assertThat(first.kana()).isNull();
+        assertThat(first.answer()).isEqualTo(first.word().meaningsVi().getFirst());
+        assertThat(first.options()).contains(first.answer()).doesNotHaveDuplicates();
+    }
+
+    @Test
+    void addWord_createsOneCardAndRejectsUnknownWords() {
+        String token = register();
+        Long wordId =
+                client().get()
+                        .uri("/api/v1/learning/lessons/ja.n5.u00.l01")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .exchange()
+                        .expectStatus()
+                        .isOk()
+                        .expectBody(LessonResponse.class)
+                        .returnResult()
+                        .getResponseBody()
+                        .words()
+                        .getFirst()
+                        .id();
+
+        client().post()
+                .uri("/api/v1/reviews/words/" + wordId)
+                .exchange()
+                .expectStatus()
+                .isUnauthorized();
+        client().post()
+                .uri("/api/v1/reviews/words/" + wordId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectStatus()
+                .isCreated();
+        client().post()
+                .uri("/api/v1/reviews/words/" + wordId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectStatus()
+                .isOk();
+        client().post()
+                .uri("/api/v1/reviews/words/999999999")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectStatus()
+                .isNotFound();
+        assertThat(due(token).totalDue()).isEqualTo(1);
     }
 }

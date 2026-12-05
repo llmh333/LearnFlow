@@ -59,9 +59,10 @@ public class SrsCard {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
-    public static SrsCard forKana(
+    public static SrsCard create(
             Long userId,
-            Long kanaId,
+            CardTarget target,
+            Long targetId,
             CardState state,
             double intervalDays,
             double easeFactor,
@@ -69,13 +70,40 @@ public class SrsCard {
             Instant now) {
         SrsCard card = new SrsCard();
         card.userId = userId;
-        card.kanaId = kanaId;
+        switch (target) {
+            case KANA -> card.kanaId = targetId;
+            case WORD -> card.wordId = targetId;
+            case HAN_CHARACTER -> card.hanCharacterId = targetId;
+        }
         card.state = state;
         card.intervalDays = intervalDays;
         card.easeFactor = easeFactor;
         card.dueAt = dueAt;
         card.createdAt = now;
         return card;
+    }
+
+    /** The content kind this card asks about; null for kinds R3 cannot ask yet (grammar). */
+    public CardTarget target() {
+        if (kanaId != null) {
+            return CardTarget.KANA;
+        }
+        if (wordId != null) {
+            return CardTarget.WORD;
+        }
+        return hanCharacterId != null ? CardTarget.HAN_CHARACTER : null;
+    }
+
+    public Long targetId() {
+        CardTarget target = target();
+        if (target == null) {
+            return null;
+        }
+        return switch (target) {
+            case KANA -> kanaId;
+            case WORD -> wordId;
+            case HAN_CHARACTER -> hanCharacterId;
+        };
     }
 
     public void reschedule(CardState state, double intervalDays, double easeFactor, Instant dueAt) {

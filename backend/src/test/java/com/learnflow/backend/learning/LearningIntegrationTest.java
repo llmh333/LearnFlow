@@ -231,4 +231,26 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                 .jsonPath("$.errors.script")
                 .exists();
     }
+
+    @Test
+    void n5Lesson_listsItsWordsInLessonOrder() {
+        String token = register();
+
+        LessonResponse lesson =
+                client().get()
+                        .uri("/api/v1/learning/lessons/ja.n5.u00.l01")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .exchange()
+                        .expectStatus()
+                        .isOk()
+                        .expectBody(LessonResponse.class)
+                        .returnResult()
+                        .getResponseBody();
+
+        assertThat(lesson.kana()).isEmpty();
+        assertThat(lesson.words())
+                .extracting(w -> w.reading())
+                .containsExactly("きって", "きっぷ", "がっこう", "いっしょ", "ちょっと", "もっと");
+        assertThat(lesson.words().getFirst().meaningsVi()).isNotEmpty();
+    }
 }

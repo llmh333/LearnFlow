@@ -3,11 +3,14 @@ package com.learnflow.backend.curriculum;
 import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.domain.KanaScript;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
+import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
 import com.learnflow.backend.curriculum.dto.response.SourceResponse;
+import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import java.util.Collection;
 import java.util.List;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,12 +23,24 @@ public class CurriculumService {
     private final ContentSourceRepository sourceRepository;
     private final LessonRepository lessonRepository;
     private final KanaRepository kanaRepository;
+    private final WordRepository wordRepository;
+    private final HanCharacterRepository hanCharacterRepository;
+    private final boolean includeDrafts;
+
+    /** How many items a distractor pool holds. */
+    static final int POOL_SIZE = 200;
 
     public CurriculumService(
             CourseRepository courseRepository,
             ContentSourceRepository sourceRepository,
             LessonRepository lessonRepository,
-            KanaRepository kanaRepository) {
+            KanaRepository kanaRepository,
+            WordRepository wordRepository,
+            HanCharacterRepository hanCharacterRepository,
+            ContentProperties contentProperties) {
+        this.wordRepository = wordRepository;
+        this.hanCharacterRepository = hanCharacterRepository;
+        this.includeDrafts = contentProperties.includeDrafts();
         this.courseRepository = courseRepository;
         this.sourceRepository = sourceRepository;
         this.lessonRepository = lessonRepository;
@@ -72,5 +87,35 @@ public class CurriculumService {
 
     public List<KanaResponse> getKana(Collection<Long> ids) {
         return kanaRepository.findAllById(ids).stream().map(KanaResponse::from).toList();
+    }
+
+    public List<WordItemResponse> getWords(Collection<Long> ids) {
+        return wordRepository.findAllById(ids).stream().map(WordItemResponse::from).toList();
+    }
+
+    public List<HanCharacterItemResponse> getHanCharacters(Collection<Long> ids) {
+        return hanCharacterRepository.findAllById(ids).stream()
+                .map(HanCharacterItemResponse::from)
+                .toList();
+    }
+
+    /**
+     * Words of one language and level (null = any) to draw multiple-choice distractors from; drafts
+     * only where drafts are imported.
+     */
+    public List<WordItemResponse> wordPool(String language, String level) {
+        PageRequest page = PageRequest.of(0, POOL_SIZE);
+        return (level == null
+                        ? wordRepository.findPoolAnyLevel(language, includeDrafts, page)
+                        : wordRepository.findPool(language, level, includeDrafts, page))
+                .stream().map(WordItemResponse::from).toList();
+    }
+
+    public List<HanCharacterItemResponse> hanCharacterPool(String language, String level) {
+        PageRequest page = PageRequest.of(0, POOL_SIZE);
+        return (level == null
+                        ? hanCharacterRepository.findPoolAnyLevel(language, includeDrafts, page)
+                        : hanCharacterRepository.findPool(language, level, includeDrafts, page))
+                .stream().map(HanCharacterItemResponse::from).toList();
     }
 }
