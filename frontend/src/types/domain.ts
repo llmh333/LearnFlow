@@ -185,7 +185,54 @@ export interface CourseProgress {
   units: UnitProgress[]
 }
 
-/** GET /api/v1/learning/lessons/{lessonKey} */
+/** A word as taught in a lesson or asked in a review; `written` is null for kana-only words. */
+export interface WordItem {
+  id: number
+  key: string
+  language: string
+  written: string | null
+  reading: string
+  meaningsVi: string[]
+  partOfSpeech: string[]
+  level: string | null
+  note: string | null
+}
+
+/** A kanji with its Hán Việt reading and on/kun readings in order. */
+export interface HanCharacterItem {
+  id: number
+  key: string
+  language: string
+  character: string
+  meaningsVi: string[]
+  hanViet: string[]
+  onReadings: string[]
+  kunReadings: string[]
+  strokeCount: number | null
+  level: string | null
+}
+
+/** An example sentence; show `sourceAuthor` when present (Tatoeba, CC BY). */
+export interface SentenceItem {
+  id: number
+  key: string
+  text: string
+  reading: string | null
+  translationVi: string
+  sourceAuthor: string | null
+}
+
+export interface GrammarItem {
+  id: number
+  key: string
+  pattern: string
+  meaningVi: string | null
+  explanationVi: string
+  level: string | null
+  examples: SentenceItem[]
+}
+
+/** GET /api/v1/learning/lessons/{lessonKey}: items grouped by type, in lesson order. */
 export interface LessonDetail {
   key: string
   title: string
@@ -193,6 +240,10 @@ export interface LessonDetail {
   courseKey: string
   state: LessonState
   kana: Kana[]
+  words: WordItem[]
+  characters: HanCharacterItem[]
+  grammar: GrammarItem[]
+  sentences: SentenceItem[]
 }
 
 /** POST /api/v1/learning/lessons/{lessonKey}/complete */
@@ -211,6 +262,7 @@ export interface UnitTest {
   title: string
   passScore: number
   kana: Kana[]
+  words: WordItem[]
 }
 
 /** POST /api/v1/learning/courses/{courseKey}/units/{unitKey}/test-out */
@@ -228,16 +280,37 @@ export interface KanaProgress {
 }
 
 export type CardState = 'NEW' | 'LEARNING' | 'REVIEW' | 'RELEARNING'
-export type QuestionType = 'KANA_TO_ROMAJI' | 'AUDIO_TO_KANA' | 'WRITE_KANA'
+export type QuestionType =
+  | 'KANA_TO_ROMAJI'
+  | 'AUDIO_TO_KANA'
+  | 'WRITE_KANA'
+  | 'WORD_TO_MEANING'
+  | 'AUDIO_TO_MEANING'
+  | 'MEANING_TO_KANA'
+  | 'WORD_TO_READING'
+  | 'KANJI_TO_MEANING'
+  | 'KANJI_TO_READING'
 export type Rating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
 
-/** A due card ready to ask; `options` is empty for self-graded (WRITE_KANA) questions. */
+/**
+ * A due card ready to ask. Exactly one of `kana`, `word`, `character` is set. `answer` is what
+ * counts as right; `options` is empty for typed (MEANING_TO_KANA) and self-graded questions.
+ */
 export interface ReviewCard {
   cardId: number
   state: CardState
   questionType: QuestionType
-  kana: Kana
+  kana: Kana | null
+  word: WordItem | null
+  character: HanCharacterItem | null
+  answer: string
   options: string[]
+}
+
+/** POST /api/v1/reviews/words/{wordId} */
+export interface AddWordResult {
+  wordId: number
+  created: boolean
 }
 
 /** GET /api/v1/reviews/due */

@@ -10,11 +10,13 @@ import {
 } from './index'
 import type { ConversationSummaryResult } from '@/api/ai'
 import type {
+  AddWordResult,
   AuthResponse,
   CompleteLessonResult,
   CourseProgress,
   DueCards,
   KanaProgress,
+  LessonDetail,
   Profile,
   ReviewResult,
 } from '@/types/domain'
@@ -209,7 +211,8 @@ describe('Mock System', () => {
 
     const due = await handleMockRequest<DueCards>('/reviews/due?limit=20')
     expect(due.totalDue).toBe(5)
-    expect(due.cards[0].options).toContain(due.cards[0].kana.romaji)
+    expect(due.cards[0].options).toContain(due.cards[0].answer)
+    expect(due.cards[0].answer).toBe(due.cards[0].kana?.romaji)
 
     const result = await handleMockRequest<ReviewResult>(`/reviews/${due.cards[0].cardId}`, {
       method: 'POST',
@@ -222,5 +225,34 @@ describe('Mock System', () => {
     await expect(handleMockRequest('/learning/kana?script=latin')).rejects.toMatchObject({
       status: 400,
     })
+  })
+
+  it('plays an N5 word lesson and adds dictionary words to reviews', async () => {
+    const course = await handleMockRequest<CourseProgress>('/learning/courses/ja.course.n5')
+    const lesson = course.units[0].lessons[0]
+    expect(lesson.state).toBe('AVAILABLE')
+
+    const detail = await handleMockRequest<LessonDetail>(
+      `/learning/lessons/${encodeURIComponent(lesson.key)}`,
+    )
+    expect(detail.words.length).toBeGreaterThan(0)
+    expect(detail.kana).toEqual([])
+
+    await handleMockRequest(`/learning/lessons/${encodeURIComponent(lesson.key)}/complete`, {
+      method: 'POST',
+      body: JSON.stringify({ score: 90 }),
+    })
+    const due = await handleMockRequest<DueCards>('/reviews/due?limit=50')
+    const wordCard = due.cards.find((c) => c.word !== null)!
+    expect(wordCard.questionType).toBe('WORD_TO_MEANING')
+    expect(wordCard.options).toContain(wordCard.answer)
+
+    const added = await handleMockRequest<AddWordResult>(`/reviews/words/${detail.words[0].id}`, {
+      method: 'POST',
+    })
+    expect(added.created).toBe(false)
+    await expect(
+      handleMockRequest('/reviews/words/999999', { method: 'POST' }),
+    ).rejects.toMatchObject({ status: 404 })
   })
 })

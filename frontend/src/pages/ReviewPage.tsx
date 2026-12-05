@@ -1,14 +1,21 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Alert, Flex, Progress, Spin } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
 import { ChoiceQuestion } from '@/components/learning/ChoiceQuestion'
-import { KanaPrompt, ListenPrompt } from '@/components/learning/KanaPrompt'
+import {
+  KanaPrompt,
+  ListenPrompt,
+  MeaningPrompt,
+  WordPrompt,
+} from '@/components/learning/KanaPrompt'
 import { StrokePractice } from '@/components/learning/StrokePractice'
+import { TypingAnswer } from '@/components/learning/TypingAnswer'
 import { useDueCards, useSubmitReview } from '@/hooks/useReviews'
 import type { ReviewAnswer, ReviewCard } from '@/types/domain'
 
+/** Asks one due card in the way its question type says (D25). */
 function CardQuestion({
   card,
   onAnswer,
@@ -16,38 +23,61 @@ function CardQuestion({
   card: ReviewCard
   onAnswer: (answer: ReviewAnswer) => void
 }) {
+  const choice = (prompt: ReactNode, instruction: string, largeOptions = false) => (
+    <ChoiceQuestion
+      prompt={prompt}
+      instruction={instruction}
+      options={card.options}
+      answer={card.answer}
+      largeOptions={largeOptions}
+      onAnswer={(correct, responseMs) =>
+        onAnswer({ questionType: card.questionType, correct, responseMs })
+      }
+    />
+  )
+  const { kana, word, character } = card
   switch (card.questionType) {
     case 'KANA_TO_ROMAJI':
-      return (
-        <ChoiceQuestion
-          prompt={<KanaPrompt character={card.kana.character} />}
-          instruction="Pick the romaji"
-          options={card.options}
-          answer={card.kana.romaji}
-          onAnswer={(correct, responseMs) =>
-            onAnswer({ questionType: card.questionType, correct, responseMs })
-          }
-        />
-      )
+      return choice(<KanaPrompt character={kana!.character} />, 'Pick the romaji')
     case 'AUDIO_TO_KANA':
-      return (
-        <ChoiceQuestion
-          prompt={<ListenPrompt text={card.kana.character} />}
-          instruction="Pick the kana you hear"
-          options={card.options}
-          answer={card.kana.character}
-          largeOptions
-          onAnswer={(correct, responseMs) =>
-            onAnswer({ questionType: card.questionType, correct, responseMs })
-          }
-        />
-      )
+      return choice(<ListenPrompt text={kana!.character} />, 'Pick the kana you hear', true)
     case 'WRITE_KANA':
       return (
         <StrokePractice
-          kana={card.kana}
+          kana={kana!}
           onRate={(rating) => onAnswer({ questionType: card.questionType, rating })}
         />
+      )
+    case 'WORD_TO_MEANING':
+      return choice(
+        <WordPrompt
+          text={word!.written ?? word!.reading}
+          reading={word!.written ? word!.reading : null}
+        />,
+        'Pick the meaning',
+      )
+    case 'AUDIO_TO_MEANING':
+      return choice(<ListenPrompt text={word!.reading} />, 'Pick the meaning of what you hear')
+    case 'WORD_TO_READING':
+      return choice(<WordPrompt text={word!.written ?? word!.reading} />, 'Pick the reading', true)
+    case 'MEANING_TO_KANA':
+      return (
+        <TypingAnswer
+          prompt={<MeaningPrompt meaning={word!.meaningsVi.join(', ')} />}
+          instruction="Type the word in kana or romaji"
+          answer={card.answer}
+          onAnswer={(correct, responseMs) =>
+            onAnswer({ questionType: card.questionType, correct, responseMs })
+          }
+        />
+      )
+    case 'KANJI_TO_MEANING':
+      return choice(<KanaPrompt character={character!.character} />, 'Pick the meaning')
+    case 'KANJI_TO_READING':
+      return choice(
+        <KanaPrompt character={character!.character} />,
+        'Pick one reading of this kanji',
+        true,
       )
   }
 }
@@ -59,8 +89,8 @@ export function ReviewPage() {
   const [index, setIndex] = useState(0)
 
   const back = (
-    <Link to="/kana" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
-      <ArrowLeftOutlined /> Back to Kana
+    <Link to="/courses" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
+      <ArrowLeftOutlined /> Back to courses
     </Link>
   )
 

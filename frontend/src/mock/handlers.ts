@@ -5,6 +5,7 @@ import {
   mockCourseProgress,
   mockDueCards,
   mockKanaChart,
+  mockAddWord,
   mockLesson,
   mockReview,
   mockTestOut,
@@ -391,6 +392,10 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     }
     if (p === '/reviews/due') {
       return mockDueCards(Number(url.searchParams.get('limit') ?? 20)) as T
+    }
+    const addWordMatch = p.match(/^\/reviews\/words\/(\d+)$/)
+    if (addWordMatch && method === 'POST') {
+      return mockAddWord(Number(addWordMatch[1])) as T
     }
     const reviewMatch = p.match(/^\/reviews\/(\d+)$/)
     if (reviewMatch && method === 'POST') {

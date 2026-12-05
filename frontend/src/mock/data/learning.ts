@@ -8,11 +8,13 @@ import type {
   LessonDetail,
   LessonState,
   Mastery,
+  AddWordResult,
   ReviewAnswer,
   ReviewCard,
   ReviewResult,
   TestOutResult,
   UnitTest,
+  WordItem,
 } from '@/types/domain'
 
 /** Basic gojūon rows (romaji → hiragana, katakana), enough for Mock Mode. */
@@ -88,6 +90,7 @@ interface MockLesson {
   key: string
   title: string
   kana: Kana[]
+  words: WordItem[]
 }
 interface MockUnit {
   key: string
@@ -96,7 +99,37 @@ interface MockUnit {
   lessons: MockLesson[]
 }
 
-const COURSE_KEY = 'ja.course.kana'
+const KANA_COURSE = 'ja.course.kana'
+const N5_COURSE = 'ja.course.n5'
+
+function word(id: number, written: string | null, reading: string, meaning: string): WordItem {
+  return {
+    id,
+    key: `ja.word.mock${id}`,
+    language: 'ja',
+    written,
+    reading,
+    meaningsVi: [meaning],
+    partOfSpeech: ['noun'],
+    level: 'n5',
+    note: null,
+  }
+}
+
+const N5_WORDS: WordItem[][] = [
+  [
+    word(501, '切手', 'きって', 'tem (thư)'),
+    word(502, '切符', 'きっぷ', 'vé'),
+    word(503, '学校', 'がっこう', 'trường học'),
+    word(504, null, 'ちょっと', 'một chút'),
+  ],
+  [
+    word(511, null, 'コーヒー', 'cà phê'),
+    word(512, null, 'ノート', 'quyển vở'),
+    word(513, null, 'テーブル', 'cái bàn'),
+    word(514, null, 'パーティー', 'bữa tiệc'),
+  ],
+]
 
 const UNITS: MockUnit[] = (['HIRAGANA', 'KATAKANA'] as KanaScript[]).map((script, u) => ({
   key: `ja.kana.u0${u + 1}`,
@@ -108,25 +141,58 @@ const UNITS: MockUnit[] = (['HIRAGANA', 'KATAKANA'] as KanaScript[]).map((script
       key: `ja.kana.u0${u + 1}.l0${l + 1}`,
       title: `Hàng ${kana.map((k) => k.character).join(' ')}`,
       kana,
+      words: [],
     }
   }),
 }))
+
+const N5_UNITS: MockUnit[] = [
+  {
+    key: 'ja.n5.u00',
+    title: 'Âm ngắt, trường âm và Katakana mở rộng',
+    description: 'Đọc っ nhỏ, trường âm và Katakana mở rộng trong từ N5.',
+    lessons: N5_WORDS.map((words, l) => ({
+      key: `ja.n5.u00.l0${l + 1}`,
+      title: l === 0 ? 'Âm ngắt っ/ッ' : 'Trường âm ー',
+      kana: [],
+      words,
+    })),
+  },
+]
+
+const COURSES: Record<string, { title: string; description: string; units: MockUnit[] }> = {
+  [KANA_COURSE]: {
+    title: 'Bảng chữ Kana',
+    description: 'Hiragana và Katakana — nền tảng để đọc tiếng Nhật.',
+    units: UNITS,
+  },
+  [N5_COURSE]: {
+    title: 'Sơ cấp N5',
+    description: 'Từ vựng, ngữ pháp và hội thoại cơ bản cấp N5.',
+    units: N5_UNITS,
+  },
+}
 
 const progress = new Map<string, { state: 'COMPLETED' | 'TESTED_OUT'; score: number }>()
 
 interface MockCard {
   cardId: number
-  kana: Kana
+  kana: Kana | null
+  word: WordItem | null
   state: ReviewCard['state']
   intervalDays: number
   dueAt: number
 }
 const cards = new Map<number, MockCard>()
 
-function lessonStates(): Map<string, LessonState> {
+function courseOf(lessonKey: string): string {
+  return lessonKey.startsWith('ja.kana.') ? KANA_COURSE : N5_COURSE
+}
+
+function lessonStates(courseKey: string): Map<string, LessonState> {
   const states = new Map<string, LessonState>()
   let previousDone = true
-  for (const lesson of UNITS.flatMap((u) => u.lessons)) {
+  for (const lesson of (COURSES[courseKey]?.units ?? []).flatMap((u) => u.lessons)) {
     const stored = progress.get(lesson.key)
     const state: LessonState = stored ? stored.state : previousDone ? 'AVAILABLE' : 'LOCKED'
     states.set(lesson.key, state)
@@ -135,13 +201,13 @@ function lessonStates(): Map<string, LessonState> {
   return states
 }
 
-function nextLessonKey(): string | null {
-  for (const [key, state] of lessonStates()) if (state === 'AVAILABLE') return key
+function nextLessonKey(courseKey: string): string | null {
+  for (const [key, state] of lessonStates(courseKey)) if (state === 'AVAILABLE') return key
   return null
 }
 
 function findLesson(lessonKey: string): { unit: MockUnit; lesson: MockLesson } {
-  for (const unit of UNITS) {
+  for (const unit of COURSES[courseOf(lessonKey)].units) {
     const lesson = unit.lessons.find((l) => l.key === lessonKey)
     if (lesson) return { unit, lesson }
   }
@@ -157,13 +223,18 @@ function canTestOut(unit: MockUnit, states: Map<string, LessonState>): boolean {
   return first !== 'LOCKED' && anyLeft
 }
 
-function addCards(kana: Kana[], known: boolean): number {
+function addCards(lesson: { kana: Kana[]; words: WordItem[] }, known: boolean): number {
   let created = 0
-  for (const k of kana) {
-    if (cards.has(k.id)) continue
-    cards.set(k.id, {
-      cardId: k.id,
-      kana: k,
+  const items = [
+    ...lesson.kana.map((k) => ({ id: k.id, kana: k, word: null })),
+    ...lesson.words.map((w) => ({ id: w.id, kana: null, word: w })),
+  ]
+  for (const { id, kana, word } of items) {
+    if (cards.has(id)) continue
+    cards.set(id, {
+      cardId: id,
+      kana,
+      word,
       state: known ? 'REVIEW' : 'NEW',
       intervalDays: known ? 4 : 0,
       dueAt: known ? Date.now() + 4 * 86_400_000 : Date.now(),
@@ -174,14 +245,15 @@ function addCards(kana: Kana[], known: boolean): number {
 }
 
 export function mockCourseProgress(courseKey: string): CourseProgress {
-  if (courseKey !== COURSE_KEY) throw new ApiError(404, `Course not found: ${courseKey}`)
-  const states = lessonStates()
+  const course = COURSES[courseKey]
+  if (!course) throw new ApiError(404, `Course not found: ${courseKey}`)
+  const states = lessonStates(courseKey)
   return {
-    key: COURSE_KEY,
-    title: 'Bảng chữ Kana',
-    description: 'Hiragana và Katakana — nền tảng để đọc tiếng Nhật.',
-    nextLessonKey: nextLessonKey(),
-    units: UNITS.map((unit) => ({
+    key: courseKey,
+    title: course.title,
+    description: course.description,
+    nextLessonKey: nextLessonKey(courseKey),
+    units: course.units.map((unit) => ({
       key: unit.key,
       title: unit.title,
       description: unit.description,
@@ -189,7 +261,7 @@ export function mockCourseProgress(courseKey: string): CourseProgress {
       lessons: unit.lessons.map((l) => ({
         key: l.key,
         title: l.title,
-        itemCount: l.kana.length,
+        itemCount: l.kana.length + l.words.length,
         state: states.get(l.key) ?? 'LOCKED',
         score: progress.get(l.key)?.score ?? null,
       })),
@@ -199,22 +271,27 @@ export function mockCourseProgress(courseKey: string): CourseProgress {
 
 export function mockLesson(lessonKey: string): LessonDetail {
   const { unit, lesson } = findLesson(lessonKey)
-  const state = lessonStates().get(lessonKey) ?? 'LOCKED'
+  const courseKey = courseOf(lessonKey)
+  const state = lessonStates(courseKey).get(lessonKey) ?? 'LOCKED'
   if (state === 'LOCKED') throw new ApiError(409, `Lesson is locked: ${lessonKey}`)
   return {
     key: lesson.key,
     title: lesson.title,
     unitKey: unit.key,
-    courseKey: COURSE_KEY,
+    courseKey,
     state,
     kana: lesson.kana,
+    words: lesson.words,
+    characters: [],
+    grammar: [],
+    sentences: [],
   }
 }
 
 export function mockCompleteLesson(lessonKey: string, score: number): CompleteLessonResult {
   const { lesson } = mockLessonOrThrow(lessonKey)
   const done = progress.get(lessonKey)
-  const newCards = done ? 0 : addCards(lesson.kana, false)
+  const newCards = done ? 0 : addCards(lesson, false)
   progress.set(lessonKey, {
     state: done?.state ?? 'COMPLETED',
     score: Math.max(score, done?.score ?? 0),
@@ -224,7 +301,7 @@ export function mockCompleteLesson(lessonKey: string, score: number): CompleteLe
     state: progress.get(lessonKey)!.state,
     score: progress.get(lessonKey)!.score,
     newCards,
-    nextLessonKey: nextLessonKey(),
+    nextLessonKey: nextLessonKey(courseOf(lessonKey)),
   }
 }
 
@@ -234,10 +311,11 @@ function mockLessonOrThrow(lessonKey: string) {
 }
 
 function testableUnit(courseKey: string, unitKey: string): MockUnit {
-  if (courseKey !== COURSE_KEY) throw new ApiError(404, `Course not found: ${courseKey}`)
-  const unit = UNITS.find((u) => u.key === unitKey)
+  const course = COURSES[courseKey]
+  if (!course) throw new ApiError(404, `Course not found: ${courseKey}`)
+  const unit = course.units.find((u) => u.key === unitKey)
   if (!unit) throw new ApiError(404, `Unit not found: ${unitKey}`)
-  if (!canTestOut(unit, lessonStates())) {
+  if (!canTestOut(unit, lessonStates(courseKey))) {
     throw new ApiError(409, `Unit is locked or already done: ${unitKey}`)
   }
   return unit
@@ -251,18 +329,24 @@ export function mockUnitTest(courseKey: string, unitKey: string): UnitTest {
     title: unit.title,
     passScore: 80,
     kana: unit.lessons.flatMap((l) => l.kana),
+    words: unit.lessons.flatMap((l) => l.words),
   }
 }
 
 export function mockTestOut(courseKey: string, unitKey: string, score: number): TestOutResult {
   const unit = testableUnit(courseKey, unitKey)
   if (score < 80) {
-    return { passed: false, passScore: 80, testedOutLessonKeys: [], nextLessonKey: nextLessonKey() }
+    return {
+      passed: false,
+      passScore: 80,
+      testedOutLessonKeys: [],
+      nextLessonKey: nextLessonKey(courseKey),
+    }
   }
   const skipped: string[] = []
   for (const lesson of unit.lessons) {
     if (progress.has(lesson.key)) continue
-    addCards(lesson.kana, true)
+    addCards(lesson, true)
     progress.set(lesson.key, { state: 'TESTED_OUT', score })
     skipped.push(lesson.key)
   }
@@ -270,7 +354,7 @@ export function mockTestOut(courseKey: string, unitKey: string, score: number): 
     passed: true,
     passScore: 80,
     testedOutLessonKeys: skipped,
-    nextLessonKey: nextLessonKey(),
+    nextLessonKey: nextLessonKey(courseKey),
   }
 }
 
@@ -297,34 +381,72 @@ function optionsFor(answer: string, pool: string[]): string[] {
   return shuffle([answer, ...others])
 }
 
+function askCard(c: MockCard): ReviewCard {
+  if (c.word) {
+    const w = c.word
+    const meanings = N5_WORDS.flat().map((o) => o.meaningsVi[0])
+    if (c.state !== 'REVIEW' || c.intervalDays < 6) {
+      return {
+        cardId: c.cardId,
+        state: c.state,
+        questionType: c.state !== 'REVIEW' ? 'WORD_TO_MEANING' : 'AUDIO_TO_MEANING',
+        kana: null,
+        word: w,
+        character: null,
+        answer: w.meaningsVi[0],
+        options: optionsFor(w.meaningsVi[0], meanings),
+      }
+    }
+    return {
+      cardId: c.cardId,
+      state: c.state,
+      questionType: 'MEANING_TO_KANA',
+      kana: null,
+      word: w,
+      character: null,
+      answer: w.reading,
+      options: [],
+    }
+  }
+  const k = c.kana!
+  const pool = KANA[k.script]
+  const questionType =
+    c.state !== 'REVIEW' ? 'KANA_TO_ROMAJI' : c.intervalDays < 6 ? 'AUDIO_TO_KANA' : 'WRITE_KANA'
+  const answer = questionType === 'KANA_TO_ROMAJI' ? k.romaji : k.character
+  const options =
+    questionType === 'KANA_TO_ROMAJI'
+      ? optionsFor(
+          k.romaji,
+          pool.map((p) => p.romaji),
+        )
+      : questionType === 'AUDIO_TO_KANA'
+        ? optionsFor(
+            k.character,
+            pool.map((p) => p.character),
+          )
+        : []
+  return {
+    cardId: c.cardId,
+    state: c.state,
+    questionType,
+    kana: k,
+    word: null,
+    character: null,
+    answer,
+    options,
+  }
+}
+
 export function mockDueCards(limit: number) {
   const now = Date.now()
   const due = [...cards.values()].filter((c) => c.dueAt <= now).sort((a, b) => a.dueAt - b.dueAt)
-  return {
-    totalDue: due.length,
-    cards: due.slice(0, limit).map((c): ReviewCard => {
-      const pool = KANA[c.kana.script]
-      const questionType =
-        c.state !== 'REVIEW'
-          ? 'KANA_TO_ROMAJI'
-          : c.intervalDays < 6
-            ? 'AUDIO_TO_KANA'
-            : 'WRITE_KANA'
-      const options =
-        questionType === 'KANA_TO_ROMAJI'
-          ? optionsFor(
-              c.kana.romaji,
-              pool.map((k) => k.romaji),
-            )
-          : questionType === 'AUDIO_TO_KANA'
-            ? optionsFor(
-                c.kana.character,
-                pool.map((k) => k.character),
-              )
-            : []
-      return { cardId: c.cardId, state: c.state, questionType, kana: c.kana, options }
-    }),
-  }
+  return { totalDue: due.length, cards: due.slice(0, limit).map(askCard) }
+}
+
+export function mockAddWord(wordId: number): AddWordResult {
+  const w = N5_WORDS.flat().find((o) => o.id === wordId)
+  if (!w) throw new ApiError(404, `Word not found: ${wordId}`)
+  return { wordId, created: addCards({ kana: [], words: [w] }, false) === 1 }
 }
 
 export function mockReview(cardId: number, answer: ReviewAnswer): ReviewResult {

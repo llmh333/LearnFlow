@@ -45,7 +45,7 @@ export const MOCK_CONTENT_SOURCES: ContentSource[] = [
 export const MOCK_COURSES: Course[] = [
   {
     id: 0,
-    key: 'ja-kana',
+    key: 'ja.course.kana',
     language: 'ja',
     level: null,
     title: 'Japanese Kana (Bảng chữ cái)',
@@ -55,7 +55,7 @@ export const MOCK_COURSES: Course[] = [
   },
   {
     id: 1,
-    key: 'ja-n5',
+    key: 'ja.course.n5',
     language: 'ja',
     level: 'N5',
     title: 'Japanese N5 Foundation',
