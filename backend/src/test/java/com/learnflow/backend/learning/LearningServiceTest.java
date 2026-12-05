@@ -1,0 +1,246 @@
+package com.learnflow.backend.learning;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.learnflow.backend.account.AccountService;
+import com.learnflow.backend.account.dto.response.ProfileResponse;
+import com.learnflow.backend.common.error.ConflictException;
+import com.learnflow.backend.curriculum.CurriculumService;
+import com.learnflow.backend.curriculum.domain.ContentStatus;
+import com.learnflow.backend.curriculum.domain.KanaGroup;
+import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.curriculum.dto.response.CourseResponse;
+import com.learnflow.backend.curriculum.dto.response.CourseResponse.LessonSummaryResponse;
+import com.learnflow.backend.curriculum.dto.response.CourseResponse.UnitResponse;
+import com.learnflow.backend.curriculum.dto.response.KanaResponse;
+import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
+import com.learnflow.backend.learning.domain.LessonProgress;
+import com.learnflow.backend.learning.domain.LessonState;
+import com.learnflow.backend.learning.domain.Mastery;
+import com.learnflow.backend.learning.dto.response.CompleteLessonResponse;
+import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
+import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
+import com.learnflow.backend.learning.dto.response.TestOutResponse;
+import com.learnflow.backend.srs.SrsService;
+import com.learnflow.backend.srs.domain.CardState;
+import com.learnflow.backend.srs.dto.response.CardStatusResponse;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
+
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
+class LearningServiceTest {
+
+    private static final Instant NOW = Instant.parse("2026-01-01T10:00:00Z");
+    private static final Clock CLOCK = Clock.fixed(NOW, ZoneOffset.UTC);
+    private static final String COURSE = "ja.course.kana";
+
+    private static final KanaResponse A = kana(1L, "あ", "a");
+    private static final KanaResponse I = kana(2L, "い", "i");
+    private static final KanaResponse KA = kana(3L, "か", "ka");
+
+    @Mock private LessonProgressRepository progressRepository;
+    @Mock private CurriculumService curriculumService;
+    @Mock private SrsService srsService;
+    @Mock private AccountService accountService;
+
+    /** Progress rows the fake repository holds. */
+    private final List<LessonProgress> stored = new ArrayList<>();
+
+    private LearningService service() {
+        return new LearningService(
+                progressRepository, curriculumService, srsService, accountService, CLOCK);
+    }
+
+    private static KanaResponse kana(Long id, String character, String romaji) {
+        return new KanaResponse(
+                id,
+                "ja.kana.hira." + romaji,
+                character,
+                romaji,
+                KanaScript.HIRAGANA,
+                KanaGroup.BASIC,
+                romaji,
+                id.intValue());
+    }
+
+    private static LessonSummaryResponse lesson(Long id, String key, int position) {
+        return new LessonSummaryResponse(id, key, position, key, ContentStatus.DRAFT, 1);
+    }
+
+    @BeforeEach
+    void course() {
+        UnitResponse u1 =
+                new UnitResponse(
+                        1L,
+                        "ja.kana.u01",
+                        1,
+                        "Unit 1",
+                        null,
+                        ContentStatus.DRAFT,
+                        List.of(lesson(11L, "l11", 1), lesson(12L, "l12", 2)));
+        UnitResponse u2 =
+                new UnitResponse(
+                        2L,
+                        "ja.kana.u02",
+                        2,
+                        "Unit 2",
+                        null,
+                        ContentStatus.DRAFT,
+                        List.of(lesson(21L, "l21", 1)));
+        when(curriculumService.getCourse(COURSE))
+                .thenReturn(
+                        new CourseResponse(
+                                100L,
+                                COURSE,
+                                "ja",
+                                null,
+                                "Kana",
+                                null,
+                                ContentStatus.DRAFT,
+                                List.of(u1, u2)));
+        when(curriculumService.getLessonContent("l11"))
+                .thenReturn(
+                        new LessonContentResponse(
+                                11L, "l11", "l11", "ja.kana.u01", COURSE, List.of(A, I)));
+        when(curriculumService.getLessonContent("l12"))
+                .thenReturn(
+                        new LessonContentResponse(
+                                12L, "l12", "l12", "ja.kana.u01", COURSE, List.of(KA)));
+        when(curriculumService.getLessonContent("l21"))
+                .thenReturn(
+                        new LessonContentResponse(
+                                21L, "l21", "l21", "ja.kana.u02", COURSE, List.of()));
+        when(progressRepository.findByUserIdAndLessonIdIn(eq(1L), anyList()))
+                .thenAnswer(inv -> List.copyOf(stored));
+        when(progressRepository.findByUserIdAndLessonId(eq(1L), any()))
+                .thenAnswer(inv ->
+                        stored.stream()
+                                .filter(p -> p.getLessonId().equals(inv.getArgument(1)))
+                                .findFirst());
+        when(progressRepository.save(any()))
+                .thenAnswer(inv -> {
+                    LessonProgress p = inv.getArgument(0);
+                    if (!stored.contains(p)) {
+                        stored.add(p);
+                    }
+                    return p;
+                });
+        when(accountService.getProfile(1L))
+                .thenReturn(new ProfileResponse("Asia/Ho_Chi_Minh", null, 10, 10, null));
+    }
+
+    @Test
+    void newUser_seesOnlyTheFirstLessonOpen() {
+        CourseProgressResponse progress = service().getCourseProgress(1L, COURSE);
+
+        assertThat(progress.nextLessonKey()).isEqualTo("l11");
+        assertThat(progress.units().getFirst().lessons())
+                .extracting(CourseProgressResponse.LessonProgressResponse::state)
+                .containsExactly(LessonState.AVAILABLE, LessonState.LOCKED);
+        assertThat(progress.units().get(0).canTestOut()).isTrue();
+        assertThat(progress.units().get(1).canTestOut()).isFalse();
+    }
+
+    @Test
+    void lockedLesson_cannotBeOpenedOrCompleted() {
+        assertThatThrownBy(() -> service().getLesson(1L, "l12"))
+                .isInstanceOf(ConflictException.class);
+        assertThatThrownBy(() -> service().completeLesson(1L, "l12", 90))
+                .isInstanceOf(ConflictException.class);
+        verify(srsService, never()).createKanaCards(any(), anyList(), anyBoolean());
+    }
+
+    @Test
+    void completeLesson_createsCardsAndOpensTheNextLesson() {
+        when(srsService.createKanaCards(1L, List.of(1L, 2L), false)).thenReturn(2);
+
+        CompleteLessonResponse result = service().completeLesson(1L, "l11", 90);
+
+        assertThat(result.state()).isEqualTo(LessonState.COMPLETED);
+        assertThat(result.newCards()).isEqualTo(2);
+        assertThat(result.nextLessonKey()).isEqualTo("l12");
+        assertThat(service().getLesson(1L, "l12").state()).isEqualTo(LessonState.AVAILABLE);
+    }
+
+    @Test
+    void completeLesson_atDailyNewItemLimit_is409() {
+        when(srsService.newCardsToday(1L)).thenReturn(10L);
+
+        assertThatThrownBy(() -> service().completeLesson(1L, "l11", 90))
+                .isInstanceOf(ConflictException.class)
+                .hasMessageContaining("limit");
+        assertThat(stored).isEmpty();
+    }
+
+    @Test
+    void completeLessonAgain_keepsBestScoreWithoutNewCardsOrLimitCheck() {
+        service().completeLesson(1L, "l11", 90);
+        when(srsService.newCardsToday(1L)).thenReturn(99L);
+
+        CompleteLessonResponse again = service().completeLesson(1L, "l11", 60);
+
+        assertThat(again.score()).isEqualTo(90);
+        assertThat(again.newCards()).isZero();
+    }
+
+    @Test
+    void testOut_belowPassScore_storesNothing() {
+        TestOutResponse result = service().testOutUnit(1L, COURSE, "ja.kana.u01", 79);
+
+        assertThat(result.passed()).isFalse();
+        assertThat(stored).isEmpty();
+        verify(srsService, never()).createKanaCards(any(), anyList(), anyBoolean());
+    }
+
+    @Test
+    void testOut_passed_skipsTheUnitWithKnownCardsAndOpensTheNextUnit() {
+        TestOutResponse result = service().testOutUnit(1L, COURSE, "ja.kana.u01", 85);
+
+        assertThat(result.passed()).isTrue();
+        assertThat(result.testedOutLessonKeys()).containsExactly("l11", "l12");
+        assertThat(result.nextLessonKey()).isEqualTo("l21");
+        verify(srsService).createKanaCards(1L, List.of(1L, 2L), true);
+        verify(srsService).createKanaCards(1L, List.of(3L), true);
+    }
+
+    @Test
+    void testOut_lockedUnit_is409() {
+        assertThatThrownBy(() -> service().testOutUnit(1L, COURSE, "ja.kana.u02", 100))
+                .isInstanceOf(ConflictException.class);
+    }
+
+    @Test
+    void kanaChart_mapsCardsToMastery() {
+        when(curriculumService.listKana(KanaScript.HIRAGANA)).thenReturn(List.of(A, I, KA));
+        when(srsService.kanaCardStatuses(1L, List.of(1L, 2L, 3L)))
+                .thenReturn(
+                        List.of(
+                                new CardStatusResponse(1L, CardState.LEARNING, 0, NOW),
+                                new CardStatusResponse(2L, CardState.REVIEW, 30, NOW)));
+
+        List<KanaProgressResponse> chart = service().kanaChart(1L, KanaScript.HIRAGANA);
+
+        assertThat(chart)
+                .extracting(KanaProgressResponse::mastery)
+                .containsExactly(Mastery.LEARNING, Mastery.MASTERED, Mastery.NOT_STARTED);
+    }
+}
