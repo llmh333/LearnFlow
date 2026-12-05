@@ -79,7 +79,7 @@ export function LessonPage() {
             {
               onSuccess: (result) => {
                 if (result.newCards > 0) {
-                  message.success(`${result.newCards} new kana added to your reviews`)
+                  message.success(`${result.newCards} new items added to your reviews`)
                 }
                 navigate(coursePath(courseKey))
               },
