@@ -159,7 +159,7 @@ units:
     description: Âm ghép với ゃ・ゅ・ょ nhỏ của Hiragana.
     canDo:
       - 'Đọc được âm ghép Hiragana như きゃ, しゅ, ちょ.'
-      - 'Đọc được những từ có âm ghép như じゅぎょう, びょういん.'
+      - 'Đọc được những từ có âm ghép như おちゃ, じしょ.'
     status: draft
     lessons:
       - key: ja.kana.u03.l01
@@ -222,7 +222,7 @@ units:
     description: 46 chữ Katakana cơ bản, học theo từng hàng.
     canDo:
       - 'Đọc và viết được 46 chữ Katakana cơ bản.'
-      - 'Đọc được tên nước, tên người viết bằng Katakana, như ベトナム.'
+      - 'Đọc được tên nước viết bằng Katakana cơ bản, như タイ, ロシア.'
     status: draft
     lessons:
       - key: ja.kana.u04.l01
@@ -373,7 +373,7 @@ units:
     description: Âm ghép với ャ・ュ・ョ nhỏ của Katakana.
     canDo:
       - 'Đọc được âm ghép Katakana như キャ, シュ, チョ.'
-      - 'Đọc được từ mượn có âm ghép như ニュース, ジュース.'
+      - 'Đọc được từ mượn có âm ghép như シャツ, ジャム.'
     status: draft
     lessons:
       - key: ja.kana.u06.l01
