@@ -1,5 +1,15 @@
 import { MOCK_CONTENT_SOURCES, MOCK_COURSES } from './data/curriculum'
 import { MOCK_LANGUAGES } from './data/languages'
+import {
+  mockCompleteLesson,
+  mockCourseProgress,
+  mockDueCards,
+  mockKanaChart,
+  mockLesson,
+  mockReview,
+  mockTestOut,
+  mockUnitTest,
+} from './data/learning'
 import { MOCK_WORDS, MOCK_LEVEL_COUNTS, toWordSummary } from './data/dictionary'
 import {
   MOCK_CONVERSATION_SUMMARY,
@@ -22,7 +32,7 @@ import {
 import { MOCK_AUTH_RESPONSE } from './data/auth'
 import { ApiError } from '@/api/client'
 import type { ConversationSummaryResult } from '@/api/ai'
-import type { AuthResponse, ProfileUpdate } from '@/types/domain'
+import type { AuthResponse, ProfileUpdate, ReviewAnswer } from '@/types/domain'
 
 function delay(ms = 180): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -353,6 +363,39 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
       totalElements,
       totalPages,
     } as T
+  }
+
+  // 7. Learning (Kana course) and reviews
+  {
+    const url = new URL(path, 'http://localhost')
+    const p = url.pathname
+    const parts = p.split('/').map(decodeURIComponent)
+    const score = Number(body.score ?? 0)
+    if (p.startsWith('/learning/courses/') && parts.length === 4 && method === 'GET') {
+      return mockCourseProgress(parts[3]) as T
+    }
+    if (p.startsWith('/learning/courses/') && parts[4] === 'units' && parts[6] === 'test') {
+      return mockUnitTest(parts[3], parts[5]) as T
+    }
+    if (p.startsWith('/learning/courses/') && parts[4] === 'units' && parts[6] === 'test-out') {
+      return mockTestOut(parts[3], parts[5], score) as T
+    }
+    if (p.startsWith('/learning/lessons/') && parts[4] === 'complete' && method === 'POST') {
+      return mockCompleteLesson(parts[3], score) as T
+    }
+    if (p.startsWith('/learning/lessons/') && method === 'GET') {
+      return mockLesson(parts[3]) as T
+    }
+    if (p === '/learning/kana') {
+      return mockKanaChart(url.searchParams.get('script')) as T
+    }
+    if (p === '/reviews/due') {
+      return mockDueCards(Number(url.searchParams.get('limit') ?? 20)) as T
+    }
+    const reviewMatch = p.match(/^\/reviews\/(\d+)$/)
+    if (reviewMatch && method === 'POST') {
+      return mockReview(Number(reviewMatch[1]), body as unknown as ReviewAnswer) as T
+    }
   }
 
   // Fallback for unknown paths

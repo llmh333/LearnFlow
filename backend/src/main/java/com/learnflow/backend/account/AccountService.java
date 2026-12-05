@@ -76,6 +76,13 @@ public class AccountService {
         return LocalDate.now(clock.withZone(ZoneId.of(find(userId).getTimezone())));
     }
 
+    /** Midnight of the learner's today, as an instant: the lower bound for "created today". */
+    @Transactional(readOnly = true)
+    public Instant startOfToday(Long userId) {
+        ZoneId zone = ZoneId.of(find(userId).getTimezone());
+        return LocalDate.now(clock.withZone(zone)).atStartOfDay(zone).toInstant();
+    }
+
     private UserProfile find(Long userId) {
         return profileRepository
                 .findById(userId)

@@ -52,6 +52,13 @@ class AccountServiceTest {
     }
 
     @Test
+    void startOfToday_isLocalMidnightAsAnInstant() {
+        givenProfile("Asia/Ho_Chi_Minh");
+
+        assertThat(service().startOfToday(1L)).isEqualTo(Instant.parse("2026-01-01T17:00:00Z"));
+    }
+
+    @Test
     void createProfile_rejectsAnOffsetInsteadOfARegion() {
         assertThatThrownBy(() -> service().createProfile(1L, "+07:00"))
                 .isInstanceOfSatisfying(

@@ -1,0 +1,290 @@
+package com.learnflow.backend.learning;
+
+import com.learnflow.backend.account.AccountService;
+import com.learnflow.backend.common.error.ConflictException;
+import com.learnflow.backend.common.error.NotFoundException;
+import com.learnflow.backend.curriculum.CurriculumService;
+import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.curriculum.dto.response.CourseResponse;
+import com.learnflow.backend.curriculum.dto.response.CourseResponse.LessonSummaryResponse;
+import com.learnflow.backend.curriculum.dto.response.CourseResponse.UnitResponse;
+import com.learnflow.backend.curriculum.dto.response.KanaResponse;
+import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
+import com.learnflow.backend.learning.domain.LessonProgress;
+import com.learnflow.backend.learning.domain.LessonState;
+import com.learnflow.backend.learning.domain.LessonStatus;
+import com.learnflow.backend.learning.dto.response.CompleteLessonResponse;
+import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
+import com.learnflow.backend.learning.dto.response.CourseProgressResponse.LessonProgressResponse;
+import com.learnflow.backend.learning.dto.response.CourseProgressResponse.UnitProgressResponse;
+import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
+import com.learnflow.backend.learning.dto.response.LessonResponse;
+import com.learnflow.backend.learning.dto.response.TestOutResponse;
+import com.learnflow.backend.learning.dto.response.UnitTestResponse;
+import com.learnflow.backend.learning.engine.LessonUnlocker;
+import com.learnflow.backend.learning.engine.MasteryRule;
+import com.learnflow.backend.srs.SrsService;
+import com.learnflow.backend.srs.dto.response.CardStatusResponse;
+import java.time.Clock;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** The user's way through a course: lesson states, completing lessons, tests and the kana chart. */
+@Service
+@Transactional
+public class LearningService {
+
+    /** Minimum placement-test score to skip a unit. */
+    public static final int TEST_OUT_PASS_SCORE = 80;
+
+    private final LessonProgressRepository progressRepository;
+    private final CurriculumService curriculumService;
+    private final SrsService srsService;
+    private final AccountService accountService;
+    private final Clock clock;
+
+    public LearningService(
+            LessonProgressRepository progressRepository,
+            CurriculumService curriculumService,
+            SrsService srsService,
+            AccountService accountService,
+            Clock clock) {
+        this.progressRepository = progressRepository;
+        this.curriculumService = curriculumService;
+        this.srsService = srsService;
+        this.accountService = accountService;
+        this.clock = clock;
+    }
+
+    @Transactional(readOnly = true)
+    public CourseProgressResponse getCourseProgress(Long userId, String courseKey) {
+        return toProgress(load(userId, curriculumService.getCourse(courseKey)));
+    }
+
+    /** An open lesson; 409 while it is locked. */
+    @Transactional(readOnly = true)
+    public LessonResponse getLesson(Long userId, String lessonKey) {
+        LessonContentResponse lesson = curriculumService.getLessonContent(lessonKey);
+        LessonState state = openState(userId, lesson);
+        return new LessonResponse(
+                lesson.key(),
+                lesson.title(),
+                lesson.unitKey(),
+                lesson.courseKey(),
+                state,
+                lesson.kana());
+    }
+
+    /**
+     * Marks the lesson completed and creates review cards for what it teaches. A new completion is
+     * refused (409) once the user reached their daily new-item limit; repeating a done lesson only
+     * keeps the best score.
+     */
+    public CompleteLessonResponse completeLesson(Long userId, String lessonKey, int score) {
+        LessonContentResponse lesson = curriculumService.getLessonContent(lessonKey);
+        LessonState state = openState(userId, lesson);
+        Instant now = Instant.now(clock);
+        int newCards = 0;
+        if (!state.isDone()) {
+            int limit = accountService.getProfile(userId).dailyNewItems();
+            if (srsService.newCardsToday(userId) >= limit) {
+                throw new ConflictException(
+                        "Daily new-item limit reached (" + limit + "); come back tomorrow");
+            }
+            newCards = srsService.createKanaCards(userId, kanaIds(lesson), false);
+        }
+        LessonProgress progress = findOrStart(userId, lesson.id(), now);
+        progress.complete(score, now);
+        progressRepository.save(progress);
+        CourseProgressResponse course =
+                toProgress(load(userId, curriculumService.getCourse(lesson.courseKey())));
+        return new CompleteLessonResponse(
+                lesson.key(),
+                LessonState.valueOf(progress.getStatus().name()),
+                progress.getScore(),
+                newCards,
+                course.nextLessonKey());
+    }
+
+    /** The unit's kana for its placement test; 409 unless the unit can be tested out. */
+    @Transactional(readOnly = true)
+    public UnitTestResponse getUnitTest(Long userId, String courseKey, String unitKey) {
+        Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
+        UnitResponse unit = testableUnit(loaded, unitKey);
+        List<KanaResponse> kana =
+                unit.lessons().stream()
+                        .flatMap(l -> curriculumService.getLessonContent(l.key()).kana().stream())
+                        .toList();
+        return new UnitTestResponse(courseKey, unitKey, unit.title(), TEST_OUT_PASS_SCORE, kana);
+    }
+
+    /**
+     * Skips every lesson of a unit after a passed placement test. Its items get cards that start in
+     * review, so they come back soon to confirm. Not counted against the daily new-item limit.
+     */
+    public TestOutResponse testOutUnit(Long userId, String courseKey, String unitKey, int score) {
+        Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
+        UnitResponse unit = testableUnit(loaded, unitKey);
+        if (score < TEST_OUT_PASS_SCORE) {
+            return new TestOutResponse(
+                    false, TEST_OUT_PASS_SCORE, List.of(), toProgress(loaded).nextLessonKey());
+        }
+        Instant now = Instant.now(clock);
+        List<String> skipped = new ArrayList<>();
+        for (LessonSummaryResponse summary : unit.lessons()) {
+            if (loaded.states().get(summary.id()).isDone()) {
+                continue;
+            }
+            LessonContentResponse lesson = curriculumService.getLessonContent(summary.key());
+            srsService.createKanaCards(userId, kanaIds(lesson), true);
+            LessonProgress progress = findOrStart(userId, lesson.id(), now);
+            progress.testOut(score, now);
+            progressRepository.save(progress);
+            skipped.add(lesson.key());
+        }
+        return new TestOutResponse(
+                true,
+                TEST_OUT_PASS_SCORE,
+                skipped,
+                toProgress(load(userId, loaded.course())).nextLessonKey());
+    }
+
+    /** Every kana of one script with how well the user knows it. */
+    @Transactional(readOnly = true)
+    public List<KanaProgressResponse> kanaChart(Long userId, KanaScript script) {
+        List<KanaResponse> kana = curriculumService.listKana(script);
+        Map<Long, CardStatusResponse> cards =
+                srsService
+                        .kanaCardStatuses(userId, kana.stream().map(KanaResponse::id).toList())
+                        .stream()
+                        .collect(
+                                Collectors.toMap(
+                                        CardStatusResponse::targetId, Function.identity()));
+        return kana.stream()
+                .map(k -> {
+                    CardStatusResponse card = cards.get(k.id());
+                    return new KanaProgressResponse(
+                            k,
+                            card == null
+                                    ? MasteryRule.of(null, 0)
+                                    : MasteryRule.of(card.state(), card.intervalDays()));
+                })
+                .toList();
+    }
+
+    private LessonState openState(Long userId, LessonContentResponse lesson) {
+        LessonState state =
+                load(userId, curriculumService.getCourse(lesson.courseKey()))
+                        .states()
+                        .get(lesson.id());
+        if (state == LessonState.LOCKED) {
+            throw new ConflictException("Lesson is locked: " + lesson.key());
+        }
+        return state;
+    }
+
+    private LessonProgress findOrStart(Long userId, Long lessonId, Instant now) {
+        return progressRepository
+                .findByUserIdAndLessonId(userId, lessonId)
+                .orElseGet(() -> new LessonProgress(userId, lessonId, now));
+    }
+
+    private static List<Long> kanaIds(LessonContentResponse lesson) {
+        return lesson.kana().stream().map(KanaResponse::id).toList();
+    }
+
+    private record Loaded(
+            CourseResponse course,
+            Map<Long, LessonState> states,
+            Map<Long, LessonProgress> progress) {}
+
+    private Loaded load(Long userId, CourseResponse course) {
+        List<Long> lessonIds =
+                course.units().stream()
+                        .flatMap(u -> u.lessons().stream())
+                        .map(LessonSummaryResponse::id)
+                        .toList();
+        Map<Long, LessonProgress> progress =
+                progressRepository.findByUserIdAndLessonIdIn(userId, lessonIds).stream()
+                        .collect(
+                                Collectors.toMap(LessonProgress::getLessonId, Function.identity()));
+        Map<Long, LessonStatus> statuses =
+                progress.values().stream()
+                        .collect(
+                                Collectors.toMap(
+                                        LessonProgress::getLessonId, LessonProgress::getStatus));
+        return new Loaded(course, LessonUnlocker.states(lessonIds, statuses), progress);
+    }
+
+    private static UnitResponse testableUnit(Loaded loaded, String unitKey) {
+        UnitResponse unit =
+                loaded.course().units().stream()
+                        .filter(u -> u.key().equals(unitKey))
+                        .findFirst()
+                        .orElseThrow(() -> new NotFoundException("Unit not found: " + unitKey));
+        if (!canTestOut(unit, loaded.states())) {
+            throw new ConflictException("Unit is locked or already done: " + unitKey);
+        }
+        return unit;
+    }
+
+    private static boolean canTestOut(UnitResponse unit, Map<Long, LessonState> states) {
+        if (unit.lessons().isEmpty()) {
+            return false;
+        }
+        boolean firstOpen = states.get(unit.lessons().getFirst().id()) != LessonState.LOCKED;
+        boolean anyLeft = unit.lessons().stream().anyMatch(l -> !states.get(l.id()).isDone());
+        return firstOpen && anyLeft;
+    }
+
+    private static LessonProgressResponse lessonProgress(
+            LessonSummaryResponse lesson, Loaded loaded) {
+        LessonProgress progress = loaded.progress().get(lesson.id());
+        Integer score =
+                progress == null || progress.getScore() == null
+                        ? null
+                        : progress.getScore().intValue();
+        return new LessonProgressResponse(
+                lesson.key(),
+                lesson.title(),
+                lesson.itemCount(),
+                loaded.states().get(lesson.id()),
+                score);
+    }
+
+    private static CourseProgressResponse toProgress(Loaded loaded) {
+        CourseResponse course = loaded.course();
+        String next =
+                loaded.states().entrySet().stream()
+                        .filter(e -> e.getValue() == LessonState.AVAILABLE)
+                        .map(Map.Entry::getKey)
+                        .findFirst()
+                        .flatMap(id ->
+                                course.units().stream()
+                                        .flatMap(u -> u.lessons().stream())
+                                        .filter(l -> l.id().equals(id))
+                                        .map(LessonSummaryResponse::key)
+                                        .findFirst())
+                        .orElse(null);
+        List<UnitProgressResponse> units =
+                course.units().stream()
+                        .map(u ->
+                                new UnitProgressResponse(
+                                        u.key(),
+                                        u.title(),
+                                        u.description(),
+                                        canTestOut(u, loaded.states()),
+                                        u.lessons().stream()
+                                                .map(l -> lessonProgress(l, loaded))
+                                                .toList()))
+                        .toList();
+        return new CourseProgressResponse(
+                course.key(), course.title(), course.description(), next, units);
+    }
+}

@@ -9,7 +9,15 @@ import {
   MOCK_LANGUAGES,
 } from './index'
 import type { ConversationSummaryResult } from '@/api/ai'
-import type { AuthResponse, Profile } from '@/types/domain'
+import type {
+  AuthResponse,
+  CompleteLessonResult,
+  CourseProgress,
+  DueCards,
+  KanaProgress,
+  Profile,
+  ReviewResult,
+} from '@/types/domain'
 
 describe('Mock System', () => {
   beforeEach(() => {
@@ -180,6 +188,39 @@ describe('Mock System', () => {
     await expect(handleMockRequest('/dictionary/words?lang=ja&level=N6')).rejects.toMatchObject({
       status: 400,
       errors: { level: expect.any(String) },
+    })
+  })
+
+  it('plays the Kana course: lessons unlock in order, completion creates due cards', async () => {
+    const course = await handleMockRequest<CourseProgress>('/learning/courses/ja.course.kana')
+    const [first, second] = course.units[0].lessons
+    expect(first.state).toBe('AVAILABLE')
+    expect(second.state).toBe('LOCKED')
+    await expect(
+      handleMockRequest(`/learning/lessons/${encodeURIComponent(second.key)}`),
+    ).rejects.toMatchObject({ status: 409 })
+
+    const done = await handleMockRequest<CompleteLessonResult>(
+      `/learning/lessons/${encodeURIComponent(first.key)}/complete`,
+      { method: 'POST', body: JSON.stringify({ score: 80 }) },
+    )
+    expect(done.newCards).toBe(5)
+    expect(done.nextLessonKey).toBe(second.key)
+
+    const due = await handleMockRequest<DueCards>('/reviews/due?limit=20')
+    expect(due.totalDue).toBe(5)
+    expect(due.cards[0].options).toContain(due.cards[0].kana.romaji)
+
+    const result = await handleMockRequest<ReviewResult>(`/reviews/${due.cards[0].cardId}`, {
+      method: 'POST',
+      body: JSON.stringify({ questionType: 'KANA_TO_ROMAJI', correct: true }),
+    })
+    expect(result.state).toBe('REVIEW')
+
+    const chart = await handleMockRequest<KanaProgress[]>('/learning/kana?script=hiragana')
+    expect(chart[0].mastery).not.toBe('NOT_STARTED')
+    await expect(handleMockRequest('/learning/kana?script=latin')).rejects.toMatchObject({
+      status: 400,
     })
   })
 })
