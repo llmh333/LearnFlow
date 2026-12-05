@@ -4,13 +4,17 @@ import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.web.ApiPaths;
 import com.learnflow.backend.curriculum.domain.KanaScript;
 import com.learnflow.backend.learning.LearningService;
+import com.learnflow.backend.learning.ProgressService;
 import com.learnflow.backend.learning.dto.request.CompleteLessonRequest;
 import com.learnflow.backend.learning.dto.request.TestOutRequest;
 import com.learnflow.backend.learning.dto.response.CompleteLessonResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
+import com.learnflow.backend.learning.dto.response.CourseTestResponse;
 import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
 import com.learnflow.backend.learning.dto.response.LessonResponse;
+import com.learnflow.backend.learning.dto.response.ProgressResponse;
 import com.learnflow.backend.learning.dto.response.TestOutResponse;
+import com.learnflow.backend.learning.dto.response.TodayResponse;
 import com.learnflow.backend.learning.dto.response.UnitTestResponse;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -29,9 +33,36 @@ import org.springframework.web.bind.annotation.RestController;
 public class LearningController {
 
     private final LearningService learningService;
+    private final ProgressService progressService;
 
-    public LearningController(LearningService learningService) {
+    public LearningController(LearningService learningService, ProgressService progressService) {
         this.learningService = learningService;
+        this.progressService = progressService;
+    }
+
+    @GetMapping(ApiPaths.V1.Learning.TODAY)
+    public TodayResponse today(@AuthenticationPrincipal Long userId) {
+        return progressService.today(userId);
+    }
+
+    @GetMapping(ApiPaths.V1.Learning.PROGRESS)
+    public ProgressResponse progress(@AuthenticationPrincipal Long userId) {
+        return progressService.progress(userId);
+    }
+
+    @GetMapping(ApiPaths.V1.Learning.COURSE_TEST)
+    public CourseTestResponse courseTest(
+            @AuthenticationPrincipal Long userId, @PathVariable String courseKey) {
+        return learningService.getCourseTest(userId, courseKey);
+    }
+
+    @PostMapping(ApiPaths.V1.Learning.COURSE_TEST_OUT)
+    public TestOutResponse testOutCourse(
+            @AuthenticationPrincipal Long userId,
+            @PathVariable String courseKey,
+            @Valid @RequestBody TestOutRequest request) {
+        return learningService.testOutCourse(
+                userId, courseKey, request.score(), request.durationSeconds());
     }
 
     @GetMapping(ApiPaths.V1.Learning.COURSE)
@@ -51,7 +82,8 @@ public class LearningController {
             @AuthenticationPrincipal Long userId,
             @PathVariable String lessonKey,
             @Valid @RequestBody CompleteLessonRequest request) {
-        return learningService.completeLesson(userId, lessonKey, request.score());
+        return learningService.completeLesson(
+                userId, lessonKey, request.score(), request.durationSeconds());
     }
 
     @GetMapping(ApiPaths.V1.Learning.UNIT_TEST)
@@ -68,7 +100,8 @@ public class LearningController {
             @PathVariable String courseKey,
             @PathVariable String unitKey,
             @Valid @RequestBody TestOutRequest request) {
-        return learningService.testOutUnit(userId, courseKey, unitKey, request.score());
+        return learningService.testOutUnit(
+                userId, courseKey, unitKey, request.score(), request.durationSeconds());
     }
 
     /** {@code ?script=hiragana|katakana}. */

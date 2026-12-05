@@ -11,7 +11,9 @@ import com.learnflow.backend.learning.dto.response.CompleteLessonResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
 import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
 import com.learnflow.backend.learning.dto.response.LessonResponse;
+import com.learnflow.backend.learning.dto.response.ProgressResponse;
 import com.learnflow.backend.learning.dto.response.TestOutResponse;
+import com.learnflow.backend.learning.dto.response.TodayResponse;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -252,5 +254,96 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                 .extracting(w -> w.reading())
                 .containsExactly("きって", "きっぷ", "がっこう", "いっしょ", "ちょっと", "もっと", "コップ", "ポケット");
         assertThat(lesson.words().getFirst().meaningsVi()).isNotEmpty();
+    }
+
+    private TodayResponse today(String token) {
+        return client().get()
+                .uri("/api/v1/learning/today")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody(TodayResponse.class)
+                .returnResult()
+                .getResponseBody();
+    }
+
+    @Test
+    void todayAndProgress_withoutToken_return401() {
+        client().get().uri("/api/v1/learning/today").exchange().expectStatus().isUnauthorized();
+        client().get().uri("/api/v1/learning/progress").exchange().expectStatus().isUnauthorized();
+    }
+
+    @Test
+    void newUser_todayStartsWithTheFirstKanaLesson_andStudyingStartsTheStreak() {
+        String token = register();
+
+        TodayResponse before = today(token);
+        assertThat(before.courseKey()).isEqualTo("ja.course.kana");
+        assertThat(before.streak().current()).isZero();
+        assertThat(before.steps())
+                .singleElement()
+                .satisfies(s -> {
+                    assertThat(s.lessonKey()).isEqualTo(FIRST);
+                    assertThat(s.done()).isFalse();
+                });
+
+        client().post()
+                .uri("/api/v1/learning/lessons/" + FIRST + "/complete")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("score", 90, "durationSeconds", 120))
+                .exchange()
+                .expectStatus()
+                .isOk();
+
+        TodayResponse after = today(token);
+        assertThat(after.streak().current()).isEqualTo(1);
+        assertThat(after.streak().studiedToday()).isTrue();
+        assertThat(after.minutesToday()).isEqualTo(2);
+        assertThat(after.steps())
+                .anySatisfy(s -> {
+                    assertThat(s.lessonKey()).isEqualTo(FIRST);
+                    assertThat(s.done()).isTrue();
+                });
+    }
+
+    @Test
+    void passingTheKanaPlacementTest_movesTheLearnerToN5_andShowsKanaCanDo() {
+        String token = register();
+
+        client().get()
+                .uri("/api/v1/learning/courses/ja.course.kana/test")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.kana.length()")
+                .isEqualTo(208);
+        client().post()
+                .uri("/api/v1/learning/courses/ja.course.kana/test-out")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("score", 90, "durationSeconds", 300))
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.passed")
+                .isEqualTo(true);
+
+        assertThat(today(token).courseKey()).isEqualTo("ja.course.n5");
+        ProgressResponse progress =
+                client().get()
+                        .uri("/api/v1/learning/progress")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .exchange()
+                        .expectStatus()
+                        .isOk()
+                        .expectBody(ProgressResponse.class)
+                        .returnResult()
+                        .getResponseBody();
+        assertThat(progress.canDo()).extracting(c -> c.unitKey()).contains("ja.kana.u01");
+        assertThat(progress.lastWeek().getLast().minutes()).isEqualTo(5);
+        assertThat(progress.streak().current()).isEqualTo(1);
     }
 }

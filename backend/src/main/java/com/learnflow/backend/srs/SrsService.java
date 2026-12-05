@@ -16,6 +16,7 @@ import com.learnflow.backend.srs.domain.ReviewLog;
 import com.learnflow.backend.srs.domain.SrsCard;
 import com.learnflow.backend.srs.dto.request.ReviewRequest;
 import com.learnflow.backend.srs.dto.response.CardStatusResponse;
+import com.learnflow.backend.srs.dto.response.CardSummaryResponse;
 import com.learnflow.backend.srs.dto.response.DueCardsResponse;
 import com.learnflow.backend.srs.dto.response.ReviewCardResponse;
 import com.learnflow.backend.srs.dto.response.ReviewResultResponse;
@@ -128,6 +129,37 @@ public class SrsService {
                 .map(c ->
                         new CardStatusResponse(
                                 c.targetId(), c.getState(), c.getIntervalDays(), c.getDueAt()))
+                .toList();
+    }
+
+    /** How many cards are due now. */
+    @Transactional(readOnly = true)
+    public long dueCount(Long userId) {
+        return cardRepository.countByUserIdAndDueAtLessThanEqual(userId, Instant.now(clock));
+    }
+
+    /** Reviews answered on one local day. */
+    @Transactional(readOnly = true)
+    public long reviewsOn(Long userId, LocalDate day) {
+        return logRepository.countByUserIdAndLocalDate(userId, day);
+    }
+
+    /** Milliseconds spent answering per local day since {@code from}; only days with reviews. */
+    @Transactional(readOnly = true)
+    public Map<LocalDate, Long> reviewMillisByDaySince(Long userId, LocalDate from) {
+        Map<LocalDate, Long> byDay = new HashMap<>();
+        for (Object[] row : logRepository.sumResponseMsByDaySince(userId, from)) {
+            byDay.put((LocalDate) row[0], ((Number) row[1]).longValue());
+        }
+        return byDay;
+    }
+
+    /** Every card of the user, without content: what progress counts are built from. */
+    @Transactional(readOnly = true)
+    public List<CardSummaryResponse> cardSummaries(Long userId) {
+        return cardRepository.findByUserId(userId).stream()
+                .filter(c -> c.target() != null)
+                .map(c -> new CardSummaryResponse(c.target(), c.getState(), c.getIntervalDays()))
                 .toList();
     }
 

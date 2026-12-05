@@ -12,6 +12,8 @@ import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
+import com.learnflow.backend.learning.domain.ActivityLog;
+import com.learnflow.backend.learning.domain.ActivityType;
 import com.learnflow.backend.learning.domain.LessonProgress;
 import com.learnflow.backend.learning.domain.LessonState;
 import com.learnflow.backend.learning.domain.LessonStatus;
@@ -19,6 +21,7 @@ import com.learnflow.backend.learning.dto.response.CompleteLessonResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse.LessonProgressResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse.UnitProgressResponse;
+import com.learnflow.backend.learning.dto.response.CourseTestResponse;
 import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
 import com.learnflow.backend.learning.dto.response.LessonResponse;
 import com.learnflow.backend.learning.dto.response.TestOutResponse;
@@ -47,6 +50,7 @@ public class LearningService {
     public static final int TEST_OUT_PASS_SCORE = 80;
 
     private final LessonProgressRepository progressRepository;
+    private final ActivityLogRepository activityRepository;
     private final CurriculumService curriculumService;
     private final SrsService srsService;
     private final AccountService accountService;
@@ -54,11 +58,13 @@ public class LearningService {
 
     public LearningService(
             LessonProgressRepository progressRepository,
+            ActivityLogRepository activityRepository,
             CurriculumService curriculumService,
             SrsService srsService,
             AccountService accountService,
             Clock clock) {
         this.progressRepository = progressRepository;
+        this.activityRepository = activityRepository;
         this.curriculumService = curriculumService;
         this.srsService = srsService;
         this.accountService = accountService;
@@ -93,7 +99,8 @@ public class LearningService {
      * refused (409) once the user reached their daily new-item limit; repeating a done lesson only
      * keeps the best score.
      */
-    public CompleteLessonResponse completeLesson(Long userId, String lessonKey, int score) {
+    public CompleteLessonResponse completeLesson(
+            Long userId, String lessonKey, int score, Integer durationSeconds) {
         LessonContentResponse lesson = curriculumService.getLessonContent(lessonKey);
         LessonState state = openState(userId, lesson);
         Instant now = Instant.now(clock);
@@ -109,8 +116,10 @@ public class LearningService {
         LessonProgress progress = findOrStart(userId, lesson.id(), now);
         progress.complete(score, now);
         progressRepository.save(progress);
-        CourseProgressResponse course =
-                toProgress(load(userId, curriculumService.getCourse(lesson.courseKey())));
+        CourseResponse courseTree = curriculumService.getCourse(lesson.courseKey());
+        logActivity(
+                userId, ActivityType.LESSON, lesson.id(), courseTree.id(), durationSeconds, now);
+        CourseProgressResponse course = toProgress(load(userId, courseTree));
         return new CompleteLessonResponse(
                 lesson.key(),
                 LessonState.valueOf(progress.getStatus().name()),
@@ -141,16 +150,65 @@ public class LearningService {
      * Skips every lesson of a unit after a passed placement test. Its items get cards that start in
      * review, so they come back soon to confirm. Not counted against the daily new-item limit.
      */
-    public TestOutResponse testOutUnit(Long userId, String courseKey, String unitKey, int score) {
+    public TestOutResponse testOutUnit(
+            Long userId, String courseKey, String unitKey, int score, Integer durationSeconds) {
         Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
         UnitResponse unit = testableUnit(loaded, unitKey);
+        return testOut(userId, loaded, unit.lessons(), score, durationSeconds);
+    }
+
+    /** Every unfinished lesson's kana and words, for a whole-course placement test (D32). */
+    @Transactional(readOnly = true)
+    public CourseTestResponse getCourseTest(Long userId, String courseKey) {
+        Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
+        List<LessonContentResponse> lessons =
+                unfinishedLessons(loaded).stream()
+                        .map(l -> curriculumService.getLessonContent(l.key()))
+                        .toList();
+        return new CourseTestResponse(
+                courseKey,
+                loaded.course().title(),
+                TEST_OUT_PASS_SCORE,
+                lessons.stream().flatMap(l -> l.kana().stream()).toList(),
+                lessons.stream().flatMap(l -> l.words().stream()).toList());
+    }
+
+    /** Skips every unfinished lesson of a course after a passed placement test (D32). */
+    public TestOutResponse testOutCourse(
+            Long userId, String courseKey, int score, Integer durationSeconds) {
+        Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
+        return testOut(userId, loaded, unfinishedLessons(loaded), score, durationSeconds);
+    }
+
+    /** Lessons of the course not completed or tested out yet; 409 when there are none. */
+    private static List<LessonSummaryResponse> unfinishedLessons(Loaded loaded) {
+        List<LessonSummaryResponse> left =
+                loaded.course().units().stream()
+                        .flatMap(u -> u.lessons().stream())
+                        .filter(l -> !loaded.states().get(l.id()).isDone())
+                        .toList();
+        if (left.isEmpty()) {
+            throw new ConflictException("Course already done: " + loaded.course().key());
+        }
+        return left;
+    }
+
+    private TestOutResponse testOut(
+            Long userId,
+            Loaded loaded,
+            List<LessonSummaryResponse> lessons,
+            int score,
+            Integer durationSeconds) {
+        Instant now = Instant.now(clock);
+        // A failed test still took time: it counts as studying (D29).
+        logActivity(
+                userId, ActivityType.TEST_OUT, null, loaded.course().id(), durationSeconds, now);
         if (score < TEST_OUT_PASS_SCORE) {
             return new TestOutResponse(
                     false, TEST_OUT_PASS_SCORE, List.of(), toProgress(loaded).nextLessonKey());
         }
-        Instant now = Instant.now(clock);
         List<String> skipped = new ArrayList<>();
-        for (LessonSummaryResponse summary : unit.lessons()) {
+        for (LessonSummaryResponse summary : lessons) {
             if (loaded.states().get(summary.id()).isDone()) {
                 continue;
             }
@@ -192,6 +250,24 @@ public class LearningService {
                                     : MasteryRule.of(card.state(), card.intervalDays()));
                 })
                 .toList();
+    }
+
+    private void logActivity(
+            Long userId,
+            ActivityType type,
+            Long lessonId,
+            Long courseId,
+            Integer durationSeconds,
+            Instant now) {
+        activityRepository.save(
+                new ActivityLog(
+                        userId,
+                        now,
+                        accountService.today(userId),
+                        type,
+                        lessonId,
+                        courseId,
+                        durationSeconds));
     }
 
     private LessonState openState(Long userId, LessonContentResponse lesson) {
@@ -310,6 +386,7 @@ public class LearningService {
                                         u.key(),
                                         u.title(),
                                         u.description(),
+                                        u.canDo(),
                                         canTestOut(u, loaded.states()),
                                         u.lessons().stream()
                                                 .map(l -> lessonProgress(l, loaded))
