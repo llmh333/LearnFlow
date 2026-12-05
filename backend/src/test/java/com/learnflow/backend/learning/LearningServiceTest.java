@@ -20,8 +20,10 @@ import com.learnflow.backend.curriculum.domain.KanaScript;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.LessonSummaryResponse;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.UnitResponse;
+import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
+import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.learning.domain.LessonProgress;
 import com.learnflow.backend.learning.domain.LessonState;
 import com.learnflow.backend.learning.domain.Mastery;
@@ -31,6 +33,7 @@ import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
 import com.learnflow.backend.learning.dto.response.TestOutResponse;
 import com.learnflow.backend.srs.SrsService;
 import com.learnflow.backend.srs.domain.CardState;
+import com.learnflow.backend.srs.domain.CardTarget;
 import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import java.time.Clock;
 import java.time.Instant;
@@ -120,15 +123,42 @@ class LearningServiceTest {
         when(curriculumService.getLessonContent("l11"))
                 .thenReturn(
                         new LessonContentResponse(
-                                11L, "l11", "l11", "ja.kana.u01", COURSE, List.of(A, I)));
+                                11L,
+                                "l11",
+                                "l11",
+                                "ja.kana.u01",
+                                COURSE,
+                                List.of(A, I),
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                List.of()));
         when(curriculumService.getLessonContent("l12"))
                 .thenReturn(
                         new LessonContentResponse(
-                                12L, "l12", "l12", "ja.kana.u01", COURSE, List.of(KA)));
+                                12L,
+                                "l12",
+                                "l12",
+                                "ja.kana.u01",
+                                COURSE,
+                                List.of(KA),
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                List.of()));
         when(curriculumService.getLessonContent("l21"))
                 .thenReturn(
                         new LessonContentResponse(
-                                21L, "l21", "l21", "ja.kana.u02", COURSE, List.of()));
+                                21L,
+                                "l21",
+                                "l21",
+                                "ja.kana.u02",
+                                COURSE,
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                List.of()));
         when(progressRepository.findByUserIdAndLessonIdIn(eq(1L), anyList()))
                 .thenAnswer(inv -> List.copyOf(stored));
         when(progressRepository.findByUserIdAndLessonId(eq(1L), any()))
@@ -166,12 +196,12 @@ class LearningServiceTest {
                 .isInstanceOf(ConflictException.class);
         assertThatThrownBy(() -> service().completeLesson(1L, "l12", 90))
                 .isInstanceOf(ConflictException.class);
-        verify(srsService, never()).createKanaCards(any(), anyList(), anyBoolean());
+        verify(srsService, never()).createCards(any(), any(), anyList(), anyBoolean());
     }
 
     @Test
     void completeLesson_createsCardsAndOpensTheNextLesson() {
-        when(srsService.createKanaCards(1L, List.of(1L, 2L), false)).thenReturn(2);
+        when(srsService.createCards(1L, CardTarget.KANA, List.of(1L, 2L), false)).thenReturn(2);
 
         CompleteLessonResponse result = service().completeLesson(1L, "l11", 90);
 
@@ -208,7 +238,7 @@ class LearningServiceTest {
 
         assertThat(result.passed()).isFalse();
         assertThat(stored).isEmpty();
-        verify(srsService, never()).createKanaCards(any(), anyList(), anyBoolean());
+        verify(srsService, never()).createCards(any(), any(), anyList(), anyBoolean());
     }
 
     @Test
@@ -218,8 +248,8 @@ class LearningServiceTest {
         assertThat(result.passed()).isTrue();
         assertThat(result.testedOutLessonKeys()).containsExactly("l11", "l12");
         assertThat(result.nextLessonKey()).isEqualTo("l21");
-        verify(srsService).createKanaCards(1L, List.of(1L, 2L), true);
-        verify(srsService).createKanaCards(1L, List.of(3L), true);
+        verify(srsService).createCards(1L, CardTarget.KANA, List.of(1L, 2L), true);
+        verify(srsService).createCards(1L, CardTarget.KANA, List.of(3L), true);
     }
 
     @Test
@@ -240,7 +270,7 @@ class LearningServiceTest {
     @Test
     void kanaChart_mapsCardsToMastery() {
         when(curriculumService.listKana(KanaScript.HIRAGANA)).thenReturn(List.of(A, I, KA));
-        when(srsService.kanaCardStatuses(1L, List.of(1L, 2L, 3L)))
+        when(srsService.cardStatuses(1L, CardTarget.KANA, List.of(1L, 2L, 3L)))
                 .thenReturn(
                         List.of(
                                 new CardStatusResponse(1L, CardState.LEARNING, 0, NOW),
@@ -251,5 +281,50 @@ class LearningServiceTest {
         assertThat(chart)
                 .extracting(KanaProgressResponse::mastery)
                 .containsExactly(Mastery.LEARNING, Mastery.MASTERED, Mastery.NOT_STARTED);
+    }
+
+    @Test
+    void completeLesson_createsCardsForWordsAndKanjiToo() {
+        WordItemResponse word =
+                new WordItemResponse(
+                        7L,
+                        "ja.word.kore",
+                        "ja",
+                        null,
+                        "これ",
+                        List.of("cái này"),
+                        List.of(),
+                        "n5",
+                        null);
+        HanCharacterItemResponse kanji =
+                new HanCharacterItemResponse(
+                        8L,
+                        "ja.kanji.本",
+                        "ja",
+                        "本",
+                        List.of("sách"),
+                        List.of("BẢN"),
+                        List.of("ホン"),
+                        List.of("もと"),
+                        (short) 5,
+                        "n5");
+        when(curriculumService.getLessonContent("l11"))
+                .thenReturn(
+                        new LessonContentResponse(
+                                11L,
+                                "l11",
+                                "l11",
+                                "ja.kana.u01",
+                                COURSE,
+                                List.of(),
+                                List.of(word),
+                                List.of(kanji),
+                                List.of(),
+                                List.of()));
+        when(srsService.createCards(1L, CardTarget.WORD, List.of(7L), false)).thenReturn(1);
+        when(srsService.createCards(1L, CardTarget.HAN_CHARACTER, List.of(8L), false))
+                .thenReturn(1);
+
+        assertThat(service().completeLesson(1L, "l11", 80).newCards()).isEqualTo(2);
     }
 }

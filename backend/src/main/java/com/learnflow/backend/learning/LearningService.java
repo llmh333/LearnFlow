@@ -8,8 +8,10 @@ import com.learnflow.backend.curriculum.domain.KanaScript;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.LessonSummaryResponse;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.UnitResponse;
+import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
+import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.learning.domain.LessonProgress;
 import com.learnflow.backend.learning.domain.LessonState;
 import com.learnflow.backend.learning.domain.LessonStatus;
@@ -24,6 +26,7 @@ import com.learnflow.backend.learning.dto.response.UnitTestResponse;
 import com.learnflow.backend.learning.engine.LessonUnlocker;
 import com.learnflow.backend.learning.engine.MasteryRule;
 import com.learnflow.backend.srs.SrsService;
+import com.learnflow.backend.srs.domain.CardTarget;
 import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import java.time.Clock;
 import java.time.Instant;
@@ -78,7 +81,11 @@ public class LearningService {
                 lesson.unitKey(),
                 lesson.courseKey(),
                 state,
-                lesson.kana());
+                lesson.kana(),
+                lesson.words(),
+                lesson.characters(),
+                lesson.grammar(),
+                lesson.sentences());
     }
 
     /**
@@ -97,7 +104,7 @@ public class LearningService {
                 throw new ConflictException(
                         "Daily new-item limit reached (" + limit + "); come back tomorrow");
             }
-            newCards = srsService.createKanaCards(userId, kanaIds(lesson), false);
+            newCards = createCards(userId, lesson, false);
         }
         LessonProgress progress = findOrStart(userId, lesson.id(), now);
         progress.complete(score, now);
@@ -117,11 +124,17 @@ public class LearningService {
     public UnitTestResponse getUnitTest(Long userId, String courseKey, String unitKey) {
         Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
         UnitResponse unit = testableUnit(loaded, unitKey);
-        List<KanaResponse> kana =
+        List<LessonContentResponse> lessons =
                 unit.lessons().stream()
-                        .flatMap(l -> curriculumService.getLessonContent(l.key()).kana().stream())
+                        .map(l -> curriculumService.getLessonContent(l.key()))
                         .toList();
-        return new UnitTestResponse(courseKey, unitKey, unit.title(), TEST_OUT_PASS_SCORE, kana);
+        return new UnitTestResponse(
+                courseKey,
+                unitKey,
+                unit.title(),
+                TEST_OUT_PASS_SCORE,
+                lessons.stream().flatMap(l -> l.kana().stream()).toList(),
+                lessons.stream().flatMap(l -> l.words().stream()).toList());
     }
 
     /**
@@ -142,7 +155,7 @@ public class LearningService {
                 continue;
             }
             LessonContentResponse lesson = curriculumService.getLessonContent(summary.key());
-            srsService.createKanaCards(userId, kanaIds(lesson), true);
+            createCards(userId, lesson, true);
             LessonProgress progress = findOrStart(userId, lesson.id(), now);
             progress.testOut(score, now);
             progressRepository.save(progress);
@@ -161,7 +174,10 @@ public class LearningService {
         List<KanaResponse> kana = curriculumService.listKana(script);
         Map<Long, CardStatusResponse> cards =
                 srsService
-                        .kanaCardStatuses(userId, kana.stream().map(KanaResponse::id).toList())
+                        .cardStatuses(
+                                userId,
+                                CardTarget.KANA,
+                                kana.stream().map(KanaResponse::id).toList())
                         .stream()
                         .collect(
                                 Collectors.toMap(
@@ -195,8 +211,23 @@ public class LearningService {
                 .orElseGet(() -> new LessonProgress(userId, lessonId, now));
     }
 
-    private static List<Long> kanaIds(LessonContentResponse lesson) {
-        return lesson.kana().stream().map(KanaResponse::id).toList();
+    /** Kana, words and kanji become cards (D24); grammar and sentences do not before R6. */
+    private int createCards(Long userId, LessonContentResponse lesson, boolean alreadyKnown) {
+        return srsService.createCards(
+                        userId,
+                        CardTarget.KANA,
+                        lesson.kana().stream().map(KanaResponse::id).toList(),
+                        alreadyKnown)
+                + srsService.createCards(
+                        userId,
+                        CardTarget.WORD,
+                        lesson.words().stream().map(WordItemResponse::id).toList(),
+                        alreadyKnown)
+                + srsService.createCards(
+                        userId,
+                        CardTarget.HAN_CHARACTER,
+                        lesson.characters().stream().map(HanCharacterItemResponse::id).toList(),
+                        alreadyKnown);
     }
 
     private record Loaded(

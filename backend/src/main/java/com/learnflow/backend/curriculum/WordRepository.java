@@ -63,4 +63,18 @@ public interface WordRepository extends JpaRepository<Word, Long> {
                     + " com.learnflow.backend.curriculum.domain.ContentStatus.REVIEWED)"
                     + " group by p.code")
     List<Object[]> countByLevel(String language, boolean includeDrafts);
+
+    /** {@code limit} items of one language and level: multiple-choice distractors. */
+    @Query(
+            "select w from Word w join w.level p where w.language.code = :language and p.code ="
+                + " :level and (:includeDrafts = true or w.status ="
+                + " com.learnflow.backend.curriculum.domain.ContentStatus.REVIEWED) order by w.id")
+    List<Word> findPool(String language, String level, boolean includeDrafts, Pageable page);
+
+    /** Like {@link #findPool} without a level filter, for unleveled items. */
+    @Query(
+            "select w from Word w where w.language.code = :language and (:includeDrafts = true or"
+                    + " w.status = com.learnflow.backend.curriculum.domain.ContentStatus.REVIEWED)"
+                    + " order by w.id")
+    List<Word> findPoolAnyLevel(String language, boolean includeDrafts, Pageable page);
 }

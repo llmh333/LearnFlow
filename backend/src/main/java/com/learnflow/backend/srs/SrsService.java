@@ -5,8 +5,11 @@ import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
+import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.srs.domain.CardState;
+import com.learnflow.backend.srs.domain.CardTarget;
 import com.learnflow.backend.srs.domain.QuestionType;
 import com.learnflow.backend.srs.domain.Rating;
 import com.learnflow.backend.srs.domain.ReviewLog;
@@ -26,9 +29,10 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Collection;
-import java.util.EnumMap;
-import java.util.HashSet;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -69,44 +73,45 @@ public class SrsService {
     }
 
     /**
-     * Creates the missing kana cards. New cards are due at once; {@code alreadyKnown} cards (tested
-     * out) start in review and come back in {@value #KNOWN_INTERVAL_DAYS} days.
+     * Creates the missing cards for one kind of content. New cards are due at once; {@code
+     * alreadyKnown} cards (tested out) start in review and come back in {@value
+     * #KNOWN_INTERVAL_DAYS} days.
      *
      * @return how many cards were created
      */
-    // shortcut: two concurrent calls for the same kana can both pass the existence check, and the
-    // second then fails on uq_srs_card_user_kana; acceptable while a user has one active device.
-    public int createKanaCards(Long userId, Collection<Long> kanaIds, boolean alreadyKnown) {
+    // shortcut: two concurrent calls for the same item can both pass the existence check, and the
+    // second then fails on the partial unique index; acceptable while a user has one device.
+    public int createCards(
+            Long userId, CardTarget target, Collection<Long> ids, boolean alreadyKnown) {
+        if (ids.isEmpty()) {
+            return 0;
+        }
         Set<Long> existing =
-                cardRepository.findByUserIdAndKanaIdIn(userId, kanaIds).stream()
-                        .map(SrsCard::getKanaId)
+                existingCards(userId, target, ids).stream()
+                        .map(SrsCard::targetId)
                         .collect(Collectors.toSet());
         Instant now = Instant.now(clock);
         List<SrsCard> cards =
-                new HashSet<>(kanaIds)
+                new LinkedHashSet<>(ids)
                         .stream()
                                 .filter(id -> !existing.contains(id))
-                                .map(id ->
-                                        alreadyKnown
-                                                ? SrsCard.forKana(
-                                                        userId,
-                                                        id,
-                                                        CardState.REVIEW,
-                                                        KNOWN_INTERVAL_DAYS,
-                                                        Schedule.INITIAL_EASE_FACTOR,
-                                                        plusDays(now, KNOWN_INTERVAL_DAYS),
-                                                        now)
-                                                : SrsCard.forKana(
-                                                        userId,
-                                                        id,
-                                                        CardState.NEW,
-                                                        0,
-                                                        Schedule.INITIAL_EASE_FACTOR,
-                                                        now,
-                                                        now))
+                                .map(id -> newCard(userId, target, id, alreadyKnown, now))
                                 .toList();
         cardRepository.saveAll(cards);
         return cards.size();
+    }
+
+    /**
+     * Adds one dictionary word to the user's reviews (outside any lesson, so not counted against
+     * the daily new-item limit).
+     *
+     * @return true when a card was created, false when the word already had one
+     */
+    public boolean addWord(Long userId, Long wordId) {
+        if (curriculumService.getWords(List.of(wordId)).isEmpty()) {
+            throw new NotFoundException("Word not found: " + wordId);
+        }
+        return createCards(userId, CardTarget.WORD, List.of(wordId), false) == 1;
     }
 
     /** Cards created since the start of the user's local day (D7). */
@@ -117,43 +122,45 @@ public class SrsService {
     }
 
     @Transactional(readOnly = true)
-    public List<CardStatusResponse> kanaCardStatuses(Long userId, Collection<Long> kanaIds) {
-        return cardRepository.findByUserIdAndKanaIdIn(userId, kanaIds).stream()
+    public List<CardStatusResponse> cardStatuses(
+            Long userId, CardTarget target, Collection<Long> ids) {
+        return existingCards(userId, target, ids).stream()
                 .map(c ->
                         new CardStatusResponse(
-                                c.getKanaId(), c.getState(), c.getIntervalDays(), c.getDueAt()))
+                                c.targetId(), c.getState(), c.getIntervalDays(), c.getDueAt()))
                 .toList();
     }
 
-    /** Up to {@code limit} due cards (clamped to 1–{@value #MAX_DUE_LIMIT}). */
+    /** Up to {@code limit} due cards (clamped to 1–{@value #MAX_DUE_LIMIT}), oldest due first. */
     @Transactional(readOnly = true)
     public DueCardsResponse due(Long userId, int limit) {
-        int pageSize = Math.clamp(limit, 1, MAX_DUE_LIMIT);
         Instant now = Instant.now(clock);
-        // R2 only creates kana cards; word/kanji/grammar questions join in R3.
+        // Grammar cards are not asked before R6 (D24).
         List<SrsCard> cards =
                 cardRepository
                         .findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
-                                userId, now, PageRequest.of(0, pageSize))
+                                userId, now, PageRequest.of(0, Math.clamp(limit, 1, MAX_DUE_LIMIT)))
                         .stream()
-                        .filter(c -> c.getKanaId() != null)
+                        .filter(c -> c.target() != null)
                         .toList();
-        Map<Long, KanaResponse> kana =
-                curriculumService.getKana(cards.stream().map(SrsCard::getKanaId).toList()).stream()
-                        .collect(Collectors.toMap(KanaResponse::id, Function.identity()));
-        Map<KanaScript, List<KanaResponse>> pools = new EnumMap<>(KanaScript.class);
-        long epochDay = accountService.today(userId).toEpochDay();
-        List<ReviewCardResponse> asked =
-                cards.stream()
-                        .map(c -> {
-                            KanaResponse k = kana.get(c.getKanaId());
-                            List<KanaResponse> pool =
-                                    pools.computeIfAbsent(k.script(), curriculumService::listKana);
-                            return ask(c, k, pool, new Random(c.getId() * 31 + epochDay));
-                        })
-                        .toList();
+        Questions questions =
+                new Questions(
+                        byId(
+                                idsOf(cards, CardTarget.KANA),
+                                curriculumService::getKana,
+                                KanaResponse::id),
+                        byId(
+                                idsOf(cards, CardTarget.WORD),
+                                curriculumService::getWords,
+                                WordItemResponse::id),
+                        byId(
+                                idsOf(cards, CardTarget.HAN_CHARACTER),
+                                curriculumService::getHanCharacters,
+                                HanCharacterItemResponse::id),
+                        accountService.today(userId).toEpochDay());
         return new DueCardsResponse(
-                cardRepository.countByUserIdAndDueAtLessThanEqual(userId, now), asked);
+                cardRepository.countByUserIdAndDueAtLessThanEqual(userId, now),
+                cards.stream().map(questions::ask).toList());
     }
 
     public ReviewResultResponse review(Long userId, Long cardId, ReviewRequest request) {
@@ -163,10 +170,7 @@ public class SrsService {
                         .orElseThrow(() -> new NotFoundException("Card not found: " + cardId));
         Rating rating = ratingOf(request);
         double previousInterval = card.getIntervalDays();
-        Schedule next =
-                Sm2Algorithm.next(
-                        new Schedule(card.getState(), previousInterval, card.getEaseFactor()),
-                        rating);
+        Schedule next = Sm2Algorithm.next(scheduleOf(card), rating);
         Instant now = Instant.now(clock);
         card.reschedule(
                 next.state(),
@@ -187,6 +191,229 @@ public class SrsService {
                 card.getId(), rating, card.getState(), card.getIntervalDays(), card.getDueAt());
     }
 
+    /** Builds each due card's question; distractor pools are loaded once per script or level. */
+    private final class Questions {
+        private final Map<Long, KanaResponse> kana;
+        private final Map<Long, WordItemResponse> words;
+        private final Map<Long, HanCharacterItemResponse> characters;
+        private final long epochDay;
+        private final Map<KanaScript, List<KanaResponse>> kanaPools = new HashMap<>();
+        private final Map<String, List<WordItemResponse>> wordPools = new HashMap<>();
+        private final Map<String, List<HanCharacterItemResponse>> characterPools = new HashMap<>();
+
+        Questions(
+                Map<Long, KanaResponse> kana,
+                Map<Long, WordItemResponse> words,
+                Map<Long, HanCharacterItemResponse> characters,
+                long epochDay) {
+            this.kana = kana;
+            this.words = words;
+            this.characters = characters;
+            this.epochDay = epochDay;
+        }
+
+        ReviewCardResponse ask(SrsCard card) {
+            Random random = new Random(card.getId() * 31 + epochDay);
+            return switch (card.target()) {
+                case KANA -> askKana(card, kana.get(card.getKanaId()), random);
+                case WORD -> askWord(card, words.get(card.getWordId()), random);
+                case HAN_CHARACTER ->
+                        askCharacter(card, characters.get(card.getHanCharacterId()), random);
+            };
+        }
+
+        private ReviewCardResponse askKana(SrsCard card, KanaResponse k, Random random) {
+            QuestionType type = QuestionPicker.forKana(scheduleOf(card));
+            List<KanaResponse> pool =
+                    kanaPools.computeIfAbsent(k.script(), curriculumService::listKana);
+            return switch (type) {
+                case KANA_TO_ROMAJI ->
+                        card(
+                                card,
+                                type,
+                                k,
+                                null,
+                                null,
+                                k.romaji(),
+                                ChoiceBuilder.options(
+                                        k.romaji(),
+                                        pool.stream().map(KanaResponse::romaji).toList(),
+                                        random));
+                // Kana that sound the same (じ/ぢ) cannot be told apart by ear: leave them out.
+                case AUDIO_TO_KANA ->
+                        card(
+                                card,
+                                type,
+                                k,
+                                null,
+                                null,
+                                k.character(),
+                                ChoiceBuilder.options(
+                                        k.character(),
+                                        pool.stream()
+                                                .filter(p -> !p.romaji().equals(k.romaji()))
+                                                .map(KanaResponse::character)
+                                                .toList(),
+                                        random));
+                default -> card(card, type, k, null, null, k.character(), List.of());
+            };
+        }
+
+        private ReviewCardResponse askWord(SrsCard card, WordItemResponse w, Random random) {
+            QuestionType type =
+                    QuestionPicker.forWord(
+                            scheduleOf(card), w.written() != null, card.getId() + epochDay);
+            List<WordItemResponse> pool =
+                    wordPools.computeIfAbsent(
+                            w.language() + "/" + w.level(),
+                            key -> curriculumService.wordPool(w.language(), w.level()));
+            String meaning = w.meaningsVi().getFirst();
+            return switch (type) {
+                case WORD_TO_MEANING, AUDIO_TO_MEANING ->
+                        card(
+                                card,
+                                type,
+                                null,
+                                w,
+                                null,
+                                meaning,
+                                ChoiceBuilder.options(
+                                        meaning,
+                                        pool.stream()
+                                                .filter(p -> !p.id().equals(w.id()))
+                                                .map(p -> p.meaningsVi().getFirst())
+                                                .filter(m -> !overlapsAny(m, w.meaningsVi()))
+                                                .toList(),
+                                        random));
+                case WORD_TO_READING ->
+                        card(
+                                card,
+                                type,
+                                null,
+                                w,
+                                null,
+                                w.reading(),
+                                ChoiceBuilder.options(
+                                        w.reading(),
+                                        pool.stream().map(WordItemResponse::reading).toList(),
+                                        random));
+                default -> card(card, type, null, w, null, w.reading(), List.of());
+            };
+        }
+
+        private ReviewCardResponse askCharacter(
+                SrsCard card, HanCharacterItemResponse h, Random random) {
+            QuestionType type = QuestionPicker.forHanCharacter(scheduleOf(card));
+            List<HanCharacterItemResponse> pool =
+                    characterPools.computeIfAbsent(
+                            h.language() + "/" + h.level(),
+                            key -> curriculumService.hanCharacterPool(h.language(), h.level()));
+            // A character without readings can only be asked for its meaning.
+            if (type == QuestionType.KANJI_TO_READING && !h.allReadings().isEmpty()) {
+                String reading = h.allReadings().getFirst();
+                return card(
+                        card,
+                        type,
+                        null,
+                        null,
+                        h,
+                        reading,
+                        ChoiceBuilder.options(
+                                reading,
+                                pool.stream()
+                                        .flatMap(p -> p.allReadings().stream().limit(1))
+                                        .filter(r -> !h.allReadings().contains(r))
+                                        .toList(),
+                                random));
+            }
+            String meaning = h.meaningsVi().getFirst();
+            return card(
+                    card,
+                    QuestionType.KANJI_TO_MEANING,
+                    null,
+                    null,
+                    h,
+                    meaning,
+                    ChoiceBuilder.options(
+                            meaning,
+                            pool.stream()
+                                    .map(p -> p.meaningsVi().getFirst())
+                                    .filter(m -> !overlapsAny(m, h.meaningsVi()))
+                                    .toList(),
+                            random));
+        }
+
+        private static ReviewCardResponse card(
+                SrsCard card,
+                QuestionType type,
+                KanaResponse kana,
+                WordItemResponse word,
+                HanCharacterItemResponse character,
+                String answer,
+                List<String> options) {
+            return new ReviewCardResponse(
+                    card.getId(), card.getState(), type, kana, word, character, answer, options);
+        }
+    }
+
+    private List<SrsCard> existingCards(Long userId, CardTarget target, Collection<Long> ids) {
+        return switch (target) {
+            case KANA -> cardRepository.findByUserIdAndKanaIdIn(userId, ids);
+            case WORD -> cardRepository.findByUserIdAndWordIdIn(userId, ids);
+            case HAN_CHARACTER -> cardRepository.findByUserIdAndHanCharacterIdIn(userId, ids);
+        };
+    }
+
+    private SrsCard newCard(
+            Long userId, CardTarget target, Long id, boolean alreadyKnown, Instant now) {
+        return alreadyKnown
+                ? SrsCard.create(
+                        userId,
+                        target,
+                        id,
+                        CardState.REVIEW,
+                        KNOWN_INTERVAL_DAYS,
+                        Schedule.INITIAL_EASE_FACTOR,
+                        plusDays(now, KNOWN_INTERVAL_DAYS),
+                        now)
+                : SrsCard.create(
+                        userId,
+                        target,
+                        id,
+                        CardState.NEW,
+                        0,
+                        Schedule.INITIAL_EASE_FACTOR,
+                        now,
+                        now);
+    }
+
+    private static List<Long> idsOf(List<SrsCard> cards, CardTarget target) {
+        return cards.stream().filter(c -> c.target() == target).map(SrsCard::targetId).toList();
+    }
+
+    private static <T> Map<Long, T> byId(
+            List<Long> ids, Function<List<Long>, List<T>> load, Function<T, Long> id) {
+        if (ids.isEmpty()) {
+            return Map.of();
+        }
+        return load.apply(ids).stream().collect(Collectors.toMap(id, Function.identity()));
+    }
+
+    /**
+     * Whether a candidate distractor overlaps any meaning of the answer item, e.g. "sách" and
+     * "sách, gốc": such a pair reads as two right answers, so it is never offered.
+     */
+    static boolean overlapsAny(String candidate, List<String> meanings) {
+        String c = candidate.toLowerCase(Locale.ROOT);
+        return meanings.stream()
+                .map(m -> m.toLowerCase(Locale.ROOT))
+                .anyMatch(m -> m.contains(c) || c.contains(m));
+    }
+
+    private static Schedule scheduleOf(SrsCard card) {
+        return new Schedule(card.getState(), card.getIntervalDays(), card.getEaseFactor());
+    }
+
     private static Rating ratingOf(ReviewRequest request) {
         if (request.questionType().isSelfGraded()) {
             if (request.rating() == null) {
@@ -195,38 +422,9 @@ public class SrsService {
             return request.rating();
         }
         if (request.correct() == null) {
-            throw new BadRequestException("correct", "is required for multiple-choice questions");
+            throw new BadRequestException("correct", "is required for this question type");
         }
         return RatingPolicy.fromAnswer(request.correct(), request.responseMs());
-    }
-
-    private static ReviewCardResponse ask(
-            SrsCard card, KanaResponse kana, List<KanaResponse> pool, Random random) {
-        QuestionType type =
-                QuestionPicker.forKana(
-                        new Schedule(
-                                card.getState(), card.getIntervalDays(), card.getEaseFactor()));
-        List<String> options =
-                switch (type) {
-                    case KANA_TO_ROMAJI ->
-                            ChoiceBuilder.options(
-                                    kana.romaji(),
-                                    pool.stream().map(KanaResponse::romaji).toList(),
-                                    random);
-                    // Kana that sound the same (じ/ぢ) cannot be told apart by ear: leave them out.
-                    case AUDIO_TO_KANA ->
-                            ChoiceBuilder.options(
-                                    kana.character(),
-                                    pool.stream()
-                                            .filter(k ->
-                                                    k.id().equals(kana.id())
-                                                            || !k.romaji().equals(kana.romaji()))
-                                            .map(KanaResponse::character)
-                                            .toList(),
-                                    random);
-                    case WRITE_KANA -> List.of();
-                };
-        return new ReviewCardResponse(card.getId(), card.getState(), type, kana, options);
     }
 
     private static Instant plusDays(Instant from, double days) {
