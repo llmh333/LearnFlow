@@ -2,7 +2,7 @@
 units:
   - key: ja.n5.u01
     course: ja.course.n5
-    position: 1
+    position: 2
     title: Chào hỏi
     description: Chào hỏi hằng ngày và tự giới thiệu bản thân.
     status: draft
