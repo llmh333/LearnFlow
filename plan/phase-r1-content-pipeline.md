@@ -26,7 +26,7 @@ Vì vậy chia thành hai branch:
   là `backend/`, để ở đây thì nội dung tự vào jar.
 - `passage` (bài đọc) chưa tạo bảng: thuộc R5.
 
-## Tiến độ (2026-11-20, chưa merge nên chưa tick)
+## Tiến độ (2026-11-20; checklist tick ngày 2026-12-05 sau khi PR #54, #56 merge)
 
 - A–D: xong (commit `0bb66ae`).
 - E: xong + thêm kana biến âm/âm ghép (208 chữ), N5 Unit 2–3, 103 kanji N5 (kèm âm Hán Việt, migration V24).
@@ -38,39 +38,39 @@ Vì vậy chia thành hai branch:
 ## Checklist
 
 ### A. Schema (`curriculum`)
-- [ ] Bảng nội dung, mỗi bảng một migration (`V3`–`V14`): `content_source`, `course`, `unit`, `lesson`, `kana`, `jp_word`,
+- [x] Bảng nội dung, mỗi bảng một migration (`V3`–`V14`): `content_source`, `course`, `unit`, `lesson`, `kana`, `jp_word`,
       `jp_kanji`, `grammar_point`, `example_sentence`, `word_example`, `grammar_example`, `lesson_item`
-- [ ] Entity + repository trong `com.learnflow.backend.curriculum`
+- [x] Entity + repository trong `com.learnflow.backend.curriculum`
 
 ### B. Import
-- [ ] Định dạng YAML (`sources`, `courses`, `units` kèm `lessons`, `kana`, `words`, `kanji`, `grammar`,
+- [x] Định dạng YAML (`sources`, `courses`, `units` kèm `lessons`, `kana`, `words`, `kanji`, `grammar`,
       `sentences`) — mô tả trong `.claude/rules/content.md`
-- [ ] `ContentBundle` (engine thuần): gộp nhiều file, kiểm trùng key, trường bắt buộc, tham chiếu, lọc `draft`
-- [ ] `ContentImporter`: chạy khi khởi động, upsert theo `content_key`, idempotent, một transaction;
+- [x] `ContentBundle` (engine thuần): gộp nhiều file, kiểm trùng key, trường bắt buộc, tham chiếu, lọc `draft`
+- [x] `ContentImporter`: chạy khi khởi động, upsert theo `content_key`, idempotent, một transaction;
       `app.content.include-drafts` bật ở profile `local`/`test`
-- [ ] Unit test `ContentBundleTest`, integration test import lặp lại không nhân bản dữ liệu
+- [x] Unit test `ContentBundleTest`, integration test import lặp lại không nhân bản dữ liệu
 
 ### C. API
-- [ ] `GET /api/v1/curriculum/courses` — cây course → unit → lesson (cần đăng nhập)
-- [ ] `GET /api/v1/curriculum/sources` — công khai, cho trang giấy phép
-- [ ] Integration test: 401, dữ liệu trả đúng
+- [x] `GET /api/v1/curriculum/courses` — cây course → unit → lesson (cần đăng nhập)
+- [x] `GET /api/v1/curriculum/sources` — công khai, cho trang giấy phép
+- [x] Integration test: 401, dữ liệu trả đúng
 
 ### D. Frontend
-- [ ] Trang công khai `/sources` "Nguồn dữ liệu & giấy phép" + test
+- [x] Trang công khai `/sources` "Nguồn dữ liệu & giấy phép" + test
 
 ### E. Nội dung mẫu (`draft`, qua subagent `content-reviewer`)
-- [ ] `sources.yaml`: JMdict, KANJIDIC2, Tatoeba, AI, tự viết
-- [ ] `courses.yaml`: khoá Kana, N5
-- [ ] `kana.yaml`: 46 Hiragana + 46 Katakana cơ bản
-- [ ] `n5/unit-01.yaml`: Unit 1 N5 (chào hỏi)
+- [x] `sources.yaml`: JMdict, KANJIDIC2, Tatoeba, AI, tự viết
+- [x] `courses.yaml`: khoá Kana, N5
+- [x] `kana.yaml`: 46 Hiragana + 46 Katakana cơ bản
+- [x] `n5/unit-01.yaml`: Unit 1 N5 (chào hỏi)
 
 ### F. Script nội dung (branch riêng)
-- [ ] `import-jmdict.ts`, `import-kanjidic.ts`, `import-tatoeba.ts` (đọc file nguồn đã tải về, ghi `draft`).
+- [x] `import-jmdict.ts`, `import-kanjidic.ts`, `import-tatoeba.ts` (đọc file nguồn đã tải về, ghi `draft`).
       Câu Tatoeba ghi `sourceRef` = id câu, kèm tác giả trong `data` (CC BY yêu cầu ghi công từng người)
-- [ ] `enrich-ai.ts` (nghĩa tiếng Việt, ví dụ; ghi lại model + prompt)
+- [x] `enrich-ai.ts` (nghĩa tiếng Việt, ví dụ; ghi lại model + prompt)
 - [ ] Xác minh giấy phép danh sách JLPT của Waller; nếu không rõ thì gán cấp bằng AI + đối chiếu
 
 ### G. Đóng phase (người làm)
-- [ ] Biến âm, âm ghép Kana
-- [ ] Unit 2–3 N5
+- [x] Biến âm, âm ghép Kana
+- [x] Unit 2–3 N5
 - [ ] Người duyệt chuyển Unit 1–3 + Kana sang `reviewed`

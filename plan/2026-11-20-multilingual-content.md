@@ -23,7 +23,7 @@ liệu cho ra cùng schema đích như reset, chỉ lịch sử dài hơn.
 | `lesson_item` | `kanji_id` → `han_character_id` |
 | `kana` | giữ (chỉ tiếng Nhật có) |
 
-## Tiến độ (2026-11-20, chưa merge nên chưa tick)
+## Tiến độ (2026-11-20; checklist tick ngày 2026-12-05 sau khi PR #54, #56 merge)
 
 Backend, nội dung, script, tài liệu: xong trên branch, `./mvnw verify` xanh (81 test), script test xanh (6).
 Nội dung YAML chỉ đổi cấu trúc (`jlptLevel` → `level`, `kanji` → `characters`, on/kun → `readings`), không đổi
@@ -36,25 +36,25 @@ không có Docker, chờ CI của PR.
 ## Checklist
 
 ### Backend
-- [ ] Migration V25–V33, mỗi file một bảng
-- [ ] Entity: `Word`, `HanCharacter` (+ readings), `ProficiencyLevel`; `language`/`level` ở course, grammar, sentence;
+- [x] Migration V25–V33, mỗi file một bảng
+- [x] Entity: `Word`, `HanCharacter` (+ readings), `ProficiencyLevel`; `language`/`level` ở course, grammar, sentence;
       xoá `JlptLevel`, `CourseLevel`
-- [ ] Repository đổi tên; `ProficiencyLevelRepository`
-- [ ] Engine: `LanguageRules` + `JapaneseRules` (cách đọc là kana, loại cách đọc on/kun, danh sách cấp);
+- [x] Repository đổi tên; `ProficiencyLevelRepository`
+- [x] Engine: `LanguageRules` + `JapaneseRules` (cách đọc là kana, loại cách đọc on/kun, danh sách cấp);
       ngôn ngữ lấy từ tiền tố key; YAML `level` thay `jlptLevel`, section `characters` thay `kanji`,
       `readings: {on: [...], kun: [...]}`
-- [ ] Importer: tra `language` + `proficiency_level` theo code
-- [ ] API: `/dictionary/words?lang=&level=`, `/dictionary/levels?lang=`; response `level`; `CourseResponse.level`
-- [ ] Test: unit + integration cập nhật; test DB levels khớp `LanguageRules`
+- [x] Importer: tra `language` + `proficiency_level` theo code
+- [x] API: `/dictionary/words?lang=&level=`, `/dictionary/levels?lang=`; response `level`; `CourseResponse.level`
+- [x] Test: unit + integration cập nhật; test DB levels khớp `LanguageRules`
 
 ### Nội dung, script, tài liệu
-- [ ] YAML: `jlptLevel` → `level`, `kanji` → `characters`, on/kun → `readings`
-- [ ] `scripts/content/`: phần riêng tiếng Nhật vào `ja/`, `lib/` dùng chung; sinh lại YAML
-- [ ] `content.md`: quy ước chung + mục tiếng Nhật; `AGENTS.md`, `backend.md`; `spec-dictionary.md`
-- [ ] content-reviewer (chỉ đổi cấu trúc, nội dung giữ nguyên)
+- [x] YAML: `jlptLevel` → `level`, `kanji` → `characters`, on/kun → `readings`
+- [x] `scripts/content/`: phần riêng tiếng Nhật vào `ja/`, `lib/` dùng chung; sinh lại YAML
+- [x] `content.md`: quy ước chung + mục tiếng Nhật; `AGENTS.md`, `backend.md`; `spec-dictionary.md`
+- [x] content-reviewer (chỉ đổi cấu trúc, nội dung giữ nguyên)
 
 ### Frontend (Antigravity, theo `plan/spec-dictionary.md`)
-- [ ] `jlptLevel` → `level`; gửi `lang`; lấy danh sách cấp từ `/dictionary/levels`
+- [x] `jlptLevel` → `level`; gửi `lang`; lấy danh sách cấp từ `/dictionary/levels`
 
 ### Cổng kiểm tra
-- [ ] `./mvnw verify`, `node --test scripts/content/scripts.test.ts`
+- [x] `./mvnw verify`, `node --test scripts/content/scripts.test.ts`
