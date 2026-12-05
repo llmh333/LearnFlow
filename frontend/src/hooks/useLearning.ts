@@ -10,6 +10,25 @@ export const learningKeys = {
   unitTest: (courseKey: string, unitKey: string) =>
     [...learningKeys.all, 'unit-test', courseKey, unitKey] as const,
   kana: (script: KanaScript) => [...learningKeys.all, 'kana', script] as const,
+  courseTest: (courseKey: string) => [...learningKeys.all, 'course-test', courseKey] as const,
+  today: () => [...learningKeys.all, 'today'] as const,
+  progress: () => [...learningKeys.all, 'progress'] as const,
+}
+
+export function useToday() {
+  return useQuery({ queryKey: learningKeys.today(), queryFn: learningApi.fetchToday })
+}
+
+export function useLearnerProgress() {
+  return useQuery({ queryKey: learningKeys.progress(), queryFn: learningApi.fetchProgress })
+}
+
+export function useCourseTest(courseKey: string) {
+  return useQuery({
+    queryKey: learningKeys.courseTest(courseKey),
+    queryFn: () => learningApi.fetchCourseTest(courseKey),
+    retry: false,
+  })
 }
 
 export function useCourseProgress(courseKey: string) {
@@ -55,8 +74,15 @@ function useInvalidateLearning() {
 export function useCompleteLesson() {
   const invalidate = useInvalidateLearning()
   return useMutation({
-    mutationFn: ({ lessonKey, score }: { lessonKey: string; score: number }) =>
-      learningApi.completeLesson(lessonKey, score),
+    mutationFn: ({
+      lessonKey,
+      score,
+      durationSeconds,
+    }: {
+      lessonKey: string
+      score: number
+      durationSeconds?: number
+    }) => learningApi.completeLesson(lessonKey, score, durationSeconds),
     onSuccess: invalidate,
   })
 }
@@ -68,11 +94,29 @@ export function useTestOutUnit() {
       courseKey,
       unitKey,
       score,
+      durationSeconds,
     }: {
       courseKey: string
       unitKey: string
       score: number
-    }) => learningApi.testOutUnit(courseKey, unitKey, score),
+      durationSeconds?: number
+    }) => learningApi.testOutUnit(courseKey, unitKey, score, durationSeconds),
+    onSuccess: invalidate,
+  })
+}
+
+export function useTestOutCourse() {
+  const invalidate = useInvalidateLearning()
+  return useMutation({
+    mutationFn: ({
+      courseKey,
+      score,
+      durationSeconds,
+    }: {
+      courseKey: string
+      score: number
+      durationSeconds?: number
+    }) => learningApi.testOutCourse(courseKey, score, durationSeconds),
     onSuccess: invalidate,
   })
 }

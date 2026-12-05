@@ -15,6 +15,7 @@ const COURSE: CourseProgress = {
       key: 'ja.kana.u01',
       title: 'Hiragana cơ bản',
       description: null,
+      canDo: [],
       canTestOut: true,
       lessons: [
         { key: 'ja.kana.u01.l01', title: 'Hàng あ', itemCount: 5, state: 'COMPLETED', score: 90 },

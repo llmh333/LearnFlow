@@ -172,6 +172,8 @@ export interface UnitProgress {
   key: string
   title: string
   description: string | null
+  /** "Bây giờ bạn có thể…" statements (D34). */
+  canDo: string[]
   canTestOut: boolean
   lessons: LessonProgressItem[]
 }
@@ -333,4 +335,56 @@ export interface ReviewResult {
   state: CardState
   intervalDays: number
   dueAt: string
+}
+
+// ---- Today and progress (R4) ----
+
+/** Days studied in a row (D30); a missed day this week may have been bridged by the freeze. */
+export interface Streak {
+  current: number
+  studiedToday: boolean
+  freezeUsedThisWeek: boolean
+}
+
+export type TodayStepKind = 'REVIEW' | 'LESSON'
+
+export interface TodayStep {
+  kind: TodayStepKind
+  title: string
+  lessonKey: string | null
+  cardCount: number
+  done: boolean
+}
+
+/** GET /api/v1/learning/today (D31) */
+export interface TodayPlan {
+  date: string
+  goalMinutes: number
+  minutesToday: number
+  streak: Streak
+  courseKey: string | null
+  courseTitle: string | null
+  steps: TodayStep[]
+  allDone: boolean
+}
+
+export type CardTarget = 'KANA' | 'WORD' | 'HAN_CHARACTER'
+
+/** GET /api/v1/learning/progress */
+export interface LearnerProgress {
+  streak: Streak
+  goalMinutes: number
+  lastWeek: { date: string; minutes: number; studied: boolean }[]
+  courses: { key: string; title: string; lessonsDone: number; lessonsTotal: number }[]
+  items: { target: CardTarget; byMastery: Partial<Record<Mastery, number>> }[]
+  canDo: { courseTitle: string; unitKey: string; unitTitle: string; statements: string[] }[]
+}
+
+/** GET /api/v1/learning/courses/{courseKey}/test (D32) */
+export interface CourseTest {
+  courseKey: string
+  title: string
+  passScore: number
+  kana: Kana[]
+  words: WordItem[]
 }

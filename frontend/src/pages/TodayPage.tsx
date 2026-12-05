@@ -1,0 +1,155 @@
+import { useNavigate } from 'react-router-dom'
+import { Alert, Flex, Progress, Spin } from 'antd'
+import { CheckCircleFilled, FireFilled, ReadOutlined, SyncOutlined } from '@ant-design/icons'
+import { Button } from '@/components/ui/Button'
+import { useToday } from '@/hooks/useLearning'
+import { lessonPath } from '@/lib/learningPaths'
+import { cn } from '@/lib/cn'
+import type { TodayStep } from '@/types/domain'
+
+function greeting(hour: number): string {
+  if (hour < 11) return 'Good morning'
+  if (hour < 18) return 'Good afternoon'
+  return 'Good evening'
+}
+
+/** Where a step opens; lessons and reviews come back to Today when they finish. */
+function stepPath(step: TodayStep): string {
+  return step.kind === 'REVIEW' ? '/review' : lessonPath(step.lessonKey ?? '')
+}
+
+function StepRow({ step }: { step: TodayStep }) {
+  const Icon = step.kind === 'REVIEW' ? SyncOutlined : ReadOutlined
+  return (
+    <Flex
+      align="center"
+      gap={12}
+      className={cn(
+        'rounded-2xl border-2 border-b-4 px-4 py-3',
+        step.done
+          ? 'border-lime-200 bg-lime-50 text-lime-800 dark:border-lime-900 dark:bg-lime-950/40 dark:text-lime-300'
+          : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100',
+      )}
+    >
+      {step.done ? <CheckCircleFilled className="text-lg" /> : <Icon className="text-lg" />}
+      <Flex vertical className="min-w-0 flex-1">
+        <span lang="ja" className="truncate font-bold">
+          {step.kind === 'REVIEW' ? 'Review' : step.title}
+        </span>
+        <span className="text-xs text-slate-500 dark:text-slate-400">
+          {step.kind === 'REVIEW'
+            ? `${step.cardCount} card${step.cardCount === 1 ? '' : 's'}`
+            : 'New lesson'}
+        </span>
+      </Flex>
+      {step.done && <span className="text-xs font-bold">Done</span>}
+    </Flex>
+  )
+}
+
+/** One button a day (§4.4): reviews that are due, then the next lesson of the current course. */
+export function TodayPage() {
+  const navigate = useNavigate()
+  const today = useToday()
+
+  if (today.isLoading) {
+    return (
+      <Flex justify="center" className="py-16">
+        <Spin />
+      </Flex>
+    )
+  }
+  if (today.isError || !today.data) {
+    return <Alert type="error" showIcon message="Could not load today's plan." className="m-4" />
+  }
+
+  const plan = today.data
+  const next = plan.steps.find((s) => !s.done)
+  const goalPercent = Math.min(100, Math.round((plan.minutesToday / plan.goalMinutes) * 100))
+
+  return (
+    <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
+      <Flex vertical gap={2}>
+        <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">
+          {greeting(new Date().getHours())}!
+        </h1>
+        {plan.courseTitle && (
+          <p className="text-sm text-slate-500 dark:text-slate-400">Learning: {plan.courseTitle}</p>
+        )}
+      </Flex>
+
+      <Flex
+        align="center"
+        justify="space-around"
+        gap={16}
+        className="rounded-3xl border-2 border-b-4 border-slate-200 bg-white px-4 py-5 dark:border-slate-700 dark:bg-slate-900"
+      >
+        <Flex vertical align="center" gap={6}>
+          <Progress
+            type="circle"
+            size={96}
+            percent={goalPercent}
+            strokeColor="#58cc02"
+            format={() => `${plan.minutesToday}/${plan.goalMinutes}`}
+            aria-label={`${plan.minutesToday} of ${plan.goalMinutes} minutes today`}
+          />
+          <span className="text-xs font-semibold text-slate-500">minutes today</span>
+        </Flex>
+        <Flex vertical align="center" gap={6}>
+          <Flex
+            align="center"
+            justify="center"
+            className={cn(
+              'h-24 w-24 rounded-full text-3xl font-black',
+              plan.streak.studiedToday
+                ? 'bg-[#FFF5CC] text-[#A16800] dark:bg-amber-950/40 dark:text-amber-300'
+                : 'bg-slate-100 text-slate-400 dark:bg-slate-800',
+            )}
+          >
+            <FireFilled className="mr-1" />
+            {plan.streak.current}
+          </Flex>
+          <span className="text-xs font-semibold text-slate-500">
+            day streak{plan.streak.freezeUsedThisWeek ? ' · freeze used' : ''}
+          </span>
+        </Flex>
+      </Flex>
+
+      {plan.steps.length > 0 ? (
+        <Flex vertical gap={8}>
+          {plan.steps.map((step, i) => (
+            <StepRow key={`${step.kind}:${step.lessonKey ?? i}`} step={step} />
+          ))}
+        </Flex>
+      ) : (
+        <Alert
+          type="info"
+          showIcon
+          message="Nothing planned for today."
+          description="No reviews are due and there is no open lesson. Browse the path for more."
+        />
+      )}
+
+      {next ? (
+        <Button
+          type="button"
+          variant="primary"
+          size="lg"
+          className="w-full"
+          onClick={() => navigate(stepPath(next), { state: { from: 'today' } })}
+        >
+          {plan.steps.some((s) => s.done) ? 'Continue' : 'Start'}
+        </Button>
+      ) : (
+        plan.steps.length > 0 && (
+          <Alert
+            type="success"
+            showIcon
+            message="All done for today!"
+            description="Come back tomorrow to keep your streak."
+          />
+        )
+      )}
+    </Flex>
+  )
+}

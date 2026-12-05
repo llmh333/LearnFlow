@@ -2,6 +2,10 @@ import { ApiError } from '@/api/client'
 import type {
   CompleteLessonResult,
   CourseProgress,
+  CourseTest,
+  LearnerProgress,
+  TodayPlan,
+  TodayStep,
   Kana,
   KanaProgress,
   KanaScript,
@@ -96,6 +100,7 @@ interface MockUnit {
   key: string
   title: string
   description: string
+  canDo?: string[]
   lessons: MockLesson[]
 }
 
@@ -135,6 +140,7 @@ const UNITS: MockUnit[] = (['HIRAGANA', 'KATAKANA'] as KanaScript[]).map((script
   key: `ja.kana.u0${u + 1}`,
   title: script === 'HIRAGANA' ? 'Hiragana cơ bản' : 'Katakana cơ bản',
   description: 'Học theo từng hàng.',
+  canDo: [`Đọc được các hàng あ–た của ${script === 'HIRAGANA' ? 'Hiragana' : 'Katakana'}.`],
   lessons: ROWS.map(([row], l) => {
     const kana = KANA[script].filter((k) => k.row === row)
     return {
@@ -172,6 +178,11 @@ const COURSES: Record<string, { title: string; description: string; units: MockU
     units: N5_UNITS,
   },
 }
+
+/** Seconds studied today and lessons finished today, for Today and the progress screen. */
+let secondsToday = 0
+let reviewsToday = 0
+const lessonsDoneToday: string[] = []
 
 const progress = new Map<string, { state: 'COMPLETED' | 'TESTED_OUT'; score: number }>()
 
@@ -257,6 +268,7 @@ export function mockCourseProgress(courseKey: string): CourseProgress {
       key: unit.key,
       title: unit.title,
       description: unit.description,
+      canDo: unit.canDo ?? [],
       canTestOut: canTestOut(unit, states),
       lessons: unit.lessons.map((l) => ({
         key: l.key,
@@ -288,10 +300,16 @@ export function mockLesson(lessonKey: string): LessonDetail {
   }
 }
 
-export function mockCompleteLesson(lessonKey: string, score: number): CompleteLessonResult {
+export function mockCompleteLesson(
+  lessonKey: string,
+  score: number,
+  durationSeconds = 0,
+): CompleteLessonResult {
+  secondsToday += Math.min(durationSeconds, 3600)
   const { lesson } = mockLessonOrThrow(lessonKey)
   const done = progress.get(lessonKey)
   const newCards = done ? 0 : addCards(lesson, false)
+  if (!lessonsDoneToday.includes(lessonKey)) lessonsDoneToday.push(lessonKey)
   progress.set(lessonKey, {
     state: done?.state ?? 'COMPLETED',
     score: Math.max(score, done?.score ?? 0),
@@ -452,6 +470,8 @@ export function mockAddWord(wordId: number): AddWordResult {
 export function mockReview(cardId: number, answer: ReviewAnswer): ReviewResult {
   const card = cards.get(cardId)
   if (!card) throw new ApiError(404, `Card not found: ${cardId}`)
+  reviewsToday += 1
+  secondsToday += Math.round((answer.responseMs ?? 3000) / 1000)
   const rating =
     answer.rating ??
     (answer.correct ? ((answer.responseMs ?? 0) > 8000 ? 'HARD' : 'GOOD') : 'AGAIN')
@@ -469,5 +489,168 @@ export function mockReview(cardId: number, answer: ReviewAnswer): ReviewResult {
     state: card.state,
     intervalDays: card.intervalDays,
     dueAt: new Date(card.dueAt).toISOString(),
+  }
+}
+
+function titleOf(lessonKey: string): string {
+  return findLesson(lessonKey).lesson.title
+}
+
+function mockStreak() {
+  const studiedToday = secondsToday > 0 || reviewsToday > 0
+  return { current: studiedToday ? 1 : 0, studiedToday, freezeUsedThisWeek: false }
+}
+
+export function mockToday(): TodayPlan {
+  const goalMinutes = 10
+  const current = Object.keys(COURSES).find((key) => nextLessonKey(key) !== null) ?? null
+  const due = mockDueCards(100).totalDue
+  const steps: TodayStep[] = []
+  if (due > 0) {
+    steps.push({
+      kind: 'REVIEW',
+      title: 'Review',
+      lessonKey: null,
+      cardCount: Math.min(due, goalMinutes * 3),
+      done: false,
+    })
+  } else if (reviewsToday > 0) {
+    steps.push({
+      kind: 'REVIEW',
+      title: 'Review',
+      lessonKey: null,
+      cardCount: reviewsToday,
+      done: true,
+    })
+  }
+  for (const key of lessonsDoneToday) {
+    steps.push({ kind: 'LESSON', title: titleOf(key), lessonKey: key, cardCount: 0, done: true })
+  }
+  const next = current ? nextLessonKey(current) : null
+  if (next && lessonsDoneToday.length < 1) {
+    steps.push({ kind: 'LESSON', title: titleOf(next), lessonKey: next, cardCount: 0, done: false })
+  }
+  return {
+    date: new Date().toISOString().slice(0, 10),
+    goalMinutes,
+    minutesToday: Math.round(secondsToday / 60),
+    streak: mockStreak(),
+    courseKey: current,
+    courseTitle: current ? COURSES[current].title : null,
+    steps,
+    allDone: steps.every((s) => s.done),
+  }
+}
+
+export function mockProgress(): LearnerProgress {
+  const today = new Date()
+  const lastWeek = Array.from({ length: 7 }, (_, i) => {
+    const day = new Date(today)
+    day.setDate(today.getDate() - (6 - i))
+    const isToday = i === 6
+    const minutes = isToday ? Math.round(secondsToday / 60) : 0
+    return {
+      date: day.toISOString().slice(0, 10),
+      minutes,
+      studied: isToday && mockStreak().studiedToday,
+    }
+  })
+  const courses = Object.keys(COURSES).map((key) => {
+    const states = lessonStates(key)
+    const all = [...states.values()]
+    return {
+      key,
+      title: COURSES[key].title,
+      lessonsDone: all.filter((s) => s === 'COMPLETED' || s === 'TESTED_OUT').length,
+      lessonsTotal: all.length,
+    }
+  })
+  const counts = (target: 'KANA' | 'WORD' | 'HAN_CHARACTER') => {
+    const byMastery: Partial<Record<Mastery, number>> = { LEARNING: 0, FAMILIAR: 0, MASTERED: 0 }
+    for (const c of cards.values()) {
+      const t = c.kana ? 'KANA' : 'WORD'
+      if (t !== target) continue
+      const m = masteryOf(c)
+      byMastery[m] = (byMastery[m] ?? 0) + 1
+    }
+    return { target, byMastery }
+  }
+  const canDo = Object.keys(COURSES).flatMap((key) => {
+    const states = lessonStates(key)
+    return COURSES[key].units
+      .filter(
+        (u) =>
+          u.canDo &&
+          u.lessons.every((l) => {
+            const s = states.get(l.key)
+            return s === 'COMPLETED' || s === 'TESTED_OUT'
+          }),
+      )
+      .map((u) => ({
+        courseTitle: COURSES[key].title,
+        unitKey: u.key,
+        unitTitle: u.title,
+        statements: u.canDo!,
+      }))
+  })
+  return {
+    streak: mockStreak(),
+    goalMinutes: 10,
+    lastWeek,
+    courses,
+    items: [counts('KANA'), counts('WORD'), counts('HAN_CHARACTER')],
+    canDo,
+  }
+}
+
+export function mockCourseTest(courseKey: string): CourseTest {
+  const course = COURSES[courseKey]
+  if (!course) throw new ApiError(404, `Course not found: ${courseKey}`)
+  const states = lessonStates(courseKey)
+  const left = course.units
+    .flatMap((u) => u.lessons)
+    .filter((l) => {
+      const s = states.get(l.key)
+      return s !== 'COMPLETED' && s !== 'TESTED_OUT'
+    })
+  if (left.length === 0) throw new ApiError(409, `Course already done: ${courseKey}`)
+  return {
+    courseKey,
+    title: course.title,
+    passScore: 80,
+    kana: left.flatMap((l) => l.kana),
+    words: left.flatMap((l) => l.words),
+  }
+}
+
+export function mockTestOutCourse(
+  courseKey: string,
+  score: number,
+  durationSeconds = 0,
+): TestOutResult {
+  const test = mockCourseTest(courseKey)
+  secondsToday += Math.min(durationSeconds, 3600)
+  if (score < test.passScore) {
+    return {
+      passed: false,
+      passScore: 80,
+      testedOutLessonKeys: [],
+      nextLessonKey: nextLessonKey(courseKey),
+    }
+  }
+  const skipped: string[] = []
+  for (const unit of COURSES[courseKey].units) {
+    for (const lesson of unit.lessons) {
+      if (progress.has(lesson.key)) continue
+      addCards(lesson, true)
+      progress.set(lesson.key, { state: 'TESTED_OUT', score })
+      skipped.push(lesson.key)
+    }
+  }
+  return {
+    passed: true,
+    passScore: 80,
+    testedOutLessonKeys: skipped,
+    nextLessonKey: nextLessonKey(courseKey),
   }
 }

@@ -1,4 +1,5 @@
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Alert, Flex, Spin, message } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
@@ -21,6 +22,9 @@ function BackLink({ courseKey }: { courseKey?: string }) {
 export function LessonPage() {
   const { lessonKey = '' } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
+  const fromToday = (location.state as { from?: string } | null)?.from === 'today'
+  const [startedAt] = useState(() => Date.now())
   const lesson = useLesson(lessonKey)
   const complete = useCompleteLesson()
 
@@ -75,13 +79,17 @@ export function LessonPage() {
         saving={complete.isPending}
         onComplete={(score) =>
           complete.mutate(
-            { lessonKey, score },
+            {
+              lessonKey,
+              score,
+              durationSeconds: Math.round((Date.now() - startedAt) / 1000),
+            },
             {
               onSuccess: (result) => {
                 if (result.newCards > 0) {
                   message.success(`${result.newCards} new items added to your reviews`)
                 }
-                navigate(coursePath(courseKey))
+                navigate(fromToday ? '/today' : coursePath(courseKey))
               },
             },
           )

@@ -1,6 +1,9 @@
 import { apiFetch } from './client'
 import type {
   CompleteLessonResult,
+  CourseTest,
+  LearnerProgress,
+  TodayPlan,
   CourseProgress,
   KanaProgress,
   KanaScript,
@@ -19,10 +22,15 @@ export function fetchLesson(lessonKey: string): Promise<LessonDetail> {
   return apiFetch<LessonDetail>(`/learning/lessons/${enc(lessonKey)}`)
 }
 
-export function completeLesson(lessonKey: string, score: number): Promise<CompleteLessonResult> {
+/** `durationSeconds`: how long the lesson took, for minutes studied (D29). */
+export function completeLesson(
+  lessonKey: string,
+  score: number,
+  durationSeconds?: number,
+): Promise<CompleteLessonResult> {
   return apiFetch<CompleteLessonResult>(`/learning/lessons/${enc(lessonKey)}/complete`, {
     method: 'POST',
-    body: JSON.stringify({ score }),
+    body: JSON.stringify({ score, durationSeconds }),
   })
 }
 
@@ -34,11 +42,36 @@ export function testOutUnit(
   courseKey: string,
   unitKey: string,
   score: number,
+  durationSeconds?: number,
 ): Promise<TestOutResult> {
   return apiFetch<TestOutResult>(
     `/learning/courses/${enc(courseKey)}/units/${enc(unitKey)}/test-out`,
-    { method: 'POST', body: JSON.stringify({ score }) },
+    { method: 'POST', body: JSON.stringify({ score, durationSeconds }) },
   )
+}
+
+export function fetchCourseTest(courseKey: string): Promise<CourseTest> {
+  return apiFetch<CourseTest>(`/learning/courses/${enc(courseKey)}/test`)
+}
+
+/** Placement test for a whole course (D32): passing skips every unfinished lesson. */
+export function testOutCourse(
+  courseKey: string,
+  score: number,
+  durationSeconds?: number,
+): Promise<TestOutResult> {
+  return apiFetch<TestOutResult>(`/learning/courses/${enc(courseKey)}/test-out`, {
+    method: 'POST',
+    body: JSON.stringify({ score, durationSeconds }),
+  })
+}
+
+export function fetchToday(): Promise<TodayPlan> {
+  return apiFetch<TodayPlan>('/learning/today')
+}
+
+export function fetchProgress(): Promise<LearnerProgress> {
+  return apiFetch<LearnerProgress>('/learning/progress')
 }
 
 export function fetchKanaChart(script: KanaScript): Promise<KanaProgress[]> {
