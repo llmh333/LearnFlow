@@ -4,10 +4,14 @@ import { ProtectedRoute } from '@/components/common/ProtectedRoute'
 import { AiTutorPage } from '@/pages/AiTutorPage'
 import { ChangePasswordPage } from '@/pages/ChangePasswordPage'
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage'
+import { KanaPage } from '@/pages/KanaPage'
+import { LessonPage } from '@/pages/LessonPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
 import { RegisterPage } from '@/pages/RegisterPage'
+import { ReviewPage } from '@/pages/ReviewPage'
 import { SourcesPage } from '@/pages/SourcesPage'
+import { UnitTestPage } from '@/pages/UnitTestPage'
 import { VocabularyPage } from '@/pages/VocabularyPage'
 
 export const router = createBrowserRouter([
@@ -31,8 +35,12 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { index: true, element: <Navigate to="/ai-tutor" replace /> },
+      { index: true, element: <Navigate to="/kana" replace /> },
       { path: 'ai-tutor', element: <AiTutorPage /> },
+      { path: 'kana', element: <KanaPage /> },
+      { path: 'kana/lessons/:lessonKey', element: <LessonPage /> },
+      { path: 'kana/units/:unitKey/test', element: <UnitTestPage /> },
+      { path: 'review', element: <ReviewPage /> },
       { path: 'vocabulary', element: <VocabularyPage /> },
       { path: 'change-password', element: <ChangePasswordPage /> },
     ],

@@ -139,3 +139,125 @@ export interface LevelCount {
   name: string | null
   wordCount: number
 }
+
+// ---- Learning: Kana course, lesson progress, review (R2) ----
+
+export type KanaScript = 'HIRAGANA' | 'KATAKANA'
+export type KanaGroup = 'BASIC' | 'DAKUTEN' | 'HANDAKUTEN' | 'YOON'
+
+/** One kana character (curriculum KanaResponse). */
+export interface Kana {
+  id: number
+  key: string
+  character: string
+  romaji: string
+  script: KanaScript
+  group: KanaGroup
+  row: string
+  position: number
+}
+
+export type LessonState = 'LOCKED' | 'AVAILABLE' | 'COMPLETED' | 'TESTED_OUT'
+export type Mastery = 'NOT_STARTED' | 'LEARNING' | 'FAMILIAR' | 'MASTERED'
+
+export interface LessonProgressItem {
+  key: string
+  title: string
+  itemCount: number
+  state: LessonState
+  score: number | null
+}
+
+export interface UnitProgress {
+  key: string
+  title: string
+  description: string | null
+  canTestOut: boolean
+  lessons: LessonProgressItem[]
+}
+
+/** GET /api/v1/learning/courses/{courseKey} */
+export interface CourseProgress {
+  key: string
+  title: string
+  description: string | null
+  nextLessonKey: string | null
+  units: UnitProgress[]
+}
+
+/** GET /api/v1/learning/lessons/{lessonKey} */
+export interface LessonDetail {
+  key: string
+  title: string
+  unitKey: string
+  courseKey: string
+  state: LessonState
+  kana: Kana[]
+}
+
+/** POST /api/v1/learning/lessons/{lessonKey}/complete */
+export interface CompleteLessonResult {
+  lessonKey: string
+  state: LessonState
+  score: number
+  newCards: number
+  nextLessonKey: string | null
+}
+
+/** GET /api/v1/learning/courses/{courseKey}/units/{unitKey}/test */
+export interface UnitTest {
+  courseKey: string
+  unitKey: string
+  title: string
+  passScore: number
+  kana: Kana[]
+}
+
+/** POST /api/v1/learning/courses/{courseKey}/units/{unitKey}/test-out */
+export interface TestOutResult {
+  passed: boolean
+  passScore: number
+  testedOutLessonKeys: string[]
+  nextLessonKey: string | null
+}
+
+/** GET /api/v1/learning/kana?script= */
+export interface KanaProgress {
+  kana: Kana
+  mastery: Mastery
+}
+
+export type CardState = 'NEW' | 'LEARNING' | 'REVIEW' | 'RELEARNING'
+export type QuestionType = 'KANA_TO_ROMAJI' | 'AUDIO_TO_KANA' | 'WRITE_KANA'
+export type Rating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
+
+/** A due card ready to ask; `options` is empty for self-graded (WRITE_KANA) questions. */
+export interface ReviewCard {
+  cardId: number
+  state: CardState
+  questionType: QuestionType
+  kana: Kana
+  options: string[]
+}
+
+/** GET /api/v1/reviews/due */
+export interface DueCards {
+  totalDue: number
+  cards: ReviewCard[]
+}
+
+/** POST /api/v1/reviews/{cardId}: multiple choice sends `correct`, WRITE_KANA sends `rating`. */
+export interface ReviewAnswer {
+  questionType: QuestionType
+  correct?: boolean
+  rating?: Rating
+  responseMs?: number
+}
+
+export interface ReviewResult {
+  cardId: number
+  rating: Rating
+  state: CardState
+  intervalDays: number
+  dueAt: string
+}
