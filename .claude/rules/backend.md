@@ -22,8 +22,16 @@ com.learnflow.backend.<module>/
 └── engine/                     // thuật toán thuần (SRS, planning, generator): không Spring, không DB
 ```
 
-Module hiện có: `common`, `auth`, `language`, `curriculum`, `ai`, `health`. Module sẽ có theo lộ trình R0–R7
-(`learning`, `srs`, `practice`, `account`) xem `plan/2026-11-17-japanese-learning-path-refactor.md` §5.
+Module hiện có: `common`, `auth`, `account`, `language`, `curriculum`, `ai`, `health`. Module sẽ có theo lộ
+trình R2–R7 (`srs`, `learning`, `practice`) xem `plan/2026-11-17-japanese-learning-path-refactor.md` §5.
+
+## Nội dung đa ngôn ngữ (D18)
+
+- Không viết cứng ngôn ngữ hay cấp độ trong code: không enum kiểu `JlptLevel`. Cấp độ là dòng trong
+  `proficiency_level`; API nhận/trả mã cấp dạng chuỗi (`level`) và nhận `lang` khi kết quả phụ thuộc ngôn ngữ.
+- Luật riêng từng ngôn ngữ chỉ nằm trong `curriculum/engine/LanguageRules` (hiện có `JapaneseRules`). Code
+  ngoài `curriculum` cần biết về ngôn ngữ thì gọi Service của `curriculum`, không tự kiểm.
+- `lang`/`level` sai hoặc chưa hỗ trợ trả 400 kèm `errors.lang` / `errors.level`.
 
 ## Ba luật ranh giới — không được vi phạm
 
