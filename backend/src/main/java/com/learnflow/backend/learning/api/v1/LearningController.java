@@ -11,6 +11,7 @@ import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
 import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
 import com.learnflow.backend.learning.dto.response.LessonResponse;
 import com.learnflow.backend.learning.dto.response.TestOutResponse;
+import com.learnflow.backend.learning.dto.response.UnitTestResponse;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Locale;
@@ -51,6 +52,14 @@ public class LearningController {
             @PathVariable String lessonKey,
             @Valid @RequestBody CompleteLessonRequest request) {
         return learningService.completeLesson(userId, lessonKey, request.score());
+    }
+
+    @GetMapping(ApiPaths.V1.Learning.UNIT_TEST)
+    public UnitTestResponse unitTest(
+            @AuthenticationPrincipal Long userId,
+            @PathVariable String courseKey,
+            @PathVariable String unitKey) {
+        return learningService.getUnitTest(userId, courseKey, unitKey);
     }
 
     @PostMapping(ApiPaths.V1.Learning.UNIT_TEST_OUT)

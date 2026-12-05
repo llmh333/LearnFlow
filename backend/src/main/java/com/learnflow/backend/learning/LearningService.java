@@ -20,6 +20,7 @@ import com.learnflow.backend.learning.dto.response.CourseProgressResponse.UnitPr
 import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
 import com.learnflow.backend.learning.dto.response.LessonResponse;
 import com.learnflow.backend.learning.dto.response.TestOutResponse;
+import com.learnflow.backend.learning.dto.response.UnitTestResponse;
 import com.learnflow.backend.learning.engine.LessonUnlocker;
 import com.learnflow.backend.learning.engine.MasteryRule;
 import com.learnflow.backend.srs.SrsService;
@@ -111,20 +112,25 @@ public class LearningService {
                 course.nextLessonKey());
     }
 
+    /** The unit's kana for its placement test; 409 unless the unit can be tested out. */
+    @Transactional(readOnly = true)
+    public UnitTestResponse getUnitTest(Long userId, String courseKey, String unitKey) {
+        Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
+        UnitResponse unit = testableUnit(loaded, unitKey);
+        List<KanaResponse> kana =
+                unit.lessons().stream()
+                        .flatMap(l -> curriculumService.getLessonContent(l.key()).kana().stream())
+                        .toList();
+        return new UnitTestResponse(courseKey, unitKey, unit.title(), TEST_OUT_PASS_SCORE, kana);
+    }
+
     /**
      * Skips every lesson of a unit after a passed placement test. Its items get cards that start in
      * review, so they come back soon to confirm. Not counted against the daily new-item limit.
      */
     public TestOutResponse testOutUnit(Long userId, String courseKey, String unitKey, int score) {
         Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
-        UnitResponse unit =
-                loaded.course().units().stream()
-                        .filter(u -> u.key().equals(unitKey))
-                        .findFirst()
-                        .orElseThrow(() -> new NotFoundException("Unit not found: " + unitKey));
-        if (!canTestOut(unit, loaded.states())) {
-            throw new ConflictException("Unit is locked or already done: " + unitKey);
-        }
+        UnitResponse unit = testableUnit(loaded, unitKey);
         if (score < TEST_OUT_PASS_SCORE) {
             return new TestOutResponse(
                     false, TEST_OUT_PASS_SCORE, List.of(), toProgress(loaded).nextLessonKey());
@@ -214,6 +220,18 @@ public class LearningService {
                                 Collectors.toMap(
                                         LessonProgress::getLessonId, LessonProgress::getStatus));
         return new Loaded(course, LessonUnlocker.states(lessonIds, statuses), progress);
+    }
+
+    private static UnitResponse testableUnit(Loaded loaded, String unitKey) {
+        UnitResponse unit =
+                loaded.course().units().stream()
+                        .filter(u -> u.key().equals(unitKey))
+                        .findFirst()
+                        .orElseThrow(() -> new NotFoundException("Unit not found: " + unitKey));
+        if (!canTestOut(unit, loaded.states())) {
+            throw new ConflictException("Unit is locked or already done: " + unitKey);
+        }
+        return unit;
     }
 
     private static boolean canTestOut(UnitResponse unit, Map<Long, LessonState> states) {

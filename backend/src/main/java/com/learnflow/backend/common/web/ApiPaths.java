@@ -75,6 +75,7 @@ public final class ApiPaths {
         public static final class Learning {
             public static final String BASE = V1.ROOT + "/learning";
             public static final String COURSE = "/courses/{courseKey}";
+            public static final String UNIT_TEST = "/courses/{courseKey}/units/{unitKey}/test";
             public static final String UNIT_TEST_OUT =
                     "/courses/{courseKey}/units/{unitKey}/test-out";
             public static final String LESSON = "/lessons/{lessonKey}";

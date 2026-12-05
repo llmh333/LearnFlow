@@ -188,6 +188,18 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
     void passingThePlacementTest_skipsTheWholeUnit() {
         String token = register();
 
+        client().get()
+                .uri(COURSE + "/units/ja.kana.u01/test")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.kana.length()")
+                .isEqualTo(46)
+                .jsonPath("$.passScore")
+                .isEqualTo(80);
+
         TestOutResponse result =
                 client().post()
                         .uri(COURSE + "/units/ja.kana.u01/test-out")

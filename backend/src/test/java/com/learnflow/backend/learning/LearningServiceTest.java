@@ -223,7 +223,16 @@ class LearningServiceTest {
     }
 
     @Test
+    void unitTest_listsEveryKanaOfTheUnit() {
+        assertThat(service().getUnitTest(1L, COURSE, "ja.kana.u01").kana())
+                .extracting(KanaResponse::character)
+                .containsExactly("あ", "い", "か");
+    }
+
+    @Test
     void testOut_lockedUnit_is409() {
+        assertThatThrownBy(() -> service().getUnitTest(1L, COURSE, "ja.kana.u02"))
+                .isInstanceOf(ConflictException.class);
         assertThatThrownBy(() -> service().testOutUnit(1L, COURSE, "ja.kana.u02", 100))
                 .isInstanceOf(ConflictException.class);
     }
