@@ -1,0 +1,46 @@
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { ProgressPanel } from './ProgressPanel'
+import type { LearnerProgress } from '@/types/domain'
+
+const PROGRESS: LearnerProgress = {
+  streak: { current: 4, studiedToday: true, freezeUsedThisWeek: false },
+  goalMinutes: 10,
+  lastWeek: Array.from({ length: 7 }, (_, i) => ({
+    date: `2026-12-0${i + 3}`,
+    minutes: i * 2,
+    studied: i > 2,
+  })),
+  courses: [{ key: 'ja.course.kana', title: 'Bảng chữ Kana', lessonsDone: 10, lessonsTotal: 40 }],
+  items: [
+    { target: 'KANA', byMastery: { LEARNING: 3, FAMILIAR: 20, MASTERED: 26 } },
+    { target: 'WORD', byMastery: { LEARNING: 6, FAMILIAR: 0, MASTERED: 0 } },
+    { target: 'HAN_CHARACTER', byMastery: {} },
+  ],
+  canDo: [
+    {
+      courseTitle: 'Bảng chữ Kana',
+      unitKey: 'ja.kana.u01',
+      unitTitle: 'Hiragana cơ bản',
+      statements: ['Đọc và viết được 46 chữ Hiragana cơ bản.'],
+    },
+  ],
+}
+
+describe('ProgressPanel', () => {
+  it('shows the streak, course progress, known items and can-do statements', () => {
+    render(<ProgressPanel progress={PROGRESS} />)
+
+    expect(screen.getByText('4 day streak')).toBeInTheDocument()
+    expect(screen.getByText('10/40 lessons')).toBeInTheDocument()
+    expect(screen.getByText('46')).toBeInTheDocument()
+    expect(screen.getByText('Kana known')).toBeInTheDocument()
+    expect(screen.getByText('Đọc và viết được 46 chữ Hiragana cơ bản.')).toBeInTheDocument()
+  })
+
+  it('invites to finish a unit when there is no can-do yet', () => {
+    render(<ProgressPanel progress={{ ...PROGRESS, canDo: [] }} />)
+
+    expect(screen.getByText(/Finish a unit/)).toBeInTheDocument()
+  })
+})

@@ -143,6 +143,11 @@ export function ReviewPage() {
               ? `Done: ${cards.length} cards reviewed.`
               : 'Nothing to review right now.'}
           </p>
+          <Link to="/today" className="w-full">
+            <Button type="button" variant="primary" className="w-full">
+              Back to Today
+            </Button>
+          </Link>
           {totalDue > cards.length && (
             <Button
               type="button"

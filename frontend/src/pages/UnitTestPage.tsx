@@ -16,6 +16,7 @@ export function UnitTestPage() {
   const test = useUnitTest(courseKey, unitKey)
   const testOut = useTestOutUnit()
   const [started, setStarted] = useState(false)
+  const [startedAt, setStartedAt] = useState(0)
   const questions = useMemo(
     () => (test.data ? buildUnitTestQuiz(test.data.kana, test.data.words) : []),
     [test.data],
@@ -81,7 +82,12 @@ export function UnitTestPage() {
           <QuizRunner
             items={questions}
             onFinish={(correct, total) =>
-              testOut.mutate({ courseKey, unitKey, score: scorePercent(correct, total) })
+              testOut.mutate({
+                courseKey,
+                unitKey,
+                score: scorePercent(correct, total),
+                durationSeconds: Math.round((Date.now() - startedAt) / 1000),
+              })
             }
           />
         )
@@ -92,7 +98,14 @@ export function UnitTestPage() {
             {test.data.passScore}% or more to skip every lesson of this unit; what it teaches still
             comes back in your reviews.
           </p>
-          <Button type="button" variant="primary" onClick={() => setStarted(true)}>
+          <Button
+            type="button"
+            variant="primary"
+            onClick={() => {
+              setStartedAt(Date.now())
+              setStarted(true)
+            }}
+          >
             Start the test
           </Button>
         </Flex>

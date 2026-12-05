@@ -12,10 +12,13 @@ import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage'
 import { KanaPage } from '@/pages/KanaPage'
 import { LessonPage } from '@/pages/LessonPage'
 import { LoginPage } from '@/pages/LoginPage'
+import { MePage } from '@/pages/MePage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
+import { PlacementTestPage } from '@/pages/PlacementTestPage'
 import { RegisterPage } from '@/pages/RegisterPage'
 import { ReviewPage } from '@/pages/ReviewPage'
 import { SourcesPage } from '@/pages/SourcesPage'
+import { TodayPage } from '@/pages/TodayPage'
 import { UnitTestPage } from '@/pages/UnitTestPage'
 import { VocabularyPage } from '@/pages/VocabularyPage'
 
@@ -40,7 +43,10 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { index: true, element: <Navigate to="/kana" replace /> },
+      { index: true, element: <Navigate to="/today" replace /> },
+      { path: 'today', element: <TodayPage /> },
+      { path: 'me', element: <MePage /> },
+      { path: 'placement', element: <PlacementTestPage /> },
       { path: 'ai-tutor', element: <AiTutorPage /> },
       { path: 'kana', element: <KanaPage /> },
       { path: 'courses', element: <CoursesPage /> },

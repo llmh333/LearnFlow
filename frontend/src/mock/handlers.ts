@@ -2,13 +2,17 @@ import { MOCK_CONTENT_SOURCES, MOCK_COURSES } from './data/curriculum'
 import { MOCK_LANGUAGES } from './data/languages'
 import {
   mockCompleteLesson,
+  mockCourseTest,
   mockCourseProgress,
   mockDueCards,
   mockKanaChart,
   mockAddWord,
   mockLesson,
+  mockProgress,
   mockReview,
   mockTestOut,
+  mockTestOutCourse,
+  mockToday,
   mockUnitTest,
 } from './data/learning'
 import { MOCK_WORDS, MOCK_LEVEL_COUNTS, toWordSummary } from './data/dictionary'
@@ -372,6 +376,15 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     const p = url.pathname
     const parts = p.split('/').map(decodeURIComponent)
     const score = Number(body.score ?? 0)
+    const durationSeconds = Number(body.durationSeconds ?? 0)
+    if (p === '/learning/today') return mockToday() as T
+    if (p === '/learning/progress') return mockProgress() as T
+    if (p.startsWith('/learning/courses/') && parts.length === 5 && parts[4] === 'test') {
+      return mockCourseTest(parts[3]) as T
+    }
+    if (p.startsWith('/learning/courses/') && parts.length === 5 && parts[4] === 'test-out') {
+      return mockTestOutCourse(parts[3], score, durationSeconds) as T
+    }
     if (p.startsWith('/learning/courses/') && parts.length === 4 && method === 'GET') {
       return mockCourseProgress(parts[3]) as T
     }
@@ -382,7 +395,7 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
       return mockTestOut(parts[3], parts[5], score) as T
     }
     if (p.startsWith('/learning/lessons/') && parts[4] === 'complete' && method === 'POST') {
-      return mockCompleteLesson(parts[3], score) as T
+      return mockCompleteLesson(parts[3], score, durationSeconds) as T
     }
     if (p.startsWith('/learning/lessons/') && method === 'GET') {
       return mockLesson(parts[3]) as T
