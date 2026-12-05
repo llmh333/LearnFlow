@@ -1,6 +1,9 @@
 package com.learnflow.backend.curriculum.domain;
 
+import com.learnflow.backend.language.domain.Language;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -9,8 +12,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
@@ -24,11 +25,11 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 @Entity
-@Table(name = "jp_word")
+@Table(name = "han_character")
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class JpWord {
+public class HanCharacter {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,28 +38,39 @@ public class JpWord {
     @Column(name = "content_key", nullable = false, unique = true)
     private String contentKey;
 
-    private String written;
-
     @Column(nullable = false)
-    private String reading;
+    private String character;
 
     @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(name = "meanings_vi", nullable = false, columnDefinition = "text[]")
     private List<String> meaningsVi = new ArrayList<>();
 
+    /** Sino-Vietnamese readings in upper case, e.g. HỌC for 学. */
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "han_viet", nullable = false, columnDefinition = "text[]")
+    private List<String> hanViet = new ArrayList<>();
+
     @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(name = "meanings_en", nullable = false, columnDefinition = "text[]")
     private List<String> meaningsEn = new ArrayList<>();
 
-    @JdbcTypeCode(SqlTypes.ARRAY)
-    @Column(name = "part_of_speech", nullable = false, columnDefinition = "text[]")
-    private List<String> partOfSpeech = new ArrayList<>();
+    @ElementCollection
+    @CollectionTable(
+            name = "han_character_reading",
+            joinColumns = @JoinColumn(name = "han_character_id"))
+    @OrderColumn(name = "position")
+    private List<HanCharacterReading> readings = new ArrayList<>();
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "jlpt_level")
-    private JlptLevel jlptLevel;
+    @Column(name = "stroke_count")
+    private Short strokeCount;
 
-    private String note;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "language_id")
+    private Language language;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "level_id")
+    private ProficiencyLevel level;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -71,15 +83,7 @@ public class JpWord {
     @Column(name = "source_ref")
     private String sourceRef;
 
-    @ManyToMany
-    @JoinTable(
-            name = "word_example",
-            joinColumns = @JoinColumn(name = "word_id"),
-            inverseJoinColumns = @JoinColumn(name = "sentence_id"))
-    @OrderColumn(name = "position")
-    private List<ExampleSentence> examples = new ArrayList<>();
-
-    public JpWord(String contentKey) {
+    public HanCharacter(String contentKey) {
         this.contentKey = contentKey;
     }
 }
