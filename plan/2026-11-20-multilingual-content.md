@@ -27,7 +27,11 @@ liệu cho ra cùng schema đích như reset, chỉ lịch sử dài hơn.
 
 Backend, nội dung, script, tài liệu: xong trên branch, `./mvnw verify` xanh (81 test), script test xanh (6).
 Nội dung YAML chỉ đổi cấu trúc (`jlptLevel` → `level`, `kanji` → `characters`, on/kun → `readings`), không đổi
-nghĩa hay chữ, nên không cần duyệt lại. Còn lại: frontend.
+nghĩa hay chữ, nên không cần duyệt lại. Frontend: xong (commit `87e44ef`, `d56a0ad`, `5e56795`).
+
+2026-12-05: content-reviewer xác nhận YAML chỉ đổi cấu trúc (0 lỗi nội dung). Cổng kiểm tra frontend xanh
+(83 test), script test xanh (6), backend unit + ArchUnit + Spotless xanh; integration test chưa chạy được ở máy
+không có Docker, chờ CI của PR.
 
 ## Checklist
 
