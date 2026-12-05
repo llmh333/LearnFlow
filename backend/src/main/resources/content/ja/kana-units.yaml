@@ -1,0 +1,413 @@
+# Kana course units: one lesson per kana row (yoon rows grouped). Hand-built from kana.yaml;
+# a person must review before flipping status to reviewed.
+units:
+  - key: ja.kana.u01
+    course: ja.course.kana
+    position: 1
+    title: Hiragana cơ bản
+    description: 46 chữ Hiragana cơ bản, học theo từng hàng.
+    status: draft
+    lessons:
+      - key: ja.kana.u01.l01
+        title: Hàng あ い う え お
+        status: draft
+        items:
+          - ja.kana.hira.a
+          - ja.kana.hira.i
+          - ja.kana.hira.u
+          - ja.kana.hira.e
+          - ja.kana.hira.o
+      - key: ja.kana.u01.l02
+        title: Hàng か き く け こ
+        status: draft
+        items:
+          - ja.kana.hira.ka
+          - ja.kana.hira.ki
+          - ja.kana.hira.ku
+          - ja.kana.hira.ke
+          - ja.kana.hira.ko
+      - key: ja.kana.u01.l03
+        title: Hàng さ し す せ そ
+        status: draft
+        items:
+          - ja.kana.hira.sa
+          - ja.kana.hira.shi
+          - ja.kana.hira.su
+          - ja.kana.hira.se
+          - ja.kana.hira.so
+      - key: ja.kana.u01.l04
+        title: Hàng た ち つ て と
+        status: draft
+        items:
+          - ja.kana.hira.ta
+          - ja.kana.hira.chi
+          - ja.kana.hira.tsu
+          - ja.kana.hira.te
+          - ja.kana.hira.to
+      - key: ja.kana.u01.l05
+        title: Hàng な に ぬ ね の
+        status: draft
+        items:
+          - ja.kana.hira.na
+          - ja.kana.hira.ni
+          - ja.kana.hira.nu
+          - ja.kana.hira.ne
+          - ja.kana.hira.no
+      - key: ja.kana.u01.l06
+        title: Hàng は ひ ふ へ ほ
+        status: draft
+        items:
+          - ja.kana.hira.ha
+          - ja.kana.hira.hi
+          - ja.kana.hira.fu
+          - ja.kana.hira.he
+          - ja.kana.hira.ho
+      - key: ja.kana.u01.l07
+        title: Hàng ま み む め も
+        status: draft
+        items:
+          - ja.kana.hira.ma
+          - ja.kana.hira.mi
+          - ja.kana.hira.mu
+          - ja.kana.hira.me
+          - ja.kana.hira.mo
+      - key: ja.kana.u01.l08
+        title: Hàng や ゆ よ
+        status: draft
+        items:
+          - ja.kana.hira.ya
+          - ja.kana.hira.yu
+          - ja.kana.hira.yo
+      - key: ja.kana.u01.l09
+        title: Hàng ら り る れ ろ
+        status: draft
+        items:
+          - ja.kana.hira.ra
+          - ja.kana.hira.ri
+          - ja.kana.hira.ru
+          - ja.kana.hira.re
+          - ja.kana.hira.ro
+      - key: ja.kana.u01.l10
+        title: Hàng わ を và chữ ん
+        status: draft
+        items:
+          - ja.kana.hira.wa
+          - ja.kana.hira.wo
+          - ja.kana.hira.n
+  - key: ja.kana.u02
+    course: ja.course.kana
+    position: 2
+    title: Hiragana âm đục và bán đục
+    description: Âm đục (dấu ゛) và âm bán đục (dấu ゜) của Hiragana.
+    status: draft
+    lessons:
+      - key: ja.kana.u02.l01
+        title: Hàng が ぎ ぐ げ ご
+        status: draft
+        items:
+          - ja.kana.hira.ga
+          - ja.kana.hira.gi
+          - ja.kana.hira.gu
+          - ja.kana.hira.ge
+          - ja.kana.hira.go
+      - key: ja.kana.u02.l02
+        title: Hàng ざ じ ず ぜ ぞ
+        status: draft
+        items:
+          - ja.kana.hira.za
+          - ja.kana.hira.ji
+          - ja.kana.hira.zu
+          - ja.kana.hira.ze
+          - ja.kana.hira.zo
+      - key: ja.kana.u02.l03
+        title: Hàng だ ぢ づ で ど
+        status: draft
+        items:
+          - ja.kana.hira.da
+          - ja.kana.hira.di
+          - ja.kana.hira.du
+          - ja.kana.hira.de
+          - ja.kana.hira.do
+      - key: ja.kana.u02.l04
+        title: Hàng ば び ぶ べ ぼ
+        status: draft
+        items:
+          - ja.kana.hira.ba
+          - ja.kana.hira.bi
+          - ja.kana.hira.bu
+          - ja.kana.hira.be
+          - ja.kana.hira.bo
+      - key: ja.kana.u02.l05
+        title: Hàng ぱ ぴ ぷ ぺ ぽ
+        status: draft
+        items:
+          - ja.kana.hira.pa
+          - ja.kana.hira.pi
+          - ja.kana.hira.pu
+          - ja.kana.hira.pe
+          - ja.kana.hira.po
+  - key: ja.kana.u03
+    course: ja.course.kana
+    position: 3
+    title: Hiragana âm ghép
+    description: Âm ghép với ゃ・ゅ・ょ nhỏ của Hiragana.
+    status: draft
+    lessons:
+      - key: ja.kana.u03.l01
+        title: Hàng きゃ・しゃ・ちゃ
+        status: draft
+        items:
+          - ja.kana.hira.kya
+          - ja.kana.hira.kyu
+          - ja.kana.hira.kyo
+          - ja.kana.hira.sha
+          - ja.kana.hira.shu
+          - ja.kana.hira.sho
+          - ja.kana.hira.cha
+          - ja.kana.hira.chu
+          - ja.kana.hira.cho
+      - key: ja.kana.u03.l02
+        title: Hàng にゃ・ひゃ
+        status: draft
+        items:
+          - ja.kana.hira.nya
+          - ja.kana.hira.nyu
+          - ja.kana.hira.nyo
+          - ja.kana.hira.hya
+          - ja.kana.hira.hyu
+          - ja.kana.hira.hyo
+      - key: ja.kana.u03.l03
+        title: Hàng みゃ・りゃ
+        status: draft
+        items:
+          - ja.kana.hira.mya
+          - ja.kana.hira.myu
+          - ja.kana.hira.myo
+          - ja.kana.hira.rya
+          - ja.kana.hira.ryu
+          - ja.kana.hira.ryo
+      - key: ja.kana.u03.l04
+        title: Hàng ぎゃ・じゃ
+        status: draft
+        items:
+          - ja.kana.hira.gya
+          - ja.kana.hira.gyu
+          - ja.kana.hira.gyo
+          - ja.kana.hira.ja
+          - ja.kana.hira.ju
+          - ja.kana.hira.jo
+      - key: ja.kana.u03.l05
+        title: Hàng びゃ・ぴゃ
+        status: draft
+        items:
+          - ja.kana.hira.bya
+          - ja.kana.hira.byu
+          - ja.kana.hira.byo
+          - ja.kana.hira.pya
+          - ja.kana.hira.pyu
+          - ja.kana.hira.pyo
+  - key: ja.kana.u04
+    course: ja.course.kana
+    position: 4
+    title: Katakana cơ bản
+    description: 46 chữ Katakana cơ bản, học theo từng hàng.
+    status: draft
+    lessons:
+      - key: ja.kana.u04.l01
+        title: Hàng ア イ ウ エ オ
+        status: draft
+        items:
+          - ja.kana.kata.a
+          - ja.kana.kata.i
+          - ja.kana.kata.u
+          - ja.kana.kata.e
+          - ja.kana.kata.o
+      - key: ja.kana.u04.l02
+        title: Hàng カ キ ク ケ コ
+        status: draft
+        items:
+          - ja.kana.kata.ka
+          - ja.kana.kata.ki
+          - ja.kana.kata.ku
+          - ja.kana.kata.ke
+          - ja.kana.kata.ko
+      - key: ja.kana.u04.l03
+        title: Hàng サ シ ス セ ソ
+        status: draft
+        items:
+          - ja.kana.kata.sa
+          - ja.kana.kata.shi
+          - ja.kana.kata.su
+          - ja.kana.kata.se
+          - ja.kana.kata.so
+      - key: ja.kana.u04.l04
+        title: Hàng タ チ ツ テ ト
+        status: draft
+        items:
+          - ja.kana.kata.ta
+          - ja.kana.kata.chi
+          - ja.kana.kata.tsu
+          - ja.kana.kata.te
+          - ja.kana.kata.to
+      - key: ja.kana.u04.l05
+        title: Hàng ナ ニ ヌ ネ ノ
+        status: draft
+        items:
+          - ja.kana.kata.na
+          - ja.kana.kata.ni
+          - ja.kana.kata.nu
+          - ja.kana.kata.ne
+          - ja.kana.kata.no
+      - key: ja.kana.u04.l06
+        title: Hàng ハ ヒ フ ヘ ホ
+        status: draft
+        items:
+          - ja.kana.kata.ha
+          - ja.kana.kata.hi
+          - ja.kana.kata.fu
+          - ja.kana.kata.he
+          - ja.kana.kata.ho
+      - key: ja.kana.u04.l07
+        title: Hàng マ ミ ム メ モ
+        status: draft
+        items:
+          - ja.kana.kata.ma
+          - ja.kana.kata.mi
+          - ja.kana.kata.mu
+          - ja.kana.kata.me
+          - ja.kana.kata.mo
+      - key: ja.kana.u04.l08
+        title: Hàng ヤ ユ ヨ
+        status: draft
+        items:
+          - ja.kana.kata.ya
+          - ja.kana.kata.yu
+          - ja.kana.kata.yo
+      - key: ja.kana.u04.l09
+        title: Hàng ラ リ ル レ ロ
+        status: draft
+        items:
+          - ja.kana.kata.ra
+          - ja.kana.kata.ri
+          - ja.kana.kata.ru
+          - ja.kana.kata.re
+          - ja.kana.kata.ro
+      - key: ja.kana.u04.l10
+        title: Hàng ワ ヲ và chữ ン
+        status: draft
+        items:
+          - ja.kana.kata.wa
+          - ja.kana.kata.wo
+          - ja.kana.kata.n
+  - key: ja.kana.u05
+    course: ja.course.kana
+    position: 5
+    title: Katakana âm đục và bán đục
+    description: Âm đục (dấu ゛) và âm bán đục (dấu ゜) của Katakana.
+    status: draft
+    lessons:
+      - key: ja.kana.u05.l01
+        title: Hàng ガ ギ グ ゲ ゴ
+        status: draft
+        items:
+          - ja.kana.kata.ga
+          - ja.kana.kata.gi
+          - ja.kana.kata.gu
+          - ja.kana.kata.ge
+          - ja.kana.kata.go
+      - key: ja.kana.u05.l02
+        title: Hàng ザ ジ ズ ゼ ゾ
+        status: draft
+        items:
+          - ja.kana.kata.za
+          - ja.kana.kata.ji
+          - ja.kana.kata.zu
+          - ja.kana.kata.ze
+          - ja.kana.kata.zo
+      - key: ja.kana.u05.l03
+        title: Hàng ダ ヂ ヅ デ ド
+        status: draft
+        items:
+          - ja.kana.kata.da
+          - ja.kana.kata.di
+          - ja.kana.kata.du
+          - ja.kana.kata.de
+          - ja.kana.kata.do
+      - key: ja.kana.u05.l04
+        title: Hàng バ ビ ブ ベ ボ
+        status: draft
+        items:
+          - ja.kana.kata.ba
+          - ja.kana.kata.bi
+          - ja.kana.kata.bu
+          - ja.kana.kata.be
+          - ja.kana.kata.bo
+      - key: ja.kana.u05.l05
+        title: Hàng パ ピ プ ペ ポ
+        status: draft
+        items:
+          - ja.kana.kata.pa
+          - ja.kana.kata.pi
+          - ja.kana.kata.pu
+          - ja.kana.kata.pe
+          - ja.kana.kata.po
+  - key: ja.kana.u06
+    course: ja.course.kana
+    position: 6
+    title: Katakana âm ghép
+    description: Âm ghép với ャ・ュ・ョ nhỏ của Katakana.
+    status: draft
+    lessons:
+      - key: ja.kana.u06.l01
+        title: Hàng キャ・シャ・チャ
+        status: draft
+        items:
+          - ja.kana.kata.kya
+          - ja.kana.kata.kyu
+          - ja.kana.kata.kyo
+          - ja.kana.kata.sha
+          - ja.kana.kata.shu
+          - ja.kana.kata.sho
+          - ja.kana.kata.cha
+          - ja.kana.kata.chu
+          - ja.kana.kata.cho
+      - key: ja.kana.u06.l02
+        title: Hàng ニャ・ヒャ
+        status: draft
+        items:
+          - ja.kana.kata.nya
+          - ja.kana.kata.nyu
+          - ja.kana.kata.nyo
+          - ja.kana.kata.hya
+          - ja.kana.kata.hyu
+          - ja.kana.kata.hyo
+      - key: ja.kana.u06.l03
+        title: Hàng ミャ・リャ
+        status: draft
+        items:
+          - ja.kana.kata.mya
+          - ja.kana.kata.myu
+          - ja.kana.kata.myo
+          - ja.kana.kata.rya
+          - ja.kana.kata.ryu
+          - ja.kana.kata.ryo
+      - key: ja.kana.u06.l04
+        title: Hàng ギャ・ジャ
+        status: draft
+        items:
+          - ja.kana.kata.gya
+          - ja.kana.kata.gyu
+          - ja.kana.kata.gyo
+          - ja.kana.kata.ja
+          - ja.kana.kata.ju
+          - ja.kana.kata.jo
+      - key: ja.kana.u06.l05
+        title: Hàng ビャ・ピャ
+        status: draft
+        items:
+          - ja.kana.kata.bya
+          - ja.kana.kata.byu
+          - ja.kana.kata.byo
+          - ja.kana.kata.pya
+          - ja.kana.kata.pyu
+          - ja.kana.kata.pyo
