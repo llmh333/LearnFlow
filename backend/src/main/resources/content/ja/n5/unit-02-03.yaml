@@ -9,11 +9,11 @@ units:
     canDo:
       - 'Hỏi và trả lời được một đồ vật là gì: 「これは何ですか」.'
       - 'Hỏi và nói được đồ vật là của ai: 「その時計は誰のですか」 — 「私のです」.'
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.n5.u02.l01
         title: Cái này là gì?
-        status: draft
+        status: reviewed
         items:
           - ja.word.kore
           - ja.word.sore
@@ -34,7 +34,7 @@ units:
           - ja.sentence.tatoeba-356396
       - key: ja.n5.u02.l02
         title: Của ai?
-        status: draft
+        status: reviewed
         items:
           - ja.word.kono
           - ja.word.sono
@@ -65,11 +65,11 @@ units:
       - 'Hỏi được một nơi ở đâu bằng 「〜はどこですか」.'
       - 'Nói được một nơi ở đâu bằng ここ, そこ, あそこ, như 「トイレはあそこです」.'
       - 'Nói được "cũng" bằng も: 「そこも病院です」.'
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.n5.u03.l01
         title: Ở trường
-        status: draft
+        status: reviewed
         items:
           - ja.word.koko
           - ja.word.soko
@@ -89,7 +89,7 @@ units:
           - ja.sentence.tatoeba-11052427
       - key: ja.n5.u03.l02
         title: Trong thành phố
-        status: draft
+        status: reviewed
         items:
           - ja.word.eki
           - ja.word.ginkou
@@ -109,7 +109,7 @@ units:
 
 grammar:
   - key: ja.grammar.kore-wa-n-desu
-    status: draft
+    status: reviewed
     source: ai
     pattern: これ／それ／あれ は N です
     meaningVi: Cái này / cái đó / cái kia là N
@@ -122,7 +122,7 @@ grammar:
       - ja.sentence.sore-wa-jisho-desu
       - ja.sentence.tatoeba-356396
   - key: ja.grammar.desu-ka
-    status: draft
+    status: reviewed
     source: ai
     pattern: ～ですか
     meaningVi: … không? / … à? (dấu hiệu câu hỏi)
@@ -134,7 +134,7 @@ grammar:
     examples:
       - ja.sentence.kore-wa-nan-desu-ka
   - key: ja.grammar.kono-n
-    status: draft
+    status: reviewed
     source: ai
     pattern: この／その／あの N
     meaningVi: N này / N đó / N kia
@@ -145,7 +145,7 @@ grammar:
     examples:
       - ja.sentence.sono-tokei-wa-dare-no-desu-ka
   - key: ja.grammar.n-no-n
-    status: draft
+    status: reviewed
     source: ai
     pattern: N1 の N2
     meaningVi: N2 của N1 / N2 về N1
@@ -157,7 +157,7 @@ grammar:
       - ja.sentence.kore-wa-watashi-no-kasa-desu
       - ja.sentence.kore-wa-eigo-no-hon-desu
   - key: ja.grammar.koko-wa-n-desu
-    status: draft
+    status: reviewed
     source: ai
     pattern: ここ／そこ／あそこ は N です・N は ここ／そこ／あそこ です
     meaningVi: Chỗ này / chỗ đó / chỗ kia là N; N ở đây / đó / kia
@@ -169,7 +169,7 @@ grammar:
       - ja.sentence.koko-wa-kyoushitsu-desu
       - ja.sentence.toire-wa-asoko-desu
   - key: ja.grammar.n-wa-doko-desu-ka
-    status: draft
+    status: reviewed
     source: ai
     pattern: N は どこ ですか
     meaningVi: N ở đâu?
@@ -181,7 +181,7 @@ grammar:
       - ja.sentence.erebeetaa-wa-doko-desu-ka
       - ja.sentence.tatoeba-143866
   - key: ja.grammar.n-mo
-    status: draft
+    status: reviewed
     source: ai
     pattern: N も
     meaningVi: N cũng …
@@ -195,73 +195,73 @@ grammar:
 
 sentences:
   - key: ja.sentence.kore-wa-nan-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: これは何ですか。
     reading: これはなんですか。
     translationVi: Cái này là cái gì?
   - key: ja.sentence.sore-wa-jisho-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: それは辞書です。
     reading: それはじしょです。
     translationVi: Đó là quyển từ điển.
   - key: ja.sentence.kore-wa-watashi-no-kasa-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: これは私の傘です。
     reading: これはわたしのかさです。
     translationVi: Đây là cái ô của tôi.
   - key: ja.sentence.sono-tokei-wa-dare-no-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: その時計は誰のですか。
     reading: そのとけいはだれのですか。
     translationVi: Cái đồng hồ đó là của ai?
   - key: ja.sentence.kore-wa-eigo-no-hon-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: これは英語の本です。
     reading: これはえいごのほんです。
     translationVi: Đây là sách tiếng Anh.
   - key: ja.sentence.koko-wa-kyoushitsu-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: ここは教室です。
     reading: ここはきょうしつです。
     translationVi: Đây là lớp học.
   - key: ja.sentence.toire-wa-asoko-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: トイレはあそこです。
     reading: トイレはあそこです。
     translationVi: Nhà vệ sinh ở đằng kia.
   - key: ja.sentence.erebeetaa-wa-doko-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: エレベーターはどこですか。
     reading: エレベーターはどこですか。
     translationVi: Thang máy ở đâu?
   - key: ja.sentence.eki-wa-soko-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 駅はそこです。
     reading: えきはそこです。
     translationVi: Nhà ga ở chỗ đó.
   - key: ja.sentence.watashi-no-kaisha-wa-asoko-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 私の会社はあそこです。
     reading: わたしのかいしゃはあそこです。
     translationVi: Công ty của tôi ở đằng kia.
   - key: ja.sentence.soko-mo-byouin-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: ここは病院です。そこも病院です。
     reading: ここはびょういんです。そこもびょういんです。
     translationVi: Đây là bệnh viện. Đó cũng là bệnh viện.
   - key: ja.sentence.koko-mo-byouin-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: ここも病院ですか。
     reading: ここもびょういんですか。

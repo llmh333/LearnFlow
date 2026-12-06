@@ -2,7 +2,7 @@
 # Vietnamese: hand-written/AI-drafted in kanji-n5.vi.tsv; a person must review before "reviewed".
 characters:
   - key: "ja.kanji.日"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+65E5"
     character: "日"
@@ -13,7 +13,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.一"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E00"
     character: "一"
@@ -24,7 +24,7 @@ characters:
     strokeCount: 1
     level: "n5"
   - key: "ja.kanji.国"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+56FD"
     character: "国"
@@ -35,7 +35,7 @@ characters:
     strokeCount: 8
     level: "n5"
   - key: "ja.kanji.会"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4F1A"
     character: "会"
@@ -46,7 +46,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.人"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4EBA"
     character: "人"
@@ -57,7 +57,7 @@ characters:
     strokeCount: 2
     level: "n5"
   - key: "ja.kanji.年"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5E74"
     character: "年"
@@ -68,7 +68,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.大"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5927"
     character: "大"
@@ -79,7 +79,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.十"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5341"
     character: "十"
@@ -90,7 +90,7 @@ characters:
     strokeCount: 2
     level: "n5"
   - key: "ja.kanji.二"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E8C"
     character: "二"
@@ -101,7 +101,7 @@ characters:
     strokeCount: 2
     level: "n5"
   - key: "ja.kanji.本"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+672C"
     character: "本"
@@ -112,7 +112,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.中"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E2D"
     character: "中"
@@ -123,7 +123,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.長"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+9577"
     character: "長"
@@ -134,7 +134,7 @@ characters:
     strokeCount: 8
     level: "n5"
   - key: "ja.kanji.出"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+51FA"
     character: "出"
@@ -145,7 +145,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.三"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E09"
     character: "三"
@@ -156,7 +156,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.時"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6642"
     character: "時"
@@ -167,7 +167,7 @@ characters:
     strokeCount: 10
     level: "n5"
   - key: "ja.kanji.行"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+884C"
     character: "行"
@@ -178,7 +178,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.社"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+793E"
     character: "社"
@@ -189,7 +189,7 @@ characters:
     strokeCount: 7
     level: "n5"
   - key: "ja.kanji.見"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+898B"
     character: "見"
@@ -200,7 +200,7 @@ characters:
     strokeCount: 7
     level: "n5"
   - key: "ja.kanji.月"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6708"
     character: "月"
@@ -211,7 +211,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.分"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5206"
     character: "分"
@@ -222,7 +222,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.後"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5F8C"
     character: "後"
@@ -233,7 +233,7 @@ characters:
     strokeCount: 9
     level: "n5"
   - key: "ja.kanji.前"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+524D"
     character: "前"
@@ -244,7 +244,7 @@ characters:
     strokeCount: 9
     level: "n5"
   - key: "ja.kanji.生"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+751F"
     character: "生"
@@ -255,7 +255,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.五"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E94"
     character: "五"
@@ -266,7 +266,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.間"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+9593"
     character: "間"
@@ -277,7 +277,7 @@ characters:
     strokeCount: 12
     level: "n5"
   - key: "ja.kanji.上"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E0A"
     character: "上"
@@ -288,7 +288,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.東"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6771"
     character: "東"
@@ -299,7 +299,7 @@ characters:
     strokeCount: 8
     level: "n5"
   - key: "ja.kanji.四"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+56DB"
     character: "四"
@@ -310,7 +310,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.今"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4ECA"
     character: "今"
@@ -321,7 +321,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.新"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+65B0"
     character: "新"
@@ -332,7 +332,7 @@ characters:
     strokeCount: 13
     level: "n5"
   - key: "ja.kanji.金"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+91D1"
     character: "金"
@@ -343,7 +343,7 @@ characters:
     strokeCount: 8
     level: "n5"
   - key: "ja.kanji.九"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E5D"
     character: "九"
@@ -354,7 +354,7 @@ characters:
     strokeCount: 2
     level: "n5"
   - key: "ja.kanji.入"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5165"
     character: "入"
@@ -365,7 +365,7 @@ characters:
     strokeCount: 2
     level: "n5"
   - key: "ja.kanji.立"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+7ACB"
     character: "立"
@@ -376,7 +376,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.手"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+624B"
     character: "手"
@@ -387,7 +387,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.学"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5B66"
     character: "学"
@@ -398,7 +398,7 @@ characters:
     strokeCount: 8
     level: "n5"
   - key: "ja.kanji.高"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+9AD8"
     character: "高"
@@ -409,7 +409,7 @@ characters:
     strokeCount: 10
     level: "n5"
   - key: "ja.kanji.円"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5186"
     character: "円"
@@ -420,7 +420,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.子"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5B50"
     character: "子"
@@ -431,7 +431,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.目"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+76EE"
     character: "目"
@@ -442,7 +442,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.外"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5916"
     character: "外"
@@ -453,7 +453,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.言"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+8A00"
     character: "言"
@@ -464,7 +464,7 @@ characters:
     strokeCount: 7
     level: "n5"
   - key: "ja.kanji.八"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+516B"
     character: "八"
@@ -475,7 +475,7 @@ characters:
     strokeCount: 2
     level: "n5"
   - key: "ja.kanji.六"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+516D"
     character: "六"
@@ -486,7 +486,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.下"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E0B"
     character: "下"
@@ -497,7 +497,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.来"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6765"
     character: "来"
@@ -508,7 +508,7 @@ characters:
     strokeCount: 7
     level: "n5"
   - key: "ja.kanji.気"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6C17"
     character: "気"
@@ -519,7 +519,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.小"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5C0F"
     character: "小"
@@ -530,7 +530,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.七"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E03"
     character: "七"
@@ -541,7 +541,7 @@ characters:
     strokeCount: 2
     level: "n5"
   - key: "ja.kanji.山"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5C71"
     character: "山"
@@ -552,7 +552,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.話"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+8A71"
     character: "話"
@@ -563,7 +563,7 @@ characters:
     strokeCount: 13
     level: "n5"
   - key: "ja.kanji.多"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+591A"
     character: "多"
@@ -574,7 +574,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.安"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5B89"
     character: "安"
@@ -585,7 +585,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.女"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5973"
     character: "女"
@@ -596,7 +596,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.北"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5317"
     character: "北"
@@ -607,7 +607,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.午"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5348"
     character: "午"
@@ -618,7 +618,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.百"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+767E"
     character: "百"
@@ -629,7 +629,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.書"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+66F8"
     character: "書"
@@ -640,7 +640,7 @@ characters:
     strokeCount: 10
     level: "n5"
   - key: "ja.kanji.先"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5148"
     character: "先"
@@ -651,7 +651,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.名"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+540D"
     character: "名"
@@ -662,7 +662,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.川"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5DDD"
     character: "川"
@@ -673,7 +673,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.千"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5343"
     character: "千"
@@ -684,7 +684,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.道"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+9053"
     character: "道"
@@ -695,7 +695,7 @@ characters:
     strokeCount: 12
     level: "n5"
   - key: "ja.kanji.水"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6C34"
     character: "水"
@@ -706,7 +706,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.半"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+534A"
     character: "半"
@@ -717,7 +717,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.男"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+7537"
     character: "男"
@@ -728,7 +728,7 @@ characters:
     strokeCount: 7
     level: "n5"
   - key: "ja.kanji.西"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+897F"
     character: "西"
@@ -739,7 +739,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.電"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+96FB"
     character: "電"
@@ -750,7 +750,7 @@ characters:
     strokeCount: 13
     level: "n5"
   - key: "ja.kanji.口"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+53E3"
     character: "口"
@@ -761,7 +761,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.少"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5C11"
     character: "少"
@@ -772,7 +772,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.校"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6821"
     character: "校"
@@ -783,7 +783,7 @@ characters:
     strokeCount: 10
     level: "n5"
   - key: "ja.kanji.語"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+8A9E"
     character: "語"
@@ -794,7 +794,7 @@ characters:
     strokeCount: 14
     level: "n5"
   - key: "ja.kanji.空"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+7A7A"
     character: "空"
@@ -805,7 +805,7 @@ characters:
     strokeCount: 8
     level: "n5"
   - key: "ja.kanji.土"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+571F"
     character: "土"
@@ -816,7 +816,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.木"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6728"
     character: "木"
@@ -827,7 +827,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.聞"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+805E"
     character: "聞"
@@ -838,7 +838,7 @@ characters:
     strokeCount: 14
     level: "n5"
   - key: "ja.kanji.食"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+98DF"
     character: "食"
@@ -849,7 +849,7 @@ characters:
     strokeCount: 9
     level: "n5"
   - key: "ja.kanji.車"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+8ECA"
     character: "車"
@@ -860,7 +860,7 @@ characters:
     strokeCount: 7
     level: "n5"
   - key: "ja.kanji.何"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4F55"
     character: "何"
@@ -871,7 +871,7 @@ characters:
     strokeCount: 7
     level: "n5"
   - key: "ja.kanji.南"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5357"
     character: "南"
@@ -882,7 +882,7 @@ characters:
     strokeCount: 9
     level: "n5"
   - key: "ja.kanji.足"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+8DB3"
     character: "足"
@@ -893,7 +893,7 @@ characters:
     strokeCount: 7
     level: "n5"
   - key: "ja.kanji.万"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4E07"
     character: "万"
@@ -904,7 +904,7 @@ characters:
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.店"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5E97"
     character: "店"
@@ -915,7 +915,7 @@ characters:
     strokeCount: 8
     level: "n5"
   - key: "ja.kanji.毎"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6BCE"
     character: "毎"
@@ -926,7 +926,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.白"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+767D"
     character: "白"
@@ -937,7 +937,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.古"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+53E4"
     character: "古"
@@ -948,7 +948,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.天"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5929"
     character: "天"
@@ -959,7 +959,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.買"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+8CB7"
     character: "買"
@@ -970,7 +970,7 @@ characters:
     strokeCount: 12
     level: "n5"
   - key: "ja.kanji.週"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+9031"
     character: "週"
@@ -981,7 +981,7 @@ characters:
     strokeCount: 11
     level: "n5"
   - key: "ja.kanji.母"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+6BCD"
     character: "母"
@@ -992,7 +992,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.火"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+706B"
     character: "火"
@@ -1003,7 +1003,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.花"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+82B1"
     character: "花"
@@ -1014,7 +1014,7 @@ characters:
     strokeCount: 7
     level: "n5"
   - key: "ja.kanji.右"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+53F3"
     character: "右"
@@ -1025,7 +1025,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.読"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+8AAD"
     character: "読"
@@ -1036,7 +1036,7 @@ characters:
     strokeCount: 14
     level: "n5"
   - key: "ja.kanji.友"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+53CB"
     character: "友"
@@ -1047,7 +1047,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.左"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+5DE6"
     character: "左"
@@ -1058,7 +1058,7 @@ characters:
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.休"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+4F11"
     character: "休"
@@ -1069,7 +1069,7 @@ characters:
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.父"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+7236"
     character: "父"
@@ -1080,7 +1080,7 @@ characters:
     strokeCount: 4
     level: "n5"
   - key: "ja.kanji.駅"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+99C5"
     character: "駅"
@@ -1091,7 +1091,7 @@ characters:
     strokeCount: 14
     level: "n5"
   - key: "ja.kanji.雨"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+96E8"
     character: "雨"
@@ -1102,7 +1102,7 @@ characters:
     strokeCount: 8
     level: "n5"
   - key: "ja.kanji.飲"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+98F2"
     character: "飲"
@@ -1113,7 +1113,7 @@ characters:
     strokeCount: 12
     level: "n5"
   - key: "ja.kanji.魚"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+9B5A"
     character: "魚"
@@ -1124,7 +1124,7 @@ characters:
     strokeCount: 11
     level: "n5"
   - key: "ja.kanji.耳"
-    status: "draft"
+    status: "reviewed"
     source: "kanjidic2"
     sourceRef: "U+8033"
     character: "耳"
