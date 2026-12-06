@@ -3,8 +3,9 @@
 > Bối cảnh: R0–R4 đã merge vào `dev`, nhưng `main` (bản đang chạy trên VPS) vẫn là LearnFlow cũ trước reset
 > database (D12). Plan này đưa bản mới lên prod với chi phí cố định nhỏ nhất, theo D6 ("giữ 1 VPS, tối ưu chi
 > phí; scale khi có người trả phí").
-> Trạng thái: **đã chốt, sẵn sàng làm** (2026-12-05; D38 đổi sang Cloudflare proxy ngày 2026-12-06). Quyết định
-> D35–D38 trong decision log.
+> Trạng thái: **đang thực hiện** (2026-12-06). **D39 thay D35**: máy chủ là AWS Lightsail `micro_3_0` ở Singapore
+> (7 USD/tháng, IP `18.139.50.192`), đã tạo. **D40 thay D36**: ra mắt công khai, không beta kín, nội dung đã
+> `reviewed`. Phần còn lại (Cloudflare proxy, Origin Certificate, Brevo, Groq, sao lưu) giữ nguyên.
 
 ## 1. Chi phí mục tiêu
 
