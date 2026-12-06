@@ -3,7 +3,8 @@
 > Bối cảnh: R0–R4 đã merge vào `dev`, nhưng `main` (bản đang chạy trên VPS) vẫn là LearnFlow cũ trước reset
 > database (D12). Plan này đưa bản mới lên prod với chi phí cố định nhỏ nhất, theo D6 ("giữ 1 VPS, tối ưu chi
 > phí; scale khi có người trả phí").
-> Trạng thái: **đã chốt, sẵn sàng làm** (2026-12-05). Quyết định D35–D38 trong decision log.
+> Trạng thái: **đã chốt, sẵn sàng làm** (2026-12-05; D38 đổi sang Cloudflare proxy ngày 2026-12-06). Quyết định
+> D35–D38 trong decision log.
 
 ## 1. Chi phí mục tiêu
 
@@ -11,8 +12,8 @@
 |---|---|---|
 | Máy chủ | **VPS đang có** (1 vCPU / 1 GB), chạy 3 container: Postgres, backend, Caddy (D35) | giá VPS hiện tại (không đổi) |
 | Tên miền | Tên miền đang có; chưa có thì mua TLD rẻ, hoặc subdomain miễn phí (DuckDNS) cho giai đoạn beta | ~0–1 USD (chia theo năm) |
-| DNS | Cloudflare DNS, chế độ **DNS only** (không proxy, để Caddy tự lấy chứng chỉ Let's Encrypt) | 0 |
-| HTTPS | Caddy + Let's Encrypt (đã có trong image frontend) | 0 |
+| DNS + proxy | Cloudflare (tên miền đã ở đây), bản ghi **Proxied** (đám mây cam): ẩn IP VPS, chống DDoS cơ bản, cache file tĩnh | 0 |
+| HTTPS | Trình duyệt → Cloudflare: chứng chỉ Cloudflare. Cloudflare → VPS: chế độ **Full (strict)** với **Cloudflare Origin Certificate** (hạn 15 năm) cài trong Caddy | 0 |
 | Build + registry | GitHub Actions + ghcr.io (repo **public** → không giới hạn phút, package public miễn phí) | 0 |
 | Email (đặt lại mật khẩu) | Brevo free: 300 email/ngày, dùng SMTP (D38) | 0 |
 | AI | Groq free tier làm provider mặc định, quota 20 lượt/người/ngày (D37) | 0 |
@@ -40,7 +41,7 @@ trước khi mua**.
 | D35 | Hạ tầng prod | Giữ VPS 1 vCPU / 1 GB hiện tại, 3 container, Postgres tự host. Thêm 2 GB swap, giới hạn RAM từng container, tinh chỉnh Postgres cho 1 GB | Chi phí cố định nhỏ nhất, không chuyển dữ liệu; RAM đo được ~300 MB/960 MB khi chưa có Postgres (ghi chú D17 trong `docker-compose.yml`). |
 | D36 | Nội dung chưa duyệt trên prod | Prod chạy **beta kín**: bật `APP_CONTENT_INCLUDE_DRAFTS=true` bằng biến môi trường, đăng ký mở cho nhóm nhỏ (D1), hiện nhãn "Beta — nội dung đang được duyệt". Tắt cờ này trước khi mở công khai, khi Kana + N5 Unit 0–1 đã `reviewed` | Prod hiện chỉ import mục `reviewed`, mà chưa mục nào được duyệt → app sẽ không có bài học. Beta kín cho người học thật dùng sớm mà không công khai nội dung chưa duyệt. |
 | D37 | AI rẻ nhất | Provider mặc định trên prod: **Groq** (free tier, giới hạn theo từng model); `app.ai.daily-quota` = 20 lượt/người/ngày. Đổi provider chỉ bằng `.env` (đã hỗ trợ) | AI là chi phí biến đổi duy nhất; quota D8 chặn đội phí. Gemini free tier thấp hơn (ghi chú README); Claude giữ làm lựa chọn trả phí khi có thanh toán. |
-| D38 | Dịch vụ ngoài miễn phí | Email: Brevo free (SMTP, 300/ngày). DNS: Cloudflare (DNS only). Sao lưu ngoài máy: một object storage có hạn mức free (B2/R2), đẩy bằng `rclone` sau `pg_dump`. Giám sát: uptime check miễn phí trên `/api/v1/health` | Mỗi dịch vụ đều có gói free đủ cho beta; không có cam kết tháng. Bản sao lưu chỉ nằm trên VPS thì mất cùng VPS. |
+| D38 | Mạng, HTTPS và dịch vụ ngoài | **Cloudflare proxy + Full (strict) + Cloudflare Origin Certificate trong Caddy** (thay Let's Encrypt). Caddy chỉ tin dải IP Cloudflare và lấy IP thật từ `CF-Connecting-IP`; VPS chỉ nhận 80/443 từ Cloudflare. Email: Brevo free (SMTP, 300/ngày). Sao lưu ngoài máy: object storage free (B2/R2) bằng `rclone`. Giám sát: uptime check miễn phí trên `/api/v1/health` | Có người dùng thật thì cần ẩn IP và chống DDoS cơ bản cho VPS 1 GB; cache tĩnh ở Cloudflare làm trang nhanh hơn và VPS đỡ tải; chứng chỉ origin 15 năm bỏ rủi ro gia hạn. Tên miền đã ở Cloudflare nên không thêm dịch vụ nào. Không dùng chế độ Flexible (đoạn Cloudflare → VPS không mã hoá). |
 
 ## 3. Việc phải làm trước khi deploy
 
@@ -51,8 +52,13 @@ trước khi mua**.
 - [ ] Tinh chỉnh Postgres cho 1 GB: `shared_buffers=64MB`, `max_connections=20`, `work_mem=2MB` (qua `command:`).
 - [ ] Biến môi trường prod mới trong compose: `APP_CONTENT_INCLUDE_DRAFTS` (mặc định `false`), `APP_AI_DAILY_QUOTA`.
 - [ ] Frontend: nhãn Beta khi backend báo đang chạy nội dung nháp (thêm cờ vào `GET /api/v1/health`).
-- [ ] Caddy: `Cache-Control: public, max-age=31536000, immutable` cho `/assets/*` (file có hash) để giảm băng thông;
-      `encode zstd gzip`.
+- [ ] Caddy dùng chứng chỉ origin thay Let's Encrypt: `tls /certs/origin.pem /certs/origin.key`, thư mục `certs/` trên
+      VPS mount read-only vào container frontend; bỏ khối `email {$ACME_EMAIL}`.
+- [ ] Caddy lấy IP thật (D38): `servers { trusted_proxies static <dải IP Cloudflare> }` +
+      `client_ip_headers CF-Connecting-IP`, để `X-Forwarded-For` gửi vào backend là IP người dùng (giới hạn đăng nhập
+      sai tính theo IP). Danh sách dải IP lấy từ `https://www.cloudflare.com/ips-v4` và `ips-v6`.
+- [ ] Caddy: `Cache-Control: public, max-age=31536000, immutable` cho `/assets/*` (file có hash) để Cloudflare cache;
+      `Cache-Control: no-store` cho `/api/*`; `encode zstd gzip`.
 - [ ] `scripts/backup.sh`: sau `pg_dump`, đẩy bản sao lên object storage bằng `rclone` nếu có cấu hình; giữ 14 ngày ở
       cả hai nơi.
 - [ ] `.env.example` + `README.md`: liệt kê biến mới, hướng dẫn Brevo, Groq, rclone.
@@ -60,11 +66,22 @@ trước khi mua**.
 ### B. Chuẩn bị VPS (làm tay một lần)
 - [ ] Backup DB cũ: `scripts/backup.sh`, tải file về máy cá nhân.
 - [ ] Bật 2 GB swap (`fallocate` + `/etc/fstab`), `vm.swappiness=10`.
-- [ ] Tường lửa: chỉ mở 22, 80, 443 (`ufw`); SSH chỉ dùng key.
+- [ ] Tường lửa: SSH (22) chỉ dùng key; 80/443 **chỉ nhận từ dải IP Cloudflare**. Lưu ý Docker ghi luật iptables riêng
+      cho cổng publish và **bỏ qua `ufw`**: chặn bằng chain `DOCKER-USER` (hoặc `ufw-docker`), rồi kiểm tra từ một máy
+      ngoài rằng `curl https://<IP VPS>` không trả lời.
+- [ ] Đặt chứng chỉ origin vào `/opt/learnflow/certs/origin.pem` và `origin.key` (quyền 600, chủ root).
 - [ ] Docker log rotation (`/etc/docker/daemon.json`: `max-size=10m`, `max-file=3`) để log không đầy đĩa.
 - [ ] Cập nhật `/opt/learnflow/docker-compose.yml` và `.env` theo mục 4.
 
-### C. Tài khoản dịch vụ miễn phí (người làm)
+### C. Cloudflare (người làm, trên dashboard)
+- [ ] Bản ghi `A` (và `AAAA` nếu có) của tên miền trỏ về VPS, trạng thái **Proxied**.
+- [ ] SSL/TLS → Overview: **Full (strict)**. Edge Certificates: bật **Always Use HTTPS**, Minimum TLS 1.2.
+- [ ] SSL/TLS → Origin Server: tạo **Origin Certificate** (RSA hoặc ECDSA, hạn 15 năm) cho `<tên miền>` và
+      `*.<tên miền>`; lưu cert + private key (key chỉ hiện một lần).
+- [ ] Caching → Cache Rules: bỏ qua cache cho `/api/*`; `/assets/*` theo header của Caddy.
+- [ ] Không bật Rocket Loader hay tự động sửa JS/HTML (có thể làm hỏng SPA).
+
+### D. Tài khoản dịch vụ miễn phí (người làm)
 - [ ] Brevo: tạo tài khoản, xác minh domain gửi (SPF/DKIM trên Cloudflare), lấy SMTP key.
 - [ ] Groq: tạo API key.
 - [ ] Object storage free (B2 hoặc R2): tạo bucket + key cho `rclone`.
@@ -74,8 +91,7 @@ trước khi mua**.
 
 ```
 GHCR_OWNER=llmh333
-DOMAIN=<tên miền>
-ACME_EMAIL=<email nhận cảnh báo chứng chỉ>
+DOMAIN=<tên miền>                    # chứng chỉ: /opt/learnflow/certs (Origin Certificate, D38)
 POSTGRES_DB=learnflow
 POSTGRES_USER=learnflow
 POSTGRES_PASSWORD=<mật khẩu mạnh, khác dev>
@@ -98,10 +114,15 @@ MAIL_FROM=LearnFlow <no-reply@<tên miền>>
 2. Trên VPS: backup DB cũ (mục 3B) — **bước này không bỏ qua**.
 3. Xoá schema cũ (D12, mất toàn bộ dữ liệu cũ):
    `docker exec learnflow-postgres psql -U learnflow -d learnflow -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"`
-4. Mở PR `dev` → `main`, merge. `deploy.yml` build image và chạy `docker compose --profile prod pull && up -d`.
-5. Kiểm tra: `docker compose logs backend` có "Imported content" và Flyway V1–V39; `https://<domain>/api/v1/health`
-   trả UP; đăng ký → onboarding → Today → học 1 bài → streak 1; quên mật khẩu nhận được email.
-6. Đặt cron backup 03:00 hằng ngày; thử khôi phục một bản backup vào container tạm để chắc bản sao dùng được.
+4. Làm mục 3C (Cloudflare) và đặt chứng chỉ origin trên VPS **trước** khi merge, để Caddy khởi động được với HTTPS.
+5. Mở PR `dev` → `main`, merge. `deploy.yml` build image và chạy `docker compose --profile prod pull && up -d`.
+6. Kiểm tra:
+   - `docker compose logs backend` có "Imported content" và Flyway V1–V39; `https://<domain>/api/v1/health` trả UP.
+   - Ổ khoá trên trình duyệt hợp lệ; `curl -I https://<domain>` có header `cf-ray` (đi qua Cloudflare).
+   - Truy cập thẳng IP VPS từ máy ngoài bị chặn.
+   - Log Caddy ghi IP thật của bạn (không phải IP Cloudflare); nhập sai mật khẩu nhiều lần chỉ khoá đúng IP đó.
+   - Đăng ký → onboarding → Today → học 1 bài → streak 1; quên mật khẩu nhận được email; hội thoại AI stream chạy.
+7. Đặt cron backup 03:00 hằng ngày; thử khôi phục một bản backup vào container tạm để chắc bản sao dùng được.
 
 ## 6. Khi nào tốn thêm tiền
 
@@ -110,7 +131,6 @@ MAIL_FROM=LearnFlow <no-reply@<tên miền>>
 | RAM dùng > 85% kéo dài hoặc swap dùng nhiều, phản hồi chậm | Nâng VPS lên 2 GB (cùng nhà cung cấp) trước khi tách dịch vụ |
 | Hết quota Groq free thường xuyên | Chuyển AI sang trả phí **chỉ** cho người dùng trả phí (thanh toán, sau R7); người dùng free giữ quota thấp |
 | > 300 email/ngày | Gói Brevo trả phí thấp nhất, hoặc Resend free 3.000/tháng |
-| Mở công khai, cần chịu tải tốt hơn | Bật proxy Cloudflare (cache tĩnh, chống DDoS cơ bản) — cần chuyển Caddy sang DNS-01 hoặc chứng chỉ Origin |
 
 ## 7. Rủi ro
 
@@ -120,7 +140,10 @@ MAIL_FROM=LearnFlow <no-reply@<tên miền>>
 | Mất dữ liệu do xoá schema cũ | Backup + tải về trước bước 3; dữ liệu cũ chỉ của chủ dự án |
 | Nội dung nháp có lỗi trên prod | Chỉ beta kín (D36), nhãn Beta rõ ràng, duyệt Kana + N5 Unit 0–1 trước khi mở công khai |
 | Groq đổi hạn mức free | Đổi provider bằng `.env` không cần build lại; quota per-user giữ tổng lượt gọi thấp |
-| VPS hỏng | Bản sao lưu ngoài máy (D38); dựng lại theo runbook mục 5 trên VPS mới |
+| VPS hỏng | Bản sao lưu ngoài máy (D38); dựng lại theo runbook mục 5 trên VPS mới, đổi IP trong bản ghi Cloudflare |
+| Docker bỏ qua `ufw`, VPS vẫn lộ qua IP | Chặn ở chain `DOCKER-USER`; kiểm tra từ máy ngoài (runbook bước 6) |
+| Khoá đăng nhập nhầm người khi mọi request mang IP Cloudflare | Caddy `trusted_proxies` + `CF-Connecting-IP` (mục 3A); kiểm tra ở runbook bước 6 |
+| Cloudflare free ngắt kết nối không có dữ liệu sau ~100 giây (ảnh hưởng hội thoại AI dạng stream) | Phản hồi AI hiện ngắn hơn nhiều; nếu cần, backend gửi comment SSE giữ kết nối mỗi 15–30 giây |
 
 ## 8. Checklist
 
@@ -128,13 +151,14 @@ MAIL_FROM=LearnFlow <no-reply@<tên miền>>
 - [ ] Postgres không publish cổng ở prod
 - [ ] `mem_limit` + tinh chỉnh Postgres
 - [ ] Biến `APP_CONTENT_INCLUDE_DRAFTS`, `APP_AI_DAILY_QUOTA` trong compose; cờ "drafts" trong health + nhãn Beta
-- [ ] Cache header + zstd trong Caddyfile
+- [ ] Caddy: chứng chỉ origin, `trusted_proxies` Cloudflare + `CF-Connecting-IP`, cache header, zstd
 - [ ] `backup.sh` đẩy bản sao bằng `rclone`
 - [ ] `.env.example`, `README.md`
 
 ### B. VPS + dịch vụ (người làm)
 - [ ] Backup DB cũ và tải về
-- [ ] Swap, `ufw`, log rotation
+- [ ] Swap, log rotation; tường lửa chỉ nhận 80/443 từ Cloudflare (gồm `DOCKER-USER`)
+- [ ] Cloudflare: Proxied, Full (strict), Origin Certificate đặt trên VPS, cache rule `/api/*`
 - [ ] Brevo, Groq, object storage, uptime monitor
 - [ ] `.env` theo mục 4
 

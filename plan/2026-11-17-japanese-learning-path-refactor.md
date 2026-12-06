@@ -56,7 +56,7 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D35 | Hạ tầng prod (2026-12-05) | Giữ VPS 1 vCPU / 1 GB hiện tại, 3 container, Postgres tự host; thêm swap 2 GB, `mem_limit` từng container, tinh chỉnh Postgres cho 1 GB | Chi phí cố định nhỏ nhất. Oracle Always Free có rủi ro thu hồi máy "idle"; Hetzner Singapore đắt. Plan: `plan/2026-12-05-deploy-low-cost.md`. |
 | D36 | Nội dung nháp trên prod (2026-12-05) | Beta kín: `APP_CONTENT_INCLUDE_DRAFTS=true` qua biến môi trường, đăng ký mở cho nhóm nhỏ, nhãn "Beta" trên UI; tắt trước khi mở công khai | Prod chỉ import mục `reviewed`, chưa mục nào được duyệt → không có bài học. |
 | D37 | AI trên prod (2026-12-05) | Groq free tier làm provider mặc định, `app.ai.daily-quota` = 20; Claude giữ cho người dùng trả phí sau này | AI là chi phí biến đổi duy nhất; đổi provider không cần build lại. |
-| D38 | Dịch vụ ngoài (2026-12-05) | Brevo free (SMTP, 300/ngày), Cloudflare DNS (DNS only), sao lưu ngoài máy lên object storage free bằng `rclone`, uptime check miễn phí trên `/api/v1/health` | Gói free đủ cho beta; bản sao chỉ trên VPS thì mất cùng VPS. |
+| D38 | Mạng, HTTPS và dịch vụ ngoài (2026-12-06) | Cloudflare proxy + Full (strict) + Cloudflare Origin Certificate trong Caddy (thay Let's Encrypt); Caddy tin dải IP Cloudflare, lấy IP thật từ `CF-Connecting-IP`; VPS chỉ nhận 80/443 từ Cloudflare. Brevo free (SMTP, 300/ngày), sao lưu ngoài máy lên object storage free bằng `rclone`, uptime check miễn phí trên `/api/v1/health` | Có người dùng thật thì cần ẩn IP, chống DDoS cơ bản và cache tĩnh cho VPS 1 GB; chứng chỉ origin 15 năm bỏ rủi ro gia hạn; tên miền đã ở Cloudflare. Không dùng Flexible (đoạn Cloudflare → VPS không mã hoá). |
 
 ## 3. Nguồn nội dung tiếng Nhật
 
