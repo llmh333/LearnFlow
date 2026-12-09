@@ -78,3 +78,36 @@ describe('apiFetch auth handling', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('apiFetch in a production build', () => {
+  const fetchMock = vi.fn<typeof fetch>()
+
+  beforeEach(() => {
+    vi.stubEnv('DEV', false)
+    vi.stubEnv('VITE_USE_MOCK', 'false')
+    vi.stubGlobal('fetch', fetchMock)
+    useAuthStore.setState({ token: 'token', user: USER, status: 'authenticated' })
+  })
+
+  afterEach(() => {
+    fetchMock.mockReset()
+    vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+    localStorage.clear()
+  })
+
+  it('ignores a mock flag left in localStorage and calls the real API', async () => {
+    localStorage.setItem('learnflow_mock_mode', 'true')
+    fetchMock.mockResolvedValue(json(200, { real: true }))
+
+    await expect(apiFetch('/account/profile')).resolves.toEqual({ real: true })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('surfaces a network error instead of falling back to mock data', async () => {
+    fetchMock.mockRejectedValue(new TypeError('Failed to fetch'))
+
+    await expect(apiFetch('/account/profile')).rejects.toBeInstanceOf(TypeError)
+    expect(localStorage.getItem('learnflow_mock_mode')).toBeNull()
+  })
+})

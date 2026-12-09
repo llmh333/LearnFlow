@@ -1,4 +1,4 @@
-import { isMockMode, handleMockRequest, setMockMode } from '@/mock'
+import { isMockAvailable, isMockMode, handleMockRequest, setMockMode } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
 import type { AuthResponse, ProblemDetail } from '@/types/domain'
 
@@ -62,7 +62,8 @@ function redirectToLogin() {
  * that fails it clears the auth store and redirects to /login (a full navigation, since this runs
  * outside the React tree).
  *
- * If Mock Mode is enabled (or the backend is unreachable), delegates to the mock service.
+ * If Mock Mode is enabled (or, in a build that offers Mock Mode, the backend is unreachable),
+ * delegates to the mock service. Production builds surface the network error instead.
  */
 export async function apiFetch<T>(path: string, init?: RequestInit, retried = false): Promise<T> {
   if (isMockMode()) {
@@ -85,7 +86,7 @@ export async function apiFetch<T>(path: string, init?: RequestInit, retried = fa
     })
   } catch (err) {
     // If backend is not running and we are in the browser, seamlessly fall back to mock data
-    if (err instanceof TypeError) {
+    if (err instanceof TypeError && isMockAvailable()) {
       console.warn(`[LearnFlow API] Backend unreachable at ${path}. Falling back to Mock Mode.`)
       setMockMode(true)
       return handleMockRequest<T>(path, init)
