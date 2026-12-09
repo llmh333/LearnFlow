@@ -5,7 +5,8 @@
 > phí; scale khi có người trả phí").
 > Trạng thái: **đang thực hiện** (2026-12-06). **D39 thay D35**: máy chủ là AWS Lightsail `micro_3_0` ở Singapore
 > (7 USD/tháng, IP `18.139.50.192`), đã tạo. **D40 thay D36**: ra mắt công khai, không beta kín, nội dung đã
-> `reviewed`. Phần còn lại (Cloudflare proxy, Origin Certificate, Brevo, Groq, sao lưu) giữ nguyên.
+> `reviewed`. **D41**: tên miền `flowos.io.vn`, email gửi bằng Resend thay Brevo. Phần còn lại (Cloudflare
+> proxy, Origin Certificate, Groq, sao lưu) giữ nguyên. Các dòng Brevo bên dưới đã được D41 thay thế.
 
 ## 1. Chi phí mục tiêu
 
@@ -83,7 +84,7 @@ trước khi mua**.
 - [ ] Không bật Rocket Loader hay tự động sửa JS/HTML (có thể làm hỏng SPA).
 
 ### D. Tài khoản dịch vụ miễn phí (người làm)
-- [ ] Brevo: tạo tài khoản, xác minh domain gửi (SPF/DKIM trên Cloudflare), lấy SMTP key.
+- [ ] Resend (D41, thay Brevo): xác minh domain gửi (DKIM/SPF trên Cloudflare), tạo API key quyền gửi.
 - [ ] Groq: tạo API key.
 - [ ] Object storage free (B2 hoặc R2): tạo bucket + key cho `rclone`.
 - [ ] Uptime monitor: thêm check `https://<domain>/api/v1/health`, báo qua email.
@@ -92,21 +93,20 @@ trước khi mua**.
 
 ```
 GHCR_OWNER=llmh333
-DOMAIN=<tên miền>                    # chứng chỉ: /opt/learnflow/certs (Origin Certificate, D38)
+DOMAIN=flowos.io.vn                 # chứng chỉ: /opt/learnflow/certs (Origin Certificate, D38)
 POSTGRES_DB=learnflow
 POSTGRES_USER=learnflow
 POSTGRES_PASSWORD=<mật khẩu mạnh, khác dev>
 JWT_SECRET=<chuỗi ngẫu nhiên ≥ 32 byte>
-REGISTRATION_ENABLED=true            # beta kín (D36); tắt khi đủ người
-APP_CONTENT_INCLUDE_DRAFTS=true      # D36; false trước khi mở công khai
+REGISTRATION_ENABLED=true            # D40: ra mắt công khai; prod giữ include-drafts=false
 AI_PROVIDER=groq                     # D37
 GROQ_API_KEY=<key>
 APP_AI_DAILY_QUOTA=20                # D37
-SMTP_HOST=smtp-relay.brevo.com       # D38
+SMTP_HOST=smtp.resend.com           # D41 (thay Brevo)
 SMTP_PORT=587
-SMTP_USERNAME=<login Brevo>
-SMTP_PASSWORD=<SMTP key>
-MAIL_FROM=LearnFlow <no-reply@<tên miền>>
+SMTP_USERNAME=resend
+SMTP_PASSWORD=<Resend API key, quyền gửi>
+MAIL_FROM=LearnFlow <no-reply@flowos.io.vn>
 ```
 
 ## 5. Lần deploy đầu (runbook)
