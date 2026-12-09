@@ -48,3 +48,6 @@ frontend/dist/
 # Claude Code (personal settings and hook cache stay local)
 .claude/settings.local.json
 .claude/.format-cache
+
+# Cloudflare Origin Certificate on the server (D38)
+/certs/

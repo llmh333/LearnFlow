@@ -1,13 +1,30 @@
+# Production front door (D38): Cloudflare proxies every request ("Full (strict)" SSL), so Caddy
+# serves the Cloudflare Origin Certificate mounted at /certs instead of asking Let's Encrypt.
 {
-	email {$ACME_EMAIL}
+	servers {
+		# Only Cloudflare may claim a client IP; refresh with https://www.cloudflare.com/ips-v4
+		# and /ips-v6 if Cloudflare adds ranges.
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		client_ip_headers CF-Connecting-IP
+	}
 }
 
 {$DOMAIN} {
-	encode gzip
+	tls /certs/origin.pem /certs/origin.key
+	encode zstd gzip
 
 	handle /api/* {
-		reverse_proxy backend:8080
+		header Cache-Control "no-store"
+		reverse_proxy backend:8080 {
+			# The real visitor IP (from CF-Connecting-IP via trusted_proxies), not Cloudflare's:
+			# the backend's login rate limit keys on it.
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
+
+	# Vite puts content hashes in asset file names, so they can be cached for a year.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
 
 	handle {
 		root * /srv
