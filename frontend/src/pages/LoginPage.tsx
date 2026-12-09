@@ -11,7 +11,7 @@ import {
 import { ApiError } from '@/api/client'
 import { ChinaFlagBadge, EnglishFlagBadge, Flowy, JapanFlagBadge } from '@/assets'
 import { useAuth } from '@/hooks/useAuth'
-import { MOCK_AUTH_RESPONSE, setMockMode } from '@/mock'
+import { MOCK_AUTH_RESPONSE, isMockAvailable, setMockMode } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
 import { useUiStore } from '@/stores/uiStore'
 
@@ -195,20 +195,24 @@ export function LoginPage() {
             </Button>
           </Form.Item>
 
-          {/* Playground Mock Option */}
-          <Divider dashed plain className="!my-3 !text-xs !font-bold !text-slate-400">
-            or no backend?
-          </Divider>
+          {/* Playground Mock Option: dev builds only */}
+          {isMockAvailable() && (
+            <>
+              <Divider dashed plain className="!my-3 !text-xs !font-bold !text-slate-400">
+                or no backend?
+              </Divider>
 
-          <Button
-            type="default"
-            size="large"
-            onClick={handleMockLogin}
-            icon={<PlayCircleOutlined />}
-            className="w-full !h-11 !rounded-2xl !bg-[#1cb0f6] hover:!bg-[#34bdff] !border-b-4 !border-[#1899d6] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black !text-xs !tracking-wide uppercase shadow-xs transition-all"
-          >
-            Explore in Mock Mode
-          </Button>
+              <Button
+                type="default"
+                size="large"
+                onClick={handleMockLogin}
+                icon={<PlayCircleOutlined />}
+                className="w-full !h-11 !rounded-2xl !bg-[#1cb0f6] hover:!bg-[#34bdff] !border-b-4 !border-[#1899d6] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black !text-xs !tracking-wide uppercase shadow-xs transition-all"
+              >
+                Explore in Mock Mode
+              </Button>
+            </>
+          )}
         </Form>
 
         <p className="mt-6 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">

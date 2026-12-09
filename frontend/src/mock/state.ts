@@ -12,8 +12,17 @@ const MOCK_FLAG_KEY = 'learnflow_mock_mode'
 const MOCK_PROFILE_KEY = 'learnflow_mock_profile'
 const MOCK_CONVOS_KEY = 'learnflow_mock_conversations'
 
+/**
+ * Mock Mode is a development tool: it exists in `vite` dev builds, or in a build made with
+ * VITE_USE_MOCK=true for a backend-less demo. A production build never offers it, never falls back
+ * to it, and ignores a flag left in localStorage by an earlier build.
+ */
+export function isMockAvailable(): boolean {
+  return import.meta.env.DEV || import.meta.env.VITE_USE_MOCK === 'true'
+}
+
 export function isMockMode(): boolean {
-  if (typeof window === 'undefined') return false
+  if (typeof window === 'undefined' || !isMockAvailable()) return false
   try {
     const saved = localStorage.getItem(MOCK_FLAG_KEY)
     if (saved !== null) {
@@ -26,7 +35,7 @@ export function isMockMode(): boolean {
 }
 
 export function setMockMode(enabled: boolean): void {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !isMockAvailable()) return
   try {
     localStorage.setItem(MOCK_FLAG_KEY, enabled ? 'true' : 'false')
   } catch {
