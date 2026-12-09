@@ -4,11 +4,11 @@ courses:
     title: Bảng chữ Kana
     description: Hiragana và Katakana — nền tảng để đọc tiếng Nhật.
     position: 1
-    status: draft
+    status: reviewed
   - key: ja.course.n5
     language: ja
     level: n5
     title: Sơ cấp N5
     description: Từ vựng, ngữ pháp và hội thoại cơ bản cấp N5.
     position: 2
-    status: draft
+    status: reviewed

@@ -8,7 +8,7 @@ kana:
     group: basic
     row: a
     position: 1
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.i
     character: い
@@ -17,7 +17,7 @@ kana:
     group: basic
     row: a
     position: 2
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.u
     character: う
@@ -26,7 +26,7 @@ kana:
     group: basic
     row: a
     position: 3
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.e
     character: え
@@ -35,7 +35,7 @@ kana:
     group: basic
     row: a
     position: 4
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.o
     character: お
@@ -44,7 +44,7 @@ kana:
     group: basic
     row: a
     position: 5
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ka
     character: か
@@ -53,7 +53,7 @@ kana:
     group: basic
     row: ka
     position: 6
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ki
     character: き
@@ -62,7 +62,7 @@ kana:
     group: basic
     row: ka
     position: 7
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ku
     character: く
@@ -71,7 +71,7 @@ kana:
     group: basic
     row: ka
     position: 8
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ke
     character: け
@@ -80,7 +80,7 @@ kana:
     group: basic
     row: ka
     position: 9
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ko
     character: こ
@@ -89,7 +89,7 @@ kana:
     group: basic
     row: ka
     position: 10
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.sa
     character: さ
@@ -98,7 +98,7 @@ kana:
     group: basic
     row: sa
     position: 11
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.shi
     character: し
@@ -107,7 +107,7 @@ kana:
     group: basic
     row: sa
     position: 12
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.su
     character: す
@@ -116,7 +116,7 @@ kana:
     group: basic
     row: sa
     position: 13
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.se
     character: せ
@@ -125,7 +125,7 @@ kana:
     group: basic
     row: sa
     position: 14
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.so
     character: そ
@@ -134,7 +134,7 @@ kana:
     group: basic
     row: sa
     position: 15
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ta
     character: た
@@ -143,7 +143,7 @@ kana:
     group: basic
     row: ta
     position: 16
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.chi
     character: ち
@@ -152,7 +152,7 @@ kana:
     group: basic
     row: ta
     position: 17
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.tsu
     character: つ
@@ -161,7 +161,7 @@ kana:
     group: basic
     row: ta
     position: 18
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.te
     character: て
@@ -170,7 +170,7 @@ kana:
     group: basic
     row: ta
     position: 19
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.to
     character: と
@@ -179,7 +179,7 @@ kana:
     group: basic
     row: ta
     position: 20
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.na
     character: な
@@ -188,7 +188,7 @@ kana:
     group: basic
     row: na
     position: 21
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ni
     character: に
@@ -197,7 +197,7 @@ kana:
     group: basic
     row: na
     position: 22
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.nu
     character: ぬ
@@ -206,7 +206,7 @@ kana:
     group: basic
     row: na
     position: 23
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ne
     character: ね
@@ -215,7 +215,7 @@ kana:
     group: basic
     row: na
     position: 24
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.no
     character: の
@@ -224,7 +224,7 @@ kana:
     group: basic
     row: na
     position: 25
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ha
     character: は
@@ -233,7 +233,7 @@ kana:
     group: basic
     row: ha
     position: 26
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.hi
     character: ひ
@@ -242,7 +242,7 @@ kana:
     group: basic
     row: ha
     position: 27
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.fu
     character: ふ
@@ -251,7 +251,7 @@ kana:
     group: basic
     row: ha
     position: 28
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.he
     character: へ
@@ -260,7 +260,7 @@ kana:
     group: basic
     row: ha
     position: 29
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ho
     character: ほ
@@ -269,7 +269,7 @@ kana:
     group: basic
     row: ha
     position: 30
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ma
     character: ま
@@ -278,7 +278,7 @@ kana:
     group: basic
     row: ma
     position: 31
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.mi
     character: み
@@ -287,7 +287,7 @@ kana:
     group: basic
     row: ma
     position: 32
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.mu
     character: む
@@ -296,7 +296,7 @@ kana:
     group: basic
     row: ma
     position: 33
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.me
     character: め
@@ -305,7 +305,7 @@ kana:
     group: basic
     row: ma
     position: 34
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.mo
     character: も
@@ -314,7 +314,7 @@ kana:
     group: basic
     row: ma
     position: 35
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ya
     character: や
@@ -323,7 +323,7 @@ kana:
     group: basic
     row: ya
     position: 36
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.yu
     character: ゆ
@@ -332,7 +332,7 @@ kana:
     group: basic
     row: ya
     position: 37
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.yo
     character: よ
@@ -341,7 +341,7 @@ kana:
     group: basic
     row: ya
     position: 38
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ra
     character: ら
@@ -350,7 +350,7 @@ kana:
     group: basic
     row: ra
     position: 39
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ri
     character: り
@@ -359,7 +359,7 @@ kana:
     group: basic
     row: ra
     position: 40
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ru
     character: る
@@ -368,7 +368,7 @@ kana:
     group: basic
     row: ra
     position: 41
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.re
     character: れ
@@ -377,7 +377,7 @@ kana:
     group: basic
     row: ra
     position: 42
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ro
     character: ろ
@@ -386,7 +386,7 @@ kana:
     group: basic
     row: ra
     position: 43
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.wa
     character: わ
@@ -395,7 +395,7 @@ kana:
     group: basic
     row: wa
     position: 44
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.wo
     character: を
@@ -404,7 +404,7 @@ kana:
     group: basic
     row: wa
     position: 45
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.n
     character: ん
@@ -413,7 +413,7 @@ kana:
     group: basic
     row: n
     position: 46
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.a
     character: ア
@@ -422,7 +422,7 @@ kana:
     group: basic
     row: a
     position: 1
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.i
     character: イ
@@ -431,7 +431,7 @@ kana:
     group: basic
     row: a
     position: 2
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.u
     character: ウ
@@ -440,7 +440,7 @@ kana:
     group: basic
     row: a
     position: 3
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.e
     character: エ
@@ -449,7 +449,7 @@ kana:
     group: basic
     row: a
     position: 4
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.o
     character: オ
@@ -458,7 +458,7 @@ kana:
     group: basic
     row: a
     position: 5
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ka
     character: カ
@@ -467,7 +467,7 @@ kana:
     group: basic
     row: ka
     position: 6
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ki
     character: キ
@@ -476,7 +476,7 @@ kana:
     group: basic
     row: ka
     position: 7
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ku
     character: ク
@@ -485,7 +485,7 @@ kana:
     group: basic
     row: ka
     position: 8
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ke
     character: ケ
@@ -494,7 +494,7 @@ kana:
     group: basic
     row: ka
     position: 9
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ko
     character: コ
@@ -503,7 +503,7 @@ kana:
     group: basic
     row: ka
     position: 10
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.sa
     character: サ
@@ -512,7 +512,7 @@ kana:
     group: basic
     row: sa
     position: 11
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.shi
     character: シ
@@ -521,7 +521,7 @@ kana:
     group: basic
     row: sa
     position: 12
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.su
     character: ス
@@ -530,7 +530,7 @@ kana:
     group: basic
     row: sa
     position: 13
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.se
     character: セ
@@ -539,7 +539,7 @@ kana:
     group: basic
     row: sa
     position: 14
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.so
     character: ソ
@@ -548,7 +548,7 @@ kana:
     group: basic
     row: sa
     position: 15
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ta
     character: タ
@@ -557,7 +557,7 @@ kana:
     group: basic
     row: ta
     position: 16
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.chi
     character: チ
@@ -566,7 +566,7 @@ kana:
     group: basic
     row: ta
     position: 17
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.tsu
     character: ツ
@@ -575,7 +575,7 @@ kana:
     group: basic
     row: ta
     position: 18
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.te
     character: テ
@@ -584,7 +584,7 @@ kana:
     group: basic
     row: ta
     position: 19
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.to
     character: ト
@@ -593,7 +593,7 @@ kana:
     group: basic
     row: ta
     position: 20
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.na
     character: ナ
@@ -602,7 +602,7 @@ kana:
     group: basic
     row: na
     position: 21
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ni
     character: ニ
@@ -611,7 +611,7 @@ kana:
     group: basic
     row: na
     position: 22
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.nu
     character: ヌ
@@ -620,7 +620,7 @@ kana:
     group: basic
     row: na
     position: 23
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ne
     character: ネ
@@ -629,7 +629,7 @@ kana:
     group: basic
     row: na
     position: 24
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.no
     character: ノ
@@ -638,7 +638,7 @@ kana:
     group: basic
     row: na
     position: 25
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ha
     character: ハ
@@ -647,7 +647,7 @@ kana:
     group: basic
     row: ha
     position: 26
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.hi
     character: ヒ
@@ -656,7 +656,7 @@ kana:
     group: basic
     row: ha
     position: 27
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.fu
     character: フ
@@ -665,7 +665,7 @@ kana:
     group: basic
     row: ha
     position: 28
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.he
     character: ヘ
@@ -674,7 +674,7 @@ kana:
     group: basic
     row: ha
     position: 29
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ho
     character: ホ
@@ -683,7 +683,7 @@ kana:
     group: basic
     row: ha
     position: 30
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ma
     character: マ
@@ -692,7 +692,7 @@ kana:
     group: basic
     row: ma
     position: 31
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.mi
     character: ミ
@@ -701,7 +701,7 @@ kana:
     group: basic
     row: ma
     position: 32
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.mu
     character: ム
@@ -710,7 +710,7 @@ kana:
     group: basic
     row: ma
     position: 33
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.me
     character: メ
@@ -719,7 +719,7 @@ kana:
     group: basic
     row: ma
     position: 34
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.mo
     character: モ
@@ -728,7 +728,7 @@ kana:
     group: basic
     row: ma
     position: 35
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ya
     character: ヤ
@@ -737,7 +737,7 @@ kana:
     group: basic
     row: ya
     position: 36
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.yu
     character: ユ
@@ -746,7 +746,7 @@ kana:
     group: basic
     row: ya
     position: 37
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.yo
     character: ヨ
@@ -755,7 +755,7 @@ kana:
     group: basic
     row: ya
     position: 38
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ra
     character: ラ
@@ -764,7 +764,7 @@ kana:
     group: basic
     row: ra
     position: 39
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ri
     character: リ
@@ -773,7 +773,7 @@ kana:
     group: basic
     row: ra
     position: 40
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ru
     character: ル
@@ -782,7 +782,7 @@ kana:
     group: basic
     row: ra
     position: 41
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.re
     character: レ
@@ -791,7 +791,7 @@ kana:
     group: basic
     row: ra
     position: 42
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ro
     character: ロ
@@ -800,7 +800,7 @@ kana:
     group: basic
     row: ra
     position: 43
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.wa
     character: ワ
@@ -809,7 +809,7 @@ kana:
     group: basic
     row: wa
     position: 44
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.wo
     character: ヲ
@@ -818,7 +818,7 @@ kana:
     group: basic
     row: wa
     position: 45
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.n
     character: ン
@@ -827,7 +827,7 @@ kana:
     group: basic
     row: n
     position: 46
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ga
     character: が
@@ -836,7 +836,7 @@ kana:
     group: dakuten
     row: ga
     position: 47
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.gi
     character: ぎ
@@ -845,7 +845,7 @@ kana:
     group: dakuten
     row: ga
     position: 48
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.gu
     character: ぐ
@@ -854,7 +854,7 @@ kana:
     group: dakuten
     row: ga
     position: 49
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ge
     character: げ
@@ -863,7 +863,7 @@ kana:
     group: dakuten
     row: ga
     position: 50
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.go
     character: ご
@@ -872,7 +872,7 @@ kana:
     group: dakuten
     row: ga
     position: 51
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.za
     character: ざ
@@ -881,7 +881,7 @@ kana:
     group: dakuten
     row: za
     position: 52
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ji
     character: じ
@@ -890,7 +890,7 @@ kana:
     group: dakuten
     row: za
     position: 53
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.zu
     character: ず
@@ -899,7 +899,7 @@ kana:
     group: dakuten
     row: za
     position: 54
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ze
     character: ぜ
@@ -908,7 +908,7 @@ kana:
     group: dakuten
     row: za
     position: 55
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.zo
     character: ぞ
@@ -917,7 +917,7 @@ kana:
     group: dakuten
     row: za
     position: 56
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.da
     character: だ
@@ -926,7 +926,7 @@ kana:
     group: dakuten
     row: da
     position: 57
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.di
     character: ぢ
@@ -935,7 +935,7 @@ kana:
     group: dakuten
     row: da
     position: 58
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.du
     character: づ
@@ -944,7 +944,7 @@ kana:
     group: dakuten
     row: da
     position: 59
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.de
     character: で
@@ -953,7 +953,7 @@ kana:
     group: dakuten
     row: da
     position: 60
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.do
     character: ど
@@ -962,7 +962,7 @@ kana:
     group: dakuten
     row: da
     position: 61
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ba
     character: ば
@@ -971,7 +971,7 @@ kana:
     group: dakuten
     row: ba
     position: 62
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.bi
     character: び
@@ -980,7 +980,7 @@ kana:
     group: dakuten
     row: ba
     position: 63
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.bu
     character: ぶ
@@ -989,7 +989,7 @@ kana:
     group: dakuten
     row: ba
     position: 64
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.be
     character: べ
@@ -998,7 +998,7 @@ kana:
     group: dakuten
     row: ba
     position: 65
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.bo
     character: ぼ
@@ -1007,7 +1007,7 @@ kana:
     group: dakuten
     row: ba
     position: 66
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.pa
     character: ぱ
@@ -1016,7 +1016,7 @@ kana:
     group: handakuten
     row: pa
     position: 67
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.pi
     character: ぴ
@@ -1025,7 +1025,7 @@ kana:
     group: handakuten
     row: pa
     position: 68
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.pu
     character: ぷ
@@ -1034,7 +1034,7 @@ kana:
     group: handakuten
     row: pa
     position: 69
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.pe
     character: ぺ
@@ -1043,7 +1043,7 @@ kana:
     group: handakuten
     row: pa
     position: 70
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.po
     character: ぽ
@@ -1052,7 +1052,7 @@ kana:
     group: handakuten
     row: pa
     position: 71
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.kya
     character: きゃ
@@ -1061,7 +1061,7 @@ kana:
     group: yoon
     row: kya
     position: 72
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.kyu
     character: きゅ
@@ -1070,7 +1070,7 @@ kana:
     group: yoon
     row: kya
     position: 73
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.kyo
     character: きょ
@@ -1079,7 +1079,7 @@ kana:
     group: yoon
     row: kya
     position: 74
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.sha
     character: しゃ
@@ -1088,7 +1088,7 @@ kana:
     group: yoon
     row: sha
     position: 75
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.shu
     character: しゅ
@@ -1097,7 +1097,7 @@ kana:
     group: yoon
     row: sha
     position: 76
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.sho
     character: しょ
@@ -1106,7 +1106,7 @@ kana:
     group: yoon
     row: sha
     position: 77
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.cha
     character: ちゃ
@@ -1115,7 +1115,7 @@ kana:
     group: yoon
     row: cha
     position: 78
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.chu
     character: ちゅ
@@ -1124,7 +1124,7 @@ kana:
     group: yoon
     row: cha
     position: 79
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.cho
     character: ちょ
@@ -1133,7 +1133,7 @@ kana:
     group: yoon
     row: cha
     position: 80
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.nya
     character: にゃ
@@ -1142,7 +1142,7 @@ kana:
     group: yoon
     row: nya
     position: 81
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.nyu
     character: にゅ
@@ -1151,7 +1151,7 @@ kana:
     group: yoon
     row: nya
     position: 82
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.nyo
     character: にょ
@@ -1160,7 +1160,7 @@ kana:
     group: yoon
     row: nya
     position: 83
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.hya
     character: ひゃ
@@ -1169,7 +1169,7 @@ kana:
     group: yoon
     row: hya
     position: 84
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.hyu
     character: ひゅ
@@ -1178,7 +1178,7 @@ kana:
     group: yoon
     row: hya
     position: 85
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.hyo
     character: ひょ
@@ -1187,7 +1187,7 @@ kana:
     group: yoon
     row: hya
     position: 86
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.mya
     character: みゃ
@@ -1196,7 +1196,7 @@ kana:
     group: yoon
     row: mya
     position: 87
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.myu
     character: みゅ
@@ -1205,7 +1205,7 @@ kana:
     group: yoon
     row: mya
     position: 88
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.myo
     character: みょ
@@ -1214,7 +1214,7 @@ kana:
     group: yoon
     row: mya
     position: 89
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.rya
     character: りゃ
@@ -1223,7 +1223,7 @@ kana:
     group: yoon
     row: rya
     position: 90
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ryu
     character: りゅ
@@ -1232,7 +1232,7 @@ kana:
     group: yoon
     row: rya
     position: 91
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ryo
     character: りょ
@@ -1241,7 +1241,7 @@ kana:
     group: yoon
     row: rya
     position: 92
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.gya
     character: ぎゃ
@@ -1250,7 +1250,7 @@ kana:
     group: yoon
     row: gya
     position: 93
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.gyu
     character: ぎゅ
@@ -1259,7 +1259,7 @@ kana:
     group: yoon
     row: gya
     position: 94
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.gyo
     character: ぎょ
@@ -1268,7 +1268,7 @@ kana:
     group: yoon
     row: gya
     position: 95
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ja
     character: じゃ
@@ -1277,7 +1277,7 @@ kana:
     group: yoon
     row: ja
     position: 96
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.ju
     character: じゅ
@@ -1286,7 +1286,7 @@ kana:
     group: yoon
     row: ja
     position: 97
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.jo
     character: じょ
@@ -1295,7 +1295,7 @@ kana:
     group: yoon
     row: ja
     position: 98
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.bya
     character: びゃ
@@ -1304,7 +1304,7 @@ kana:
     group: yoon
     row: bya
     position: 99
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.byu
     character: びゅ
@@ -1313,7 +1313,7 @@ kana:
     group: yoon
     row: bya
     position: 100
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.byo
     character: びょ
@@ -1322,7 +1322,7 @@ kana:
     group: yoon
     row: bya
     position: 101
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.pya
     character: ぴゃ
@@ -1331,7 +1331,7 @@ kana:
     group: yoon
     row: pya
     position: 102
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.pyu
     character: ぴゅ
@@ -1340,7 +1340,7 @@ kana:
     group: yoon
     row: pya
     position: 103
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.hira.pyo
     character: ぴょ
@@ -1349,7 +1349,7 @@ kana:
     group: yoon
     row: pya
     position: 104
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ga
     character: ガ
@@ -1358,7 +1358,7 @@ kana:
     group: dakuten
     row: ga
     position: 47
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.gi
     character: ギ
@@ -1367,7 +1367,7 @@ kana:
     group: dakuten
     row: ga
     position: 48
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.gu
     character: グ
@@ -1376,7 +1376,7 @@ kana:
     group: dakuten
     row: ga
     position: 49
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ge
     character: ゲ
@@ -1385,7 +1385,7 @@ kana:
     group: dakuten
     row: ga
     position: 50
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.go
     character: ゴ
@@ -1394,7 +1394,7 @@ kana:
     group: dakuten
     row: ga
     position: 51
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.za
     character: ザ
@@ -1403,7 +1403,7 @@ kana:
     group: dakuten
     row: za
     position: 52
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ji
     character: ジ
@@ -1412,7 +1412,7 @@ kana:
     group: dakuten
     row: za
     position: 53
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.zu
     character: ズ
@@ -1421,7 +1421,7 @@ kana:
     group: dakuten
     row: za
     position: 54
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ze
     character: ゼ
@@ -1430,7 +1430,7 @@ kana:
     group: dakuten
     row: za
     position: 55
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.zo
     character: ゾ
@@ -1439,7 +1439,7 @@ kana:
     group: dakuten
     row: za
     position: 56
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.da
     character: ダ
@@ -1448,7 +1448,7 @@ kana:
     group: dakuten
     row: da
     position: 57
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.di
     character: ヂ
@@ -1457,7 +1457,7 @@ kana:
     group: dakuten
     row: da
     position: 58
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.du
     character: ヅ
@@ -1466,7 +1466,7 @@ kana:
     group: dakuten
     row: da
     position: 59
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.de
     character: デ
@@ -1475,7 +1475,7 @@ kana:
     group: dakuten
     row: da
     position: 60
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.do
     character: ド
@@ -1484,7 +1484,7 @@ kana:
     group: dakuten
     row: da
     position: 61
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ba
     character: バ
@@ -1493,7 +1493,7 @@ kana:
     group: dakuten
     row: ba
     position: 62
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.bi
     character: ビ
@@ -1502,7 +1502,7 @@ kana:
     group: dakuten
     row: ba
     position: 63
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.bu
     character: ブ
@@ -1511,7 +1511,7 @@ kana:
     group: dakuten
     row: ba
     position: 64
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.be
     character: ベ
@@ -1520,7 +1520,7 @@ kana:
     group: dakuten
     row: ba
     position: 65
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.bo
     character: ボ
@@ -1529,7 +1529,7 @@ kana:
     group: dakuten
     row: ba
     position: 66
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.pa
     character: パ
@@ -1538,7 +1538,7 @@ kana:
     group: handakuten
     row: pa
     position: 67
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.pi
     character: ピ
@@ -1547,7 +1547,7 @@ kana:
     group: handakuten
     row: pa
     position: 68
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.pu
     character: プ
@@ -1556,7 +1556,7 @@ kana:
     group: handakuten
     row: pa
     position: 69
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.pe
     character: ペ
@@ -1565,7 +1565,7 @@ kana:
     group: handakuten
     row: pa
     position: 70
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.po
     character: ポ
@@ -1574,7 +1574,7 @@ kana:
     group: handakuten
     row: pa
     position: 71
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.kya
     character: キャ
@@ -1583,7 +1583,7 @@ kana:
     group: yoon
     row: kya
     position: 72
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.kyu
     character: キュ
@@ -1592,7 +1592,7 @@ kana:
     group: yoon
     row: kya
     position: 73
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.kyo
     character: キョ
@@ -1601,7 +1601,7 @@ kana:
     group: yoon
     row: kya
     position: 74
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.sha
     character: シャ
@@ -1610,7 +1610,7 @@ kana:
     group: yoon
     row: sha
     position: 75
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.shu
     character: シュ
@@ -1619,7 +1619,7 @@ kana:
     group: yoon
     row: sha
     position: 76
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.sho
     character: ショ
@@ -1628,7 +1628,7 @@ kana:
     group: yoon
     row: sha
     position: 77
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.cha
     character: チャ
@@ -1637,7 +1637,7 @@ kana:
     group: yoon
     row: cha
     position: 78
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.chu
     character: チュ
@@ -1646,7 +1646,7 @@ kana:
     group: yoon
     row: cha
     position: 79
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.cho
     character: チョ
@@ -1655,7 +1655,7 @@ kana:
     group: yoon
     row: cha
     position: 80
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.nya
     character: ニャ
@@ -1664,7 +1664,7 @@ kana:
     group: yoon
     row: nya
     position: 81
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.nyu
     character: ニュ
@@ -1673,7 +1673,7 @@ kana:
     group: yoon
     row: nya
     position: 82
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.nyo
     character: ニョ
@@ -1682,7 +1682,7 @@ kana:
     group: yoon
     row: nya
     position: 83
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.hya
     character: ヒャ
@@ -1691,7 +1691,7 @@ kana:
     group: yoon
     row: hya
     position: 84
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.hyu
     character: ヒュ
@@ -1700,7 +1700,7 @@ kana:
     group: yoon
     row: hya
     position: 85
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.hyo
     character: ヒョ
@@ -1709,7 +1709,7 @@ kana:
     group: yoon
     row: hya
     position: 86
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.mya
     character: ミャ
@@ -1718,7 +1718,7 @@ kana:
     group: yoon
     row: mya
     position: 87
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.myu
     character: ミュ
@@ -1727,7 +1727,7 @@ kana:
     group: yoon
     row: mya
     position: 88
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.myo
     character: ミョ
@@ -1736,7 +1736,7 @@ kana:
     group: yoon
     row: mya
     position: 89
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.rya
     character: リャ
@@ -1745,7 +1745,7 @@ kana:
     group: yoon
     row: rya
     position: 90
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ryu
     character: リュ
@@ -1754,7 +1754,7 @@ kana:
     group: yoon
     row: rya
     position: 91
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ryo
     character: リョ
@@ -1763,7 +1763,7 @@ kana:
     group: yoon
     row: rya
     position: 92
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.gya
     character: ギャ
@@ -1772,7 +1772,7 @@ kana:
     group: yoon
     row: gya
     position: 93
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.gyu
     character: ギュ
@@ -1781,7 +1781,7 @@ kana:
     group: yoon
     row: gya
     position: 94
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.gyo
     character: ギョ
@@ -1790,7 +1790,7 @@ kana:
     group: yoon
     row: gya
     position: 95
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ja
     character: ジャ
@@ -1799,7 +1799,7 @@ kana:
     group: yoon
     row: ja
     position: 96
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.ju
     character: ジュ
@@ -1808,7 +1808,7 @@ kana:
     group: yoon
     row: ja
     position: 97
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.jo
     character: ジョ
@@ -1817,7 +1817,7 @@ kana:
     group: yoon
     row: ja
     position: 98
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.bya
     character: ビャ
@@ -1826,7 +1826,7 @@ kana:
     group: yoon
     row: bya
     position: 99
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.byu
     character: ビュ
@@ -1835,7 +1835,7 @@ kana:
     group: yoon
     row: bya
     position: 100
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.byo
     character: ビョ
@@ -1844,7 +1844,7 @@ kana:
     group: yoon
     row: bya
     position: 101
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.pya
     character: ピャ
@@ -1853,7 +1853,7 @@ kana:
     group: yoon
     row: pya
     position: 102
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.pyu
     character: ピュ
@@ -1862,7 +1862,7 @@ kana:
     group: yoon
     row: pya
     position: 103
-    status: draft
+    status: reviewed
     source: learnflow
   - key: ja.kana.kata.pyo
     character: ピョ
@@ -1871,5 +1871,5 @@ kana:
     group: yoon
     row: pya
     position: 104
-    status: draft
+    status: reviewed
     source: learnflow

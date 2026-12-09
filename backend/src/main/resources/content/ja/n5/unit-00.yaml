@@ -13,11 +13,11 @@ units:
       - 'Đọc đúng từ có âm ngắt っ/ッ, như きって, コップ.'
       - 'Đọc đúng trường âm trong おかあさん và dấu ー trong コーヒー.'
       - 'Đọc được Katakana mở rộng như ティ, フォ trong từ mượn.'
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.n5.u00.l01
         title: Âm ngắt っ/ッ
-        status: draft
+        status: reviewed
         items:
           - ja.word.kitte
           - ja.word.kippu
@@ -29,7 +29,7 @@ units:
           - ja.word.poketto
       - key: ja.n5.u00.l02
         title: Trường âm trong Hiragana
-        status: draft
+        status: reviewed
         items:
           - ja.word.okaasan
           - ja.word.obaasan
@@ -43,7 +43,7 @@ units:
           - ja.word.tokei
       - key: ja.n5.u00.l03
         title: Trường âm ー và Katakana mở rộng
-        status: draft
+        status: reviewed
         items:
           - ja.word.koohii
           - ja.word.nooto
@@ -54,7 +54,7 @@ units:
 
 words:
   - key: ja.word.kitte
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: 切手
     reading: きって
@@ -64,7 +64,7 @@ words:
     level: n5
     note: 'っ không có âm riêng nhưng vẫn chiếm một nhịp: きって có 3 nhịp ki-(t)-te, khác きて (đến). Romaji viết đôi phụ âm: kitte.'
   - key: ja.word.kippu
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: 切符
     reading: きっぷ
@@ -74,7 +74,7 @@ words:
     level: n5
     note: 'Giữ một nhịp im trước ぷ: ki-(p)-pu.'
   - key: ja.word.gakkou
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: 学校
     reading: がっこう
@@ -84,7 +84,7 @@ words:
     level: n5
     note: 'Có cả âm ngắt (っ) và trường âm: こう đọc kéo dài thành "kō".'
   - key: ja.word.issho
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: 一緒
     reading: いっしょ
@@ -94,7 +94,7 @@ words:
     level: n5
     note: 'Thường gặp trong 一緒に (cùng với). っ đứng trước しょ, romaji là "issho".'
   - key: ja.word.chotto
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: ちょっと
     meaningsVi: ['một chút', 'một lát', 'hơi']
@@ -103,7 +103,7 @@ words:
     level: n5
     note: 'Âm ghép ちょ rồi một nhịp ngắt trước と. Cũng dùng để từ chối khéo: ちょっと…; ちょっと高い là "hơi đắt".'
   - key: ja.word.motto
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: もっと
     meaningsVi: ['hơn nữa', 'thêm']
@@ -111,7 +111,7 @@ words:
     partOfSpeech: [adverb]
     level: n5
   - key: ja.word.koppu
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: コップ
     meaningsVi: ['cái cốc', 'cái ly']
@@ -120,7 +120,7 @@ words:
     level: n5
     note: 'Katakana dùng ッ nhỏ giống っ: ko-(p)-pu.'
   - key: ja.word.poketto
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: ポケット
     meaningsVi: ['túi (quần, áo)']
@@ -129,7 +129,7 @@ words:
     level: n5
     note: 'ケッ ngắt một nhịp trước ト: po-ke-(t)-to.'
   - key: ja.word.okaasan
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: お母さん
     reading: おかあさん
@@ -139,7 +139,7 @@ words:
     level: n5
     note: 'かあ kéo dài âm "a" thành hai nhịp; đọc ngắn thành おかさん là sai. So sánh おばあさん (bà) với おばさん (cô, dì).'
   - key: ja.word.otousan
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: お父さん
     reading: おとうさん
@@ -149,7 +149,7 @@ words:
     level: n5
     note: 'Sau âm có nguyên âm o (こ, と, よ…), chữ う không đọc là "u" mà kéo dài o: とう = "tō".'
   - key: ja.word.oniisan
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: お兄さん
     reading: おにいさん
@@ -159,7 +159,7 @@ words:
     level: n5
     note: 'にい kéo dài âm "i".'
   - key: ja.word.oneesan
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: お姉さん
     reading: おねえさん
@@ -169,7 +169,7 @@ words:
     level: n5
     note: 'Trường âm e viết bằng え chỉ gặp ở vài từ (ねえさん, ええ); đa số viết bằng い và đọc kéo dài e: とけい ≈ "tokē", せんせい ≈ "sensē".'
   - key: ja.word.obaasan
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: おばあさん
     meaningsVi: ['bà', 'bà cụ']
@@ -178,7 +178,7 @@ words:
     level: n5
     note: 'ばあ kéo dài: o-ba-a-san. Đọc ngắn thành おばさん là một từ khác (cô, dì).'
   - key: ja.word.obasan
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: 伯母さん
     reading: おばさん
@@ -188,7 +188,7 @@ words:
     level: n5
     note: 'Không có trường âm: o-ba-san. Cách viết khác: 叔母さん.'
   - key: ja.word.ookii
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: 大きい
     reading: おおきい
@@ -198,7 +198,7 @@ words:
     level: n5
     note: 'おお là trường âm o viết bằng お (ít gặp hơn おう; giống おおい, とおい). Cuối từ, きい cũng kéo dài âm "i".'
   - key: ja.word.hikouki
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: 飛行機
     reading: ひこうき
@@ -208,7 +208,7 @@ words:
     level: n5
     note: 'こう đọc kéo dài "kō".'
   - key: ja.word.yuugata
-    status: draft
+    status: reviewed
     source: jlpt-waller
     written: 夕方
     reading: ゆうがた
@@ -218,7 +218,7 @@ words:
     level: n5
     note: 'ゆう kéo dài âm "u": yū-ga-ta.'
   - key: ja.word.koohii
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: コーヒー
     meaningsVi: ['cà phê']
@@ -227,7 +227,7 @@ words:
     level: n5
     note: 'Trong Katakana, dấu ー kéo dài nguyên âm đứng trước: コー là "kō", ヒー là "hī".'
   - key: ja.word.teeburu
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: テーブル
     meaningsVi: ['cái bàn']
@@ -235,7 +235,7 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: ja.word.supuun
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: スプーン
     meaningsVi: ['cái thìa']
@@ -244,7 +244,7 @@ words:
     level: n5
     note: 'u trong ス gần như không đọc vì đứng trước phụ âm vô thanh p, nghe như "spūn"; プー kéo dài.'
   - key: ja.word.paatii
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: パーティー
     meaningsVi: ['bữa tiệc']
@@ -253,7 +253,7 @@ words:
     level: n5
     note: 'ティ (テ + ィ nhỏ) đọc là "ti", khác チ (chi); パー và ティー đều kéo dài.'
   - key: ja.word.fooku
-    status: draft
+    status: reviewed
     source: jlpt-waller
     reading: フォーク
     meaningsVi: ['cái nĩa']

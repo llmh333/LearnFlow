@@ -2,7 +2,7 @@
 # Vietnamese: hand-written/AI-drafted in n5-units-02-03.words.vi.tsv; a person must review before "reviewed".
 words:
   - key: "ja.word.asoko"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1000320"
     reading: "あそこ"
@@ -11,7 +11,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "n5"
   - key: "ja.word.ano"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1000420"
     reading: "あの"
@@ -20,7 +20,7 @@ words:
     partOfSpeech: ["pre-noun adjectival"]
     level: "n5"
   - key: "ja.word.are"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1000580"
     reading: "あれ"
@@ -29,7 +29,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "n5"
   - key: "ja.word.isu"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1157070"
     written: "椅子"
@@ -39,7 +39,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.uchi"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1191740"
     reading: "うち"
@@ -48,7 +48,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.eigo"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1174420"
     written: "英語"
@@ -58,7 +58,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.eki"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1175140"
     written: "駅"
@@ -68,7 +68,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.erebeetaa"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1030630"
     reading: "エレベーター"
@@ -77,7 +77,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.enpitsu"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1178590"
     written: "鉛筆"
@@ -87,7 +87,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.kaisha"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1198550"
     written: "会社"
@@ -97,7 +97,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.kaidan"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1203090"
     written: "階段"
@@ -107,7 +107,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.kagi"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1260490"
     written: "鍵"
@@ -117,7 +117,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.kasa"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1301940"
     written: "傘"
@@ -127,7 +127,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.kaban"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1208910"
     reading: "かばん"
@@ -136,7 +136,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.kyoushitsu"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1237150"
     written: "教室"
@@ -146,7 +146,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.ginkou"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1243490"
     written: "銀行"
@@ -156,7 +156,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.koko"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1288810"
     reading: "ここ"
@@ -165,7 +165,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "n5"
   - key: "ja.word.kono"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1582920"
     reading: "この"
@@ -174,7 +174,7 @@ words:
     partOfSpeech: ["pre-noun adjectival"]
     level: "n5"
   - key: "ja.word.kore"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1628530"
     reading: "これ"
@@ -183,7 +183,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "n5"
   - key: "ja.word.zasshi"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1299400"
     written: "雑誌"
@@ -193,7 +193,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.jisho"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1318970"
     written: "辞書"
@@ -203,7 +203,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.shokudou"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1358550"
     written: "食堂"
@@ -213,7 +213,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.shinbun"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1362360"
     written: "新聞"
@@ -223,7 +223,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.soko"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1006670"
     reading: "そこ"
@@ -232,7 +232,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "n5"
   - key: "ja.word.sono"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1006830"
     reading: "その"
@@ -241,7 +241,7 @@ words:
     partOfSpeech: ["pre-noun adjectival"]
     level: "n5"
   - key: "ja.word.sore"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1006970"
     reading: "それ"
@@ -250,7 +250,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "n5"
   - key: "ja.word.dare"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1416830"
     written: "誰"
@@ -260,7 +260,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "n5"
   - key: "ja.word.tsukue"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1220210"
     written: "机"
@@ -270,7 +270,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.toire"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1084810"
     reading: "トイレ"
@@ -279,7 +279,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.tokei"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1316140"
     written: "時計"
@@ -289,7 +289,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.doko"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1577140"
     reading: "どこ"
@@ -298,7 +298,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "n5"
   - key: "ja.word.toshokan"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1370420"
     written: "図書館"
@@ -308,7 +308,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.nan"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "2846738"
     written: "何"
@@ -318,7 +318,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "n5"
   - key: "ja.word.nooto"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1093450"
     reading: "ノート"
@@ -327,7 +327,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.byouin"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1490220"
     written: "病院"
@@ -337,7 +337,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.boorupen"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1123590"
     reading: "ボールペン"
@@ -346,7 +346,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.hon"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1522150"
     written: "本"
@@ -356,7 +356,7 @@ words:
     partOfSpeech: ["noun"]
     level: "n5"
   - key: "ja.word.yuubinkyoku"
-    status: "draft"
+    status: "reviewed"
     source: "jmdict"
     sourceRef: "1542430"
     written: "郵便局"

@@ -9,11 +9,11 @@ units:
     canDo:
       - 'Đọc và viết được 46 chữ Hiragana cơ bản.'
       - 'Đọc được những từ ngắn viết bằng Hiragana, như さくら, ねこ.'
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.kana.u01.l01
         title: Hàng あ い う え お
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.a
           - ja.kana.hira.i
@@ -22,7 +22,7 @@ units:
           - ja.kana.hira.o
       - key: ja.kana.u01.l02
         title: Hàng か き く け こ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.ka
           - ja.kana.hira.ki
@@ -31,7 +31,7 @@ units:
           - ja.kana.hira.ko
       - key: ja.kana.u01.l03
         title: Hàng さ し す せ そ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.sa
           - ja.kana.hira.shi
@@ -40,7 +40,7 @@ units:
           - ja.kana.hira.so
       - key: ja.kana.u01.l04
         title: Hàng た ち つ て と
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.ta
           - ja.kana.hira.chi
@@ -49,7 +49,7 @@ units:
           - ja.kana.hira.to
       - key: ja.kana.u01.l05
         title: Hàng な に ぬ ね の
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.na
           - ja.kana.hira.ni
@@ -58,7 +58,7 @@ units:
           - ja.kana.hira.no
       - key: ja.kana.u01.l06
         title: Hàng は ひ ふ へ ほ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.ha
           - ja.kana.hira.hi
@@ -67,7 +67,7 @@ units:
           - ja.kana.hira.ho
       - key: ja.kana.u01.l07
         title: Hàng ま み む め も
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.ma
           - ja.kana.hira.mi
@@ -76,14 +76,14 @@ units:
           - ja.kana.hira.mo
       - key: ja.kana.u01.l08
         title: Hàng や ゆ よ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.ya
           - ja.kana.hira.yu
           - ja.kana.hira.yo
       - key: ja.kana.u01.l09
         title: Hàng ら り る れ ろ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.ra
           - ja.kana.hira.ri
@@ -92,7 +92,7 @@ units:
           - ja.kana.hira.ro
       - key: ja.kana.u01.l10
         title: Hàng わ を và chữ ん
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.wa
           - ja.kana.hira.wo
@@ -105,11 +105,11 @@ units:
     canDo:
       - 'Đọc được Hiragana có dấu ゛ và ゜ (が, ざ, ぱ…).'
       - 'Phân biệt được か/が, は/ば/ぱ khi đọc và khi nghe.'
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.kana.u02.l01
         title: Hàng が ぎ ぐ げ ご
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.ga
           - ja.kana.hira.gi
@@ -118,7 +118,7 @@ units:
           - ja.kana.hira.go
       - key: ja.kana.u02.l02
         title: Hàng ざ じ ず ぜ ぞ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.za
           - ja.kana.hira.ji
@@ -127,7 +127,7 @@ units:
           - ja.kana.hira.zo
       - key: ja.kana.u02.l03
         title: Hàng だ ぢ づ で ど
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.da
           - ja.kana.hira.di
@@ -136,7 +136,7 @@ units:
           - ja.kana.hira.do
       - key: ja.kana.u02.l04
         title: Hàng ば び ぶ べ ぼ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.ba
           - ja.kana.hira.bi
@@ -145,7 +145,7 @@ units:
           - ja.kana.hira.bo
       - key: ja.kana.u02.l05
         title: Hàng ぱ ぴ ぷ ぺ ぽ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.pa
           - ja.kana.hira.pi
@@ -160,11 +160,11 @@ units:
     canDo:
       - 'Đọc được âm ghép Hiragana như きゃ, しゅ, ちょ.'
       - 'Đọc được những từ có âm ghép như おちゃ, じしょ.'
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.kana.u03.l01
         title: Hàng きゃ・しゃ・ちゃ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.kya
           - ja.kana.hira.kyu
@@ -177,7 +177,7 @@ units:
           - ja.kana.hira.cho
       - key: ja.kana.u03.l02
         title: Hàng にゃ・ひゃ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.nya
           - ja.kana.hira.nyu
@@ -187,7 +187,7 @@ units:
           - ja.kana.hira.hyo
       - key: ja.kana.u03.l03
         title: Hàng みゃ・りゃ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.mya
           - ja.kana.hira.myu
@@ -197,7 +197,7 @@ units:
           - ja.kana.hira.ryo
       - key: ja.kana.u03.l04
         title: Hàng ぎゃ・じゃ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.gya
           - ja.kana.hira.gyu
@@ -207,7 +207,7 @@ units:
           - ja.kana.hira.jo
       - key: ja.kana.u03.l05
         title: Hàng びゃ・ぴゃ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.hira.bya
           - ja.kana.hira.byu
@@ -223,11 +223,11 @@ units:
     canDo:
       - 'Đọc và viết được 46 chữ Katakana cơ bản.'
       - 'Đọc được tên nước viết bằng Katakana cơ bản, như タイ, ロシア.'
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.kana.u04.l01
         title: Hàng ア イ ウ エ オ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.a
           - ja.kana.kata.i
@@ -236,7 +236,7 @@ units:
           - ja.kana.kata.o
       - key: ja.kana.u04.l02
         title: Hàng カ キ ク ケ コ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.ka
           - ja.kana.kata.ki
@@ -245,7 +245,7 @@ units:
           - ja.kana.kata.ko
       - key: ja.kana.u04.l03
         title: Hàng サ シ ス セ ソ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.sa
           - ja.kana.kata.shi
@@ -254,7 +254,7 @@ units:
           - ja.kana.kata.so
       - key: ja.kana.u04.l04
         title: Hàng タ チ ツ テ ト
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.ta
           - ja.kana.kata.chi
@@ -263,7 +263,7 @@ units:
           - ja.kana.kata.to
       - key: ja.kana.u04.l05
         title: Hàng ナ ニ ヌ ネ ノ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.na
           - ja.kana.kata.ni
@@ -272,7 +272,7 @@ units:
           - ja.kana.kata.no
       - key: ja.kana.u04.l06
         title: Hàng ハ ヒ フ ヘ ホ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.ha
           - ja.kana.kata.hi
@@ -281,7 +281,7 @@ units:
           - ja.kana.kata.ho
       - key: ja.kana.u04.l07
         title: Hàng マ ミ ム メ モ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.ma
           - ja.kana.kata.mi
@@ -290,14 +290,14 @@ units:
           - ja.kana.kata.mo
       - key: ja.kana.u04.l08
         title: Hàng ヤ ユ ヨ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.ya
           - ja.kana.kata.yu
           - ja.kana.kata.yo
       - key: ja.kana.u04.l09
         title: Hàng ラ リ ル レ ロ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.ra
           - ja.kana.kata.ri
@@ -306,7 +306,7 @@ units:
           - ja.kana.kata.ro
       - key: ja.kana.u04.l10
         title: Hàng ワ ヲ và chữ ン
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.wa
           - ja.kana.kata.wo
@@ -319,11 +319,11 @@ units:
     canDo:
       - 'Đọc được Katakana có dấu ゛ và ゜ (ガ, ザ, パ…).'
       - 'Đọc được từ mượn như テレビ, ペン.'
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.kana.u05.l01
         title: Hàng ガ ギ グ ゲ ゴ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.ga
           - ja.kana.kata.gi
@@ -332,7 +332,7 @@ units:
           - ja.kana.kata.go
       - key: ja.kana.u05.l02
         title: Hàng ザ ジ ズ ゼ ゾ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.za
           - ja.kana.kata.ji
@@ -341,7 +341,7 @@ units:
           - ja.kana.kata.zo
       - key: ja.kana.u05.l03
         title: Hàng ダ ヂ ヅ デ ド
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.da
           - ja.kana.kata.di
@@ -350,7 +350,7 @@ units:
           - ja.kana.kata.do
       - key: ja.kana.u05.l04
         title: Hàng バ ビ ブ ベ ボ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.ba
           - ja.kana.kata.bi
@@ -359,7 +359,7 @@ units:
           - ja.kana.kata.bo
       - key: ja.kana.u05.l05
         title: Hàng パ ピ プ ペ ポ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.pa
           - ja.kana.kata.pi
@@ -374,11 +374,11 @@ units:
     canDo:
       - 'Đọc được âm ghép Katakana như キャ, シュ, チョ.'
       - 'Đọc được từ mượn có âm ghép như シャツ, ジャム.'
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.kana.u06.l01
         title: Hàng キャ・シャ・チャ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.kya
           - ja.kana.kata.kyu
@@ -391,7 +391,7 @@ units:
           - ja.kana.kata.cho
       - key: ja.kana.u06.l02
         title: Hàng ニャ・ヒャ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.nya
           - ja.kana.kata.nyu
@@ -401,7 +401,7 @@ units:
           - ja.kana.kata.hyo
       - key: ja.kana.u06.l03
         title: Hàng ミャ・リャ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.mya
           - ja.kana.kata.myu
@@ -411,7 +411,7 @@ units:
           - ja.kana.kata.ryo
       - key: ja.kana.u06.l04
         title: Hàng ギャ・ジャ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.gya
           - ja.kana.kata.gyu
@@ -421,7 +421,7 @@ units:
           - ja.kana.kata.jo
       - key: ja.kana.u06.l05
         title: Hàng ビャ・ピャ
-        status: draft
+        status: reviewed
         items:
           - ja.kana.kata.bya
           - ja.kana.kata.byu
