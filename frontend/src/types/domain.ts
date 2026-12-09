@@ -55,8 +55,7 @@ export interface HealthResponse {
 }
 
 /** Curriculum models matching backend CourseResponse. */
-export type CourseLevel =
-  'KANA' | 'N5' | 'N4' | 'N3' | 'A1' | 'A2' | 'B1' | 'B2' | 'HSK1' | 'HSK2' | 'HSK3' | string
+export type CourseLevel = string | null
 export type ContentStatus = 'DRAFT' | 'REVIEWED'
 
 export interface LessonSummary {
@@ -82,7 +81,7 @@ export interface Course {
   id: number
   key: string
   language: string
-  level: CourseLevel
+  level: string | null
   title: string
   description: string
   status: ContentStatus
@@ -102,17 +101,14 @@ export interface PageResponse<T> {
   totalPages: number
 }
 
-/** JLPT Levels supported by Japanese dictionary. */
-export type JlptLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
-
-/** Word summary item from GET /api/v1/dictionary/words. */
+/** Word summary item from GET /api/v1/dictionary/words?lang=... */
 export interface WordSummary {
   id: number
   written: string | null
   reading: string
   meaningsVi: string[]
   partOfSpeech: string[]
-  jlptLevel: JlptLevel | null
+  level: string | null
 }
 
 /** Example sentence attached to a dictionary word. */
@@ -131,14 +127,264 @@ export interface WordDetail {
   meaningsVi: string[]
   meaningsEn: string[]
   partOfSpeech: string[]
-  jlptLevel: JlptLevel | null
+  level: string | null
   note: string | null
   examples: WordExample[]
   source: ContentSource
 }
 
-/** Level count from GET /api/v1/dictionary/levels. */
+/** Level count from GET /api/v1/dictionary/levels?lang=... */
 export interface LevelCount {
-  level: JlptLevel | null
+  level: string | null
+  name: string | null
   wordCount: number
+}
+
+// ---- Learning: Kana course, lesson progress, review (R2) ----
+
+export type KanaScript = 'HIRAGANA' | 'KATAKANA'
+export type KanaGroup = 'BASIC' | 'DAKUTEN' | 'HANDAKUTEN' | 'YOON'
+
+/** One kana character (curriculum KanaResponse). */
+export interface Kana {
+  id: number
+  key: string
+  character: string
+  romaji: string
+  script: KanaScript
+  group: KanaGroup
+  row: string
+  position: number
+}
+
+export type LessonState = 'LOCKED' | 'AVAILABLE' | 'COMPLETED' | 'TESTED_OUT'
+export type Mastery = 'NOT_STARTED' | 'LEARNING' | 'FAMILIAR' | 'MASTERED'
+
+export interface LessonProgressItem {
+  key: string
+  title: string
+  itemCount: number
+  state: LessonState
+  score: number | null
+}
+
+export interface UnitProgress {
+  key: string
+  title: string
+  description: string | null
+  /** "Bây giờ bạn có thể…" statements (D34). */
+  canDo: string[]
+  canTestOut: boolean
+  lessons: LessonProgressItem[]
+}
+
+/** GET /api/v1/learning/courses/{courseKey} */
+export interface CourseProgress {
+  key: string
+  title: string
+  description: string | null
+  nextLessonKey: string | null
+  units: UnitProgress[]
+}
+
+/** A word as taught in a lesson or asked in a review; `written` is null for kana-only words. */
+export interface WordItem {
+  id: number
+  key: string
+  language: string
+  written: string | null
+  reading: string
+  meaningsVi: string[]
+  partOfSpeech: string[]
+  level: string | null
+  note: string | null
+}
+
+/** A kanji with its Hán Việt reading and on/kun readings in order. */
+export interface HanCharacterItem {
+  id: number
+  key: string
+  language: string
+  character: string
+  meaningsVi: string[]
+  hanViet: string[]
+  onReadings: string[]
+  kunReadings: string[]
+  strokeCount: number | null
+  level: string | null
+}
+
+/** An example sentence; show `sourceAuthor` when present (Tatoeba, CC BY). */
+export interface SentenceItem {
+  id: number
+  key: string
+  text: string
+  reading: string | null
+  translationVi: string
+  sourceAuthor: string | null
+}
+
+export interface GrammarItem {
+  id: number
+  key: string
+  pattern: string
+  meaningVi: string | null
+  explanationVi: string
+  level: string | null
+  examples: SentenceItem[]
+}
+
+/** GET /api/v1/learning/lessons/{lessonKey}: items grouped by type, in lesson order. */
+export interface LessonDetail {
+  key: string
+  title: string
+  unitKey: string
+  courseKey: string
+  state: LessonState
+  kana: Kana[]
+  words: WordItem[]
+  characters: HanCharacterItem[]
+  grammar: GrammarItem[]
+  sentences: SentenceItem[]
+}
+
+/** POST /api/v1/learning/lessons/{lessonKey}/complete */
+export interface CompleteLessonResult {
+  lessonKey: string
+  state: LessonState
+  score: number
+  newCards: number
+  nextLessonKey: string | null
+}
+
+/** GET /api/v1/learning/courses/{courseKey}/units/{unitKey}/test */
+export interface UnitTest {
+  courseKey: string
+  unitKey: string
+  title: string
+  passScore: number
+  kana: Kana[]
+  words: WordItem[]
+}
+
+/** POST /api/v1/learning/courses/{courseKey}/units/{unitKey}/test-out */
+export interface TestOutResult {
+  passed: boolean
+  passScore: number
+  testedOutLessonKeys: string[]
+  nextLessonKey: string | null
+}
+
+/** GET /api/v1/learning/kana?script= */
+export interface KanaProgress {
+  kana: Kana
+  mastery: Mastery
+}
+
+export type CardState = 'NEW' | 'LEARNING' | 'REVIEW' | 'RELEARNING'
+export type QuestionType =
+  | 'KANA_TO_ROMAJI'
+  | 'AUDIO_TO_KANA'
+  | 'WRITE_KANA'
+  | 'WORD_TO_MEANING'
+  | 'AUDIO_TO_MEANING'
+  | 'MEANING_TO_KANA'
+  | 'WORD_TO_READING'
+  | 'KANJI_TO_MEANING'
+  | 'KANJI_TO_READING'
+export type Rating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
+
+/**
+ * A due card ready to ask. Exactly one of `kana`, `word`, `character` is set. `answer` is what
+ * counts as right; `options` is empty for typed (MEANING_TO_KANA) and self-graded questions.
+ */
+export interface ReviewCard {
+  cardId: number
+  state: CardState
+  questionType: QuestionType
+  kana: Kana | null
+  word: WordItem | null
+  character: HanCharacterItem | null
+  answer: string
+  options: string[]
+}
+
+/** POST /api/v1/reviews/words/{wordId} */
+export interface AddWordResult {
+  wordId: number
+  created: boolean
+}
+
+/** GET /api/v1/reviews/due */
+export interface DueCards {
+  totalDue: number
+  cards: ReviewCard[]
+}
+
+/** POST /api/v1/reviews/{cardId}: multiple choice sends `correct`, WRITE_KANA sends `rating`. */
+export interface ReviewAnswer {
+  questionType: QuestionType
+  correct?: boolean
+  rating?: Rating
+  responseMs?: number
+}
+
+export interface ReviewResult {
+  cardId: number
+  rating: Rating
+  state: CardState
+  intervalDays: number
+  dueAt: string
+}
+
+// ---- Today and progress (R4) ----
+
+/** Days studied in a row (D30); a missed day this week may have been bridged by the freeze. */
+export interface Streak {
+  current: number
+  studiedToday: boolean
+  freezeUsedThisWeek: boolean
+}
+
+export type TodayStepKind = 'REVIEW' | 'LESSON'
+
+export interface TodayStep {
+  kind: TodayStepKind
+  title: string
+  lessonKey: string | null
+  cardCount: number
+  done: boolean
+}
+
+/** GET /api/v1/learning/today (D31) */
+export interface TodayPlan {
+  date: string
+  goalMinutes: number
+  minutesToday: number
+  streak: Streak
+  courseKey: string | null
+  courseTitle: string | null
+  steps: TodayStep[]
+  allDone: boolean
+}
+
+export type CardTarget = 'KANA' | 'WORD' | 'HAN_CHARACTER'
+
+/** GET /api/v1/learning/progress */
+export interface LearnerProgress {
+  streak: Streak
+  goalMinutes: number
+  lastWeek: { date: string; minutes: number; studied: boolean }[]
+  courses: { key: string; title: string; lessonsDone: number; lessonsTotal: number }[]
+  items: { target: CardTarget; byMastery: Partial<Record<Mastery, number>> }[]
+  canDo: { courseTitle: string; unitKey: string; unitTitle: string; statements: string[] }[]
+}
+
+/** GET /api/v1/learning/courses/{courseKey}/test (D32) */
+export interface CourseTest {
+  courseKey: string
+  title: string
+  passScore: number
+  kana: Kana[]
+  words: WordItem[]
 }

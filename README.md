@@ -37,7 +37,7 @@ cd frontend && npm run lint && npm run build && npm run test
 ## Deploy production
 
 Kiến trúc: VPS 1 vCPU/1GB chạy 3 container — `postgres` (tự host), `backend` (Spring Boot JRE), và
-`frontend` (React build tĩnh do Caddy phục vụ, Caddy cũng lo HTTPS tự động qua ACME và reverse-proxy
+`frontend` (React build tĩnh do Caddy phục vụ, Caddy dùng Cloudflare Origin Certificate cho HTTPS (D38) và reverse-proxy
 `/api/*` sang `backend:8080`). Postgres tự host thay vì dịch vụ managed vì latency mạng từ VPS tới
 Supabase đo được ~300-400ms mỗi request.
 
@@ -57,7 +57,8 @@ Cần các GitHub Secrets: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (deploy key ri�
 mkdir -p /opt/learnflow && cd /opt/learnflow
 # copy docker-compose.yml lên đây, tạo .env với các biến:
 #   GHCR_OWNER, POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD (mật khẩu mạnh, khác default dev),
-#   JWT_SECRET, AI_PROVIDER (claude|gemini|groq), key tương ứng, DOMAIN, ACME_EMAIL
+#   JWT_SECRET, AI_PROVIDER (claude|gemini|groq), key tương ứng, AI_DAILY_QUOTA, DOMAIN, SMTP_*, RCLONE_REMOTE
+# đặt Cloudflare Origin Certificate vào ./certs/origin.pem và ./certs/origin.key (xem plan/2026-12-05-deploy-low-cost.md)
 docker compose --profile prod up -d
 ```
 

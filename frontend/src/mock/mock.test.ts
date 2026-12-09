@@ -9,7 +9,17 @@ import {
   MOCK_LANGUAGES,
 } from './index'
 import type { ConversationSummaryResult } from '@/api/ai'
-import type { AuthResponse, Profile } from '@/types/domain'
+import type {
+  AddWordResult,
+  AuthResponse,
+  CompleteLessonResult,
+  CourseProgress,
+  DueCards,
+  KanaProgress,
+  LessonDetail,
+  Profile,
+  ReviewResult,
+} from '@/types/domain'
 
 describe('Mock System', () => {
   beforeEach(() => {
@@ -135,24 +145,114 @@ describe('Mock System', () => {
   })
 
   it('handles dictionary levels, search and word details', async () => {
-    const levels =
-      await handleMockRequest<Array<{ level: string; wordCount: number }>>('/dictionary/levels')
+    const levels = await handleMockRequest<
+      Array<{ level: string; name: string; wordCount: number }>
+    >('/dictionary/levels?lang=ja')
     expect(levels.length).toBeGreaterThan(0)
-    expect(levels.some((l) => l.level === 'N5')).toBe(true)
+    expect(levels.some((l) => l.level === 'N5' && l.name === 'JLPT N5')).toBe(true)
 
     const searchResult = await handleMockRequest<{
-      content: Array<{ id: number; written: string; reading: string }>
+      content: Array<{ id: number; written: string; reading: string; level: string | null }>
       totalElements: number
-    }>('/dictionary/words?level=N5&q=学生')
+    }>('/dictionary/words?lang=ja&level=N5&q=学生')
     expect(searchResult.content.length).toBeGreaterThan(0)
     expect(searchResult.content[0].reading).toBe('がくせい')
+    expect(searchResult.content[0].level).toBe('N5')
 
     const detail = await handleMockRequest<{
       id: number
       written: string
+      level: string | null
       examples: Array<{ text: string }>
     }>('/dictionary/words/1')
     expect(detail.id).toBe(1)
+    expect(detail.level).toBe('N5')
     expect(detail.examples.length).toBeGreaterThan(0)
+
+    // Missing lang should throw 400
+    await expect(handleMockRequest('/dictionary/levels')).rejects.toMatchObject({
+      status: 400,
+      errors: { lang: expect.any(String) },
+    })
+
+    await expect(handleMockRequest('/dictionary/words')).rejects.toMatchObject({
+      status: 400,
+      errors: { lang: expect.any(String) },
+    })
+
+    // Unsupported lang should throw 400
+    await expect(handleMockRequest('/dictionary/words?lang=en')).rejects.toMatchObject({
+      status: 400,
+      errors: { lang: expect.any(String) },
+    })
+
+    // Invalid level should throw 400
+    await expect(handleMockRequest('/dictionary/words?lang=ja&level=N6')).rejects.toMatchObject({
+      status: 400,
+      errors: { level: expect.any(String) },
+    })
+  })
+
+  it('plays the Kana course: lessons unlock in order, completion creates due cards', async () => {
+    const course = await handleMockRequest<CourseProgress>('/learning/courses/ja.course.kana')
+    const [first, second] = course.units[0].lessons
+    expect(first.state).toBe('AVAILABLE')
+    expect(second.state).toBe('LOCKED')
+    await expect(
+      handleMockRequest(`/learning/lessons/${encodeURIComponent(second.key)}`),
+    ).rejects.toMatchObject({ status: 409 })
+
+    const done = await handleMockRequest<CompleteLessonResult>(
+      `/learning/lessons/${encodeURIComponent(first.key)}/complete`,
+      { method: 'POST', body: JSON.stringify({ score: 80 }) },
+    )
+    expect(done.newCards).toBe(5)
+    expect(done.nextLessonKey).toBe(second.key)
+
+    const due = await handleMockRequest<DueCards>('/reviews/due?limit=20')
+    expect(due.totalDue).toBe(5)
+    expect(due.cards[0].options).toContain(due.cards[0].answer)
+    expect(due.cards[0].answer).toBe(due.cards[0].kana?.romaji)
+
+    const result = await handleMockRequest<ReviewResult>(`/reviews/${due.cards[0].cardId}`, {
+      method: 'POST',
+      body: JSON.stringify({ questionType: 'KANA_TO_ROMAJI', correct: true }),
+    })
+    expect(result.state).toBe('REVIEW')
+
+    const chart = await handleMockRequest<KanaProgress[]>('/learning/kana?script=hiragana')
+    expect(chart[0].mastery).not.toBe('NOT_STARTED')
+    await expect(handleMockRequest('/learning/kana?script=latin')).rejects.toMatchObject({
+      status: 400,
+    })
+  })
+
+  it('plays an N5 word lesson and adds dictionary words to reviews', async () => {
+    const course = await handleMockRequest<CourseProgress>('/learning/courses/ja.course.n5')
+    const lesson = course.units[0].lessons[0]
+    expect(lesson.state).toBe('AVAILABLE')
+
+    const detail = await handleMockRequest<LessonDetail>(
+      `/learning/lessons/${encodeURIComponent(lesson.key)}`,
+    )
+    expect(detail.words.length).toBeGreaterThan(0)
+    expect(detail.kana).toEqual([])
+
+    await handleMockRequest(`/learning/lessons/${encodeURIComponent(lesson.key)}/complete`, {
+      method: 'POST',
+      body: JSON.stringify({ score: 90 }),
+    })
+    const due = await handleMockRequest<DueCards>('/reviews/due?limit=50')
+    const wordCard = due.cards.find((c) => c.word !== null)!
+    expect(wordCard.questionType).toBe('WORD_TO_MEANING')
+    expect(wordCard.options).toContain(wordCard.answer)
+
+    const added = await handleMockRequest<AddWordResult>(`/reviews/words/${detail.words[0].id}`, {
+      method: 'POST',
+    })
+    expect(added.created).toBe(false)
+    await expect(
+      handleMockRequest('/reviews/words/999999', { method: 'POST' }),
+    ).rejects.toMatchObject({ status: 404 })
   })
 })

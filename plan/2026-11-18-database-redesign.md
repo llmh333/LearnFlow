@@ -46,7 +46,7 @@ Cột **Phase** cho biết phase nào cần bảng đó. Mỗi bảng một migr
 | `language` | Ngôn ngữ | `id` SMALLSERIAL, `code`, `name`, `enabled` | `UNIQUE (code)` | R0 |
 | `content_source` | Nguồn và giấy phép | `id`, `content_key`, `name`, `url`, `license`, `license_url`, `attribution` | `UNIQUE (content_key)` | R1 |
 | `course` | Khoá học (Kana, N5…) | `id`, `content_key`, `language_id`, `level`, `title`, `description`, `position`, `status` | `level IN ('KANA','N5','N4','N3')`; `UNIQUE (language_id, position)` | R1 |
-| `unit` | Chủ đề trong khoá | `id`, `content_key`, `course_id`, `position`, `title`, `description`, `status` | `UNIQUE (course_id, position)` | R1 |
+| `unit` | Chủ đề trong khoá | `id`, `content_key`, `course_id`, `position`, `title`, `description`, `can_do` TEXT[] (V38, D34), `status` | `UNIQUE (course_id, position)` | R1 |
 | `lesson` | Bài học ~10 phút | `id`, `content_key`, `unit_id`, `position`, `title`, `status` | `UNIQUE (unit_id, position)` | R1 |
 | `kana` | Chữ Hiragana/Katakana | `id`, `content_key`, `character`, `script`, `romaji`, `kana_group`, `row_label`, `position`, `status`, `source_id` | `UNIQUE (character)`; `script IN ('HIRAGANA','KATAKANA')`; `kana_group IN ('BASIC','DAKUTEN','HANDAKUTEN','YOON')` | R1 |
 | `jp_word` | Từ vựng | `id`, `content_key`, `written` (null nếu chỉ có kana), `reading`, `meanings_vi` TEXT[], `meanings_en` TEXT[], `part_of_speech` TEXT[], `jlpt_level`, `note`, `status`, `source_id`, `source_ref` | `cardinality(meanings_vi) > 0`; `jlpt_level IN ('N5','N4','N3','N2','N1')` | R1 |
@@ -62,14 +62,14 @@ Cột **Phase** cho biết phase nào cần bảng đó. Mỗi bảng một migr
 
 | Bảng | Mục đích | Cột chính | Ràng buộc đáng chú ý | Phase |
 |---|---|---|---|---|
-| `user_word` | "Từ của tôi", tự nhập | `id`, `user_id`, `written`, `reading`, `meaning_vi`, `note`, `created_at`, `updated_at` | `UNIQUE (id, user_id)` (để FK kép) | R3 |
+| `user_word` | "Từ của tôi", tự nhập | `id`, `user_id`, `written`, `reading`, `meaning_vi`, `note`, `created_at`, `updated_at` | `UNIQUE (id, user_id)` (để FK kép) | R5 (D27) |
 | `srs_card` | Một thẻ ôn của user | `id`, `user_id`, `kana_id`, `word_id`, `kanji_id`, `grammar_point_id`, `user_word_id`, `state`, `due_at`, `interval_days`, `ease_factor`, `created_at` | `num_nonnulls(...) = 1`; unique một phần theo từng loại, ví dụ `UNIQUE (user_id, word_id) WHERE word_id IS NOT NULL`; `state IN ('NEW','LEARNING','REVIEW','RELEARNING')`; `ease_factor >= 1.3`; `UNIQUE (id, user_id)`; FK kép `(user_word_id, user_id) → user_word`; index `(user_id, due_at)` | R2–R3 |
 | `review_log` | Mỗi lần ôn một thẻ | `id`, `card_id`, `user_id`, `reviewed_at`, `local_date`, `question_type`, `rating`, `prev_interval_days`, `new_interval_days`, `response_ms` | FK kép `(card_id, user_id) → srs_card`; `rating IN ('AGAIN','HARD','GOOD','EASY')`; `question_type IN (...)` (§4.5); index `(user_id, local_date)` | R2–R3 |
-| `lesson_progress` | Tiến độ từng bài | `user_id`, `lesson_id`, `status`, `started_at`, `completed_at`, `score` | PK `(user_id, lesson_id)`; `status IN ('STARTED','COMPLETED','TESTED_OUT')`; `completed_at` bắt buộc khi status khác `STARTED`; `score BETWEEN 0 AND 100` | R3 |
-| `activity_log` | Mọi hoạt động học, dùng cho streak và biểu đồ kỹ năng | `id`, `user_id`, `occurred_at`, `local_date`, `skill`, `activity_type`, `lesson_id`, `duration_seconds`, `correct` | `skill IN ('LISTENING','SPEAKING','READING','WRITING','VOCABULARY','GRAMMAR')`; index `(user_id, local_date)` | R3–R4 |
-| `streak_freeze` | Ngày nghỉ bù đã dùng (§4.9) | `user_id`, `local_date` | PK `(user_id, local_date)`. Quy tắc "1 lần/tuần" kiểm ở Service | R4 |
-| `daily_session` | Phiên "Hôm nay" (§4.4) | `id`, `user_id`, `local_date`, `created_at` | `UNIQUE (user_id, local_date)` | R4 |
-| `daily_session_step` | Các bước trong phiên, cho phép dừng rồi học tiếp | `session_id`, `position`, `kind`, `lesson_id`, `card_count`, `completed_at` | PK `(session_id, position)`; `kind IN ('REVIEW','LESSON','WEAK_SKILL')` | R4 |
+| `lesson_progress` | Tiến độ từng bài | `user_id`, `lesson_id`, `status`, `started_at`, `completed_at`, `score` | PK `(user_id, lesson_id)`; `status IN ('STARTED','COMPLETED','TESTED_OUT')`; `completed_at` bắt buộc khi status khác `STARTED`; `score BETWEEN 0 AND 100` | V36 (R2, D19) |
+| `activity_log` | Bài học và bài thi đã làm (D29), dùng cho streak và phút học cùng `review_log` | `id`, `user_id`, `occurred_at`, `local_date`, `activity_type`, `lesson_id`, `course_id`, `duration_seconds` | `activity_type IN ('LESSON','TEST_OUT')`; `duration_seconds BETWEEN 0 AND 3600`; index `(user_id, local_date)` | V39 (R4) |
+| ~~`streak_freeze`~~ | Bỏ (D30): ngày nghỉ bù tính thuần từ log, tối đa 1 lần mỗi tuần ISO | — | — | — |
+| ~~`daily_session`~~ | Bỏ (D31): phiên "Hôm nay" dựng từ trạng thái, không lưu | — | — | — |
+| ~~`daily_session_step`~~ | Bỏ (D31) | — | — | — |
 | `mistake` | Sổ lỗi tự động (§4.8) | `id`, `user_id`, `origin`, `word_id`, `kanji_id`, `grammar_point_id`, `prompt`, `user_answer`, `correct_answer`, `explanation`, `occurrences`, `last_seen_at`, `resolved_at`, `created_at` | `origin IN ('EXERCISE','REVIEW','AI_CONVERSATION')`; `num_nonnulls(word_id, kanji_id, grammar_point_id) <= 1`; `occurrences >= 1` | R6 |
 
 ### D. Gia sư AI
@@ -86,7 +86,7 @@ Cột **Phase** cho biết phase nào cần bảng đó. Mỗi bảng một migr
 | `vocabulary`, `vocabulary_tag`, `vocabulary_tag_link` | `jp_word` (global) + `user_word` (tự nhập). Bỏ tag |
 | `review_schedule`, `review_history` | `srs_card`, `review_log` |
 | `study_session` | `activity_log` |
-| `daily_plan`, `daily_plan_item` | `daily_session`, `daily_session_step` |
+| `daily_plan`, `daily_plan_item` | Không thay bằng bảng: phiên "Hôm nay" dựng từ trạng thái (D31) |
 | `exercise` | Bài tập sinh từ nội dung lúc học; kết quả ghi vào `activity_log` + `mistake`. Không lưu sẵn bài tập AI |
 | `mistake_category` | `mistake.origin` + FK tới nội dung |
 | `content_item` (R1, D10) | Các bảng riêng `kana`, `jp_word`, `jp_kanji`, `grammar_point`, `example_sentence` |

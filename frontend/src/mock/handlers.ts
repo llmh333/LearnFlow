@@ -1,5 +1,20 @@
 import { MOCK_CONTENT_SOURCES, MOCK_COURSES } from './data/curriculum'
 import { MOCK_LANGUAGES } from './data/languages'
+import {
+  mockCompleteLesson,
+  mockCourseTest,
+  mockCourseProgress,
+  mockDueCards,
+  mockKanaChart,
+  mockAddWord,
+  mockLesson,
+  mockProgress,
+  mockReview,
+  mockTestOut,
+  mockTestOutCourse,
+  mockToday,
+  mockUnitTest,
+} from './data/learning'
 import { MOCK_WORDS, MOCK_LEVEL_COUNTS, toWordSummary } from './data/dictionary'
 import {
   MOCK_CONVERSATION_SUMMARY,
@@ -22,7 +37,7 @@ import {
 import { MOCK_AUTH_RESPONSE } from './data/auth'
 import { ApiError } from '@/api/client'
 import type { ConversationSummaryResult } from '@/api/ai'
-import type { AuthResponse, ProfileUpdate } from '@/types/domain'
+import type { AuthResponse, ProfileUpdate, ReviewAnswer } from '@/types/domain'
 
 function delay(ms = 180): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -287,7 +302,14 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
   }
 
   // 6. Dictionary endpoints
-  if (path === '/dictionary/levels' && method === 'GET') {
+  if (path.startsWith('/dictionary/levels') && method === 'GET') {
+    const url = new URL(path, 'http://localhost')
+    const lang = url.searchParams.get('lang')
+    if (!lang || lang !== 'ja') {
+      throw new ApiError(400, 'Language parameter is required and must be supported', {
+        lang: 'Language parameter is required and must be supported',
+      })
+    }
     return MOCK_LEVEL_COUNTS as T
   }
 
@@ -296,13 +318,19 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     const id = parseInt(wordDetailMatch[1], 10)
     const word = MOCK_WORDS.find((w) => w.id === id)
     if (!word) {
-      throw new Error(`Word with id ${id} not found`)
+      throw new ApiError(404, `Word with id ${id} not found`)
     }
     return word as T
   }
 
   if (path.startsWith('/dictionary/words') && method === 'GET') {
     const url = new URL(path, 'http://localhost')
+    const lang = url.searchParams.get('lang')
+    if (!lang || lang !== 'ja') {
+      throw new ApiError(400, 'Language parameter is required and must be supported', {
+        lang: 'Language parameter is required and must be supported',
+      })
+    }
     const q = url.searchParams.get('q')?.toLowerCase() || ''
     const level = url.searchParams.get('level')?.toUpperCase() || ''
     const page = parseInt(url.searchParams.get('page') || '0', 10)
@@ -310,7 +338,13 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
 
     let filtered = MOCK_WORDS
     if (level) {
-      filtered = filtered.filter((w) => w.jlptLevel === level)
+      const validLevels = ['N5', 'N4', 'N3', 'N2', 'N1']
+      if (!validLevels.includes(level)) {
+        throw new ApiError(400, `Invalid level for language ${lang}: ${level}`, {
+          level: `Invalid level for language ${lang}: ${level}`,
+        })
+      }
+      filtered = filtered.filter((w) => w.level === level)
     }
     if (q) {
       filtered = filtered.filter(
@@ -334,6 +368,52 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
       totalElements,
       totalPages,
     } as T
+  }
+
+  // 7. Learning (Kana course) and reviews
+  {
+    const url = new URL(path, 'http://localhost')
+    const p = url.pathname
+    const parts = p.split('/').map(decodeURIComponent)
+    const score = Number(body.score ?? 0)
+    const durationSeconds = Number(body.durationSeconds ?? 0)
+    if (p === '/learning/today') return mockToday() as T
+    if (p === '/learning/progress') return mockProgress() as T
+    if (p.startsWith('/learning/courses/') && parts.length === 5 && parts[4] === 'test') {
+      return mockCourseTest(parts[3]) as T
+    }
+    if (p.startsWith('/learning/courses/') && parts.length === 5 && parts[4] === 'test-out') {
+      return mockTestOutCourse(parts[3], score, durationSeconds) as T
+    }
+    if (p.startsWith('/learning/courses/') && parts.length === 4 && method === 'GET') {
+      return mockCourseProgress(parts[3]) as T
+    }
+    if (p.startsWith('/learning/courses/') && parts[4] === 'units' && parts[6] === 'test') {
+      return mockUnitTest(parts[3], parts[5]) as T
+    }
+    if (p.startsWith('/learning/courses/') && parts[4] === 'units' && parts[6] === 'test-out') {
+      return mockTestOut(parts[3], parts[5], score) as T
+    }
+    if (p.startsWith('/learning/lessons/') && parts[4] === 'complete' && method === 'POST') {
+      return mockCompleteLesson(parts[3], score, durationSeconds) as T
+    }
+    if (p.startsWith('/learning/lessons/') && method === 'GET') {
+      return mockLesson(parts[3]) as T
+    }
+    if (p === '/learning/kana') {
+      return mockKanaChart(url.searchParams.get('script')) as T
+    }
+    if (p === '/reviews/due') {
+      return mockDueCards(Number(url.searchParams.get('limit') ?? 20)) as T
+    }
+    const addWordMatch = p.match(/^\/reviews\/words\/(\d+)$/)
+    if (addWordMatch && method === 'POST') {
+      return mockAddWord(Number(addWordMatch[1])) as T
+    }
+    const reviewMatch = p.match(/^\/reviews\/(\d+)$/)
+    if (reviewMatch && method === 'POST') {
+      return mockReview(Number(reviewMatch[1]), body as unknown as ReviewAnswer) as T
+    }
   }
 
   // Fallback for unknown paths

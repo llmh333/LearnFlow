@@ -20,12 +20,25 @@ class CurriculumIntegrationTest extends AbstractIntegrationTest {
     @LocalServerPort private int port;
 
     @Autowired private ContentImporter importer;
-    @Autowired private JpWordRepository wordRepository;
+    @Autowired private WordRepository wordRepository;
     @Autowired private KanaRepository kanaRepository;
     @Autowired private LessonRepository lessonRepository;
+    @Autowired private ProficiencyLevelRepository levelRepository;
 
     private RestTestClient client() {
         return RestTestClient.bindToServer().baseUrl("http://localhost:" + port).build();
+    }
+
+    /**
+     * LanguageRules (validation) and the proficiency_level seed (V25) must list the same levels.
+     */
+    @Test
+    void languageRuleLevels_matchTheSeededLevels() {
+        for (var rules : com.learnflow.backend.curriculum.engine.LanguageRules.ALL.values()) {
+            assertThat(levelRepository.findByLanguage_CodeOrderByRankAsc(rules.code()))
+                    .extracting(com.learnflow.backend.curriculum.domain.ProficiencyLevel::getCode)
+                    .containsExactlyElementsOf(rules.levels());
+        }
     }
 
     @Test
@@ -83,11 +96,14 @@ class CurriculumIntegrationTest extends AbstractIntegrationTest {
                 .extracting(CourseResponse::key)
                 .startsWith("ja.course.kana", "ja.course.n5");
         CourseResponse n5 = courses.get(1);
-        assertThat(n5.units().getFirst().key()).isEqualTo("ja.n5.u01");
+        assertThat(n5.units())
+                .extracting(CourseResponse.UnitResponse::key)
+                .startsWith("ja.n5.u00", "ja.n5.u01");
         assertThat(n5.units().getFirst().lessons())
                 .extracting(CourseResponse.LessonSummaryResponse::position)
-                .containsExactly(1, 2);
-        assertThat(n5.units().getFirst().lessons().getFirst().itemCount()).isEqualTo(6);
+                .containsExactly(1, 2, 3);
+        assertThat(n5.units().getFirst().lessons().getFirst().itemCount()).isEqualTo(8);
+        assertThat(n5.units().getFirst().canDo()).isNotEmpty();
     }
 
     @Test

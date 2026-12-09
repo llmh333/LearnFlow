@@ -11,16 +11,26 @@ const REMOTE_DIRS_BY_LANGUAGE: Record<string, string[]> = {
   ja: ['svgsJa', 'svgsJaKana'],
 }
 
+/**
+ * The body only if it really is an SVG. A missing local file is not always a 404: the dev server
+ * and the SPA host answer unknown paths with index.html (200), which must not be rendered.
+ */
+async function svgOrNull(response: Response): Promise<string | null> {
+  if (!response.ok) return null
+  const text = await response.text()
+  return /<svg[\s>]/i.test(text) && !/<html[\s>]/i.test(text) ? text : null
+}
+
 async function loadSvg(character: string, languageCode: string): Promise<string | null> {
   const codepoint = character.codePointAt(0)
   if (codepoint === undefined) return null
 
-  const local = await fetch(`/stroke-order/${codepoint}.svg`)
-  if (local.ok) return local.text()
+  const local = await svgOrNull(await fetch(`/stroke-order/${codepoint}.svg`))
+  if (local) return local
 
   for (const dir of REMOTE_DIRS_BY_LANGUAGE[languageCode] ?? []) {
-    const remote = await fetch(`${CDN_BASE}/${dir}/${codepoint}.svg`)
-    if (remote.ok) return remote.text()
+    const remote = await svgOrNull(await fetch(`${CDN_BASE}/${dir}/${codepoint}.svg`))
+    if (remote) return remote
   }
   return null
 }

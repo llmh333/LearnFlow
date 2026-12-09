@@ -18,6 +18,8 @@ import java.util.List;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "unit")
@@ -41,6 +43,10 @@ public class Unit {
 
     private String description;
 
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "can_do", nullable = false, columnDefinition = "text[]")
+    private List<String> canDo = new ArrayList<>();
+
     @Column(nullable = false)
     private Integer position;
 
@@ -57,10 +63,16 @@ public class Unit {
     }
 
     public void update(
-            Course course, String title, String description, int position, ContentStatus status) {
+            Course course,
+            String title,
+            String description,
+            List<String> canDo,
+            int position,
+            ContentStatus status) {
         this.course = course;
         this.title = title;
         this.description = description;
+        this.canDo = new ArrayList<>(canDo);
         this.position = position;
         this.status = status;
     }

@@ -72,6 +72,32 @@ public final class ApiPaths {
             private Dictionary() {}
         }
 
+        public static final class Learning {
+            public static final String BASE = V1.ROOT + "/learning";
+            public static final String COURSE = "/courses/{courseKey}";
+            public static final String UNIT_TEST = "/courses/{courseKey}/units/{unitKey}/test";
+            public static final String UNIT_TEST_OUT =
+                    "/courses/{courseKey}/units/{unitKey}/test-out";
+            public static final String LESSON = "/lessons/{lessonKey}";
+            public static final String LESSON_COMPLETE = "/lessons/{lessonKey}/complete";
+            public static final String KANA = "/kana";
+            public static final String TODAY = "/today";
+            public static final String PROGRESS = "/progress";
+            public static final String COURSE_TEST = "/courses/{courseKey}/test";
+            public static final String COURSE_TEST_OUT = "/courses/{courseKey}/test-out";
+
+            private Learning() {}
+        }
+
+        public static final class Reviews {
+            public static final String BASE = V1.ROOT + "/reviews";
+            public static final String DUE = "/due";
+            public static final String CARD = "/{cardId}";
+            public static final String WORD = "/words/{wordId}";
+
+            private Reviews() {}
+        }
+
         public static final class Ai {
             public static final String BASE = V1.ROOT + "/ai";
             public static final String GRAMMAR_EXPLAIN = "/grammar/explain";

@@ -39,6 +39,21 @@ describe('StrokeOrderDiagram', () => {
     )
   })
 
+  it('ignores the SPA index.html served for a missing local file and uses the CDN', async () => {
+    fetchMock
+      .mockResolvedValueOnce({
+        ok: true,
+        text: () =>
+          Promise.resolve('<!doctype html><html><body><div id="root"></div></body></html>'),
+      })
+      .mockResolvedValueOnce({ ok: true, text: () => Promise.resolve('<svg id="kana-stub" />') })
+
+    render(<StrokeOrderDiagram character="あ" languageCode="ja" />)
+
+    await waitFor(() => expect(document.getElementById('kana-stub')).toBeInTheDocument())
+    expect(document.getElementById('root')).not.toBeInTheDocument()
+  })
+
   it('shows the raw character as a fallback when no stroke data is found anywhere', async () => {
     fetchMock.mockResolvedValue({ ok: false })
 

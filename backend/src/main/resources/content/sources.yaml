@@ -30,6 +30,14 @@ sources:
     license: Arphic Public License / LGPL
     licenseUrl: https://github.com/parsimonhi/animCJK#licenses
     attribution: Stroke order data © AnimCJK.
+  - key: jlpt-waller
+    name: JLPT vocabulary lists (Jonathan Waller)
+    url: https://github.com/jamsinclair/open-anki-jlpt-decks
+    license: CC BY (version unverified)
+    licenseUrl: https://creativecommons.org/licenses/
+    attribution: >-
+      JLPT N5/N4 word lists and levels from Jonathan Waller's JLPT Resources (tanos.co.uk), via the
+      open-anki-jlpt-decks project. Vietnamese meanings are AI-drafted by LearnFlow.
   - key: ai
     name: LearnFlow (AI-assisted, human-reviewed)
     license: Apache-2.0

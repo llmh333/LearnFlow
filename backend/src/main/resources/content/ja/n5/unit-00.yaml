@@ -1,0 +1,263 @@
+# N5 Unit 0: sounds the kana course does not cover (D23): small っ/ッ, long vowels and extended
+# katakana, taught through real N5 words. Words come from the Waller N5 list (migration V22, same keys,
+# so this file overrides those rows); notes are AI-drafted. A person must review before "reviewed".
+units:
+  - key: ja.n5.u00
+    course: ja.course.n5
+    position: 1
+    title: Âm ngắt, trường âm và Katakana mở rộng
+    description: >-
+      Đọc っ/ッ nhỏ (âm ngắt), trường âm (nguyên âm dài: おかあさん, ー) và các tổ hợp Katakana như
+      ティ, フォ trong những từ N5 thường gặp.
+    canDo:
+      - 'Đọc đúng từ có âm ngắt っ/ッ, như きって, コップ.'
+      - 'Đọc đúng trường âm trong おかあさん và dấu ー trong コーヒー.'
+      - 'Đọc được Katakana mở rộng như ティ, フォ trong từ mượn.'
+    status: reviewed
+    lessons:
+      - key: ja.n5.u00.l01
+        title: Âm ngắt っ/ッ
+        status: reviewed
+        items:
+          - ja.word.kitte
+          - ja.word.kippu
+          - ja.word.gakkou
+          - ja.word.issho
+          - ja.word.chotto
+          - ja.word.motto
+          - ja.word.koppu
+          - ja.word.poketto
+      - key: ja.n5.u00.l02
+        title: Trường âm trong Hiragana
+        status: reviewed
+        items:
+          - ja.word.okaasan
+          - ja.word.obaasan
+          - ja.word.obasan
+          - ja.word.otousan
+          - ja.word.oniisan
+          - ja.word.oneesan
+          - ja.word.ookii
+          - ja.word.hikouki
+          - ja.word.yuugata
+          - ja.word.tokei
+      - key: ja.n5.u00.l03
+        title: Trường âm ー và Katakana mở rộng
+        status: reviewed
+        items:
+          - ja.word.koohii
+          - ja.word.nooto
+          - ja.word.teeburu
+          - ja.word.supuun
+          - ja.word.paatii
+          - ja.word.fooku
+
+words:
+  - key: ja.word.kitte
+    status: reviewed
+    source: jlpt-waller
+    written: 切手
+    reading: きって
+    meaningsVi: ['tem (thư)']
+    meaningsEn: ['postal (postage) stamps']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'っ không có âm riêng nhưng vẫn chiếm một nhịp: きって có 3 nhịp ki-(t)-te, khác きて (đến). Romaji viết đôi phụ âm: kitte.'
+  - key: ja.word.kippu
+    status: reviewed
+    source: jlpt-waller
+    written: 切符
+    reading: きっぷ
+    meaningsVi: ['vé']
+    meaningsEn: ['a ticket']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'Giữ một nhịp im trước ぷ: ki-(p)-pu.'
+  - key: ja.word.gakkou
+    status: reviewed
+    source: jlpt-waller
+    written: 学校
+    reading: がっこう
+    meaningsVi: ['trường học']
+    meaningsEn: ['a school']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'Có cả âm ngắt (っ) và trường âm: こう đọc kéo dài thành "kō".'
+  - key: ja.word.issho
+    status: reviewed
+    source: jlpt-waller
+    written: 一緒
+    reading: いっしょ
+    meaningsVi: ['cùng nhau']
+    meaningsEn: ['together']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'Thường gặp trong 一緒に (cùng với). っ đứng trước しょ, romaji là "issho".'
+  - key: ja.word.chotto
+    status: reviewed
+    source: jlpt-waller
+    reading: ちょっと
+    meaningsVi: ['một chút', 'một lát', 'hơi']
+    meaningsEn: ['a little, somewhat']
+    partOfSpeech: [adverb]
+    level: n5
+    note: 'Âm ghép ちょ rồi một nhịp ngắt trước と. Cũng dùng để từ chối khéo: ちょっと…; ちょっと高い là "hơi đắt".'
+  - key: ja.word.motto
+    status: reviewed
+    source: jlpt-waller
+    reading: もっと
+    meaningsVi: ['hơn nữa', 'thêm']
+    meaningsEn: ['more']
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.koppu
+    status: reviewed
+    source: jlpt-waller
+    reading: コップ
+    meaningsVi: ['cái cốc', 'cái ly']
+    meaningsEn: ['a tumbler', 'a glass']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'Katakana dùng ッ nhỏ giống っ: ko-(p)-pu.'
+  - key: ja.word.poketto
+    status: reviewed
+    source: jlpt-waller
+    reading: ポケット
+    meaningsVi: ['túi (quần, áo)']
+    meaningsEn: ['pocket']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'ケッ ngắt một nhịp trước ト: po-ke-(t)-to.'
+  - key: ja.word.okaasan
+    status: reviewed
+    source: jlpt-waller
+    written: お母さん
+    reading: おかあさん
+    meaningsVi: ['mẹ (cách gọi lịch sự)']
+    meaningsEn: ['mother (formal)']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'かあ kéo dài âm "a" thành hai nhịp; đọc ngắn thành おかさん là sai. So sánh おばあさん (bà) với おばさん (cô, dì).'
+  - key: ja.word.otousan
+    status: reviewed
+    source: jlpt-waller
+    written: お父さん
+    reading: おとうさん
+    meaningsVi: ['bố (cách gọi lịch sự)']
+    meaningsEn: ['father (formal)']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'Sau âm có nguyên âm o (こ, と, よ…), chữ う không đọc là "u" mà kéo dài o: とう = "tō".'
+  - key: ja.word.oniisan
+    status: reviewed
+    source: jlpt-waller
+    written: お兄さん
+    reading: おにいさん
+    meaningsVi: ['anh trai (người khác, cách gọi lịch sự)']
+    meaningsEn: ['(someone else''s) older brother (formal)']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'にい kéo dài âm "i".'
+  - key: ja.word.oneesan
+    status: reviewed
+    source: jlpt-waller
+    written: お姉さん
+    reading: おねえさん
+    meaningsVi: ['chị gái (cách gọi lịch sự)']
+    meaningsEn: ['older sister (formal)']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'Trường âm e viết bằng え chỉ gặp ở vài từ (ねえさん, ええ); đa số viết bằng い và đọc kéo dài e: とけい ≈ "tokē", せんせい ≈ "sensē".'
+  - key: ja.word.obaasan
+    status: reviewed
+    source: jlpt-waller
+    reading: おばあさん
+    meaningsVi: ['bà', 'bà cụ']
+    meaningsEn: ['grandmother, female senior-citizen']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'ばあ kéo dài: o-ba-a-san. Đọc ngắn thành おばさん là một từ khác (cô, dì).'
+  - key: ja.word.obasan
+    status: reviewed
+    source: jlpt-waller
+    written: 伯母さん
+    reading: おばさん
+    meaningsVi: ['cô, dì, bác (gái)', 'bà cô (người phụ nữ trung niên)']
+    meaningsEn: ['aunt']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'Không có trường âm: o-ba-san. Cách viết khác: 叔母さん.'
+  - key: ja.word.ookii
+    status: reviewed
+    source: jlpt-waller
+    written: 大きい
+    reading: おおきい
+    meaningsVi: ['to', 'lớn']
+    meaningsEn: ['big, large']
+    partOfSpeech: [i-adjective]
+    level: n5
+    note: 'おお là trường âm o viết bằng お (ít gặp hơn おう; giống おおい, とおい). Cuối từ, きい cũng kéo dài âm "i".'
+  - key: ja.word.hikouki
+    status: reviewed
+    source: jlpt-waller
+    written: 飛行機
+    reading: ひこうき
+    meaningsVi: ['máy bay']
+    meaningsEn: ['airplane']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'こう đọc kéo dài "kō".'
+  - key: ja.word.yuugata
+    status: reviewed
+    source: jlpt-waller
+    written: 夕方
+    reading: ゆうがた
+    meaningsVi: ['chiều tối']
+    meaningsEn: ['late afternoon (typically just before dinner time), evening']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'ゆう kéo dài âm "u": yū-ga-ta.'
+  - key: ja.word.koohii
+    status: reviewed
+    source: jlpt-waller
+    reading: コーヒー
+    meaningsVi: ['cà phê']
+    meaningsEn: ['coffee']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'Trong Katakana, dấu ー kéo dài nguyên âm đứng trước: コー là "kō", ヒー là "hī".'
+  - key: ja.word.teeburu
+    status: reviewed
+    source: jlpt-waller
+    reading: テーブル
+    meaningsVi: ['cái bàn']
+    meaningsEn: ['table']
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.supuun
+    status: reviewed
+    source: jlpt-waller
+    reading: スプーン
+    meaningsVi: ['cái thìa']
+    meaningsEn: ['spoon']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'u trong ス gần như không đọc vì đứng trước phụ âm vô thanh p, nghe như "spūn"; プー kéo dài.'
+  - key: ja.word.paatii
+    status: reviewed
+    source: jlpt-waller
+    reading: パーティー
+    meaningsVi: ['bữa tiệc']
+    meaningsEn: ['a party']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'ティ (テ + ィ nhỏ) đọc là "ti", khác チ (chi); パー và ティー đều kéo dài.'
+  - key: ja.word.fooku
+    status: reviewed
+    source: jlpt-waller
+    reading: フォーク
+    meaningsVi: ['cái nĩa']
+    meaningsEn: ['fork']
+    partOfSpeech: [noun]
+    level: n5
+    note: 'フォ (フ + ォ nhỏ) đọc là "fo"; フォー kéo dài.'
