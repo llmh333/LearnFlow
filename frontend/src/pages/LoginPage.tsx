@@ -1,15 +1,9 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Alert, Button, Card, Divider, Flex, Form, Input } from 'antd'
-import {
-  FireFilled,
-  LockOutlined,
-  LoginOutlined,
-  MailOutlined,
-  PlayCircleOutlined,
-} from '@ant-design/icons'
+import { LockOutlined, LoginOutlined, MailOutlined, PlayCircleOutlined } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
-import { ChinaFlagBadge, EnglishFlagBadge, Flowy, JapanFlagBadge } from '@/assets'
+import { Flowy, JapanFlagBadge } from '@/assets'
 import { useAuth } from '@/hooks/useAuth'
 import { MOCK_AUTH_RESPONSE, isMockAvailable, setMockMode } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
@@ -52,24 +46,24 @@ export function LoginPage() {
       justify="center"
       className="relative min-h-screen p-4 bg-[#F7F9FA] dark:bg-[#131F24] overflow-hidden selection:bg-[#58CC02] selection:text-white"
     >
-      {/* Decorative playful floating character badges (EN, ZH, JA) */}
+      {/* Decorative floating kana and kanji */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-8 -left-8 text-7xl font-black text-slate-200/50 dark:text-[#202F36] select-none"
       >
-        A
+        あ
       </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/4 -right-6 text-8xl font-black text-slate-200/50 dark:text-[#202F36] select-none"
       >
-        中
+        日
       </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-10 left-1/4 text-8xl font-black text-slate-200/50 dark:text-[#202F36] select-none"
       >
-        あ
+        ア
       </div>
 
       <Card
@@ -86,20 +80,12 @@ export function LoginPage() {
             >
               <Flowy size={46} />
             </Flex>
-            <span className="absolute -bottom-1 -right-2 inline-flex items-center gap-1 rounded-full bg-[#FFC800] px-2 py-0.5 text-[10px] font-black uppercase text-amber-950 border border-[#E5A500]">
-              <FireFilled className="text-amber-700 text-xs" />
-              <span>7 Streak</span>
-            </span>
           </Flex>
 
           <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 dark:bg-[#202F36] px-3.5 py-1 mb-2">
-            <Flex align="center" gap={4}>
-              <EnglishFlagBadge size={15} />
-              <ChinaFlagBadge size={15} />
-              <JapanFlagBadge size={15} />
-            </Flex>
+            <JapanFlagBadge size={15} />
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-              English • 中文 • 日本語
+              Japanese • 日本語
             </span>
           </div>
 
@@ -107,7 +93,7 @@ export function LoginPage() {
             Welcome back!
           </h1>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-            Keep your streak alive and practice English, Chinese &amp; Japanese today.
+            Pick up your Japanese path where you left off, from Kana to JLPT N5.
           </p>
         </Flex>
 

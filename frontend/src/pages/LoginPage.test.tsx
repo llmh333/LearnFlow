@@ -13,6 +13,24 @@ function renderPage(page: React.ReactElement) {
   )
 }
 
+describe('Sign-in page copy', () => {
+  it('presents a Japanese course and no sample streak on login', () => {
+    renderPage(<LoginPage />)
+
+    expect(screen.getByText(/japanese path/i)).toBeInTheDocument()
+    expect(screen.queryByText(/streak/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/english/i)).not.toBeInTheDocument()
+  })
+
+  it('says English and Chinese are coming soon on register', () => {
+    renderPage(<RegisterPage />)
+
+    expect(screen.getByText(/learn japanese step by step/i)).toHaveTextContent(
+      'English and Chinese are coming soon',
+    )
+  })
+})
+
 describe('Mock Mode entry on the sign-in pages', () => {
   afterEach(() => {
     vi.unstubAllEnvs()

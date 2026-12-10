@@ -9,7 +9,7 @@ import {
   UserOutlined,
 } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
-import { ChinaFlagBadge, EnglishFlagBadge, Flowy, JapanFlagBadge } from '@/assets'
+import { Flowy, JapanFlagBadge } from '@/assets'
 import { ConfirmModal } from '@/components/common/ConfirmModal'
 import { useAuth } from '@/hooks/useAuth'
 import { MOCK_AUTH_RESPONSE, isMockAvailable, setMockMode } from '@/mock'
@@ -75,12 +75,12 @@ export function RegisterPage() {
       justify="center"
       className="relative min-h-screen p-4 bg-[#F7F9FA] dark:bg-[#131F24] overflow-hidden selection:bg-[#58CC02] selection:text-white"
     >
-      {/* Decorative playful floating character badges */}
+      {/* Decorative floating kana and kanji */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-8 -right-8 text-7xl font-black text-slate-200/50 dark:text-[#202F36] select-none"
       >
-        A
+        か
       </div>
       <div
         aria-hidden="true"
@@ -115,11 +115,7 @@ export function RegisterPage() {
           </Flex>
 
           <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 dark:bg-[#202F36] px-3.5 py-1 mb-2">
-            <Flex align="center" gap={4}>
-              <EnglishFlagBadge size={15} />
-              <ChinaFlagBadge size={15} />
-              <JapanFlagBadge size={15} />
-            </Flex>
+            <JapanFlagBadge size={15} />
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
               Start Your Journey
             </span>
@@ -129,7 +125,8 @@ export function RegisterPage() {
             Create your account
           </h1>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-            Build an exciting, rewarding daily habit across English, Chinese, and Japanese.
+            Learn Japanese step by step: Kana first, then JLPT N5, a few minutes a day. English and
+            Chinese are coming soon.
           </p>
         </Flex>
 
@@ -145,7 +142,7 @@ export function RegisterPage() {
           >
             <Input
               size="large"
-              placeholder="e.g. Alex (亚历克斯 / アレックス)"
+              placeholder="e.g. Minh"
               prefix={<UserOutlined className="text-slate-400 mr-1.5" />}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
