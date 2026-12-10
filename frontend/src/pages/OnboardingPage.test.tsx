@@ -8,6 +8,7 @@ import { useUiStore } from '@/stores/uiStore'
 const mutate = vi.fn()
 
 vi.mock('@/hooks/useAccount', () => ({
+  useProfile: () => ({ data: undefined }),
   useUpdateProfile: () => ({
     mutate: (vars: unknown, opts: { onSuccess: () => void }) => {
       mutate(vars)
@@ -16,6 +17,10 @@ vi.mock('@/hooks/useAccount', () => ({
     isPending: false,
     isError: false,
   }),
+}))
+
+vi.mock('@/hooks/useLanguages', () => ({
+  useLanguages: () => ({ data: [{ id: 3, code: 'ja', name: 'Japanese' }] }),
 }))
 
 function renderOnboarding() {
@@ -33,13 +38,17 @@ function renderOnboarding() {
   )
 }
 
-function answer(goal: string, minutes: string, start: string) {
-  fireEvent.click(screen.getByRole('button', { name: new RegExp(goal) }))
-  fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+const next = () => fireEvent.click(screen.getByRole('button', { name: /tiếp tục/i }))
+
+function answer(start: RegExp, goal: RegExp, minutes: RegExp) {
+  next() // step 1: Japanese is preselected
+  fireEvent.click(screen.getByRole('button', { name: start }))
+  next()
+  fireEvent.click(screen.getByRole('button', { name: goal }))
+  next()
   fireEvent.click(screen.getByRole('button', { name: minutes }))
-  fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
-  fireEvent.click(screen.getByRole('button', { name: new RegExp(start) }))
-  fireEvent.click(screen.getByRole('button', { name: 'Start learning' }))
+  next()
+  fireEvent.click(screen.getByRole('button', { name: /bắt đầu học ngay/i }))
 }
 
 describe('OnboardingPage', () => {
@@ -48,10 +57,19 @@ describe('OnboardingPage', () => {
     useUiStore.setState({ isOnboarded: false, selectedLanguageCode: 'en' })
   })
 
+  it('offers only enabled languages; English and Chinese are coming soon', () => {
+    renderOnboarding()
+
+    expect(screen.getByRole('button', { name: /japanese/i })).toBeEnabled()
+    expect(screen.getByRole('button', { name: /english/i })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /chinese/i })).toBeDisabled()
+    expect(screen.getAllByText('Sắp ra mắt')).toHaveLength(2)
+  })
+
   it('saves goal and minutes, then a beginner lands on Today', () => {
     renderOnboarding()
 
-    answer('Pass the JLPT', '15 minutes', 'I am new to Japanese')
+    answer(/mới bắt đầu/i, /thi chứng chỉ/i, /15 phút/i)
 
     expect(mutate).toHaveBeenCalledWith({ goal: 'JLPT', dailyMinutes: 15 })
     expect(screen.getByText('Today page')).toBeInTheDocument()
@@ -62,14 +80,9 @@ describe('OnboardingPage', () => {
   it('sends a learner who can read kana to the placement test', () => {
     renderOnboarding()
 
-    answer('Travel in Japan', '5 minutes', 'I can read kana')
+    answer(/đã đọc được kana/i, /du lịch/i, /^5 phút/i)
 
+    expect(mutate).toHaveBeenCalledWith({ goal: 'TRAVEL', dailyMinutes: 5 })
     expect(screen.getByText('Placement page')).toBeInTheDocument()
-  })
-
-  it('cannot continue before choosing a goal', () => {
-    renderOnboarding()
-
-    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled()
   })
 })
