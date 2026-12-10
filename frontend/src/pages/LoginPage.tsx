@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Alert, Button, Card, Divider, Flex, Form, Input } from 'antd'
 import { LockOutlined, LoginOutlined, MailOutlined, PlayCircleOutlined } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
-import { Flowy, JapanFlagBadge } from '@/assets'
+import { ChinaFlagBadge, EnglishFlagBadge, Flowy, JapanFlagBadge } from '@/assets'
 import { useAuth } from '@/hooks/useAuth'
 import { MOCK_AUTH_RESPONSE, isMockAvailable, setMockMode } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
@@ -46,24 +46,24 @@ export function LoginPage() {
       justify="center"
       className="relative min-h-screen p-4 bg-[#F7F9FA] dark:bg-[#131F24] overflow-hidden selection:bg-[#58CC02] selection:text-white"
     >
-      {/* Decorative floating kana and kanji */}
+      {/* Decorative playful floating character badges (EN, ZH, JA) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-8 -left-8 text-7xl font-black text-slate-200/50 dark:text-[#202F36] select-none"
       >
-        あ
+        A
       </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/4 -right-6 text-8xl font-black text-slate-200/50 dark:text-[#202F36] select-none"
       >
-        日
+        中
       </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-10 left-1/4 text-8xl font-black text-slate-200/50 dark:text-[#202F36] select-none"
       >
-        ア
+        あ
       </div>
 
       <Card
@@ -83,9 +83,13 @@ export function LoginPage() {
           </Flex>
 
           <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 dark:bg-[#202F36] px-3.5 py-1 mb-2">
-            <JapanFlagBadge size={15} />
+            <Flex align="center" gap={4}>
+              <EnglishFlagBadge size={15} />
+              <ChinaFlagBadge size={15} />
+              <JapanFlagBadge size={15} />
+            </Flex>
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-              Japanese • 日本語
+              English • 中文 • 日本語
             </span>
           </div>
 
@@ -93,7 +97,8 @@ export function LoginPage() {
             Welcome back!
           </h1>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-            Pick up your Japanese path where you left off, from Kana to JLPT N5.
+            Pick up where you left off. Japanese is open now, from Kana to JLPT N5; English and
+            Chinese are coming soon.
           </p>
         </Flex>
 
