@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button, Card, Drawer, Flex, Form, Input, Tag } from 'antd'
 import {
   BookOutlined,
@@ -18,7 +18,9 @@ import { ConversationList } from '@/components/ai-tutor/ConversationList'
 import { ConversationSummaryCard } from '@/components/ai-tutor/ConversationSummaryCard'
 import { ModeTabs, type AiTutorMode } from '@/components/ai-tutor/ModeTabs'
 import { Flowy } from '@/assets'
+import { useQueryClient } from '@tanstack/react-query'
 import {
+  aiTutorKeys,
   useConversation,
   useConversationList,
   useCorrectSentence,
@@ -336,11 +338,15 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
 }
 
 function ChatTab({ languageCode }: { languageCode: string }) {
+  const queryClient = useQueryClient()
   const [activeConversationId, setActiveConversationId] = useState<number | null>(null)
   const [scenario, setScenario] = useState('')
   const [messages, setMessages] = useState<ConversationMessageItem[]>([])
   const [streamingReply, setStreamingReply] = useState('')
   const [isStreaming, setIsStreaming] = useState(false)
+  // Mirrors isStreaming for the sync effect, which must not re-run just because a reply finished.
+  const streamingRef = useRef(false)
+  const [chatError, setChatError] = useState<unknown>(null)
   const [ended, setEnded] = useState(false)
   const [summary, setSummary] = useState<ConversationSummaryResult | null>(null)
   const [historyOpen, setHistoryOpen] = useState(false)
@@ -353,68 +359,96 @@ function ChatTab({ languageCode }: { languageCode: string }) {
   const endConversation = useEndConversation()
 
   const pastCount = conversationList.data?.length ?? 0
+  const isSending = sendMessage.isPending || isStreaming
 
+  // The server is the source of truth: whenever the saved conversation (re)loads, show it as is.
+  // Skipped mid-reply so a background refetch can't drop the turn that is still streaming.
   useEffect(() => {
-    if (conversationDetail.data) {
+    if (conversationDetail.data && !streamingRef.current) {
       setMessages(conversationDetail.data.messages)
       setEnded(Boolean(conversationDetail.data.endedAt))
     }
   }, [conversationDetail.data])
 
-  function handleNew() {
-    setActiveConversationId(null)
+  function resetChat(conversationId: number | null) {
+    setActiveConversationId(conversationId)
     setMessages([])
+    setStreamingReply('')
+    setChatError(null)
     setEnded(false)
     setSummary(null)
+    sendMessage.reset()
   }
 
-  function handleSend(message: string) {
-    const userTurn: ConversationMessageItem = {
-      role: 'USER',
-      content: message,
-      createdAt: new Date().toISOString(),
-    }
-    setMessages((prev) => [...prev, userTurn])
+  function refreshConversation(conversationId: number) {
+    void queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversation(conversationId) })
+    void queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversations })
+  }
+
+  /** Resolves false when the message was not accepted, so the input can give the text back. */
+  async function handleSend(message: string): Promise<boolean> {
+    setChatError(null)
+    setMessages((prev) => [
+      ...prev,
+      { role: 'USER', content: message, createdAt: new Date().toISOString() },
+    ])
 
     if (activeConversationId === null) {
-      sendMessage.mutate(
-        { conversationId: null, languageCode, scenario: scenario || null, message },
-        {
-          onSuccess: (result) => {
-            setActiveConversationId(result.conversationId)
-            setMessages((prev) => [
-              ...prev,
-              { role: 'ASSISTANT', content: result.reply, createdAt: new Date().toISOString() },
-            ])
-          },
-          onError: () => {
-            // Roll back the optimistic user turn if rejected (e.g. 429 quota reached)
-            setMessages((prev) => prev.slice(0, -1))
-          },
-        },
-      )
-      return
+      try {
+        const result = await sendMessage.mutateAsync({
+          conversationId: null,
+          languageCode,
+          scenario: scenario || null,
+          message,
+        })
+        setMessages((prev) => [
+          ...prev,
+          { role: 'ASSISTANT', content: result.reply, createdAt: new Date().toISOString() },
+        ])
+        setActiveConversationId(result.conversationId)
+        return true
+      } catch (error) {
+        // Nothing was saved (e.g. 429 daily limit): take the optimistic turn back.
+        setMessages((prev) => prev.slice(0, -1))
+        setChatError(error)
+        return false
+      }
     }
 
+    const conversationId = activeConversationId
+    let reply = ''
+    streamingRef.current = true
     setIsStreaming(true)
     setStreamingReply('')
-    streamConversationMessage(activeConversationId, message, (delta) =>
-      setStreamingReply((prev) => prev + delta),
-    )
-      .then(() => {
-        setStreamingReply((finalReply) => {
-          setMessages((prev) => [
-            ...prev,
-            { role: 'ASSISTANT', content: finalReply, createdAt: new Date().toISOString() },
-          ])
-          return ''
-        })
+    try {
+      await streamConversationMessage(conversationId, message, (delta) => {
+        reply += delta
+        setStreamingReply(reply)
       })
-      .catch(() => {
-        // Roll back the optimistic user turn on streaming failure
+      setMessages((prev) => [
+        ...prev,
+        { role: 'ASSISTANT', content: reply, createdAt: new Date().toISOString() },
+      ])
+      return true
+    } catch (error) {
+      if (error instanceof ApiError) {
+        // Rejected before the server saved anything (429, 404, ...).
         setMessages((prev) => prev.slice(0, -1))
-      })
-      .finally(() => setIsStreaming(false))
+        setChatError(error)
+        return false
+      }
+      // The connection dropped mid-reply. The server already saved the learner's message, so
+      // keep it and reload the conversation to show exactly what was stored.
+      setChatError(
+        new Error('The AI reply was interrupted. Your message is saved, send again to continue.'),
+      )
+      return true
+    } finally {
+      setStreamingReply('')
+      streamingRef.current = false
+      setIsStreaming(false)
+      refreshConversation(conversationId)
+    }
   }
 
   function handleEnd() {
@@ -424,6 +458,7 @@ function ChatTab({ languageCode }: { languageCode: string }) {
         setEnded(true)
         setSummary(result)
       },
+      onError: (error) => setChatError(error),
     })
   }
 
@@ -436,7 +471,8 @@ function ChatTab({ languageCode }: { languageCode: string }) {
           <Button
             type="primary"
             size="middle"
-            onClick={handleNew}
+            onClick={() => resetChat(null)}
+            disabled={isSending}
             icon={<PlusOutlined />}
             className="!rounded-2xl !bg-[#58cc02] hover:!bg-[#61e002] !border-b-4 !border-[#46a302] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black !text-xs shadow-xs"
           >
@@ -540,21 +576,30 @@ function ChatTab({ languageCode }: { languageCode: string }) {
 
       {/* Main Full-Width Chat Canvas */}
       <Flex vertical gap={16} className="min-w-0 w-full">
-        <AiQuotaNotice error={sendMessage.error} userTimezone={profile?.timezone} />
+        <AiQuotaNotice error={chatError} userTimezone={profile?.timezone} />
         <ChatWindow
           languageCode={languageCode}
           messages={messages}
           streamingReply={streamingReply}
           onSend={handleSend}
-          isSending={sendMessage.isPending || isStreaming}
+          isSending={isSending}
           onEnd={handleEnd}
           isEnding={endConversation.isPending}
           ended={ended}
-          isQuotaExceeded={Boolean(
-            sendMessage.error instanceof ApiError && sendMessage.error.status === 429,
-          )}
+          isQuotaExceeded={chatError instanceof ApiError && chatError.status === 429}
         />
         {ended && summary && <ConversationSummaryCard summary={summary} />}
+        {ended && !summary && conversationDetail.data?.summary && (
+          // Reopened from history: only the stored text summary is kept.
+          <Card
+            title="Session review"
+            className="!rounded-3xl !border-2 !border-b-4 !border-slate-200 dark:!border-[#2B3940] dark:!bg-[#1B272C]"
+          >
+            <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+              {conversationDetail.data.summary}
+            </p>
+          </Card>
+        )}
       </Flex>
 
       {/* Ant Design Slide-over Conversation History Drawer */}
@@ -588,8 +633,9 @@ function ChatTab({ languageCode }: { languageCode: string }) {
             type="primary"
             size="large"
             icon={<PlusOutlined />}
+            disabled={isSending}
             onClick={() => {
-              handleNew()
+              resetChat(null)
               setHistoryOpen(false)
             }}
             className="w-full !rounded-2xl !bg-[#58cc02] hover:!bg-[#61e002] !border-b-4 !border-[#46a302] !text-white !font-black !text-xs uppercase tracking-wide"
@@ -601,11 +647,13 @@ function ChatTab({ languageCode }: { languageCode: string }) {
             conversations={conversationList.data ?? []}
             activeId={activeConversationId}
             onSelect={(id) => {
-              setActiveConversationId(id)
+              if (isSending) return
+              if (id !== activeConversationId) resetChat(id)
               setHistoryOpen(false)
             }}
             onNew={() => {
-              handleNew()
+              if (isSending) return
+              resetChat(null)
               setHistoryOpen(false)
             }}
           />
@@ -663,7 +711,10 @@ export function AiTutorPage() {
       <ModeTabs active={mode} onChange={setMode} />
 
       {/* Active Tab View */}
-      {mode === 'chat' && <ChatTab languageCode={selectedLanguageCode || 'ja'} />}
+      {mode === 'chat' && (
+        // A conversation belongs to one language; switching language starts a fresh chat.
+        <ChatTab key={selectedLanguageCode || 'ja'} languageCode={selectedLanguageCode || 'ja'} />
+      )}
       {mode === 'correct' && <CorrectTab languageCode={selectedLanguageCode || 'ja'} />}
       {mode === 'ask' && <AskTab languageCode={selectedLanguageCode || 'ja'} />}
       {mode === 'examples' && <ExamplesTab languageCode={selectedLanguageCode || 'ja'} />}

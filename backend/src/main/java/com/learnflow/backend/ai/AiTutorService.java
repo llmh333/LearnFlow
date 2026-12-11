@@ -150,25 +150,40 @@ public class AiTutorService {
         return new ConversationMessageResponse(turn.conversationId(), reply);
     }
 
+    /** A conversation turn that is charged and saved, waiting for its reply to be streamed. */
+    @FunctionalInterface
+    public interface PreparedStream {
+        /** Calls the AI and passes each reply fragment to {@code onDelta}; saves the full reply. */
+        void stream(Consumer<String> onDelta);
+    }
+
     /**
-     * Streams the reply via {@code onDelta} (called once per text fragment) instead of returning it
-     * all at once. Requires an existing conversation — the first message of a conversation still
-     * goes through {@link #sendMessage} to establish the conversation id.
+     * Checks ownership, charges the quota and saves the user's message, then returns the AI call
+     * still to run. Call this on the request thread so 404 / 429 reach the client as real HTTP
+     * errors before the SSE response is committed. Requires an existing conversation — the first
+     * message still goes through {@link #sendMessage} to establish the conversation id.
      */
-    public void streamMessage(
-            Long userId, Long conversationId, String message, Consumer<String> onDelta) {
+    public PreparedStream prepareStream(Long userId, Long conversationId, String message) {
         Turn turn =
                 tx.execute(status ->
                         beginTurn(
                                 userId, findConversationOrThrow(userId, conversationId), message));
-        StringBuilder fullReply = new StringBuilder();
-        aiProvider.streamConversation(
-                turn.request(message),
-                delta -> {
-                    fullReply.append(delta);
-                    onDelta.accept(delta);
-                },
-                () -> saveAssistantMessage(turn.conversationId(), fullReply.toString()));
+        return onDelta -> {
+            StringBuilder fullReply = new StringBuilder();
+            aiProvider.streamConversation(
+                    turn.request(message),
+                    delta -> {
+                        fullReply.append(delta);
+                        onDelta.accept(delta);
+                    },
+                    () -> saveAssistantMessage(turn.conversationId(), fullReply.toString()));
+        };
+    }
+
+    /** {@link #prepareStream} and the stream in one call. */
+    public void streamMessage(
+            Long userId, Long conversationId, String message, Consumer<String> onDelta) {
+        prepareStream(userId, conversationId, message).stream(onDelta);
     }
 
     public ConversationSummaryResponse endConversation(Long userId, Long conversationId) {
@@ -275,11 +290,6 @@ public class AiTutorService {
     @Transactional(readOnly = true)
     public List<ScenarioResponse> scenarios(String languageCode) {
         return ScenarioCatalog.forLanguage(languageCode);
-    }
-
-    /** Throws 404 unless the conversation exists and belongs to the user. */
-    public void requireOwnConversation(Long userId, Long id) {
-        findConversationOrThrow(userId, id);
     }
 
     AIConversation findConversationOrThrow(Long userId, Long id) {

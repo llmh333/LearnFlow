@@ -1,5 +1,5 @@
 import { API_BASE, apiFetch, ApiError, refreshSession } from './client'
-import { isMockMode, handleMockStream } from '@/mock'
+import { isMockAvailable, isMockMode, handleMockStream } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
 import type { Language } from '@/types/domain'
 
@@ -96,7 +96,8 @@ export async function streamConversationMessage(
       response = await send()
     }
   } catch (err) {
-    if (err instanceof TypeError) {
+    // Dev/demo only: production must surface the failure instead of replying with fake text.
+    if (err instanceof TypeError && isMockAvailable()) {
       console.warn(`[LearnFlow AI] Backend stream unreachable. Falling back to Mock Stream.`)
       return handleMockStream(conversationId, message, onDelta)
     }
@@ -104,7 +105,17 @@ export async function streamConversationMessage(
   }
 
   if (!response.ok || !response.body) {
-    throw new ApiError(response.status, 'Failed to start streaming reply')
+    // Same ProblemDetail body as apiFetch errors (e.g. 429 daily limit, 404 unknown chat).
+    let detail: { detail?: string; title?: string } = {}
+    try {
+      detail = (await response.json()) as typeof detail
+    } catch {
+      // Body was not JSON; fall back to the status text.
+    }
+    throw new ApiError(
+      response.status,
+      detail.detail ?? detail.title ?? 'The AI could not start a reply. Please try again.',
+    )
   }
 
   const reader = response.body.getReader()
