@@ -19,6 +19,8 @@ import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,6 +34,8 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 @RestController
 @RequestMapping(ApiPaths.V1.Ai.BASE)
 public class AiTutorController {
+
+    private static final Logger log = LoggerFactory.getLogger(AiTutorController.class);
 
     /**
      * Personal single-user app — a handful of concurrent virtual threads is plenty for streaming
@@ -96,37 +100,32 @@ public class AiTutorController {
      * Authorization header on a native EventSource, so it consumes this via fetch()+ReadableStream
      * instead, which still works with a GET + Bearer header.
      *
-     * <p>Validates the conversation exists (and belongs to {@code userId}) <em>synchronously</em>,
-     * on the normal request thread, before starting the async SSE task. An exception thrown from
-     * inside the background task instead (e.g. during an async error dispatch) bypasses Spring
-     * Security's normal authenticated context and surfaces as a misleading 401 rather than 404 —
-     * checking up front avoids that path entirely for the common "unknown/foreign id" case. {@code
-     * userId} itself is resolved on this same request thread and just captured by the closure below
-     * — the background executor never needs its own security context.
+     * <p>Ownership, quota and saving the user's message happen <em>synchronously</em> on the
+     * request thread, so 404 / 429 come back as normal ProblemDetail responses. Only the AI call
+     * runs on the background executor; {@code userId} is captured by the closure, so that thread
+     * never needs a security context.
      */
     @GetMapping(value = ApiPaths.V1.Ai.CONVERSATION_STREAM, produces = "text/event-stream")
     public SseEmitter streamMessage(
             @AuthenticationPrincipal Long userId,
             @PathVariable Long id,
             @RequestParam String message) {
-        aiTutorService.requireOwnConversation(userId, id);
+        AiTutorService.PreparedStream prepared = aiTutorService.prepareStream(userId, id, message);
 
         SseEmitter emitter = new SseEmitter(65_000L);
         streamingExecutor.execute(() -> {
             try {
-                aiTutorService.streamMessage(
-                        userId,
-                        id,
-                        message,
-                        delta -> {
-                            try {
-                                emitter.send(SseEmitter.event().data(delta));
-                            } catch (IOException e) {
-                                emitter.completeWithError(e);
-                            }
-                        });
+                prepared.stream(delta -> {
+                    try {
+                        emitter.send(SseEmitter.event().data(delta));
+                    } catch (IOException e) {
+                        // Client went away; stop sending but let the reply finish and be saved.
+                        log.debug("SSE client disconnected: {}", e.getMessage());
+                    }
+                });
                 emitter.complete();
             } catch (Exception e) {
+                log.warn("Streaming AI reply failed: {}", e.getMessage());
                 emitter.completeWithError(e);
             }
         });
