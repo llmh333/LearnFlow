@@ -1,46 +1,4 @@
-import type { ContentSource, Course } from '@/types/domain'
-
-export const MOCK_CONTENT_SOURCES: ContentSource[] = [
-  {
-    key: 'jmdict',
-    name: 'JMdict (Japanese Dictionary)',
-    url: 'https://www.edrdg.org/jmdict/j_jmdict.html',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://www.edrdg.org/edrdg/licence.html',
-    attribution: 'Electronic Dictionary Research and Development Group (EDRDG).',
-  },
-  {
-    key: 'cc-cedict',
-    name: 'CC-CEDICT (Chinese Dictionary)',
-    url: 'https://www.mdbg.net/chinese/dictionary?page=cedict',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    attribution: 'MDBG & CC-CEDICT community Mandarin dictionary project.',
-  },
-  {
-    key: 'wordnet',
-    name: 'Princeton WordNet (English Lexicon)',
-    url: 'https://wordnet.princeton.edu/',
-    license: 'WordNet 3.0 License',
-    licenseUrl: 'https://wordnet.princeton.edu/license-and-commercial-use',
-    attribution: 'Princeton University Cognitive Science Laboratory lexical database.',
-  },
-  {
-    key: 'tatoeba',
-    name: 'Tatoeba Multilingual Corpus',
-    url: 'https://tatoeba.org',
-    license: 'CC BY 2.0 FR',
-    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/fr/',
-    attribution: 'Tatoeba collaborative community sentences for English, Chinese, and Japanese.',
-  },
-  {
-    key: 'animcjk',
-    name: 'AnimCJK',
-    url: 'https://github.com/parsimonhi/animCJK',
-    license: 'LGPL / Arphic Public License',
-    attribution: 'Animated vector stroke orders for Kanji and Hanzi by François Mizessyn.',
-  },
-]
+import type { Course } from '@/types/domain'
 
 export const MOCK_COURSES: Course[] = [
   {

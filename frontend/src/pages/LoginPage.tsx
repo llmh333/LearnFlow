@@ -224,11 +224,6 @@ export function LoginPage() {
             Create an account free
           </Link>
         </p>
-        <p className="mt-3 text-center text-xs text-slate-400 dark:text-slate-500">
-          <Link to="/sources" className="hover:underline">
-            📖 Data sources &amp; open licences
-          </Link>
-        </p>
       </Card>
     </Flex>
   )

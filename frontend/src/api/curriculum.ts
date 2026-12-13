@@ -1,9 +1,5 @@
 import { apiFetch } from './client'
-import type { ContentSource, Course } from '@/types/domain'
-
-export function fetchContentSources(): Promise<ContentSource[]> {
-  return apiFetch<ContentSource[]>('/curriculum/sources')
-}
+import type { Course } from '@/types/domain'
 
 export function fetchCourses(): Promise<Course[]> {
   return apiFetch<Course[]>('/curriculum/courses')

@@ -25,7 +25,7 @@ export interface Language {
   code: string
   name: string
 }
-/** A data source and its licence, shown on the public /sources page. */
+/** A data source and its licence, attached to dictionary word details. */
 export interface ContentSource {
   key: string
   name: string

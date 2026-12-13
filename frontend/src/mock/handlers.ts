@@ -1,4 +1,4 @@
-import { MOCK_CONTENT_SOURCES, MOCK_COURSES } from './data/curriculum'
+import { MOCK_COURSES } from './data/curriculum'
 import { MOCK_LANGUAGES } from './data/languages'
 import {
   mockCompleteLesson,
@@ -197,11 +197,7 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     return MOCK_LANGUAGES as T
   }
 
-  // 4. Curriculum content sources & courses
-  if (path === '/curriculum/sources') {
-    return MOCK_CONTENT_SOURCES as T
-  }
-
+  // 4. Curriculum courses
   if (path === '/curriculum/courses') {
     return MOCK_COURSES as T
   }
