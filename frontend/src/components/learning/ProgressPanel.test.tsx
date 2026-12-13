@@ -25,6 +25,12 @@ const PROGRESS: LearnerProgress = {
       statements: ['Đọc và viết được 46 chữ Hiragana cơ bản.'],
     },
   ],
+  skills: [
+    { skill: 'SPEAKING', score: 45, count: 3 },
+    { skill: 'LISTENING', score: 80, count: 10 },
+    { skill: 'READING', score: null, count: 0 },
+    { skill: 'WRITING', score: 100, count: 1 },
+  ],
 }
 
 describe('ProgressPanel', () => {
@@ -36,6 +42,14 @@ describe('ProgressPanel', () => {
     expect(screen.getByText('46')).toBeInTheDocument()
     expect(screen.getByText('Kana known')).toBeInTheDocument()
     expect(screen.getByText('Đọc và viết được 46 chữ Hiragana cơ bản.')).toBeInTheDocument()
+  })
+
+  it('shows each skill score and the skills not practised yet', () => {
+    render(<ProgressPanel progress={PROGRESS} />)
+
+    expect(screen.getByText('45%')).toBeInTheDocument()
+    expect(screen.getByText('80%')).toBeInTheDocument()
+    expect(screen.getByText('Not practised yet')).toBeInTheDocument()
   })
 
   it('invites to finish a unit when there is no can-do yet', () => {

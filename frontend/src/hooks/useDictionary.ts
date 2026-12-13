@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import {
   fetchLevelCounts,
+  fetchLookup,
   fetchWordDetail,
   fetchWords,
   type SearchWordsParams,
@@ -11,6 +12,18 @@ export const dictionaryKeys = {
   words: (params: SearchWordsParams) => [...dictionaryKeys.all, 'words', params] as const,
   word: (id: number) => [...dictionaryKeys.all, 'word', id] as const,
   levels: (lang: string) => [...dictionaryKeys.all, 'levels', lang] as const,
+  lookup: (lang: string, text: string, offset: number) =>
+    [...dictionaryKeys.all, 'lookup', lang, text, offset] as const,
+}
+
+/** The word under a tapped character (D46); idle while `offset` is null. */
+export function useLookup(lang: string, text: string, offset: number | null) {
+  return useQuery({
+    queryKey: dictionaryKeys.lookup(lang, text, offset ?? -1),
+    queryFn: () => fetchLookup(lang, text, offset!),
+    enabled: offset !== null && text.length > 0,
+    staleTime: 10 * 60 * 1000,
+  })
 }
 
 export function useWords(params: SearchWordsParams) {

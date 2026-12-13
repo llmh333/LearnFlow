@@ -1,0 +1,75 @@
+import { useState } from 'react'
+import { Flex, Switch } from 'antd'
+import { PronounceButton } from '@/components/ui/PronounceButton'
+import { cn } from '@/lib/cn'
+import { WordLookupPopover } from './WordLookupPopover'
+import type { Passage } from '@/types/domain'
+
+/**
+ * Reads a lesson's dialogue or text (D44): furigana and the translation can be switched off, and
+ * tapping a character looks up its word (D46).
+ */
+export function PassageReader({ passage }: { passage: Passage }) {
+  const [furigana, setFurigana] = useState(true)
+  const [translation, setTranslation] = useState(true)
+  const speakers = [...new Set(passage.lines.map((l) => l.speaker).filter(Boolean))]
+
+  return (
+    <Flex vertical gap={12} className="w-full">
+      <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">{passage.title}</h2>
+      <Flex wrap gap={16} className="text-sm text-slate-600 dark:text-slate-300">
+        <label className="flex items-center gap-2">
+          <Switch size="small" checked={furigana} onChange={setFurigana} aria-label="Furigana" />
+          Furigana
+        </label>
+        <label className="flex items-center gap-2">
+          <Switch
+            size="small"
+            checked={translation}
+            onChange={setTranslation}
+            aria-label="Translation"
+          />
+          Translation
+        </label>
+      </Flex>
+      <p className="text-xs text-slate-500">Tap a word to look it up.</p>
+      <Flex vertical gap={10}>
+        {passage.lines.map((line, i) => {
+          const right = line.speaker !== null && speakers.indexOf(line.speaker) % 2 === 1
+          return (
+            <Flex
+              key={i}
+              vertical
+              gap={2}
+              className={cn(
+                'max-w-[90%] rounded-2xl px-3 py-2',
+                line.speaker === null
+                  ? 'max-w-full'
+                  : right
+                    ? 'self-end bg-sky-50 dark:bg-sky-950/40'
+                    : 'self-start bg-slate-100 dark:bg-slate-800',
+              )}
+            >
+              {line.speaker && (
+                <span className="text-xs font-bold text-slate-500">{line.speaker}</span>
+              )}
+              <Flex align="center" gap={4}>
+                <WordLookupPopover
+                  sentence={line.sentence}
+                  showFurigana={furigana}
+                  className="text-lg leading-loose text-slate-800 dark:text-slate-100"
+                />
+                <PronounceButton word={line.sentence.text} languageCode="ja" size={14} />
+              </Flex>
+              {translation && (
+                <span lang="vi" className="text-sm text-slate-600 dark:text-slate-300">
+                  {line.sentence.translationVi}
+                </span>
+              )}
+            </Flex>
+          )
+        })}
+      </Flex>
+    </Flex>
+  )
+}

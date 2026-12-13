@@ -14,13 +14,21 @@ const TODAY: TodayPlan = {
   courseKey: 'ja.course.kana',
   courseTitle: 'Kana',
   steps: [
-    { kind: 'REVIEW', title: 'Review due cards', lessonKey: null, cardCount: 12, done: true },
+    {
+      kind: 'REVIEW',
+      title: 'Review due cards',
+      lessonKey: null,
+      cardCount: 12,
+      done: true,
+      skill: null,
+    },
     {
       kind: 'LESSON',
       title: 'Hiragana: か row',
       lessonKey: 'ja.kana.l02',
       cardCount: 0,
       done: false,
+      skill: null,
     },
   ],
   allDone: false,
@@ -41,6 +49,7 @@ const PROGRESS: LearnerProgress = {
   courses: [{ key: 'ja.course.kana', title: 'Kana', lessonsDone: 3, lessonsTotal: 12 }],
   items: [],
   canDo: [],
+  skills: [],
 }
 
 vi.mock('@/hooks/useLearning', () => ({

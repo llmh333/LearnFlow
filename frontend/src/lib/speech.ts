@@ -18,12 +18,14 @@ export function isSpeechSupported(): boolean {
 export function speak(
   text: string,
   languageCode: string,
-  handlers?: { onStart?: () => void; onEnd?: () => void },
+  handlers?: { onStart?: () => void; onEnd?: () => void; rate?: number },
 ): void {
   if (!isSpeechSupported()) return
   window.speechSynthesis.cancel()
   const utterance = new SpeechSynthesisUtterance(text)
   utterance.lang = LANGUAGE_TO_BCP47[languageCode] ?? languageCode
+  // 0.7× for listening practice (D48); the browser default otherwise.
+  if (handlers?.rate) utterance.rate = handlers.rate
   if (handlers?.onStart) utterance.onstart = handlers.onStart
   if (handlers?.onEnd) utterance.onend = handlers.onEnd
   window.speechSynthesis.speak(utterance)

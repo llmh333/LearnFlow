@@ -13,12 +13,18 @@ export function TypingAnswer({
   prompt,
   instruction,
   answer,
+  matches = matchesReading,
+  shownAnswer,
   onAnswer,
 }: {
   prompt: ReactNode
   instruction: string
   /** The reading in kana. */
   answer: string
+  /** How a typed answer is compared with `answer`; the reading must match by default. */
+  matches?: (typed: string, answer: string) => boolean
+  /** What to show as the answer when it is wrong; `answer` by default. */
+  shownAnswer?: string
   onAnswer: (correct: boolean, responseMs: number) => void
 }) {
   const [startedAt] = useState(() => Date.now())
@@ -27,7 +33,7 @@ export function TypingAnswer({
 
   const check = () => {
     if (result || typed.trim() === '') return
-    setResult({ correct: matchesReading(typed, answer), ms: Date.now() - startedAt })
+    setResult({ correct: matches(typed, answer), ms: Date.now() - startedAt })
   }
 
   return (
@@ -76,7 +82,9 @@ export function TypingAnswer({
         >
           <Flex align="center" gap={8} className="text-lg font-extrabold">
             {result.correct ? <CheckCircleFilled /> : <CloseCircleFilled />}
-            <span lang="ja">{result.correct ? 'Correct!' : `Answer: ${answer}`}</span>
+            <span lang="ja">
+              {result.correct ? 'Correct!' : `Answer: ${shownAnswer ?? answer}`}
+            </span>
           </Flex>
           <Button
             type="button"

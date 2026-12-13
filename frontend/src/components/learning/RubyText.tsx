@@ -1,29 +1,67 @@
+import { Fragment } from 'react'
 import { cn } from '@/lib/cn'
+import { sentenceSegments, type Segment } from '@/lib/furigana'
+
+const RT_CLASS = 'text-[0.45em] font-semibold text-slate-500 dark:text-slate-400'
 
 /**
- * A Japanese word with its reading as furigana over the whole word (D28; per-kanji alignment comes
- * in R5). Without a reading, or when it equals the text, the text is shown alone.
+ * Japanese text with furigana. With `furigana` (D45) each kanji run gets its own reading; otherwise
+ * `reading` sits over the whole text (words), or the text is shown alone. `onCharClick` makes every
+ * character tappable and reports its UTF-16 offset, for tap-to-look-up (D46); `highlight` marks a
+ * looked-up range.
  */
 export function RubyText({
   text,
   reading,
+  furigana,
+  showFurigana = true,
+  onCharClick,
+  highlight,
   className,
 }: {
   text: string
   reading?: string | null
+  furigana?: string | null
+  showFurigana?: boolean
+  onCharClick?: (offset: number) => void
+  highlight?: { start: number; end: number } | null
   className?: string
 }) {
-  if (!reading || reading === text) {
-    return (
-      <span lang="ja" className={className}>
-        {text}
-      </span>
-    )
-  }
+  const segments: Segment[] = furigana
+    ? sentenceSegments(text, furigana)
+    : [{ text, reading: reading && reading !== text ? reading : null }]
+
+  let offset = 0
+  const chars = (segmentText: string) =>
+    Array.from(segmentText).map((ch) => {
+      const at = offset
+      offset += ch.length
+      if (!onCharClick) return <Fragment key={at}>{ch}</Fragment>
+      const marked = highlight && at >= highlight.start && at < highlight.end
+      return (
+        <span
+          key={at}
+          data-offset={at}
+          onClick={() => onCharClick(at)}
+          className={cn('cursor-pointer rounded-sm', marked && 'bg-amber-200 dark:bg-amber-700/60')}
+        >
+          {ch}
+        </span>
+      )
+    })
+
   return (
-    <ruby lang="ja" className={cn('[ruby-position:over]', className)}>
-      {text}
-      <rt className="text-[0.4em] font-semibold text-slate-500 dark:text-slate-400">{reading}</rt>
-    </ruby>
+    <span lang="ja" className={cn('[ruby-position:over]', className)}>
+      {segments.map((seg, i) =>
+        seg.reading && showFurigana ? (
+          <ruby key={i}>
+            {chars(seg.text)}
+            <rt className={RT_CLASS}>{seg.reading}</rt>
+          </ruby>
+        ) : (
+          <Fragment key={i}>{chars(seg.text)}</Fragment>
+        ),
+      )}
+    </span>
   )
 }
