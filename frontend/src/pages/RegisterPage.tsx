@@ -129,7 +129,8 @@ export function RegisterPage() {
             Create your account
           </h1>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-            Build an exciting, rewarding daily habit across English, Chinese, and Japanese.
+            Learn Japanese step by step: Kana first, then JLPT N5, a few minutes a day. English and
+            Chinese are coming soon.
           </p>
         </Flex>
 
@@ -145,7 +146,7 @@ export function RegisterPage() {
           >
             <Input
               size="large"
-              placeholder="e.g. Alex (亚历克斯 / アレックス)"
+              placeholder="e.g. Minh"
               prefix={<UserOutlined className="text-slate-400 mr-1.5" />}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
