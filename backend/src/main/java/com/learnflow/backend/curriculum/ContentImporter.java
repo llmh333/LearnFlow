@@ -9,6 +9,8 @@ import com.learnflow.backend.curriculum.domain.HanCharacterReading;
 import com.learnflow.backend.curriculum.domain.Kana;
 import com.learnflow.backend.curriculum.domain.Lesson;
 import com.learnflow.backend.curriculum.domain.LessonItem;
+import com.learnflow.backend.curriculum.domain.Passage;
+import com.learnflow.backend.curriculum.domain.PassageLine;
 import com.learnflow.backend.curriculum.domain.ProficiencyLevel;
 import com.learnflow.backend.curriculum.domain.ReadingKind;
 import com.learnflow.backend.curriculum.domain.Unit;
@@ -20,6 +22,7 @@ import com.learnflow.backend.curriculum.engine.ContentDocument.CourseDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.GrammarDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.KanaDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.LessonDef;
+import com.learnflow.backend.curriculum.engine.ContentDocument.PassageDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.SentenceDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.SourceDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.UnitDef;
@@ -71,6 +74,7 @@ public class ContentImporter implements ApplicationRunner {
     private final GrammarPointRepository grammarRepository;
     private final ExampleSentenceRepository sentenceRepository;
     private final ProficiencyLevelRepository levelRepository;
+    private final PassageRepository passageRepository;
 
     public ContentImporter(
             ContentProperties properties,
@@ -85,7 +89,8 @@ public class ContentImporter implements ApplicationRunner {
             HanCharacterRepository characterRepository,
             GrammarPointRepository grammarRepository,
             ExampleSentenceRepository sentenceRepository,
-            ProficiencyLevelRepository levelRepository) {
+            ProficiencyLevelRepository levelRepository,
+            PassageRepository passageRepository) {
         this.properties = properties;
         this.resourceResolver = resourceResolver;
         this.languageService = languageService;
@@ -99,6 +104,7 @@ public class ContentImporter implements ApplicationRunner {
         this.grammarRepository = grammarRepository;
         this.sentenceRepository = sentenceRepository;
         this.levelRepository = levelRepository;
+        this.passageRepository = passageRepository;
     }
 
     @Override
@@ -166,6 +172,7 @@ public class ContentImporter implements ApplicationRunner {
                             e.setLanguage(languageOfKey.apply(d.key()));
                             e.setText(d.text());
                             e.setReading(d.reading());
+                            e.setFurigana(d.furigana());
                             e.setTranslationVi(d.translationVi());
                             e.setTranslationEn(d.translationEn());
                             e.setStatus(d.status());
@@ -311,15 +318,37 @@ public class ContentImporter implements ApplicationRunner {
             }
         }
 
+        Map<String, Passage> passages =
+                upsert(
+                        bundle.passages(),
+                        PassageDef::key,
+                        passageRepository,
+                        Passage::getContentKey,
+                        Passage::new,
+                        (e, d) ->
+                                e.update(
+                                        lessons.get(d.lesson()),
+                                        d.kind(),
+                                        d.title(),
+                                        d.status(),
+                                        sources.get(d.source()),
+                                        d.lines().stream()
+                                                .map(l ->
+                                                        new PassageLine(
+                                                                l.speaker(),
+                                                                sentences.get(l.sentence())))
+                                                .toList()));
+
         log.info(
                 "Content import from {} file(s): {} sources, {} courses, {} units, {} lessons, {}"
-                        + " items (drafts {})",
+                        + " items, {} passages (drafts {})",
                 files.size(),
                 sources.size(),
                 courses.size(),
                 units.size(),
                 lessonCount,
                 items.size(),
+                passages.size(),
                 properties.includeDrafts() ? "included" : "skipped");
     }
 

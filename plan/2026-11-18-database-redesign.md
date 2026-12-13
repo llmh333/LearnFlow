@@ -52,11 +52,12 @@ Cột **Phase** cho biết phase nào cần bảng đó. Mỗi bảng một migr
 | `jp_word` | Từ vựng | `id`, `content_key`, `written` (null nếu chỉ có kana), `reading`, `meanings_vi` TEXT[], `meanings_en` TEXT[], `part_of_speech` TEXT[], `jlpt_level`, `note`, `status`, `source_id`, `source_ref` | `cardinality(meanings_vi) > 0`; `jlpt_level IN ('N5','N4','N3','N2','N1')` | R1 |
 | `jp_kanji` | Kanji | `id`, `content_key`, `character`, `meanings_vi` TEXT[], `meanings_en` TEXT[], `onyomi` TEXT[], `kunyomi` TEXT[], `stroke_count`, `jlpt_level`, `status`, `source_id` | `UNIQUE (character)`; `char_length(character) = 1`; `stroke_count > 0` | R1 |
 | `grammar_point` | Điểm ngữ pháp | `id`, `content_key`, `pattern`, `meaning_vi`, `explanation_vi`, `jlpt_level`, `status`, `source_id` | | R1 |
-| `example_sentence` | Câu ví dụ | `id`, `content_key`, `text`, `reading`, `translation_vi`, `translation_en`, `status`, `source_id`, `source_ref`, `source_author` | `source_author` dùng để ghi công Tatoeba (CC BY) | R1 |
+| `example_sentence` | Câu ví dụ | `id`, `content_key`, `text`, `reading`, `translation_vi`, `translation_en`, `status`, `source_id`, `source_ref`, `source_author`, `furigana` (D45, R5) | `source_author` dùng để ghi công Tatoeba (CC BY) | R1 |
 | `word_example` | Câu ví dụ của từ | `word_id`, `sentence_id`, `position` | PK `(word_id, position)` | R1 |
 | `grammar_example` | 3–5 ví dụ của ngữ pháp (§4.7) | `grammar_point_id`, `sentence_id`, `position` | PK `(grammar_point_id, position)` | R1 |
 | `lesson_item` | Nội dung của một bài | `lesson_id`, `position`, `kana_id`, `word_id`, `kanji_id`, `grammar_point_id`, `sentence_id` | PK `(lesson_id, position)`; `num_nonnulls(kana_id, word_id, kanji_id, grammar_point_id, sentence_id) = 1` | R1 |
-| `passage` | Hội thoại / bài đọc | thiết kế ở R5 | | R5 |
+| `passage` | Hội thoại / bài đọc của một bài (D44) | `id`, `content_key`, `lesson_id`, `kind`, `title`, `status`, `source_id` | `UNIQUE (lesson_id)`; `kind IN ('DIALOGUE','READING')` | R5 |
+| `passage_line` | Các dòng của passage, mỗi dòng một câu | `passage_id`, `position`, `speaker`, `sentence_id` | PK `(passage_id, position)`; `ON DELETE CASCADE` theo passage | R5 |
 
 ### C. Học và ôn tập (theo user)
 

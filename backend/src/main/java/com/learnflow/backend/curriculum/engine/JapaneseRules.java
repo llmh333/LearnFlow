@@ -33,6 +33,11 @@ public final class JapaneseRules implements LanguageRules {
         return Set.of(ReadingKind.ON, ReadingKind.KUN);
     }
 
+    @Override
+    public List<String> checkFurigana(String furigana, String text, String reading) {
+        return FuriganaParser.check(furigana, text, reading);
+    }
+
     static boolean isHiragana(int cp) {
         return cp >= 0x3041 && cp <= 0x309F;
     }
