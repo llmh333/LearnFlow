@@ -12,6 +12,7 @@ import com.learnflow.backend.ai.provider.AIProvider;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
 import com.learnflow.backend.common.AbstractIntegrationTest;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.function.Consumer;
 import org.junit.jupiter.api.BeforeEach;
@@ -73,7 +74,8 @@ class AiConversationStreamIntegrationTest extends AbstractIntegrationTest {
                 .streamConversation(any(), any(), any());
         Long conversationId = startConversation();
 
-        String body =
+        // SSE responses carry no charset; read raw bytes and decode as UTF-8 like the browser.
+        byte[] raw =
                 client.get()
                         .uri(
                                 "/api/v1/ai/conversation/{id}/stream?message={m}",
@@ -83,9 +85,10 @@ class AiConversationStreamIntegrationTest extends AbstractIntegrationTest {
                         .exchange()
                         .expectStatus()
                         .isOk()
-                        .expectBody(String.class)
+                        .expectBody(byte[].class)
                         .returnResult()
                         .getResponseBody();
+        String body = new String(raw, StandardCharsets.UTF_8);
 
         assertThat(body).contains("data:いいですね").contains("data:。");
         ConversationDetailResponse detail =
