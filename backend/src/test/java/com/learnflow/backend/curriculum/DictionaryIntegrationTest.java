@@ -7,6 +7,7 @@ import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
 import com.learnflow.backend.common.AbstractIntegrationTest;
 import com.learnflow.backend.curriculum.dto.response.LevelCountResponse;
+import com.learnflow.backend.curriculum.dto.response.LookupResponse;
 import com.learnflow.backend.curriculum.dto.response.WordDetailResponse;
 import com.learnflow.backend.curriculum.dto.response.WordSummaryResponse;
 import java.util.List;
@@ -140,6 +141,45 @@ class DictionaryIntegrationTest extends AbstractIntegrationTest {
                 .doesNotExist();
 
         get("/api/v1/dictionary/words/999999999").expectStatus().isNotFound();
+    }
+
+    @Test
+    void lookup_findsTheWordUnderTheTappedCharacter() {
+        LookupResponse hit =
+                get("/api/v1/dictionary/lookup?lang=ja&text=私は学生です。&offset=3")
+                        .expectStatus()
+                        .isOk()
+                        .expectBody(LookupResponse.class)
+                        .returnResult()
+                        .getResponseBody();
+        assertThat(hit.start()).isEqualTo(2);
+        assertThat(hit.end()).isEqualTo(4);
+        assertThat(hit.word().reading()).isEqualTo("がくせい");
+
+        LookupResponse miss =
+                get("/api/v1/dictionary/lookup?lang=ja&text=私は学生です。&offset=6")
+                        .expectStatus()
+                        .isOk()
+                        .expectBody(LookupResponse.class)
+                        .returnResult()
+                        .getResponseBody();
+        assertThat(miss.word()).isNull();
+        assertThat(miss.end() - miss.start()).isEqualTo(1);
+    }
+
+    @Test
+    void lookup_offsetOutsideTheText_isAFieldError() {
+        get("/api/v1/dictionary/lookup?lang=ja&text=私&offset=1")
+                .expectStatus()
+                .isBadRequest()
+                .expectBody()
+                .jsonPath("$.errors.offset")
+                .exists();
+        client.get()
+                .uri("/api/v1/dictionary/lookup?lang=ja&text=私&offset=0")
+                .exchange()
+                .expectStatus()
+                .isUnauthorized();
     }
 
     private WordPage search(String query) {

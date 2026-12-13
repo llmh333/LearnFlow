@@ -1,14 +1,20 @@
 package com.learnflow.backend.curriculum;
 
 import com.learnflow.backend.common.error.NotFoundException;
+import com.learnflow.backend.curriculum.domain.ContentStatus;
 import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.curriculum.domain.Lesson;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
 import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
+import com.learnflow.backend.curriculum.dto.response.PassageResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +29,8 @@ public class CurriculumService {
     private final KanaRepository kanaRepository;
     private final WordRepository wordRepository;
     private final HanCharacterRepository hanCharacterRepository;
+    private final PassageRepository passageRepository;
+    private final ExampleSentenceRepository sentenceRepository;
     private final boolean includeDrafts;
 
     /** How many items a distractor pool holds. */
@@ -34,7 +42,11 @@ public class CurriculumService {
             KanaRepository kanaRepository,
             WordRepository wordRepository,
             HanCharacterRepository hanCharacterRepository,
+            PassageRepository passageRepository,
+            ExampleSentenceRepository sentenceRepository,
             ContentProperties contentProperties) {
+        this.sentenceRepository = sentenceRepository;
+        this.passageRepository = passageRepository;
         this.wordRepository = wordRepository;
         this.hanCharacterRepository = hanCharacterRepository;
         this.includeDrafts = contentProperties.includeDrafts();
@@ -62,10 +74,29 @@ public class CurriculumService {
 
     /** A lesson and what it teaches; 404 for an unknown key. */
     public LessonContentResponse getLessonContent(String lessonKey) {
-        return lessonRepository
-                .findByContentKey(lessonKey)
-                .map(LessonContentResponse::from)
-                .orElseThrow(() -> new NotFoundException("Lesson not found: " + lessonKey));
+        Lesson lesson =
+                lessonRepository
+                        .findByContentKey(lessonKey)
+                        .orElseThrow(() -> new NotFoundException("Lesson not found: " + lessonKey));
+        // A passage that went back to draft stays in the DB; only show it where drafts are shown.
+        PassageResponse passage =
+                passageRepository
+                        .findByLesson_Id(lesson.getId())
+                        .filter(p -> includeDrafts || p.getStatus() == ContentStatus.REVIEWED)
+                        .map(PassageResponse::from)
+                        .orElse(null);
+        return LessonContentResponse.from(lesson, passage);
+    }
+
+    /** Lesson id by key for the keys that exist. */
+    public Map<String, Long> lessonIds(Collection<String> keys) {
+        return lessonRepository.findByContentKeyIn(keys).stream()
+                .collect(Collectors.toMap(Lesson::getContentKey, Lesson::getId));
+    }
+
+    /** The ids among {@code ids} that are example sentences. */
+    public Set<Long> existingSentenceIds(Collection<Long> ids) {
+        return Set.copyOf(sentenceRepository.findExistingIds(ids));
     }
 
     /** Every kana of one script in table order. */

@@ -16,15 +16,20 @@ import com.learnflow.backend.learning.domain.ActivityLog;
 import com.learnflow.backend.learning.domain.ActivityType;
 import com.learnflow.backend.learning.domain.LessonState;
 import com.learnflow.backend.learning.domain.Mastery;
+import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse.LessonProgressResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse.UnitProgressResponse;
 import com.learnflow.backend.learning.dto.response.ProgressResponse;
+import com.learnflow.backend.learning.dto.response.ProgressResponse.SkillScoreResponse;
 import com.learnflow.backend.learning.dto.response.TodayResponse;
+import com.learnflow.backend.learning.engine.SkillScorer.Total;
 import com.learnflow.backend.learning.engine.TodayPlanner.StepKind;
 import com.learnflow.backend.srs.SrsService;
 import com.learnflow.backend.srs.domain.CardState;
 import com.learnflow.backend.srs.domain.CardTarget;
+import com.learnflow.backend.srs.domain.QuestionType;
+import com.learnflow.backend.srs.dto.response.AnswerCountResponse;
 import com.learnflow.backend.srs.dto.response.CardSummaryResponse;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -49,10 +54,16 @@ class ProgressServiceTest {
     @Mock private CurriculumService curriculumService;
     @Mock private SrsService srsService;
     @Mock private AccountService accountService;
+    @Mock private SkillService skillService;
 
     private ProgressService service() {
         return new ProgressService(
-                activityRepository, learningService, curriculumService, srsService, accountService);
+                activityRepository,
+                learningService,
+                curriculumService,
+                srsService,
+                accountService,
+                skillService);
     }
 
     private static LessonSummaryResponse lesson(long id, String key) {
@@ -211,6 +222,73 @@ class ProgressServiceTest {
         assertThat(progress.canDo())
                 .singleElement()
                 .satisfies(c -> assertThat(c.statements()).containsExactly("Đọc được Hiragana."));
+    }
+
+    private void finishFirstN5Lesson() {
+        when(learningService.getCourseProgress(1L, "n5"))
+                .thenReturn(
+                        new CourseProgressResponse(
+                                "n5",
+                                "N5",
+                                null,
+                                null,
+                                List.of(unit("n.u1", List.of(), LessonState.COMPLETED))));
+    }
+
+    @Test
+    void today_onlyKanaDone_hasNoPracticeStep() {
+        assertThat(service().today(1L).steps())
+                .extracting(TodayResponse.StepResponse::kind)
+                .doesNotContain(StepKind.PRACTICE);
+    }
+
+    @Test
+    void today_afterAnN5Lesson_practisesTheWeakestSkill() {
+        finishFirstN5Lesson();
+        when(skillService.totalsSince(eq(1L), any()))
+                .thenReturn(
+                        Map.of(
+                                Skill.SPEAKING, new Total(90, 1),
+                                Skill.READING, new Total(90, 1),
+                                Skill.WRITING, new Total(90, 1)));
+        // two listening reviews, one wrong: 50, still the lowest
+        when(srsService.answerCountsSince(eq(1L), eq(TODAY.minusDays(13))))
+                .thenReturn(List.of(new AnswerCountResponse(QuestionType.AUDIO_TO_KANA, 2, 1)));
+
+        assertThat(service().today(1L).steps())
+                .filteredOn(s -> s.kind() == StepKind.PRACTICE)
+                .singleElement()
+                .satisfies(s -> {
+                    assertThat(s.skill()).isEqualTo(Skill.LISTENING);
+                    assertThat(s.done()).isFalse();
+                });
+    }
+
+    @Test
+    void today_afterPractising_showsThatSkillDone() {
+        finishFirstN5Lesson();
+        when(skillService.practisedOn(1L, TODAY)).thenReturn(Skill.WRITING);
+
+        assertThat(service().today(1L).steps())
+                .filteredOn(s -> s.kind() == StepKind.PRACTICE)
+                .singleElement()
+                .satisfies(s -> {
+                    assertThat(s.skill()).isEqualTo(Skill.WRITING);
+                    assertThat(s.done()).isTrue();
+                });
+    }
+
+    @Test
+    void progress_hasEverySkillOverThirtyDays() {
+        when(skillService.totalsSince(1L, TODAY.minusDays(29)))
+                .thenReturn(Map.of(Skill.SPEAKING, new Total(150, 2)));
+
+        assertThat(service().progress(1L).skills())
+                .containsExactly(
+                        new SkillScoreResponse(Skill.SPEAKING, 75, 2),
+                        new SkillScoreResponse(Skill.LISTENING, null, 0),
+                        new SkillScoreResponse(Skill.READING, null, 0),
+                        new SkillScoreResponse(Skill.WRITING, null, 0));
     }
 
     @Test

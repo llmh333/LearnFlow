@@ -6,7 +6,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
-/** What a lesson teaches, grouped by item type; each list keeps the lesson's item order. */
+/**
+ * What a lesson teaches, grouped by item type; each list keeps the lesson's item order. {@code
+ * passage} is the lesson's dialogue or reading text (D44), null when it has none.
+ */
 public record LessonContentResponse(
         Long id,
         String key,
@@ -17,9 +20,10 @@ public record LessonContentResponse(
         List<WordItemResponse> words,
         List<HanCharacterItemResponse> characters,
         List<GrammarItemResponse> grammar,
-        List<SentenceItemResponse> sentences) {
+        List<SentenceItemResponse> sentences,
+        PassageResponse passage) {
 
-    public static LessonContentResponse from(Lesson l) {
+    public static LessonContentResponse from(Lesson l, PassageResponse passage) {
         return new LessonContentResponse(
                 l.getId(),
                 l.getContentKey(),
@@ -45,7 +49,8 @@ public record LessonContentResponse(
                         i ->
                                 i.getSentence() == null
                                         ? null
-                                        : SentenceItemResponse.from(i.getSentence())));
+                                        : SentenceItemResponse.from(i.getSentence())),
+                passage);
     }
 
     private static <T> List<T> items(Lesson l, Function<LessonItem, T> map) {

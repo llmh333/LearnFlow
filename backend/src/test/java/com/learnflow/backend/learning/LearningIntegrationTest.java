@@ -1,12 +1,15 @@
 package com.learnflow.backend.learning;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
 import com.learnflow.backend.common.AbstractIntegrationTest;
+import com.learnflow.backend.curriculum.domain.PassageKind;
 import com.learnflow.backend.learning.domain.LessonState;
 import com.learnflow.backend.learning.domain.Mastery;
+import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.learning.dto.response.CompleteLessonResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
 import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
@@ -254,6 +257,119 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                 .extracting(w -> w.reading())
                 .containsExactly("きって", "きっぷ", "がっこう", "いっしょ", "ちょっと", "もっと", "コップ", "ポケット");
         assertThat(lesson.words().getFirst().meaningsVi()).isNotEmpty();
+    }
+
+    @Test
+    void n5Lesson_includesItsPassageWithFurigana() {
+        String token = register();
+        client().post()
+                .uri("/api/v1/learning/courses/ja.course.n5/test-out")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("score", 95))
+                .exchange()
+                .expectStatus()
+                .isOk();
+
+        LessonResponse lesson =
+                client().get()
+                        .uri("/api/v1/learning/lessons/ja.n5.u02.l01")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .exchange()
+                        .expectStatus()
+                        .isOk()
+                        .expectBody(LessonResponse.class)
+                        .returnResult()
+                        .getResponseBody();
+
+        assertThat(lesson.passage()).isNotNull();
+        assertThat(lesson.passage().kind()).isEqualTo(PassageKind.DIALOGUE);
+        assertThat(lesson.passage().lines())
+                .first()
+                .satisfies(line -> {
+                    assertThat(line.speaker()).isEqualTo("Mai");
+                    assertThat(line.sentence().text()).isEqualTo("これは何ですか。");
+                    assertThat(line.sentence().furigana()).isEqualTo("これは何[なん]ですか。");
+                });
+        assertThat(lesson.sentences()).extracting(s -> s.furigana()).contains("それは辞書[じしょ]です。");
+    }
+
+    private RestTestClient.ResponseSpec postAttempts(String token, Object body) {
+        return client().post()
+                .uri("/api/v1/learning/skill-attempts")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(body)
+                .exchange();
+    }
+
+    @Test
+    void skillAttempts_countInTheProgressSkills() {
+        String token = register();
+
+        postAttempts(
+                        token,
+                        Map.of(
+                                "attempts",
+                                List.of(
+                                        Map.of(
+                                                "skill", "SPEAKING",
+                                                "lessonKey", "ja.n5.u01.l01",
+                                                "score", 70),
+                                        Map.of("skill", "SPEAKING", "score", 90),
+                                        Map.of("skill", "LISTENING"))))
+                .expectStatus()
+                .isNoContent();
+
+        ProgressResponse progress =
+                client().get()
+                        .uri("/api/v1/learning/progress")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .exchange()
+                        .expectStatus()
+                        .isOk()
+                        .expectBody(ProgressResponse.class)
+                        .returnResult()
+                        .getResponseBody();
+        assertThat(progress.skills())
+                .extracting(s -> s.skill(), s -> s.score(), s -> s.count())
+                .containsExactly(
+                        tuple(Skill.SPEAKING, 80, 2L),
+                        tuple(Skill.LISTENING, null, 0L),
+                        tuple(Skill.READING, null, 0L),
+                        tuple(Skill.WRITING, null, 0L));
+    }
+
+    @Test
+    void skillAttempts_rejectBadInput() {
+        String token = register();
+
+        client().post()
+                .uri("/api/v1/learning/skill-attempts")
+                .body(Map.of("attempts", List.of(Map.of("skill", "READING", "score", 50))))
+                .exchange()
+                .expectStatus()
+                .isUnauthorized();
+        postAttempts(token, Map.of("attempts", List.of()))
+                .expectStatus()
+                .isBadRequest()
+                .expectBody()
+                .jsonPath("$.errors.attempts")
+                .exists();
+        postAttempts(token, Map.of("attempts", List.of(Map.of("skill", "READING", "score", 101))))
+                .expectStatus()
+                .isBadRequest()
+                .expectBody()
+                .jsonPath("$.errors['attempts[0].score']")
+                .exists();
+        postAttempts(
+                        token,
+                        Map.of(
+                                "attempts",
+                                List.of(Map.of("skill", "READING", "lessonKey", "ja.n5.u99.l99"))))
+                .expectStatus()
+                .isBadRequest()
+                .expectBody()
+                .jsonPath("$.errors.attempts")
+                .exists();
     }
 
     private TodayResponse today(String token) {
