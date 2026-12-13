@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, NavLink, Outlet } from 'react-router-dom'
+import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Avatar, Button, Drawer, Flex, Progress, Tooltip } from 'antd'
 import {
   CheckOutlined,
@@ -52,6 +52,7 @@ export function AppLayout() {
   const health = useHealth(!mockActive)
   const today = useToday()
   const progress = useLearnerProgress()
+  const { pathname } = useLocation()
 
   // If newly registered user has not completed onboarding, redirect to onboarding wizard
   if (!isProfileLoading && profile && profile.onboardedAt === null && !isOnboarded) {
@@ -66,6 +67,8 @@ export function AppLayout() {
   }
 
   const streak = today.data?.streak ?? progress.data?.streak
+  // Today shows the streak large; repeating it in the header there showed it twice.
+  const showStreakPill = pathname !== '/today'
   const steps = today.data?.steps ?? []
   const stepsDone = steps.filter((step) => step.done).length
   const lastWeek = progress.data?.lastWeek ?? []
@@ -112,7 +115,7 @@ export function AppLayout() {
           <CourseSwitcher />
 
           {/* Streak Flame Pill with Ant Design Tooltip */}
-          {streak && (
+          {streak && showStreakPill && (
             <Tooltip
               title={streak.studiedToday ? 'Streak kept today!' : 'Study today to keep your streak'}
             >

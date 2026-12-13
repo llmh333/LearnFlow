@@ -13,8 +13,9 @@
 	tls /certs/origin.pem /certs/origin.key
 	encode zstd gzip
 
+	# No Cache-Control here: Spring Security already sends "no-cache, no-store" on every API
+	# response, and setting it in Caddy too sent the header twice.
 	handle /api/* {
-		header Cache-Control "no-store"
 		reverse_proxy backend:8080 {
 			# The real visitor IP (from CF-Connecting-IP via trusted_proxies), not Cloudflare's:
 			# the backend's login rate limit keys on it.

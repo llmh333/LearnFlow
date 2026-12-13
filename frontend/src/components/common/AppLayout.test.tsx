@@ -56,13 +56,14 @@ vi.mock('@/hooks/useLanguages', () => ({
 }))
 vi.mock('@/components/account/ProfileDialog', () => ({ ProfileDialog: () => null }))
 
-function renderLayout() {
+function renderLayout(path = '/today') {
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <MemoryRouter initialEntries={['/today']}>
+      <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path="/" element={<AppLayout />}>
             <Route path="today" element={<div>Today content</div>} />
+            <Route path="review" element={<div>Review content</div>} />
           </Route>
         </Routes>
       </MemoryRouter>
@@ -95,7 +96,7 @@ describe('AppLayout', () => {
   })
 
   it('shows the real streak, today’s plan and course progress instead of sample numbers', () => {
-    renderLayout()
+    renderLayout('/review')
 
     expect(screen.getByLabelText('3 day streak')).toHaveTextContent('3 Days')
     expect(screen.getByText('1 / 2 Done')).toBeInTheDocument()
@@ -103,6 +104,12 @@ describe('AppLayout', () => {
     expect(screen.getByText('3 of 12 lessons done')).toBeInTheDocument()
     expect(screen.getByText('25% done')).toBeInTheDocument()
     expect(screen.queryByText('7 Days')).not.toBeInTheDocument()
+  })
+
+  it('leaves the streak to the Today page instead of showing it twice', () => {
+    renderLayout('/today')
+
+    expect(screen.queryByLabelText('3 day streak')).not.toBeInTheDocument()
   })
 
   it('renders the page inside the layout', () => {
