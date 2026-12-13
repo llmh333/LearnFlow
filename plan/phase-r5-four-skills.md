@@ -91,31 +91,31 @@ Từ `dev`, mỗi branch một PR, merge theo thứ tự:
 ## Checklist
 
 ### A. Nội dung
-- [ ] V40–V42; entity `Passage`, `PassageLine`; `ExampleSentence.furigana`
-- [ ] `ContentBundle`/`ContentImporter`: đọc `passages` + `furigana`, kiểm D45; `content.md` cập nhật định dạng
-- [ ] `engine/FuriganaParser` + test (khớp, lệch `text`, lệch `reading`, câu không có chữ Hán)
-- [ ] `furigana` cho mọi câu N5 hiện có (qua `content-reviewer`)
-- [ ] 6 passage N5 unit 1–3 (qua `content-reviewer`); `ContentBundleTest` xanh
+- [x] V40–V42; entity `Passage`, `PassageLine`; `ExampleSentence.furigana`
+- [x] `ContentBundle`/`ContentImporter`: đọc `passages` + `furigana`, kiểm D45; `content.md` cập nhật định dạng
+- [x] `engine/FuriganaParser` + test (khớp, lệch `text`, lệch `reading`, câu không có chữ Hán)
+- [x] `furigana` cho mọi câu N5 hiện có (qua `content-reviewer`)
+- [x] 6 passage N5 unit 1–3 (qua `content-reviewer`); `ContentBundleTest` xanh
 - [ ] (Người làm) duyệt passage + furigana sang `reviewed`
 
 ### B. Backend
-- [ ] `LessonDetailResponse` có passage và `furigana`; integration test
-- [ ] `engine/WordMatcher` + test; `GET /dictionary/lookup` + integration test (401, không khớp, khớp dài nhất)
-- [ ] V43 `skill_attempt`; `POST /learning/skill-attempts` + test (401, 400 `errors`, `lesson_id` không tồn tại)
-- [ ] `SrsService` thống kê theo `question_type`; `progress.skills` (D49) + test
-- [ ] `TodayPlanner` bước "kỹ năng yếu nhất" (D52) + test đủ nhánh
-- [ ] Module `practice`: `GET /practice/{skill}` + integration test; luật ArchUnit cho module mới
+- [x] `LessonDetailResponse` có passage và `furigana`; integration test
+- [x] `engine/WordMatcher` + test; `GET /dictionary/lookup` + integration test (401, không khớp, khớp dài nhất)
+- [x] V43 `skill_attempt`; `POST /learning/skill-attempts` + test (401, 400 `errors`, `lesson_id` không tồn tại)
+- [x] `SrsService` thống kê theo `question_type`; `progress.skills` (D49) + test
+- [x] `TodayPlanner` bước "kỹ năng yếu nhất" (D52) + test đủ nhánh
+- [x] Module `practice`: `GET /practice/{skill}` + integration test; luật ArchUnit cho module mới
 
 ### C. Frontend
-- [ ] `types/domain.ts`, `api/`, `hooks/` cho passage, lookup, skill attempts, practice
-- [ ] `lib/furigana.ts`, `lib/japaneseText.ts`, `lib/skillExercises.ts` + test
-- [ ] `RubyText` theo từng chữ Hán
-- [ ] `DictationExercise` (tốc độ 0.7×/1×, gõ romaji ra kana) + test
-- [ ] `ShadowingExercise` + hộp thoại quyền riêng tư (D51) + tự đánh giá khi không hỗ trợ + test
-- [ ] `PassageReader` + `WordLookupPopover` (thêm vào ôn tập) + test
-- [ ] `SentenceBuilder` + test
-- [ ] `LessonPlayer` chạy đủ các phần, gửi `skill-attempts`, "Bỏ qua" từng phần + test
-- [ ] `PracticePage`, bước mới ở Today, biểu đồ 4 kỹ năng ở trang tiến độ + test
+- [x] `types/domain.ts`, `api/`, `hooks/` cho passage, lookup, skill attempts, practice
+- [x] `lib/furigana.ts`, `lib/japaneseText.ts`, `lib/skillExercises.ts` + test
+- [x] `RubyText` theo từng chữ Hán
+- [x] `DictationExercise` (tốc độ 0.7×/1×, gõ romaji ra kana) + test
+- [x] `ShadowingExercise` + hộp thoại quyền riêng tư (D51) + tự đánh giá khi không hỗ trợ + test — ghi âm nghe lại (MediaRecorder) hoãn, xem D50
+- [x] `PassageReader` + `WordLookupPopover` (thêm vào ôn tập) + test
+- [x] `SentenceBuilder` + test
+- [x] `LessonPlayer` chạy đủ các phần, gửi `skill-attempts`, "Bỏ qua" từng phần + test
+- [x] `PracticePage`, bước mới ở Today, biểu đồ 4 kỹ năng ở trang tiến độ + test
 
 ### D. Đóng phase
 - [ ] Chạy thật trên Chrome (desktop + Android): học trọn một bài N5 qua đủ 4 phần, mic hoạt động
