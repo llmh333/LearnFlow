@@ -15,4 +15,12 @@ public interface ReviewLogRepository extends JpaRepository<ReviewLog, Long> {
     List<Object[]> sumResponseMsByDaySince(Long userId, LocalDate from);
 
     long countByUserIdAndLocalDate(Long userId, LocalDate localDate);
+
+    /** [question type, answers, answers not rated AGAIN] since {@code from}. */
+    @Query(
+            "select r.questionType, count(r), sum(case when r.rating ="
+                    + " com.learnflow.backend.srs.domain.Rating.AGAIN then 0 else 1 end) from"
+                    + " ReviewLog r where r.userId = :userId and r.localDate >= :from group by"
+                    + " r.questionType")
+    List<Object[]> countAnswersByQuestionTypeSince(Long userId, LocalDate from);
 }

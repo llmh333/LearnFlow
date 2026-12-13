@@ -1,6 +1,7 @@
 package com.learnflow.backend.curriculum;
 
 import com.learnflow.backend.curriculum.domain.Word;
+import java.util.Collection;
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -63,6 +64,23 @@ public interface WordRepository extends JpaRepository<Word, Long> {
                     + " com.learnflow.backend.curriculum.domain.ContentStatus.REVIEWED)"
                     + " group by p.code")
     List<Object[]> countByLevel(String language, boolean includeDrafts);
+
+    /**
+     * Words of one language whose written form or reading starts with one of {@code starts}:
+     * candidates for {@link com.learnflow.backend.curriculum.engine.WordMatcher}.
+     */
+    @Query(
+            value =
+                    """
+                    SELECT w.* FROM word w
+                    JOIN language l ON l.id = w.language_id
+                    WHERE l.code = :language
+                      AND (:includeDrafts OR w.status = 'REVIEWED')
+                      AND (left(w.written, 1) IN (:starts) OR left(w.reading, 1) IN (:starts))
+                    """,
+            nativeQuery = true)
+    List<Word> findStartingWithAny(
+            String language, boolean includeDrafts, Collection<String> starts);
 
     /** {@code limit} items of one language and level: multiple-choice distractors. */
     @Query(

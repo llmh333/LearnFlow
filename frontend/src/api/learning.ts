@@ -8,6 +8,7 @@ import type {
   KanaProgress,
   KanaScript,
   LessonDetail,
+  SkillAttempt,
   TestOutResult,
   UnitTest,
 } from '@/types/domain'
@@ -72,6 +73,14 @@ export function fetchToday(): Promise<TodayPlan> {
 
 export function fetchProgress(): Promise<LearnerProgress> {
   return apiFetch<LearnerProgress>('/learning/progress')
+}
+
+/** Exercises of a finished lesson part or practice session (D49). */
+export function createSkillAttempts(attempts: SkillAttempt[]): Promise<void> {
+  return apiFetch<void>('/learning/skill-attempts', {
+    method: 'POST',
+    body: JSON.stringify({ attempts }),
+  })
 }
 
 export function fetchKanaChart(script: KanaScript): Promise<KanaProgress[]> {

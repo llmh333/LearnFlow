@@ -52,11 +52,12 @@ Cột **Phase** cho biết phase nào cần bảng đó. Mỗi bảng một migr
 | `jp_word` | Từ vựng | `id`, `content_key`, `written` (null nếu chỉ có kana), `reading`, `meanings_vi` TEXT[], `meanings_en` TEXT[], `part_of_speech` TEXT[], `jlpt_level`, `note`, `status`, `source_id`, `source_ref` | `cardinality(meanings_vi) > 0`; `jlpt_level IN ('N5','N4','N3','N2','N1')` | R1 |
 | `jp_kanji` | Kanji | `id`, `content_key`, `character`, `meanings_vi` TEXT[], `meanings_en` TEXT[], `onyomi` TEXT[], `kunyomi` TEXT[], `stroke_count`, `jlpt_level`, `status`, `source_id` | `UNIQUE (character)`; `char_length(character) = 1`; `stroke_count > 0` | R1 |
 | `grammar_point` | Điểm ngữ pháp | `id`, `content_key`, `pattern`, `meaning_vi`, `explanation_vi`, `jlpt_level`, `status`, `source_id` | | R1 |
-| `example_sentence` | Câu ví dụ | `id`, `content_key`, `text`, `reading`, `translation_vi`, `translation_en`, `status`, `source_id`, `source_ref`, `source_author` | `source_author` dùng để ghi công Tatoeba (CC BY) | R1 |
+| `example_sentence` | Câu ví dụ | `id`, `content_key`, `text`, `reading`, `translation_vi`, `translation_en`, `status`, `source_id`, `source_ref`, `source_author`, `furigana` (D45, R5) | `source_author` dùng để ghi công Tatoeba (CC BY) | R1 |
 | `word_example` | Câu ví dụ của từ | `word_id`, `sentence_id`, `position` | PK `(word_id, position)` | R1 |
 | `grammar_example` | 3–5 ví dụ của ngữ pháp (§4.7) | `grammar_point_id`, `sentence_id`, `position` | PK `(grammar_point_id, position)` | R1 |
 | `lesson_item` | Nội dung của một bài | `lesson_id`, `position`, `kana_id`, `word_id`, `kanji_id`, `grammar_point_id`, `sentence_id` | PK `(lesson_id, position)`; `num_nonnulls(kana_id, word_id, kanji_id, grammar_point_id, sentence_id) = 1` | R1 |
-| `passage` | Hội thoại / bài đọc | thiết kế ở R5 | | R5 |
+| `passage` | Hội thoại / bài đọc của một bài (D44) | `id`, `content_key`, `lesson_id`, `kind`, `title`, `status`, `source_id` | `UNIQUE (lesson_id)`; `kind IN ('DIALOGUE','READING')` | R5 |
+| `passage_line` | Các dòng của passage, mỗi dòng một câu | `passage_id`, `position`, `speaker`, `sentence_id` | PK `(passage_id, position)`; `ON DELETE CASCADE` theo passage | R5 |
 
 ### C. Học và ôn tập (theo user)
 
@@ -67,6 +68,7 @@ Cột **Phase** cho biết phase nào cần bảng đó. Mỗi bảng một migr
 | `review_log` | Mỗi lần ôn một thẻ | `id`, `card_id`, `user_id`, `reviewed_at`, `local_date`, `question_type`, `rating`, `prev_interval_days`, `new_interval_days`, `response_ms` | FK kép `(card_id, user_id) → srs_card`; `rating IN ('AGAIN','HARD','GOOD','EASY')`; `question_type IN (...)` (§4.5); index `(user_id, local_date)` | R2–R3 |
 | `lesson_progress` | Tiến độ từng bài | `user_id`, `lesson_id`, `status`, `started_at`, `completed_at`, `score` | PK `(user_id, lesson_id)`; `status IN ('STARTED','COMPLETED','TESTED_OUT')`; `completed_at` bắt buộc khi status khác `STARTED`; `score BETWEEN 0 AND 100` | V36 (R2, D19) |
 | `activity_log` | Bài học và bài thi đã làm (D29), dùng cho streak và phút học cùng `review_log` | `id`, `user_id`, `occurred_at`, `local_date`, `activity_type`, `lesson_id`, `course_id`, `duration_seconds` | `activity_type IN ('LESSON','TEST_OUT')`; `duration_seconds BETWEEN 0 AND 3600`; index `(user_id, local_date)` | V39 (R4) |
+| `skill_attempt` | Lượt bài tập nghe/nói/đọc/viết trong bài hoặc phiên luyện tập (D49); lượt ôn không chép vào đây | `id`, `user_id`, `occurred_at`, `local_date`, `skill`, `lesson_id`, `sentence_id`, `score`, `skipped` | `skill IN ('LISTENING','SPEAKING','READING','WRITING')`; `score BETWEEN 0 AND 100`; `skipped = (score IS NULL)`; index `(user_id, local_date)` | V43 (R5) |
 | ~~`streak_freeze`~~ | Bỏ (D30): ngày nghỉ bù tính thuần từ log, tối đa 1 lần mỗi tuần ISO | — | — | — |
 | ~~`daily_session`~~ | Bỏ (D31): phiên "Hôm nay" dựng từ trạng thái, không lưu | — | — | — |
 | ~~`daily_session_step`~~ | Bỏ (D31) | — | — | — |

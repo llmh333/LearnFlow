@@ -76,6 +76,18 @@ public class LearningService {
         return toProgress(load(userId, curriculumService.getCourse(courseKey)));
     }
 
+    /** Keys of every lesson the user completed or tested out of, in course order. */
+    @Transactional(readOnly = true)
+    public List<String> doneLessonKeys(Long userId) {
+        return curriculumService.listCourses().stream()
+                .map(c -> getCourseProgress(userId, c.key()))
+                .flatMap(c -> c.units().stream())
+                .flatMap(u -> u.lessons().stream())
+                .filter(l -> l.state().isDone())
+                .map(LessonProgressResponse::key)
+                .toList();
+    }
+
     /** An open lesson; 409 while it is locked. */
     @Transactional(readOnly = true)
     public LessonResponse getLesson(Long userId, String lessonKey) {
@@ -91,7 +103,8 @@ public class LearningService {
                 lesson.words(),
                 lesson.characters(),
                 lesson.grammar(),
-                lesson.sentences());
+                lesson.sentences(),
+                lesson.passage());
     }
 
     /**

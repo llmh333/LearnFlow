@@ -5,7 +5,9 @@ import com.learnflow.backend.common.web.ApiPaths;
 import com.learnflow.backend.curriculum.domain.KanaScript;
 import com.learnflow.backend.learning.LearningService;
 import com.learnflow.backend.learning.ProgressService;
+import com.learnflow.backend.learning.SkillService;
 import com.learnflow.backend.learning.dto.request.CompleteLessonRequest;
+import com.learnflow.backend.learning.dto.request.SkillAttemptsRequest;
 import com.learnflow.backend.learning.dto.request.TestOutRequest;
 import com.learnflow.backend.learning.dto.response.CompleteLessonResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
@@ -19,6 +21,7 @@ import com.learnflow.backend.learning.dto.response.UnitTestResponse;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Locale;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,6 +29,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -34,10 +38,24 @@ public class LearningController {
 
     private final LearningService learningService;
     private final ProgressService progressService;
+    private final SkillService skillService;
 
-    public LearningController(LearningService learningService, ProgressService progressService) {
+    public LearningController(
+            LearningService learningService,
+            ProgressService progressService,
+            SkillService skillService) {
         this.learningService = learningService;
         this.progressService = progressService;
+        this.skillService = skillService;
+    }
+
+    /** Records the exercises of a finished lesson part or practice session (D49). */
+    @PostMapping(ApiPaths.V1.Learning.SKILL_ATTEMPTS)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void skillAttempts(
+            @AuthenticationPrincipal Long userId,
+            @Valid @RequestBody SkillAttemptsRequest request) {
+        skillService.record(userId, request.attempts());
     }
 
     @GetMapping(ApiPaths.V1.Learning.TODAY)

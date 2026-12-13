@@ -1,5 +1,6 @@
 package com.learnflow.backend.learning.dto.response;
 
+import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.learning.engine.TodayPlanner.StepKind;
 import java.time.LocalDate;
 import java.util.List;
@@ -18,7 +19,15 @@ public record TodayResponse(
         List<StepResponse> steps,
         boolean allDone) {
 
-    /** A review step ({@code lessonKey} null) or a lesson step. */
+    /**
+     * A review step, a lesson step ({@code lessonKey} set) or a practice step ({@code skill} set,
+     * D52).
+     */
     public record StepResponse(
-            StepKind kind, String title, String lessonKey, int cardCount, boolean done) {}
+            StepKind kind,
+            String title,
+            String lessonKey,
+            int cardCount,
+            boolean done,
+            Skill skill) {}
 }

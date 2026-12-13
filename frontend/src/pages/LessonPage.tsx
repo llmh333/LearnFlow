@@ -4,7 +4,7 @@ import { Alert, Flex, Spin, message } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
 import { LessonPlayer } from '@/components/learning/LessonPlayer'
-import { useCompleteLesson, useLesson } from '@/hooks/useLearning'
+import { useCompleteLesson, useCreateSkillAttempts, useLesson } from '@/hooks/useLearning'
 import { coursePath } from '@/lib/learningPaths'
 
 function BackLink({ courseKey }: { courseKey?: string }) {
@@ -27,6 +27,8 @@ export function LessonPage() {
   const [startedAt] = useState(() => Date.now())
   const lesson = useLesson(lessonKey)
   const complete = useCompleteLesson()
+  // Skill scores are a bonus to the lesson (D49): a failed save is not worth stopping the learner.
+  const skillAttempts = useCreateSkillAttempts()
 
   if (lesson.isLoading) {
     return (
@@ -77,6 +79,7 @@ export function LessonPage() {
       <LessonPlayer
         lesson={lesson.data}
         saving={complete.isPending}
+        onSkillAttempts={(attempts) => skillAttempts.mutate(attempts)}
         onComplete={(score) =>
           complete.mutate(
             {

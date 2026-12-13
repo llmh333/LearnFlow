@@ -16,6 +16,7 @@ import { MePage } from '@/pages/MePage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
 import { PlacementTestPage } from '@/pages/PlacementTestPage'
 import { RegisterPage } from '@/pages/RegisterPage'
+import { PracticePage } from '@/pages/PracticePage'
 import { ReviewPage } from '@/pages/ReviewPage'
 import { TodayPage } from '@/pages/TodayPage'
 import { UnitTestPage } from '@/pages/UnitTestPage'
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
         path: 'kana/units/:unitKey/test',
         element: <ParamRedirect to={(p) => unitTestPath(KANA_COURSE_KEY, p.unitKey ?? '')} />,
       },
+      { path: 'practice/:skill', element: <PracticePage /> },
       { path: 'review', element: <ReviewPage /> },
       { path: 'vocabulary', element: <VocabularyPage /> },
       { path: 'change-password', element: <ChangePasswordPage /> },

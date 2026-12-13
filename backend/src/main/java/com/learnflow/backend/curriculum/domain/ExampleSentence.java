@@ -36,6 +36,9 @@ public class ExampleSentence {
 
     private String reading;
 
+    /** Per-kanji readings in bracket form, 先生[せんせい]は… (D45); null = whole-sentence reading. */
+    private String furigana;
+
     @Column(name = "translation_vi", nullable = false)
     private String translationVi;
 

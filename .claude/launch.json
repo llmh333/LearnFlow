@@ -4,8 +4,37 @@
     {
       "name": "frontend-mock",
       "runtimeExecutable": "mise",
-      "runtimeArgs": ["exec", "--", "npm", "--prefix", "frontend", "run", "dev", "--", "--port", "5173", "--strictPort"],
-      "env": { "VITE_USE_MOCK": "true" },
+      "runtimeArgs": [
+        "exec",
+        "--",
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
+      "env": {
+        "VITE_USE_MOCK": "true"
+      },
+      "port": 5173
+    },
+    {
+      "name": "frontend-mock-node",
+      "runtimeExecutable": "C:\\Users\\lminh\\AppData\\Local\\mise\\installs\\node\\22.23.5\\node.exe",
+      "runtimeArgs": [
+        "frontend/node_modules/vite/bin/vite.js",
+        "frontend",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
+      "env": {
+        "VITE_USE_MOCK": "true"
+      },
       "port": 5173
     }
   ]

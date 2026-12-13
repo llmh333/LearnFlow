@@ -1,5 +1,11 @@
 import { apiFetch } from './client'
-import type { LevelCount, PageResponse, WordDetail, WordSummary } from '@/types/domain'
+import type {
+  LevelCount,
+  LookupResult,
+  PageResponse,
+  WordDetail,
+  WordSummary,
+} from '@/types/domain'
 
 export interface SearchWordsParams {
   lang: string
@@ -33,6 +39,12 @@ export function fetchWords(params: SearchWordsParams): Promise<PageResponse<Word
  */
 export function fetchWordDetail(id: number): Promise<WordDetail> {
   return apiFetch<WordDetail>(`/dictionary/words/${id}`)
+}
+
+/** The dictionary word under the character at `offset` (UTF-16) of `text` (D46). */
+export function fetchLookup(lang: string, text: string, offset: number): Promise<LookupResult> {
+  const query = new URLSearchParams({ lang, text, offset: String(offset) })
+  return apiFetch<LookupResult>(`/dictionary/lookup?${query.toString()}`)
 }
 
 /**

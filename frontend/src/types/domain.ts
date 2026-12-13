@@ -202,13 +202,24 @@ export interface HanCharacterItem {
   level: string | null
 }
 
-/** An example sentence. */
+/** An example sentence. `furigana` is the bracket form 先生[せんせい]は… (D45), when it has kanji. */
 export interface SentenceItem {
   id: number
   key: string
   text: string
   reading: string | null
+  furigana: string | null
   translationVi: string
+}
+
+export type PassageKind = 'DIALOGUE' | 'READING'
+
+/** A lesson's dialogue or reading text (D44); `speaker` is null in a reading text. */
+export interface Passage {
+  key: string
+  kind: PassageKind
+  title: string
+  lines: { speaker: string | null; sentence: SentenceItem }[]
 }
 
 export interface GrammarItem {
@@ -233,6 +244,7 @@ export interface LessonDetail {
   characters: HanCharacterItem[]
   grammar: GrammarItem[]
   sentences: SentenceItem[]
+  passage: Passage | null
 }
 
 /** POST /api/v1/learning/lessons/{lessonKey}/complete */
@@ -333,7 +345,10 @@ export interface Streak {
   freezeUsedThisWeek: boolean
 }
 
-export type TodayStepKind = 'REVIEW' | 'LESSON'
+export type TodayStepKind = 'REVIEW' | 'LESSON' | 'PRACTICE'
+
+/** The four skills a lesson exercises (D48), in the order ties are broken (D52). */
+export type Skill = 'SPEAKING' | 'LISTENING' | 'READING' | 'WRITING'
 
 export interface TodayStep {
   kind: TodayStepKind
@@ -341,6 +356,8 @@ export interface TodayStep {
   lessonKey: string | null
   cardCount: number
   done: boolean
+  /** The skill to practise (PRACTICE step, D52). */
+  skill: Skill | null
 }
 
 /** GET /api/v1/learning/today (D31) */
@@ -365,6 +382,32 @@ export interface LearnerProgress {
   courses: { key: string; title: string; lessonsDone: number; lessonsTotal: number }[]
   items: { target: CardTarget; byMastery: Partial<Record<Mastery, number>> }[]
   canDo: { courseTitle: string; unitKey: string; unitTitle: string; statements: string[] }[]
+  /** Average per skill over 30 days (D49); `score` is null when nothing was scored. */
+  skills: { skill: Skill; score: number | null; count: number }[]
+}
+
+/**
+ * One exercise for POST /api/v1/learning/skill-attempts (D49). `score` 0–100, null when skipped;
+ * no `lessonKey` for a practice session.
+ */
+export interface SkillAttempt {
+  skill: Skill
+  lessonKey?: string
+  sentenceId?: number
+  score: number | null
+}
+
+/** GET /api/v1/practice/{skill} (D52) */
+export interface PracticeSession {
+  skill: Skill
+  sentences: SentenceItem[]
+}
+
+/** GET /api/v1/dictionary/lookup: `text.slice(start, end)` is the word, or the tapped character. */
+export interface LookupResult {
+  start: number
+  end: number
+  word: WordSummary | null
 }
 
 /** GET /api/v1/learning/courses/{courseKey}/test (D32) */
