@@ -1,0 +1,47 @@
+import { render, screen } from '@testing-library/react'
+import type { ReactNode } from 'react'
+import { createMemoryRouter, Outlet, RouterProvider } from 'react-router-dom'
+import { describe, expect, it, vi } from 'vitest'
+import { routes } from './router'
+
+vi.mock('@/components/common/ProtectedRoute', () => ({
+  ProtectedRoute: ({ children }: { children: ReactNode }) => children,
+}))
+vi.mock('@/components/common/AppLayout', () => ({ AppLayout: () => <Outlet /> }))
+vi.mock('@/pages/CoursesPage', () => ({ CoursesPage: () => <p>courses page</p> }))
+vi.mock('@/pages/TodayPage', () => ({ TodayPage: () => <p>today page</p> }))
+vi.mock('@/pages/KanaPage', () => ({
+  KanaPage: () => {
+    throw new Error('boom')
+  },
+}))
+
+function renderAt(path: string) {
+  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />)
+}
+
+describe('router', () => {
+  it('sends a lesson path without a key to the courses', async () => {
+    renderAt('/lessons/')
+    expect(await screen.findByText('courses page')).toBeInTheDocument()
+  })
+
+  it('sends a practice path without a skill to today', async () => {
+    renderAt('/practice')
+    expect(await screen.findByText('today page')).toBeInTheDocument()
+  })
+
+  it('shows a not-found page for an unknown address', async () => {
+    renderAt('/no/such/page')
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    screen.getByRole('button', { name: 'Go to today' }).click()
+    expect(await screen.findByText('today page')).toBeInTheDocument()
+  })
+
+  it('shows a friendly error when a page throws', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    renderAt('/kana')
+    expect(await screen.findByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument()
+  })
+})
