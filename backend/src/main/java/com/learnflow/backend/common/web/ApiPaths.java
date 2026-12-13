@@ -58,7 +58,6 @@ public final class ApiPaths {
         public static final class Curriculum {
             public static final String BASE = V1.ROOT + "/curriculum";
             public static final String COURSES = "/courses";
-            public static final String SOURCES = "/sources";
 
             private Curriculum() {}
         }

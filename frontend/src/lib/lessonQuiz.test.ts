@@ -46,7 +46,6 @@ function sentence(id: number, text: string, translation: string): SentenceItem {
     text,
     reading: null,
     translationVi: translation,
-    sourceAuthor: null,
   }
 }
 

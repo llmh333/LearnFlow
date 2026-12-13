@@ -4,7 +4,7 @@ import com.learnflow.backend.curriculum.domain.ExampleSentence;
 import com.learnflow.backend.curriculum.domain.Word;
 import java.util.List;
 
-/** A dictionary entry with its examples; {@code source} is shown for licence attribution. */
+/** A dictionary entry with its examples. */
 public record WordDetailResponse(
         Long id,
         String written,
@@ -14,14 +14,12 @@ public record WordDetailResponse(
         List<String> partOfSpeech,
         String level,
         String note,
-        List<Example> examples,
-        SourceResponse source) {
+        List<Example> examples) {
 
-    public record Example(String text, String reading, String translationVi, String sourceAuthor) {
+    public record Example(String text, String reading, String translationVi) {
 
         static Example from(ExampleSentence s) {
-            return new Example(
-                    s.getText(), s.getReading(), s.getTranslationVi(), s.getSourceAuthor());
+            return new Example(s.getText(), s.getReading(), s.getTranslationVi());
         }
     }
 
@@ -35,7 +33,6 @@ public record WordDetailResponse(
                 List.copyOf(w.getPartOfSpeech()),
                 w.getLevel() == null ? null : w.getLevel().getCode(),
                 w.getNote(),
-                w.getExamples().stream().map(Example::from).toList(),
-                SourceResponse.from(w.getSource()));
+                w.getExamples().stream().map(Example::from).toList());
     }
 }

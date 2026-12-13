@@ -120,7 +120,7 @@ class DictionaryIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void wordDetail_includesMeaningsAndSource_and404ForUnknownId() {
+    void wordDetail_includesMeaningsWithoutSourceCredits_and404ForUnknownId() {
         Long id = search("q=がくせい").content().getFirst().id();
 
         WordDetailResponse word =
@@ -132,7 +132,12 @@ class DictionaryIntegrationTest extends AbstractIntegrationTest {
                         .getResponseBody();
         assertThat(word.written()).isEqualTo("学生");
         assertThat(word.meaningsVi()).contains("sinh viên");
-        assertThat(word.source().key()).isEqualTo("ai");
+        get("/api/v1/dictionary/words/" + id)
+                .expectBody()
+                .jsonPath("$.source")
+                .doesNotExist()
+                .jsonPath("$.examples[*].sourceAuthor")
+                .doesNotExist();
 
         get("/api/v1/dictionary/words/999999999").expectStatus().isNotFound();
     }
