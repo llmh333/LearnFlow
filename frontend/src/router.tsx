@@ -1,7 +1,8 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom'
 import { AppLayout } from '@/components/common/AppLayout'
 import { ParamRedirect } from '@/components/common/ParamRedirect'
 import { ProtectedRoute } from '@/components/common/ProtectedRoute'
+import { RouteErrorPage } from '@/components/common/RouteErrorPage'
 import { KANA_COURSE_KEY } from '@/lib/kanaQuiz'
 import { lessonPath, unitTestPath } from '@/lib/learningPaths'
 import { AiTutorPage } from '@/pages/AiTutorPage'
@@ -13,6 +14,7 @@ import { KanaPage } from '@/pages/KanaPage'
 import { LessonPage } from '@/pages/LessonPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { MePage } from '@/pages/MePage'
+import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
 import { PlacementTestPage } from '@/pages/PlacementTestPage'
 import { RegisterPage } from '@/pages/RegisterPage'
@@ -22,12 +24,13 @@ import { TodayPage } from '@/pages/TodayPage'
 import { UnitTestPage } from '@/pages/UnitTestPage'
 import { VocabularyPage } from '@/pages/VocabularyPage'
 
-export const router = createBrowserRouter([
-  { path: '/login', element: <LoginPage /> },
-  { path: '/register', element: <RegisterPage /> },
-  { path: '/forgot-password', element: <ForgotPasswordPage /> },
+export const routes: RouteObject[] = [
+  { path: '/login', element: <LoginPage />, errorElement: <RouteErrorPage /> },
+  { path: '/register', element: <RegisterPage />, errorElement: <RouteErrorPage /> },
+  { path: '/forgot-password', element: <ForgotPasswordPage />, errorElement: <RouteErrorPage /> },
   {
     path: '/onboarding',
+    errorElement: <RouteErrorPage />,
     element: (
       <ProtectedRoute>
         <OnboardingPage />
@@ -36,6 +39,7 @@ export const router = createBrowserRouter([
   },
   {
     path: '/',
+    errorElement: <RouteErrorPage />,
     element: (
       <ProtectedRoute>
         <AppLayout />
@@ -52,6 +56,8 @@ export const router = createBrowserRouter([
       { path: 'courses/:courseKey', element: <CoursePage /> },
       { path: 'courses/:courseKey/units/:unitKey/test', element: <UnitTestPage /> },
       { path: 'lessons/:lessonKey', element: <LessonPage /> },
+      // A path cut off before its key goes to the list it came from.
+      { path: 'lessons', element: <Navigate to="/courses" replace /> },
       // R2 routes, kept so old links still work (D28).
       {
         path: 'kana/lessons/:lessonKey',
@@ -62,9 +68,13 @@ export const router = createBrowserRouter([
         element: <ParamRedirect to={(p) => unitTestPath(KANA_COURSE_KEY, p.unitKey ?? '')} />,
       },
       { path: 'practice/:skill', element: <PracticePage /> },
+      { path: 'practice', element: <Navigate to="/today" replace /> },
       { path: 'review', element: <ReviewPage /> },
       { path: 'vocabulary', element: <VocabularyPage /> },
       { path: 'change-password', element: <ChangePasswordPage /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
-])
+]
+
+export const router = createBrowserRouter(routes)
