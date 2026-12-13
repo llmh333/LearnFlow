@@ -61,7 +61,10 @@ class PracticeIntegrationTest extends AbstractIntegrationTest {
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + register())
                 .exchange()
                 .expectStatus()
-                .isBadRequest();
+                .isBadRequest()
+                .expectBody()
+                .jsonPath("$.errors.skill")
+                .exists();
     }
 
     @Test
@@ -104,6 +107,6 @@ class PracticeIntegrationTest extends AbstractIntegrationTest {
         assertThat(session(token, "SPEAKING").sentences())
                 .extracting(s -> s.id())
                 .doesNotContain(practised);
-        assertThat(session(token, "LISTENING").sentences().getFirst().id()).isEqualTo(practised);
+        assertThat(session(token, "listening").sentences().getFirst().id()).isEqualTo(practised);
     }
 }
