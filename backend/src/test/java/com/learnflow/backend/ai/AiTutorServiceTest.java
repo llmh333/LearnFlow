@@ -21,6 +21,7 @@ import com.learnflow.backend.ai.provider.MistakeAnalysis;
 import com.learnflow.backend.ai.provider.SentenceCorrection;
 import com.learnflow.backend.ai.provider.SuggestedVocabulary;
 import com.learnflow.backend.common.error.NotFoundException;
+import com.learnflow.backend.common.error.TooManyRequestsException;
 import com.learnflow.backend.language.LanguageService;
 import com.learnflow.backend.language.domain.Language;
 import jakarta.persistence.EntityManager;
@@ -178,6 +179,32 @@ class AiTutorServiceTest {
         assertThat(received.toString()).isEqualTo("Hello there!");
         // 1 save for the user's message + 1 save for the fully-assembled assistant reply.
         verify(messageRepository, org.mockito.Mockito.times(2)).save(any(AIMessage.class));
+    }
+
+    @Test
+    void prepareStream_rejectsOverQuotaBeforeAnyReplyIsStreamed() {
+        AIConversation conversation = newConversation(newLanguage("en", "English"), 1L);
+        when(conversationRepository.findByIdAndUser_Id(1L, USER_ID))
+                .thenReturn(Optional.of(conversation));
+        org.mockito.Mockito.doThrow(new TooManyRequestsException("Daily AI limit reached"))
+                .when(usageService)
+                .consume(USER_ID, com.learnflow.backend.ai.domain.AiFeature.CONVERSATION);
+
+        // Thrown while preparing, i.e. on the request thread, so the client gets a real 429
+        // instead of an SSE response that was already committed as 200.
+        assertThatThrownBy(() -> service.prepareStream(USER_ID, 1L, "Hi!"))
+                .isInstanceOf(TooManyRequestsException.class);
+        verify(aiProvider, never()).streamConversation(any(), any(), any());
+        verify(messageRepository, never()).save(any(AIMessage.class));
+    }
+
+    @Test
+    void prepareStream_rejectsAnotherUsersConversation() {
+        when(conversationRepository.findByIdAndUser_Id(9L, USER_ID)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.prepareStream(USER_ID, 9L, "Hi!"))
+                .isInstanceOf(NotFoundException.class);
+        verify(aiProvider, never()).streamConversation(any(), any(), any());
     }
 
     @Test

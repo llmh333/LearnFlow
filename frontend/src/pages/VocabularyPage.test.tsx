@@ -62,13 +62,6 @@ const MOCK_WORD_DETAIL = {
       sourceAuthor: 'LearnFlow Core',
     },
   ],
-  source: {
-    key: 'jmdict',
-    name: 'JMdict (EDRDG)',
-    url: 'https://www.edrdg.org/jmdict/j_jmdict.html',
-    license: 'CC BY-SA 4.0',
-    attribution: 'Electronic Dictionary Research and Development Group',
-  },
 }
 
 vi.mock('@/components/review/WordStrokeOrder', () => ({
@@ -152,7 +145,7 @@ describe('VocabularyPage', () => {
       screen.getByText('Thường dùng cho học sinh cấp 3 và sinh viên đại học.'),
     ).toBeInTheDocument()
     expect(screen.getByText('Tôi là sinh viên đại học.')).toBeInTheDocument()
-    expect(screen.getByText(/Nguồn dữ liệu:/)).toBeInTheDocument()
+    expect(screen.queryByText(/Nguồn dữ liệu:/)).not.toBeInTheDocument()
   })
 
   it('triggers search and level filter with lang and level params', async () => {

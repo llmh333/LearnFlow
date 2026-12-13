@@ -88,6 +88,12 @@ describe('AppLayout', () => {
     }
   })
 
+  it('keeps data sources out of the main navigation', () => {
+    renderLayout()
+
+    expect(screen.queryByRole('link', { name: /curriculum & sources/i })).not.toBeInTheDocument()
+  })
+
   it('shows the real streak, today’s plan and course progress instead of sample numbers', () => {
     renderLayout()
 
