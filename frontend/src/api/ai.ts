@@ -211,3 +211,8 @@ export interface ConversationDetail extends ConversationListItem {
 export function fetchConversation(id: number): Promise<ConversationDetail> {
   return apiFetch(`/ai/conversations/${id}`)
 }
+
+/** Deletes one of the learner's conversations together with its messages. */
+export function deleteConversation(id: number): Promise<void> {
+  return apiFetch(`/ai/conversations/${id}`, { method: 'DELETE' })
+}

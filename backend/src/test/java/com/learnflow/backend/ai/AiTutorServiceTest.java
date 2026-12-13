@@ -208,6 +208,26 @@ class AiTutorServiceTest {
     }
 
     @Test
+    void deleteConversation_removesOwnConversation() {
+        AIConversation conversation = newConversation(newLanguage("ja", "Japanese"), 1L);
+        when(conversationRepository.findByIdAndUser_Id(1L, USER_ID))
+                .thenReturn(Optional.of(conversation));
+
+        service.deleteConversation(USER_ID, 1L);
+
+        verify(conversationRepository).delete(conversation);
+    }
+
+    @Test
+    void deleteConversation_rejectsAnotherUsersConversation() {
+        when(conversationRepository.findByIdAndUser_Id(9L, USER_ID)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.deleteConversation(USER_ID, 9L))
+                .isInstanceOf(NotFoundException.class);
+        verify(conversationRepository, never()).delete(any(AIConversation.class));
+    }
+
+    @Test
     void endConversation_returnsMistakesAndSuggestsVocabulary() {
         Language english = newLanguage("en", "English");
         AIConversation conversation = newConversation(english, 1L);

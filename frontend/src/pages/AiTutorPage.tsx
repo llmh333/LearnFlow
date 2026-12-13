@@ -24,6 +24,7 @@ import {
   useConversation,
   useConversationList,
   useCorrectSentence,
+  useDeleteConversation,
   useEndConversation,
   useExplainGrammar,
   useGenerateExamples,
@@ -357,6 +358,7 @@ function ChatTab({ languageCode }: { languageCode: string }) {
   const conversationDetail = useConversation(activeConversationId ?? undefined)
   const sendMessage = useSendConversationMessage()
   const endConversation = useEndConversation()
+  const deleteConversation = useDeleteConversation()
 
   const pastCount = conversationList.data?.length ?? 0
   const isSending = sendMessage.isPending || isStreaming
@@ -651,11 +653,16 @@ function ChatTab({ languageCode }: { languageCode: string }) {
               if (id !== activeConversationId) resetChat(id)
               setHistoryOpen(false)
             }}
-            onNew={() => {
-              if (isSending) return
-              resetChat(null)
-              setHistoryOpen(false)
-            }}
+            onDelete={(id) =>
+              deleteConversation.mutate(id, {
+                // The open chat was deleted: start over instead of showing what no longer exists.
+                onSuccess: () => {
+                  if (id === activeConversationId) resetChat(null)
+                },
+              })
+            }
+            deletingId={deleteConversation.isPending ? deleteConversation.variables : null}
+            activeBusy={isSending}
           />
         </Flex>
       </Drawer>

@@ -66,6 +66,17 @@ export function useSendConversationMessage() {
   })
 }
 
+export function useDeleteConversation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: number) => aiApi.deleteConversation(id),
+    onSuccess: (_, id) => {
+      queryClient.removeQueries({ queryKey: aiTutorKeys.conversation(id) })
+      return queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversations })
+    },
+  })
+}
+
 export function useEndConversation() {
   const queryClient = useQueryClient()
   return useMutation({

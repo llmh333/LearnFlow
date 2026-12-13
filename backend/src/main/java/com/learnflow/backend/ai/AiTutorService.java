@@ -287,6 +287,15 @@ public class AiTutorService {
         return ConversationDetailResponse.from(conversation, messages);
     }
 
+    /**
+     * Deletes one of the user's conversations; its messages go with it (ON DELETE CASCADE). AI
+     * calls already counted against today's quota stay counted.
+     */
+    @Transactional
+    public void deleteConversation(Long userId, Long conversationId) {
+        conversationRepository.delete(findConversationOrThrow(userId, conversationId));
+    }
+
     @Transactional(readOnly = true)
     public List<ScenarioResponse> scenarios(String languageCode) {
         return ScenarioCatalog.forLanguage(languageCode);

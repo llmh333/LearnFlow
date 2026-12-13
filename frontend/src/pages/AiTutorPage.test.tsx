@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AiTutorPage } from './AiTutorPage'
@@ -18,6 +18,7 @@ vi.mock('@/api/ai', () => ({
   generateExamples: vi.fn(),
   correctSentence: vi.fn(),
   endConversation: vi.fn(),
+  deleteConversation: vi.fn(() => Promise.resolve()),
 }))
 
 vi.mock('@/api/account', () => ({
@@ -199,6 +200,44 @@ describe('AiTutorPage', () => {
 
       expect(await screen.findByTestId('ai-quota-exceeded-notice')).toBeInTheDocument()
       expect(screen.getByPlaceholderText(/Đã hết lượt AI/i)).toHaveValue('One more question')
+    })
+  })
+
+  describe('conversation history', () => {
+    const SAVED = {
+      conversationId: 42,
+      language: null,
+      scenario: 'Du lịch',
+      startedAt: '2026-12-13T10:20:00Z',
+      endedAt: null,
+      summary: null,
+    }
+
+    async function openHistory() {
+      renderAiTutorPage()
+      fireEvent.click(await screen.findByRole('button', { name: /lịch sử hội thoại/i }))
+      return screen.findByRole('dialog')
+    }
+
+    it('offers a single new-chat button', async () => {
+      const drawer = await openHistory()
+
+      expect(
+        within(drawer).getAllByRole('button', { name: /new chat|hội thoại mới/i }),
+      ).toHaveLength(1)
+    })
+
+    it('deletes a conversation after confirmation', async () => {
+      const api = await import('@/api/ai')
+      vi.mocked(api.listConversations).mockResolvedValueOnce([SAVED]).mockResolvedValue([])
+      const drawer = await openHistory()
+
+      fireEvent.click(await within(drawer).findByRole('button', { name: /xoá đoạn chat du lịch/i }))
+      expect(api.deleteConversation).not.toHaveBeenCalled()
+      fireEvent.click(await screen.findByRole('button', { name: /^xoá$/i }))
+
+      await waitFor(() => expect(api.deleteConversation).toHaveBeenCalledWith(42))
+      expect(await within(drawer).findByText(/no previous chats yet/i)).toBeInTheDocument()
     })
   })
 })

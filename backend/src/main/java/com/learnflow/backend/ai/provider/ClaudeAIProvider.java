@@ -189,7 +189,9 @@ public class ClaudeAIProvider implements AIProvider {
                 AIPrompts.conversation(request.languageCode(), request.currentLevel(), scenario);
         List<Map<String, Object>> messages = toMessages(request.history());
         messages.add(userMessage(request.userMessage()));
-        return baseBody(system, messages);
+        Map<String, Object> body = baseBody(system, messages);
+        body.put("max_tokens", AIPrompts.CONVERSATION_MAX_TOKENS);
+        return body;
     }
 
     @Override
