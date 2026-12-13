@@ -45,6 +45,7 @@ function sentence(id: number, text: string, translation: string): SentenceItem {
     key: `ja.sentence.${id}`,
     text,
     reading: null,
+    furigana: null,
     translationVi: translation,
   }
 }
@@ -55,6 +56,7 @@ const LESSON: LessonDetail = {
   unitKey: 'ja.n5.u01',
   courseKey: 'ja.course.n5',
   state: 'AVAILABLE',
+  passage: null,
   kana: [],
   words: [
     word(1, '本', 'ほん', 'sách'),

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import * as learningApi from '@/api/learning'
 import { reviewKeys } from '@/hooks/useReviews'
-import type { KanaScript } from '@/types/domain'
+import type { KanaScript, SkillAttempt } from '@/types/domain'
 
 export const learningKeys = {
   all: ['learning'] as const,
@@ -84,6 +84,19 @@ export function useCompleteLesson() {
       durationSeconds?: number
     }) => learningApi.completeLesson(lessonKey, score, durationSeconds),
     onSuccess: invalidate,
+  })
+}
+
+/** Stores skill exercises; scores and today's practice step change (D49, D52). */
+export function useCreateSkillAttempts() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (attempts: SkillAttempt[]) => learningApi.createSkillAttempts(attempts),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: learningKeys.today() }),
+        queryClient.invalidateQueries({ queryKey: learningKeys.progress() }),
+      ]),
   })
 }
 

@@ -1,6 +1,7 @@
 import { Flex, Progress, Tag } from 'antd'
 import { FireFilled } from '@ant-design/icons'
 import { cn } from '@/lib/cn'
+import { SKILL_LABELS } from '@/lib/skillExercises'
 import type { CardTarget, LearnerProgress } from '@/types/domain'
 
 const TARGET_LABELS: Record<CardTarget, string> = {
@@ -92,6 +93,32 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
             </Flex>
           ))}
         </div>
+      </section>
+
+      <section aria-label="Skills">
+        <h2 className="mb-1 text-lg font-extrabold text-slate-800 dark:text-slate-100">Skills</h2>
+        <p className="mb-3 text-xs text-slate-500">
+          Average of your exercises and reviews over the last 30 days.
+        </p>
+        <Flex vertical gap={10}>
+          {progress.skills.map((s) => (
+            <Flex key={s.skill} vertical gap={2}>
+              <Flex justify="space-between" className="text-sm font-semibold">
+                <span>{SKILL_LABELS[s.skill]}</span>
+                <span className="text-slate-500">
+                  {s.score === null ? 'Not practised yet' : `${s.score}%`}
+                </span>
+              </Flex>
+              <Progress
+                percent={s.score ?? 0}
+                showInfo={false}
+                strokeColor="#ce82ff"
+                size="small"
+                aria-label={`${SKILL_LABELS[s.skill]} score`}
+              />
+            </Flex>
+          ))}
+        </Flex>
       </section>
 
       <section aria-label="You can now">

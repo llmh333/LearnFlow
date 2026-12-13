@@ -1,0 +1,119 @@
+import { describe, expect, it } from 'vitest'
+import {
+  buildPracticeExercises,
+  buildSkillParts,
+  lessonSentences,
+  seededRandom,
+} from './skillExercises'
+import type { LessonDetail, SentenceItem } from '@/types/domain'
+
+function sentence(id: number, text: string, reading: string, translationVi: string): SentenceItem {
+  return { id, key: `s${id}`, text, reading, furigana: null, translationVi }
+}
+
+const S1 = sentence(1, '私は学生です。', 'わたしはがくせいです。', 'Tôi là sinh viên.')
+const S2 = sentence(2, 'これは本です。', 'これはほんです。', 'Đây là quyển sách.')
+const S3 = sentence(3, 'あれは何ですか。', 'あれはなんですか。', 'Kia là cái gì?')
+const S4 = sentence(4, 'はい、そうです。', 'はい、そうです。', 'Vâng, đúng vậy.')
+
+function lesson(overrides: Partial<LessonDetail> = {}): LessonDetail {
+  return {
+    key: 'ja.n5.u02.l01',
+    title: 'L',
+    unitKey: 'u',
+    courseKey: 'c',
+    state: 'AVAILABLE',
+    kana: [],
+    words: [],
+    characters: [],
+    grammar: [],
+    sentences: [S1, S2],
+    passage: {
+      key: 'p',
+      kind: 'DIALOGUE',
+      title: 'Trong lớp học',
+      lines: [
+        { speaker: 'Mai', sentence: S3 },
+        { speaker: 'Tanaka', sentence: S4 },
+        { speaker: 'Mai', sentence: S1 },
+      ],
+    },
+    ...overrides,
+  }
+}
+
+describe('seededRandom', () => {
+  it('repeats for the same seed', () => {
+    const a = seededRandom('x')
+    const b = seededRandom('x')
+    expect([a(), a(), a()]).toEqual([b(), b(), b()])
+    expect(seededRandom('y')()).not.toBe(seededRandom('x')())
+  })
+})
+
+describe('lessonSentences', () => {
+  it('lists passage lines first and each sentence once', () => {
+    expect(lessonSentences(lesson()).map((s) => s.id)).toEqual([3, 4, 1, 2])
+  })
+})
+
+describe('buildSkillParts', () => {
+  it('has no parts for a lesson without sentences', () => {
+    expect(buildSkillParts(lesson({ sentences: [], passage: null }))).toEqual([])
+  })
+
+  it('builds the four parts in order and is the same every time', () => {
+    const parts = buildSkillParts(lesson())
+    expect(parts.map((p) => p.skill)).toEqual(['LISTENING', 'READING', 'SPEAKING', 'WRITING'])
+    expect(buildSkillParts(lesson())).toEqual(parts)
+  })
+
+  it('starts reading with the passage, then asks the meaning of its lines', () => {
+    const reading = buildSkillParts(lesson()).find((p) => p.skill === 'READING')!
+    expect(reading.exercises[0].kind).toBe('passage')
+    expect(reading.exercises.slice(1).map((e) => e.kind)).toEqual(['readChoice', 'readChoice'])
+    for (const e of reading.exercises.slice(1)) {
+      if (e.kind !== 'readChoice') throw new Error()
+      expect(e.options).toContain(e.answer)
+      expect([S1, S3, S4].map((s) => s.translationVi)).toContain(e.answer)
+    }
+  })
+
+  it('dictates only short kana readings and builds only sentences with three pieces', () => {
+    const parts = buildSkillParts(lesson())
+    const listening = parts.find((p) => p.skill === 'LISTENING')!.exercises
+    expect(listening.filter((e) => e.kind === 'dictation')).toHaveLength(2)
+    const writing = parts.find((p) => p.skill === 'WRITING')!.exercises
+    for (const e of writing) {
+      if (e.kind !== 'build') throw new Error()
+      expect(e.answer.length).toBeGreaterThanOrEqual(3)
+      expect([...e.pieces].sort()).toEqual([...e.answer].sort())
+      expect(e.pieces).not.toEqual(e.answer)
+    }
+  })
+
+  it('reads plain sentences when the lesson has no passage', () => {
+    const reading = buildSkillParts(lesson({ passage: null })).find((p) => p.skill === 'READING')!
+    expect(reading.exercises.every((e) => e.kind === 'readChoice')).toBe(true)
+  })
+})
+
+describe('buildPracticeExercises', () => {
+  it('makes one exercise per sentence of the skill', () => {
+    const sentences = [S1, S2, S3, S4]
+    expect(buildPracticeExercises('SPEAKING', sentences).map((e) => e.kind)).toEqual(
+      Array(4).fill('shadowing'),
+    )
+    expect(buildPracticeExercises('READING', sentences)).toHaveLength(4)
+    // はい、そうです cuts into fewer than three pieces, so it is typed instead
+    expect(buildPracticeExercises('WRITING', sentences).map((e) => e.kind)).toEqual([
+      'build',
+      'build',
+      'build',
+      'typeReading',
+    ])
+    expect(
+      buildPracticeExercises('LISTENING', sentences).every((e) => e.skill === 'LISTENING'),
+    ).toBe(true)
+  })
+})

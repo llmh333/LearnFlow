@@ -19,6 +19,11 @@ import type {
   TestOutResult,
   UnitTest,
   WordItem,
+  Passage,
+  SentenceItem,
+  PracticeSession,
+  LookupResult,
+  Skill,
 } from '@/types/domain'
 
 /** Basic gojūon rows (romaji → hiragana, katakana), enough for Mock Mode. */
@@ -95,6 +100,8 @@ interface MockLesson {
   title: string
   kana: Kana[]
   words: WordItem[]
+  sentences?: SentenceItem[]
+  passage?: Passage
 }
 interface MockUnit {
   key: string
@@ -136,6 +143,69 @@ const N5_WORDS: WordItem[][] = [
   ],
 ]
 
+function sentence(
+  id: number,
+  text: string,
+  reading: string,
+  furigana: string | null,
+  translationVi: string,
+): SentenceItem {
+  return { id, key: `ja.sentence.mock${id}`, text, reading, furigana, translationVi }
+}
+
+/** The N5 classroom dialogue (content/ja/n5/passages.yaml), for the four-skill parts (D48). */
+const CLASSROOM = [
+  sentence(
+    601,
+    'これは何ですか。',
+    'これはなんですか。',
+    'これは何[なん]ですか。',
+    'Cái này là cái gì?',
+  ),
+  sentence(
+    602,
+    'それは辞書です。',
+    'それはじしょです。',
+    'それは辞書[じしょ]です。',
+    'Đó là từ điển.',
+  ),
+  sentence(
+    603,
+    'あれは何ですか。',
+    'あれはなんですか。',
+    'あれは何[なん]ですか。',
+    'Kia là cái gì?',
+  ),
+  sentence(
+    604,
+    'あれは雑誌です。',
+    'あれはざっしです。',
+    'あれは雑誌[ざっし]です。',
+    'Kia là tạp chí.',
+  ),
+  sentence(
+    605,
+    'それは新聞ですか。',
+    'それはしんぶんですか。',
+    'それは新聞[しんぶん]ですか。',
+    'Đó là tờ báo à?',
+  ),
+  sentence(
+    606,
+    'いいえ、本です。',
+    'いいえ、ほんです。',
+    'いいえ、本[ほん]です。',
+    'Không, là quyển sách.',
+  ),
+]
+
+const CLASSROOM_WORDS: WordItem[] = [
+  word(521, '辞書', 'じしょ', 'từ điển'),
+  word(522, '雑誌', 'ざっし', 'tạp chí'),
+  word(523, '新聞', 'しんぶん', 'tờ báo'),
+  word(524, '本', 'ほん', 'sách'),
+]
+
 const UNITS: MockUnit[] = (['HIRAGANA', 'KATAKANA'] as KanaScript[]).map((script, u) => ({
   key: `ja.kana.u0${u + 1}`,
   title: script === 'HIRAGANA' ? 'Hiragana cơ bản' : 'Katakana cơ bản',
@@ -163,6 +233,29 @@ const N5_UNITS: MockUnit[] = [
       kana: [],
       words,
     })),
+  },
+  {
+    key: 'ja.n5.u02',
+    title: 'Đồ vật quanh ta',
+    description: 'これ・それ・あれ và hỏi 何ですか.',
+    lessons: [
+      {
+        key: 'ja.n5.u02.l01',
+        title: 'Cái này là gì?',
+        kana: [],
+        words: CLASSROOM_WORDS,
+        sentences: [CLASSROOM[0], CLASSROOM[1]],
+        passage: {
+          key: 'ja.passage.n5.u02.l01',
+          kind: 'DIALOGUE',
+          title: 'Trong lớp học',
+          lines: CLASSROOM.map((s, i) => ({
+            speaker: i % 2 === 0 ? 'Mai' : 'Tanaka',
+            sentence: s,
+          })),
+        },
+      },
+    ],
   },
 ]
 
@@ -296,7 +389,8 @@ export function mockLesson(lessonKey: string): LessonDetail {
     words: lesson.words,
     characters: [],
     grammar: [],
-    sentences: [],
+    sentences: lesson.sentences ?? [],
+    passage: lesson.passage ?? null,
   }
 }
 
@@ -462,7 +556,7 @@ export function mockDueCards(limit: number) {
 }
 
 export function mockAddWord(wordId: number): AddWordResult {
-  const w = N5_WORDS.flat().find((o) => o.id === wordId)
+  const w = [...N5_WORDS.flat(), ...CLASSROOM_WORDS].find((o) => o.id === wordId)
   if (!w) throw new ApiError(404, `Word not found: ${wordId}`)
   return { wordId, created: addCards({ kana: [], words: [w] }, false) === 1 }
 }
@@ -513,6 +607,7 @@ export function mockToday(): TodayPlan {
       lessonKey: null,
       cardCount: Math.min(due, goalMinutes * 3),
       done: false,
+      skill: null,
     })
   } else if (reviewsToday > 0) {
     steps.push({
@@ -521,14 +616,29 @@ export function mockToday(): TodayPlan {
       lessonKey: null,
       cardCount: reviewsToday,
       done: true,
+      skill: null,
     })
   }
   for (const key of lessonsDoneToday) {
-    steps.push({ kind: 'LESSON', title: titleOf(key), lessonKey: key, cardCount: 0, done: true })
+    steps.push({
+      kind: 'LESSON',
+      title: titleOf(key),
+      lessonKey: key,
+      cardCount: 0,
+      done: true,
+      skill: null,
+    })
   }
   const next = current ? nextLessonKey(current) : null
   if (next && lessonsDoneToday.length < 1) {
-    steps.push({ kind: 'LESSON', title: titleOf(next), lessonKey: next, cardCount: 0, done: false })
+    steps.push({
+      kind: 'LESSON',
+      title: titleOf(next),
+      lessonKey: next,
+      cardCount: 0,
+      done: false,
+      skill: null,
+    })
   }
   return {
     date: new Date().toISOString().slice(0, 10),
@@ -600,6 +710,12 @@ export function mockProgress(): LearnerProgress {
     courses,
     items: [counts('KANA'), counts('WORD'), counts('HAN_CHARACTER')],
     canDo,
+    // The mock course has no sentences, so no skill exercises are ever scored.
+    skills: (['SPEAKING', 'LISTENING', 'READING', 'WRITING'] as const).map((skill) => ({
+      skill,
+      score: null,
+      count: 0,
+    })),
   }
 }
 
@@ -653,4 +769,56 @@ export function mockTestOutCourse(
     testedOutLessonKeys: skipped,
     nextLessonKey: nextLessonKey(courseKey),
   }
+}
+
+/** Sentences of done lessons for a practice session (D52), unpractised order kept simple. */
+export function mockPracticeSession(skill: Skill): PracticeSession {
+  const sentences = Object.keys(COURSES)
+    .flatMap((key) => {
+      const states = lessonStates(key)
+      return COURSES[key].units
+        .flatMap((u) => u.lessons)
+        .filter((l) => {
+          const s = states.get(l.key)
+          return s === 'COMPLETED' || s === 'TESTED_OUT'
+        })
+    })
+    .flatMap((l) => [...(l.passage?.lines.map((x) => x.sentence) ?? []), ...(l.sentences ?? [])])
+  const unique = sentences.filter((s, i) => sentences.findIndex((o) => o.id === s.id) === i)
+  return { skill, sentences: unique.slice(0, 5) }
+}
+
+/** The longest mock word covering the tapped character (D46). */
+export function mockLookup(text: string, offset: number): LookupResult {
+  const words = Object.values(COURSES).flatMap((c) =>
+    c.units.flatMap((u) => u.lessons.flatMap((l) => l.words)),
+  )
+  let best: LookupResult = { start: offset, end: offset + 1, word: null }
+  for (const w of words) {
+    for (const form of [w.written, w.reading]) {
+      if (!form) continue
+      for (let start = Math.max(0, offset - form.length + 1); start <= offset; start++) {
+        const end = start + form.length
+        if (
+          text.startsWith(form, start) &&
+          end > offset &&
+          (!best.word || end - start > best.end - best.start)
+        ) {
+          best = {
+            start,
+            end,
+            word: {
+              id: w.id,
+              written: w.written,
+              reading: w.reading,
+              meaningsVi: w.meaningsVi,
+              partOfSpeech: w.partOfSpeech,
+              level: w.level,
+            },
+          }
+        }
+      }
+    }
+  }
+  return best
 }

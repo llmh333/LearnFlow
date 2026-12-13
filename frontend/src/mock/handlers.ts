@@ -14,6 +14,8 @@ import {
   mockTestOutCourse,
   mockToday,
   mockUnitTest,
+  mockLookup,
+  mockPracticeSession,
 } from './data/learning'
 import { MOCK_WORDS, MOCK_LEVEL_COUNTS, toWordSummary } from './data/dictionary'
 import {
@@ -38,7 +40,7 @@ import {
 import { MOCK_AUTH_RESPONSE } from './data/auth'
 import { ApiError } from '@/api/client'
 import type { ConversationSummaryResult } from '@/api/ai'
-import type { AuthResponse, ProfileUpdate, ReviewAnswer } from '@/types/domain'
+import type { AuthResponse, ProfileUpdate, ReviewAnswer, Skill } from '@/types/domain'
 
 function delay(ms = 180): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -400,6 +402,16 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     }
     if (p.startsWith('/learning/lessons/') && method === 'GET') {
       return mockLesson(parts[3]) as T
+    }
+    if (p === '/learning/skill-attempts' && method === 'POST') return undefined as T
+    if (p.startsWith('/practice/') && method === 'GET') {
+      return mockPracticeSession(parts[2].toUpperCase() as Skill) as T
+    }
+    if (p === '/dictionary/lookup' && method === 'GET') {
+      return mockLookup(
+        url.searchParams.get('text') ?? '',
+        Number(url.searchParams.get('offset') ?? 0),
+      ) as T
     }
     if (p === '/learning/kana') {
       return mockKanaChart(url.searchParams.get('script')) as T

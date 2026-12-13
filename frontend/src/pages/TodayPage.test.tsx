@@ -49,13 +49,21 @@ describe('TodayPage', () => {
     renderToday({
       ...BASE,
       steps: [
-        { kind: 'REVIEW', title: 'Review', lessonKey: null, cardCount: 12, done: true },
+        {
+          kind: 'REVIEW',
+          title: 'Review',
+          lessonKey: null,
+          cardCount: 12,
+          done: true,
+          skill: null,
+        },
         {
           kind: 'LESSON',
           title: 'Âm ngắt っ/ッ',
           lessonKey: 'ja.n5.u00.l01',
           cardCount: 0,
           done: false,
+          skill: null,
         },
       ],
     })
@@ -71,7 +79,16 @@ describe('TodayPage', () => {
   it('starts with reviews when they are due', async () => {
     renderToday({
       ...BASE,
-      steps: [{ kind: 'REVIEW', title: 'Review', lessonKey: null, cardCount: 5, done: false }],
+      steps: [
+        {
+          kind: 'REVIEW',
+          title: 'Review',
+          lessonKey: null,
+          cardCount: 5,
+          done: false,
+          skill: null,
+        },
+      ],
     })
 
     fireEvent.click(await screen.findByRole('button', { name: 'Start' }))
@@ -82,11 +99,33 @@ describe('TodayPage', () => {
   it('celebrates when everything is done', async () => {
     renderToday({
       ...BASE,
-      steps: [{ kind: 'LESSON', title: 'L1', lessonKey: 'l1', cardCount: 0, done: true }],
+      steps: [
+        { kind: 'LESSON', title: 'L1', lessonKey: 'l1', cardCount: 0, done: true, skill: null },
+      ],
       allDone: true,
     })
 
     expect(await screen.findByText('All done for today!')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Start|Continue/ })).not.toBeInTheDocument()
+  })
+  it('opens the practice of the weakest skill', async () => {
+    renderToday({
+      ...BASE,
+      steps: [
+        {
+          kind: 'PRACTICE',
+          title: 'Practice',
+          lessonKey: null,
+          cardCount: 0,
+          done: false,
+          skill: 'SPEAKING',
+        },
+      ],
+    })
+
+    expect(await screen.findByText('Practice speaking')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+
+    expect(screen.getByText('at /practice/speaking from today')).toBeInTheDocument()
   })
 })

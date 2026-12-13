@@ -1,10 +1,17 @@
 import { useNavigate } from 'react-router-dom'
 import { Alert, Flex, Progress, Spin } from 'antd'
-import { CheckCircleFilled, FireFilled, ReadOutlined, SyncOutlined } from '@ant-design/icons'
+import {
+  AimOutlined,
+  CheckCircleFilled,
+  FireFilled,
+  ReadOutlined,
+  SyncOutlined,
+} from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
 import { useToday } from '@/hooks/useLearning'
 import { lessonPath } from '@/lib/learningPaths'
 import { cn } from '@/lib/cn'
+import { SKILL_LABELS } from '@/lib/skillExercises'
 import type { TodayStep } from '@/types/domain'
 
 function greeting(hour: number): string {
@@ -13,13 +20,30 @@ function greeting(hour: number): string {
   return 'Good evening'
 }
 
-/** Where a step opens; lessons and reviews come back to Today when they finish. */
+/** Where a step opens; lessons, reviews and practice come back to Today when they finish. */
 function stepPath(step: TodayStep): string {
-  return step.kind === 'REVIEW' ? '/review' : lessonPath(step.lessonKey ?? '')
+  if (step.kind === 'REVIEW') return '/review'
+  if (step.kind === 'PRACTICE') return `/practice/${(step.skill ?? 'SPEAKING').toLowerCase()}`
+  return lessonPath(step.lessonKey ?? '')
+}
+
+const STEP_ICONS = { REVIEW: SyncOutlined, LESSON: ReadOutlined, PRACTICE: AimOutlined }
+
+function stepTitle(step: TodayStep): string {
+  if (step.kind === 'REVIEW') return 'Review'
+  if (step.kind === 'PRACTICE')
+    return `Practice ${SKILL_LABELS[step.skill ?? 'SPEAKING'].toLowerCase()}`
+  return step.title
+}
+
+function stepDetail(step: TodayStep): string {
+  if (step.kind === 'REVIEW') return `${step.cardCount} card${step.cardCount === 1 ? '' : 's'}`
+  if (step.kind === 'PRACTICE') return 'Your weakest skill · 5 sentences'
+  return 'New lesson'
 }
 
 function StepRow({ step }: { step: TodayStep }) {
-  const Icon = step.kind === 'REVIEW' ? SyncOutlined : ReadOutlined
+  const Icon = STEP_ICONS[step.kind]
   return (
     <Flex
       align="center"
@@ -33,14 +57,10 @@ function StepRow({ step }: { step: TodayStep }) {
     >
       {step.done ? <CheckCircleFilled className="text-lg" /> : <Icon className="text-lg" />}
       <Flex vertical className="min-w-0 flex-1">
-        <span lang="ja" className="truncate font-bold">
-          {step.kind === 'REVIEW' ? 'Review' : step.title}
+        <span lang={step.kind === 'LESSON' ? 'ja' : undefined} className="truncate font-bold">
+          {stepTitle(step)}
         </span>
-        <span className="text-xs text-slate-500 dark:text-slate-400">
-          {step.kind === 'REVIEW'
-            ? `${step.cardCount} card${step.cardCount === 1 ? '' : 's'}`
-            : 'New lesson'}
-        </span>
+        <span className="text-xs text-slate-500 dark:text-slate-400">{stepDetail(step)}</span>
       </Flex>
       {step.done && <span className="text-xs font-bold">Done</span>}
     </Flex>

@@ -3,6 +3,13 @@ import { describe, expect, it, vi } from 'vitest'
 import { LessonPlayer } from './LessonPlayer'
 import type { Kana, LessonDetail, WordItem } from '@/types/domain'
 
+vi.mock('@/hooks/useDictionary', () => ({
+  useLookup: () => ({ data: undefined, isLoading: false, isError: false }),
+}))
+vi.mock('@/hooks/useReviews', () => ({
+  useAddWordToReview: () => ({ mutate: vi.fn(), isPending: false }),
+}))
+
 vi.mock('@/components/review/WordStrokeOrder', () => ({
   WordStrokeOrder: ({ word }: { word: string }) => <div>strokes of {word}</div>,
 }))
@@ -34,6 +41,7 @@ function lesson(partial: Partial<LessonDetail>): LessonDetail {
     characters: [],
     grammar: [],
     sentences: [],
+    passage: null,
     ...partial,
   }
 }
@@ -97,6 +105,61 @@ describe('LessonPlayer', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
     }
 
+    fireEvent.click(screen.getByRole('button', { name: 'Save and continue' }))
+    expect(onComplete).toHaveBeenCalledWith(100)
+  })
+
+  it('runs the skill parts after the practice and reports each part, skipped or not', () => {
+    const sentence = (id: number, text: string, reading: string, translationVi: string) => ({
+      id,
+      key: `s${id}`,
+      text,
+      reading,
+      furigana: null,
+      translationVi,
+    })
+    const onSkillAttempts = vi.fn()
+    const onComplete = vi.fn()
+    render(
+      <LessonPlayer
+        lesson={lesson({
+          key: 'ja.n5.u01.l01',
+          passage: {
+            key: 'p',
+            kind: 'DIALOGUE',
+            title: 'Chào nhau',
+            lines: [
+              {
+                speaker: 'Mai',
+                sentence: sentence(1, 'こんにちは。', 'こんにちは。', 'Xin chào.'),
+              },
+              {
+                speaker: 'Tanaka',
+                sentence: sentence(2, 'さようなら。', 'さようなら。', 'Tạm biệt.'),
+              },
+            ],
+          },
+        })}
+        onComplete={onComplete}
+        onSkillAttempts={onSkillAttempts}
+      />,
+    )
+
+    expect(screen.getByText('1/3 · Listening')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
+    expect(screen.getByText('2/3 · Reading')).toBeInTheDocument()
+    expect(screen.getByText('Chào nhau')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
+    expect(screen.getByText('3/3 · Speaking')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
+
+    expect(onSkillAttempts).toHaveBeenCalledTimes(3)
+    expect(onSkillAttempts.mock.calls[0][0]).toEqual([
+      expect.objectContaining({ skill: 'LISTENING', lessonKey: 'ja.n5.u01.l01', score: null }),
+      expect.objectContaining({ skill: 'LISTENING', score: null }),
+    ])
+    // The passage itself is not scored: only the questions after it are reported.
+    expect(onSkillAttempts.mock.calls[1][0]).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: 'Save and continue' }))
     expect(onComplete).toHaveBeenCalledWith(100)
   })
