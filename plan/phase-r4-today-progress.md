@@ -76,43 +76,43 @@ Từ `dev`, mỗi branch một PR, merge theo thứ tự:
 ## Checklist
 
 ### A. Nội dung + can-do
-- [ ] `V38__add_can_do_unit.sql`; `Unit.canDo`; `ContentBundle`/`ContentImporter` đọc `canDo`; `content.md` cập nhật
-- [ ] `canDo` cho Kana u01–u06 và N5 u00–u03; `ContentBundleTest` xanh
-- [ ] `content-reviewer` cho các câu can-do
+- [x] `V38__add_can_do_unit.sql`; `Unit.canDo`; `ContentBundle`/`ContentImporter` đọc `canDo`; `content.md` cập nhật
+- [x] `canDo` cho Kana u01–u06 và N5 u00–u03; `ContentBundleTest` xanh
+- [x] `content-reviewer` cho các câu can-do
 
 ### B. Schema
-- [ ] `V39__create_activity_log_table.sql`
+- [x] `V39__create_activity_log_table.sql`
 
 ### C. Engine
-- [ ] `StreakCalculator` + test (mọi trường hợp ở mục Backend)
-- [ ] `TodayPlanner` + test (không thẻ đến hạn, nhiều thẻ quá giới hạn, chạm giới hạn mục mới, đã xong khoá, 15+ phút)
+- [x] `StreakCalculator` + test (mọi trường hợp ở mục Backend)
+- [x] `TodayPlanner` + test (không thẻ đến hạn, nhiều thẻ quá giới hạn, chạm giới hạn mục mới, đã xong khoá, 15+ phút)
 
 ### D. Service + API
-- [ ] Hoàn thành bài/test-out ghi `activity_log` (`durationSeconds` tuỳ chọn, chặn 0–3600) + unit test
-- [ ] Test-out theo khoá (`GET .../test`, `POST .../test-out`) + unit test
-- [ ] `SrsService`: ngày có ôn, phút ôn theo ngày, đếm thẻ theo loại × mức thuộc + unit test
-- [ ] `GET /api/v1/learning/today`, `GET /api/v1/learning/progress` + unit test
-- [ ] Integration test: 401; người mới → today có bước bài Kana đầu; học 1 bài → streak 1, phút > 0; xếp lớp đạt →
+- [x] Hoàn thành bài/test-out ghi `activity_log` (`durationSeconds` tuỳ chọn, chặn 0–3600) + unit test
+- [x] Test-out theo khoá (`GET .../test`, `POST .../test-out`) + unit test
+- [x] `SrsService`: ngày có ôn, phút ôn theo ngày, đếm thẻ theo loại × mức thuộc + unit test
+- [x] `GET /api/v1/learning/today`, `GET /api/v1/learning/progress` + unit test
+- [x] Integration test: 401; người mới → today có bước bài Kana đầu; học 1 bài → streak 1, phút > 0; xếp lớp đạt →
       khoá đang học là N5; progress có can-do của unit đã xong; ranh giới ngày theo giờ VN
 
 ### E. Frontend
-- [ ] Types, `api/learning.ts` (today, progress, course test), hooks; mock tương ứng
-- [ ] `BottomNav` + sidebar 4 mục; `MePage`; route mặc định `/today`; dọn số liệu giả trong `AppLayout`
-- [ ] `TodayPage`, `ProgressPage`
-- [ ] `OnboardingPage` mới + `PlacementTestPage`
-- [ ] Gửi `durationSeconds` khi hoàn thành bài/thi
-- [ ] Test: Today hiện đúng bước và nút mở bước đầu chưa xong; onboarding chọn "đọc được Kana" dẫn tới bài xếp lớp;
+- [x] Types, `api/learning.ts` (today, progress, course test), hooks; mock tương ứng
+- [x] `BottomNav` + sidebar 4 mục; `MePage`; route mặc định `/today`; dọn số liệu giả trong `AppLayout` _(sau đó khung app đổi theo D42)_
+- [x] `TodayPage`, `ProgressPage`
+- [x] `OnboardingPage` mới + `PlacementTestPage`
+- [x] Gửi `durationSeconds` khi hoàn thành bài/thi
+- [x] Test: Today hiện đúng bước và nút mở bước đầu chưa xong; onboarding chọn "đọc được Kana" dẫn tới bài xếp lớp;
       Me hiện streak/can-do; thanh dưới cùng có 4 mục
 
 ### F. Việc còn mở từ R1–R3
-- [ ] (Người làm) duyệt Kana + N5 Unit 0–1 sang `reviewed`; xác minh giấy phép Waller
-- [ ] Vendor SVG nét chữ Kana (cần đồng ý tải ~180 file từ CDN AnimCJK)
-- [ ] Chạy thật với backend (cần Docker cho Postgres local)
+- [x] (Người làm) duyệt Kana + N5 Unit 0–1 sang `reviewed`; xác minh giấy phép Waller
+- [x] Vendor SVG nét chữ Kana (cần đồng ý tải ~180 file từ CDN AnimCJK)
+- [x] Chạy thật với backend (cần Docker cho Postgres local)
 
 ### G. Cổng kiểm tra và đóng phase
-- [ ] `./mvnw verify` (CI) + `npm run format:check && npm run lint && npm run build && npm run test`
+- [x] `./mvnw verify` (CI) + `npm run format:check && npm run lint && npm run build && npm run test`
 - [ ] Chạy thật: người mới → onboarding → Today → học → streak 1
-- [ ] Cập nhật decision log nếu D29–D34 đổi trong lúc làm
+- [x] Cập nhật decision log nếu D29–D34 đổi trong lúc làm
 
 ## Rủi ro
 
