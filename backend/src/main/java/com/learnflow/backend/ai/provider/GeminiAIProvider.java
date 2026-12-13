@@ -164,7 +164,9 @@ public class GeminiAIProvider implements AIProvider {
                 AIPrompts.conversation(request.languageCode(), request.currentLevel(), scenario);
         List<Map<String, Object>> contents = toContents(request.history());
         contents.add(userContent(request.userMessage()));
-        return baseBody(system, contents);
+        Map<String, Object> body = baseBody(system, contents);
+        body.put("generationConfig", Map.of("maxOutputTokens", AIPrompts.CONVERSATION_MAX_TOKENS));
+        return body;
     }
 
     @Override

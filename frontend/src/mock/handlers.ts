@@ -26,6 +26,7 @@ import {
 import {
   appendMockMessage,
   createMockConversation,
+  deleteMockConversation,
   endMockConversation,
   getMockConversation,
   getMockConversations,
@@ -252,6 +253,10 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
   }
 
   const convoDetailMatch = path.match(/^\/ai\/conversations\/(\d+)$/)
+  if (convoDetailMatch && method === 'DELETE') {
+    deleteMockConversation(parseInt(convoDetailMatch[1], 10))
+    return undefined as T
+  }
   if (convoDetailMatch && method === 'GET') {
     const id = parseInt(convoDetailMatch[1], 10)
     const convo = getMockConversation(id)
