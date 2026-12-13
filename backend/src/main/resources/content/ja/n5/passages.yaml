@@ -1,0 +1,268 @@
+# N5 passages (D44): one dialogue or reading text per lesson of units 1–3, using only words and grammar
+# taught up to that lesson. Unit 0 (pronunciation, no grammar yet) has none. AI-drafted; a person
+# must review before flipping status to reviewed.
+sentences:
+  - key: ja.sentence.ohayougozaimasu
+    status: draft
+    source: ai
+    text: おはようございます。
+    reading: おはようございます。
+    translationVi: Chào buổi sáng.
+  - key: ja.sentence.konnichiha
+    status: draft
+    source: ai
+    text: こんにちは。
+    reading: こんにちは。
+    translationVi: Xin chào.
+  - key: ja.sentence.sayounara
+    status: draft
+    source: ai
+    text: さようなら。
+    reading: さようなら。
+    translationVi: Tạm biệt.
+  - key: ja.sentence.arigatougozaimasu
+    status: draft
+    source: ai
+    text: ありがとうございます。
+    reading: ありがとうございます。
+    translationVi: Cảm ơn ạ.
+  - key: ja.sentence.hajimemashite-mai-desu
+    status: draft
+    source: ai
+    text: はじめまして。マイです。
+    reading: はじめまして。マイです。
+    translationVi: Rất vui được làm quen. Tôi là Mai.
+  - key: ja.sentence.hajimemashite-tanaka-desu
+    status: draft
+    source: ai
+    text: はじめまして。田中です。
+    reading: はじめまして。たなかです。
+    furigana: はじめまして。田中[たなか]です。
+    translationVi: Rất vui được làm quen. Tôi là Tanaka.
+  - key: ja.sentence.watashi-wa-nihonjin-sensei-desu
+    status: draft
+    source: ai
+    text: 私は日本人です。先生です。
+    reading: わたしはにほんじんです。せんせいです。
+    furigana: 私[わたし]は日本人[にほんじん]です。先生[せんせい]です。
+    translationVi: Tôi là người Nhật. Tôi là giáo viên.
+  - key: ja.sentence.yoroshiku-onegaishimasu
+    status: draft
+    source: ai
+    text: よろしくお願いします。
+    reading: よろしくおねがいします。
+    furigana: よろしくお願[ねが]いします。
+    translationVi: Rất mong được giúp đỡ.
+  - key: ja.sentence.are-wa-nan-desu-ka
+    status: draft
+    source: ai
+    text: あれは何ですか。
+    reading: あれはなんですか。
+    furigana: あれは何[なん]ですか。
+    translationVi: Cái kia là cái gì?
+  - key: ja.sentence.are-wa-zasshi-desu
+    status: draft
+    source: ai
+    text: あれは雑誌です。
+    reading: あれはざっしです。
+    furigana: あれは雑誌[ざっし]です。
+    translationVi: Cái kia là tạp chí.
+  - key: ja.sentence.sore-wa-shinbun-desu-ka
+    status: draft
+    source: ai
+    text: それは新聞ですか。
+    reading: それはしんぶんですか。
+    furigana: それは新聞[しんぶん]ですか。
+    translationVi: Cái đó là báo à?
+  - key: ja.sentence.iie-hon-desu
+    status: draft
+    source: ai
+    text: いいえ、本です。
+    reading: いいえ、ほんです。
+    furigana: いいえ、本[ほん]です。
+    translationVi: Không, là sách.
+  - key: ja.sentence.sono-kasa-wa-dare-no-desu-ka
+    status: draft
+    source: ai
+    text: その傘は誰のですか。
+    reading: そのかさはだれのですか。
+    furigana: その傘[かさ]は誰[だれ]のですか。
+    translationVi: Cái ô đó là của ai?
+  - key: ja.sentence.watashi-no-desu
+    status: draft
+    source: ai
+    text: 私のです。
+    reading: わたしのです。
+    furigana: 私[わたし]のです。
+    translationVi: Là của tôi.
+  - key: ja.sentence.kono-kaban-wa-dare-no-desu-ka
+    status: draft
+    source: ai
+    text: このかばんは誰のですか。
+    reading: このかばんはだれのですか。
+    furigana: このかばんは誰[だれ]のですか。
+    translationVi: Cái cặp này là của ai?
+  - key: ja.sentence.ano-tokei-wa-sensei-no-desu-ka
+    status: draft
+    source: ai
+    text: あの時計は先生のですか。
+    reading: あのとけいはせんせいのですか。
+    furigana: あの時計[とけい]は先生[せんせい]のですか。
+    translationVi: Cái đồng hồ kia là của thầy ạ?
+  - key: ja.sentence.hai-sou-desu
+    status: draft
+    source: ai
+    text: はい、そうです。
+    reading: はい、そうです。
+    translationVi: Vâng, đúng vậy.
+  - key: ja.sentence.sumimasen-toire-wa-doko-desu-ka
+    status: draft
+    source: ai
+    text: すみません。トイレはどこですか。
+    reading: すみません。トイレはどこですか。
+    translationVi: Xin lỗi, nhà vệ sinh ở đâu ạ?
+  - key: ja.sentence.shokudou-wa-soko-desu
+    status: draft
+    source: ai
+    text: 食堂はそこです。
+    reading: しょくどうはそこです。
+    furigana: 食堂[しょくどう]はそこです。
+    translationVi: Nhà ăn ở đó.
+  - key: ja.sentence.koko-wa-eki-desu
+    status: draft
+    source: ai
+    text: ここは駅です。
+    reading: ここはえきです。
+    furigana: ここは駅[えき]です。
+    translationVi: Đây là nhà ga.
+  - key: ja.sentence.ginkou-wa-doko-desu-ka
+    status: draft
+    source: ai
+    text: 銀行はどこですか。
+    reading: ぎんこうはどこですか。
+    furigana: 銀行[ぎんこう]はどこですか。
+    translationVi: Ngân hàng ở đâu?
+  - key: ja.sentence.ginkou-wa-asoko-desu
+    status: draft
+    source: ai
+    text: 銀行はあそこです。
+    reading: ぎんこうはあそこです。
+    furigana: 銀行[ぎんこう]はあそこです。
+    translationVi: Ngân hàng ở đằng kia.
+  - key: ja.sentence.yuubinkyoku-wa-doko-desu-ka
+    status: draft
+    source: ai
+    text: 郵便局はどこですか。
+    reading: ゆうびんきょくはどこですか。
+    furigana: 郵便局[ゆうびんきょく]はどこですか。
+    translationVi: Bưu điện ở đâu?
+  - key: ja.sentence.yuubinkyoku-mo-asoko-desu
+    status: draft
+    source: ai
+    text: 郵便局もあそこです。
+    reading: ゆうびんきょくもあそこです。
+    furigana: 郵便局[ゆうびんきょく]もあそこです。
+    translationVi: Bưu điện cũng ở đằng kia.
+  - key: ja.sentence.byouin-wa-doko-desu-ka
+    status: draft
+    source: ai
+    text: 病院はどこですか。
+    reading: びょういんはどこですか。
+    furigana: 病院[びょういん]はどこですか。
+    translationVi: Bệnh viện ở đâu?
+  - key: ja.sentence.byouin-wa-soko-desu
+    status: draft
+    source: ai
+    text: 病院はそこです。
+    reading: びょういんはそこです。
+    furigana: 病院[びょういん]はそこです。
+    translationVi: Bệnh viện ở đó.
+  - key: ja.sentence.watashi-no-uchi-mo-soko-desu
+    status: draft
+    source: ai
+    text: 私のうちもそこです。
+    reading: わたしのうちもそこです。
+    furigana: 私[わたし]のうちもそこです。
+    translationVi: Nhà tôi cũng ở đó.
+
+passages:
+  - key: ja.passage.n5.u01.l01
+    lesson: ja.n5.u01.l01
+    kind: dialogue
+    title: Một ngày ở lớp
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.ohayougozaimasu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ohayougozaimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.konnichiha }
+      - { speaker: 'Tanaka', sentence: ja.sentence.konnichiha }
+      - { speaker: 'Mai', sentence: ja.sentence.sayounara }
+      - { speaker: 'Tanaka', sentence: ja.sentence.sayounara }
+  - key: ja.passage.n5.u01.l02
+    lesson: ja.n5.u01.l02
+    kind: dialogue
+    title: Làm quen
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.hajimemashite-mai-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.hajimemashite-tanaka-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.watashi-wa-betonamujin-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.watashi-wa-nihonjin-sensei-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.watashi-wa-gakusei-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.yoroshiku-onegaishimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.yoroshiku-onegaishimasu }
+  - key: ja.passage.n5.u02.l01
+    lesson: ja.n5.u02.l01
+    kind: dialogue
+    title: Trong lớp học
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.kore-wa-nan-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.sore-wa-jisho-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.are-wa-nan-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.are-wa-zasshi-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.sore-wa-shinbun-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.iie-hon-desu }
+  - key: ja.passage.n5.u02.l02
+    lesson: ja.n5.u02.l02
+    kind: dialogue
+    title: Đồ của ai?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.sono-kasa-wa-dare-no-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.watashi-no-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.kono-kaban-wa-dare-no-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.tatoeba-164225 }
+      - { speaker: 'Mai', sentence: ja.sentence.ano-tokei-wa-sensei-no-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.hai-sou-desu }
+  - key: ja.passage.n5.u03.l01
+    lesson: ja.n5.u03.l01
+    kind: dialogue
+    title: Hỏi đường trong trường
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.sumimasen-toire-wa-doko-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.toire-wa-asoko-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.tatoeba-145793 }
+      - { speaker: 'Tanaka', sentence: ja.sentence.shokudou-wa-soko-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.arigatougozaimasu }
+  - key: ja.passage.n5.u03.l02
+    lesson: ja.n5.u03.l02
+    kind: dialogue
+    title: Đi quanh khu phố
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.koko-wa-eki-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ginkou-wa-doko-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.ginkou-wa-asoko-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.yuubinkyoku-wa-doko-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.yuubinkyoku-mo-asoko-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.byouin-wa-doko-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.byouin-wa-soko-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.watashi-no-uchi-mo-soko-desu }
