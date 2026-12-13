@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, Card, Drawer, Flex, Form, Input, Tag } from 'antd'
+import { Button, Card, Drawer, Flex, Form, Input, Spin, Tag } from 'antd'
 import {
   BookOutlined,
   BulbOutlined,
@@ -32,6 +32,7 @@ import {
   useSendConversationMessage,
 } from '@/hooks/useAiTutor'
 import { useProfile } from '@/hooks/useAccount'
+import { useActiveLanguageCode } from '@/hooks/useLanguages'
 import { useUiStore } from '@/stores/uiStore'
 import { ApiError } from '@/api/client'
 import { streamConversationMessage } from '@/api/ai'
@@ -671,7 +672,7 @@ function ChatTab({ languageCode }: { languageCode: string }) {
 }
 
 export function AiTutorPage() {
-  const selectedLanguageCode = useUiStore((state) => state.selectedLanguageCode)
+  const languageCode = useActiveLanguageCode()
   const setSelectedLanguageCode = useUiStore((state) => state.setSelectedLanguageCode)
   const [mode, setMode] = useState<AiTutorMode>('chat')
 
@@ -706,10 +707,7 @@ export function AiTutorPage() {
           </Flex>
 
           <div className="w-full sm:w-44 shrink-0">
-            <LanguageSwitcher
-              value={selectedLanguageCode || 'en'}
-              onChange={setSelectedLanguageCode}
-            />
+            <LanguageSwitcher value={languageCode ?? ''} onChange={setSelectedLanguageCode} />
           </div>
         </Flex>
       </Card>
@@ -718,13 +716,21 @@ export function AiTutorPage() {
       <ModeTabs active={mode} onChange={setMode} />
 
       {/* Active Tab View */}
-      {mode === 'chat' && (
-        // A conversation belongs to one language; switching language starts a fresh chat.
-        <ChatTab key={selectedLanguageCode || 'ja'} languageCode={selectedLanguageCode || 'ja'} />
+      {!languageCode ? (
+        <Flex justify="center" className="py-10">
+          <Spin />
+        </Flex>
+      ) : (
+        <>
+          {mode === 'chat' && (
+            // A conversation belongs to one language; switching language starts a fresh chat.
+            <ChatTab key={languageCode} languageCode={languageCode} />
+          )}
+          {mode === 'correct' && <CorrectTab languageCode={languageCode} />}
+          {mode === 'ask' && <AskTab languageCode={languageCode} />}
+          {mode === 'examples' && <ExamplesTab languageCode={languageCode} />}
+        </>
       )}
-      {mode === 'correct' && <CorrectTab languageCode={selectedLanguageCode || 'ja'} />}
-      {mode === 'ask' && <AskTab languageCode={selectedLanguageCode || 'ja'} />}
-      {mode === 'examples' && <ExamplesTab languageCode={selectedLanguageCode || 'ja'} />}
     </Flex>
   )
 }

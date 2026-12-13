@@ -11,7 +11,13 @@ import {
 import { Button } from '@/components/ui/Button'
 import { useLanguages } from '@/hooks/useLanguages'
 import { useToday } from '@/hooks/useLearning'
-import { COURSES, COURSES_BY_CODE, courseLevelLabel, type CourseDefinition } from '@/lib/courses'
+import {
+  COURSES,
+  COURSES_BY_CODE,
+  courseLevelLabel,
+  resolveLanguageCode,
+  type CourseDefinition,
+} from '@/lib/courses'
 import { cn } from '@/lib/cn'
 import { useUiStore } from '@/stores/uiStore'
 
@@ -30,10 +36,7 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
 
   // Only languages the backend has enabled can be studied (D3); the others show as coming soon.
   const enabledCodes = new Set((languages.data ?? []).map((language) => language.code))
-  const selectedLanguageCode =
-    enabledCodes.size === 0 || enabledCodes.has(storedLanguageCode)
-      ? storedLanguageCode
-      : [...enabledCodes][0]
+  const selectedLanguageCode = resolveLanguageCode(storedLanguageCode, languages.data)
   const activeCourse = COURSES_BY_CODE[selectedLanguageCode] ?? COURSES[0]
   const currentLevel = courseLevelLabel(today.data?.courseKey, selectedLanguageCode)
   const currentCourseTitle = today.data?.courseTitle ?? null

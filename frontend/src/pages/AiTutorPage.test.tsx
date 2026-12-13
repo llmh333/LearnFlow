@@ -21,6 +21,12 @@ vi.mock('@/api/ai', () => ({
   deleteConversation: vi.fn(() => Promise.resolve()),
 }))
 
+vi.mock('@/api/languages', () => ({
+  fetchLanguages: vi.fn(() =>
+    Promise.resolve([{ id: 1, code: 'ja', name: 'Japanese', nativeName: '日本語' }]),
+  ),
+}))
+
 vi.mock('@/api/account', () => ({
   fetchProfile: vi.fn(() =>
     Promise.resolve({
@@ -239,5 +245,23 @@ describe('AiTutorPage', () => {
       await waitFor(() => expect(api.deleteConversation).toHaveBeenCalledWith(42))
       expect(await within(drawer).findByText(/no previous chats yet/i)).toBeInTheDocument()
     })
+  })
+
+  it('chats in an enabled language even when English is still the stored choice', async () => {
+    const api = await import('@/api/ai')
+    vi.mocked(api.sendConversationMessage).mockResolvedValueOnce({
+      conversationId: 7,
+      reply: 'こんにちは！',
+    })
+    renderAiTutorPage()
+
+    const input = await screen.findByPlaceholderText(/Type your message/i)
+    await waitFor(() => expect(input).toBeEnabled())
+    fireEvent.change(input, { target: { value: 'Excuse me, where is the station?' } })
+    fireEvent.submit(input.closest('form')!)
+
+    await waitFor(() => expect(api.sendConversationMessage).toHaveBeenCalled())
+    expect(vi.mocked(api.sendConversationMessage).mock.calls[0][1]).toBe('ja')
+    expect(api.fetchScenarios).not.toHaveBeenCalledWith('en')
   })
 })
