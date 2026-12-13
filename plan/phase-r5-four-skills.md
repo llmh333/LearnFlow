@@ -23,7 +23,7 @@
 
 | # | Câu hỏi | Quyết định | Lý do |
 |---|---|---|---|
-| D44 | Mô hình hội thoại/bài đọc | Bảng `passage` (`key`, `kind` `DIALOGUE`/`READING`, `title`, `status`, `source`) + `passage_line` (`passage_id`, `position`, `speaker` tuỳ chọn, `sentence_id` FK). Mỗi dòng **là một `sentence`** nên có sẵn cách đọc, nghĩa, TTS. Bài trỏ tới passage qua `lesson_item.passage_id` (nới CHECK `num_nonnulls(...) = 1`). Mỗi bài N5 **một** passage 4–8 dòng chỉ dùng từ/ngữ pháp đã học tới bài đó | §4.3 "1 hội thoại ngắn hoặc đoạn đọc mỗi bài"; dùng lại `sentence` thay vì lặp cột. |
+| D44 | Mô hình hội thoại/bài đọc | Bảng `passage` (`key`, `kind` `DIALOGUE`/`READING`, `title`, `status`, `source`) + `passage_line` (`passage_id`, `position`, `speaker` tuỳ chọn, `sentence_id` FK). Mỗi dòng **là một `sentence`** nên có sẵn cách đọc, nghĩa, TTS. **Passage nêu bài của nó** (`passage.lesson_id` UNIQUE), bài không liệt kê passage — prod bỏ mục `draft`, nên bài `reviewed` liệt kê passage nháp sẽ làm app không khởi động. Mỗi bài N5 unit 1–3 **một** passage 4–8 dòng chỉ dùng từ/ngữ pháp đã học tới bài đó; unit 0 (chỉ luyện phát âm, chưa có ngữ pháp) không có passage, phần đọc của nó dùng từ của bài | §4.3 "1 hội thoại ngắn hoặc đoạn đọc mỗi bài"; dùng lại `sentence` thay vì lặp cột. |
 | D45 | Furigana theo chữ Hán | Câu có thêm trường `furigana` dạng ngoặc: `先生[せんせい]はあそこよ。` (cột `sentence.furigana TEXT NULL`). Bộ nạp nội dung **kiểm tất định**: bỏ phần `[...]` phải ra đúng `text`; ghép cách đọc phải ra đúng `reading` (bỏ dấu câu). Bản nháp do `scripts/content/enrich-ai.ts` sinh, qua `content-reviewer` rồi người duyệt. Không thêm thư viện tách từ | Thoả D28 mà không thêm dependency; sai lệch bị bộ nạp chặn chứ không lọt lên UI. Câu chưa có `furigana` vẫn hiện ruby cả câu như R3. |
 | D46 | Chạm từ để tra | Chạm một chữ trong câu → backend tìm **từ dài nhất** bắt đầu tại vị trí đó trong `jp_word` (so `written` rồi `reading`, chỉ từ `reviewed`): `GET /api/v1/dictionary/lookup?text=…&offset=…`. Thuật toán thuần `curriculum/engine/WordMatcher`. Popover hiện cách đọc, nghĩa tiếng Việt, nút nghe và "Thêm vào ôn tập" | Không phải chú thích tay từng từ trong mọi câu; từ điển đã có 1.385 từ N5–N4. Không khớp → popover "Chưa có trong từ điển". |
 | D47 | "Từ của tôi" (`user_word`) | **Hoãn sang sau R7** (sửa D27). R5 chỉ làm "chạm từ → thêm vào ôn tập" bằng thẻ của `jp_word` đã có | Nội dung là dữ liệu đã duyệt (D4); từ tự nhập không có nghĩa/cách đọc được kiểm, và chưa ai cần khi mọi từ của bài đã có trong từ điển. |
@@ -36,7 +36,7 @@
 ## Thiết kế
 
 ### Nội dung
-- `passages:` trong YAML của unit N5 (định dạng mới, ghi vào `.claude/rules/content.md`):
+- `passages:` trong YAML (`content/ja/n5/passages.yaml`; định dạng ở `.claude/rules/content.md`):
   ```yaml
   passages:
     - key: ja.passage.n5.u01.l02
@@ -44,21 +44,21 @@
       title: Gặp bạn mới
       status: draft
       source: ai
+      lesson: ja.n5.u01.l02
       lines:
-        - { speaker: 'A', sentence: ja.sentence.hajimemashite-yoroshiku }
-        - { speaker: 'B', sentence: ja.sentence.watashi-wa-betonamujin-desu }
+        - { speaker: 'Mai', sentence: ja.sentence.hajimemashite-mai-desu }
+        - { speaker: 'Tanaka', sentence: ja.sentence.hajimemashite-tanaka-desu }
   ```
-  Bài tham chiếu passage trong `items` như mục khác (`- ja.passage.n5.u01.l02`).
-- 9 passage cho N5 bài u00.l01–u03.l04 (câu mới viết tay/AI nháp, chỉ dùng từ và ngữ pháp đã học tới bài đó).
+- 6 passage cho N5 bài u01.l01–u03.l02 (câu mới AI nháp, chỉ dùng từ và ngữ pháp đã học tới bài đó).
 - Thêm `furigana` cho mọi câu N5 hiện có và câu mới của passage.
 - Mọi nội dung mới qua subagent `content-reviewer`, rồi chủ dự án duyệt sang `reviewed` (D40).
 
 ### Backend
 - **Migration** (số theo thứ tự merge, tiếp sau V39):
-  - `V40__create_passage_tables.sql`: `passage`, `passage_line` (PK `(passage_id, position)`); `lesson_item.passage_id`
-    FK + nới CHECK `num_nonnulls`.
-  - `V41__add_furigana_sentence.sql`: `sentence.furigana TEXT NULL`.
-  - `V42__create_skill_attempt_table.sql`: CHECK `skill`, `score BETWEEN 0 AND 100`; index `(user_id, local_date)`.
+  - `V40__create_passage_table.sql` (`lesson_id` UNIQUE), `V41__create_passage_line_table.sql`
+    (PK `(passage_id, position)`).
+  - `V42__add_furigana_example_sentence.sql`: `example_sentence.furigana TEXT NULL`.
+  - `V43__create_skill_attempt_table.sql`: CHECK `skill`, `score BETWEEN 0 AND 100`; index `(user_id, local_date)`.
 - **curriculum**: `Passage`, `PassageLine` entity + repository; `ContentBundle`/`ContentImporter` đọc `passages`,
   `furigana` và kiểm D45; `LessonDetailResponse` thêm passage (các dòng kèm câu đầy đủ) và `furigana` của câu;
   `engine/FuriganaParser` (tách ngoặc thành đoạn `{text, reading}`, kiểm khớp) + `engine/WordMatcher` (D46) + test;
@@ -84,24 +84,24 @@
 ## Branch
 
 Từ `dev`, mỗi branch một PR, merge theo thứ tự:
-1. `phase/r5-four-skills/content`: V40, V41, `passages`/`furigana` trong bộ nạp + `content.md`, 9 passage, furigana.
-2. `phase/r5-four-skills/backend`: V42, lookup, skill attempts, progress, Today, module `practice`.
+1. `phase/r5-four-skills/content`: V40–V42, `passages`/`furigana` trong bộ nạp + `content.md`, 6 passage, furigana.
+2. `phase/r5-four-skills/backend`: V43, lookup, skill attempts, progress, Today, module `practice`.
 3. `phase/r5-four-skills/frontend`: furigana, bài tập 4 kỹ năng, chạm từ, luyện tập, biểu đồ.
 
 ## Checklist
 
 ### A. Nội dung
-- [ ] V40 + V41; entity `Passage`, `PassageLine`; `Sentence.furigana`
+- [ ] V40–V42; entity `Passage`, `PassageLine`; `ExampleSentence.furigana`
 - [ ] `ContentBundle`/`ContentImporter`: đọc `passages` + `furigana`, kiểm D45; `content.md` cập nhật định dạng
 - [ ] `engine/FuriganaParser` + test (khớp, lệch `text`, lệch `reading`, câu không có chữ Hán)
 - [ ] `furigana` cho mọi câu N5 hiện có (qua `content-reviewer`)
-- [ ] 9 passage N5 (qua `content-reviewer`), gắn vào bài; `ContentBundleTest` xanh
+- [ ] 6 passage N5 unit 1–3 (qua `content-reviewer`); `ContentBundleTest` xanh
 - [ ] (Người làm) duyệt passage + furigana sang `reviewed`
 
 ### B. Backend
 - [ ] `LessonDetailResponse` có passage và `furigana`; integration test
 - [ ] `engine/WordMatcher` + test; `GET /dictionary/lookup` + integration test (401, không khớp, khớp dài nhất)
-- [ ] V42 `skill_attempt`; `POST /learning/skill-attempts` + test (401, 400 `errors`, `lesson_id` không tồn tại)
+- [ ] V43 `skill_attempt`; `POST /learning/skill-attempts` + test (401, 400 `errors`, `lesson_id` không tồn tại)
 - [ ] `SrsService` thống kê theo `question_type`; `progress.skills` (D49) + test
 - [ ] `TodayPlanner` bước "kỹ năng yếu nhất" (D52) + test đủ nhánh
 - [ ] Module `practice`: `GET /practice/{skill}` + integration test; luật ArchUnit cho module mới
