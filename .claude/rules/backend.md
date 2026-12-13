@@ -58,7 +58,7 @@ Tránh phụ thuộc vòng giữa các Service; nếu cần, lấy dữ liệu �
   mới không cần version mới. Version mới: thêm `ApiPaths.V2`, tạo `<module>/api/v2/` (DTO riêng của v2 đặt ở
   `api/v2/dto/request`, `api/v2/dto/response`), giữ v1 chạy song song đến khi frontend chuyển xong.
 - Mọi endpoint yêu cầu `Authorization: Bearer <jwt>`, **trừ** `/api/v1/auth/register`, `/api/v1/auth/login`,
-  `/api/v1/auth/refresh`, `/api/v1/auth/logout`, `/api/v1/health`, `/api/v1/curriculum/sources`.
+  `/api/v1/auth/refresh`, `/api/v1/auth/logout`, các endpoint quên mật khẩu, `/api/v1/health`.
 - Resource số nhiều, kebab-case: `/api/v1/vocabulary`, `/api/v1/reviews/due`, `/api/v1/study-sessions`.
 - Request/Response là **java `record`** tên `XxxRequest` / `XxxResponse`. Không trả entity ra ngoài.
 - JSON `camelCase`. Thời gian ISO-8601 UTC (`Instant`).

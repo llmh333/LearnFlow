@@ -6,7 +6,6 @@ import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
 import com.learnflow.backend.common.AbstractIntegrationTest;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
-import com.learnflow.backend.curriculum.dto.response.SourceResponse;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -107,17 +106,8 @@ class CurriculumIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void sources_arePublic() {
-        List<SourceResponse> sources =
-                client().get()
-                        .uri("/api/v1/curriculum/sources")
-                        .exchange()
-                        .expectStatus()
-                        .isOk()
-                        .expectBody(new ParameterizedTypeReference<List<SourceResponse>>() {})
-                        .returnResult()
-                        .getResponseBody();
-
-        assertThat(sources).extracting(SourceResponse::key).contains("jmdict", "tatoeba");
+    void sourcesEndpoint_isNoLongerPublic() {
+        // D43: the data sources page was removed, so its public endpoint went with it.
+        client().get().uri("/api/v1/curriculum/sources").exchange().expectStatus().isUnauthorized();
     }
 }
