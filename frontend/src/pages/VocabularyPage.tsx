@@ -865,29 +865,6 @@ export function VocabularyPage() {
                 Mở AI Tutor 🚀
               </Button>
             </div>
-
-            {/* Source Attribution */}
-            {wordDetail.source && (
-              <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1">
-                <span>
-                  Nguồn dữ liệu:{' '}
-                  <span className="font-bold text-slate-600 dark:text-slate-300">
-                    {wordDetail.source.name}
-                  </span>{' '}
-                  ({wordDetail.source.license})
-                </span>
-                {wordDetail.source.url && (
-                  <a
-                    href={wordDetail.source.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[#1CB0F6] hover:underline"
-                  >
-                    Xem giấy phép
-                  </a>
-                )}
-              </div>
-            )}
           </div>
         )}
       </Modal>

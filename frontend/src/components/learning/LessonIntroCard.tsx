@@ -20,9 +20,6 @@ function Sentence({ sentence }: { sentence: SentenceItem }) {
         </span>
       )}
       <span className="text-sm text-slate-600 dark:text-slate-300">{sentence.translationVi}</span>
-      {sentence.sourceAuthor && (
-        <span className="text-[11px] text-slate-400">Tatoeba · {sentence.sourceAuthor}</span>
-      )}
     </Flex>
   )
 }

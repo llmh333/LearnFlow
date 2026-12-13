@@ -28,7 +28,7 @@ export function fetchWords(params: SearchWordsParams): Promise<PageResponse<Word
 }
 
 /**
- * Fetch detailed word information including example sentences and licence source.
+ * Fetch detailed word information including example sentences.
  * Path: GET /api/v1/dictionary/words/{id}
  */
 export function fetchWordDetail(id: number): Promise<WordDetail> {
