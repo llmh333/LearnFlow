@@ -2,6 +2,7 @@ package com.learnflow.backend.learning.engine;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.learning.engine.TodayPlanner.DoneLesson;
 import com.learnflow.backend.learning.engine.TodayPlanner.Input;
 import com.learnflow.backend.learning.engine.TodayPlanner.NextLesson;
@@ -67,5 +68,59 @@ class TodayPlannerTest {
     @Test
     void courseFinished_planHasNoLesson() {
         assertThat(TodayPlanner.plan(new Input(10, 0, 0, List.of(), null, false))).isEmpty();
+    }
+
+    @Test
+    void practice_isTheWeakestSkillFromTenMinutes() {
+        Input in = new Input(10, 0, 0, List.of(), null, false, true, Skill.SPEAKING, null);
+        assertThat(TodayPlanner.plan(in))
+                .containsExactly(
+                        new Step(StepKind.PRACTICE, "Practice", null, 0, false, Skill.SPEAKING));
+    }
+
+    @Test
+    void practice_isLeftOutBelowTenMinutesOrBeforeALeveledLesson() {
+        assertThat(
+                        TodayPlanner.plan(
+                                new Input(
+                                        5,
+                                        0,
+                                        0,
+                                        List.of(),
+                                        null,
+                                        false,
+                                        true,
+                                        Skill.SPEAKING,
+                                        null)))
+                .isEmpty();
+        assertThat(
+                        TodayPlanner.plan(
+                                new Input(
+                                        10,
+                                        0,
+                                        0,
+                                        List.of(),
+                                        null,
+                                        false,
+                                        false,
+                                        Skill.SPEAKING,
+                                        null)))
+                .isEmpty();
+    }
+
+    @Test
+    void practice_doneToday_showsThePractisedSkillTicked() {
+        Input in = new Input(5, 0, 0, List.of(), null, false, false, Skill.READING, Skill.WRITING);
+        assertThat(TodayPlanner.plan(in))
+                .containsExactly(
+                        new Step(StepKind.PRACTICE, "Practice", null, 0, true, Skill.WRITING));
+    }
+
+    @Test
+    void practice_comesAfterReviewsAndLessons() {
+        Input in = new Input(10, 3, 0, List.of(), NEXT, false, true, Skill.LISTENING, null);
+        assertThat(TodayPlanner.plan(in))
+                .extracting(Step::kind)
+                .containsExactly(StepKind.REVIEW, StepKind.LESSON, StepKind.PRACTICE);
     }
 }

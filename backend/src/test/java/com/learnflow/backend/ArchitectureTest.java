@@ -85,6 +85,18 @@ class ArchitectureTest {
         return dot < 0 ? rest : rest.substring(0, dot);
     }
 
+    /** D52: practice only reads other modules through their Services and stores nothing. */
+    @ArchTest
+    static final ArchRule practice_has_no_data_of_its_own =
+            noClasses()
+                    .that()
+                    .resideInAPackage("..practice..")
+                    .should()
+                    .dependOnClassesThat(
+                            simpleNameEndingWith("Repository")
+                                    .or(resideInAPackage("jakarta.persistence..")))
+                    .because("practice reads curriculum and learning through their Services");
+
     @ArchTest
     static final ArchRule controllers_must_not_depend_on_repositories =
             noClasses()

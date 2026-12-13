@@ -15,6 +15,7 @@ import com.learnflow.backend.srs.domain.Rating;
 import com.learnflow.backend.srs.domain.ReviewLog;
 import com.learnflow.backend.srs.domain.SrsCard;
 import com.learnflow.backend.srs.dto.request.ReviewRequest;
+import com.learnflow.backend.srs.dto.response.AnswerCountResponse;
 import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import com.learnflow.backend.srs.dto.response.CardSummaryResponse;
 import com.learnflow.backend.srs.dto.response.DueCardsResponse;
@@ -152,6 +153,18 @@ public class SrsService {
             byDay.put((LocalDate) row[0], ((Number) row[1]).longValue());
         }
         return byDay;
+    }
+
+    /** Answers per question type since {@code from}: the review side of skill scores (D49). */
+    @Transactional(readOnly = true)
+    public List<AnswerCountResponse> answerCountsSince(Long userId, LocalDate from) {
+        return logRepository.countAnswersByQuestionTypeSince(userId, from).stream()
+                .map(row ->
+                        new AnswerCountResponse(
+                                (QuestionType) row[0],
+                                ((Number) row[1]).longValue(),
+                                ((Number) row[2]).longValue()))
+                .toList();
     }
 
     /** Every card of the user, without content: what progress counts are built from. */

@@ -5,11 +5,15 @@ import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.common.web.PageResponse;
 import com.learnflow.backend.curriculum.domain.ContentStatus;
 import com.learnflow.backend.curriculum.domain.ProficiencyLevel;
+import com.learnflow.backend.curriculum.domain.Word;
 import com.learnflow.backend.curriculum.dto.response.LevelCountResponse;
+import com.learnflow.backend.curriculum.dto.response.LookupResponse;
 import com.learnflow.backend.curriculum.dto.response.WordDetailResponse;
 import com.learnflow.backend.curriculum.dto.response.WordSummaryResponse;
 import com.learnflow.backend.curriculum.engine.ContentBundle;
 import com.learnflow.backend.curriculum.engine.LanguageRules;
+import com.learnflow.backend.curriculum.engine.WordMatcher;
+import com.learnflow.backend.curriculum.engine.WordMatcher.Candidate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -29,6 +33,7 @@ public class DictionaryService {
 
     static final int MAX_PAGE_SIZE = 50;
     static final int MAX_QUERY_LENGTH = 100;
+    static final int MAX_LOOKUP_TEXT_LENGTH = 500;
 
     private final WordRepository wordRepository;
     private final ProficiencyLevelRepository levelRepository;
@@ -102,6 +107,43 @@ public class DictionaryService {
                 .filter(word -> includeDrafts || word.getStatus() == ContentStatus.REVIEWED)
                 .map(WordDetailResponse::from)
                 .orElseThrow(() -> new NotFoundException("Word not found: " + id));
+    }
+
+    /**
+     * The dictionary word under the character at {@code offset} (UTF-16) of {@code text}, for
+     * tap-to-look-up in sentences and passages (D46). When no word covers the tap the result spans
+     * just that character and has no word.
+     */
+    public LookupResponse lookup(String language, String text, Integer offset) {
+        LanguageRules rules = rules(language);
+        if (text == null || text.isBlank()) {
+            throw new BadRequestException("text", "Text is required");
+        }
+        if (text.length() > MAX_LOOKUP_TEXT_LENGTH) {
+            throw new BadRequestException(
+                    "text", "Text must be at most " + MAX_LOOKUP_TEXT_LENGTH + " characters");
+        }
+        if (offset == null || offset < 0 || offset >= text.length()) {
+            throw new BadRequestException("offset", "Offset must point at a character of the text");
+        }
+        List<Word> words =
+                wordRepository.findStartingWithAny(
+                        rules.code(), includeDrafts, WordMatcher.startCharacters(text, offset));
+        Map<Long, Word> byId = new HashMap<>();
+        words.forEach(w -> byId.put(w.getId(), w));
+        return WordMatcher.wordAt(
+                        text,
+                        offset,
+                        words.stream()
+                                .map(w -> new Candidate(w.getId(), w.getWritten(), w.getReading()))
+                                .toList())
+                .map(m ->
+                        new LookupResponse(
+                                m.start(), m.end(), WordSummaryResponse.from(byId.get(m.wordId()))))
+                .orElseGet(() -> {
+                    int end = offset + Character.charCount(text.codePointAt(offset));
+                    return new LookupResponse(offset, end, null);
+                });
     }
 
     private static LanguageRules rules(String language) {

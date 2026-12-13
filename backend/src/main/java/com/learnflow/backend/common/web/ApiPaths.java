@@ -67,6 +67,7 @@ public final class ApiPaths {
             public static final String WORDS = "/words";
             public static final String WORD = "/words/{id}";
             public static final String LEVELS = "/levels";
+            public static final String LOOKUP = "/lookup";
 
             private Dictionary() {}
         }
@@ -84,6 +85,7 @@ public final class ApiPaths {
             public static final String PROGRESS = "/progress";
             public static final String COURSE_TEST = "/courses/{courseKey}/test";
             public static final String COURSE_TEST_OUT = "/courses/{courseKey}/test-out";
+            public static final String SKILL_ATTEMPTS = "/skill-attempts";
 
             private Learning() {}
         }
@@ -95,6 +97,13 @@ public final class ApiPaths {
             public static final String WORD = "/words/{wordId}";
 
             private Reviews() {}
+        }
+
+        public static final class Practice {
+            public static final String BASE = V1.ROOT + "/practice";
+            public static final String SKILL = "/{skill}";
+
+            private Practice() {}
         }
 
         public static final class Ai {

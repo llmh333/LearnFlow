@@ -144,7 +144,8 @@ class LearningServiceTest {
                                 List.of(),
                                 List.of(),
                                 List.of(),
-                                List.of()));
+                                List.of(),
+                                null));
         when(curriculumService.getLessonContent("l12"))
                 .thenReturn(
                         new LessonContentResponse(
@@ -157,7 +158,8 @@ class LearningServiceTest {
                                 List.of(),
                                 List.of(),
                                 List.of(),
-                                List.of()));
+                                List.of(),
+                                null));
         when(curriculumService.getLessonContent("l21"))
                 .thenReturn(
                         new LessonContentResponse(
@@ -170,7 +172,8 @@ class LearningServiceTest {
                                 List.of(),
                                 List.of(),
                                 List.of(),
-                                List.of()));
+                                List.of(),
+                                null));
         when(progressRepository.findByUserIdAndLessonIdIn(eq(1L), anyList()))
                 .thenAnswer(inv -> List.copyOf(stored));
         when(progressRepository.findByUserIdAndLessonId(eq(1L), any()))
@@ -332,7 +335,8 @@ class LearningServiceTest {
                                 List.of(word),
                                 List.of(kanji),
                                 List.of(),
-                                List.of()));
+                                List.of(),
+                                null));
         when(srsService.createCards(1L, CardTarget.WORD, List.of(7L), false)).thenReturn(1);
         when(srsService.createCards(1L, CardTarget.HAN_CHARACTER, List.of(8L), false))
                 .thenReturn(1);

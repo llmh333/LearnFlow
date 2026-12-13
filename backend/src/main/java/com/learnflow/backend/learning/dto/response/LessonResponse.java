@@ -3,6 +3,7 @@ package com.learnflow.backend.learning.dto.response;
 import com.learnflow.backend.curriculum.dto.response.GrammarItemResponse;
 import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
+import com.learnflow.backend.curriculum.dto.response.PassageResponse;
 import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.learning.domain.LessonState;
@@ -19,4 +20,5 @@ public record LessonResponse(
         List<WordItemResponse> words,
         List<HanCharacterItemResponse> characters,
         List<GrammarItemResponse> grammar,
-        List<SentenceItemResponse> sentences) {}
+        List<SentenceItemResponse> sentences,
+        PassageResponse passage) {}

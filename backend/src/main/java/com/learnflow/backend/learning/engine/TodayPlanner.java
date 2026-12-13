@@ -1,5 +1,6 @@
 package com.learnflow.backend.learning.engine;
 
+import com.learnflow.backend.learning.domain.Skill;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,26 +13,42 @@ import java.util.List;
  *   <li>Lessons: one a day, two when the goal is {@value #TWO_LESSONS_FROM_MINUTES}+ minutes and
  *       nothing is due; lessons finished today are listed as done. No new lesson once the daily
  *       new-item limit is reached.
+ *   <li>Practice (D52): from a {@value #PRACTICE_FROM_MINUTES}-minute goal, once a leveled lesson
+ *       is done, a short session of the weakest skill; after it is done today the step shows the
+ *       skill that was practised, ticked.
  * </ol>
  */
 public final class TodayPlanner {
 
     public static final int CARDS_PER_MINUTE = 3;
     public static final int TWO_LESSONS_FROM_MINUTES = 15;
+    public static final int PRACTICE_FROM_MINUTES = 10;
 
     private TodayPlanner() {}
 
     public enum StepKind {
         REVIEW,
-        LESSON
+        LESSON,
+        PRACTICE
     }
 
     /**
-     * @param lessonKey null for a review step
+     * @param lessonKey null unless a lesson step
      * @param cardCount cards to review (review step), 0 otherwise
+     * @param skill the skill to practise (practice step), null otherwise
      */
     public record Step(
-            StepKind kind, String title, String lessonKey, int cardCount, boolean done) {}
+            StepKind kind,
+            String title,
+            String lessonKey,
+            int cardCount,
+            boolean done,
+            Skill skill) {
+
+        public Step(StepKind kind, String title, String lessonKey, int cardCount, boolean done) {
+            this(kind, title, lessonKey, cardCount, done, null);
+        }
+    }
 
     /** A lesson already finished today. */
     public record DoneLesson(String key, String title) {}
@@ -45,7 +62,31 @@ public final class TodayPlanner {
             long reviewsDoneToday,
             List<DoneLesson> lessonsDoneToday,
             NextLesson nextLesson,
-            boolean newItemLimitReached) {}
+            boolean newItemLimitReached,
+            boolean canPractice,
+            Skill weakestSkill,
+            Skill practisedToday) {
+
+        /** Without the practice step's inputs: no practice step. */
+        public Input(
+                int dailyMinutes,
+                long dueCards,
+                long reviewsDoneToday,
+                List<DoneLesson> lessonsDoneToday,
+                NextLesson nextLesson,
+                boolean newItemLimitReached) {
+            this(
+                    dailyMinutes,
+                    dueCards,
+                    reviewsDoneToday,
+                    lessonsDoneToday,
+                    nextLesson,
+                    newItemLimitReached,
+                    false,
+                    null,
+                    null);
+        }
+    }
 
     public static List<Step> plan(Input in) {
         List<Step> steps = new ArrayList<>();
@@ -76,6 +117,13 @@ public final class TodayPlanner {
                             in.nextLesson().key(),
                             0,
                             false));
+        }
+        if (in.practisedToday() != null) {
+            steps.add(new Step(StepKind.PRACTICE, "Practice", null, 0, true, in.practisedToday()));
+        } else if (in.canPractice()
+                && in.dailyMinutes() >= PRACTICE_FROM_MINUTES
+                && in.weakestSkill() != null) {
+            steps.add(new Step(StepKind.PRACTICE, "Practice", null, 0, false, in.weakestSkill()));
         }
         return steps;
     }
