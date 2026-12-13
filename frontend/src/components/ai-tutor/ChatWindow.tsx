@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, Flex, Form, Input } from 'antd'
+import { Button, Flex, Form, Input, type InputRef } from 'antd'
 import { SendOutlined } from '@ant-design/icons'
 import { Flowy } from '@/assets'
 import { ConfirmModal } from '@/components/common/ConfirmModal'
@@ -28,7 +28,8 @@ interface ChatWindowProps {
   languageCode?: string
   messages: ConversationMessageItem[]
   streamingReply?: string
-  onSend: (message: string) => void
+  /** Resolves false when the message was not accepted; the text then goes back in the input. */
+  onSend: (message: string) => Promise<boolean>
   isSending: boolean
   onEnd: () => void
   isEnding: boolean
@@ -51,21 +52,32 @@ export function ChatWindow({
   const draft: string = Form.useWatch('draft', form) ?? ''
   const [confirmEndOpen, setConfirmEndOpen] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<InputRef>(null)
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView?.({ behavior: 'smooth' })
+    bottomRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' })
   }, [messages.length, streamingReply])
+
+  // The input is disabled while a reply is on its way; give focus back once it is usable again.
+  useEffect(() => {
+    if (!isSending && !ended && messages.length > 0) inputRef.current?.focus()
+  }, [isSending, ended, messages.length])
+
+  async function submit(text: string) {
+    form.resetFields()
+    const accepted = await onSend(text)
+    if (!accepted && !form.getFieldValue('draft')) form.setFieldValue('draft', text)
+  }
 
   function handleFinish(values: { draft?: string }) {
     const text = values.draft?.trim()
     if (!text || isSending || ended) return
-    onSend(text)
-    form.resetFields()
+    void submit(text)
   }
 
   function handleQuickPrompt(text: string) {
     if (isSending || ended) return
-    onSend(text)
+    void submit(text)
   }
 
   const quickPrompts = QUICK_PROMPTS_BY_LANG[languageCode] ?? QUICK_PROMPTS_BY_LANG.en
@@ -137,7 +149,11 @@ export function ChatWindow({
         )}
 
         {messages.map((message, index) => (
-          <MessageBubble key={index} role={message.role} content={message.content} />
+          <MessageBubble
+            key={`${index}-${message.role}`}
+            role={message.role}
+            content={message.content}
+          />
         ))}
 
         {streamingReply && <MessageBubble role="ASSISTANT" content={streamingReply} />}
@@ -173,7 +189,10 @@ export function ChatWindow({
       >
         <Form.Item name="draft" noStyle>
           <Input
+            ref={inputRef}
             size="large"
+            maxLength={500}
+            autoComplete="off"
             placeholder={
               ended
                 ? 'This session has concluded.'
@@ -204,7 +223,7 @@ export function ChatWindow({
             type="default"
             size="small"
             onClick={() => setConfirmEndOpen(true)}
-            disabled={isEnding}
+            disabled={isEnding || isSending}
             className="!rounded-xl !border-2 !border-slate-200 text-xs font-bold text-slate-600 dark:!border-slate-700 dark:text-slate-300"
           >
             {isEnding ? 'Analyzing session...' : '✨ End & review session'}

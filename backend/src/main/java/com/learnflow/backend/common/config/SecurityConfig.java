@@ -3,6 +3,7 @@ package com.learnflow.backend.common.config;
 import com.learnflow.backend.auth.JwtAuthenticationFilter;
 import com.learnflow.backend.auth.LoginRateLimitFilter;
 import com.learnflow.backend.common.web.ApiPaths;
+import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,7 +33,12 @@ public class SecurityConfig {
                 .sessionManagement(
                         session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth ->
-                        auth.requestMatchers(
+                        // An SSE reply finishes on an async dispatch of a request that was
+                        // already authorized; re-checking it there fails (no JWT is re-read) and
+                        // cuts the stream off after the reply was sent.
+                        auth.dispatcherTypeMatchers(DispatcherType.ASYNC)
+                                .permitAll()
+                                .requestMatchers(
                                         ApiPaths.V1.Auth.BASE + ApiPaths.V1.Auth.REGISTER,
                                         ApiPaths.V1.Auth.BASE + ApiPaths.V1.Auth.LOGIN,
                                         // Authenticated by the refresh cookie, not a Bearer token.

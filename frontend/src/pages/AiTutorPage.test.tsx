@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AiTutorPage } from './AiTutorPage'
 import { ApiError } from '@/api/client'
+import type { ConversationMessageItem } from '@/api/ai'
 
 vi.mock('@/api/ai', () => ({
   fetchScenarios: vi.fn(() =>
@@ -118,5 +119,86 @@ describe('AiTutorPage', () => {
     const quotaNotice = await screen.findByTestId('ai-quota-exceeded-notice')
     expect(quotaNotice).toBeInTheDocument()
     expect(screen.getByText(/Đã dùng hết lượt AI hôm nay/i)).toBeInTheDocument()
+  })
+
+  describe('chat conversation', () => {
+    let serverMessages: ConversationMessageItem[]
+
+    function turn(role: 'USER' | 'ASSISTANT', content: string): ConversationMessageItem {
+      return { role, content, createdAt: '2026-12-11T00:00:00Z' }
+    }
+
+    async function startConversation() {
+      const api = await import('@/api/ai')
+      serverMessages = [turn('USER', 'Hi'), turn('ASSISTANT', 'Hello! How are you?')]
+      vi.mocked(api.sendConversationMessage).mockResolvedValueOnce({
+        conversationId: 7,
+        reply: 'Hello! How are you?',
+      })
+      vi.mocked(api.fetchConversation).mockImplementation(() =>
+        Promise.resolve({
+          conversationId: 7,
+          language: null,
+          scenario: null,
+          startedAt: '2026-12-11T00:00:00Z',
+          endedAt: null,
+          summary: null,
+          messages: [...serverMessages],
+        }),
+      )
+      renderAiTutorPage()
+      await send('Hi')
+      expect(await screen.findByText('Hello! How are you?')).toBeInTheDocument()
+      return api
+    }
+
+    async function send(text: string) {
+      const input = await screen.findByPlaceholderText(/Type your message/i)
+      await waitFor(() => expect(input).toBeEnabled())
+      fireEvent.change(input, { target: { value: text } })
+      fireEvent.submit(input.closest('form')!)
+    }
+
+    it('keeps the learner message next to the streamed reply', async () => {
+      const api = await startConversation()
+      vi.mocked(api.streamConversationMessage).mockImplementationOnce(async (_id, msg, onDelta) => {
+        onDelta('Great, ')
+        onDelta('me too!')
+        serverMessages.push(turn('USER', msg), turn('ASSISTANT', 'Great, me too!'))
+      })
+
+      await send("I'm fine")
+
+      expect(await screen.findByText('Great, me too!')).toBeInTheDocument()
+      expect(screen.getByText("I'm fine")).toBeInTheDocument()
+      expect(screen.getByText('Hi')).toBeInTheDocument()
+    })
+
+    it('keeps the learner message when the reply stream is cut off', async () => {
+      const api = await startConversation()
+      vi.mocked(api.streamConversationMessage).mockImplementationOnce(async (_id, msg, onDelta) => {
+        // The server saved the message, sent part of the reply, then the connection dropped.
+        serverMessages.push(turn('USER', msg))
+        onDelta('Great, ')
+        throw new TypeError('network error')
+      })
+
+      await send("I'm fine")
+
+      expect(await screen.findByText(/reply was interrupted/i)).toBeInTheDocument()
+      expect(screen.getByText("I'm fine")).toBeInTheDocument()
+    })
+
+    it('puts the text back in the box when a follow-up is rejected by the daily limit', async () => {
+      const api = await startConversation()
+      vi.mocked(api.streamConversationMessage).mockRejectedValueOnce(
+        new ApiError(429, 'Daily AI limit of 50 requests reached.'),
+      )
+
+      await send('One more question')
+
+      expect(await screen.findByTestId('ai-quota-exceeded-notice')).toBeInTheDocument()
+      expect(screen.getByPlaceholderText(/Đã hết lượt AI/i)).toHaveValue('One more question')
+    })
   })
 })
