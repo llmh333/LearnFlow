@@ -6,7 +6,8 @@
 //     [--vi kanji-n5.vi.tsv] [--model claude-opus-5-5] [--batch 40]
 //
 // --vi file: `key<TAB>value|value…` — meanings for words/kanji; for sentences the first value is the
-// Vietnamese translation and the optional second one the kana reading. Kanji may add a third column
+// Vietnamese translation, the optional second one the kana reading and the optional third one the
+// furigana in bracket form, 先生[せんせい]はあそこよ。 (D45; the backend loader checks it). Kanji may add a third column
 // with the Hán Việt reading(s) to keep, replacing KANJIDIC2's full list (which mixes in Nôm readings).
 // Without --vi the script calls the Claude API (`npm install` here first; credentials from
 // ANTHROPIC_API_KEY or `ant auth login`).
@@ -78,6 +79,7 @@ export function toYamlItem(
     sourceAuthor: c.sourceAuthor as string,
     text: c.text as string,
     reading: vi[1] ?? (c.reading as string | undefined),
+    furigana: vi[2],
     translationVi: vi[0] ?? (c.translationVi as string),
     translationEn: c.translationEn as string | null,
   }

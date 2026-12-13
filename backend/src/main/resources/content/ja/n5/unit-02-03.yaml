@@ -199,36 +199,42 @@ sentences:
     source: learnflow
     text: これは何ですか。
     reading: これはなんですか。
+    furigana: これは何[なん]ですか。
     translationVi: Cái này là cái gì?
   - key: ja.sentence.sore-wa-jisho-desu
     status: reviewed
     source: learnflow
     text: それは辞書です。
     reading: それはじしょです。
+    furigana: それは辞書[じしょ]です。
     translationVi: Đó là quyển từ điển.
   - key: ja.sentence.kore-wa-watashi-no-kasa-desu
     status: reviewed
     source: learnflow
     text: これは私の傘です。
     reading: これはわたしのかさです。
+    furigana: これは私[わたし]の傘[かさ]です。
     translationVi: Đây là cái ô của tôi.
   - key: ja.sentence.sono-tokei-wa-dare-no-desu-ka
     status: reviewed
     source: learnflow
     text: その時計は誰のですか。
     reading: そのとけいはだれのですか。
+    furigana: その時計[とけい]は誰[だれ]のですか。
     translationVi: Cái đồng hồ đó là của ai?
   - key: ja.sentence.kore-wa-eigo-no-hon-desu
     status: reviewed
     source: learnflow
     text: これは英語の本です。
     reading: これはえいごのほんです。
+    furigana: これは英語[えいご]の本[ほん]です。
     translationVi: Đây là sách tiếng Anh.
   - key: ja.sentence.koko-wa-kyoushitsu-desu
     status: reviewed
     source: learnflow
     text: ここは教室です。
     reading: ここはきょうしつです。
+    furigana: ここは教室[きょうしつ]です。
     translationVi: Đây là lớp học.
   - key: ja.sentence.toire-wa-asoko-desu
     status: reviewed
@@ -247,22 +253,26 @@ sentences:
     source: learnflow
     text: 駅はそこです。
     reading: えきはそこです。
+    furigana: 駅[えき]はそこです。
     translationVi: Nhà ga ở chỗ đó.
   - key: ja.sentence.watashi-no-kaisha-wa-asoko-desu
     status: reviewed
     source: learnflow
     text: 私の会社はあそこです。
     reading: わたしのかいしゃはあそこです。
+    furigana: 私[わたし]の会社[かいしゃ]はあそこです。
     translationVi: Công ty của tôi ở đằng kia.
   - key: ja.sentence.soko-mo-byouin-desu
     status: reviewed
     source: learnflow
     text: ここは病院です。そこも病院です。
     reading: ここはびょういんです。そこもびょういんです。
+    furigana: ここは病院[びょういん]です。そこも病院[びょういん]です。
     translationVi: Đây là bệnh viện. Đó cũng là bệnh viện.
   - key: ja.sentence.koko-mo-byouin-desu-ka
     status: reviewed
     source: learnflow
     text: ここも病院ですか。
     reading: ここもびょういんですか。
+    furigana: ここも病院[びょういん]ですか。
     translationVi: Chỗ này cũng là bệnh viện à?

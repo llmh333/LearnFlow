@@ -21,7 +21,7 @@ của định dạng nội dung; đổi định dạng thì sửa ở đây cùn
 ## Định dạng
 
 Mỗi file có thể chứa bất kỳ phần nào: `sources`, `courses`, `units`, `kana`, `words`, `characters`, `grammar`,
-`sentences`. Tham chiếu được trỏ sang file khác. Enum viết chữ thường (`draft`, `hiragana`, `n5`).
+`sentences`, `passages`. Tham chiếu được trỏ sang file khác. Enum viết chữ thường (`draft`, `hiragana`, `n5`).
 Mỗi phần map sang một bảng riêng (D13); DB có CHECK, nên `ContentBundle` báo lỗi trước để dễ đọc.
 
 ```yaml
@@ -51,6 +51,23 @@ words:
     reading: たべる
     meaningsVi: [ăn]
     examples: [ja.sentence.…]     # key câu ví dụ (tuỳ chọn)
+sentences:
+  - key: ja.sentence.kore-wa-nan-desu-ka
+    status: draft
+    source: ai
+    text: これは何ですか。
+    reading: これはなんですか。
+    furigana: これは何[なん]ですか。   # tuỳ chọn (D45), xem bên dưới
+    translationVi: Cái này là cái gì?
+passages:                         # hội thoại / bài đọc của một bài (D44)
+  - key: ja.passage.n5.u02.l01
+    lesson: ja.n5.u02.l01         # passage tự trỏ tới bài; mỗi bài tối đa một passage
+    kind: dialogue                # dialogue | reading
+    title: Trong lớp học
+    status: draft
+    source: ai
+    lines:                        # mỗi dòng là một câu; dialogue: mọi dòng có speaker; reading: không có
+      - { speaker: 'Mai', sentence: ja.sentence.kore-wa-nan-desu-ka }
 ```
 
 | Phần | Bắt buộc | Tuỳ chọn |
@@ -59,7 +76,18 @@ words:
 | `words` | `reading` (đúng luật ngôn ngữ: `ja` chỉ kana), `meaningsVi` (≥ 1) | `written`, `meaningsEn`, `partOfSpeech`, `level` (cấp của ngôn ngữ, viết thường: `n5`), `note`, `examples`, `sourceRef` |
 | `characters` | `character` (đúng 1 chữ Hán: kanji/hán tự), `meaningsVi` (≥ 1) | `hanViet` (âm Hán Việt, viết hoa), `meaningsEn`, `readings` (`{on: [...], kun: [...]}` với `ja`; `pinyin` với `zh`; okurigana trong ngoặc: `まな(ぶ)`), `strokeCount`, `level`, `sourceRef` |
 | `grammar` | `pattern`, `explanationVi` | `meaningVi`, `level`, `examples` |
-| `sentences` | `text`, `translationVi` | `reading`, `translationEn`, `sourceRef`, `sourceAuthor` (bắt buộc với Tatoeba) |
+| `sentences` | `text`, `translationVi` | `reading`, `furigana`, `translationEn`, `sourceRef`, `sourceAuthor` (bắt buộc với Tatoeba) |
+| `passages` | `lesson`, `kind`, `title`, `lines` (≥ 1, mỗi dòng có `sentence`; `speaker` bắt buộc với `dialogue`, cấm với `reading`) | |
+
+**Furigana (D45):** viết cách đọc trong ngoặc vuông ngay sau cụm chữ cần chú thích: `先生[せんせい]はあそこよ。`,
+`食[た]べる`, `CD[シーディー]`. Cụm được chú thích là dãy chữ liền trước `[` không phải kana, khoảng trắng hay dấu câu
+(chữ Hán, 々, chữ Latin, số), nên okurigana tự nằm ngoài. Bộ nạp kiểm: bỏ phần `[...]` phải ra đúng `text`; mọi chữ
+Hán đều có cách đọc; ghép cách đọc phải ra đúng `reading` (bỏ qua dấu câu, khoảng trắng, khác biệt hiragana/katakana).
+Câu chỉ có kana không cần `furigana`.
+
+**Passage (D44):** passage nêu `lesson` của nó (bài không liệt kê passage), nên passage `draft` bị bỏ ở prod mà bài
+`reviewed` vẫn chạy. Passage `reviewed` chỉ được trỏ tới bài và câu `reviewed`. Câu được lặp trong cùng passage
+(hai người cùng nói よろしくお願いします). Chỉ dùng từ và ngữ pháp đã dạy tới bài đó.
 
 Mọi mục đều cần `key`, `status`, `source`. Course cần `language`; `level` để trống với khoá ngoài khung cấp
 (Kana). Unit có thể có `canDo`: danh sách câu tiếng Việt mô tả người học làm được gì sau unit (D34), hiện trên trang

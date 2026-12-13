@@ -136,7 +136,7 @@ words:
     meaningsEn: [teacher]
     partOfSpeech: [noun]
     level: n5
-    note: Không dùng để tự gọi mình. Cũng dùng để gọi bác sĩ, luật sư.
+    note: Không gắn 先生 vào tên mình như kính ngữ (không nói 私は田中先生です); nói nghề của mình thì 「先生です」 vẫn dùng được. Cũng dùng để gọi bác sĩ, luật sư.
   - key: ja.word.betonamujin
     status: reviewed
     source: ai
@@ -178,16 +178,19 @@ sentences:
     source: ai
     text: 私は学生です。
     reading: わたしはがくせいです。
+    furigana: 私[わたし]は学生[がくせい]です。
     translationVi: Tôi là sinh viên.
   - key: ja.sentence.watashi-wa-betonamujin-desu
     status: reviewed
     source: ai
     text: 私はベトナム人です。
     reading: わたしはベトナムじんです。
+    furigana: 私[わたし]はベトナム人[じん]です。
     translationVi: Tôi là người Việt Nam.
   - key: ja.sentence.hajimemashite-yoroshiku
     status: reviewed
     source: ai
     text: はじめまして。よろしくお願いします。
     reading: はじめまして。よろしくおねがいします。
+    furigana: はじめまして。よろしくお願[ねが]いします。
     translationVi: Rất vui được gặp bạn. Rất mong được bạn giúp đỡ.

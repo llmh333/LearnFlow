@@ -33,4 +33,10 @@ public interface LanguageRules {
 
     /** Reading kinds a han character may have in this language, e.g. ON/KUN for Japanese. */
     Set<ReadingKind> characterReadingKinds();
+
+    /**
+     * Problems with a sentence's ruby annotation (furigana for Japanese, D45); empty when it
+     * matches the sentence's text and reading.
+     */
+    List<String> checkFurigana(String furigana, String text, String reading);
 }

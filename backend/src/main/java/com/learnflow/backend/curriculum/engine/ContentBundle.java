@@ -2,21 +2,26 @@ package com.learnflow.backend.curriculum.engine;
 
 import com.learnflow.backend.curriculum.domain.ContentStatus;
 import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.curriculum.domain.PassageKind;
 import com.learnflow.backend.curriculum.engine.ContentDocument.CharacterDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.CourseDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.GrammarDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.ItemDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.KanaDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.LessonDef;
+import com.learnflow.backend.curriculum.engine.ContentDocument.LineDef;
+import com.learnflow.backend.curriculum.engine.ContentDocument.PassageDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.SentenceDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.SourceDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.UnitDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.WordDef;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
@@ -57,6 +62,7 @@ public final class ContentBundle {
     private final List<CharacterDef> characters;
     private final List<GrammarDef> grammar;
     private final List<SentenceDef> sentences;
+    private final List<PassageDef> passages;
 
     private ContentBundle(Parts p) {
         this.sources = List.copyOf(p.sources);
@@ -67,6 +73,7 @@ public final class ContentBundle {
         this.characters = List.copyOf(p.characters);
         this.grammar = List.copyOf(p.grammar);
         this.sentences = List.copyOf(p.sentences);
+        this.passages = List.copyOf(p.passages);
     }
 
     public List<SourceDef> sources() {
@@ -102,6 +109,11 @@ public final class ContentBundle {
         return sentences;
     }
 
+    /** Passages whose lesson and sentences are all kept. */
+    public List<PassageDef> passages() {
+        return passages;
+    }
+
     public static List<LessonDef> lessonsOf(UnitDef unit) {
         return orEmpty(unit.lessons());
     }
@@ -131,6 +143,7 @@ public final class ContentBundle {
         List<CharacterDef> characters = new ArrayList<>();
         List<GrammarDef> grammar = new ArrayList<>();
         List<SentenceDef> sentences = new ArrayList<>();
+        List<PassageDef> passages = new ArrayList<>();
 
         Stream<ItemDef> items() {
             return Stream.of(kana, words, characters, grammar, sentences).flatMap(List::stream);
@@ -161,6 +174,7 @@ public final class ContentBundle {
                 p.characters.addAll(orEmpty(doc.characters()));
                 p.grammar.addAll(orEmpty(doc.grammar()));
                 p.sentences.addAll(orEmpty(doc.sentences()));
+                p.passages.addAll(orEmpty(doc.passages()));
             } catch (RuntimeException e) {
                 errors.add(file.name() + ": cannot parse: " + e.getMessage());
             }
@@ -176,6 +190,7 @@ public final class ContentBundle {
                 LessonDef::key);
         // One key space for all items, so a lesson can list a key without saying its type.
         checkUnique(errors, "item", p.items().toList(), ItemDef::key);
+        checkUnique(errors, "passage", p.passages, PassageDef::key);
 
         p.sources.forEach(s -> checkSource(errors, s));
         p.courses.forEach(c -> checkCourse(errors, c));
@@ -186,6 +201,7 @@ public final class ContentBundle {
         p.characters.forEach(c -> checkCharacter(errors, c));
         p.grammar.forEach(g -> checkGrammar(errors, g));
         p.sentences.forEach(s -> checkSentence(errors, s));
+        p.passages.forEach(x -> checkPassage(errors, x));
         if (!errors.isEmpty()) {
             throw new ContentValidationException(errors);
         }
@@ -209,6 +225,7 @@ public final class ContentBundle {
         p.characters = p.characters.stream().filter(i -> reviewed.test(i.status())).toList();
         p.grammar = p.grammar.stream().filter(i -> reviewed.test(i.status())).toList();
         p.sentences = p.sentences.stream().filter(i -> reviewed.test(i.status())).toList();
+        p.passages = p.passages.stream().filter(x -> reviewed.test(x.status())).toList();
         p.units =
                 p.units.stream()
                         .filter(u -> reviewed.test(u.status()))
@@ -232,6 +249,8 @@ public final class ContentBundle {
         Set<String> courseKeys = keys(p.courses, CourseDef::key);
         Set<String> itemKeys = keys(p.items().toList(), ItemDef::key);
         Set<String> sentenceKeys = keys(p.sentences, SentenceDef::key);
+        Set<String> lessonKeys =
+                keys(p.units.stream().flatMap(u -> lessonsOf(u).stream()).toList(), LessonDef::key);
 
         for (UnitDef unit : p.units) {
             if (!courseKeys.contains(unit.course())) {
@@ -262,9 +281,51 @@ public final class ContentBundle {
                                                         + missing
                                                         + " example sentence "
                                                         + s)));
+
+        Map<String, String> passageOfLesson = new HashMap<>();
+        for (PassageDef passage : p.passages) {
+            String where = "passage " + passage.key();
+            if (!lessonKeys.contains(passage.lesson())) {
+                errors.add(where + ": " + missing + " lesson " + passage.lesson());
+            } else if (passageOfLesson.putIfAbsent(passage.lesson(), passage.key()) != null) {
+                errors.add("lesson " + passage.lesson() + " has more than one passage");
+            }
+            if (!sourceKeys.contains(passage.source())) {
+                errors.add(where + ": unknown source " + passage.source());
+            }
+            orEmpty(passage.lines()).stream()
+                    .map(LineDef::sentence)
+                    .filter(s -> s != null && !sentenceKeys.contains(s))
+                    .distinct()
+                    .forEach(s -> errors.add(where + ": " + missing + " sentence " + s));
+        }
     }
 
     private record Examples(String owner, List<String> sentences) {}
+
+    private static void checkPassage(List<String> errors, PassageDef x) {
+        String where = "passage " + x.key();
+        require(errors, where, "lesson", x.lesson());
+        require(errors, where, "kind", x.kind());
+        require(errors, where, "title", x.title());
+        require(errors, where, "status", x.status());
+        require(errors, where, "source", x.source());
+        List<LineDef> lines = orEmpty(x.lines());
+        if (lines.isEmpty()) {
+            errors.add(where + ": lines must not be empty");
+            return;
+        }
+        if (lines.stream().anyMatch(l -> l.sentence() == null || l.sentence().isBlank())) {
+            errors.add(where + ": every line needs a sentence");
+        }
+        boolean hasSpeaker = lines.stream().anyMatch(l -> l.speaker() != null);
+        if (x.kind() == PassageKind.DIALOGUE
+                && lines.stream().anyMatch(l -> l.speaker() == null || l.speaker().isBlank())) {
+            errors.add(where + ": every dialogue line needs a speaker");
+        } else if (x.kind() == PassageKind.READING && hasSpeaker) {
+            errors.add(where + ": a reading text has no speakers");
+        }
+    }
 
     private static void checkSource(List<String> errors, SourceDef s) {
         String where = "source " + s.key();
@@ -401,6 +462,12 @@ public final class ContentBundle {
         String where = "item " + s.key();
         require(errors, where, "text", s.text());
         require(errors, where, "translationVi", s.translationVi());
+        if (s.furigana() != null && s.text() != null) {
+            rulesOf(s)
+                    .ifPresent(rules ->
+                            rules.checkFurigana(s.furigana(), s.text(), s.reading())
+                                    .forEach(e -> errors.add(where + ": " + e)));
+        }
     }
 
     private static boolean inScript(int cp, KanaScript script) {

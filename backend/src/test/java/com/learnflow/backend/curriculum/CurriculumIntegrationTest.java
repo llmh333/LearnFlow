@@ -22,6 +22,7 @@ class CurriculumIntegrationTest extends AbstractIntegrationTest {
     @Autowired private WordRepository wordRepository;
     @Autowired private KanaRepository kanaRepository;
     @Autowired private LessonRepository lessonRepository;
+    @Autowired private PassageRepository passageRepository;
     @Autowired private ProficiencyLevelRepository levelRepository;
 
     private RestTestClient client() {
@@ -45,14 +46,18 @@ class CurriculumIntegrationTest extends AbstractIntegrationTest {
         long words = wordRepository.count();
         long kana = kanaRepository.count();
         long lessons = lessonRepository.count();
+        long passages = passageRepository.count();
         assertThat(words).isPositive();
         assertThat(kana).isEqualTo(208);
+        // Tests import drafts too, so the passages of N5 units 1–3 are in (D44).
+        assertThat(passages).isEqualTo(6);
 
         importer.importAll();
 
         assertThat(wordRepository.count()).isEqualTo(words);
         assertThat(kanaRepository.count()).isEqualTo(kana);
         assertThat(lessonRepository.count()).isEqualTo(lessons);
+        assertThat(passageRepository.count()).isEqualTo(passages);
     }
 
     @Test

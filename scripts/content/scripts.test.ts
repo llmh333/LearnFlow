@@ -62,3 +62,19 @@ test('yaml output quotes strings and skips empty fields', () => {
       '    reading: "no"\n    meaningsVi: ["không"]\n    level: "n5"\n',
   )
 })
+
+test('sentence furigana comes from the third --vi value', () => {
+  const candidate = { key: 'ja.sentence.t-1', text: '先生はあそこよ。', sourceRef: '1', sourceAuthor: 'a' }
+  const item = toYamlItem('sentence', 'tatoeba', candidate, [
+    'Thầy ở đằng kia.',
+    'せんせいはあそこよ。',
+    '先生[せんせい]はあそこよ。',
+  ])
+  assert.equal(item.reading, 'せんせいはあそこよ。')
+  assert.equal((item as { furigana?: string }).furigana, '先生[せんせい]はあそこよ。')
+  assert.equal(
+    (toYamlItem('sentence', 'tatoeba', candidate, ['Thầy ở đằng kia.']) as { furigana?: string })
+      .furigana,
+    undefined,
+  )
+})

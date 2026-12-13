@@ -3,6 +3,7 @@ package com.learnflow.backend.curriculum.engine;
 import com.learnflow.backend.curriculum.domain.ContentStatus;
 import com.learnflow.backend.curriculum.domain.KanaGroup;
 import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.curriculum.domain.PassageKind;
 import com.learnflow.backend.curriculum.domain.ReadingKind;
 import java.util.List;
 import java.util.Map;
@@ -16,7 +17,8 @@ public record ContentDocument(
         List<WordDef> words,
         List<CharacterDef> characters,
         List<GrammarDef> grammar,
-        List<SentenceDef> sentences) {
+        List<SentenceDef> sentences,
+        List<PassageDef> passages) {
 
     /**
      * Fields every learnable item (kana, word, character, grammar, sentence) has. Its language is
@@ -121,6 +123,8 @@ public record ContentDocument(
             String key,
             String text,
             String reading,
+            /** Per-kanji readings in bracket form, 先生[せんせい]は… (D45); optional. */
+            String furigana,
             String translationVi,
             String translationEn,
             ContentStatus status,
@@ -128,4 +132,20 @@ public record ContentDocument(
             String sourceRef,
             String sourceAuthor)
             implements ItemDef {}
+
+    /**
+     * A lesson's dialogue or reading text (D44). It names its lesson, rather than the lesson
+     * listing it, so a draft passage drops out of a reviewed lesson without breaking it.
+     */
+    public record PassageDef(
+            String key,
+            String lesson,
+            PassageKind kind,
+            String title,
+            ContentStatus status,
+            String source,
+            List<LineDef> lines) {}
+
+    /** One line of a passage: a sentence, and who says it in a dialogue. */
+    public record LineDef(String speaker, String sentence) {}
 }

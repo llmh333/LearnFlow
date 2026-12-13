@@ -304,6 +304,179 @@ class ContentBundleTest {
                 .hasMessageContaining("cannot parse");
     }
 
+    private static String sentence(String key, String status, String furigana) {
+        return """
+          - key: %s
+            status: %s
+            source: ai
+            text: 先生はあそこよ。
+            reading: せんせいはあそこよ。
+            furigana: %s
+            translationVi: Thầy ở đằng kia.
+        """
+                .formatted(key, status, furigana);
+    }
+
+    private static String passage(
+            String key, String lesson, String kind, String status, String... lines) {
+        return """
+          - key: %s
+            lesson: %s
+            kind: %s
+            title: Hội thoại
+            status: %s
+            source: ai
+            lines:
+        %s
+        """
+                .formatted(key, lesson, kind, status, String.join("\n", lines));
+    }
+
+    private static String line(String speaker, String sentence) {
+        return speaker == null
+                ? "      - sentence: " + sentence
+                : "      - { speaker: '" + speaker + "', sentence: " + sentence + " }";
+    }
+
+    private static List<ContentFile> withPassages(String sentenceStatus, String... passages) {
+        return List.of(
+                file(SOURCES),
+                file(COURSE),
+                file(unit("reviewed", "reviewed", "ja.w")),
+                file("words:\n" + word("ja.w", "reviewed")),
+                file(
+                        "sentences:\n"
+                                + sentence("ja.s1", sentenceStatus, "先生[せんせい]はあそこよ。")
+                                + sentence("ja.s2", "reviewed", "先生[せんせい]はあそこよ。")),
+                file("passages:\n" + String.join("", passages)));
+    }
+
+    @Test
+    void passage_namesItsLessonAndKeepsLinesInOrder() {
+        ContentBundle bundle =
+                ContentBundle.load(
+                        withPassages(
+                                "reviewed",
+                                passage(
+                                        "ja.p",
+                                        "l",
+                                        "dialogue",
+                                        "reviewed",
+                                        line("A", "ja.s2"),
+                                        line("B", "ja.s1"))),
+                        false);
+
+        assertThat(bundle.passages())
+                .singleElement()
+                .satisfies(p -> {
+                    assertThat(p.lesson()).isEqualTo("l");
+                    assertThat(p.lines())
+                            .extracting(ContentDocument.LineDef::sentence)
+                            .containsExactly("ja.s2", "ja.s1");
+                });
+        assertThat(bundle.sentences())
+                .extracting(ContentDocument.SentenceDef::furigana)
+                .containsOnly("先生[せんせい]はあそこよ。");
+    }
+
+    @Test
+    void draftPassage_dropsWithoutBreakingItsReviewedLesson() {
+        ContentBundle bundle =
+                ContentBundle.load(
+                        withPassages(
+                                "draft",
+                                passage("ja.p", "l", "reading", "draft", line(null, "ja.s1"))),
+                        false);
+
+        assertThat(bundle.passages()).isEmpty();
+        assertThat(ContentBundle.lessonsOf(bundle.units().getFirst())).hasSize(1);
+    }
+
+    @Test
+    void reviewedPassageWithDraftSentence_isAnErrorWithoutDrafts() {
+        assertThatThrownBy(() ->
+                        ContentBundle.load(
+                                withPassages(
+                                        "draft",
+                                        passage(
+                                                "ja.p",
+                                                "l",
+                                                "reading",
+                                                "reviewed",
+                                                line(null, "ja.s1"))),
+                                false))
+                .isInstanceOf(ContentValidationException.class)
+                .hasMessageContaining("passage ja.p: unknown or draft sentence ja.s1");
+    }
+
+    @Test
+    void passageShapeProblems_areAllReported() {
+        assertThatThrownBy(() ->
+                        ContentBundle.load(
+                                withPassages(
+                                        "reviewed",
+                                        passage(
+                                                "ja.p1",
+                                                "l",
+                                                "dialogue",
+                                                "reviewed",
+                                                line(null, "ja.s1"),
+                                                line("A", "ja.s1")),
+                                        passage(
+                                                "ja.p2",
+                                                "l",
+                                                "reading",
+                                                "reviewed",
+                                                line("A", "ja.s2"))),
+                                true))
+                .isInstanceOf(ContentValidationException.class)
+                .hasMessageContaining("passage ja.p1: every dialogue line needs a speaker")
+                .hasMessageContaining("passage ja.p2: a reading text has no speakers");
+    }
+
+    @Test
+    void passageReferenceProblems_areAllReported() {
+        assertThatThrownBy(() ->
+                        ContentBundle.load(
+                                withPassages(
+                                        "reviewed",
+                                        passage(
+                                                "ja.p1",
+                                                "l",
+                                                "reading",
+                                                "reviewed",
+                                                line(null, "ja.missing")),
+                                        passage(
+                                                "ja.p2",
+                                                "l",
+                                                "reading",
+                                                "reviewed",
+                                                line(null, "ja.s1")),
+                                        passage(
+                                                "ja.p3",
+                                                "nope",
+                                                "reading",
+                                                "reviewed",
+                                                line(null, "ja.s2"))),
+                                true))
+                .isInstanceOf(ContentValidationException.class)
+                .hasMessageContaining("passage ja.p1: unknown sentence ja.missing")
+                .hasMessageContaining("lesson l has more than one passage")
+                .hasMessageContaining("passage ja.p3: unknown lesson nope");
+    }
+
+    @Test
+    void sentenceFurigana_mustMatchTextAndReading() {
+        List<ContentFile> files =
+                List.of(
+                        file(SOURCES),
+                        file("sentences:\n" + sentence("ja.s", "reviewed", "先生[せんせ]はあそこよ。")));
+
+        assertThatThrownBy(() -> ContentBundle.load(files, true))
+                .isInstanceOf(ContentValidationException.class)
+                .hasMessageContaining("item ja.s: furigana readings must spell the reading");
+    }
+
     /** CI guard: the real content must import in prod mode (no drafts) as well as in local mode. */
     @Test
     void shippedContent_isValidWithAndWithoutDrafts() throws IOException {
