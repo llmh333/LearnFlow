@@ -1,0 +1,59 @@
+name: Uptime
+
+# A free monitor with no extra account: when a check fails, GitHub emails the repository owner
+# about the failed scheduled run. Scheduled workflows only run from the default branch (main),
+# and GitHub may start them a few minutes late.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+    # Daily, a few hours after the 19:15 UTC backup on the server.
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime-${{ github.event.schedule || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  SITE: https://flowos.io.vn
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: API health
+        run: |
+          # Retry so one dropped request does not page anyone.
+          body=$(curl -fsS --retry 3 --retry-all-errors --retry-delay 10 --max-time 15 \
+            "$SITE/api/v1/health")
+          echo "$body"
+          echo "$body" | grep -q '"status":"UP"'
+
+      - name: Web app
+        run: |
+          curl -fsS --retry 3 --retry-all-errors --retry-delay 10 --max-time 15 "$SITE/" \
+            | grep -q '<div id="root">'
+
+  backup:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 3 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Latest backup is less than 26 hours old
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            latest=$(find /opt/learnflow/backups -name 'learnflow-*.sql.gz' -mmin -1560 | sort | tail -1)
+            if [ -z "$latest" ]; then
+              echo "No backup in the last 26 hours"
+              tail -n 5 /opt/learnflow/backups/backup.log 2>/dev/null
+              exit 1
+            fi
+            echo "Latest backup: $latest ($(du -h "$latest" | cut -f1))"

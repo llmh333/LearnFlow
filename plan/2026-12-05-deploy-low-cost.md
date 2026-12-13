@@ -48,46 +48,46 @@ trước khi mua**.
 ## 3. Việc phải làm trước khi deploy
 
 ### A. Sửa cấu hình (code, qua PR vào `dev`)
-- [ ] **Bảo mật**: `docker-compose.yml` đang publish `5432` của Postgres ra mọi interface ở **cả prod** — chỉ publish ở
+- [x] **Bảo mật**: `docker-compose.yml` đang publish `5432` của Postgres ra mọi interface ở **cả prod** — chỉ publish ở
       profile `dev` (hoặc bind `127.0.0.1`).
-- [ ] Giới hạn RAM: `mem_limit` cho backend (~450 MB, JVM `MaxRAMPercentage=60`), Postgres (~250 MB), Caddy (~64 MB).
-- [ ] Tinh chỉnh Postgres cho 1 GB: `shared_buffers=64MB`, `max_connections=20`, `work_mem=2MB` (qua `command:`).
-- [ ] Biến môi trường prod mới trong compose: `APP_CONTENT_INCLUDE_DRAFTS` (mặc định `false`), `APP_AI_DAILY_QUOTA`.
-- [ ] Frontend: nhãn Beta khi backend báo đang chạy nội dung nháp (thêm cờ vào `GET /api/v1/health`).
-- [ ] Caddy dùng chứng chỉ origin thay Let's Encrypt: `tls /certs/origin.pem /certs/origin.key`, thư mục `certs/` trên
+- [x] Giới hạn RAM: `mem_limit` cho backend (~450 MB, JVM `MaxRAMPercentage=60`), Postgres (~250 MB), Caddy (~64 MB).
+- [x] Tinh chỉnh Postgres cho 1 GB: `shared_buffers=64MB`, `max_connections=20`, `work_mem=2MB` (qua `command:`).
+- [x] Biến môi trường prod mới trong compose: `APP_CONTENT_INCLUDE_DRAFTS` (mặc định `false`), `APP_AI_DAILY_QUOTA`. _(`APP_AI_DAILY_QUOTA` có; `APP_CONTENT_INCLUDE_DRAFTS` không cần nữa: D40)_
+- [x] Frontend: nhãn Beta khi backend báo đang chạy nội dung nháp (thêm cờ vào `GET /api/v1/health`). _(không cần nữa: D40 ra mắt công khai, không chạy beta)_
+- [x] Caddy dùng chứng chỉ origin thay Let's Encrypt: `tls /certs/origin.pem /certs/origin.key`, thư mục `certs/` trên
       VPS mount read-only vào container frontend; bỏ khối `email {$ACME_EMAIL}`.
-- [ ] Caddy lấy IP thật (D38): `servers { trusted_proxies static <dải IP Cloudflare> }` +
+- [x] Caddy lấy IP thật (D38): `servers { trusted_proxies static <dải IP Cloudflare> }` +
       `client_ip_headers CF-Connecting-IP`, để `X-Forwarded-For` gửi vào backend là IP người dùng (giới hạn đăng nhập
       sai tính theo IP). Danh sách dải IP lấy từ `https://www.cloudflare.com/ips-v4` và `ips-v6`.
-- [ ] Caddy: `Cache-Control: public, max-age=31536000, immutable` cho `/assets/*` (file có hash) để Cloudflare cache;
+- [x] Caddy: `Cache-Control: public, max-age=31536000, immutable` cho `/assets/*` (file có hash) để Cloudflare cache;
       `Cache-Control: no-store` cho `/api/*`; `encode zstd gzip`.
-- [ ] `scripts/backup.sh`: sau `pg_dump`, đẩy bản sao lên object storage bằng `rclone` nếu có cấu hình; giữ 14 ngày ở
+- [x] `scripts/backup.sh`: sau `pg_dump`, đẩy bản sao lên object storage bằng `rclone` nếu có cấu hình; giữ 14 ngày ở
       cả hai nơi.
-- [ ] `.env.example` + `README.md`: liệt kê biến mới, hướng dẫn Brevo, Groq, rclone.
+- [x] `.env.example` + `README.md`: liệt kê biến mới, hướng dẫn Brevo, Groq, rclone.
 
 ### B. Chuẩn bị VPS (làm tay một lần)
 - [ ] Backup DB cũ: `scripts/backup.sh`, tải file về máy cá nhân.
-- [ ] Bật 2 GB swap (`fallocate` + `/etc/fstab`), `vm.swappiness=10`.
-- [ ] Tường lửa: SSH (22) chỉ dùng key; 80/443 **chỉ nhận từ dải IP Cloudflare**. Lưu ý Docker ghi luật iptables riêng
+- [x] Bật 2 GB swap (`fallocate` + `/etc/fstab`), `vm.swappiness=10`.
+- [x] Tường lửa: SSH (22) chỉ dùng key; 80/443 **chỉ nhận từ dải IP Cloudflare**. Lưu ý Docker ghi luật iptables riêng _(chặn ở firewall Lightsail; gọi thẳng IP bị timeout, kiểm 2026-12-13)_
       cho cổng publish và **bỏ qua `ufw`**: chặn bằng chain `DOCKER-USER` (hoặc `ufw-docker`), rồi kiểm tra từ một máy
       ngoài rằng `curl https://<IP VPS>` không trả lời.
-- [ ] Đặt chứng chỉ origin vào `/opt/learnflow/certs/origin.pem` và `origin.key` (quyền 600, chủ root).
-- [ ] Docker log rotation (`/etc/docker/daemon.json`: `max-size=10m`, `max-file=3`) để log không đầy đĩa.
-- [ ] Cập nhật `/opt/learnflow/docker-compose.yml` và `.env` theo mục 4.
+- [x] Đặt chứng chỉ origin vào `/opt/learnflow/certs/origin.pem` và `origin.key` (quyền 600, chủ root).
+- [x] Docker log rotation (`/etc/docker/daemon.json`: `max-size=10m`, `max-file=3`) để log không đầy đĩa.
+- [x] Cập nhật `/opt/learnflow/docker-compose.yml` và `.env` theo mục 4.
 
 ### C. Cloudflare (người làm, trên dashboard)
-- [ ] Bản ghi `A` (và `AAAA` nếu có) của tên miền trỏ về VPS, trạng thái **Proxied**.
-- [ ] SSL/TLS → Overview: **Full (strict)**. Edge Certificates: bật **Always Use HTTPS**, Minimum TLS 1.2.
-- [ ] SSL/TLS → Origin Server: tạo **Origin Certificate** (RSA hoặc ECDSA, hạn 15 năm) cho `<tên miền>` và
+- [x] Bản ghi `A` (và `AAAA` nếu có) của tên miền trỏ về VPS, trạng thái **Proxied**.
+- [x] SSL/TLS → Overview: **Full (strict)**. Edge Certificates: bật **Always Use HTTPS**, Minimum TLS 1.2.
+- [x] SSL/TLS → Origin Server: tạo **Origin Certificate** (RSA hoặc ECDSA, hạn 15 năm) cho `<tên miền>` và
       `*.<tên miền>`; lưu cert + private key (key chỉ hiện một lần).
 - [ ] Caching → Cache Rules: bỏ qua cache cho `/api/*`; `/assets/*` theo header của Caddy.
 - [ ] Không bật Rocket Loader hay tự động sửa JS/HTML (có thể làm hỏng SPA).
 
 ### D. Tài khoản dịch vụ miễn phí (người làm)
-- [ ] Resend (D41, thay Brevo): xác minh domain gửi (DKIM/SPF trên Cloudflare), tạo API key quyền gửi.
-- [ ] Groq: tạo API key.
+- [x] Resend (D41, thay Brevo): xác minh domain gửi (DKIM/SPF trên Cloudflare), tạo API key quyền gửi.
+- [x] Groq: tạo API key.
 - [ ] Object storage free (B2 hoặc R2): tạo bucket + key cho `rclone`.
-- [ ] Uptime monitor: thêm check `https://<domain>/api/v1/health`, báo qua email.
+- [x] Uptime monitor: thêm check `https://<domain>/api/v1/health`, báo qua email. _(workflow `uptime.yml`: GitHub Actions 15 phút/lần, lỗi thì GitHub gửi email; kiểm cả backup mỗi ngày)_
 
 ## 4. `.env` trên VPS
 
@@ -149,20 +149,20 @@ MAIL_FROM=LearnFlow <no-reply@flowos.io.vn>
 ## 8. Checklist
 
 ### A. Cấu hình (PR)
-- [ ] Postgres không publish cổng ở prod
-- [ ] `mem_limit` + tinh chỉnh Postgres
-- [ ] Biến `APP_CONTENT_INCLUDE_DRAFTS`, `APP_AI_DAILY_QUOTA` trong compose; cờ "drafts" trong health + nhãn Beta
-- [ ] Caddy: chứng chỉ origin, `trusted_proxies` Cloudflare + `CF-Connecting-IP`, cache header, zstd
-- [ ] `backup.sh` đẩy bản sao bằng `rclone`
-- [ ] `.env.example`, `README.md`
+- [x] Postgres không publish cổng ở prod
+- [x] `mem_limit` + tinh chỉnh Postgres
+- [x] Biến `APP_CONTENT_INCLUDE_DRAFTS`, `APP_AI_DAILY_QUOTA` trong compose; cờ "drafts" trong health + nhãn Beta _(quota có; cờ drafts và nhãn Beta không cần nữa: D40)_
+- [x] Caddy: chứng chỉ origin, `trusted_proxies` Cloudflare + `CF-Connecting-IP`, cache header, zstd
+- [x] `backup.sh` đẩy bản sao bằng `rclone`
+- [x] `.env.example`, `README.md`
 
 ### B. VPS + dịch vụ (người làm)
 - [ ] Backup DB cũ và tải về
-- [ ] Swap, log rotation; tường lửa chỉ nhận 80/443 từ Cloudflare (gồm `DOCKER-USER`)
+- [x] Swap, log rotation; tường lửa chỉ nhận 80/443 từ Cloudflare (gồm `DOCKER-USER`)
 - [ ] Cloudflare: Proxied, Full (strict), Origin Certificate đặt trên VPS, cache rule `/api/*`
 - [ ] Brevo, Groq, object storage, uptime monitor
-- [ ] `.env` theo mục 4
+- [x] `.env` theo mục 4
 
 ### C. Deploy
 - [ ] Xoá schema cũ, merge `dev` → `main`, kiểm tra theo mục 5
-- [ ] Cron backup + thử khôi phục
+- [x] Cron backup + thử khôi phục _(cron 19:15 UTC; thử khôi phục vào DB tạm 2026-12-13: 27 bảng khớp số dòng)_

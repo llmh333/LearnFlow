@@ -106,7 +106,6 @@ export interface WordExample {
   text: string
   reading: string | null
   translationVi: string
-  sourceAuthor?: string | null
 }
 
 /** Full word detail with examples & source from GET /api/v1/dictionary/words/{id}. */
@@ -210,7 +209,6 @@ export interface SentenceItem {
   text: string
   reading: string | null
   translationVi: string
-  sourceAuthor: string | null
 }
 
 export interface GrammarItem {

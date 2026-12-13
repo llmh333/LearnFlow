@@ -6,7 +6,6 @@ import com.learnflow.backend.curriculum.dto.response.CourseResponse;
 import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
-import com.learnflow.backend.curriculum.dto.response.SourceResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import java.util.Collection;
 import java.util.List;
@@ -20,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 public class CurriculumService {
 
     private final CourseRepository courseRepository;
-    private final ContentSourceRepository sourceRepository;
     private final LessonRepository lessonRepository;
     private final KanaRepository kanaRepository;
     private final WordRepository wordRepository;
@@ -32,7 +30,6 @@ public class CurriculumService {
 
     public CurriculumService(
             CourseRepository courseRepository,
-            ContentSourceRepository sourceRepository,
             LessonRepository lessonRepository,
             KanaRepository kanaRepository,
             WordRepository wordRepository,
@@ -42,7 +39,6 @@ public class CurriculumService {
         this.hanCharacterRepository = hanCharacterRepository;
         this.includeDrafts = contentProperties.includeDrafts();
         this.courseRepository = courseRepository;
-        this.sourceRepository = sourceRepository;
         this.lessonRepository = lessonRepository;
         this.kanaRepository = kanaRepository;
     }
@@ -53,12 +49,6 @@ public class CurriculumService {
     public List<CourseResponse> listCourses() {
         return courseRepository.findAllByOrderByPositionAsc().stream()
                 .map(CourseResponse::from)
-                .toList();
-    }
-
-    public List<SourceResponse> listSources() {
-        return sourceRepository.findAllByOrderByNameAsc().stream()
-                .map(SourceResponse::from)
                 .toList();
     }
 

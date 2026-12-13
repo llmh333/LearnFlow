@@ -1,13 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Alert, Button, Card, Divider, Flex, Form, Input } from 'antd'
-import {
-  FireFilled,
-  LockOutlined,
-  LoginOutlined,
-  MailOutlined,
-  PlayCircleOutlined,
-} from '@ant-design/icons'
+import { LockOutlined, LoginOutlined, MailOutlined, PlayCircleOutlined } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
 import { ChinaFlagBadge, EnglishFlagBadge, Flowy, JapanFlagBadge } from '@/assets'
 import { useAuth } from '@/hooks/useAuth'
@@ -86,10 +80,6 @@ export function LoginPage() {
             >
               <Flowy size={46} />
             </Flex>
-            <span className="absolute -bottom-1 -right-2 inline-flex items-center gap-1 rounded-full bg-[#FFC800] px-2 py-0.5 text-[10px] font-black uppercase text-amber-950 border border-[#E5A500]">
-              <FireFilled className="text-amber-700 text-xs" />
-              <span>7 Streak</span>
-            </span>
           </Flex>
 
           <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 dark:bg-[#202F36] px-3.5 py-1 mb-2">
@@ -107,7 +97,8 @@ export function LoginPage() {
             Welcome back!
           </h1>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-            Keep your streak alive and practice English, Chinese &amp; Japanese today.
+            Pick up where you left off. Japanese is open now, from Kana to JLPT N5; English and
+            Chinese are coming soon.
           </p>
         </Flex>
 

@@ -50,9 +50,7 @@ public class SecurityConfig {
                                                 + ApiPaths.V1.Auth.PASSWORD_RESET_VERIFY,
                                         ApiPaths.V1.Auth.BASE
                                                 + ApiPaths.V1.Auth.PASSWORD_RESET_CONFIRM,
-                                        ApiPaths.V1.Health.BASE,
-                                        ApiPaths.V1.Curriculum.BASE
-                                                + ApiPaths.V1.Curriculum.SOURCES)
+                                        ApiPaths.V1.Health.BASE)
                                 .permitAll()
                                 .anyRequest()
                                 .authenticated())

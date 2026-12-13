@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# LearnFlow frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + TypeScript + Vite single-page app. Setup, architecture and environment variables are
+documented in the [root README](../README.md); coding rules are in
+[`.claude/rules/frontend.md`](../.claude/rules/frontend.md).
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server on <http://localhost:5173>, proxies `/api` to `http://localhost:8080` |
+| `VITE_USE_MOCK=true npm run dev` | Dev server on in-memory mock data, no backend needed |
+| `npm run build` | Type-check (`tsc -b`) and build to `dist/` |
+| `npm run test` | Vitest + React Testing Library |
+| `npm run lint` | oxlint |
+| `npm run format` / `format:check` | Prettier write / check |
 
-## React Compiler
+Before a pull request, run `npm run format:check && npm run lint && npm run build && npm run test`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Where things go
 
-## Expanding the Oxlint configuration
+| Path | Contents |
+|---|---|
+| `src/api/` | Plain fetch functions per domain; `client.ts` adds the Bearer token, refreshes on 401 and throws `ApiError` from `ProblemDetail` |
+| `src/hooks/` | TanStack Query hooks; each domain exports its query keys (`<domain>Keys`) |
+| `src/pages/` | One component per route (`router.tsx`) |
+| `src/components/` | Shared UI (`ui/`, `common/`) and per-domain components |
+| `src/stores/` | Zustand: auth token (memory only, never persisted) and UI state |
+| `src/types/domain.ts` | Hand-written mirrors of backend DTOs |
+| `src/mock/` | Mock Mode data and request handlers (development builds only) |
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Production image
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`Dockerfile` builds the app and serves `dist/` with Caddy (`Caddyfile`), which also terminates TLS
+with the Cloudflare origin certificate and reverse-proxies `/api/*` to the backend.

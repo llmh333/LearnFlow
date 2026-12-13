@@ -89,6 +89,15 @@ export function getMockConversation(id: number): ConversationDetail | undefined 
   return inMemoryConversations.find((c) => c.conversationId === id)
 }
 
+export function deleteMockConversation(id: number) {
+  inMemoryConversations = inMemoryConversations.filter((c) => c.conversationId !== id)
+  try {
+    localStorage.setItem(MOCK_CONVOS_KEY, JSON.stringify(inMemoryConversations))
+  } catch {
+    // ignore
+  }
+}
+
 export function createMockConversation(
   languageCode: string,
   scenario: string | null,

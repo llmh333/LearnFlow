@@ -59,7 +59,6 @@ const MOCK_WORD_DETAIL = {
       text: '私は大学の学生です。',
       reading: 'わたしはだいがくのがくせいです。',
       translationVi: 'Tôi là sinh viên đại học.',
-      sourceAuthor: 'LearnFlow Core',
     },
   ],
 }
