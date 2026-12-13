@@ -17,7 +17,6 @@ import { OnboardingPage } from '@/pages/OnboardingPage'
 import { PlacementTestPage } from '@/pages/PlacementTestPage'
 import { RegisterPage } from '@/pages/RegisterPage'
 import { ReviewPage } from '@/pages/ReviewPage'
-import { SourcesPage } from '@/pages/SourcesPage'
 import { TodayPage } from '@/pages/TodayPage'
 import { UnitTestPage } from '@/pages/UnitTestPage'
 import { VocabularyPage } from '@/pages/VocabularyPage'
@@ -26,7 +25,6 @@ export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegisterPage /> },
   { path: '/forgot-password', element: <ForgotPasswordPage /> },
-  { path: '/sources', element: <SourcesPage /> },
   {
     path: '/onboarding',
     element: (

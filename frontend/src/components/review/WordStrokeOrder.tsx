@@ -21,9 +21,6 @@ export function WordStrokeOrder({ word, languageCode }: { word: string; language
           />
         ))}
       </Flex>
-      <p className="text-[10px] text-slate-400 dark:text-slate-500">
-        Stroke data © AnimCJK, Arphic Public License
-      </p>
     </Flex>
   )
 }

@@ -31,7 +31,6 @@ const NAV_ITEMS = [
   { to: '/vocabulary', label: 'Từ vựng & Tra cứu', emoji: '📖', badge: 'JLPT' },
   { to: '/ai-tutor', label: 'AI Tutor', emoji: '💬', badge: 'Live' },
   { to: '/me', label: 'Me & Progress', emoji: '🏆' },
-  { to: '/sources', label: 'Curriculum & Sources', emoji: '📚' },
 ]
 
 const WEEKDAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']

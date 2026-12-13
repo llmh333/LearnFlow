@@ -25,16 +25,6 @@ export interface Language {
   code: string
   name: string
 }
-/** A data source and its licence, shown on the public /sources page. */
-export interface ContentSource {
-  key: string
-  name: string
-  url?: string
-  license: string
-  licenseUrl?: string
-  attribution?: string
-}
-
 export type LearningGoal = 'JLPT' | 'CONVERSATION' | 'TRAVEL'
 
 /** Mirrors backend account.dto.ProfileResponse. */
@@ -130,7 +120,6 @@ export interface WordDetail {
   level: string | null
   note: string | null
   examples: WordExample[]
-  source: ContentSource
 }
 
 /** Level count from GET /api/v1/dictionary/levels?lang=... */
@@ -214,7 +203,7 @@ export interface HanCharacterItem {
   level: string | null
 }
 
-/** An example sentence; show `sourceAuthor` when present (Tatoeba, CC BY). */
+/** An example sentence. */
 export interface SentenceItem {
   id: number
   key: string

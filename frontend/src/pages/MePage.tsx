@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { Alert, Avatar, Flex, Spin } from 'antd'
 import {
   BookOutlined,
-  FileProtectOutlined,
   KeyOutlined,
   LogoutOutlined,
   MessageOutlined,
@@ -21,7 +20,6 @@ const LINKS = [
   { to: '/kana', label: 'Kana chart', icon: TableOutlined },
   { to: '/vocabulary', label: 'Dictionary', icon: BookOutlined },
   { to: '/ai-tutor', label: 'AI tutor', icon: MessageOutlined },
-  { to: '/sources', label: 'Data sources & licences', icon: FileProtectOutlined },
   { to: '/change-password', label: 'Change password', icon: KeyOutlined },
 ]
 

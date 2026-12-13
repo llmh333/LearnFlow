@@ -5,7 +5,6 @@ import {
   isMockMode,
   setMockMode,
   getMockProfile,
-  MOCK_CONTENT_SOURCES,
   MOCK_LANGUAGES,
 } from './index'
 import type { ConversationSummaryResult } from '@/api/ai'
@@ -78,12 +77,9 @@ describe('Mock System', () => {
     expect(getMockProfile().dailyMinutes).toBe(20)
   })
 
-  it('handles languages and curriculum sources', async () => {
+  it('handles languages and curriculum courses', async () => {
     const langs = await handleMockRequest('/languages')
     expect(langs).toEqual(MOCK_LANGUAGES)
-
-    const sources = await handleMockRequest('/curriculum/sources')
-    expect(sources).toEqual(MOCK_CONTENT_SOURCES)
 
     const courses = await handleMockRequest<unknown[]>('/curriculum/courses')
     expect(Array.isArray(courses)).toBe(true)

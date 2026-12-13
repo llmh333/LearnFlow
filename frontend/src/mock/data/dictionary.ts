@@ -1,14 +1,5 @@
 import type { LevelCount, WordDetail, WordSummary } from '@/types/domain'
 
-export const MOCK_CONTENT_SOURCE = {
-  key: 'jmdict',
-  name: 'JMdict (EDRDG)',
-  url: 'https://www.edrdg.org/jmdict/j_jmdict.html',
-  license: 'CC BY-SA 4.0',
-  licenseUrl: 'https://www.edrdg.org/edrdg/licence.html',
-  attribution: 'Electronic Dictionary Research and Development Group',
-}
-
 export const MOCK_WORDS: WordDetail[] = [
   {
     id: 1,
@@ -33,7 +24,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'Tatoeba Project',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 2,
@@ -52,7 +42,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'LearnFlow Core',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 3,
@@ -77,7 +66,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'Tatoeba Project',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 4,
@@ -96,7 +84,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'LearnFlow Core',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 5,
@@ -115,7 +102,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'LearnFlow Core',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 6,
@@ -134,7 +120,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'LearnFlow Core',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 7,
@@ -153,7 +138,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'LearnFlow Core',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 8,
@@ -172,7 +156,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'LearnFlow Core',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 9,
@@ -191,7 +174,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'LearnFlow Core',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 10,
@@ -210,7 +192,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'LearnFlow Core',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
   {
     id: 11,
@@ -229,7 +210,6 @@ export const MOCK_WORDS: WordDetail[] = [
         sourceAuthor: 'LearnFlow Core',
       },
     ],
-    source: MOCK_CONTENT_SOURCE,
   },
 ]
 
