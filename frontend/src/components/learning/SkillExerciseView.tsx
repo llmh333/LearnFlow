@@ -67,6 +67,46 @@ export function SkillExerciseView({
           onDone={scored}
         />
       )
+    case 'kanaListen':
+      return (
+        <ChoiceQuestion
+          prompt={<PlayPrompt text={exercise.kana.character} />}
+          instruction="Pick the kana you heard"
+          options={exercise.options}
+          answer={exercise.answer}
+          largeOptions
+          onAnswer={scored}
+        />
+      )
+    case 'kanaRead':
+      return (
+        <ChoiceQuestion
+          prompt={
+            <span lang="ja" className="text-7xl font-bold text-slate-800 dark:text-slate-100">
+              {exercise.kana.character}
+            </span>
+          }
+          instruction="Pick how it is read"
+          options={exercise.options}
+          answer={exercise.answer}
+          onAnswer={scored}
+        />
+      )
+    case 'kanaWrite':
+      return (
+        <TypingAnswer
+          prompt={
+            <span className="text-4xl font-extrabold text-slate-800 dark:text-slate-100">
+              {exercise.kana.romaji}
+            </span>
+          }
+          instruction={
+            exercise.kana.script === 'KATAKANA' ? 'Type it in katakana' : 'Type it in hiragana'
+          }
+          answer={exercise.kana.character}
+          onAnswer={scored}
+        />
+      )
     case 'typeReading':
       return (
         <TypingAnswer

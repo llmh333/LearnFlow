@@ -1,7 +1,7 @@
 import { sentencePieces } from './furigana'
 import { normalizeJapanese } from './japaneseText'
 import { OPTION_COUNT, shuffle } from './kanaQuiz'
-import type { LessonDetail, Passage, SentenceItem, Skill } from '@/types/domain'
+import type { Kana, LessonDetail, Passage, SentenceItem, Skill } from '@/types/domain'
 
 /**
  * Four-skill exercises built from a lesson's own content (D48), the same every time for the same
@@ -34,6 +34,12 @@ export type Exercise =
   | { kind: 'build'; skill: 'WRITING'; sentence: SentenceItem; pieces: string[]; answer: string[] }
   /** See the sentence without furigana and its meaning, type its reading. */
   | { kind: 'typeReading'; skill: 'WRITING'; sentence: SentenceItem }
+  /** Hear a kana, pick it among others (D56). */
+  | { kind: 'kanaListen'; skill: 'LISTENING'; kana: Kana; options: string[]; answer: string }
+  /** See a kana, pick its romaji (D56). */
+  | { kind: 'kanaRead'; skill: 'READING'; kana: Kana; options: string[]; answer: string }
+  /** See the romaji, type the kana (D56). */
+  | { kind: 'kanaWrite'; skill: 'WRITING'; kana: Kana }
 
 export interface SkillPart {
   skill: Skill
@@ -46,6 +52,14 @@ export const SKILL_LABELS: Record<Skill, string> = {
   READING: 'Reading',
   SPEAKING: 'Speaking',
   WRITING: 'Writing',
+}
+
+/** A picture for each skill on the practice page. */
+export const SKILL_EMOJI: Record<Skill, string> = {
+  SPEAKING: '🗣️',
+  LISTENING: '🎧',
+  READING: '📖',
+  WRITING: '✍️',
 }
 
 /** Order of the parts after the quiz: input before output. */
@@ -233,3 +247,56 @@ export function buildPracticeExercises(skill: Skill, sentences: SentenceItem[]):
 export function isScored(e: Exercise): boolean {
   return e.kind !== 'passage'
 }
+
+/** What an exercise is about, for its attempt and the results list; null for the passage. */
+export function exerciseTarget(
+  e: Exercise,
+): { sentenceId?: number; kanaId?: number; text: string } | null {
+  if (e.kind === 'passage') return null
+  if ('kana' in e) return { kanaId: e.kana.id, text: e.kana.character }
+  return { sentenceId: e.sentence.id, text: e.sentence.text }
+}
+
+/** Up to {@link OPTION_COUNT} distinct values, the answer among them, shuffled; null with no other. */
+function kanaOptions(answer: string, others: string[], random: () => number): string[] | null {
+  const rest = [...new Set(others.filter((o) => o !== answer))]
+  if (rest.length === 0) return null
+  return shuffle([answer, ...shuffle(rest, random).slice(0, OPTION_COUNT - 1)], random)
+}
+
+/**
+ * Kana practice (D56), one exercise per kana: listening picks the kana heard, reading picks its
+ * romaji, writing types it. Speaking has none: recognising single kana is not reliable.
+ */
+export function buildKanaExercises(skill: Skill, kana: Kana[]): Exercise[] {
+  const random = seededRandom(`kana:${skill}:${kana.map((k) => k.id).join(',')}`)
+  return present(
+    kana.map((k): Exercise | null => {
+      switch (skill) {
+        case 'LISTENING': {
+          const options = kanaOptions(
+            k.character,
+            kana.map((o) => o.character),
+            random,
+          )
+          return options && { kind: 'kanaListen', skill, kana: k, options, answer: k.character }
+        }
+        case 'READING': {
+          const options = kanaOptions(
+            k.romaji,
+            kana.map((o) => o.romaji),
+            random,
+          )
+          return options && { kind: 'kanaRead', skill, kana: k, options, answer: k.romaji }
+        }
+        case 'WRITING':
+          return { kind: 'kanaWrite', skill, kana: k }
+        case 'SPEAKING':
+          return null
+      }
+    }),
+  )
+}
+
+/** A score counts as weak below this (D59): the session offers to practise those again. */
+export const WEAK_BELOW = 80

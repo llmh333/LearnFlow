@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import {
+  buildKanaExercises,
   buildPracticeExercises,
+  exerciseTarget,
   buildSkillParts,
   lessonSentences,
   seededRandom,
 } from './skillExercises'
-import type { LessonDetail, SentenceItem } from '@/types/domain'
+import type { Kana, LessonDetail, SentenceItem } from '@/types/domain'
 
 function sentence(id: number, text: string, reading: string, translationVi: string): SentenceItem {
   return { id, key: `s${id}`, text, reading, furigana: null, translationVi }
@@ -115,5 +117,67 @@ describe('buildPracticeExercises', () => {
     expect(
       buildPracticeExercises('LISTENING', sentences).every((e) => e.skill === 'LISTENING'),
     ).toBe(true)
+  })
+})
+
+function kana(id: number, character: string, romaji: string): Kana {
+  return {
+    id,
+    key: `k${id}`,
+    character,
+    romaji,
+    script: 'HIRAGANA',
+    group: 'BASIC',
+    row: 'a',
+    position: id,
+  }
+}
+
+const KANA = [kana(1, 'あ', 'a'), kana(2, 'い', 'i'), kana(3, 'う', 'u')]
+
+describe('buildKanaExercises', () => {
+  it('picks the kana heard among the others for listening (D56)', () => {
+    const exercises = buildKanaExercises('LISTENING', KANA)
+    expect(exercises).toHaveLength(3)
+    for (const e of exercises) {
+      if (e.kind !== 'kanaListen') throw new Error(e.kind)
+      expect(e.options).toContain(e.kana.character)
+      expect(e.answer).toBe(e.kana.character)
+      expect(new Set(e.options).size).toBe(e.options.length)
+    }
+  })
+
+  it('picks the romaji for reading and types the kana for writing', () => {
+    const reading = buildKanaExercises('READING', KANA)
+    expect(reading.every((e) => e.kind === 'kanaRead' && e.options.includes(e.kana.romaji))).toBe(
+      true,
+    )
+    expect(buildKanaExercises('WRITING', KANA).map((e) => e.kind)).toEqual([
+      'kanaWrite',
+      'kanaWrite',
+      'kanaWrite',
+    ])
+  })
+
+  it('has no speaking, and no choice with a single kana', () => {
+    expect(buildKanaExercises('SPEAKING', KANA)).toEqual([])
+    expect(buildKanaExercises('READING', [KANA[0]])).toEqual([])
+  })
+
+  it('is the same for the same kana', () => {
+    expect(buildKanaExercises('LISTENING', KANA)).toEqual(buildKanaExercises('LISTENING', KANA))
+  })
+})
+
+describe('exerciseTarget', () => {
+  it('names the kana or the sentence an exercise is about', () => {
+    expect(exerciseTarget(buildKanaExercises('WRITING', KANA)[0])).toEqual({
+      kanaId: 1,
+      text: 'あ',
+    })
+    expect(exerciseTarget({ kind: 'shadowing', skill: 'SPEAKING', sentence: S1 })).toEqual({
+      sentenceId: 1,
+      text: '私は学生です。',
+    })
   })
 })

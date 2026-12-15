@@ -30,3 +30,33 @@ export function speak(
   if (handlers?.onEnd) utterance.onend = handlers.onEnd
   window.speechSynthesis.speak(utterance)
 }
+
+/**
+ * Speaks several texts one after another (a whole dialogue, D57); `onEnd` runs after the last.
+ * Returns a function that stops it.
+ */
+export function speakAll(
+  texts: string[],
+  languageCode: string,
+  handlers?: { onLine?: (index: number) => void; onEnd?: () => void },
+): () => void {
+  let stopped = false
+  if (!isSpeechSupported()) {
+    handlers?.onEnd?.()
+    return () => {}
+  }
+  const next = (i: number) => {
+    if (stopped) return
+    if (i >= texts.length) {
+      handlers?.onEnd?.()
+      return
+    }
+    handlers?.onLine?.(i)
+    speak(texts[i], languageCode, { onEnd: () => next(i + 1) })
+  }
+  next(0)
+  return () => {
+    stopped = true
+    if (isSpeechSupported()) window.speechSynthesis.cancel()
+  }
+}

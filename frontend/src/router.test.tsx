@@ -10,6 +10,8 @@ vi.mock('@/components/common/ProtectedRoute', () => ({
 vi.mock('@/components/common/AppLayout', () => ({ AppLayout: () => <Outlet /> }))
 vi.mock('@/pages/CoursesPage', () => ({ CoursesPage: () => <p>courses page</p> }))
 vi.mock('@/pages/TodayPage', () => ({ TodayPage: () => <p>today page</p> }))
+vi.mock('@/pages/PracticeHubPage', () => ({ PracticeHubPage: () => <p>practice page</p> }))
+vi.mock('@/pages/RoleplayListPage', () => ({ RoleplayListPage: () => <p>roleplay list</p> }))
 vi.mock('@/pages/KanaPage', () => ({
   KanaPage: () => {
     throw new Error('boom')
@@ -26,9 +28,14 @@ describe('router', () => {
     expect(await screen.findByText('courses page')).toBeInTheDocument()
   })
 
-  it('sends a practice path without a skill to today', async () => {
-    renderAt('/practice')
-    expect(await screen.findByText('today page')).toBeInTheDocument()
+  it('opens the practice page without a skill, and role-play before a skill (D53)', async () => {
+    renderAt('/practice/')
+    expect(await screen.findByText('practice page')).toBeInTheDocument()
+  })
+
+  it('matches role-play before a skill', async () => {
+    renderAt('/practice/roleplay')
+    expect(await screen.findByText('roleplay list')).toBeInTheDocument()
   })
 
   it('shows a not-found page for an unknown address', async () => {

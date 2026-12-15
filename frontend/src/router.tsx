@@ -18,8 +18,11 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
 import { PlacementTestPage } from '@/pages/PlacementTestPage'
 import { RegisterPage } from '@/pages/RegisterPage'
+import { PracticeHubPage } from '@/pages/PracticeHubPage'
 import { PracticePage } from '@/pages/PracticePage'
 import { ReviewPage } from '@/pages/ReviewPage'
+import { RoleplayListPage } from '@/pages/RoleplayListPage'
+import { RoleplayPage } from '@/pages/RoleplayPage'
 import { TodayPage } from '@/pages/TodayPage'
 import { UnitTestPage } from '@/pages/UnitTestPage'
 import { VocabularyPage } from '@/pages/VocabularyPage'
@@ -67,8 +70,10 @@ export const routes: RouteObject[] = [
         path: 'kana/units/:unitKey/test',
         element: <ParamRedirect to={(p) => unitTestPath(KANA_COURSE_KEY, p.unitKey ?? '')} />,
       },
+      { path: 'practice', element: <PracticeHubPage /> },
+      { path: 'practice/roleplay', element: <RoleplayListPage /> },
+      { path: 'practice/roleplay/:passageKey', element: <RoleplayPage /> },
       { path: 'practice/:skill', element: <PracticePage /> },
-      { path: 'practice', element: <Navigate to="/today" replace /> },
       { path: 'review', element: <ReviewPage /> },
       { path: 'vocabulary', element: <VocabularyPage /> },
       { path: 'change-password', element: <ChangePasswordPage /> },
