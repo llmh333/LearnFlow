@@ -9,10 +9,13 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.learnflow.backend.account.AccountService;
+import com.learnflow.backend.common.web.PageResponse;
 import com.learnflow.backend.curriculum.CurriculumService;
+import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.mistake.MistakeService.Scored;
 import com.learnflow.backend.mistake.domain.Mistake;
+import com.learnflow.backend.mistake.dto.response.MistakeResponse;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -25,6 +28,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.springframework.data.domain.PageImpl;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
@@ -133,5 +137,24 @@ class MistakeServiceTest {
 
         verify(repository, never()).findOpenAbout(any(), anyCollection(), anyCollection());
         verify(repository, never()).saveAll(any());
+    }
+
+    @Test
+    void list_describesMistakesWithOnlyOneKindOfTarget() {
+        Mistake aboutSentence = Mistake.exercise(1L, Skill.LISTENING, 7L, null, NOW, TODAY);
+        when(repository.findByUserIdAndResolvedAtIsNullOrderByLastWrongAtDescIdDesc(eq(1L), any()))
+                .thenReturn(new PageImpl<>(List.of(aboutSentence)));
+        when(curriculumService.getSentences(anyCollection()))
+                .thenReturn(List.of(new SentenceItemResponse(7L, "s7", "文", "ぶん", null, "Câu")));
+
+        PageResponse<MistakeResponse> page = service().list(1L, false, 0, 20);
+
+        assertThat(page.content())
+                .singleElement()
+                .satisfies(m -> {
+                    assertThat(m.sentence().id()).isEqualTo(7L);
+                    assertThat(m.kana()).isNull();
+                    assertThat(m.grammar()).isNull();
+                });
     }
 }

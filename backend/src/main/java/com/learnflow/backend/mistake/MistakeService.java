@@ -236,10 +236,12 @@ public class MistakeService {
             Function<T, Long> idOf) {
         Set<Long> ids =
                 mistakes.stream().map(id).filter(Objects::nonNull).collect(Collectors.toSet());
-        if (ids.isEmpty()) {
-            return Map.of();
+        // A HashMap: get(null) for a mistake without this kind of target must return null.
+        Map<Long, T> byId = new HashMap<>();
+        if (!ids.isEmpty()) {
+            fetch.apply(ids).forEach(item -> byId.put(idOf.apply(item), item));
         }
-        return fetch.apply(ids).stream().collect(Collectors.toMap(idOf, Function.identity()));
+        return byId;
     }
 
     private static String key(Skill skill, Long sentenceId, Long kanaId) {
