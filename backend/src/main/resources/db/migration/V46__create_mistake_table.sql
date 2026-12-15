@@ -14,7 +14,7 @@ CREATE TABLE mistake
     corrected        TEXT,
     explanation      TEXT,
     times_wrong      INT         NOT NULL CHECK (times_wrong >= 1),
-    fixes            SMALLINT    NOT NULL CHECK (fixes BETWEEN 0 AND 2),
+    fixes            INT         NOT NULL CHECK (fixes BETWEEN 0 AND 2),
     first_wrong_at   TIMESTAMPTZ NOT NULL,
     last_wrong_at    TIMESTAMPTZ NOT NULL,
     due_on           DATE,
