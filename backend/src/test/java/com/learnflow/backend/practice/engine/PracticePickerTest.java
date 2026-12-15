@@ -30,8 +30,8 @@ class PracticePickerTest {
 
     @Test
     void duplicatesCountOnce_andFewerCandidatesThanTheSessionIsFine() {
-        assertThat(PracticePicker.pick(List.of(7L, 7L, 8L), Map.of(), PracticePicker.SESSION_SIZE))
+        assertThat(PracticePicker.pick(List.of(7L, 7L, 8L), Map.of(), PracticePicker.DEFAULT_SIZE))
                 .containsExactly(7L, 8L);
-        assertThat(PracticePicker.pick(List.of(), Map.of(), PracticePicker.SESSION_SIZE)).isEmpty();
+        assertThat(PracticePicker.pick(List.of(), Map.of(), PracticePicker.DEFAULT_SIZE)).isEmpty();
     }
 }

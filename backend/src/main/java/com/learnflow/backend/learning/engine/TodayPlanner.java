@@ -13,9 +13,9 @@ import java.util.List;
  *   <li>Lessons: one a day, two when the goal is {@value #TWO_LESSONS_FROM_MINUTES}+ minutes and
  *       nothing is due; lessons finished today are listed as done. No new lesson once the daily
  *       new-item limit is reached.
- *   <li>Practice (D52): from a {@value #PRACTICE_FROM_MINUTES}-minute goal, once a leveled lesson
- *       is done, a short session of the weakest skill; after it is done today the step shows the
- *       skill that was practised, ticked.
+ *   <li>Practice (D52, D53): from a {@value #PRACTICE_FROM_MINUTES}-minute goal, once a done lesson
+ *       (Kana included) has something to practise, a short session of the weakest open skill; after
+ *       it is done today the step shows the skill that was practised, ticked.
  * </ol>
  */
 public final class TodayPlanner {

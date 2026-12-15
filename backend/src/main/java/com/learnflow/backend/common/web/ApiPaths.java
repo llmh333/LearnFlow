@@ -102,6 +102,8 @@ public final class ApiPaths {
         public static final class Practice {
             public static final String BASE = V1.ROOT + "/practice";
             public static final String SKILL = "/{skill}";
+            public static final String DIALOGUES = "/dialogues";
+            public static final String SESSIONS = "/sessions";
 
             private Practice() {}
         }

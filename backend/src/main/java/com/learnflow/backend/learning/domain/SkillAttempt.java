@@ -14,7 +14,10 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/** One skill exercise (D49); {@code score} is null when it was skipped. Append-only. */
+/**
+ * One skill exercise (D49); {@code score} is null when it was skipped. It is about a sentence, a
+ * kana (D56) or neither, never both. Append-only.
+ */
 @Entity
 @Table(name = "skill_attempt")
 @Getter
@@ -44,6 +47,9 @@ public class SkillAttempt {
     @Column(name = "sentence_id")
     private Long sentenceId;
 
+    @Column(name = "kana_id")
+    private Long kanaId;
+
     @Column(name = "score")
     private Short score;
 
@@ -57,6 +63,7 @@ public class SkillAttempt {
             Skill skill,
             Long lessonId,
             Long sentenceId,
+            Long kanaId,
             Integer score) {
         this.userId = userId;
         this.occurredAt = occurredAt;
@@ -64,6 +71,7 @@ public class SkillAttempt {
         this.skill = skill;
         this.lessonId = lessonId;
         this.sentenceId = sentenceId;
+        this.kanaId = kanaId;
         this.score = score == null ? null : score.shortValue();
         this.skipped = score == null;
     }
