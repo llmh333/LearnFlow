@@ -2,6 +2,7 @@ package com.learnflow.backend.curriculum.engine;
 
 import com.learnflow.backend.curriculum.domain.ReadingKind;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public final class JapaneseRules implements LanguageRules {
@@ -48,5 +49,38 @@ public final class JapaneseRules implements LanguageRules {
 
     static boolean isKana(int cp) {
         return isHiragana(cp) || isKatakana(cp);
+    }
+
+    /**
+     * N5 particles, demonstratives (こそあど) and the copula endings taught so far; a class too small
+     * for four options is filled from the earlier classes (particles first).
+     */
+    @Override
+    public List<List<String>> grammarClozeClasses() {
+        return List.of(
+                List.of("は", "が", "を", "に", "で", "へ", "と", "も", "の", "か"),
+                List.of("これ", "それ", "あれ", "どれ", "この", "その", "あの", "どの", "ここ", "そこ", "あそこ", "どこ"),
+                List.of("です", "ですか"));
+    }
+
+    /**
+     * Pairs that are both grammatical in the example sentences and that a learner at N5 cannot tell
+     * apart from the translation (content review of D63): は/が, の/と, これ/ここ ("đây"), それ/そこ, あれ/あそこ,
+     * and か after です (ですか).
+     */
+    @Override
+    public Map<String, Set<String>> grammarClozeExclusions() {
+        return Map.ofEntries(
+                Map.entry("は", Set.of("が")),
+                Map.entry("が", Set.of("は")),
+                Map.entry("の", Set.of("と")),
+                Map.entry("これ", Set.of("ここ")),
+                Map.entry("ここ", Set.of("これ")),
+                Map.entry("それ", Set.of("そこ")),
+                Map.entry("そこ", Set.of("それ")),
+                Map.entry("あれ", Set.of("あそこ")),
+                Map.entry("あそこ", Set.of("あれ")),
+                Map.entry("です", Set.of("か")),
+                Map.entry("ですか", Set.of("か")));
     }
 }

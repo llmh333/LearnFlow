@@ -39,4 +39,17 @@ public interface LanguageRules {
      * matches the sentence's text and reading.
      */
     List<String> checkFurigana(String furigana, String text, String reading);
+
+    /**
+     * Word classes a grammar cloze draws its wrong options from (D63): a hidden part is offered
+     * only words of its own class (a particle against particles), so no option is ruled out by its
+     * kind alone.
+     */
+    List<List<String>> grammarClozeClasses();
+
+    /**
+     * Options never offered against an answer because they are often right too and the translation
+     * cannot tell them apart (Japanese: が for は).
+     */
+    Map<String, Set<String>> grammarClozeExclusions();
 }

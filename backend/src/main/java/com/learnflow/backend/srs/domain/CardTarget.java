@@ -4,5 +4,6 @@ package com.learnflow.backend.srs.domain;
 public enum CardTarget {
     KANA,
     WORD,
-    HAN_CHARACTER
+    HAN_CHARACTER,
+    GRAMMAR_POINT
 }

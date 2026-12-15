@@ -362,7 +362,7 @@ public class LearningService {
                 .orElseGet(() -> new LessonProgress(userId, lessonId, now));
     }
 
-    /** Kana, words and kanji become cards (D24); grammar and sentences do not before R6. */
+    /** Kana, words, kanji (D24) and grammar points (D63) become cards; sentences do not. */
     private int createCards(Long userId, LessonContentResponse lesson, boolean alreadyKnown) {
         return srsService.createCards(
                         userId,
@@ -378,6 +378,11 @@ public class LearningService {
                         userId,
                         CardTarget.HAN_CHARACTER,
                         lesson.characters().stream().map(HanCharacterItemResponse::id).toList(),
+                        alreadyKnown)
+                + srsService.createCards(
+                        userId,
+                        CardTarget.GRAMMAR_POINT,
+                        lesson.grammar().stream().map(GrammarItemResponse::id).toList(),
                         alreadyKnown);
     }
 

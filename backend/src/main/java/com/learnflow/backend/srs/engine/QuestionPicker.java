@@ -44,6 +44,21 @@ public final class QuestionPicker {
         };
     }
 
+    /**
+     * Grammar (D63): the cloze while learning; cards that hold for 6+ days alternate day by day
+     * with rebuilding the sentence. Without a cloze for the example, it is rebuilt.
+     */
+    public static QuestionType forGrammar(Schedule schedule, boolean hasCloze, long variant) {
+        if (!hasCloze) {
+            return QuestionType.GRAMMAR_BUILD;
+        }
+        boolean mature =
+                schedule.state() == CardState.REVIEW && schedule.intervalDays() >= WRITE_FROM_DAYS;
+        return mature && Math.floorMod(variant, 2) == 1
+                ? QuestionType.GRAMMAR_BUILD
+                : QuestionType.GRAMMAR_CLOZE;
+    }
+
     /** Kanji: the meaning (with Hán Việt) until it holds, then its readings. */
     public static QuestionType forHanCharacter(Schedule schedule) {
         return schedule.state() == CardState.REVIEW

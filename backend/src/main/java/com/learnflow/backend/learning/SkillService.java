@@ -10,13 +10,13 @@ import com.learnflow.backend.learning.dto.request.SkillAttemptsRequest.Attempt;
 import com.learnflow.backend.learning.engine.SkillScorer;
 import com.learnflow.backend.learning.engine.SkillScorer.Score;
 import com.learnflow.backend.learning.engine.SkillScorer.Total;
+import com.learnflow.backend.mistake.MistakeService;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.EnumMap;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -25,38 +25,31 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Skill exercises (D49): records them, averages their scores per skill and finds mistakes. */
+/**
+ * Skill exercises (D49): records them (and hands them to the mistake book, D60) and averages their
+ * scores per skill.
+ */
 @Service
 @Transactional
 public class SkillService {
 
-    /** A sentence or kana whose latest score is below this needs practice again (D55). */
-    public static final int MISTAKE_BELOW = 50;
-
     private final SkillAttemptRepository attemptRepository;
     private final CurriculumService curriculumService;
+    private final MistakeService mistakeService;
     private final AccountService accountService;
     private final Clock clock;
 
     public SkillService(
             SkillAttemptRepository attemptRepository,
             CurriculumService curriculumService,
+            MistakeService mistakeService,
             AccountService accountService,
             Clock clock) {
         this.attemptRepository = attemptRepository;
         this.curriculumService = curriculumService;
+        this.mistakeService = mistakeService;
         this.accountService = accountService;
         this.clock = clock;
-    }
-
-    /** Sentences and kana to practise again, by id (D55). */
-    public record Mistakes(Set<Long> sentenceIds, Set<Long> kanaIds) {
-
-        public static final Mistakes NONE = new Mistakes(Set.of(), Set.of());
-
-        public int size() {
-            return sentenceIds.size() + kanaIds.size();
-        }
     }
 
     /**
@@ -120,6 +113,15 @@ public class SkillService {
                                         a.kanaId(),
                                         a.score()))
                         .toList());
+        mistakeService.onAttempts(
+                userId,
+                attempts.stream()
+                        .map(a ->
+                                new MistakeService.Scored(
+                                        a.skill(), a.sentenceId(), a.kanaId(), a.score()))
+                        .toList(),
+                now,
+                today);
     }
 
     /** Scored attempts of one skill per sentence; sentences never scored are absent. */
@@ -163,35 +165,6 @@ public class SkillService {
             best.put((Long) row[0], ((Number) row[1]).intValue());
         }
         return best;
-    }
-
-    /**
-     * Per skill, the sentences and kana whose latest scored attempt is below {@link #MISTAKE_BELOW}
-     * and was made since {@code from} (D55); skills without any are absent.
-     */
-    @Transactional(readOnly = true)
-    public Map<Skill, Mistakes> mistakesSince(Long userId, LocalDate from) {
-        Map<Skill, Set<Long>> sentences = new EnumMap<>(Skill.class);
-        Map<Skill, Set<Long>> kana = new EnumMap<>(Skill.class);
-        for (Object[] row : attemptRepository.latestBelow(userId, from, MISTAKE_BELOW)) {
-            Skill skill = (Skill) row[0];
-            if (row[1] != null) {
-                sentences.computeIfAbsent(skill, k -> new HashSet<>()).add((Long) row[1]);
-            } else {
-                kana.computeIfAbsent(skill, k -> new HashSet<>()).add((Long) row[2]);
-            }
-        }
-        Map<Skill, Mistakes> mistakes = new EnumMap<>(Skill.class);
-        for (Skill skill : Skill.values()) {
-            if (sentences.containsKey(skill) || kana.containsKey(skill)) {
-                mistakes.put(
-                        skill,
-                        new Mistakes(
-                                sentences.getOrDefault(skill, Set.of()),
-                                kana.getOrDefault(skill, Set.of())));
-            }
-        }
-        return mistakes;
     }
 
     /** Average exercise score of every skill over the last {@code days} days, today included. */

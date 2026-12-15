@@ -9,7 +9,8 @@ import java.util.List;
  * later shows the same plan with finished steps ticked. Pure.
  *
  * <ol>
- *   <li>Reviews: the due cards, at most {@code dailyMinutes × }{@value #CARDS_PER_MINUTE}.
+ *   <li>Reviews: the due cards, at most {@code dailyMinutes × }{@value #CARDS_PER_MINUTE}, and the
+ *       mistakes due today (D62); done once both are.
  *   <li>Lessons: one a day, two when the goal is {@value #TWO_LESSONS_FROM_MINUTES}+ minutes and
  *       nothing is due; lessons finished today are listed as done. No new lesson once the daily
  *       new-item limit is reached.
@@ -36,6 +37,7 @@ public final class TodayPlanner {
      * @param lessonKey null unless a lesson step
      * @param cardCount cards to review (review step), 0 otherwise
      * @param skill the skill to practise (practice step), null otherwise
+     * @param mistakeCount mistakes due today (review step, D62), 0 otherwise
      */
     public record Step(
             StepKind kind,
@@ -43,10 +45,21 @@ public final class TodayPlanner {
             String lessonKey,
             int cardCount,
             boolean done,
-            Skill skill) {
+            Skill skill,
+            int mistakeCount) {
 
         public Step(StepKind kind, String title, String lessonKey, int cardCount, boolean done) {
-            this(kind, title, lessonKey, cardCount, done, null);
+            this(kind, title, lessonKey, cardCount, done, null, 0);
+        }
+
+        public Step(
+                StepKind kind,
+                String title,
+                String lessonKey,
+                int cardCount,
+                boolean done,
+                Skill skill) {
+            this(kind, title, lessonKey, cardCount, done, skill, 0);
         }
     }
 
@@ -65,7 +78,32 @@ public final class TodayPlanner {
             boolean newItemLimitReached,
             boolean canPractice,
             Skill weakestSkill,
-            Skill practisedToday) {
+            Skill practisedToday,
+            long dueMistakes) {
+
+        /** Without due mistakes. */
+        public Input(
+                int dailyMinutes,
+                long dueCards,
+                long reviewsDoneToday,
+                List<DoneLesson> lessonsDoneToday,
+                NextLesson nextLesson,
+                boolean newItemLimitReached,
+                boolean canPractice,
+                Skill weakestSkill,
+                Skill practisedToday) {
+            this(
+                    dailyMinutes,
+                    dueCards,
+                    reviewsDoneToday,
+                    lessonsDoneToday,
+                    nextLesson,
+                    newItemLimitReached,
+                    canPractice,
+                    weakestSkill,
+                    practisedToday,
+                    0);
+        }
 
         /** Without the practice step's inputs: no practice step. */
         public Input(
@@ -91,14 +129,16 @@ public final class TodayPlanner {
     public static List<Step> plan(Input in) {
         List<Step> steps = new ArrayList<>();
         long cap = (long) in.dailyMinutes() * CARDS_PER_MINUTE;
-        if (in.dueCards() > 0) {
+        if (in.dueCards() > 0 || in.dueMistakes() > 0) {
             steps.add(
                     new Step(
                             StepKind.REVIEW,
                             "Review",
                             null,
                             (int) Math.min(in.dueCards(), cap),
-                            false));
+                            false,
+                            null,
+                            (int) in.dueMistakes()));
         } else if (in.reviewsDoneToday() > 0) {
             steps.add(new Step(StepKind.REVIEW, "Review", null, (int) in.reviewsDoneToday(), true));
         }

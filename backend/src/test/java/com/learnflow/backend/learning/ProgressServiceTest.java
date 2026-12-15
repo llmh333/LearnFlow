@@ -33,6 +33,7 @@ import com.learnflow.backend.learning.dto.response.TodayResponse;
 import com.learnflow.backend.learning.engine.SkillScorer;
 import com.learnflow.backend.learning.engine.SkillScorer.Total;
 import com.learnflow.backend.learning.engine.TodayPlanner.StepKind;
+import com.learnflow.backend.mistake.MistakeService;
 import com.learnflow.backend.srs.SrsService;
 import com.learnflow.backend.srs.domain.CardState;
 import com.learnflow.backend.srs.domain.CardTarget;
@@ -63,6 +64,7 @@ class ProgressServiceTest {
     @Mock private SrsService srsService;
     @Mock private AccountService accountService;
     @Mock private SkillService skillService;
+    @Mock private MistakeService mistakeService;
 
     private ProgressService service() {
         return new ProgressService(
@@ -71,7 +73,8 @@ class ProgressServiceTest {
                 curriculumService,
                 srsService,
                 accountService,
-                skillService);
+                skillService,
+                mistakeService);
     }
 
     private static LessonSummaryResponse lesson(long id, String key) {

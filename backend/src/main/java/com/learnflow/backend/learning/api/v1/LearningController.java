@@ -3,6 +3,7 @@ package com.learnflow.backend.learning.api.v1;
 import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.web.ApiPaths;
 import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.learning.GrammarBookService;
 import com.learnflow.backend.learning.LearningService;
 import com.learnflow.backend.learning.ProgressService;
 import com.learnflow.backend.learning.SkillService;
@@ -12,6 +13,8 @@ import com.learnflow.backend.learning.dto.request.TestOutRequest;
 import com.learnflow.backend.learning.dto.response.CompleteLessonResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
 import com.learnflow.backend.learning.dto.response.CourseTestResponse;
+import com.learnflow.backend.learning.dto.response.GrammarBookItemResponse;
+import com.learnflow.backend.learning.dto.response.GrammarPointResponse;
 import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
 import com.learnflow.backend.learning.dto.response.LessonResponse;
 import com.learnflow.backend.learning.dto.response.ProgressResponse;
@@ -39,14 +42,30 @@ public class LearningController {
     private final LearningService learningService;
     private final ProgressService progressService;
     private final SkillService skillService;
+    private final GrammarBookService grammarBookService;
 
     public LearningController(
             LearningService learningService,
             ProgressService progressService,
-            SkillService skillService) {
+            SkillService skillService,
+            GrammarBookService grammarBookService) {
         this.learningService = learningService;
         this.progressService = progressService;
         this.skillService = skillService;
+        this.grammarBookService = grammarBookService;
+    }
+
+    /** {@code /api/v1/learning/grammar}: every grammar point and how well it is known (D64). */
+    @GetMapping(ApiPaths.V1.Learning.GRAMMAR)
+    public List<GrammarBookItemResponse> grammar(@AuthenticationPrincipal Long userId) {
+        return grammarBookService.list(userId);
+    }
+
+    /** {@code /api/v1/learning/grammar/ja.grammar.n-mo}: one grammar point (D64). */
+    @GetMapping(ApiPaths.V1.Learning.GRAMMAR_POINT)
+    public GrammarPointResponse grammarPoint(
+            @AuthenticationPrincipal Long userId, @PathVariable String grammarKey) {
+        return grammarBookService.get(userId, grammarKey);
     }
 
     /** Records the exercises of a finished lesson part or practice session (D49). */

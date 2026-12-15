@@ -20,8 +20,8 @@ public record TodayResponse(
         boolean allDone) {
 
     /**
-     * A review step, a lesson step ({@code lessonKey} set) or a practice step ({@code skill} set,
-     * D52).
+     * A review step ({@code cardCount} cards and {@code mistakeCount} mistakes due, D62), a lesson
+     * step ({@code lessonKey} set) or a practice step ({@code skill} set, D52).
      */
     public record StepResponse(
             StepKind kind,
@@ -29,5 +29,6 @@ public record TodayResponse(
             String lessonKey,
             int cardCount,
             boolean done,
-            Skill skill) {}
+            Skill skill,
+            int mistakeCount) {}
 }
