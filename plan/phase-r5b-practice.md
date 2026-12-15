@@ -90,26 +90,26 @@ Không có branch nội dung: nhập vai dùng 6 hội thoại đã duyệt củ
 ## Checklist
 
 ### A. Backend
-- [ ] V44 `PRACTICE` trong `activity_log`; `POST /practice/sessions` ghi lượt + thời gian + integration test (401,
+- [x] V44 `PRACTICE` trong `activity_log`; `POST /practice/sessions` ghi lượt + thời gian + integration test (401,
   400 `errors`, phút học và streak tăng sau khi luyện)
-- [ ] D54: điểm kỹ năng và kỹ năng yếu nhất chỉ từ `skill_attempt`; `progress.memory`; test `SkillScorer`/`TodayPlanner`
+- [x] D54: điểm kỹ năng và kỹ năng yếu nhất chỉ từ `skill_attempt`; `progress.memory`; test `SkillScorer`/`TodayPlanner`
   cập nhật (kỹ năng chưa luyện được ưu tiên)
-- [ ] D55: `size`/`source`/`unit` cho `GET /practice/{skill}`; chế độ `mistakes` trong `PracticePicker` + test; 400
+- [x] D55: `size`/`source`/`unit` cho `GET /practice/{skill}`; chế độ `mistakes` trong `PracticePicker` + test; 400
   `errors` khi tham số sai
-- [ ] `GET /practice` (tóm tắt) + integration test
-- [ ] D56: V45 `kana_id`; phiên kana cho nghe/đọc/viết; nói bị khoá khi chưa có câu + test
-- [ ] D57: `GET /practice/dialogues` (hội thoại của bài đã xong, điểm cao nhất theo người học) + integration test
-- [ ] Bước PRACTICE của Hôm nay tính cả người học Kana (D53) + test
+- [x] `GET /practice` (tóm tắt) + integration test
+- [x] D56: V45 `kana_id`; phiên kana cho nghe/đọc/viết; nói bị khoá khi chưa có câu + test
+- [x] D57: `GET /practice/dialogues` (hội thoại của bài đã xong, điểm cao nhất theo người học) + integration test
+- [x] Bước PRACTICE của Hôm nay tính cả người học Kana (D53) + test
 
 ### B. Frontend
-- [ ] Types/API/hooks cho tóm tắt, phiên có tuỳ chọn, hội thoại, gửi phiên
-- [ ] Mục menu "Practice" (desktop + điện thoại); `PracticeHubPage` + test
-- [ ] `PracticePage`: màn chọn (độ dài, nguồn, unit) và màn kết quả D59 với "Luyện lại N câu yếu" + test
-- [ ] Bài tập kana (`buildKanaExercises`) + test
-- [ ] `RoleplayListPage`, `RoleplayPage`, `RoleplayChat` (hai mức, đổi vai, nghe lại, tự đánh giá khi không có mic)
+- [x] Types/API/hooks cho tóm tắt, phiên có tuỳ chọn, hội thoại, gửi phiên
+- [x] Mục menu "Practice" (desktop + điện thoại); `PracticeHubPage` + test
+- [x] `PracticePage`: màn chọn (độ dài, nguồn, unit) và màn kết quả D59 với "Luyện lại N câu yếu" + test
+- [x] Bài tập kana (`buildKanaExercises`) + test
+- [x] `RoleplayListPage`, `RoleplayPage`, `RoleplayChat` (hai mức, đổi vai, nghe lại, tự đánh giá khi không có mic)
   + test
-- [ ] Trang tiến độ: biểu đồ kỹ năng theo D54, thẻ "Memory" + test
-- [ ] Mock mode đủ để chạy toàn bộ luồng trên trình duyệt
+- [x] Trang tiến độ: biểu đồ kỹ năng theo D54, thẻ "Memory" + test
+- [x] Mock mode đủ để chạy toàn bộ luồng trên trình duyệt
 
 ### C. Đóng phase
 - [ ] Chạy thật trên Chrome desktop + Android: nhập vai trọn một hội thoại N5 ở cả hai mức; luyện "câu cần luyện lại"
