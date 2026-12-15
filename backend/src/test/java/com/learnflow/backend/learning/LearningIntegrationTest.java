@@ -336,6 +336,9 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                         tuple(Skill.LISTENING, null, 0L),
                         tuple(Skill.READING, null, 0L),
                         tuple(Skill.WRITING, null, 0L));
+        // No review answered yet: memory has no rate (D54).
+        assertThat(progress.memory().answers()).isZero();
+        assertThat(progress.memory().rate()).isNull();
     }
 
     @Test
@@ -365,6 +368,21 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                         Map.of(
                                 "attempts",
                                 List.of(Map.of("skill", "READING", "lessonKey", "ja.n5.u99.l99"))))
+                .expectStatus()
+                .isBadRequest()
+                .expectBody()
+                .jsonPath("$.errors.attempts")
+                .exists();
+        postAttempts(
+                        token,
+                        Map.of(
+                                "attempts",
+                                List.of(
+                                        Map.of(
+                                                "skill", "READING",
+                                                "sentenceId", 1,
+                                                "kanaId", 1,
+                                                "score", 50))))
                 .expectStatus()
                 .isBadRequest()
                 .expectBody()

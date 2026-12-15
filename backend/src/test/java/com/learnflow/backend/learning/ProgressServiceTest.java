@@ -2,6 +2,7 @@ package com.learnflow.backend.learning;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
@@ -12,6 +13,8 @@ import com.learnflow.backend.curriculum.domain.ContentStatus;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.LessonSummaryResponse;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.UnitResponse;
+import com.learnflow.backend.curriculum.dto.response.KanaResponse;
+import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.learning.domain.ActivityLog;
 import com.learnflow.backend.learning.domain.ActivityType;
 import com.learnflow.backend.learning.domain.LessonState;
@@ -20,9 +23,14 @@ import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse.LessonProgressResponse;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse.UnitProgressResponse;
+import com.learnflow.backend.learning.dto.response.PracticePoolResponse;
+import com.learnflow.backend.learning.dto.response.PracticePoolResponse.PoolKanaResponse;
+import com.learnflow.backend.learning.dto.response.PracticePoolResponse.PoolSentenceResponse;
 import com.learnflow.backend.learning.dto.response.ProgressResponse;
+import com.learnflow.backend.learning.dto.response.ProgressResponse.MemoryResponse;
 import com.learnflow.backend.learning.dto.response.ProgressResponse.SkillScoreResponse;
 import com.learnflow.backend.learning.dto.response.TodayResponse;
+import com.learnflow.backend.learning.engine.SkillScorer;
 import com.learnflow.backend.learning.engine.SkillScorer.Total;
 import com.learnflow.backend.learning.engine.TodayPlanner.StepKind;
 import com.learnflow.backend.srs.SrsService;
@@ -79,8 +87,35 @@ class ProgressServiceTest {
         return new UnitProgressResponse(key, key, null, canDo, false, lessons);
     }
 
+    private static PracticePoolResponse pool(boolean sentences, boolean kana) {
+        return new PracticePoolResponse(
+                List.of(),
+                sentences
+                        ? List.of(
+                                new PoolSentenceResponse(
+                                        "n.u1",
+                                        new SentenceItemResponse(
+                                                1L, "s1", "私です。", "わたしです。", null, "Là tôi.")))
+                        : List.of(),
+                kana
+                        ? List.of(
+                                new PoolKanaResponse(
+                                        "k.u1",
+                                        new KanaResponse(1L, "a", "あ", "a", null, null, "a", 1)))
+                        : List.of(),
+                List.of());
+    }
+
+    /** Exercise scores of the last days as the skill service would compute them. */
+    private void scores(Map<Skill, Total> totals) {
+        when(skillService.scores(eq(1L), eq(TODAY), anyInt()))
+                .thenReturn(SkillScorer.scores(totals));
+    }
+
     @BeforeEach
     void setUp() {
+        scores(Map.of());
+        when(learningService.practicePool(1L)).thenReturn(pool(false, false));
         when(accountService.today(1L)).thenReturn(TODAY);
         when(accountService.getProfile(1L))
                 .thenReturn(new ProfileResponse("Asia/Ho_Chi_Minh", null, 10, 10, null));
@@ -225,6 +260,7 @@ class ProgressServiceTest {
     }
 
     private void finishFirstN5Lesson() {
+        when(learningService.practicePool(1L)).thenReturn(pool(true, true));
         when(learningService.getCourseProgress(1L, "n5"))
                 .thenReturn(
                         new CourseProgressResponse(
@@ -235,25 +271,38 @@ class ProgressServiceTest {
                                 List.of(unit("n.u1", List.of(), LessonState.COMPLETED))));
     }
 
+    private Skill practiceSkill() {
+        return service().today(1L).steps().stream()
+                .filter(s -> s.kind() == StepKind.PRACTICE)
+                .findFirst()
+                .map(TodayResponse.StepResponse::skill)
+                .orElse(null);
+    }
+
     @Test
-    void today_onlyKanaDone_hasNoPracticeStep() {
+    void today_nothingToPractise_hasNoPracticeStep() {
         assertThat(service().today(1L).steps())
                 .extracting(TodayResponse.StepResponse::kind)
                 .doesNotContain(StepKind.PRACTICE);
     }
 
     @Test
+    void today_onlyKanaDone_practisesAKanaSkillNotSpeaking() {
+        when(learningService.practicePool(1L)).thenReturn(pool(false, true));
+
+        // Speaking is never scored but needs sentences; listening is the first open skill.
+        assertThat(practiceSkill()).isEqualTo(Skill.LISTENING);
+    }
+
+    @Test
     void today_afterAnN5Lesson_practisesTheWeakestSkill() {
         finishFirstN5Lesson();
-        when(skillService.totalsSince(eq(1L), any()))
-                .thenReturn(
-                        Map.of(
-                                Skill.SPEAKING, new Total(90, 1),
-                                Skill.READING, new Total(90, 1),
-                                Skill.WRITING, new Total(90, 1)));
-        // two listening reviews, one wrong: 50, still the lowest
-        when(srsService.answerCountsSince(eq(1L), eq(TODAY.minusDays(13))))
-                .thenReturn(List.of(new AnswerCountResponse(QuestionType.AUDIO_TO_KANA, 2, 1)));
+        scores(
+                Map.of(
+                        Skill.SPEAKING, new Total(90, 1),
+                        Skill.LISTENING, new Total(40, 1),
+                        Skill.READING, new Total(90, 1),
+                        Skill.WRITING, new Total(90, 1)));
 
         assertThat(service().today(1L).steps())
                 .filteredOn(s -> s.kind() == StepKind.PRACTICE)
@@ -262,6 +311,34 @@ class ProgressServiceTest {
                     assertThat(s.skill()).isEqualTo(Skill.LISTENING);
                     assertThat(s.done()).isFalse();
                 });
+    }
+
+    @Test
+    void today_aSkillNeverPractised_comesBeforeAScoreOfZero() {
+        finishFirstN5Lesson();
+        scores(
+                Map.of(
+                        Skill.SPEAKING, new Total(0, 1),
+                        Skill.LISTENING, new Total(90, 1),
+                        Skill.READING, new Total(90, 1)));
+
+        assertThat(practiceSkill()).isEqualTo(Skill.WRITING);
+    }
+
+    @Test
+    void today_reviewsDoNotChangeTheSkillToPractise() {
+        finishFirstN5Lesson();
+        scores(
+                Map.of(
+                        Skill.SPEAKING, new Total(90, 1),
+                        Skill.LISTENING, new Total(80, 1),
+                        Skill.READING, new Total(90, 1),
+                        Skill.WRITING, new Total(90, 1)));
+        // Many wrong listening-style reviews: they are memory (D54), not the listening score.
+        when(srsService.answerCountsSince(eq(1L), any()))
+                .thenReturn(List.of(new AnswerCountResponse(QuestionType.WORD_TO_MEANING, 50, 0)));
+
+        assertThat(practiceSkill()).isEqualTo(Skill.LISTENING);
     }
 
     @Test
@@ -279,16 +356,29 @@ class ProgressServiceTest {
     }
 
     @Test
-    void progress_hasEverySkillOverThirtyDays() {
-        when(skillService.totalsSince(1L, TODAY.minusDays(29)))
-                .thenReturn(Map.of(Skill.SPEAKING, new Total(150, 2)));
+    void progress_hasEverySkillFromExercisesOnly_andReviewsAsMemory() {
+        when(skillService.scores(1L, TODAY, 30))
+                .thenReturn(SkillScorer.scores(Map.of(Skill.SPEAKING, new Total(150, 2))));
+        when(srsService.answerCountsSince(1L, TODAY.minusDays(29)))
+                .thenReturn(
+                        List.of(
+                                new AnswerCountResponse(QuestionType.AUDIO_TO_KANA, 4, 3),
+                                new AnswerCountResponse(QuestionType.WORD_TO_MEANING, 6, 4)));
 
-        assertThat(service().progress(1L).skills())
+        ProgressResponse progress = service().progress(1L);
+
+        assertThat(progress.skills())
                 .containsExactly(
                         new SkillScoreResponse(Skill.SPEAKING, 75, 2),
                         new SkillScoreResponse(Skill.LISTENING, null, 0),
                         new SkillScoreResponse(Skill.READING, null, 0),
                         new SkillScoreResponse(Skill.WRITING, null, 0));
+        assertThat(progress.memory()).isEqualTo(new MemoryResponse(7, 10, 70));
+    }
+
+    @Test
+    void progress_withoutReviews_hasNoMemoryRate() {
+        assertThat(service().progress(1L).memory()).isEqualTo(new MemoryResponse(0, 0, null));
     }
 
     @Test

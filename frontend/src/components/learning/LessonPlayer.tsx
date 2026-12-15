@@ -107,6 +107,7 @@ export function LessonPlayer({
                 skill: part.skill,
                 lessonKey: lesson.key,
                 sentenceId: r.sentenceId,
+                kanaId: r.kanaId,
                 score: r.score,
               })),
             )

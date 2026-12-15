@@ -21,7 +21,11 @@ import type {
   WordItem,
   Passage,
   SentenceItem,
+  Dialogue,
+  PracticeOptions,
+  PracticeOverview,
   PracticeSession,
+  SkillAttempt,
   LookupResult,
   Skill,
 } from '@/types/domain'
@@ -275,6 +279,16 @@ const COURSES: Record<string, { title: string; description: string; units: MockU
 /** Seconds studied today and lessons finished today, for Today and the progress screen. */
 let secondsToday = 0
 let reviewsToday = 0
+let reviewsCorrect = 0
+
+/** Review accuracy of this mock session (D54). */
+function mockMemory(): LearnerProgress['memory'] {
+  return {
+    correct: reviewsCorrect,
+    answers: reviewsToday,
+    rate: reviewsToday === 0 ? null : Math.round((reviewsCorrect / reviewsToday) * 100),
+  }
+}
 const lessonsDoneToday: string[] = []
 
 const progress = new Map<string, { state: 'COMPLETED' | 'TESTED_OUT'; score: number }>()
@@ -565,6 +579,7 @@ export function mockReview(cardId: number, answer: ReviewAnswer): ReviewResult {
   const card = cards.get(cardId)
   if (!card) throw new ApiError(404, `Card not found: ${cardId}`)
   reviewsToday += 1
+  if (answer.correct) reviewsCorrect += 1
   secondsToday += Math.round((answer.responseMs ?? 3000) / 1000)
   const rating =
     answer.rating ??
@@ -710,12 +725,9 @@ export function mockProgress(): LearnerProgress {
     courses,
     items: [counts('KANA'), counts('WORD'), counts('HAN_CHARACTER')],
     canDo,
-    // The mock course has no sentences, so no skill exercises are ever scored.
-    skills: (['SPEAKING', 'LISTENING', 'READING', 'WRITING'] as const).map((skill) => ({
-      skill,
-      score: null,
-      count: 0,
-    })),
+    // Only practice sessions are scored in mock mode.
+    skills: PRACTICE_SKILLS.map((skill) => ({ skill, ...mockSkillScore(skill) })),
+    memory: mockMemory(),
   }
 }
 
@@ -771,21 +783,136 @@ export function mockTestOutCourse(
   }
 }
 
-/** Sentences of done lessons for a practice session (D52), unpractised order kept simple. */
-export function mockPracticeSession(skill: Skill): PracticeSession {
-  const sentences = Object.keys(COURSES)
-    .flatMap((key) => {
-      const states = lessonStates(key)
-      return COURSES[key].units
-        .flatMap((u) => u.lessons)
+/** Practice attempts of this mock session (D58), newest last. */
+const practiceAttempts: SkillAttempt[] = []
+const PRACTICE_SKILLS: Skill[] = ['SPEAKING', 'LISTENING', 'READING', 'WRITING']
+const MOCK_MISTAKE_BELOW = 50
+
+function doneLessons(): { unit: MockUnit; lesson: MockLesson; course: string }[] {
+  return Object.keys(COURSES).flatMap((key) => {
+    const states = lessonStates(key)
+    return COURSES[key].units.flatMap((unit) =>
+      unit.lessons
         .filter((l) => {
           const s = states.get(l.key)
           return s === 'COMPLETED' || s === 'TESTED_OUT'
         })
+        .map((lesson) => ({ unit, lesson, course: COURSES[key].title })),
+    )
+  })
+}
+
+function lessonSentenceList(l: MockLesson): SentenceItem[] {
+  return [...(l.passage?.lines.map((x) => x.sentence) ?? []), ...(l.sentences ?? [])]
+}
+
+function uniqueById<T extends { id: number }>(items: T[]): T[] {
+  return items.filter((s, i) => items.findIndex((o) => o.id === s.id) === i)
+}
+
+/** The latest attempt per sentence or kana of a skill that scored below 50 (D55). */
+function mockMistakes(skill: Skill): { sentenceIds: Set<number>; kanaIds: Set<number> } {
+  const latest = new Map<string, SkillAttempt>()
+  for (const a of practiceAttempts.filter((x) => x.skill === skill && x.score !== null)) {
+    latest.set(a.sentenceId ? `s${a.sentenceId}` : `k${a.kanaId}`, a)
+  }
+  const weak = [...latest.values()].filter((a) => (a.score ?? 0) < MOCK_MISTAKE_BELOW)
+  return {
+    sentenceIds: new Set(weak.flatMap((a) => (a.sentenceId ? [a.sentenceId] : []))),
+    kanaIds: new Set(weak.flatMap((a) => (a.kanaId ? [a.kanaId] : []))),
+  }
+}
+
+function mockSkillScore(skill: Skill): { score: number | null; count: number } {
+  const scored = practiceAttempts.filter((a) => a.skill === skill && a.score !== null)
+  if (scored.length === 0) return { score: null, count: 0 }
+  const sum = scored.reduce((t, a) => t + (a.score ?? 0), 0)
+  return { score: Math.round(sum / scored.length), count: scored.length }
+}
+
+/** A practice session (D55, D56): sentences of done lessons, else their kana. */
+export function mockPracticeSession(skill: Skill, options: PracticeOptions): PracticeSession {
+  const done = doneLessons().filter(
+    ({ unit }) => options.source !== 'UNIT' || unit.key === options.unit,
+  )
+  let sentences = uniqueById(done.flatMap(({ lesson }) => lessonSentenceList(lesson)))
+  let kana = skill === 'SPEAKING' ? [] : uniqueById(done.flatMap(({ lesson }) => lesson.kana))
+  if (options.source === 'MISTAKES') {
+    const m = mockMistakes(skill)
+    sentences = sentences.filter((x) => m.sentenceIds.has(x.id))
+    kana = kana.filter((k) => m.kanaIds.has(k.id))
+  }
+  if (sentences.length > 0) {
+    return { skill, source: options.source, sentences: sentences.slice(0, options.size), kana: [] }
+  }
+  return {
+    skill,
+    source: options.source,
+    sentences: [],
+    kana: shuffleMock(kana).slice(0, options.size),
+  }
+}
+
+function shuffleMock<T>(items: T[]): T[] {
+  return [...items].sort(() => Math.random() - 0.5)
+}
+
+export function mockPracticeOverview(): PracticeOverview {
+  const done = doneLessons()
+  const hasSentences = done.some(({ lesson }) => lessonSentenceList(lesson).length > 0)
+  const hasKana = done.some(({ lesson }) => lesson.kana.length > 0)
+  const cards = PRACTICE_SKILLS.map((skill) => {
+    const m = mockMistakes(skill)
+    return {
+      skill,
+      ...mockSkillScore(skill),
+      open: hasSentences || (skill !== 'SPEAKING' && hasKana),
+      mistakes: m.sentenceIds.size + m.kanaIds.size,
+      suggested: false,
+    }
+  })
+  const open = cards.filter((c) => c.open)
+  // The weakest open skill; one never scored comes first (D54).
+  const weakest = open.reduce<(typeof cards)[number] | null>(
+    (best, c) => (best === null || (c.score ?? -1) < (best.score ?? -1) ? c : best),
+    null,
+  )
+  if (weakest) weakest.suggested = true
+  const units = new Map<string, { key: string; title: string; courseTitle: string }>()
+  for (const { unit, course } of done) {
+    units.set(unit.key, { key: unit.key, title: unit.title, courseTitle: course })
+  }
+  return { skills: cards, units: [...units.values()], dialogues: mockDialogues().length }
+}
+
+/** Dialogues of done lessons (D57), with the best spoken score per line. */
+export function mockDialogues(): Dialogue[] {
+  return doneLessons()
+    .filter(({ lesson }) => lesson.passage?.kind === 'DIALOGUE')
+    .map(({ lesson }) => {
+      const passage = lesson.passage!
+      const best = passage.lines.flatMap((line) => {
+        const scores = practiceAttempts
+          .filter((a) => a.skill === 'SPEAKING' && a.sentenceId === line.sentence.id)
+          .map((a) => a.score ?? 0)
+        return scores.length > 0 ? [Math.max(...scores)] : []
+      })
+      return {
+        lessonKey: lesson.key,
+        lessonTitle: lesson.title,
+        passage,
+        bestScore:
+          best.length === 0 ? null : Math.round(best.reduce((t, x) => t + x, 0) / best.length),
+      }
     })
-    .flatMap((l) => [...(l.passage?.lines.map((x) => x.sentence) ?? []), ...(l.sentences ?? [])])
-  const unique = sentences.filter((s, i) => sentences.findIndex((o) => o.id === s.id) === i)
-  return { skill, sentences: unique.slice(0, 5) }
+}
+
+/** Saves a practice session (D58): its attempts and its time. */
+export function mockFinishPractice(attempts: SkillAttempt[], durationSeconds: number): void {
+  if (attempts.length === 0)
+    throw new ApiError(400, 'Invalid request', { attempts: 'must not be empty' })
+  practiceAttempts.push(...attempts.map((a) => ({ ...a, lessonKey: undefined })))
+  secondsToday += Math.min(Math.max(durationSeconds, 0), 3600)
 }
 
 /** The longest mock word covering the tapped character (D46). */

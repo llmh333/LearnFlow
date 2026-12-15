@@ -67,10 +67,17 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D46 | Chạm từ để tra (2026-12-13) | Tìm từ dài nhất trong `word` **phủ** chữ được chạm (chạm vào giữa 学生 vẫn ra 学生), so `written` trước `reading`; vị trí tính theo UTF-16 như trình duyệt (`curriculum/engine/WordMatcher`, `GET /api/v1/dictionary/lookup?lang=&text=&offset=`). Không khớp: trả đúng chữ được chạm, `word = null` | Không phải chú thích tay từng từ. |
 | D47 | "Từ của tôi" (2026-12-13) | **Sửa D27**: `user_word` hoãn sang sau R7; R5 chỉ có chạm từ → thêm thẻ của `jp_word` vào ôn tập | Nội dung là dữ liệu đã duyệt (D4). |
 | D48 | Bài tập 4 kỹ năng (2026-12-13) | Sau quiz: chép chính tả, shadowing, đọc passage + chọn nghĩa, ghép câu; sinh tất định từ nội dung bài, mỗi phần bỏ qua được Thứ tự phần: nghe → đọc → nói → viết (tiếp nhận trước, sản xuất sau). Bài không có passage (unit 0) đọc các câu của bài; bài không có câu (Kana) không có phần kỹ năng. Chép chính tả chấm theo âm (は/わ, へ/え, を/お coi như nhau). Ghép câu cắt theo cụm Hán tự/katakana kèm trợ từ ngay sau; câu dưới 3 mảnh không dùng để ghép. | Đạt tiêu chí R5 chỉ với dữ liệu đã duyệt. |
-| D49 | Điểm kỹ năng (2026-12-13) | Bảng `skill_attempt` cho bài tập kỹ năng; điểm từ ôn tập suy ra từ `review_log.question_type`; biểu đồ = trung bình 30 ngày | Không lặp dữ liệu (giống D29). |
+| D49 | Điểm kỹ năng (2026-12-13) | Bảng `skill_attempt` cho bài tập kỹ năng; điểm từ ôn tập suy ra từ `review_log.question_type`; biểu đồ = trung bình 30 ngày | Không lặp dữ liệu (giống D29). (biểu đồ: sửa bởi D54) |
 | D50 | Chấm phát âm (2026-12-13) | Web Speech `ja-JP`, chuẩn hoá kana, điểm theo Levenshtein so với cả `text` và `reading`; không hỗ trợ → tự đánh giá; âm thanh không tải lên server **Ghi âm để nghe lại (`MediaRecorder`) hoãn** sang sau R5: nhận dạng + điểm đã đủ cho vòng nói; thêm sau nếu người học cần so giọng mình. | D5, chấm mềm. |
 | D51 | Quyền riêng tư mic (2026-12-13) | Hộp thoại lần đầu bật mic nói rõ Chrome gửi âm thanh cho Google; LearnFlow không lưu âm thanh | §4.6. |
-| D52 | Bước "kỹ năng yếu nhất" (2026-12-13) | `TodayPlanner` thêm bước 4 khi `dailyMinutes ≥ 10` và đã xong ≥ 1 bài của khoá có cấp (N5…, không tính Kana): 5 câu luyện kỹ năng điểm 14 ngày thấp nhất (`/practice/:skill`, module `practice`). Lượt luyện tập gửi `skill-attempts` **không** có `lessonKey`; đã luyện hôm nay thì bước hiện kỹ năng đã luyện, đánh dấu xong. Câu chọn: chưa luyện kỹ năng đó trước (theo thứ tự khoá), rồi điểm trung bình thấp nhất | Hoàn thành D31. |
+| D52 | Bước "kỹ năng yếu nhất" (2026-12-13) | `TodayPlanner` thêm bước 4 khi `dailyMinutes ≥ 10` và đã xong ≥ 1 bài của khoá có cấp (N5…, không tính Kana): 5 câu luyện kỹ năng điểm 14 ngày thấp nhất (`/practice/:skill`, module `practice`). Lượt luyện tập gửi `skill-attempts` **không** có `lessonKey`; đã luyện hôm nay thì bước hiện kỹ năng đã luyện, đánh dấu xong. Câu chọn: chưa luyện kỹ năng đó trước (theo thứ tự khoá), rồi điểm trung bình thấp nhất | Hoàn thành D31. (cách chọn kỹ năng: sửa bởi D54) |
+| D53 | Lối vào luyện tập (2026-12-15) | Mục menu "Practice", `/practice` là trang luyện tập: nhập vai, 4 thẻ kỹ năng, "Câu cần luyện lại"; bước của Hôm nay chỉ còn là lối tắt |
+| D54 | Điểm kỹ năng tách khỏi ôn tập (2026-12-15) | **Sửa D49/D52**: điểm 4 kỹ năng và kỹ năng yếu nhất chỉ từ `skill_attempt`; kỹ năng chưa luyện xếp trước; ôn tập hiện riêng thành chỉ số "Ghi nhớ" (tỉ lệ đúng 30 ngày) |
+| D55 | Tuỳ chọn phiên luyện (2026-12-15) | `size` 5/10/20 (mặc định 10), `source` `mixed`/`unit`/`mistakes` (lượt gần nhất < 50 trong 30 ngày); `GET /practice` trả tóm tắt |
+| D56 | Luyện tập cho người học Kana (2026-12-15) | Nghe/đọc/viết từ kana đã học; nói mở sau bài đầu tiên có câu; `skill_attempt.kana_id` |
+| D57 | Nhập vai hội thoại (2026-12-15) | `/practice/roleplay`: chọn hội thoại của bài đã xong, chọn vai, mức "Có chữ"/"Thử thách"; vai kia đọc bằng TTS, lượt mình nói và được chấm D50; mỗi dòng ghi một lượt SPEAKING; được bỏ qua một dòng (điểm null) khi không nói được |
+| D58 | Thời gian luyện tập (2026-12-15) | `activity_log` thêm `PRACTICE`; `POST /practice/sessions` ghi lượt + thời gian, nên luyện tập tính vào mục tiêu ngày và streak |
+| D59 | Màn kết quả phiên (2026-12-15) | Điểm từng câu theo màu, "Luyện lại N câu yếu" (< 80) chạy ngay một vòng mới |
 
 ## 3. Nguồn nội dung tiếng Nhật
 
@@ -210,6 +217,7 @@ Mỗi phase: chạy được, qua cổng kiểm tra `mvnw verify` + `lint/build/
 | **R3** Lộ trình N5 | Học được bài theo lộ trình | `lesson_progress`, `LessonPlayer`, nối từ global → SRS, ôn nhiều kiểu hỏi | Học trọn Unit 1 N5 từ đầu tới cuối |
 | **R4** Hôm nay + tiến độ | Một nút học mỗi ngày | Engine phiên "Hôm nay", streak + ngày nghỉ bù, màn tiến độ mới, onboarding + xếp lớp | Người mới đăng ký → onboarding → học → thấy streak |
 | **R5** Nghe/Nói/Đọc | Đủ 4 kỹ năng | Shadowing + Web Speech, chép chính tả, `passage` với furigana và tra từ | Mỗi bài N5 có bài tập cho cả 4 kỹ năng |
+| **R5b** Luyện tập | Luyện tập là nơi người học tự tìm đến | Trang luyện tập trong menu, tuỳ chọn phiên, luyện kana, nhập vai hội thoại, điểm kỹ năng tách khỏi ôn tập, phút luyện tính vào streak (`plan/phase-r5b-practice.md`) | Nhập vai trọn một hội thoại N5; người học Kana luyện được ngay |
 | **R6** Ngữ pháp + sổ lỗi tự động + AI theo ngữ cảnh | Vòng học khép kín | Trang ngữ pháp, lỗi tự ghi từ bài tập, AI nhận ngữ cảnh bài | Câu sai hôm nay xuất hiện lại trong phiên ôn sau |
 | **R7** Hoàn thiện N5 → N4 | Đủ nội dung | Duyệt toàn bộ N5, bắt đầu N4, PWA cho Android, nhắc học qua email | Hoàn thành N5 |
 

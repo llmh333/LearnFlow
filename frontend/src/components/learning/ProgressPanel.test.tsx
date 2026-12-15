@@ -31,6 +31,7 @@ const PROGRESS: LearnerProgress = {
     { skill: 'READING', score: null, count: 0 },
     { skill: 'WRITING', score: 100, count: 1 },
   ],
+  memory: { correct: 18, answers: 24, rate: 75 },
 }
 
 describe('ProgressPanel', () => {
@@ -50,6 +51,21 @@ describe('ProgressPanel', () => {
     expect(screen.getByText('45%')).toBeInTheDocument()
     expect(screen.getByText('80%')).toBeInTheDocument()
     expect(screen.getByText('Not practised yet')).toBeInTheDocument()
+  })
+
+  it('shows how often reviews were remembered, apart from the skills (D54)', () => {
+    render(<ProgressPanel progress={PROGRESS} />)
+
+    expect(screen.getByText('18 of 24 remembered')).toBeInTheDocument()
+    expect(screen.getByText('75%')).toBeInTheDocument()
+  })
+
+  it('says when there is no review to measure memory', () => {
+    render(
+      <ProgressPanel progress={{ ...PROGRESS, memory: { correct: 0, answers: 0, rate: null } }} />,
+    )
+
+    expect(screen.getByText('No reviews yet.')).toBeInTheDocument()
   })
 
   it('invites to finish a unit when there is no can-do yet', () => {

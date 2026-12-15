@@ -382,25 +382,82 @@ export interface LearnerProgress {
   courses: { key: string; title: string; lessonsDone: number; lessonsTotal: number }[]
   items: { target: CardTarget; byMastery: Partial<Record<Mastery, number>> }[]
   canDo: { courseTitle: string; unitKey: string; unitTitle: string; statements: string[] }[]
-  /** Average per skill over 30 days (D49); `score` is null when nothing was scored. */
+  /** Average exercise score per skill over 30 days (D54); `score` is null when nothing was scored. */
   skills: { skill: Skill; score: number | null; count: number }[]
+  /** Review accuracy over 30 days (D54); `rate` 0–100 is null without reviews. */
+  memory: { correct: number; answers: number; rate: number | null }
 }
 
 /**
- * One exercise for POST /api/v1/learning/skill-attempts (D49). `score` 0–100, null when skipped;
- * no `lessonKey` for a practice session.
+ * One exercise for POST /api/v1/learning/skill-attempts (D49) or a practice session (D58). `score`
+ * 0–100, null when skipped; about a sentence or a kana (D56), never both; no `lessonKey` in practice.
  */
 export interface SkillAttempt {
   skill: Skill
   lessonKey?: string
   sentenceId?: number
+  kanaId?: number
   score: number | null
 }
 
-/** GET /api/v1/practice/{skill} (D52) */
+/** Where a practice session takes what it practises from (D55). */
+export type PracticeSource = 'MIXED' | 'UNIT' | 'MISTAKES'
+
+/** Session lengths the learner can choose (D55). */
+export type PracticeSize = 5 | 10 | 20
+
+export interface PracticeOptions {
+  size: PracticeSize
+  source: PracticeSource
+  /** The unit key, for the UNIT source. */
+  unit?: string
+}
+
+/**
+ * GET /api/v1/practice/{skill} (D52, D55): sentences, or kana when the source has none (D56). At
+ * most one list is non-empty.
+ */
 export interface PracticeSession {
   skill: Skill
+  source: PracticeSource
   sentences: SentenceItem[]
+  kana: Kana[]
+}
+
+/** One skill on the practice page (D53). */
+export interface PracticeSkillCard {
+  skill: Skill
+  /** Average over 30 days; null when not practised. */
+  score: number | null
+  count: number
+  /** False while there is nothing to practise in that skill (speaking before the first N5 lesson). */
+  open: boolean
+  /** Sentences or kana last scored below 50 in 30 days. */
+  mistakes: number
+  /** The weakest open skill. */
+  suggested: boolean
+}
+
+/** GET /api/v1/practice (D53) */
+export interface PracticeOverview {
+  skills: PracticeSkillCard[]
+  units: { key: string; title: string; courseTitle: string }[]
+  dialogues: number
+}
+
+/** GET /api/v1/practice/dialogues (D57): a dialogue to role-play. */
+export interface Dialogue {
+  lessonKey: string
+  lessonTitle: string
+  passage: Passage
+  /** Average of the best spoken score per line tried; null before the first try. */
+  bestScore: number | null
+}
+
+/** POST /api/v1/practice/sessions (D58) */
+export interface PracticeSessionResult {
+  durationSeconds: number
+  attempts: SkillAttempt[]
 }
 
 /** GET /api/v1/dictionary/lookup: `text.slice(start, end)` is the word, or the tapped character. */

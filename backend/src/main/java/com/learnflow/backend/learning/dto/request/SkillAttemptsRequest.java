@@ -16,12 +16,14 @@ public record SkillAttemptsRequest(
     public static final int MAX_ATTEMPTS = 50;
 
     /**
-     * One exercise. {@code lessonKey} and {@code sentenceId} are optional; {@code score} 0–100 is
-     * null when the learner skipped it.
+     * One exercise. {@code lessonKey}, {@code sentenceId} and {@code kanaId} are optional, and at
+     * most one of the last two is set (D56); {@code score} 0–100 is null when the learner skipped
+     * it.
      */
     public record Attempt(
             @NotNull Skill skill,
             String lessonKey,
             Long sentenceId,
+            Long kanaId,
             @Min(0) @Max(100) Integer score) {}
 }
