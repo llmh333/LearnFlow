@@ -75,7 +75,7 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D54 | Điểm kỹ năng tách khỏi ôn tập (2026-12-15) | **Sửa D49/D52**: điểm 4 kỹ năng và kỹ năng yếu nhất chỉ từ `skill_attempt`; kỹ năng chưa luyện xếp trước; ôn tập hiện riêng thành chỉ số "Ghi nhớ" (tỉ lệ đúng 30 ngày) |
 | D55 | Tuỳ chọn phiên luyện (2026-12-15) | `size` 5/10/20 (mặc định 10), `source` `mixed`/`unit`/`mistakes` (lượt gần nhất < 50 trong 30 ngày); `GET /practice` trả tóm tắt |
 | D56 | Luyện tập cho người học Kana (2026-12-15) | Nghe/đọc/viết từ kana đã học; nói mở sau bài đầu tiên có câu; `skill_attempt.kana_id` |
-| D57 | Nhập vai hội thoại (2026-12-15) | `/practice/roleplay`: chọn hội thoại của bài đã xong, chọn vai, mức "Có chữ"/"Thử thách"; vai kia đọc bằng TTS, lượt mình nói và được chấm D50; mỗi dòng ghi một lượt SPEAKING |
+| D57 | Nhập vai hội thoại (2026-12-15) | `/practice/roleplay`: chọn hội thoại của bài đã xong, chọn vai, mức "Có chữ"/"Thử thách"; vai kia đọc bằng TTS, lượt mình nói và được chấm D50; mỗi dòng ghi một lượt SPEAKING; được bỏ qua một dòng (điểm null) khi không nói được |
 | D58 | Thời gian luyện tập (2026-12-15) | `activity_log` thêm `PRACTICE`; `POST /practice/sessions` ghi lượt + thời gian, nên luyện tập tính vào mục tiêu ngày và streak |
 | D59 | Màn kết quả phiên (2026-12-15) | Điểm từng câu theo màu, "Luyện lại N câu yếu" (< 80) chạy ngay một vòng mới |
 
