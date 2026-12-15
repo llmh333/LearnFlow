@@ -5,20 +5,25 @@ import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
- * Picks the sentences of a practice session (D52): never practised in that skill first (in the
- * order given, i.e. course order), then the lowest average score, then the fewest attempts. Pure.
+ * Picks the sentences or kana of a practice session (D52, D55): never practised in that skill first
+ * (in the order given, i.e. course order), then the lowest average score, then the fewest attempts.
+ * Pure.
  */
 public final class PracticePicker {
 
-    public static final int SESSION_SIZE = 5;
+    /** Session lengths the learner can choose (D55). */
+    public static final Set<Integer> SIZES = Set.of(5, 10, 20);
+
+    public static final int DEFAULT_SIZE = 10;
 
     private PracticePicker() {}
 
     /**
-     * @param sentenceIds candidates in course order; duplicates count once
-     * @param totals scored attempts of the skill per sentence; absent = never practised
+     * @param sentenceIds candidates (sentence or kana ids) in course order; duplicates count once
+     * @param totals scored attempts of the skill per candidate; absent = never practised
      */
     public static List<Long> pick(List<Long> sentenceIds, Map<Long, Total> totals, int size) {
         List<Long> unique = List.copyOf(new LinkedHashSet<>(sentenceIds));

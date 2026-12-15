@@ -5,12 +5,16 @@ import com.learnflow.backend.common.error.ConflictException;
 import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.curriculum.domain.PassageKind;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.LessonSummaryResponse;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.UnitResponse;
+import com.learnflow.backend.curriculum.dto.response.GrammarItemResponse;
 import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
+import com.learnflow.backend.curriculum.dto.response.PassageResponse;
+import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.learning.domain.ActivityLog;
 import com.learnflow.backend.learning.domain.ActivityType;
@@ -24,6 +28,11 @@ import com.learnflow.backend.learning.dto.response.CourseProgressResponse.UnitPr
 import com.learnflow.backend.learning.dto.response.CourseTestResponse;
 import com.learnflow.backend.learning.dto.response.KanaProgressResponse;
 import com.learnflow.backend.learning.dto.response.LessonResponse;
+import com.learnflow.backend.learning.dto.response.PracticePoolResponse;
+import com.learnflow.backend.learning.dto.response.PracticePoolResponse.PoolDialogueResponse;
+import com.learnflow.backend.learning.dto.response.PracticePoolResponse.PoolKanaResponse;
+import com.learnflow.backend.learning.dto.response.PracticePoolResponse.PoolSentenceResponse;
+import com.learnflow.backend.learning.dto.response.PracticePoolResponse.UnitOptionResponse;
 import com.learnflow.backend.learning.dto.response.TestOutResponse;
 import com.learnflow.backend.learning.dto.response.UnitTestResponse;
 import com.learnflow.backend.learning.engine.LessonUnlocker;
@@ -34,8 +43,10 @@ import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
@@ -76,16 +87,67 @@ public class LearningService {
         return toProgress(load(userId, curriculumService.getCourse(courseKey)));
     }
 
-    /** Keys of every lesson the user completed or tested out of, in course order. */
+    /**
+     * What done lessons teach that practice can use (D55–D57): their sentences (lesson sentences,
+     * grammar examples, passage lines), kana and dialogues, in course order.
+     */
+    // shortcut: loads every done lesson's content per request; fine for N5–N4 (≈100 lessons),
+    // cache lesson content when the course tree grows.
     @Transactional(readOnly = true)
-    public List<String> doneLessonKeys(Long userId) {
-        return curriculumService.listCourses().stream()
-                .map(c -> getCourseProgress(userId, c.key()))
-                .flatMap(c -> c.units().stream())
-                .flatMap(u -> u.lessons().stream())
-                .filter(l -> l.state().isDone())
-                .map(LessonProgressResponse::key)
-                .toList();
+    public PracticePoolResponse practicePool(Long userId) {
+        List<UnitOptionResponse> units = new ArrayList<>();
+        List<PoolSentenceResponse> sentences = new ArrayList<>();
+        List<PoolKanaResponse> kana = new ArrayList<>();
+        List<PoolDialogueResponse> dialogues = new ArrayList<>();
+        Set<Long> seenSentences = new HashSet<>();
+        Set<Long> seenKana = new HashSet<>();
+        for (CourseResponse tree : curriculumService.listCourses()) {
+            CourseProgressResponse course = getCourseProgress(userId, tree.key());
+            for (UnitProgressResponse unit : course.units()) {
+                boolean used = false;
+                for (LessonProgressResponse done :
+                        unit.lessons().stream().filter(l -> l.state().isDone()).toList()) {
+                    LessonContentResponse lesson = curriculumService.getLessonContent(done.key());
+                    for (SentenceItemResponse s : lessonSentences(lesson)) {
+                        if (seenSentences.add(s.id())) {
+                            sentences.add(new PoolSentenceResponse(unit.key(), s));
+                            used = true;
+                        }
+                    }
+                    for (KanaResponse k : lesson.kana()) {
+                        if (seenKana.add(k.id())) {
+                            kana.add(new PoolKanaResponse(unit.key(), k));
+                            used = true;
+                        }
+                    }
+                    PassageResponse passage = lesson.passage();
+                    if (passage != null && passage.kind() == PassageKind.DIALOGUE) {
+                        dialogues.add(
+                                new PoolDialogueResponse(lesson.key(), lesson.title(), passage));
+                    }
+                }
+                if (used) {
+                    units.add(new UnitOptionResponse(unit.key(), unit.title(), course.title()));
+                }
+            }
+        }
+        return new PracticePoolResponse(units, sentences, kana, dialogues);
+    }
+
+    /** Records the time of a practice session (D58) toward minutes studied and the streak. */
+    public void recordPractice(Long userId, Integer durationSeconds) {
+        logActivity(userId, ActivityType.PRACTICE, null, null, durationSeconds, Instant.now(clock));
+    }
+
+    private static List<SentenceItemResponse> lessonSentences(LessonContentResponse lesson) {
+        List<SentenceItemResponse> all = new ArrayList<>(lesson.sentences());
+        for (GrammarItemResponse g : lesson.grammar()) {
+            all.addAll(g.examples());
+        }
+        if (lesson.passage() != null) {
+            lesson.passage().lines().forEach(l -> all.add(l.sentence()));
+        }
+        return all;
     }
 
     /** An open lesson; 409 while it is locked. */

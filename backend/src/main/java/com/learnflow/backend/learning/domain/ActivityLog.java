@@ -14,7 +14,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/** One finished lesson or test-out (D29). Append-only. */
+/** One finished lesson, test-out (D29) or practice session (D58). Append-only. */
 @Entity
 @Table(name = "activity_log")
 @Getter

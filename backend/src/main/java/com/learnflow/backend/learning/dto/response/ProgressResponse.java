@@ -18,8 +18,10 @@ public record ProgressResponse(
         List<ItemCountResponse> items,
         /** Can-do statements of every finished unit, in course order. */
         List<CanDoResponse> canDo,
-        /** Average score per skill over the last 30 days (D49), speaking first. */
-        List<SkillScoreResponse> skills) {
+        /** Average exercise score per skill over the last 30 days (D54), speaking first. */
+        List<SkillScoreResponse> skills,
+        /** Review accuracy over the last 30 days (D54), apart from the skill scores. */
+        MemoryResponse memory) {
 
     public record DayResponse(LocalDate date, int minutes, boolean studied) {}
 
@@ -30,6 +32,9 @@ public record ProgressResponse(
 
     /** {@code score} 0–100 is null when nothing of that skill was scored in the period. */
     public record SkillScoreResponse(Skill skill, Integer score, long count) {}
+
+    /** {@code rate} 0–100 is null when no review was answered in the period. */
+    public record MemoryResponse(long correct, long answers, Integer rate) {}
 
     public record CanDoResponse(
             String courseTitle, String unitKey, String unitTitle, List<String> statements) {}

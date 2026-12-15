@@ -17,14 +17,13 @@ import com.learnflow.backend.learning.dto.response.ProgressResponse.CanDoRespons
 import com.learnflow.backend.learning.dto.response.ProgressResponse.CourseSummaryResponse;
 import com.learnflow.backend.learning.dto.response.ProgressResponse.DayResponse;
 import com.learnflow.backend.learning.dto.response.ProgressResponse.ItemCountResponse;
+import com.learnflow.backend.learning.dto.response.ProgressResponse.MemoryResponse;
 import com.learnflow.backend.learning.dto.response.ProgressResponse.SkillScoreResponse;
 import com.learnflow.backend.learning.dto.response.StreakResponse;
 import com.learnflow.backend.learning.dto.response.TodayResponse;
 import com.learnflow.backend.learning.dto.response.TodayResponse.StepResponse;
 import com.learnflow.backend.learning.engine.MasteryRule;
 import com.learnflow.backend.learning.engine.SkillScorer;
-import com.learnflow.backend.learning.engine.SkillScorer.Score;
-import com.learnflow.backend.learning.engine.SkillScorer.Total;
 import com.learnflow.backend.learning.engine.StreakCalculator;
 import com.learnflow.backend.learning.engine.StreakCalculator.Streak;
 import com.learnflow.backend.learning.engine.TodayPlanner;
@@ -33,7 +32,6 @@ import com.learnflow.backend.learning.engine.TodayPlanner.NextLesson;
 import com.learnflow.backend.learning.engine.TodayPlanner.Step;
 import com.learnflow.backend.srs.SrsService;
 import com.learnflow.backend.srs.domain.CardTarget;
-import com.learnflow.backend.srs.domain.QuestionType;
 import com.learnflow.backend.srs.dto.response.AnswerCountResponse;
 import com.learnflow.backend.srs.dto.response.CardSummaryResponse;
 import java.time.LocalDate;
@@ -56,7 +54,7 @@ public class ProgressService {
 
     private static final int WEEK = 7;
 
-    /** Days of skill scores on the progress screen (D49). */
+    /** Days of skill scores and of review accuracy on the progress screen (D49, D54). */
     static final int SKILL_CHART_DAYS = 30;
 
     /** Days of skill scores that pick today's practice skill (D52). */
@@ -119,6 +117,8 @@ public class ProgressService {
                         .filter(Objects::nonNull)
                         .map(l -> new DoneLesson(l.key(), l.title()))
                         .toList();
+        // D53/D56: practice is open once a done lesson (Kana included) has something to practise.
+        Set<Skill> open = learningService.practicePool(userId).openSkills();
         List<Step> steps =
                 TodayPlanner.plan(
                         new TodayPlanner.Input(
@@ -128,8 +128,10 @@ public class ProgressService {
                                 doneToday,
                                 next,
                                 srsService.newCardsToday(userId) >= profile.dailyNewItems(),
-                                leveledLessonDone(trees, courses),
-                                SkillScorer.weakest(skillScores(userId, today, WEAKEST_SKILL_DAYS)),
+                                !open.isEmpty(),
+                                SkillScorer.weakest(
+                                        skillService.scores(userId, today, WEAKEST_SKILL_DAYS),
+                                        open),
                                 skillService.practisedOn(userId, today)));
         Map<LocalDate, Long> seconds = secondsByDay(userId, today);
         return new TodayResponse(
@@ -195,37 +197,25 @@ public class ProgressService {
                 summaries,
                 itemCounts(srsService.cardSummaries(userId)),
                 canDo,
-                skillScores(userId, today, SKILL_CHART_DAYS).values().stream()
+                skillService.scores(userId, today, SKILL_CHART_DAYS).values().stream()
                         .map(s -> new SkillScoreResponse(s.skill(), s.score(), s.count()))
-                        .toList());
+                        .toList(),
+                memory(userId, today));
     }
 
-    /** Skill scores over the last {@code days} local days, today included. */
-    private Map<Skill, Score> skillScores(Long userId, LocalDate today, int days) {
-        LocalDate from = today.minusDays(days - 1L);
-        Map<QuestionType, Total> reviews = new EnumMap<>(QuestionType.class);
-        for (AnswerCountResponse c : srsService.answerCountsSince(userId, from)) {
-            reviews.put(c.questionType(), SkillScorer.reviews(c.answers(), c.correct()));
+    /** Review accuracy over the chart's days (D54): answered correctly (not AGAIN) / answered. */
+    private MemoryResponse memory(Long userId, LocalDate today) {
+        long answers = 0;
+        long correct = 0;
+        for (AnswerCountResponse c :
+                srsService.answerCountsSince(userId, today.minusDays(SKILL_CHART_DAYS - 1L))) {
+            answers += c.answers();
+            correct += c.correct();
         }
-        return SkillScorer.scores(skillService.totalsSince(userId, from), reviews);
-    }
-
-    /**
-     * Whether a lesson of a leveled course (N5, not Kana) is done: practice needs sentences from
-     * done lessons (D52).
-     */
-    private static boolean leveledLessonDone(
-            List<CourseResponse> trees, List<CourseProgressResponse> courses) {
-        Set<String> leveled =
-                trees.stream()
-                        .filter(c -> c.level() != null)
-                        .map(CourseResponse::key)
-                        .collect(Collectors.toSet());
-        return courses.stream()
-                .filter(c -> leveled.contains(c.key()))
-                .flatMap(c -> c.units().stream())
-                .flatMap(u -> u.lessons().stream())
-                .anyMatch(l -> l.state().isDone());
+        return new MemoryResponse(
+                correct,
+                answers,
+                answers == 0 ? null : (int) Math.round(correct * 100.0 / answers));
     }
 
     private List<CourseProgressResponse> courseProgress(Long userId, List<CourseResponse> trees) {
