@@ -73,11 +73,18 @@ export function MicNotice({
 export function ShadowingExercise({
   sentence,
   onDone,
+  challenge = false,
+  instruction = 'Listen, then say it aloud',
 }: {
   sentence: SentenceItem
   onDone: (score: number) => void
+  /** Show only the meaning: the learner says the sentence from memory (role-play, D57). */
+  challenge?: boolean
+  instruction?: string
 }) {
   const supported = isRecognitionSupported()
+  const [hint, setHint] = useState(false)
+  const showText = !challenge || hint
   const [noticeOpen, setNoticeOpen] = useState(false)
   const [listening, setListening] = useState(false)
   const [heard, setHeard] = useState<{ text: string; score: number } | null>(null)
@@ -114,22 +121,34 @@ export function ShadowingExercise({
 
   return (
     <Flex vertical gap={20} align="center" className="w-full">
-      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-        Listen, then say it aloud
-      </p>
+      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">{instruction}</p>
       <Flex vertical gap={4} align="center">
-        <Flex align="center" gap={8}>
-          <RubyText
-            text={sentence.text}
-            reading={sentence.reading}
-            furigana={sentence.furigana}
-            className="text-2xl font-bold leading-loose text-slate-800 dark:text-slate-100"
-          />
-          <PronounceButton word={sentence.text} languageCode="ja" size={18} />
-        </Flex>
-        <span lang="vi" className="text-sm text-slate-600 dark:text-slate-300">
+        {showText && (
+          <Flex align="center" gap={8}>
+            <RubyText
+              text={sentence.text}
+              reading={sentence.reading}
+              furigana={sentence.furigana}
+              className="text-2xl font-bold leading-loose text-slate-800 dark:text-slate-100"
+            />
+            <PronounceButton word={sentence.text} languageCode="ja" size={18} />
+          </Flex>
+        )}
+        <span
+          lang="vi"
+          className={
+            showText
+              ? 'text-sm text-slate-600 dark:text-slate-300'
+              : 'text-xl font-bold text-slate-800 dark:text-slate-100'
+          }
+        >
           {sentence.translationVi}
         </span>
+        {!showText && (
+          <Button type="button" variant="ghost" size="sm" onClick={() => setHint(true)}>
+            Show the sentence
+          </Button>
+        )}
       </Flex>
 
       {supported && (

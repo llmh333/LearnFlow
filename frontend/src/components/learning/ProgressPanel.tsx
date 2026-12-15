@@ -98,7 +98,7 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
       <section aria-label="Skills">
         <h2 className="mb-1 text-lg font-extrabold text-slate-800 dark:text-slate-100">Skills</h2>
         <p className="mb-3 text-xs text-slate-500">
-          Average of your exercises and reviews over the last 30 days.
+          Average of your lesson and practice exercises over the last 30 days.
         </p>
         <Flex vertical gap={10}>
           {progress.skills.map((s) => (
@@ -119,6 +119,32 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
             </Flex>
           ))}
         </Flex>
+      </section>
+
+      <section aria-label="Memory">
+        <h2 className="mb-1 text-lg font-extrabold text-slate-800 dark:text-slate-100">Memory</h2>
+        <p className="mb-3 text-xs text-slate-500">
+          How often you remembered in review, last 30 days.
+        </p>
+        {progress.memory.rate === null ? (
+          <p className="text-sm text-slate-500">No reviews yet.</p>
+        ) : (
+          <Flex vertical gap={2}>
+            <Flex justify="space-between" className="text-sm font-semibold">
+              <span>
+                {progress.memory.correct} of {progress.memory.answers} remembered
+              </span>
+              <span className="text-slate-500">{progress.memory.rate}%</span>
+            </Flex>
+            <Progress
+              percent={progress.memory.rate}
+              showInfo={false}
+              strokeColor="#1cb0f6"
+              size="small"
+              aria-label="Memory rate"
+            />
+          </Flex>
+        )}
       </section>
 
       <section aria-label="You can now">

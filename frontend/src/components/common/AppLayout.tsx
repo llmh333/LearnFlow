@@ -28,6 +28,7 @@ const NAV_ITEMS = [
   { to: '/today', label: 'Today', emoji: '🏠' },
   { to: '/courses', label: 'Learning Path', emoji: '🗺️' },
   { to: '/review', label: 'Review', emoji: '🔁' },
+  { to: '/practice', label: 'Practice', emoji: '🎯', badge: 'New' },
   { to: '/vocabulary', label: 'Từ vựng & Tra cứu', emoji: '📖', badge: 'JLPT' },
   { to: '/ai-tutor', label: 'AI Tutor', emoji: '💬', badge: 'Live' },
   { to: '/me', label: 'Me & Progress', emoji: '🏆' },

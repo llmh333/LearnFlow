@@ -2,17 +2,19 @@ import { useState } from 'react'
 import { Flex, Progress } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { SkillExerciseView } from './SkillExerciseView'
-import { isScored, SKILL_LABELS, type Exercise } from '@/lib/skillExercises'
+import { exerciseTarget, SKILL_LABELS, type Exercise } from '@/lib/skillExercises'
 import type { Skill } from '@/types/domain'
 
-/** A scored exercise: its sentence and score, null when skipped (D49). */
+/**
+ * A scored exercise: the sentence or kana it was about (D56), what it showed, and its score, null
+ * when skipped (D49). `index` is its place in the exercises given.
+ */
 export interface ExerciseResult {
-  sentenceId: number
+  index: number
+  sentenceId?: number
+  kanaId?: number
+  text: string
   score: number | null
-}
-
-function sentenceIdOf(e: Exercise): number | null {
-  return e.kind === 'passage' ? null : e.sentence.id
 }
 
 /**
@@ -35,13 +37,13 @@ export function SkillPartRunner({
   const exercise = exercises[index]
   if (!exercise) return null
 
-  const record = (e: Exercise, score: number | null): ExerciseResult[] => {
-    const id = sentenceIdOf(e)
-    return isScored(e) && id !== null ? [{ sentenceId: id, score }] : []
+  const record = (e: Exercise, at: number, score: number | null): ExerciseResult[] => {
+    const target = exerciseTarget(e)
+    return target ? [{ index: at, ...target, score }] : []
   }
 
   const next = (score: number | null) => {
-    const all = [...results, ...record(exercise, score)]
+    const all = [...results, ...record(exercise, index, score)]
     if (index + 1 >= exercises.length) {
       onFinish(all)
       return
@@ -51,7 +53,7 @@ export function SkillPartRunner({
   }
 
   const skip = () =>
-    onFinish([...results, ...exercises.slice(index).flatMap((e) => record(e, null))])
+    onFinish([...results, ...exercises.slice(index).flatMap((e, i) => record(e, index + i, null))])
 
   return (
     <Flex vertical gap={20} className="w-full">

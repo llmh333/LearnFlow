@@ -50,6 +50,7 @@ const PROGRESS: LearnerProgress = {
   items: [],
   canDo: [],
   skills: [],
+  memory: { correct: 0, answers: 0, rate: null },
 }
 
 vi.mock('@/hooks/useLearning', () => ({

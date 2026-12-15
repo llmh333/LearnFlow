@@ -15,6 +15,9 @@ import {
   mockToday,
   mockUnitTest,
   mockLookup,
+  mockDialogues,
+  mockFinishPractice,
+  mockPracticeOverview,
   mockPracticeSession,
 } from './data/learning'
 import { MOCK_WORDS, MOCK_LEVEL_COUNTS, toWordSummary } from './data/dictionary'
@@ -40,7 +43,14 @@ import {
 import { MOCK_AUTH_RESPONSE } from './data/auth'
 import { ApiError } from '@/api/client'
 import type { ConversationSummaryResult } from '@/api/ai'
-import type { AuthResponse, ProfileUpdate, ReviewAnswer, Skill } from '@/types/domain'
+import type {
+  AuthResponse,
+  PracticeSource,
+  ProfileUpdate,
+  ReviewAnswer,
+  Skill,
+  SkillAttempt,
+} from '@/types/domain'
 
 function delay(ms = 180): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -404,8 +414,19 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
       return mockLesson(parts[3]) as T
     }
     if (p === '/learning/skill-attempts' && method === 'POST') return undefined as T
+    if (p === '/practice' && method === 'GET') return mockPracticeOverview() as T
+    if (p === '/practice/dialogues' && method === 'GET') return mockDialogues() as T
+    if (p === '/practice/sessions' && method === 'POST') {
+      mockFinishPractice((body.attempts as SkillAttempt[] | undefined) ?? [], durationSeconds)
+      return undefined as T
+    }
     if (p.startsWith('/practice/') && method === 'GET') {
-      return mockPracticeSession(parts[2].toUpperCase() as Skill) as T
+      const size = Number(url.searchParams.get('size') ?? 10)
+      return mockPracticeSession(parts[2].toUpperCase() as Skill, {
+        size: size === 5 || size === 20 ? size : 10,
+        source: (url.searchParams.get('source') ?? 'mixed').toUpperCase() as PracticeSource,
+        unit: url.searchParams.get('unit') ?? undefined,
+      }) as T
     }
     if (p === '/dictionary/lookup' && method === 'GET') {
       return mockLookup(
