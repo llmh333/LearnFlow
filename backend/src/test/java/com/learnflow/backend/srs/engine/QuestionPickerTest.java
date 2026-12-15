@@ -80,4 +80,27 @@ class QuestionPickerTest {
         assertThat(QuestionPicker.forHanCharacter(new Schedule(CardState.REVIEW, 1, 2.5)))
                 .isEqualTo(QuestionType.KANJI_TO_READING);
     }
+
+    @Test
+    void grammar_clozeWhileLearning_andYoungReviews() {
+        assertThat(QuestionPicker.forGrammar(new Schedule(CardState.NEW, 0, 2.5), true, 1))
+                .isEqualTo(QuestionType.GRAMMAR_CLOZE);
+        assertThat(QuestionPicker.forGrammar(new Schedule(CardState.REVIEW, 5.9, 2.5), true, 1))
+                .isEqualTo(QuestionType.GRAMMAR_CLOZE);
+    }
+
+    @Test
+    void matureGrammar_alternatesWithRebuilding() {
+        Schedule mature = new Schedule(CardState.REVIEW, 6, 2.5);
+        assertThat(QuestionPicker.forGrammar(mature, true, 1))
+                .isEqualTo(QuestionType.GRAMMAR_BUILD);
+        assertThat(QuestionPicker.forGrammar(mature, true, 2))
+                .isEqualTo(QuestionType.GRAMMAR_CLOZE);
+    }
+
+    @Test
+    void grammarWithoutACloze_isRebuilt() {
+        assertThat(QuestionPicker.forGrammar(new Schedule(CardState.NEW, 0, 2.5), false, 0))
+                .isEqualTo(QuestionType.GRAMMAR_BUILD);
+    }
 }

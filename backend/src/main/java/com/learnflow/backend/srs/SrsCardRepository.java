@@ -25,6 +25,8 @@ public interface SrsCardRepository extends JpaRepository<SrsCard, Long> {
 
     List<SrsCard> findByUserIdAndHanCharacterIdIn(Long userId, Collection<Long> hanCharacterIds);
 
+    List<SrsCard> findByUserIdAndGrammarPointIdIn(Long userId, Collection<Long> grammarPointIds);
+
     /** Cards created since the start of the user's local day: the "new items today" count. */
     long countByUserIdAndCreatedAtGreaterThanEqual(Long userId, Instant since);
 }

@@ -47,6 +47,16 @@ class ArchitectureTest {
                             resideInAPackage("..srs..").and(simpleNameEndingWith("Repository")))
                     .because("AI must go through srs.ReviewService, never a repository directly");
 
+    @ArchTest
+    static final ArchRule mistake_book_does_not_depend_on_ai =
+            noClasses()
+                    .that()
+                    .resideInAPackage("..mistake..")
+                    .should()
+                    .dependOnClassesThat()
+                    .resideInAPackage("..ai..")
+                    .because("AI writes into the mistake book through MistakeService (D65)");
+
     /** Rule 2: a module reaches another module's data only through that module's Service. */
     @ArchTest
     static final ArchRule repositories_are_used_only_inside_their_own_module =

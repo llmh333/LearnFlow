@@ -74,6 +74,7 @@ public class SrsCard {
             case KANA -> card.kanaId = targetId;
             case WORD -> card.wordId = targetId;
             case HAN_CHARACTER -> card.hanCharacterId = targetId;
+            case GRAMMAR_POINT -> card.grammarPointId = targetId;
         }
         card.state = state;
         card.intervalDays = intervalDays;
@@ -83,7 +84,7 @@ public class SrsCard {
         return card;
     }
 
-    /** The content kind this card asks about; null for kinds R3 cannot ask yet (grammar). */
+    /** The content kind this card asks about. */
     public CardTarget target() {
         if (kanaId != null) {
             return CardTarget.KANA;
@@ -91,18 +92,15 @@ public class SrsCard {
         if (wordId != null) {
             return CardTarget.WORD;
         }
-        return hanCharacterId != null ? CardTarget.HAN_CHARACTER : null;
+        return hanCharacterId != null ? CardTarget.HAN_CHARACTER : CardTarget.GRAMMAR_POINT;
     }
 
     public Long targetId() {
-        CardTarget target = target();
-        if (target == null) {
-            return null;
-        }
-        return switch (target) {
+        return switch (target()) {
             case KANA -> kanaId;
             case WORD -> wordId;
             case HAN_CHARACTER -> hanCharacterId;
+            case GRAMMAR_POINT -> grammarPointId;
         };
     }
 

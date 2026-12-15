@@ -86,6 +86,8 @@ public final class ApiPaths {
             public static final String COURSE_TEST = "/courses/{courseKey}/test";
             public static final String COURSE_TEST_OUT = "/courses/{courseKey}/test-out";
             public static final String SKILL_ATTEMPTS = "/skill-attempts";
+            public static final String GRAMMAR = "/grammar";
+            public static final String GRAMMAR_POINT = "/grammar/{grammarKey}";
 
             private Learning() {}
         }
@@ -106,6 +108,13 @@ public final class ApiPaths {
             public static final String SESSIONS = "/sessions";
 
             private Practice() {}
+        }
+
+        public static final class Mistakes {
+            public static final String BASE = V1.ROOT + "/mistakes";
+            public static final String DUE = "/due";
+
+            private Mistakes() {}
         }
 
         public static final class Ai {

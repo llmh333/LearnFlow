@@ -5,8 +5,10 @@ import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.curriculum.dto.response.GrammarItemResponse;
 import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
+import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.srs.domain.CardState;
 import com.learnflow.backend.srs.domain.CardTarget;
@@ -20,8 +22,10 @@ import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import com.learnflow.backend.srs.dto.response.CardSummaryResponse;
 import com.learnflow.backend.srs.dto.response.DueCardsResponse;
 import com.learnflow.backend.srs.dto.response.ReviewCardResponse;
+import com.learnflow.backend.srs.dto.response.ReviewCardResponse.ClozeResponse;
 import com.learnflow.backend.srs.dto.response.ReviewResultResponse;
 import com.learnflow.backend.srs.engine.ChoiceBuilder;
+import com.learnflow.backend.srs.engine.GrammarCloze;
 import com.learnflow.backend.srs.engine.QuestionPicker;
 import com.learnflow.backend.srs.engine.RatingPolicy;
 import com.learnflow.backend.srs.engine.Schedule;
@@ -36,6 +40,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.function.Function;
@@ -171,7 +176,6 @@ public class SrsService {
     @Transactional(readOnly = true)
     public List<CardSummaryResponse> cardSummaries(Long userId) {
         return cardRepository.findByUserId(userId).stream()
-                .filter(c -> c.target() != null)
                 .map(c -> new CardSummaryResponse(c.target(), c.getState(), c.getIntervalDays()))
                 .toList();
     }
@@ -180,14 +184,9 @@ public class SrsService {
     @Transactional(readOnly = true)
     public DueCardsResponse due(Long userId, int limit) {
         Instant now = Instant.now(clock);
-        // Grammar cards are not asked before R6 (D24).
         List<SrsCard> cards =
-                cardRepository
-                        .findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
-                                userId, now, PageRequest.of(0, Math.clamp(limit, 1, MAX_DUE_LIMIT)))
-                        .stream()
-                        .filter(c -> c.target() != null)
-                        .toList();
+                cardRepository.findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
+                        userId, now, PageRequest.of(0, Math.clamp(limit, 1, MAX_DUE_LIMIT)));
         Questions questions =
                 new Questions(
                         byId(
@@ -202,10 +201,14 @@ public class SrsService {
                                 idsOf(cards, CardTarget.HAN_CHARACTER),
                                 curriculumService::getHanCharacters,
                                 HanCharacterItemResponse::id),
+                        byId(
+                                idsOf(cards, CardTarget.GRAMMAR_POINT),
+                                curriculumService::getGrammarPoints,
+                                GrammarItemResponse::id),
                         accountService.today(userId).toEpochDay());
         return new DueCardsResponse(
                 cardRepository.countByUserIdAndDueAtLessThanEqual(userId, now),
-                cards.stream().map(questions::ask).toList());
+                cards.stream().map(questions::ask).filter(Objects::nonNull).toList());
     }
 
     public ReviewResultResponse review(Long userId, Long cardId, ReviewRequest request) {
@@ -241,6 +244,7 @@ public class SrsService {
         private final Map<Long, KanaResponse> kana;
         private final Map<Long, WordItemResponse> words;
         private final Map<Long, HanCharacterItemResponse> characters;
+        private final Map<Long, GrammarItemResponse> grammar;
         private final long epochDay;
         private final Map<KanaScript, List<KanaResponse>> kanaPools = new HashMap<>();
         private final Map<String, List<WordItemResponse>> wordPools = new HashMap<>();
@@ -250,13 +254,16 @@ public class SrsService {
                 Map<Long, KanaResponse> kana,
                 Map<Long, WordItemResponse> words,
                 Map<Long, HanCharacterItemResponse> characters,
+                Map<Long, GrammarItemResponse> grammar,
                 long epochDay) {
             this.kana = kana;
             this.words = words;
             this.characters = characters;
+            this.grammar = grammar;
             this.epochDay = epochDay;
         }
 
+        /** The card's question; null for a grammar point without an example to ask about. */
         ReviewCardResponse ask(SrsCard card) {
             Random random = new Random(card.getId() * 31 + epochDay);
             return switch (card.target()) {
@@ -264,7 +271,55 @@ public class SrsService {
                 case WORD -> askWord(card, words.get(card.getWordId()), random);
                 case HAN_CHARACTER ->
                         askCharacter(card, characters.get(card.getHanCharacterId()), random);
+                case GRAMMAR_POINT ->
+                        askGrammar(card, grammar.get(card.getGrammarPointId()), random);
             };
+        }
+
+        /** A cloze or a rebuild of one example, which changes from day to day (D63). */
+        private ReviewCardResponse askGrammar(SrsCard card, GrammarItemResponse g, Random random) {
+            if (g == null || g.examples().isEmpty()) {
+                return null;
+            }
+            long variant = card.getId() + epochDay;
+            SentenceItemResponse sentence =
+                    g.examples().get((int) Math.floorMod(variant, g.examples().size()));
+            String language = g.key().substring(0, g.key().indexOf('.'));
+            GrammarCloze.Cloze cloze =
+                    GrammarCloze.of(
+                            g.pattern(),
+                            sentence.text(),
+                            curriculumService.grammarClozeClasses(language),
+                            curriculumService.grammarClozeExclusions(language),
+                            variant / 2,
+                            random);
+            QuestionType type = QuestionPicker.forGrammar(scheduleOf(card), cloze != null, variant);
+            if (type == QuestionType.GRAMMAR_CLOZE) {
+                return new ReviewCardResponse(
+                        card.getId(),
+                        card.getState(),
+                        type,
+                        null,
+                        null,
+                        null,
+                        g,
+                        sentence,
+                        new ClozeResponse(cloze.before(), cloze.after()),
+                        cloze.answer(),
+                        cloze.options());
+            }
+            return new ReviewCardResponse(
+                    card.getId(),
+                    card.getState(),
+                    type,
+                    null,
+                    null,
+                    null,
+                    g,
+                    sentence,
+                    null,
+                    sentence.text(),
+                    List.of());
         }
 
         private ReviewCardResponse askKana(SrsCard card, KanaResponse k, Random random) {
@@ -397,7 +452,17 @@ public class SrsService {
                 String answer,
                 List<String> options) {
             return new ReviewCardResponse(
-                    card.getId(), card.getState(), type, kana, word, character, answer, options);
+                    card.getId(),
+                    card.getState(),
+                    type,
+                    kana,
+                    word,
+                    character,
+                    null,
+                    null,
+                    null,
+                    answer,
+                    options);
         }
     }
 
@@ -406,6 +471,7 @@ public class SrsService {
             case KANA -> cardRepository.findByUserIdAndKanaIdIn(userId, ids);
             case WORD -> cardRepository.findByUserIdAndWordIdIn(userId, ids);
             case HAN_CHARACTER -> cardRepository.findByUserIdAndHanCharacterIdIn(userId, ids);
+            case GRAMMAR_POINT -> cardRepository.findByUserIdAndGrammarPointIdIn(userId, ids);
         };
     }
 

@@ -7,7 +7,6 @@ import com.learnflow.backend.curriculum.dto.response.PassageResponse.LineRespons
 import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.learning.LearningService;
 import com.learnflow.backend.learning.SkillService;
-import com.learnflow.backend.learning.SkillService.Mistakes;
 import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.learning.dto.request.SkillAttemptsRequest.Attempt;
 import com.learnflow.backend.learning.dto.response.PracticePoolResponse;
@@ -16,6 +15,8 @@ import com.learnflow.backend.learning.dto.response.PracticePoolResponse.PoolKana
 import com.learnflow.backend.learning.dto.response.PracticePoolResponse.PoolSentenceResponse;
 import com.learnflow.backend.learning.engine.SkillScorer;
 import com.learnflow.backend.learning.engine.SkillScorer.Score;
+import com.learnflow.backend.mistake.MistakeService;
+import com.learnflow.backend.mistake.MistakeService.Targets;
 import com.learnflow.backend.practice.domain.PracticeSource;
 import com.learnflow.backend.practice.dto.request.PracticeSessionRequest;
 import com.learnflow.backend.practice.dto.response.DialogueResponse;
@@ -47,7 +48,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class PracticeService {
 
-    /** Days of scores and mistakes on the practice page, as on the progress screen (D54). */
+    /** Days of scores on the practice page, as on the progress screen (D54). */
     static final int SCORE_DAYS = 30;
 
     /** Days of scores that pick the suggested skill, as on Today (D52). */
@@ -55,14 +56,17 @@ public class PracticeService {
 
     private final LearningService learningService;
     private final SkillService skillService;
+    private final MistakeService mistakeService;
     private final AccountService accountService;
 
     public PracticeService(
             LearningService learningService,
             SkillService skillService,
+            MistakeService mistakeService,
             AccountService accountService) {
         this.learningService = learningService;
         this.skillService = skillService;
+        this.mistakeService = mistakeService;
         this.accountService = accountService;
     }
 
@@ -72,8 +76,8 @@ public class PracticeService {
         PracticePoolResponse pool = learningService.practicePool(userId);
         Set<Skill> open = pool.openSkills();
         Map<Skill, Score> scores = skillService.scores(userId, today, SCORE_DAYS);
-        Map<Skill, Mistakes> mistakes =
-                skillService.mistakesSince(userId, today.minusDays(SCORE_DAYS - 1L));
+        // D61: open mistakes of the mistake book.
+        Map<Skill, Integer> mistakes = mistakeService.openCounts(userId);
         Skill suggested =
                 SkillScorer.weakest(skillService.scores(userId, today, SUGGESTION_DAYS), open);
         List<SkillCardResponse> cards = new ArrayList<>();
@@ -85,7 +89,7 @@ public class PracticeService {
                             score.score(),
                             score.count(),
                             open.contains(skill),
-                            mistakes.getOrDefault(skill, Mistakes.NONE).size(),
+                            mistakes.getOrDefault(skill, 0),
                             skill == suggested));
         }
         return new PracticeOverviewResponse(cards, pool.units(), pool.dialogues().size());
@@ -115,14 +119,8 @@ public class PracticeService {
             }
             inUnit = unit::equals;
         }
-        Mistakes mistakes =
-                from == PracticeSource.MISTAKES
-                        ? skillService
-                                .mistakesSince(
-                                        userId,
-                                        accountService.today(userId).minusDays(SCORE_DAYS - 1L))
-                                .getOrDefault(skill, Mistakes.NONE)
-                        : null;
+        Targets mistakes =
+                from == PracticeSource.MISTAKES ? mistakeService.openTargets(userId, skill) : null;
 
         Predicate<String> unitFilter = inUnit;
         Map<Long, SentenceItemResponse> sentences =

@@ -5,11 +5,14 @@ import com.learnflow.backend.curriculum.domain.ContentStatus;
 import com.learnflow.backend.curriculum.domain.KanaScript;
 import com.learnflow.backend.curriculum.domain.Lesson;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
+import com.learnflow.backend.curriculum.dto.response.GrammarItemResponse;
 import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
 import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
 import com.learnflow.backend.curriculum.dto.response.PassageResponse;
+import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
+import com.learnflow.backend.curriculum.engine.LanguageRules;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +34,7 @@ public class CurriculumService {
     private final HanCharacterRepository hanCharacterRepository;
     private final PassageRepository passageRepository;
     private final ExampleSentenceRepository sentenceRepository;
+    private final GrammarPointRepository grammarRepository;
     private final boolean includeDrafts;
 
     /** How many items a distractor pool holds. */
@@ -44,7 +48,9 @@ public class CurriculumService {
             HanCharacterRepository hanCharacterRepository,
             PassageRepository passageRepository,
             ExampleSentenceRepository sentenceRepository,
+            GrammarPointRepository grammarRepository,
             ContentProperties contentProperties) {
+        this.grammarRepository = grammarRepository;
         this.sentenceRepository = sentenceRepository;
         this.passageRepository = passageRepository;
         this.wordRepository = wordRepository;
@@ -97,6 +103,32 @@ public class CurriculumService {
     /** The ids among {@code ids} that are example sentences. */
     public Set<Long> existingSentenceIds(Collection<Long> ids) {
         return Set.copyOf(sentenceRepository.findExistingIds(ids));
+    }
+
+    /** The example sentences among {@code ids}, in no particular order. */
+    public List<SentenceItemResponse> getSentences(Collection<Long> ids) {
+        return sentenceRepository.findAllById(ids).stream()
+                .map(SentenceItemResponse::from)
+                .toList();
+    }
+
+    /** The grammar points among {@code ids}, with their examples. */
+    public List<GrammarItemResponse> getGrammarPoints(Collection<Long> ids) {
+        return grammarRepository.findAllById(ids).stream().map(GrammarItemResponse::from).toList();
+    }
+
+    /** Word classes for grammar cloze options in a language (D63); empty for an unknown one. */
+    public List<List<String>> grammarClozeClasses(String language) {
+        return LanguageRules.forCode(language)
+                .map(LanguageRules::grammarClozeClasses)
+                .orElse(List.of());
+    }
+
+    /** Options never offered against an answer in a language (D63). */
+    public Map<String, Set<String>> grammarClozeExclusions(String language) {
+        return LanguageRules.forCode(language)
+                .map(LanguageRules::grammarClozeExclusions)
+                .orElse(Map.of());
     }
 
     /** Every kana of one script in table order. */
