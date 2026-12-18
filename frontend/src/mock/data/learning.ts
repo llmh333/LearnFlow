@@ -28,6 +28,12 @@ import type {
   SkillAttempt,
   LookupResult,
   Skill,
+  DueMistakes,
+  GrammarBookItem,
+  GrammarItem,
+  GrammarPointDetail,
+  Mistake,
+  PageResponse,
 } from '@/types/domain'
 
 /** Basic gojūon rows (romaji → hiragana, katakana), enough for Mock Mode. */
@@ -402,7 +408,7 @@ export function mockLesson(lessonKey: string): LessonDetail {
     kana: lesson.kana,
     words: lesson.words,
     characters: [],
-    grammar: [],
+    grammar: MOCK_GRAMMAR.filter((g) => g.lessonKey === lesson.key).map((g) => g.item),
     sentences: lesson.sentences ?? [],
     passage: lesson.passage ?? null,
   }
@@ -948,4 +954,107 @@ export function mockLookup(text: string, offset: number): LookupResult {
     }
   }
   return best
+}
+
+/** Grammar of the mock N5 lesson (D64), for the grammar book and Ask AI in Mock Mode. */
+const MOCK_GRAMMAR: { lessonKey: string; item: GrammarItem }[] = [
+  {
+    lessonKey: 'ja.n5.u02.l01',
+    item: {
+      id: 9001,
+      key: 'ja.grammar.mock.kore-sore-are',
+      pattern: 'これ・それ・あれ は N です',
+      meaningVi: 'Cái này / cái đó / cái kia là N',
+      explanationVi:
+        'これ chỉ vật gần người nói, それ gần người nghe, あれ xa cả hai. Hỏi vật gì thì dùng 何ですか.',
+      level: 'N5',
+      examples: [CLASSROOM[0], CLASSROOM[1]],
+    },
+  },
+]
+
+function grammarMastery(lessonKey: string): Mastery {
+  const s = lessonStates(courseOf(lessonKey)).get(lessonKey)
+  return s === 'COMPLETED' || s === 'TESTED_OUT' ? 'LEARNING' : 'NOT_STARTED'
+}
+
+export function mockGrammarBook(): GrammarBookItem[] {
+  return MOCK_GRAMMAR.map(({ lessonKey, item }) => {
+    const { unit } = findLesson(lessonKey)
+    return {
+      key: item.key,
+      pattern: item.pattern,
+      meaningVi: item.meaningVi,
+      level: item.level,
+      courseTitle: COURSES[courseOf(lessonKey)].title,
+      unitKey: unit.key,
+      unitTitle: unit.title,
+      mastery: grammarMastery(lessonKey),
+      openMistakes: 0,
+    }
+  })
+}
+
+export function mockGrammarPoint(key: string): GrammarPointDetail {
+  const found = MOCK_GRAMMAR.find((g) => g.item.key === key)
+  if (!found) throw new ApiError(404, `Grammar point not found: ${key}`)
+  const { unit, lesson } = findLesson(found.lessonKey)
+  return {
+    grammar: found.item,
+    mastery: grammarMastery(found.lessonKey),
+    lessons: [
+      {
+        key: lesson.key,
+        title: lesson.title,
+        unitTitle: unit.title,
+        state: lessonStates(courseOf(lesson.key)).get(lesson.key) ?? 'LOCKED',
+      },
+    ],
+    openMistakes: 0,
+  }
+}
+
+/**
+ * The mock mistake book (D60): the latest practice attempt per skill and sentence/kana under 50,
+ * due at once. shortcut: no fix counting or resolved list in Mock Mode.
+ */
+function mockMistakeList(): Mistake[] {
+  const sentences = uniqueById(
+    Object.values(COURSES).flatMap((c) =>
+      c.units.flatMap((u) => u.lessons.flatMap(lessonSentenceList)),
+    ),
+  )
+  const kana = [...KANA.HIRAGANA, ...KANA.KATAKANA]
+  const latest = new Map<string, SkillAttempt>()
+  for (const a of practiceAttempts.filter((x) => x.score !== null)) {
+    latest.set(`${a.skill}:${a.sentenceId ? `s${a.sentenceId}` : `k${a.kanaId}`}`, a)
+  }
+  return [...latest.values()]
+    .filter((a) => (a.score ?? 0) < MOCK_MISTAKE_BELOW)
+    .map((a, i) => ({
+      id: i + 1,
+      source: 'EXERCISE',
+      skill: a.skill,
+      sentence: sentences.find((x) => x.id === a.sentenceId) ?? null,
+      kana: kana.find((x) => x.id === a.kanaId) ?? null,
+      grammar: null,
+      original: null,
+      corrected: null,
+      explanation: null,
+      timesWrong: 1,
+      fixes: 0,
+      lastWrongAt: new Date().toISOString(),
+      dueOn: new Date().toISOString().slice(0, 10),
+      resolvedAt: null,
+    }))
+}
+
+export function mockMistakeBook(status: string): PageResponse<Mistake> {
+  const content = status === 'resolved' ? [] : mockMistakeList()
+  return { content, page: 0, size: 20, totalElements: content.length, totalPages: 1 }
+}
+
+export function mockDueMistakes(limit: number): DueMistakes {
+  const all = mockMistakeList()
+  return { totalDue: all.length, mistakes: all.slice(0, limit) }
 }

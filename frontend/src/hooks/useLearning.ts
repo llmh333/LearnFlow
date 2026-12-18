@@ -15,6 +15,20 @@ export const learningKeys = {
   courseTest: (courseKey: string) => [...learningKeys.all, 'course-test', courseKey] as const,
   today: () => [...learningKeys.all, 'today'] as const,
   progress: () => [...learningKeys.all, 'progress'] as const,
+  grammar: () => [...learningKeys.all, 'grammar'] as const,
+  grammarPoint: (key: string) => [...learningKeys.all, 'grammar', key] as const,
+}
+
+export function useGrammarBook() {
+  return useQuery({ queryKey: learningKeys.grammar(), queryFn: learningApi.fetchGrammarBook })
+}
+
+export function useGrammarPoint(key: string) {
+  return useQuery({
+    queryKey: learningKeys.grammarPoint(key),
+    queryFn: () => learningApi.fetchGrammarPoint(key),
+    retry: false,
+  })
 }
 
 export function useToday() {

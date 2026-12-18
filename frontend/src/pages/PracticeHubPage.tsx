@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Alert, Flex, Progress, Spin, Tag } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
@@ -88,7 +88,7 @@ function MistakesCard({ skills }: { skills: PracticeSkillCard[] }) {
         {total} to practise again
       </h2>
       <p className="text-sm text-amber-800 dark:text-amber-300">
-        These scored under 50% last time. A quick round fixes them.
+        These scored under 50%. They come back in Review; a quick round now helps too.
       </p>
       <Flex wrap gap={8}>
         {withMistakes.map((s) => (
@@ -103,6 +103,12 @@ function MistakesCard({ skills }: { skills: PracticeSkillCard[] }) {
           </Button>
         ))}
       </Flex>
+      <Link
+        to="/mistakes"
+        className="text-sm font-bold text-amber-900 underline dark:text-amber-200"
+      >
+        Open my mistake book
+      </Link>
     </Flex>
   )
 }

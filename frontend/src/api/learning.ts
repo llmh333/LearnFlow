@@ -1,5 +1,7 @@
 import { apiFetch } from './client'
 import type {
+  GrammarBookItem,
+  GrammarPointDetail,
   CompleteLessonResult,
   CourseTest,
   LearnerProgress,
@@ -85,4 +87,13 @@ export function createSkillAttempts(attempts: SkillAttempt[]): Promise<void> {
 
 export function fetchKanaChart(script: KanaScript): Promise<KanaProgress[]> {
   return apiFetch<KanaProgress[]>(`/learning/kana?script=${script.toLowerCase()}`)
+}
+
+/** The grammar book (D64): every grammar point of the courses with the learner's state. */
+export function fetchGrammarBook(): Promise<GrammarBookItem[]> {
+  return apiFetch('/learning/grammar')
+}
+
+export function fetchGrammarPoint(key: string): Promise<GrammarPointDetail> {
+  return apiFetch(`/learning/grammar/${encodeURIComponent(key)}`)
 }

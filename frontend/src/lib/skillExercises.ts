@@ -1,7 +1,7 @@
 import { sentencePieces } from './furigana'
 import { normalizeJapanese } from './japaneseText'
 import { OPTION_COUNT, shuffle } from './kanaQuiz'
-import type { Kana, LessonDetail, Passage, SentenceItem, Skill } from '@/types/domain'
+import type { Kana, LessonDetail, Mistake, Passage, SentenceItem, Skill } from '@/types/domain'
 
 /**
  * Four-skill exercises built from a lesson's own content (D48), the same every time for the same
@@ -300,3 +300,31 @@ export function buildKanaExercises(skill: Skill, kana: Kana[]): Exercise[] {
 
 /** A score counts as weak below this (D59): the session offers to practise those again. */
 export const WEAK_BELOW = 80
+
+/** The shuffled pieces of a sentence to rebuild (a grammar BUILD card, D63); null if too short. */
+export function sentenceBuild(
+  sentence: SentenceItem,
+): { pieces: string[]; answer: string[] } | null {
+  const e = build(sentence, seededRandom(`build:${sentence.id}`))
+  return e && e.kind === 'build' ? { pieces: e.pieces, answer: e.answer } : null
+}
+
+/**
+ * The "Fix your mistakes" round (D62): the due exercise mistakes rebuilt per skill, in
+ * {@link PART_ORDER}, sentences first then kana. A mistake whose exercise cannot be built (a
+ * reading choice needs other sentences for its options) is left for another day.
+ */
+export function mistakeParts(mistakes: Mistake[]): SkillPart[] {
+  return PART_ORDER.map((skill) => {
+    const mine = mistakes.filter((m) => m.source === 'EXERCISE' && m.skill === skill)
+    const sentences = mine.flatMap((m) => (m.sentence ? [m.sentence] : []))
+    const kana = mine.flatMap((m) => (m.kana ? [m.kana] : []))
+    return {
+      skill,
+      exercises: [
+        ...(sentences.length > 0 ? buildPracticeExercises(skill, sentences) : []),
+        ...(kana.length > 0 ? buildKanaExercises(skill, kana) : []),
+      ],
+    }
+  }).filter((part) => part.exercises.length > 0)
+}

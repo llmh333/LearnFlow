@@ -6,6 +6,7 @@ import {
   fetchPracticeSession,
 } from '@/api/practice'
 import { learningKeys } from './useLearning'
+import { mistakeKeys } from './useMistakes'
 import type { PracticeOptions, PracticeSessionResult, Skill } from '@/types/domain'
 
 export const practiceKeys = {
@@ -50,6 +51,7 @@ export function useFinishPractice() {
         queryClient.invalidateQueries({ queryKey: practiceKeys.dialogues() }),
         queryClient.invalidateQueries({ queryKey: learningKeys.today() }),
         queryClient.invalidateQueries({ queryKey: learningKeys.progress() }),
+        queryClient.invalidateQueries({ queryKey: mistakeKeys.all }),
       ]),
   })
 }

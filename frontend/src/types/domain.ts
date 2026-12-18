@@ -291,11 +291,15 @@ export type QuestionType =
   | 'WORD_TO_READING'
   | 'KANJI_TO_MEANING'
   | 'KANJI_TO_READING'
+  | 'GRAMMAR_CLOZE'
+  | 'GRAMMAR_BUILD'
 export type Rating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
 
 /**
- * A due card ready to ask. Exactly one of `kana`, `word`, `character` is set. `answer` is what
- * counts as right; `options` is empty for typed (MEANING_TO_KANA) and self-graded questions.
+ * A due card ready to ask. Exactly one of `kana`, `word`, `character`, `grammar` is set. `answer`
+ * is what counts as right; `options` is empty for typed (MEANING_TO_KANA), rebuilt
+ * (GRAMMAR_BUILD) and self-graded questions. A grammar card (D63) has the example `sentence` it
+ * asks about, and for a cloze the text `before` and `after` the hidden part.
  */
 export interface ReviewCard {
   cardId: number
@@ -304,6 +308,9 @@ export interface ReviewCard {
   kana: Kana | null
   word: WordItem | null
   character: HanCharacterItem | null
+  grammar?: GrammarItem | null
+  sentence?: SentenceItem | null
+  cloze?: { before: string; after: string } | null
   answer: string
   options: string[]
 }
@@ -358,6 +365,8 @@ export interface TodayStep {
   done: boolean
   /** The skill to practise (PRACTICE step, D52). */
   skill: Skill | null
+  /** Mistakes due with the REVIEW step (D62). */
+  mistakeCount?: number
 }
 
 /** GET /api/v1/learning/today (D31) */
@@ -474,4 +483,55 @@ export interface CourseTest {
   passScore: number
   kana: Kana[]
   words: WordItem[]
+}
+
+export type MistakeSource = 'EXERCISE' | 'AI_CONVERSATION'
+
+/**
+ * GET /api/v1/mistakes (D60): an exercise mistake has a `skill` and a `sentence` or `kana`; an AI
+ * one has `original`, `corrected` and maybe `explanation` and `grammar`. `dueOn` is null when it is
+ * never reviewed (AI) or already fixed; `fixes` counts toward the 2 that resolve it (D61).
+ */
+export interface Mistake {
+  id: number
+  source: MistakeSource
+  skill: Skill | null
+  sentence: SentenceItem | null
+  kana: Kana | null
+  grammar: { key: string; pattern: string; meaningVi: string | null } | null
+  original: string | null
+  corrected: string | null
+  explanation: string | null
+  timesWrong: number
+  fixes: number
+  lastWrongAt: string
+  dueOn: string | null
+  resolvedAt: string | null
+}
+
+/** GET /api/v1/mistakes/due (D62) */
+export interface DueMistakes {
+  totalDue: number
+  mistakes: Mistake[]
+}
+
+/** GET /api/v1/learning/grammar (D64): one point of the grammar book, in course order. */
+export interface GrammarBookItem {
+  key: string
+  pattern: string
+  meaningVi: string | null
+  level: string | null
+  courseTitle: string
+  unitKey: string
+  unitTitle: string
+  mastery: Mastery
+  openMistakes: number
+}
+
+/** GET /api/v1/learning/grammar/{key} (D64) */
+export interface GrammarPointDetail {
+  grammar: GrammarItem
+  mastery: Mastery
+  lessons: { key: string; title: string; unitTitle: string; state: LessonState }[]
+  openMistakes: number
 }

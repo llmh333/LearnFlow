@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom'
 import { Alert, Avatar, Flex, Spin } from 'antd'
 import {
   BookOutlined,
+  ExclamationCircleOutlined,
   KeyOutlined,
   LogoutOutlined,
   MessageOutlined,
+  ReadOutlined,
   RightOutlined,
   SettingOutlined,
   TableOutlined,
@@ -17,6 +19,8 @@ import { useAuth } from '@/hooks/useAuth'
 import { useLearnerProgress } from '@/hooks/useLearning'
 
 const LINKS = [
+  { to: '/mistakes', label: 'My mistakes', icon: ExclamationCircleOutlined },
+  { to: '/grammar', label: 'Grammar book', icon: ReadOutlined },
   { to: '/kana', label: 'Kana chart', icon: TableOutlined },
   { to: '/vocabulary', label: 'Dictionary', icon: BookOutlined },
   { to: '/ai-tutor', label: 'AI tutor', icon: MessageOutlined },
