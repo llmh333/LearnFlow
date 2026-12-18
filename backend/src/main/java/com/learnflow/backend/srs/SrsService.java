@@ -172,6 +172,37 @@ public class SrsService {
                 .toList();
     }
 
+    /** Words of the user's {@code limit} newest word cards, newest first (D65). */
+    @Transactional(readOnly = true)
+    public List<WordItemResponse> recentWords(Long userId, int limit) {
+        List<Long> ids =
+                cardRepository
+                        .findByUserIdAndWordIdIsNotNullOrderByCreatedAtDescIdDesc(
+                                userId, PageRequest.of(0, limit))
+                        .stream()
+                        .map(SrsCard::getWordId)
+                        .toList();
+        return inOrder(ids, curriculumService.getWords(ids), WordItemResponse::id);
+    }
+
+    /** Grammar points of the user's {@code limit} newest grammar cards, newest first (D65). */
+    @Transactional(readOnly = true)
+    public List<GrammarItemResponse> learnedGrammar(Long userId, int limit) {
+        List<Long> ids =
+                cardRepository
+                        .findByUserIdAndGrammarPointIdIsNotNullOrderByCreatedAtDescIdDesc(
+                                userId, PageRequest.of(0, limit))
+                        .stream()
+                        .map(SrsCard::getGrammarPointId)
+                        .toList();
+        return inOrder(ids, curriculumService.getGrammarPoints(ids), GrammarItemResponse::id);
+    }
+
+    private static <T> List<T> inOrder(List<Long> ids, List<T> items, Function<T, Long> idOf) {
+        Map<Long, T> byId = items.stream().collect(Collectors.toMap(idOf, Function.identity()));
+        return ids.stream().map(byId::get).filter(Objects::nonNull).toList();
+    }
+
     /** Every card of the user, without content: what progress counts are built from. */
     @Transactional(readOnly = true)
     public List<CardSummaryResponse> cardSummaries(Long userId) {

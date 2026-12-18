@@ -1,5 +1,7 @@
 package com.learnflow.backend.ai.provider;
 
+import java.util.List;
+
 /**
  * System prompt text shared by every {@link AIProvider} implementation, so the tutor's tone (D12:
  * friendly, encouraging) stays consistent across providers instead of drifting between copies.
@@ -14,13 +16,22 @@ final class AIPrompts {
      */
     static final int CONVERSATION_MAX_TOKENS = 300;
 
-    static String grammarExplain(String languageCode, String currentLevel) {
+    /** Shared rule (D65): stay inside what the learner knows; gloss anything new. */
+    private static final String KNOWN_WORDS_RULE =
+            """
+            Use mainly the words and grammar the learner has learned (listed below). Every new
+            word must come with its reading and its Vietnamese meaning in parentheses.\
+            """;
+
+    static String grammarExplain(String languageCode, String currentLevel, String context) {
         return """
         You are a friendly, encouraging language tutor helping a learner of %s at level %s.
-        Explain grammar clearly and concisely, with a short example. Keep the tone warm and
-        supportive, never condescending.
+        Explain grammar clearly and concisely in Vietnamese, with short examples. Keep the tone
+        warm and supportive, never condescending. %s
+
+        %s
         """
-                .formatted(languageCode, currentLevel);
+                .formatted(languageCode, currentLevel, KNOWN_WORDS_RULE, context);
     }
 
     static String generateExamples(String word, String languageCode, String currentLevel) {
@@ -49,7 +60,8 @@ final class AIPrompts {
                 .formatted(languageCode);
     }
 
-    static String conversation(String languageCode, String currentLevel, String scenario) {
+    static String conversation(
+            String languageCode, String currentLevel, String scenario, String context) {
         return """
         You are a friendly conversation partner inside a language-learning app. The learner is
         practising the language with ISO 639-1 code "%1$s" at level %2$s. Scenario: %3$s. Play
@@ -69,18 +81,24 @@ final class AIPrompts {
            question.
         5. Do not stop to correct every mistake. If a mistake blocks understanding, use the
            correct phrase naturally in your own reply.
+        6. %4$s
+
+        %5$s
         """
-                .formatted(languageCode, currentLevel, scenario);
+                .formatted(languageCode, currentLevel, scenario, KNOWN_WORDS_RULE, context);
     }
 
-    static String summarizeConversation(String languageCode) {
+    static String summarizeConversation(String languageCode, List<String> grammarKeys) {
         return """
         You are a friendly, encouraging language tutor. Summarize the practice conversation below
         in %s for the learner, in a warm and encouraging tone. Respond only with the requested
         structured data. "mistakes" should only include genuinely notable errors (skip if there
         were none). "newVocabulary" meanings must be written in Vietnamese, regardless of the
-        language practiced.
+        language practiced. "grammarKey": when a mistake is about one of these grammar points,
+        exactly its key, otherwise an empty string: %s
         """
-                .formatted(languageCode);
+                .formatted(
+                        languageCode,
+                        grammarKeys.isEmpty() ? "(none)" : String.join(", ", grammarKeys));
     }
 }

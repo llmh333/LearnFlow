@@ -29,6 +29,7 @@ export const MOCK_SCENARIOS_BY_LANG: Record<string, Scenario[]> = {
       code: 'daily_talk_jp',
       label: '☕ 週末の会話 (Casual Weekend Chit-chat with a Japanese Friend)',
     },
+    { code: 'UNIT', label: '📘 A unit I learned' },
   ],
 }
 
@@ -102,6 +103,7 @@ export const MOCK_CONVERSATION_SUMMARY: ConversationSummaryResult = {
       original: 'Yesterday I go to the café',
       corrected: 'Yesterday I went to the café',
       explanation: 'Use past tense "went" for completed past actions.',
+      grammarKey: null,
     },
   ],
   suggestedVocabulary: [

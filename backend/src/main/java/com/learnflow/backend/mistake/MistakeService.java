@@ -1,6 +1,7 @@
 package com.learnflow.backend.mistake;
 
 import com.learnflow.backend.account.AccountService;
+import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.common.web.PageResponse;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.dto.response.GrammarItemResponse;
@@ -115,6 +116,37 @@ public class MistakeService {
             }
         }
         repository.saveAll(created);
+    }
+
+    /** A mistake the AI found in a conversation (D67), about a grammar point when one is known. */
+    public record AiFound(
+            Long grammarPointId, String original, String corrected, String explanation) {}
+
+    /** Saves the AI's mistakes as never-due entries (D67): readable, never put into review. */
+    public void recordAiMistakes(Long userId, List<AiFound> found, Instant now) {
+        repository.saveAll(
+                found.stream()
+                        .map(f ->
+                                Mistake.fromAi(
+                                        userId,
+                                        f.grammarPointId(),
+                                        f.original(),
+                                        f.corrected(),
+                                        f.explanation(),
+                                        now))
+                        .toList());
+    }
+
+    /** One of the user's own mistakes; 404 for an unknown id or another user's mistake. */
+    @Transactional(readOnly = true)
+    public MistakeResponse get(Long userId, Long id) {
+        return describe(
+                        List.of(
+                                repository
+                                        .findByIdAndUserId(id, userId)
+                                        .orElseThrow(() ->
+                                                new NotFoundException("Mistake not found: " + id))))
+                .getFirst();
     }
 
     /** Up to {@code limit} mistakes due today (clamped to 1–{@value #MAX_DUE_LIMIT}). */

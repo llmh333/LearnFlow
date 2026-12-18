@@ -3,6 +3,7 @@ package com.learnflow.backend.ai;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -20,10 +21,16 @@ import com.learnflow.backend.ai.provider.ConversationSummary;
 import com.learnflow.backend.ai.provider.MistakeAnalysis;
 import com.learnflow.backend.ai.provider.SentenceCorrection;
 import com.learnflow.backend.ai.provider.SuggestedVocabulary;
+import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.common.error.TooManyRequestsException;
+import com.learnflow.backend.curriculum.dto.response.GrammarItemResponse;
 import com.learnflow.backend.language.LanguageService;
 import com.learnflow.backend.language.domain.Language;
+import com.learnflow.backend.learning.GrammarBookService;
+import com.learnflow.backend.learning.LearningService;
+import com.learnflow.backend.mistake.MistakeService;
+import com.learnflow.backend.mistake.MistakeService.AiFound;
 import jakarta.persistence.EntityManager;
 import java.time.Clock;
 import java.time.Instant;
@@ -53,6 +60,9 @@ class AiTutorServiceTest {
     @Mock private EntityManager entityManager;
     @Mock private AiUsageService usageService;
     @Mock private PlatformTransactionManager transactionManager;
+    @Mock private LearningService learningService;
+    @Mock private GrammarBookService grammarBookService;
+    @Mock private MistakeService mistakeService;
 
     private AiTutorService service;
 
@@ -68,17 +78,19 @@ class AiTutorServiceTest {
                         entityManager,
                         usageService,
                         new TransactionTemplate(transactionManager),
-                        FIXED_CLOCK);
+                        FIXED_CLOCK,
+                        learningService,
+                        grammarBookService,
+                        mistakeService);
     }
 
     @Test
     void explainGrammar_passesInferredLevelToProvider() {
-        when(contextBuilder.build(USER_ID, "en"))
-                .thenReturn(new LearnerContext("en", "B1", List.of()));
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "B1"));
         when(aiProvider.explainGrammar(any())).thenReturn("Present perfect explanation");
 
         String explanation =
-                service.explainGrammar(USER_ID, "en", "present perfect vs past simple");
+                service.explainGrammar(USER_ID, "en", "present perfect vs past simple", null, null);
 
         assertThat(explanation).isEqualTo("Present perfect explanation");
         var captor =
@@ -91,8 +103,7 @@ class AiTutorServiceTest {
 
     @Test
     void correctSentence_whenTextChanges_alsoSuggestsCategoryAndTopic() {
-        when(contextBuilder.build(USER_ID, "en"))
-                .thenReturn(new LearnerContext("en", "A2", List.of()));
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A2"));
         when(aiProvider.correctSentence(any()))
                 .thenReturn(new SentenceCorrection("I went home.", "Past tense needed."));
         when(aiProvider.analyzeMistake(any()))
@@ -109,8 +120,7 @@ class AiTutorServiceTest {
 
     @Test
     void correctSentence_whenTextUnchanged_doesNotSuggestAMistake() {
-        when(contextBuilder.build(USER_ID, "en"))
-                .thenReturn(new LearnerContext("en", "A2", List.of()));
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A2"));
         when(aiProvider.correctSentence(any()))
                 .thenReturn(new SentenceCorrection("I am fine.", "Already correct."));
 
@@ -129,13 +139,12 @@ class AiTutorServiceTest {
                 .thenAnswer(inv -> inv.getArgument(0));
         when(messageRepository.findByConversation_IdOrderByCreatedAtAsc(any()))
                 .thenReturn(List.of());
-        when(contextBuilder.build(USER_ID, "en"))
-                .thenReturn(new LearnerContext("en", "A1", List.of()));
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A1"));
         when(aiProvider.continueConversation(any()))
                 .thenReturn("Hello! How can I help you practice today?");
 
         ConversationMessageResponse response =
-                service.sendMessage(USER_ID, null, "en", "daily chat", "Hi!");
+                service.sendMessage(USER_ID, null, "en", "daily chat", null, "Hi!");
 
         assertThat(response.reply()).isEqualTo("Hello! How can I help you practice today?");
         verify(conversationRepository).save(any(AIConversation.class));
@@ -146,7 +155,7 @@ class AiTutorServiceTest {
     void sendMessage_unknownConversationId_throwsNotFound() {
         when(conversationRepository.findByIdAndUser_Id(99L, USER_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.sendMessage(USER_ID, 99L, "en", null, "hi"))
+        assertThatThrownBy(() -> service.sendMessage(USER_ID, 99L, "en", null, null, "hi"))
                 .isInstanceOf(NotFoundException.class);
         verify(aiProvider, never()).continueConversation(any());
     }
@@ -158,8 +167,7 @@ class AiTutorServiceTest {
         when(conversationRepository.findByIdAndUser_Id(1L, USER_ID))
                 .thenReturn(Optional.of(conversation));
         when(messageRepository.findByConversation_IdOrderByCreatedAtAsc(1L)).thenReturn(List.of());
-        when(contextBuilder.build(USER_ID, "en"))
-                .thenReturn(new LearnerContext("en", "A1", List.of()));
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A1"));
         // Simulate the provider delivering "Hello" then " there!" then completing.
         org.mockito.Mockito.doAnswer(
                         invocation -> {
@@ -243,10 +251,12 @@ class AiTutorServiceTest {
                                         "Past tense",
                                         "I go yesterday.",
                                         "I went yesterday.",
-                                        "past tense needed")),
+                                        "past tense needed",
+                                        null)),
                         List.of(new SuggestedVocabulary("achieve", "đạt được")),
                         List.of("could've said 'I'm doing well' instead of 'I good'"),
                         List.of("Past tense"));
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A1"));
         when(aiProvider.summarizeConversation(any())).thenReturn(summary);
 
         ConversationSummaryResponse response = service.endConversation(USER_ID, 1L);
@@ -270,6 +280,7 @@ class AiTutorServiceTest {
         when(conversationRepository.findByIdAndUser_Id(1L, USER_ID))
                 .thenReturn(Optional.of(conversation));
         when(messageRepository.findByConversation_IdOrderByCreatedAtAsc(1L)).thenReturn(List.of());
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A1"));
         when(aiProvider.summarizeConversation(any()))
                 .thenReturn(
                         new ConversationSummary(
@@ -283,8 +294,97 @@ class AiTutorServiceTest {
         verify(aiProvider, org.mockito.Mockito.times(1)).summarizeConversation(any());
     }
 
+    @Test
+    void endConversation_savesMistakesKeepingOnlyGrammarKeysSentToTheAi() {
+        AIConversation conversation = newConversation(newLanguage("ja", "Japanese"), 1L);
+        when(conversationRepository.findByIdAndUser_Id(1L, USER_ID))
+                .thenReturn(Optional.of(conversation));
+        when(messageRepository.findByConversation_IdOrderByCreatedAtAsc(1L)).thenReturn(List.of());
+        GrammarItemResponse wa =
+                new GrammarItemResponse(7L, "ja.grammar.wa", "N は", "là", null, "N5", List.of());
+        when(contextBuilder.build(USER_ID, "ja"))
+                .thenReturn(
+                        new LearnerContext("ja", "N5", null, List.of(), List.of(wa), List.of()));
+        when(aiProvider.summarizeConversation(any()))
+                .thenReturn(
+                        new ConversationSummary(
+                                "Good!",
+                                List.of(
+                                        new ConversationMistake(
+                                                "Grammar",
+                                                "は",
+                                                "私が",
+                                                "私は",
+                                                "topic",
+                                                "ja.grammar.wa"),
+                                        new ConversationMistake(
+                                                "Grammar",
+                                                "?",
+                                                "a",
+                                                "b",
+                                                "x",
+                                                "ja.grammar.made-up")),
+                                List.of(),
+                                List.of(),
+                                List.of()));
+
+        service.endConversation(USER_ID, 1L);
+
+        var request =
+                org.mockito.ArgumentCaptor.forClass(
+                        com.learnflow.backend.ai.provider.ConversationSummaryRequest.class);
+        verify(aiProvider).summarizeConversation(request.capture());
+        assertThat(request.getValue().grammarKeys()).containsExactly("ja.grammar.wa");
+        verify(mistakeService)
+                .recordAiMistakes(
+                        eq(USER_ID),
+                        eq(
+                                List.of(
+                                        new AiFound(7L, "私が", "私は", "topic"),
+                                        new AiFound(null, "a", "b", "x"))),
+                        eq(NOW));
+    }
+
+    @Test
+    void sendMessage_unitScenarioWithoutUnitKey_isRejectedBeforeAnything() {
+        assertThatThrownBy(() -> service.sendMessage(USER_ID, null, "ja", "UNIT", null, "hi"))
+                .isInstanceOf(BadRequestException.class);
+        verify(usageService, never()).consume(any(), any());
+        verify(aiProvider, never()).continueConversation(any());
+    }
+
+    @Test
+    void sendMessage_unitNotFinished_isRejectedBeforeTheQuotaIsCharged() {
+        when(learningService.doneUnit(USER_ID, "ja.n5.u02"))
+                .thenThrow(new BadRequestException("unitKey", "Unit not finished yet"));
+
+        assertThatThrownBy(
+                        () -> service.sendMessage(USER_ID, null, "ja", "UNIT", "ja.n5.u02", "hi"))
+                .isInstanceOf(BadRequestException.class);
+        verify(usageService, never()).consume(any(), any());
+    }
+
+    @Test
+    void explainGrammar_anotherUsersMistake_isNotFoundAndNotCharged() {
+        when(mistakeService.get(USER_ID, 5L)).thenThrow(new NotFoundException("Mistake not found"));
+
+        assertThatThrownBy(() -> service.explainGrammar(USER_ID, "ja", "why?", null, 5L))
+                .isInstanceOf(NotFoundException.class);
+        verify(usageService, never()).consume(any(), any());
+        verify(aiProvider, never()).explainGrammar(any());
+    }
+
+    @Test
+    void scenarios_japaneseHasItsOwnList_withTheUnitConversation() {
+        assertThat(service.scenarios("ja"))
+                .extracting(com.learnflow.backend.ai.dto.response.ScenarioResponse::code)
+                .contains("CONVENIENCE_STORE", "UNIT")
+                .doesNotContain("SHOPPING", "WORK");
+    }
+
     private static AIConversation newConversation(Language language, long id) {
-        AIConversation conversation = new AIConversation(null, language, "CONVERSATION", null, NOW);
+        AIConversation conversation =
+                new AIConversation(null, language, "CONVERSATION", null, null, NOW);
         try {
             var field = AIConversation.class.getDeclaredField("id");
             field.setAccessible(true);

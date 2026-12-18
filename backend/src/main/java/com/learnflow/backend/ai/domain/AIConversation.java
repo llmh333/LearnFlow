@@ -41,6 +41,10 @@ public class AIConversation {
     @Column(length = 100)
     private String scenario;
 
+    /** Content key of the finished unit this conversation is about (D67); null otherwise. */
+    @Column(name = "unit_key", length = 100)
+    private String unitKey;
+
     @Column(name = "started_at", nullable = false)
     private Instant startedAt;
 
@@ -53,11 +57,17 @@ public class AIConversation {
     private String summary;
 
     public AIConversation(
-            User user, Language language, String mode, String scenario, Instant startedAt) {
+            User user,
+            Language language,
+            String mode,
+            String scenario,
+            String unitKey,
+            Instant startedAt) {
         this.user = user;
         this.language = language;
         this.mode = mode;
         this.scenario = scenario;
+        this.unitKey = unitKey;
         this.startedAt = startedAt;
     }
 }

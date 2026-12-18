@@ -25,15 +25,27 @@ import com.learnflow.backend.ai.provider.MistakeAnalysisRequest;
 import com.learnflow.backend.ai.provider.SentenceCorrection;
 import com.learnflow.backend.ai.provider.SentenceCorrectionRequest;
 import com.learnflow.backend.auth.domain.User;
+import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.NotFoundException;
+import com.learnflow.backend.curriculum.dto.response.GrammarItemResponse;
+import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
+import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.language.LanguageService;
 import com.learnflow.backend.language.domain.Language;
+import com.learnflow.backend.learning.GrammarBookService;
+import com.learnflow.backend.learning.LearningService;
+import com.learnflow.backend.learning.LearningService.DoneUnit;
+import com.learnflow.backend.mistake.MistakeService;
+import com.learnflow.backend.mistake.MistakeService.AiFound;
+import com.learnflow.backend.mistake.dto.response.MistakeResponse;
 import jakarta.persistence.EntityManager;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -56,6 +68,9 @@ public class AiTutorService {
 
     private static final String CONVERSATION_MODE = "CONVERSATION";
 
+    /** Scenario code of a conversation about a finished unit (D67). */
+    static final String UNIT_SCENARIO = "UNIT";
+
     private final AIProvider aiProvider;
     private final AIContextBuilder contextBuilder;
     private final LanguageService languageService;
@@ -65,6 +80,9 @@ public class AiTutorService {
     private final AiUsageService usageService;
     private final TransactionTemplate tx;
     private final Clock clock;
+    private final LearningService learningService;
+    private final GrammarBookService grammarBookService;
+    private final MistakeService mistakeService;
 
     public AiTutorService(
             AIProvider aiProvider,
@@ -75,7 +93,10 @@ public class AiTutorService {
             EntityManager entityManager,
             AiUsageService usageService,
             TransactionTemplate tx,
-            Clock clock) {
+            Clock clock,
+            LearningService learningService,
+            GrammarBookService grammarBookService,
+            MistakeService mistakeService) {
         this.aiProvider = aiProvider;
         this.contextBuilder = contextBuilder;
         this.languageService = languageService;
@@ -85,13 +106,57 @@ public class AiTutorService {
         this.usageService = usageService;
         this.tx = tx;
         this.clock = clock;
+        this.learningService = learningService;
+        this.grammarBookService = grammarBookService;
+        this.mistakeService = mistakeService;
     }
 
-    public String explainGrammar(Long userId, String languageCode, String question) {
+    /**
+     * Answers a grammar question (D66), optionally about one grammar point and/or one of the
+     * learner's own mistakes. Both are checked before the quota is charged: unknown → 404.
+     */
+    public String explainGrammar(
+            Long userId, String languageCode, String question, String grammarKey, Long mistakeId) {
+        StringBuilder focus = new StringBuilder();
+        if (grammarKey != null) {
+            GrammarItemResponse g = grammarBookService.get(userId, grammarKey).grammar();
+            focus.append("The question is about this grammar point:\n")
+                    .append(g.pattern())
+                    .append(" (")
+                    .append(g.meaningVi())
+                    .append(")\n")
+                    .append(g.explanationVi() == null ? "" : g.explanationVi() + "\n");
+            g.examples().forEach(e -> focus.append("Example: ").append(sentence(e)).append('\n'));
+        }
+        if (mistakeId != null) {
+            focus.append("The question is about this mistake of the learner:\n")
+                    .append(describe(mistakeService.get(userId, mistakeId)))
+                    .append('\n');
+        }
         usageService.consume(userId, AiFeature.GRAMMAR_EXPLAIN);
         LearnerContext context = contextBuilder.build(userId, languageCode);
         return aiProvider.explainGrammar(
-                new GrammarExplainRequest(languageCode, question, context.currentLevel()));
+                new GrammarExplainRequest(
+                        languageCode,
+                        question,
+                        context.currentLevel(),
+                        (focus + "\n" + context.render()).strip()));
+    }
+
+    private static String sentence(SentenceItemResponse s) {
+        return s.text() + (s.translationVi() == null ? "" : " = " + s.translationVi());
+    }
+
+    private static String describe(MistakeResponse m) {
+        if (m.original() != null) {
+            return "Wrote: %s / Correct: %s%s"
+                    .formatted(
+                            m.original(),
+                            m.corrected(),
+                            m.explanation() == null ? "" : " / Note: " + m.explanation());
+        }
+        String what = m.sentence() != null ? sentence(m.sentence()) : m.kana().character();
+        return "Got wrong in a %s exercise: %s".formatted(m.skill(), what);
     }
 
     public List<String> generateExamples(Long userId, String languageCode, String word) {
@@ -131,18 +196,33 @@ public class AiTutorService {
                 suggestedTopic);
     }
 
+    /**
+     * Starts ({@code conversationId} null) or continues a conversation. A {@value #UNIT_SCENARIO}
+     * conversation needs {@code unitKey}, a unit the learner finished (else 400).
+     */
     public ConversationMessageResponse sendMessage(
             Long userId,
             Long conversationId,
             String languageCode,
             String scenario,
+            String unitKey,
             String message) {
+        if (conversationId == null && UNIT_SCENARIO.equals(scenario)) {
+            if (unitKey == null || unitKey.isBlank()) {
+                throw new BadRequestException("unitKey", "Required for a unit conversation");
+            }
+            learningService.doneUnit(userId, unitKey);
+        }
         Turn turn =
                 tx.execute(status -> {
                     AIConversation conversation =
                             conversationId != null
                                     ? findConversationOrThrow(userId, conversationId)
-                                    : startConversation(userId, languageCode, scenario);
+                                    : startConversation(
+                                            userId,
+                                            languageCode,
+                                            scenario,
+                                            UNIT_SCENARIO.equals(scenario) ? unitKey : null);
                     return beginTurn(userId, conversation, message);
                 });
         String reply = aiProvider.continueConversation(turn.request(message));
@@ -190,16 +270,30 @@ public class AiTutorService {
         record Pending(
                 ConversationSummaryResponse ended,
                 String language,
-                List<ConversationTurn> history) {}
+                List<ConversationTurn> history,
+                Map<String, Long> grammarIds) {}
         Pending pending =
                 tx.execute(status -> {
                     AIConversation conversation = findConversationOrThrow(userId, conversationId);
                     if (conversation.getEndedAt() != null) {
                         return new Pending(
-                                ConversationSummaryResponse.alreadyEnded(conversation), null, null);
+                                ConversationSummaryResponse.alreadyEnded(conversation),
+                                null,
+                                null,
+                                null);
                     }
                     usageService.consume(userId, AiFeature.CONVERSATION_SUMMARY);
-                    return new Pending(null, languageOf(conversation), historyOf(conversation));
+                    String language = languageOf(conversation);
+                    return new Pending(
+                            null,
+                            language,
+                            historyOf(conversation),
+                            contextBuilder.build(userId, language).knownGrammar().stream()
+                                    .collect(
+                                            Collectors.toMap(
+                                                    GrammarItemResponse::key,
+                                                    GrammarItemResponse::id,
+                                                    (a, b) -> a)));
                 });
         if (pending.ended() != null) {
             return pending.ended();
@@ -207,13 +301,31 @@ public class AiTutorService {
 
         ConversationSummary summary =
                 aiProvider.summarizeConversation(
-                        new ConversationSummaryRequest(pending.language(), pending.history()));
+                        new ConversationSummaryRequest(
+                                pending.language(),
+                                pending.history(),
+                                List.copyOf(pending.grammarIds().keySet())));
 
         Instant endedAt =
                 tx.execute(status -> {
                     AIConversation conversation = findConversationOrThrow(userId, conversationId);
                     conversation.setSummary(renderSummaryText(summary));
                     conversation.setEndedAt(Instant.now(clock));
+                    // D67: a key outside the list sent to the AI is dropped, not trusted.
+                    mistakeService.recordAiMistakes(
+                            userId,
+                            summary.mistakes().stream()
+                                    .map(m ->
+                                            new AiFound(
+                                                    m.grammarKey() == null
+                                                            ? null
+                                                            : pending.grammarIds()
+                                                                    .get(m.grammarKey()),
+                                                    m.original(),
+                                                    m.corrected(),
+                                                    m.explanation()))
+                                    .toList(),
+                            conversation.getEndedAt());
                     return conversation.getEndedAt();
                 });
 
@@ -240,10 +352,11 @@ public class AiTutorService {
             String language,
             String scenario,
             List<ConversationTurn> history,
-            String level) {
+            String level,
+            String context) {
 
         ConversationRequest request(String message) {
-            return new ConversationRequest(language, scenario, level, history, message);
+            return new ConversationRequest(language, scenario, level, history, message, context);
         }
     }
 
@@ -252,12 +365,44 @@ public class AiTutorService {
         usageService.consume(userId, AiFeature.CONVERSATION);
         appendUserMessage(conversation, message);
         String language = languageOf(conversation);
+        LearnerContext context = contextBuilder.build(userId, language);
+        String scenario = conversation.getScenario();
+        String unitContext = "";
+        if (conversation.getUnitKey() != null) {
+            DoneUnit unit = learningService.doneUnit(userId, conversation.getUnitKey());
+            scenario = "a short everyday scene using the unit \"" + unit.title() + "\"";
+            unitContext = unitContext(unit);
+        }
         return new Turn(
                 conversation.getId(),
                 language,
-                conversation.getScenario(),
+                scenario,
                 historyOf(conversation),
-                contextBuilder.build(userId, language).currentLevel());
+                context.currentLevel(),
+                (unitContext + "\n" + context.render()).strip());
+    }
+
+    /** What a unit conversation should practise (D67): the unit's words and grammar. */
+    static String unitContext(DoneUnit unit) {
+        StringBuilder text = new StringBuilder("Build the scene around this unit's content.\n");
+        text.append("Unit words: ")
+                .append(
+                        unit.words().stream()
+                                .map(AiTutorService::word)
+                                .distinct()
+                                .collect(Collectors.joining(", ")))
+                .append("\nUnit grammar: ")
+                .append(
+                        unit.grammar().stream()
+                                .map(GrammarItemResponse::pattern)
+                                .distinct()
+                                .collect(Collectors.joining(", ")))
+                .append('\n');
+        return text.toString();
+    }
+
+    private static String word(WordItemResponse w) {
+        return w.written() == null ? w.reading() : w.written() + " (" + w.reading() + ")";
     }
 
     private void saveAssistantMessage(Long conversationId, String reply) {
@@ -307,12 +452,18 @@ public class AiTutorService {
                 .orElseThrow(() -> new NotFoundException("Conversation not found: " + id));
     }
 
-    private AIConversation startConversation(Long userId, String languageCode, String scenario) {
+    private AIConversation startConversation(
+            Long userId, String languageCode, String scenario, String unitKey) {
         Language language = languageService.getByCode(languageCode);
         User userRef = entityManager.getReference(User.class, userId);
         AIConversation conversation =
                 new AIConversation(
-                        userRef, language, CONVERSATION_MODE, scenario, Instant.now(clock));
+                        userRef,
+                        language,
+                        CONVERSATION_MODE,
+                        scenario,
+                        unitKey,
+                        Instant.now(clock));
         return conversationRepository.save(conversation);
     }
 
