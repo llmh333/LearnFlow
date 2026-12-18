@@ -3,13 +3,16 @@ import { isMockAvailable, isMockMode, handleMockStream } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
 import type { Language } from '@/types/domain'
 
+/** `grammarKey` / `mistakeId` (D66): the grammar point or own mistake the question is about. */
 export function explainGrammar(
   languageCode: string,
   question: string,
+  grammarKey: string | null = null,
+  mistakeId: number | null = null,
 ): Promise<{ explanation: string }> {
   return apiFetch('/ai/grammar/explain', {
     method: 'POST',
-    body: JSON.stringify({ languageCode, question }),
+    body: JSON.stringify({ languageCode, question, grammarKey, mistakeId }),
   })
 }
 
@@ -45,6 +48,9 @@ export interface Scenario {
   label: string
 }
 
+/** Scenario code of a conversation about a finished unit (D67); needs a `unitKey`. */
+export const UNIT_SCENARIO = 'UNIT'
+
 export function fetchScenarios(languageCode: string): Promise<Scenario[]> {
   return apiFetch(`/ai/scenarios?language=${languageCode}`)
 }
@@ -59,13 +65,14 @@ export function sendConversationMessage(
   languageCode: string,
   scenario: string | null,
   message: string,
+  unitKey: string | null = null,
 ): Promise<ConversationMessageResult> {
   const path = conversationId
     ? `/ai/conversation/${conversationId}/message`
     : '/ai/conversation/message'
   return apiFetch(path, {
     method: 'POST',
-    body: JSON.stringify({ languageCode, scenario, message }),
+    body: JSON.stringify({ languageCode, scenario, unitKey, message }),
   })
 }
 
@@ -164,6 +171,8 @@ export interface ConversationMistake {
   original: string
   corrected: string
   explanation: string | null
+  /** Grammar point the AI tied the mistake to (D67), if any. */
+  grammarKey: string | null
 }
 
 export interface SuggestedVocabulary {

@@ -5,9 +5,10 @@ import {
   exerciseTarget,
   buildSkillParts,
   lessonSentences,
+  mistakeParts,
   seededRandom,
 } from './skillExercises'
-import type { Kana, LessonDetail, SentenceItem } from '@/types/domain'
+import type { Kana, LessonDetail, Mistake, SentenceItem } from '@/types/domain'
 
 function sentence(id: number, text: string, reading: string, translationVi: string): SentenceItem {
   return { id, key: `s${id}`, text, reading, furigana: null, translationVi }
@@ -179,5 +180,44 @@ describe('exerciseTarget', () => {
       sentenceId: 1,
       text: '私は学生です。',
     })
+  })
+})
+
+describe('mistakeParts', () => {
+  const mistake = (id: number, extra: Partial<Mistake>): Mistake => ({
+    id,
+    source: 'EXERCISE',
+    skill: null,
+    sentence: null,
+    kana: null,
+    grammar: null,
+    original: null,
+    corrected: null,
+    explanation: null,
+    timesWrong: 1,
+    fixes: 0,
+    lastWrongAt: '2026-12-17T00:00:00Z',
+    dueOn: '2026-12-18',
+    resolvedAt: null,
+    ...extra,
+  })
+
+  it('rebuilds due exercise mistakes per skill in part order, skipping AI ones', () => {
+    const parts = mistakeParts([
+      mistake(1, { skill: 'WRITING', sentence: S1 }),
+      mistake(2, { skill: 'SPEAKING', sentence: S2 }),
+      mistake(3, { skill: 'LISTENING', kana: KANA[0] }),
+      mistake(4, { skill: 'LISTENING', kana: KANA[1] }),
+      mistake(5, { source: 'AI_CONVERSATION', original: 'x', corrected: 'y' }),
+    ])
+
+    expect(parts.map((p) => p.skill)).toEqual(['LISTENING', 'SPEAKING', 'WRITING'])
+    expect(parts[0].exercises.map((e) => e.kind)).toEqual(['kanaListen', 'kanaListen'])
+    expect(parts[1].exercises).toEqual([{ kind: 'shadowing', skill: 'SPEAKING', sentence: S2 }])
+    expect(exerciseTarget(parts[2].exercises[0])).toMatchObject({ sentenceId: 1 })
+  })
+
+  it('is empty without exercise mistakes', () => {
+    expect(mistakeParts([])).toEqual([])
   })
 })

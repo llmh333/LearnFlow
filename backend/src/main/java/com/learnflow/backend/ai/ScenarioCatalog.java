@@ -26,9 +26,15 @@ final class ScenarioCatalog {
                     new ScenarioResponse("TRAVEL", "Traveling"),
                     new ScenarioResponse("DAILY", "Daily conversation"));
 
-    // Not explicitly listed in PROJECT.md (only EN/ZH given as examples) but the app supports
-    // Japanese too (D9) — reusing the same shape keeps JLPT learners from missing this feature.
-    private static final List<ScenarioResponse> JA = ZH;
+    // D67: scenes an N5 learner meets first, plus a conversation about a finished unit.
+    private static final List<ScenarioResponse> JA =
+            List.of(
+                    new ScenarioResponse("SELF_INTRO", "Introducing yourself"),
+                    new ScenarioResponse("CONVENIENCE_STORE", "At a convenience store"),
+                    new ScenarioResponse("RESTAURANT", "At a restaurant"),
+                    new ScenarioResponse("STATION", "At the train station"),
+                    new ScenarioResponse("DAILY", "Daily conversation"),
+                    new ScenarioResponse(AiTutorService.UNIT_SCENARIO, "A unit I learned"));
 
     private static final Map<String, List<ScenarioResponse>> BY_LANGUAGE =
             Map.of("en", EN, "zh", ZH, "ja", JA);

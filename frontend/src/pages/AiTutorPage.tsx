@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, Card, Drawer, Flex, Form, Input, Spin, Tag } from 'antd'
+import { Button, Card, Drawer, Flex, Form, Input, Select, Spin, Tag } from 'antd'
+import { Link, useSearchParams } from 'react-router-dom'
 import {
   BookOutlined,
   BulbOutlined,
@@ -33,9 +34,10 @@ import {
 } from '@/hooks/useAiTutor'
 import { useProfile } from '@/hooks/useAccount'
 import { useActiveLanguageCode } from '@/hooks/useLanguages'
+import { useFinishedUnits } from '@/hooks/useLearning'
 import { useUiStore } from '@/stores/uiStore'
 import { ApiError } from '@/api/client'
-import { streamConversationMessage } from '@/api/ai'
+import { streamConversationMessage, UNIT_SCENARIO } from '@/api/ai'
 import type { ConversationMessageItem, ConversationSummaryResult } from '@/api/ai'
 import { AiQuotaNotice } from '@/components/ai-tutor/AiQuotaNotice'
 import { cn } from '@/lib/cn'
@@ -339,10 +341,21 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
   )
 }
 
-function ChatTab({ languageCode }: { languageCode: string }) {
+function ChatTab({
+  languageCode,
+  initialScenario,
+  initialUnit,
+}: {
+  languageCode: string
+  /** Scenario code to preselect, e.g. UNIT from the practice page (D67). */
+  initialScenario?: string | null
+  initialUnit?: string | null
+}) {
   const queryClient = useQueryClient()
   const [activeConversationId, setActiveConversationId] = useState<number | null>(null)
-  const [scenario, setScenario] = useState('')
+  // Scenario code; '' is free chat. The AI gets the label, or UNIT plus a unit key (D67).
+  const [scenarioCode, setScenarioCode] = useState(initialScenario ?? '')
+  const [unitKey, setUnitKey] = useState<string | null>(initialUnit ?? null)
   const [messages, setMessages] = useState<ConversationMessageItem[]>([])
   const [streamingReply, setStreamingReply] = useState('')
   const [isStreaming, setIsStreaming] = useState(false)
@@ -355,6 +368,13 @@ function ChatTab({ languageCode }: { languageCode: string }) {
 
   const { data: profile } = useProfile()
   const { data: scenarios } = useScenarios(languageCode)
+  const finished = useFinishedUnits(languageCode)
+  const isUnit = scenarioCode === UNIT_SCENARIO
+  const scenario = scenarios?.find((s) => s.code === scenarioCode)?.label ?? ''
+  const scenarioName = (stored: string | null) =>
+    stored === UNIT_SCENARIO
+      ? (scenarios?.find((s) => s.code === UNIT_SCENARIO)?.label ?? 'A unit I learned')
+      : stored
   const conversationList = useConversationList()
   const conversationDetail = useConversation(activeConversationId ?? undefined)
   const sendMessage = useSendConversationMessage()
@@ -391,6 +411,10 @@ function ChatTab({ languageCode }: { languageCode: string }) {
   /** Resolves false when the message was not accepted, so the input can give the text back. */
   async function handleSend(message: string): Promise<boolean> {
     setChatError(null)
+    if (activeConversationId === null && isUnit && !unitKey) {
+      setChatError(new Error('Choose the unit to talk about first.'))
+      return false
+    }
     setMessages((prev) => [
       ...prev,
       { role: 'USER', content: message, createdAt: new Date().toISOString() },
@@ -401,7 +425,8 @@ function ChatTab({ languageCode }: { languageCode: string }) {
         const result = await sendMessage.mutateAsync({
           conversationId: null,
           languageCode,
-          scenario: scenario || null,
+          scenario: isUnit ? UNIT_SCENARIO : scenario || null,
+          unitKey: isUnit ? unitKey : null,
           message,
         })
         setMessages((prev) => [
@@ -486,7 +511,7 @@ function ChatTab({ languageCode }: { languageCode: string }) {
             <div className="inline-flex items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 dark:border-[#2B3940] dark:bg-[#1B272C] dark:text-slate-200">
               <span className="text-slate-400 font-medium">Chủ đề:</span>
               <span className="font-extrabold text-[#58CC02]">
-                {(conversationDetail.data?.scenario ?? scenario) || 'Trò chuyện tự do'}
+                {scenarioName(conversationDetail.data?.scenario ?? scenario) || 'Trò chuyện tự do'}
               </span>
             </div>
           ) : scenario ? (
@@ -495,7 +520,7 @@ function ChatTab({ languageCode }: { languageCode: string }) {
               <span className="font-extrabold text-[#58CC02]">{scenario}</span>
               <button
                 type="button"
-                onClick={() => setScenario('')}
+                onClick={() => setScenarioCode('')}
                 className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer ml-1"
                 title="Bỏ chọn chủ đề"
               >
@@ -546,11 +571,11 @@ function ChatTab({ languageCode }: { languageCode: string }) {
 
             <div className="flex flex-wrap items-center gap-2">
               <Button
-                type={scenario === '' ? 'primary' : 'default'}
-                onClick={() => setScenario('')}
+                type={scenarioCode === '' ? 'primary' : 'default'}
+                onClick={() => setScenarioCode('')}
                 className={cn(
                   '!rounded-2xl !text-xs !font-black !h-9 !px-3.5 !border-2 !border-b-4 transition-all cursor-pointer',
-                  scenario === ''
+                  scenarioCode === ''
                     ? '!bg-[#58cc02] hover:!bg-[#61e002] !border-[#46a302] !text-white shadow-xs'
                     : '!border-slate-200 !bg-slate-50 hover:!bg-slate-100 !text-slate-700 dark:!border-[#2B3940] dark:!bg-[#131F24] dark:!text-slate-300',
                 )}
@@ -560,11 +585,11 @@ function ChatTab({ languageCode }: { languageCode: string }) {
               {(scenarios ?? []).map((s) => (
                 <Button
                   key={s.code}
-                  type={scenario === s.label ? 'primary' : 'default'}
-                  onClick={() => setScenario(s.label)}
+                  type={scenarioCode === s.code ? 'primary' : 'default'}
+                  onClick={() => setScenarioCode(s.code)}
                   className={cn(
                     '!rounded-2xl !text-xs !font-black !h-9 !px-3.5 !border-2 !border-b-4 transition-all cursor-pointer',
-                    scenario === s.label
+                    scenarioCode === s.code
                       ? '!bg-[#58cc02] hover:!bg-[#61e002] !border-[#46a302] !text-white shadow-xs'
                       : '!border-slate-200 !bg-slate-50 hover:!bg-slate-100 !text-slate-700 dark:!border-[#2B3940] dark:!bg-[#131F24] dark:!text-slate-300',
                   )}
@@ -573,6 +598,27 @@ function ChatTab({ languageCode }: { languageCode: string }) {
                 </Button>
               ))}
             </div>
+            {isUnit &&
+              (finished.units.length > 0 ? (
+                <Select
+                  aria-label="Unit to talk about"
+                  placeholder="Choose a unit you finished"
+                  value={unitKey ?? undefined}
+                  onChange={setUnitKey}
+                  loading={finished.isLoading}
+                  options={finished.units.map((u) => ({
+                    value: u.key,
+                    label: `${u.courseTitle} · ${u.title}`,
+                  }))}
+                  className="w-full sm:max-w-sm"
+                />
+              ) : (
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  {finished.isLoading
+                    ? 'Loading your units…'
+                    : 'Finish every lesson of a unit to talk about it with the AI.'}
+                </p>
+              ))}
           </div>
         </Card>
       )}
@@ -592,6 +638,12 @@ function ChatTab({ languageCode }: { languageCode: string }) {
           isQuotaExceeded={chatError instanceof ApiError && chatError.status === 429}
         />
         {ended && summary && <ConversationSummaryCard summary={summary} />}
+        {ended && summary && summary.mistakes.length > 0 && (
+          <p className="text-sm font-bold text-slate-600 dark:text-slate-300">
+            {summary.mistakes.length} {summary.mistakes.length === 1 ? 'mistake' : 'mistakes'} saved
+            to your <Link to="/mistakes">mistake book</Link>.
+          </p>
+        )}
         {ended && !summary && conversationDetail.data?.summary && (
           // Reopened from history: only the stored text summary is kept.
           <Card
@@ -675,6 +727,7 @@ export function AiTutorPage() {
   const languageCode = useActiveLanguageCode()
   const setSelectedLanguageCode = useUiStore((state) => state.setSelectedLanguageCode)
   const [mode, setMode] = useState<AiTutorMode>('chat')
+  const [params] = useSearchParams()
 
   return (
     <Flex vertical gap={24}>
@@ -724,7 +777,12 @@ export function AiTutorPage() {
         <>
           {mode === 'chat' && (
             // A conversation belongs to one language; switching language starts a fresh chat.
-            <ChatTab key={languageCode} languageCode={languageCode} />
+            <ChatTab
+              key={languageCode}
+              languageCode={languageCode}
+              initialScenario={params.get('scenario')}
+              initialUnit={params.get('unit')}
+            />
           )}
           {mode === 'correct' && <CorrectTab languageCode={languageCode} />}
           {mode === 'ask' && <AskTab languageCode={languageCode} />}

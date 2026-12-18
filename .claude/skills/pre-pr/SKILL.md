@@ -32,7 +32,9 @@ gate passed.
 - One logical change per commit. English messages. Never `--no-verify`, never amend pushed commits.
 
 ## 5. Pull request into `dev`
-- Ask the user before pushing and opening the PR.
+- Pushing the branch and opening the PR need no extra confirmation (allowed by `CLAUDE.md`), once the
+  gate above is green. First check `gh auth status`: the active account must be `llmh333`; if not, stop
+  and tell the user. Use `git push -u origin <branch>` then `gh pr create --base dev`. Never merge it.
 - Title: `[R<n>] <what changed>`.
 - Body:
   ```

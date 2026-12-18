@@ -1,9 +1,13 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Flex, Tag } from 'antd'
+import { AskAiDrawer } from '@/components/grammar/AskAiDrawer'
+import { Button } from '@/components/ui/Button'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { WordStrokeOrder } from '@/components/review/WordStrokeOrder'
 import { RubyText } from './RubyText'
 import type { IntroItem } from '@/lib/lessonItems'
-import type { SentenceItem } from '@/types/domain'
+import type { GrammarItem, SentenceItem } from '@/types/domain'
 
 function Sentence({ sentence }: { sentence: SentenceItem }) {
   return (
@@ -105,31 +109,53 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
         </Flex>
       )
     }
-    case 'grammar': {
-      const g = intro.item
-      return (
-        <Flex vertical gap={12} className="w-full">
-          <span
-            lang="ja"
-            className="text-center text-3xl font-extrabold text-sky-700 dark:text-sky-300"
-          >
-            {g.pattern}
-          </span>
-          {g.meaningVi && (
-            <p className="text-center text-lg font-bold text-slate-700 dark:text-slate-200">
-              {g.meaningVi}
-            </p>
-          )}
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {g.explanationVi}
-          </p>
-          {g.examples.map((s) => (
-            <Sentence key={s.key} sentence={s} />
-          ))}
-        </Flex>
-      )
-    }
+    case 'grammar':
+      return <GrammarIntro grammar={intro.item} />
     case 'sentence':
       return <Sentence sentence={intro.item} />
   }
+}
+
+/** A grammar point in a lesson, with a way to the grammar book (D64) and to ask AI (D66). */
+function GrammarIntro({ grammar: g }: { grammar: GrammarItem }) {
+  const [askOpen, setAskOpen] = useState(false)
+  return (
+    <Flex vertical gap={12} className="w-full">
+      <span
+        lang="ja"
+        className="text-center text-3xl font-extrabold text-sky-700 dark:text-sky-300"
+      >
+        {g.pattern}
+      </span>
+      {g.meaningVi && (
+        <p className="text-center text-lg font-bold text-slate-700 dark:text-slate-200">
+          {g.meaningVi}
+        </p>
+      )}
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        {g.explanationVi}
+      </p>
+      {g.examples.map((s) => (
+        <Sentence key={s.key} sentence={s} />
+      ))}
+      <Flex align="center" justify="space-between" gap={8} wrap>
+        <Link
+          to={`/grammar/${encodeURIComponent(g.key)}`}
+          className="text-sm font-semibold text-sky-600 dark:text-sky-400"
+        >
+          Open in grammar book
+        </Link>
+        <Button type="button" variant="sky" size="sm" onClick={() => setAskOpen(true)}>
+          ✨ Ask AI
+        </Button>
+      </Flex>
+      <AskAiDrawer
+        open={askOpen}
+        onClose={() => setAskOpen(false)}
+        languageCode={g.key.split('.')[0]}
+        title={g.pattern}
+        grammarKey={g.key}
+      />
+    </Flex>
+  )
 }

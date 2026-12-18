@@ -73,11 +73,19 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D52 | Bước "kỹ năng yếu nhất" (2026-12-13) | `TodayPlanner` thêm bước 4 khi `dailyMinutes ≥ 10` và đã xong ≥ 1 bài của khoá có cấp (N5…, không tính Kana): 5 câu luyện kỹ năng điểm 14 ngày thấp nhất (`/practice/:skill`, module `practice`). Lượt luyện tập gửi `skill-attempts` **không** có `lessonKey`; đã luyện hôm nay thì bước hiện kỹ năng đã luyện, đánh dấu xong. Câu chọn: chưa luyện kỹ năng đó trước (theo thứ tự khoá), rồi điểm trung bình thấp nhất | Hoàn thành D31. (cách chọn kỹ năng: sửa bởi D54) |
 | D53 | Lối vào luyện tập (2026-12-15) | Mục menu "Practice", `/practice` là trang luyện tập: nhập vai, 4 thẻ kỹ năng, "Câu cần luyện lại"; bước của Hôm nay chỉ còn là lối tắt |
 | D54 | Điểm kỹ năng tách khỏi ôn tập (2026-12-15) | **Sửa D49/D52**: điểm 4 kỹ năng và kỹ năng yếu nhất chỉ từ `skill_attempt`; kỹ năng chưa luyện xếp trước; ôn tập hiện riêng thành chỉ số "Ghi nhớ" (tỉ lệ đúng 30 ngày) |
-| D55 | Tuỳ chọn phiên luyện (2026-12-15) | `size` 5/10/20 (mặc định 10), `source` `mixed`/`unit`/`mistakes` (lượt gần nhất < 50 trong 30 ngày); `GET /practice` trả tóm tắt |
+| D55 | Tuỳ chọn phiên luyện (2026-12-15) (nguồn `mistakes` sửa bởi D61) | `size` 5/10/20 (mặc định 10), `source` `mixed`/`unit`/`mistakes` (lượt gần nhất < 50 trong 30 ngày); `GET /practice` trả tóm tắt |
 | D56 | Luyện tập cho người học Kana (2026-12-15) | Nghe/đọc/viết từ kana đã học; nói mở sau bài đầu tiên có câu; `skill_attempt.kana_id` |
 | D57 | Nhập vai hội thoại (2026-12-15) | `/practice/roleplay`: chọn hội thoại của bài đã xong, chọn vai, mức "Có chữ"/"Thử thách"; vai kia đọc bằng TTS, lượt mình nói và được chấm D50; mỗi dòng ghi một lượt SPEAKING; được bỏ qua một dòng (điểm null) khi không nói được |
 | D58 | Thời gian luyện tập (2026-12-15) | `activity_log` thêm `PRACTICE`; `POST /practice/sessions` ghi lượt + thời gian, nên luyện tập tính vào mục tiêu ngày và streak |
 | D59 | Màn kết quả phiên (2026-12-15) | Điểm từng câu theo màu, "Luyện lại N câu yếu" (< 80) chạy ngay một vòng mới |
+| D60 | Sổ lỗi (2026-12-15) | Bảng `mistake`, module `mistake`; lỗi `EXERCISE` ghi khi lượt `skill_attempt` < 50 (qua `SkillService.record`), một lỗi mở cho mỗi (người học, câu/kana, kỹ năng); sai khi ôn thẻ không ghi (SM-2 đã xử lý). Plan: `plan/phase-r6-grammar-mistakes.md` |
+| D61 | Lịch của lỗi (2026-12-15) | Sai → hạn ngày mai, `fixes = 0`; ≥ 80 khi đến hạn → lần 1 hạn +3 ngày, lần 2 xong; chỉ lượt làm khi đến hạn mới tính. Sửa D55: `source=mistakes` lấy từ sổ lỗi |
+| D62 | Lỗi trong phiên ôn (2026-12-15) | Review chạy vòng "Fix your mistakes" (≤ 10 lỗi đến hạn) sau thẻ, gửi qua `POST /practice/sessions`; bước REVIEW của Hôm nay tính cả lỗi đến hạn |
+| D63 | Thẻ ngữ pháp (2026-12-15) | `CardTarget.GRAMMAR_POINT`, tạo khi hoàn thành bài + migration bù; hỏi `GRAMMAR_CLOZE` (câu che tự sinh từ phần cố định của cấu trúc) và `GRAMMAR_BUILD`. Làm nốt phần D24 để lại |
+| D64 | Trang ngữ pháp (2026-12-15) | Menu "Grammar"; `/grammar` theo cấp và unit, trạng thái theo thẻ; `/grammar/:key` có ví dụ, bài dạy, lỗi liên quan, "Ask AI" |
+| D65 | Ngữ cảnh AI (2026-12-15) | `AIContextBuilder` đọc qua Service: cấp, unit đang học, ≤ 40 từ đã học, ≤ 15 điểm ngữ pháp, ≤ 5 lỗi mở; tối đa ~2.000 ký tự |
+| D66 | Ask AI về ngữ pháp (2026-12-15) | Ngăn kéo hỏi–đáp ở bài học, trang ngữ pháp, sổ lỗi; `POST /ai/grammar/explain` thêm `grammarKey`, `mistakeId` |
+| D67 | Hội thoại AI theo unit (2026-12-15) | Tình huống `UNIT` cho unit đã học; lỗi trong tóm tắt thành `mistake` `AI_CONVERSATION`, `due_on` luôn null (CHECK ở DB): AI không xếp lịch ôn |
 
 ## 3. Nguồn nội dung tiếng Nhật
 
@@ -218,7 +226,7 @@ Mỗi phase: chạy được, qua cổng kiểm tra `mvnw verify` + `lint/build/
 | **R4** Hôm nay + tiến độ | Một nút học mỗi ngày | Engine phiên "Hôm nay", streak + ngày nghỉ bù, màn tiến độ mới, onboarding + xếp lớp | Người mới đăng ký → onboarding → học → thấy streak |
 | **R5** Nghe/Nói/Đọc | Đủ 4 kỹ năng | Shadowing + Web Speech, chép chính tả, `passage` với furigana và tra từ | Mỗi bài N5 có bài tập cho cả 4 kỹ năng |
 | **R5b** Luyện tập | Luyện tập là nơi người học tự tìm đến | Trang luyện tập trong menu, tuỳ chọn phiên, luyện kana, nhập vai hội thoại, điểm kỹ năng tách khỏi ôn tập, phút luyện tính vào streak (`plan/phase-r5b-practice.md`) | Nhập vai trọn một hội thoại N5; người học Kana luyện được ngay |
-| **R6** Ngữ pháp + sổ lỗi tự động + AI theo ngữ cảnh | Vòng học khép kín | Trang ngữ pháp, lỗi tự ghi từ bài tập, AI nhận ngữ cảnh bài | Câu sai hôm nay xuất hiện lại trong phiên ôn sau |
+| **R6** Ngữ pháp + sổ lỗi tự động + AI theo ngữ cảnh | Vòng học khép kín | Trang ngữ pháp, thẻ ôn ngữ pháp, sổ lỗi tự ghi từ bài tập và hội thoại AI, AI nhận ngữ cảnh bài (`plan/phase-r6-grammar-mistakes.md`) | Câu sai hôm nay xuất hiện lại trong phiên ôn sau |
 | **R7** Hoàn thiện N5 → N4 | Đủ nội dung | Duyệt toàn bộ N5, bắt đầu N4, PWA cho Android, nhắc học qua email | Hoàn thành N5 |
 
 Sau R7: N3, thanh toán mở quota AI, rồi tới tiếng Anh/Trung theo cùng khung.

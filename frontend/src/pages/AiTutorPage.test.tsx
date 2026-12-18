@@ -7,8 +7,12 @@ import { ApiError } from '@/api/client'
 import type { ConversationMessageItem } from '@/api/ai'
 
 vi.mock('@/api/ai', () => ({
+  UNIT_SCENARIO: 'UNIT',
   fetchScenarios: vi.fn(() =>
-    Promise.resolve([{ code: 'cafe', label: '☕ Ordering Coffee & Breakfast' }]),
+    Promise.resolve([
+      { code: 'cafe', label: '☕ Ordering Coffee & Breakfast' },
+      { code: 'UNIT', label: '📘 A unit I learned' },
+    ]),
   ),
   listConversations: vi.fn(() => Promise.resolve([])),
   fetchConversation: vi.fn(() => Promise.resolve(null)),
@@ -19,6 +23,41 @@ vi.mock('@/api/ai', () => ({
   correctSentence: vi.fn(),
   endConversation: vi.fn(),
   deleteConversation: vi.fn(() => Promise.resolve()),
+}))
+
+vi.mock('@/api/curriculum', () => ({
+  fetchCourses: vi.fn(() =>
+    Promise.resolve([{ id: 1, key: 'ja.course.n5', language: 'ja', title: 'N5', units: [] }]),
+  ),
+}))
+
+vi.mock('@/api/learning', () => ({
+  fetchCourseProgress: vi.fn(() =>
+    Promise.resolve({
+      key: 'ja.course.n5',
+      title: 'N5',
+      description: null,
+      nextLessonKey: 'ja.n5.u02.l1',
+      units: [
+        {
+          key: 'ja.n5.u01',
+          title: 'Greetings',
+          description: null,
+          canDo: [],
+          canTestOut: false,
+          lessons: [{ key: 'l1', title: 'L1', itemCount: 1, state: 'COMPLETED', score: 90 }],
+        },
+        {
+          key: 'ja.n5.u02',
+          title: 'Family',
+          description: null,
+          canDo: [],
+          canTestOut: true,
+          lessons: [{ key: 'l2', title: 'L2', itemCount: 1, state: 'AVAILABLE', score: null }],
+        },
+      ],
+    }),
+  ),
 }))
 
 vi.mock('@/api/languages', () => ({
@@ -38,7 +77,7 @@ vi.mock('@/api/account', () => ({
   ),
 }))
 
-function renderAiTutorPage() {
+function renderAiTutorPage(entry = '/ai-tutor') {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: { retry: false, gcTime: 0 },
@@ -48,7 +87,7 @@ function renderAiTutorPage() {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={['/ai-tutor']}>
+      <MemoryRouter initialEntries={[entry]}>
         <AiTutorPage />
       </MemoryRouter>
     </QueryClientProvider>,
@@ -66,6 +105,86 @@ describe('AiTutorPage', () => {
     expect(screen.getByText('AI Conversation')).toBeInTheDocument()
     expect(await screen.findByText(/☕ Trò chuyện tự do/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/Type your message/i)).toBeInTheDocument()
+  })
+
+  describe('unit conversation (D67)', () => {
+    it('starts a conversation about the unit passed from the practice page', async () => {
+      const { sendConversationMessage } = await import('@/api/ai')
+      vi.mocked(sendConversationMessage).mockResolvedValueOnce({
+        conversationId: 7,
+        reply: 'こんにちは',
+      })
+      renderAiTutorPage('/ai-tutor?scenario=UNIT&unit=ja.n5.u01')
+
+      expect(await screen.findByLabelText('Unit to talk about')).toBeInTheDocument()
+      const input = screen.getByPlaceholderText(/Type your message/i)
+      fireEvent.change(input, { target: { value: 'はじめまして' } })
+      fireEvent.submit(input.closest('form')!)
+
+      await waitFor(() =>
+        expect(sendConversationMessage).toHaveBeenCalledWith(
+          null,
+          'ja',
+          'UNIT',
+          'はじめまして',
+          'ja.n5.u01',
+        ),
+      )
+    })
+
+    it('says how many mistakes went to the mistake book after the review', async () => {
+      const { sendConversationMessage, endConversation } = await import('@/api/ai')
+      vi.mocked(sendConversationMessage).mockResolvedValueOnce({ conversationId: 7, reply: 'はい' })
+      vi.mocked(endConversation).mockResolvedValueOnce({
+        conversationId: 7,
+        overview: 'Good job',
+        mistakes: [
+          {
+            category: 'Grammar',
+            topic: 'も',
+            original: 'わたしは',
+            corrected: 'わたしも',
+            explanation: null,
+            grammarKey: 'ja.grammar.n-mo',
+          },
+        ],
+        suggestedVocabulary: [],
+        betterExpressions: [],
+        grammarProblems: [],
+        endedAt: '2026-12-18T00:00:00Z',
+      })
+      renderAiTutorPage('/ai-tutor?scenario=UNIT&unit=ja.n5.u01')
+
+      const input = await screen.findByPlaceholderText(/Type your message/i)
+      fireEvent.change(input, { target: { value: 'はじめまして' } })
+      fireEvent.submit(input.closest('form')!)
+      fireEvent.click(await screen.findByText('✨ End & review session'))
+      fireEvent.click(await screen.findByText('Kết thúc & Nhận đánh giá'))
+
+      expect(await screen.findByText(/1 mistake saved/)).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'mistake book' })).toHaveAttribute(
+        'href',
+        '/mistakes',
+      )
+    })
+
+    it('asks for a unit before sending, and offers only finished units', async () => {
+      const { sendConversationMessage } = await import('@/api/ai')
+      renderAiTutorPage()
+
+      fireEvent.click(await screen.findByText('📘 A unit I learned'))
+      const select = await screen.findByLabelText('Unit to talk about')
+      fireEvent.mouseDown(select)
+      expect(await screen.findByText('N5 · Greetings')).toBeInTheDocument()
+      expect(screen.queryByText('N5 · Family')).not.toBeInTheDocument()
+
+      const input = screen.getByPlaceholderText(/Type your message/i)
+      fireEvent.change(input, { target: { value: 'hi' } })
+      fireEvent.submit(input.closest('form')!)
+
+      expect(await screen.findByText('Choose the unit to talk about first.')).toBeInTheDocument()
+      expect(sendConversationMessage).not.toHaveBeenCalled()
+    })
   })
 
   it('displays 429 quota exceeded notice when AI call rejects with 429', async () => {

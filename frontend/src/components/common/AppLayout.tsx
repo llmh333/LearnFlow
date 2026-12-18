@@ -30,6 +30,7 @@ const NAV_ITEMS = [
   { to: '/review', label: 'Review', emoji: '🔁' },
   { to: '/practice', label: 'Practice', emoji: '🎯', badge: 'New' },
   { to: '/vocabulary', label: 'Từ vựng & Tra cứu', emoji: '📖', badge: 'JLPT' },
+  { to: '/grammar', label: 'Grammar', emoji: '📘' },
   { to: '/ai-tutor', label: 'AI Tutor', emoji: '💬', badge: 'Live' },
   { to: '/me', label: 'Me & Progress', emoji: '🏆' },
 ]

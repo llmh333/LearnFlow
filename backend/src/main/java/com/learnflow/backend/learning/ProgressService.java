@@ -30,6 +30,7 @@ import com.learnflow.backend.learning.engine.TodayPlanner;
 import com.learnflow.backend.learning.engine.TodayPlanner.DoneLesson;
 import com.learnflow.backend.learning.engine.TodayPlanner.NextLesson;
 import com.learnflow.backend.learning.engine.TodayPlanner.Step;
+import com.learnflow.backend.mistake.MistakeService;
 import com.learnflow.backend.srs.SrsService;
 import com.learnflow.backend.srs.domain.CardTarget;
 import com.learnflow.backend.srs.dto.response.AnswerCountResponse;
@@ -66,6 +67,7 @@ public class ProgressService {
     private final SrsService srsService;
     private final AccountService accountService;
     private final SkillService skillService;
+    private final MistakeService mistakeService;
 
     public ProgressService(
             ActivityLogRepository activityRepository,
@@ -73,8 +75,10 @@ public class ProgressService {
             CurriculumService curriculumService,
             SrsService srsService,
             AccountService accountService,
-            SkillService skillService) {
+            SkillService skillService,
+            MistakeService mistakeService) {
         this.skillService = skillService;
+        this.mistakeService = mistakeService;
         this.activityRepository = activityRepository;
         this.learningService = learningService;
         this.curriculumService = curriculumService;
@@ -132,7 +136,8 @@ public class ProgressService {
                                 SkillScorer.weakest(
                                         skillService.scores(userId, today, WEAKEST_SKILL_DAYS),
                                         open),
-                                skillService.practisedOn(userId, today)));
+                                skillService.practisedOn(userId, today),
+                                mistakeService.dueCount(userId, today)));
         Map<LocalDate, Long> seconds = secondsByDay(userId, today);
         return new TodayResponse(
                 today,
@@ -149,7 +154,8 @@ public class ProgressService {
                                         s.lessonKey(),
                                         s.cardCount(),
                                         s.done(),
-                                        s.skill()))
+                                        s.skill(),
+                                        s.mistakeCount()))
                         .toList(),
                 steps.stream().allMatch(Step::done));
     }

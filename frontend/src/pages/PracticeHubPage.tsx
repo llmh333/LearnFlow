@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Alert, Flex, Progress, Spin, Tag } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
@@ -41,6 +41,36 @@ function RoleplayCard({ dialogues }: { dialogues: number }) {
   )
 }
 
+/** D67: role-play with the AI about a unit the learner finished. */
+function TalkUnitCard({ open }: { open: boolean }) {
+  const navigate = useNavigate()
+  return (
+    <Flex
+      vertical
+      gap={12}
+      className="rounded-2xl border-2 border-b-4 border-violet-300 bg-violet-50 p-5 dark:border-violet-800 dark:bg-violet-950/40"
+    >
+      <Flex align="center" gap={12}>
+        <span className="text-4xl" aria-hidden>
+          🤖
+        </span>
+        <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">
+          Talk with AI about a unit
+        </h2>
+      </Flex>
+      {open ? (
+        <Button type="button" variant="sky" onClick={() => navigate('/ai-tutor?scenario=UNIT')}>
+          Choose a unit
+        </Button>
+      ) : (
+        <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+          Unlocks after your first lesson.
+        </p>
+      )}
+    </Flex>
+  )
+}
+
 function MistakesCard({ skills }: { skills: PracticeSkillCard[] }) {
   const navigate = useNavigate()
   const withMistakes = skills.filter((s) => s.open && s.mistakes > 0)
@@ -58,7 +88,7 @@ function MistakesCard({ skills }: { skills: PracticeSkillCard[] }) {
         {total} to practise again
       </h2>
       <p className="text-sm text-amber-800 dark:text-amber-300">
-        These scored under 50% last time. A quick round fixes them.
+        These scored under 50%. They come back in Review; a quick round now helps too.
       </p>
       <Flex wrap gap={8}>
         {withMistakes.map((s) => (
@@ -73,6 +103,12 @@ function MistakesCard({ skills }: { skills: PracticeSkillCard[] }) {
           </Button>
         ))}
       </Flex>
+      <Link
+        to="/mistakes"
+        className="text-sm font-bold text-amber-900 underline dark:text-amber-200"
+      >
+        Open my mistake book
+      </Link>
     </Flex>
   )
 }
@@ -146,6 +182,7 @@ function Hub({ overview }: { overview: PracticeOverview }) {
         />
       )}
       <RoleplayCard dialogues={overview.dialogues} />
+      <TalkUnitCard open={overview.units.length > 0} />
       <MistakesCard skills={overview.skills} />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {overview.skills.map((card) => (

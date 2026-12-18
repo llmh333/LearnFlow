@@ -1,6 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import * as learningApi from '@/api/learning'
 import { reviewKeys } from '@/hooks/useReviews'
+import { useCourses } from '@/hooks/useCurriculum'
+import { finishedUnits } from '@/lib/finishedUnits'
 import type { KanaScript, SkillAttempt } from '@/types/domain'
 
 export const learningKeys = {
@@ -13,6 +15,20 @@ export const learningKeys = {
   courseTest: (courseKey: string) => [...learningKeys.all, 'course-test', courseKey] as const,
   today: () => [...learningKeys.all, 'today'] as const,
   progress: () => [...learningKeys.all, 'progress'] as const,
+  grammar: () => [...learningKeys.all, 'grammar'] as const,
+  grammarPoint: (key: string) => [...learningKeys.all, 'grammar', key] as const,
+}
+
+export function useGrammarBook() {
+  return useQuery({ queryKey: learningKeys.grammar(), queryFn: learningApi.fetchGrammarBook })
+}
+
+export function useGrammarPoint(key: string) {
+  return useQuery({
+    queryKey: learningKeys.grammarPoint(key),
+    queryFn: () => learningApi.fetchGrammarPoint(key),
+    retry: false,
+  })
 }
 
 export function useToday() {
@@ -35,6 +51,22 @@ export function useCourseProgress(courseKey: string) {
   return useQuery({
     queryKey: learningKeys.course(courseKey),
     queryFn: () => learningApi.fetchCourseProgress(courseKey),
+  })
+}
+
+/** Units of a language the learner has finished (D67), for unit conversations with the AI. */
+export function useFinishedUnits(languageCode: string) {
+  const courses = useCourses()
+  const keys = (courses.data ?? []).filter((c) => c.language === languageCode).map((c) => c.key)
+  return useQueries({
+    queries: keys.map((courseKey) => ({
+      queryKey: learningKeys.course(courseKey),
+      queryFn: () => learningApi.fetchCourseProgress(courseKey),
+    })),
+    combine: (results) => ({
+      units: finishedUnits(results.flatMap((r) => (r.data ? [r.data] : []))),
+      isLoading: courses.isLoading || results.some((r) => r.isLoading),
+    }),
   })
 }
 

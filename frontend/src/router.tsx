@@ -10,10 +10,13 @@ import { ChangePasswordPage } from '@/pages/ChangePasswordPage'
 import { CoursePage } from '@/pages/CoursePage'
 import { CoursesPage } from '@/pages/CoursesPage'
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage'
+import { GrammarPage } from '@/pages/GrammarPage'
+import { GrammarPointPage } from '@/pages/GrammarPointPage'
 import { KanaPage } from '@/pages/KanaPage'
 import { LessonPage } from '@/pages/LessonPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { MePage } from '@/pages/MePage'
+import { MistakesPage } from '@/pages/MistakesPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
 import { PlacementTestPage } from '@/pages/PlacementTestPage'
@@ -75,6 +78,9 @@ export const routes: RouteObject[] = [
       { path: 'practice/roleplay/:passageKey', element: <RoleplayPage /> },
       { path: 'practice/:skill', element: <PracticePage /> },
       { path: 'review', element: <ReviewPage /> },
+      { path: 'grammar', element: <GrammarPage /> },
+      { path: 'grammar/:grammarKey', element: <GrammarPointPage /> },
+      { path: 'mistakes', element: <MistakesPage /> },
       { path: 'vocabulary', element: <VocabularyPage /> },
       { path: 'change-password', element: <ChangePasswordPage /> },
       { path: '*', element: <NotFoundPage /> },

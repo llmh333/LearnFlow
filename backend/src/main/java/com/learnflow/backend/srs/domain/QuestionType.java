@@ -19,7 +19,13 @@ public enum QuestionType {
     /** See a kanji, pick its meaning (Hán Việt shown after answering). */
     KANJI_TO_MEANING(false),
     /** See a kanji, pick one of its readings. */
-    KANJI_TO_READING(false);
+    KANJI_TO_READING(false),
+    /**
+     * See an example sentence with its grammar part hidden and its meaning, pick the part (D63).
+     */
+    GRAMMAR_CLOZE(false),
+    /** See an example's meaning, put its shuffled pieces back in order (D63). */
+    GRAMMAR_BUILD(false);
 
     private final boolean selfGraded;
 

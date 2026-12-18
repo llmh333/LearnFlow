@@ -16,7 +16,6 @@ import com.learnflow.backend.curriculum.dto.response.PassageResponse.LineRespons
 import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.learning.LearningService;
 import com.learnflow.backend.learning.SkillService;
-import com.learnflow.backend.learning.SkillService.Mistakes;
 import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.learning.dto.request.SkillAttemptsRequest.Attempt;
 import com.learnflow.backend.learning.dto.response.PracticePoolResponse;
@@ -26,6 +25,8 @@ import com.learnflow.backend.learning.dto.response.PracticePoolResponse.PoolSent
 import com.learnflow.backend.learning.dto.response.PracticePoolResponse.UnitOptionResponse;
 import com.learnflow.backend.learning.engine.SkillScorer;
 import com.learnflow.backend.learning.engine.SkillScorer.Total;
+import com.learnflow.backend.mistake.MistakeService;
+import com.learnflow.backend.mistake.MistakeService.Targets;
 import com.learnflow.backend.practice.domain.PracticeSource;
 import com.learnflow.backend.practice.dto.request.PracticeSessionRequest;
 import com.learnflow.backend.practice.dto.response.DialogueResponse;
@@ -54,10 +55,11 @@ class PracticeServiceTest {
 
     @Mock private LearningService learningService;
     @Mock private SkillService skillService;
+    @Mock private MistakeService mistakeService;
     @Mock private AccountService accountService;
 
     private PracticeService service() {
-        return new PracticeService(learningService, skillService, accountService);
+        return new PracticeService(learningService, skillService, mistakeService, accountService);
     }
 
     private static SentenceItemResponse sentence(long id) {
@@ -152,9 +154,10 @@ class PracticeServiceTest {
     }
 
     @Test
-    void session_mistakes_onlyWhatWasLastScoredLow() {
-        when(skillService.mistakesSince(1L, TODAY.minusDays(29)))
-                .thenReturn(Map.of(Skill.SPEAKING, new Mistakes(Set.of(4L, 14L), Set.of())));
+    void session_mistakes_onlyOpenMistakesOfTheBook() {
+        when(mistakeService.openTargets(1L, Skill.SPEAKING))
+                .thenReturn(new Targets(Set.of(4L, 14L), Set.of()));
+        when(mistakeService.openTargets(1L, Skill.READING)).thenReturn(Targets.NONE);
 
         assertThat(service().session(1L, Skill.SPEAKING, 20, "mistakes", null).sentences())
                 .extracting(SentenceItemResponse::id)
@@ -184,8 +187,7 @@ class PracticeServiceTest {
     @Test
     void overview_kanaOnly_locksSpeaking_suggestsTheFirstOpenSkill_andCountsMistakes() {
         when(learningService.practicePool(1L)).thenReturn(kanaPool());
-        when(skillService.mistakesSince(1L, TODAY.minusDays(29)))
-                .thenReturn(Map.of(Skill.WRITING, new Mistakes(Set.of(), Set.of(1L, 2L))));
+        when(mistakeService.openCounts(1L)).thenReturn(Map.of(Skill.WRITING, 2));
         when(skillService.scores(1L, TODAY, 30))
                 .thenReturn(SkillScorer.scores(Map.of(Skill.WRITING, new Total(60, 2))));
 

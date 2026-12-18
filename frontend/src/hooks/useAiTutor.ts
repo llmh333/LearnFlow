@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import * as aiApi from '@/api/ai'
+import { mistakeKeys } from './useMistakes'
 
 export const aiTutorKeys = {
   conversations: ['ai', 'conversations'] as const,
@@ -9,8 +10,17 @@ export const aiTutorKeys = {
 
 export function useExplainGrammar() {
   return useMutation({
-    mutationFn: ({ languageCode, question }: { languageCode: string; question: string }) =>
-      aiApi.explainGrammar(languageCode, question),
+    mutationFn: ({
+      languageCode,
+      question,
+      grammarKey = null,
+      mistakeId = null,
+    }: {
+      languageCode: string
+      question: string
+      grammarKey?: string | null
+      mistakeId?: number | null
+    }) => aiApi.explainGrammar(languageCode, question, grammarKey, mistakeId),
   })
 }
 
@@ -56,12 +66,14 @@ export function useSendConversationMessage() {
       languageCode,
       scenario,
       message,
+      unitKey = null,
     }: {
       conversationId: number | null
       languageCode: string
       scenario: string | null
       message: string
-    }) => aiApi.sendConversationMessage(conversationId, languageCode, scenario, message),
+      unitKey?: string | null
+    }) => aiApi.sendConversationMessage(conversationId, languageCode, scenario, message, unitKey),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversations }),
   })
 }
@@ -81,6 +93,11 @@ export function useEndConversation() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: aiApi.endConversation,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversations }),
+    // D67: the summary's mistakes went to the mistake book.
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversations }),
+        queryClient.invalidateQueries({ queryKey: mistakeKeys.all }),
+      ]),
   })
 }

@@ -1,6 +1,7 @@
 package com.learnflow.backend.learning;
 
 import com.learnflow.backend.account.AccountService;
+import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.ConflictException;
 import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.CurriculumService;
@@ -132,6 +133,66 @@ public class LearningService {
             }
         }
         return new PracticePoolResponse(units, sentences, kana, dialogues);
+    }
+
+    /**
+     * Where the learner stands in one language (D65): the level of the course being learned and its
+     * current unit. Both are null before any course of the language exists; once every course is
+     * done, the last course and unit.
+     */
+    public record Position(String level, String unitKey, String unitTitle) {}
+
+    /** A unit whose lessons are all done (D67), with what it teaches. */
+    public record DoneUnit(
+            String key,
+            String title,
+            List<WordItemResponse> words,
+            List<GrammarItemResponse> grammar) {}
+
+    @Transactional(readOnly = true)
+    public Position position(Long userId, String language) {
+        Position last = new Position(null, null, null);
+        for (CourseResponse tree : curriculumService.listCourses()) {
+            if (!tree.language().equals(language)) {
+                continue;
+            }
+            CourseProgressResponse course = getCourseProgress(userId, tree.key());
+            for (UnitProgressResponse unit : course.units()) {
+                last = new Position(tree.level(), unit.key(), unit.title());
+                boolean current =
+                        unit.lessons().stream()
+                                .anyMatch(l -> l.key().equals(course.nextLessonKey()));
+                if (current) {
+                    return last;
+                }
+            }
+        }
+        return last;
+    }
+
+    /** A unit the learner finished; 400 when the key is unknown or a lesson is not done yet. */
+    @Transactional(readOnly = true)
+    public DoneUnit doneUnit(Long userId, String unitKey) {
+        for (CourseResponse tree : curriculumService.listCourses()) {
+            for (UnitProgressResponse unit : getCourseProgress(userId, tree.key()).units()) {
+                if (!unit.key().equals(unitKey)) {
+                    continue;
+                }
+                if (!unit.lessons().stream().allMatch(l -> l.state().isDone())) {
+                    throw new BadRequestException("unitKey", "Unit not finished yet");
+                }
+                List<WordItemResponse> words = new ArrayList<>();
+                List<GrammarItemResponse> grammar = new ArrayList<>();
+                for (LessonProgressResponse lesson : unit.lessons()) {
+                    LessonContentResponse content =
+                            curriculumService.getLessonContent(lesson.key());
+                    words.addAll(content.words());
+                    grammar.addAll(content.grammar());
+                }
+                return new DoneUnit(unit.key(), unit.title(), words, grammar);
+            }
+        }
+        throw new BadRequestException("unitKey", "Unknown unit");
     }
 
     /** Records the time of a practice session (D58) toward minutes studied and the streak. */
@@ -362,7 +423,7 @@ public class LearningService {
                 .orElseGet(() -> new LessonProgress(userId, lessonId, now));
     }
 
-    /** Kana, words and kanji become cards (D24); grammar and sentences do not before R6. */
+    /** Kana, words, kanji (D24) and grammar points (D63) become cards; sentences do not. */
     private int createCards(Long userId, LessonContentResponse lesson, boolean alreadyKnown) {
         return srsService.createCards(
                         userId,
@@ -378,6 +439,11 @@ public class LearningService {
                         userId,
                         CardTarget.HAN_CHARACTER,
                         lesson.characters().stream().map(HanCharacterItemResponse::id).toList(),
+                        alreadyKnown)
+                + srsService.createCards(
+                        userId,
+                        CardTarget.GRAMMAR_POINT,
+                        lesson.grammar().stream().map(GrammarItemResponse::id).toList(),
                         alreadyKnown);
     }
 
