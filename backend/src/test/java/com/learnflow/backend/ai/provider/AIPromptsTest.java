@@ -6,7 +6,8 @@ import org.junit.jupiter.api.Test;
 
 class AIPromptsTest {
 
-    private final String prompt = AIPrompts.conversation("ja", "N5", "Travel");
+    private final String prompt =
+            AIPrompts.conversation("ja", "N5", "Travel", "Learner level: N5\n- 食べる / たべる: ăn");
 
     @Test
     void conversation_namesLanguageLevelAndScenario() {
@@ -24,6 +25,19 @@ class AIPromptsTest {
                 .contains("politely decline")
                 .contains("writing code")
                 .contains("steer back to the scenario");
+    }
+
+    @Test
+    void conversation_includesLearnerContextAndKnownWordsRule() {
+        assertThat(prompt).contains("食べる / たべる: ăn").contains("Vietnamese meaning");
+    }
+
+    @Test
+    void summary_listsTheOnlyGrammarKeysAMistakeMayName() {
+        assertThat(AIPrompts.summarizeConversation("ja", java.util.List.of("ja.grammar.wa")))
+                .contains("ja.grammar.wa")
+                .contains("empty string");
+        assertThat(AIPrompts.summarizeConversation("ja", java.util.List.of())).contains("(none)");
     }
 
     @Test

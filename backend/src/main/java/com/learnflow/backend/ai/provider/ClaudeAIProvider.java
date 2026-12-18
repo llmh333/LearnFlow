@@ -70,7 +70,9 @@ public class ClaudeAIProvider implements AIProvider {
 
     @Override
     public String explainGrammar(GrammarExplainRequest request) {
-        String system = AIPrompts.grammarExplain(request.languageCode(), request.currentLevel());
+        String system =
+                AIPrompts.grammarExplain(
+                        request.languageCode(), request.currentLevel(), request.context());
         return extractText(post(baseBody(system, List.of(userMessage(request.question())))));
     }
 
@@ -186,7 +188,11 @@ public class ClaudeAIProvider implements AIProvider {
                         ? "daily conversation"
                         : request.scenario();
         String system =
-                AIPrompts.conversation(request.languageCode(), request.currentLevel(), scenario);
+                AIPrompts.conversation(
+                        request.languageCode(),
+                        request.currentLevel(),
+                        scenario,
+                        request.context());
         List<Map<String, Object>> messages = toMessages(request.history());
         messages.add(userMessage(request.userMessage()));
         Map<String, Object> body = baseBody(system, messages);
@@ -196,7 +202,8 @@ public class ClaudeAIProvider implements AIProvider {
 
     @Override
     public ConversationSummary summarizeConversation(ConversationSummaryRequest request) {
-        String system = AIPrompts.summarizeConversation(request.languageCode());
+        String system =
+                AIPrompts.summarizeConversation(request.languageCode(), request.grammarKeys());
         Map<String, Object> mistakeItemSchema =
                 Map.of(
                         "type", "object",
@@ -223,6 +230,8 @@ public class ClaudeAIProvider implements AIProvider {
                                         "corrected",
                                         Map.of("type", "string"),
                                         "explanation",
+                                        Map.of("type", "string"),
+                                        "grammarKey",
                                         Map.of("type", "string")),
                         "required",
                                 List.of(
@@ -230,7 +239,8 @@ public class ClaudeAIProvider implements AIProvider {
                                         "topic",
                                         "original",
                                         "corrected",
-                                        "explanation"));
+                                        "explanation",
+                                        "grammarKey"));
         Map<String, Object> vocabItemSchema =
                 Map.of(
                         "type", "object",
@@ -297,7 +307,8 @@ public class ClaudeAIProvider implements AIProvider {
                                         String.valueOf(m.get("topic")),
                                         String.valueOf(m.get("original")),
                                         String.valueOf(m.get("corrected")),
-                                        String.valueOf(m.get("explanation"))))
+                                        String.valueOf(m.get("explanation")),
+                                        ConversationMistake.keyOrNull(m.get("grammarKey"))))
                         .toList();
 
         List<Map<String, Object>> vocabRaw =

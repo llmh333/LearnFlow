@@ -65,7 +65,9 @@ public class GeminiAIProvider implements AIProvider {
 
     @Override
     public String explainGrammar(GrammarExplainRequest request) {
-        String system = AIPrompts.grammarExplain(request.languageCode(), request.currentLevel());
+        String system =
+                AIPrompts.grammarExplain(
+                        request.languageCode(), request.currentLevel(), request.context());
         return extractText(post(baseBody(system, List.of(userContent(request.question())))));
     }
 
@@ -161,7 +163,11 @@ public class GeminiAIProvider implements AIProvider {
                         ? "daily conversation"
                         : request.scenario();
         String system =
-                AIPrompts.conversation(request.languageCode(), request.currentLevel(), scenario);
+                AIPrompts.conversation(
+                        request.languageCode(),
+                        request.currentLevel(),
+                        scenario,
+                        request.context());
         List<Map<String, Object>> contents = toContents(request.history());
         contents.add(userContent(request.userMessage()));
         Map<String, Object> body = baseBody(system, contents);
@@ -171,7 +177,8 @@ public class GeminiAIProvider implements AIProvider {
 
     @Override
     public ConversationSummary summarizeConversation(ConversationSummaryRequest request) {
-        String system = AIPrompts.summarizeConversation(request.languageCode());
+        String system =
+                AIPrompts.summarizeConversation(request.languageCode(), request.grammarKeys());
         Map<String, Object> mistakeItemSchema =
                 Map.of(
                         "type", "OBJECT",
@@ -198,6 +205,8 @@ public class GeminiAIProvider implements AIProvider {
                                         "corrected",
                                         Map.of("type", "STRING"),
                                         "explanation",
+                                        Map.of("type", "STRING"),
+                                        "grammarKey",
                                         Map.of("type", "STRING")),
                         "required",
                                 List.of(
@@ -205,7 +214,8 @@ public class GeminiAIProvider implements AIProvider {
                                         "topic",
                                         "original",
                                         "corrected",
-                                        "explanation"));
+                                        "explanation",
+                                        "grammarKey"));
         Map<String, Object> vocabItemSchema =
                 Map.of(
                         "type", "OBJECT",
@@ -262,7 +272,8 @@ public class GeminiAIProvider implements AIProvider {
                                         String.valueOf(m.get("topic")),
                                         String.valueOf(m.get("original")),
                                         String.valueOf(m.get("corrected")),
-                                        String.valueOf(m.get("explanation"))))
+                                        String.valueOf(m.get("explanation")),
+                                        ConversationMistake.keyOrNull(m.get("grammarKey"))))
                         .toList();
 
         List<Map<String, Object>> vocabRaw =

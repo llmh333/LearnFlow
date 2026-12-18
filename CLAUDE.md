@@ -24,6 +24,14 @@
 4. Mọi thay đổi nội dung tiếng Nhật (từ, kanji, ngữ pháp, bài đọc) phải qua subagent `content-reviewer`.
 5. Không bao giờ báo "xong" khi chưa chạy cổng kiểm tra; nếu không chạy được, nói rõ phần nào chưa kiểm chứng.
 
+### Commit, push, PR (ngoại lệ cho luật global "không tự commit")
+- Trong repo này Claude **được phép** tự `git commit`, `git push` branch làm việc và tạo PR vào `dev` bằng
+  `gh pr create`, sau khi cổng kiểm tra xanh (qua `/pre-pr`).
+- Dùng tài khoản GitHub **`llmh333`**: kiểm tra `gh auth status` trước khi push/tạo PR; nếu tài khoản đang
+  active khác thì dừng lại và báo người dùng, không tự đổi tài khoản.
+- Vẫn giữ: không commit/push trên `main`/`dev` (hook chặn), không merge PR, không xoá branch, không
+  `--force` lên branch đã có PR mà không hỏi, không thêm dòng ghi công Claude/AI vào commit hay PR.
+
 ### Hooks đang bật (`.claude/settings.json`)
 - `guard.py` (chặn cứng): sửa migration đã merge vào `dev`; đọc/ghi `.env`, `.env.prod`, `.env.local`;
   commit/push khi đang ở `main`/`dev`; push thẳng vào `main`/`dev`; `--no-verify`.

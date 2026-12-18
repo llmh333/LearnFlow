@@ -57,7 +57,12 @@ public class AiTutorController {
             @AuthenticationPrincipal Long userId,
             @Valid @RequestBody GrammarExplainApiRequest request) {
         return new GrammarExplainResponse(
-                aiTutorService.explainGrammar(userId, request.languageCode(), request.question()));
+                aiTutorService.explainGrammar(
+                        userId,
+                        request.languageCode(),
+                        request.question(),
+                        request.grammarKey(),
+                        request.mistakeId()));
     }
 
     @PostMapping(ApiPaths.V1.Ai.EXAMPLES_GENERATE)
@@ -85,7 +90,12 @@ public class AiTutorController {
             @AuthenticationPrincipal Long userId,
             @Valid @RequestBody ConversationMessageRequest request) {
         return aiTutorService.sendMessage(
-                userId, null, request.languageCode(), request.scenario(), request.message());
+                userId,
+                null,
+                request.languageCode(),
+                request.scenario(),
+                request.unitKey(),
+                request.message());
     }
 
     @PostMapping(ApiPaths.V1.Ai.CONVERSATION_MESSAGE)
@@ -94,7 +104,12 @@ public class AiTutorController {
             @PathVariable Long id,
             @Valid @RequestBody ConversationMessageRequest request) {
         return aiTutorService.sendMessage(
-                userId, id, request.languageCode(), request.scenario(), request.message());
+                userId,
+                id,
+                request.languageCode(),
+                request.scenario(),
+                request.unitKey(),
+                request.message());
     }
 
     /**

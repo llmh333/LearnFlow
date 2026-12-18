@@ -1,6 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import * as learningApi from '@/api/learning'
 import { reviewKeys } from '@/hooks/useReviews'
+import { useCourses } from '@/hooks/useCurriculum'
+import { finishedUnits } from '@/lib/finishedUnits'
 import type { KanaScript, SkillAttempt } from '@/types/domain'
 
 export const learningKeys = {
@@ -35,6 +37,22 @@ export function useCourseProgress(courseKey: string) {
   return useQuery({
     queryKey: learningKeys.course(courseKey),
     queryFn: () => learningApi.fetchCourseProgress(courseKey),
+  })
+}
+
+/** Units of a language the learner has finished (D67), for unit conversations with the AI. */
+export function useFinishedUnits(languageCode: string) {
+  const courses = useCourses()
+  const keys = (courses.data ?? []).filter((c) => c.language === languageCode).map((c) => c.key)
+  return useQueries({
+    queries: keys.map((courseKey) => ({
+      queryKey: learningKeys.course(courseKey),
+      queryFn: () => learningApi.fetchCourseProgress(courseKey),
+    })),
+    combine: (results) => ({
+      units: finishedUnits(results.flatMap((r) => (r.data ? [r.data] : []))),
+      isLoading: courses.isLoading || results.some((r) => r.isLoading),
+    }),
   })
 }
 
