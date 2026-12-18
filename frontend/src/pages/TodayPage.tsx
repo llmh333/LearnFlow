@@ -37,7 +37,11 @@ function stepTitle(step: TodayStep): string {
 }
 
 function stepDetail(step: TodayStep): string {
-  if (step.kind === 'REVIEW') return `${step.cardCount} card${step.cardCount === 1 ? '' : 's'}`
+  if (step.kind === 'REVIEW') {
+    const cards = `${step.cardCount} card${step.cardCount === 1 ? '' : 's'}`
+    const mistakes = step.mistakeCount ?? 0
+    return mistakes > 0 ? `${cards} · ${mistakes} mistake${mistakes === 1 ? '' : 's'}` : cards
+  }
   if (step.kind === 'PRACTICE') return 'Your weakest skill · 5 sentences'
   return 'New lesson'
 }

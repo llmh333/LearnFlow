@@ -3,7 +3,8 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ReviewPage } from './ReviewPage'
-import type { DueCards, Kana } from '@/types/domain'
+import { sentencePieces } from '@/lib/furigana'
+import type { DueCards, DueMistakes, Kana, SentenceItem } from '@/types/domain'
 
 vi.mock('@/components/review/WordStrokeOrder', () => ({
   WordStrokeOrder: () => <div>stroke order</div>,
@@ -68,8 +69,47 @@ vi.mock('@/api/reviews', () => ({
   },
 }))
 
+const finishPractice = vi.fn()
+const DUE_MISTAKES: DueMistakes = { totalDue: 0, mistakes: [] }
+
+vi.mock('@/api/mistakes', () => ({
+  fetchDueMistakes: () => Promise.resolve(DUE_MISTAKES),
+}))
+
+vi.mock('@/api/practice', () => ({
+  createPracticeSession: (result: unknown) => {
+    finishPractice(result)
+    return Promise.resolve()
+  },
+}))
+
+const SENTENCE: SentenceItem = {
+  id: 601,
+  key: 'ja.sentence.s601',
+  text: 'これは本です。',
+  reading: 'これはほんです。',
+  furigana: null,
+  translationVi: 'Đây là quyển sách.',
+}
+
+function renderPage() {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter>
+        <ReviewPage />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
+}
+
 describe('ReviewPage', () => {
-  beforeEach(() => submitReview.mockClear())
+  beforeEach(() => {
+    submitReview.mockClear()
+    finishPractice.mockClear()
+    DUE_MISTAKES.totalDue = 0
+    DUE_MISTAKES.mistakes = []
+  })
 
   it('asks each card in its own way and sends each answer', async () => {
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -169,6 +209,84 @@ describe('ReviewPage', () => {
       2,
       21,
       expect.objectContaining({ questionType: 'MEANING_TO_KANA', correct: true }),
+    )
+  })
+
+  it('asks a grammar cloze card with its blank and pattern', async () => {
+    DUE.cards = [
+      {
+        cardId: 30,
+        state: 'REVIEW',
+        questionType: 'GRAMMAR_CLOZE',
+        kana: null,
+        word: null,
+        character: null,
+        grammar: {
+          id: 1,
+          key: 'ja.grammar.wa-desu',
+          pattern: 'N1 は N2 です',
+          meaningVi: 'N1 là N2',
+          explanationVi: '',
+          level: 'N5',
+          examples: [],
+        },
+        sentence: SENTENCE,
+        cloze: { before: 'これ', after: '本です。' },
+        answer: 'は',
+        options: ['は', 'が', 'を', 'に'],
+      },
+    ]
+    DUE.totalDue = 1
+    renderPage()
+
+    expect(await screen.findByText('Pick the missing part')).toBeInTheDocument()
+    expect(screen.getByText('N1 は N2 です')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'は' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+
+    expect(await screen.findByText('Done: 1 cards reviewed.')).toBeInTheDocument()
+    expect(submitReview).toHaveBeenCalledWith(
+      30,
+      expect.objectContaining({ questionType: 'GRAMMAR_CLOZE', correct: true }),
+    )
+  })
+
+  it('runs the due mistakes after the cards and saves them as practice', async () => {
+    DUE.cards = []
+    DUE.totalDue = 0
+    DUE_MISTAKES.totalDue = 1
+    DUE_MISTAKES.mistakes = [
+      {
+        id: 5,
+        source: 'EXERCISE',
+        skill: 'WRITING',
+        sentence: SENTENCE,
+        kana: null,
+        grammar: null,
+        original: null,
+        corrected: null,
+        explanation: null,
+        timesWrong: 1,
+        fixes: 0,
+        lastWrongAt: '2026-12-17T00:00:00Z',
+        dueOn: '2026-12-18',
+        resolvedAt: null,
+      },
+    ]
+    renderPage()
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Fix your mistakes (1)' }))
+    for (const piece of sentencePieces(SENTENCE.text)) {
+      fireEvent.click(screen.getByRole('button', { name: piece }))
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+
+    expect(await screen.findByText('Mistakes practised!')).toBeInTheDocument()
+    expect(finishPractice).toHaveBeenCalledWith(
+      expect.objectContaining({
+        attempts: [{ skill: 'WRITING', sentenceId: 601, kanaId: undefined, score: 100 }],
+      }),
     )
   })
 })

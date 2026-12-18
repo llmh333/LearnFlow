@@ -17,6 +17,10 @@ import {
   mockLookup,
   mockDialogues,
   mockFinishPractice,
+  mockGrammarBook,
+  mockGrammarPoint,
+  mockMistakeBook,
+  mockDueMistakes,
   mockPracticeOverview,
   mockPracticeSession,
 } from './data/learning'
@@ -436,6 +440,12 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     }
     if (p === '/learning/kana') {
       return mockKanaChart(url.searchParams.get('script')) as T
+    }
+    if (p === '/learning/grammar') return mockGrammarBook() as T
+    if (p.startsWith('/learning/grammar/')) return mockGrammarPoint(parts[3]) as T
+    if (p === '/mistakes') return mockMistakeBook(url.searchParams.get('status') ?? 'open') as T
+    if (p === '/mistakes/due') {
+      return mockDueMistakes(Number(url.searchParams.get('limit') ?? 10)) as T
     }
     if (p === '/reviews/due') {
       return mockDueCards(Number(url.searchParams.get('limit') ?? 20)) as T

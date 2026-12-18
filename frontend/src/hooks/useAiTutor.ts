@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import * as aiApi from '@/api/ai'
+import { mistakeKeys } from './useMistakes'
 
 export const aiTutorKeys = {
   conversations: ['ai', 'conversations'] as const,
@@ -92,6 +93,11 @@ export function useEndConversation() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: aiApi.endConversation,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversations }),
+    // D67: the summary's mistakes went to the mistake book.
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversations }),
+        queryClient.invalidateQueries({ queryKey: mistakeKeys.all }),
+      ]),
   })
 }
