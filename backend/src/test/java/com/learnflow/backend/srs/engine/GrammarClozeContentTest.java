@@ -6,7 +6,7 @@ import com.learnflow.backend.curriculum.engine.ContentBundle;
 import com.learnflow.backend.curriculum.engine.ContentBundle.ContentFile;
 import com.learnflow.backend.curriculum.engine.ContentDocument.GrammarDef;
 import com.learnflow.backend.curriculum.engine.ContentDocument.SentenceDef;
-import com.learnflow.backend.curriculum.engine.JapaneseRules;
+import com.learnflow.backend.curriculum.engine.LanguageRules;
 import com.learnflow.backend.srs.engine.GrammarCloze.Cloze;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -49,12 +49,16 @@ class GrammarClozeContentTest {
         Map<String, SentenceDef> sentences =
                 bundle.sentences().stream()
                         .collect(Collectors.toMap(SentenceDef::key, Function.identity()));
-        JapaneseRules rules = new JapaneseRules();
         assertThat(bundle.grammar()).isNotEmpty();
         Set<String> report = new LinkedHashSet<>();
         for (GrammarDef g : bundle.grammar()) {
+            // The language is the first segment of the key (ja.grammar.…, en.grammar.…).
+            LanguageRules rules = LanguageRules.forCode(g.key().split("\\.")[0]).orElseThrow();
+            boolean wholeWords = rules.separatesWords();
             assertThat(g.examples()).as(g.key() + " examples").isNotEmpty();
-            assertThat(GrammarCloze.fixedParts(g.pattern())).as(g.key() + " parts").isNotEmpty();
+            assertThat(GrammarCloze.fixedParts(g.pattern(), wholeWords))
+                    .as(g.key() + " parts")
+                    .isNotEmpty();
             for (String key : g.examples()) {
                 String text = sentences.get(key).text();
                 for (int variant = 0; variant < 3; variant++) {
@@ -64,6 +68,7 @@ class GrammarClozeContentTest {
                                     text,
                                     rules.grammarClozeClasses(),
                                     rules.grammarClozeExclusions(),
+                                    wholeWords,
                                     variant,
                                     new Random(variant));
                     if (c == null) {
@@ -89,6 +94,7 @@ class GrammarClozeContentTest {
             }
         }
         assertThat(report).anyMatch(line -> line.contains("answer"));
+        assertThat(bundle.grammar()).anyMatch(g -> g.key().startsWith("en."));
         Files.createDirectories(Path.of("target"));
         Files.write(Path.of("target", "grammar-clozes.txt"), report, StandardCharsets.UTF_8);
     }

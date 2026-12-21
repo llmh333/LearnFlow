@@ -1,0 +1,366 @@
+# A1 Unit 2 — Gia đình (R8). Words: unit-01-03.words.yaml. AI-drafted except the Tatoeba sentences
+# (CC BY 2.0 FR; English author, then the Vietnamese translation's author and id, "edited"
+# where LearnFlow changed it); a person must review before flipping
+# status to reviewed.
+units:
+  - key: en.a1.u02
+    course: en.course.a1
+    position: 2
+    title: Gia đình
+    description: Giới thiệu người thân, nói về họ và những gì mình có.
+    canDo:
+      - 'Giới thiệu được người thân và bạn bè: "This is my mother. This is my friend Mark."'
+      - 'Dùng đúng được my, your, his, her, our, their trước danh từ: "Her son is a doctor."'
+      - 'Tả được người khác bằng một tính từ: "My grandfather is very old. She is happy."'
+      - 'Nói được mình hoặc người khác có gì với have/has: "I have a brother. She has a cat."'
+    status: draft
+    lessons:
+      - key: en.a1.u02.l01
+        title: Người trong gia đình
+        status: draft
+        items:
+          - en.word.family
+          - en.word.mother
+          - en.word.father
+          - en.word.parent
+          - en.word.brother
+          - en.word.sister
+          - en.word.son
+          - en.word.daughter
+          - en.word.grandmother
+          - en.word.grandfather
+          - en.word.this
+          - en.grammar.this-is
+          - en.sentence.this-is-my-mother
+          - en.sentence.tatoeba-456443
+          - en.sentence.tatoeba-1056859
+          - en.sentence.my-father-is-a-doctor
+      - key: en.a1.u02.l02
+        title: Đây là bạn tôi
+        status: draft
+        items:
+          - en.word.his
+          - en.word.her
+          - en.word.our
+          - en.word.their
+          - en.word.friend
+          - en.word.we
+          - en.word.they
+          - en.grammar.possessive
+          - en.sentence.this-is-my-friend-mark
+          - en.sentence.tatoeba-555114
+          - en.sentence.her-son-is-a-doctor
+          - en.sentence.tatoeba-310274
+      - key: en.a1.u02.l03
+        title: Họ thế nào?
+        status: draft
+        items:
+          - en.word.young
+          - en.word.old
+          - en.word.tall
+          - en.word.short
+          - en.word.happy
+          - en.word.beautiful
+          - en.word.very
+          - en.grammar.be-adjective
+          - en.sentence.tatoeba-3340753
+          - en.sentence.tatoeba-20097
+          - en.sentence.my-grandfather-is-very-old
+          - en.sentence.my-brother-is-tall
+      - key: en.a1.u02.l04
+        title: Tôi có một em trai
+        status: draft
+        items:
+          - en.word.have
+          - en.word.husband
+          - en.word.wife
+          - en.word.child
+          - en.word.cat
+          - en.word.dog
+          - en.grammar.have-has
+          - en.sentence.i-have-a-brother
+          - en.sentence.she-has-a-cat
+          - en.sentence.we-have-a-dog
+          - en.sentence.tatoeba-263263
+
+grammar:
+  - key: en.grammar.this-is
+    status: draft
+    source: ai
+    pattern: this + is + N
+    meaningVi: đây là N (giới thiệu người hoặc vật)
+    explanationVi: >-
+      Dùng để giới thiệu người đứng cạnh mình hoặc chỉ một vật ở gần: This is my mother (đây là mẹ
+      tôi). Khi giới thiệu thì nói "This is my mother", không nói "She is my mother"; this is dùng cho
+      cả người lẫn vật. Người được giới thiệu thường đáp: Nice to meet you.
+    level: a1
+    examples:
+      - en.sentence.this-is-my-mother
+      - en.sentence.this-is-my-friend-mark
+  - key: en.grammar.possessive
+    status: draft
+    source: ai
+    pattern: my／your／his／her／our／their + N
+    meaningVi: N của tôi / bạn / anh ấy / cô ấy / chúng tôi / họ
+    explanationVi: >-
+      Tính từ sở hữu đứng trước danh từ, ngược với tiếng Việt: my mother (mẹ của tôi), her son (con
+      trai của cô ấy). His là của người nam, her là của người nữ — chọn theo người sở hữu, không theo
+      danh từ: his mother (mẹ của anh ấy). Không thêm a/an hay the khi đã có my, your…
+    level: a1
+    examples:
+      - en.sentence.tatoeba-456443
+      - en.sentence.tatoeba-555114
+      - en.sentence.her-son-is-a-doctor
+  - key: en.grammar.be-adjective
+    status: draft
+    source: ai
+    pattern: S + am／is／are + Adj ・ very + Adj
+    meaningVi: S (thì) Adj; rất Adj
+    explanationVi: >-
+      Tả người hoặc vật bằng be + tính từ: She is happy (cô ấy vui). Tiếng Việt không cần "là" trước
+      tính từ, nhưng tiếng Anh bắt buộc có be: không nói "She happy". Very đứng trước tính từ: very old
+      (rất già). We, you, they đi với are: They are tall.
+    level: a1
+    examples:
+      - en.sentence.tatoeba-20097
+      - en.sentence.my-grandfather-is-very-old
+      - en.sentence.my-brother-is-tall
+  - key: en.grammar.have-has
+    status: draft
+    source: ai
+    pattern: S + have／has + N
+    meaningVi: S có N
+    explanationVi: >-
+      I, you, we, they đi với have; he, she, it đi với has: I have a brother, she has a cat. Đây là
+      lỗi người Việt hay gặp nhất ở thì hiện tại: quên đổi have thành has sau he/she. Have không dùng
+      để nói "ở đâu có gì" (có một con mèo trong nhà) — cách nói đó học ở unit sau.
+    level: a1
+    examples:
+      - en.sentence.i-have-a-brother
+      - en.sentence.she-has-a-cat
+      - en.sentence.we-have-a-dog
+
+sentences:
+  - key: en.sentence.tatoeba-456443
+    status: draft
+    source: tatoeba
+    sourceRef: 456443
+    sourceAuthor: lukaszpp; vi leucammieuvu #13249716
+    text: My mother is a teacher.
+    translationVi: Mẹ tôi là giáo viên.
+  - key: en.sentence.tatoeba-1056859
+    status: draft
+    source: tatoeba
+    sourceRef: 1056859
+    sourceAuthor: brauliobezerra; vi autuno #592846
+    text: My brother is a teacher.
+    translationVi: Anh tôi là giáo viên.
+  - key: en.sentence.my-father-is-a-doctor
+    status: draft
+    source: ai
+    text: My father is a doctor.
+    translationVi: Bố tôi là bác sĩ.
+  - key: en.sentence.this-is-my-mother
+    status: draft
+    source: ai
+    text: This is my mother.
+    translationVi: Đây là mẹ tôi.
+  - key: en.sentence.this-is-my-friend-mark
+    status: draft
+    source: ai
+    text: This is my friend Mark.
+    translationVi: Đây là Mark, bạn của tôi.
+  - key: en.sentence.tatoeba-555114
+    status: draft
+    source: tatoeba
+    sourceRef: 555114
+    sourceAuthor: FeuDRenais; vi chaule3 #11452901
+    text: He's my friend.
+    translationVi: Anh ấy là bạn của tôi.
+  - key: en.sentence.her-son-is-a-doctor
+    status: draft
+    source: ai
+    text: Her son is a doctor.
+    translationVi: Con trai của cô ấy là bác sĩ.
+  - key: en.sentence.tatoeba-310274
+    status: draft
+    source: tatoeba
+    sourceRef: 310274
+    sourceAuthor: CK; vi yippe #5759599
+    text: Is she your sister?
+    translationVi: Cô ấy là em gái bạn à?
+  - key: en.sentence.tatoeba-3340753
+    status: draft
+    source: tatoeba
+    sourceRef: 3340753
+    sourceAuthor: CM; vi leucammieuvu #13634601
+    text: She's happy.
+    translationVi: Cô ấy vui vẻ.
+  - key: en.sentence.tatoeba-20097
+    status: draft
+    source: tatoeba
+    sourceRef: 20097
+    sourceAuthor: CK; vi Aomori #1541706
+    text: You are beautiful.
+    translationVi: Bạn đẹp quá.
+  - key: en.sentence.my-grandfather-is-very-old
+    status: draft
+    source: ai
+    text: My grandfather is very old.
+    translationVi: Ông tôi già lắm rồi.
+  - key: en.sentence.my-brother-is-tall
+    status: draft
+    source: ai
+    text: My brother is tall.
+    translationVi: Anh trai tôi cao.
+  - key: en.sentence.i-have-a-brother
+    status: draft
+    source: ai
+    text: I have a brother.
+    translationVi: Tôi có một anh trai.
+  - key: en.sentence.she-has-a-cat
+    status: draft
+    source: ai
+    text: She has a cat.
+    translationVi: Cô ấy có một con mèo.
+  - key: en.sentence.we-have-a-dog
+    status: draft
+    source: ai
+    text: We have a dog.
+    translationVi: Chúng tôi có một con chó.
+  - key: en.sentence.tatoeba-263263
+    status: draft
+    source: tatoeba
+    sourceRef: 263263
+    sourceAuthor: CK; vi leucammieuvu #13726692 (edited)
+    text: We are husband and wife.
+    translationVi: Chúng tôi là vợ chồng.
+  # Passage lines
+  - key: en.sentence.this-is-my-family
+    status: draft
+    source: ai
+    text: This is my family.
+    translationVi: Đây là gia đình tôi.
+  - key: en.sentence.my-father-is-an-engineer
+    status: draft
+    source: ai
+    text: My father is an engineer.
+    translationVi: Bố tôi là kỹ sư.
+  - key: en.sentence.my-mother-is-a-nurse
+    status: draft
+    source: ai
+    text: My mother is a nurse.
+    translationVi: Mẹ tôi là y tá.
+  - key: en.sentence.my-sister-is-a-student
+    status: draft
+    source: ai
+    text: My sister is a student.
+    translationVi: Chị gái tôi là sinh viên.
+  - key: en.sentence.hi-mark-this-is-my-brother
+    status: draft
+    source: ai
+    text: Hi, Mark! This is my brother, Nam.
+    translationVi: Chào Mark! Đây là Nam, anh trai tôi.
+  - key: en.sentence.hello-nam-nice-to-meet-you
+    status: draft
+    source: ai
+    text: Hello, Nam. Nice to meet you.
+    translationVi: Chào Nam. Rất vui được gặp bạn.
+  - key: en.sentence.we-are-students
+    status: draft
+    source: ai
+    text: We are students.
+    translationVi: Chúng tôi là sinh viên.
+  - key: en.sentence.our-teacher-is-from-england
+    status: draft
+    source: ai
+    text: Our teacher is from England.
+    translationVi: Giáo viên của chúng tôi đến từ nước Anh.
+  - key: en.sentence.this-is-my-grandmother
+    status: draft
+    source: ai
+    text: This is my grandmother.
+    translationVi: Đây là bà tôi.
+  - key: en.sentence.she-is-old-and-very-happy
+    status: draft
+    source: ai
+    text: She is old and very happy.
+    translationVi: Bà đã già và rất vui vẻ.
+  - key: en.sentence.my-brother-is-tall-and-my-sister-is-short
+    status: draft
+    source: ai
+    text: My brother is tall, and my sister is short.
+    translationVi: Anh trai tôi cao, còn chị gái tôi thấp.
+  - key: en.sentence.my-parents-are-young
+    status: draft
+    source: ai
+    text: My parents are young.
+    translationVi: Bố mẹ tôi còn trẻ.
+  - key: en.sentence.i-have-a-cat-and-you
+    status: draft
+    source: ai
+    text: I have a cat. And you?
+    translationVi: Mình có một con mèo. Còn bạn?
+  - key: en.sentence.i-have-a-dog
+    status: draft
+    source: ai
+    text: I have a dog.
+    translationVi: Mình có một con chó.
+  - key: en.sentence.my-sister-has-a-child
+    status: draft
+    source: ai
+    text: My sister has a child.
+    translationVi: Chị gái mình có một đứa con.
+  - key: en.sentence.her-husband-is-a-doctor
+    status: draft
+    source: ai
+    text: Her husband is a doctor.
+    translationVi: Chồng chị ấy là bác sĩ.
+
+passages:
+  - key: en.passage.a1.u02.l01
+    lesson: en.a1.u02.l01
+    kind: reading
+    title: Gia đình của Lan
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.my-name-is-lan }
+      - { sentence: en.sentence.this-is-my-family }
+      - { sentence: en.sentence.my-father-is-an-engineer }
+      - { sentence: en.sentence.my-mother-is-a-nurse }
+      - { sentence: en.sentence.my-sister-is-a-student }
+  - key: en.passage.a1.u02.l02
+    lesson: en.a1.u02.l02
+    kind: dialogue
+    title: Gặp anh trai Lan
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.hi-mark-this-is-my-brother }
+      - { speaker: 'Mark', sentence: en.sentence.hello-nam-nice-to-meet-you }
+      - { speaker: 'Nam', sentence: en.sentence.nice-to-meet-you-too }
+      - { speaker: 'Lan', sentence: en.sentence.we-are-students }
+      - { speaker: 'Nam', sentence: en.sentence.our-teacher-is-from-england }
+  - key: en.passage.a1.u02.l03
+    lesson: en.a1.u02.l03
+    kind: reading
+    title: Ảnh gia đình
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.this-is-my-grandmother }
+      - { sentence: en.sentence.she-is-old-and-very-happy }
+      - { sentence: en.sentence.my-parents-are-young }
+      - { sentence: en.sentence.my-brother-is-tall-and-my-sister-is-short }
+  - key: en.passage.a1.u02.l04
+    lesson: en.a1.u02.l04
+    kind: dialogue
+    title: Gia đình và thú cưng
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.i-have-a-cat-and-you }
+      - { speaker: 'Lan', sentence: en.sentence.i-have-a-dog }
+      - { speaker: 'Lan', sentence: en.sentence.my-sister-has-a-child }
+      - { speaker: 'Lan', sentence: en.sentence.her-husband-is-a-doctor }

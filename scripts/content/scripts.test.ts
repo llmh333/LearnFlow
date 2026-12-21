@@ -5,6 +5,16 @@ import { kunyomi, select } from './ja/import-kanjidic.ts'
 import { lookup, parseWords, pos, toCandidate } from './ja/import-jmdict.ts'
 import { needle, pick } from './ja/import-tatoeba.ts'
 import { toYamlItem } from './enrich-ai.ts'
+import { holds, usable } from './en/import-tatoeba.ts'
+import {
+  IPA,
+  cefrjLevel,
+  irregularForms,
+  pageUrl,
+  parseFixes,
+  pickEntry,
+  usIpa,
+} from './en/import-wiktionary.ts'
 import { section } from './lib/yaml.ts'
 
 test('kunyomi marks okurigana and drops affix dashes', () => {
@@ -77,4 +87,69 @@ test('sentence furigana comes from the third --vi value', () => {
       .furigana,
     undefined,
   )
+})
+
+test('usIpa prefers General American, drops slashes and optional sounds, one broad style', () => {
+  const sounds = [
+    { ipa: '/ˈapəl/', tags: ['Received-Pronunciation'] },
+    { ipa: '[ˈæpl̩]', tags: ['General-American'] },
+    { ipa: '/ˈæp.əl/, /ˈæpl̩/', tags: ['General-American'] },
+  ]
+  assert.equal(usIpa(sounds), 'ˈæpəl')
+  assert.equal(usIpa([{ ipa: '/ˈstjuː.dn̩t/' }]), 'ˈstjudn̩t')
+  assert.equal(usIpa([{ ipa: '/ˈhæp(ə)n/' }]), 'ˈhæpn')
+  assert.equal(usIpa([{ ipa: '[x]' }]), null)
+  assert.ok(IPA.test('ˈθæŋk ju'))
+  assert.ok(!IPA.test('/ˈsɪti/'))
+})
+
+test('irregularForms keeps only forms the regular rules would not make', () => {
+  const entry = (forms: [string, string[]][]) => ({
+    word: 'x',
+    pos: 'x',
+    forms: forms.map(([form, tags]) => ({ form, tags })),
+  })
+  assert.deepEqual(irregularForms('child', 'noun', entry([['children', ['plural']]])), ['children'])
+  assert.deepEqual(irregularForms('box', 'noun', entry([['boxes', ['plural']]])), [])
+  assert.deepEqual(
+    irregularForms('meet', 'verb', entry([['meets', ['third-person']], ['met', ['past']], ['meeting', ['participle', 'present']]])),
+    ['met'],
+  )
+  assert.deepEqual(irregularForms('stop', 'verb', entry([['stopped', ['past']]])), [])
+  assert.deepEqual(irregularForms('red', 'adjective', entry([['redder', ['comparative']]])), [])
+})
+
+test('pickEntry prefers the same part of speech; cefrjLevel the lowest listed level', () => {
+  const entries = [
+    { word: 'watch', pos: 'verb' },
+    { word: 'watch', pos: 'noun' },
+  ]
+  assert.equal(pickEntry(entries, { key: 'k', written: 'watch', partOfSpeech: 'noun' })?.pos, 'noun')
+  const csv = 'headword,pos,CEFR\nwatch,verb,A1\nwatch,noun,A2\na.m./am,adverb,A1\n'
+  assert.equal(cefrjLevel(csv, { key: 'k', written: 'watch', partOfSpeech: 'noun' }), 'A2')
+  assert.equal(cefrjLevel(csv, { key: 'k', written: 'am', partOfSpeech: 'verb' }), 'A1')
+  assert.equal(cefrjLevel(csv, { key: 'k', written: 'Vietnam', partOfSpeech: 'proper noun' }), null)
+})
+
+test('fixes override IPA, forms and level; kaikki page URLs', () => {
+  const fixes = parseFixes('# comment\nen.word.be\tbi\tam|is|are\t\nen.word.japan\t\t\ta1\n')
+  assert.deepEqual(fixes.get('en.word.be'), { reading: 'bi', forms: ['am', 'is', 'are'], level: undefined })
+  assert.deepEqual(fixes.get('en.word.japan'), { reading: undefined, forms: undefined, level: 'a1' })
+  assert.equal(
+    pageUrl('thank you'),
+    'https://kaikki.org/dictionary/English/meaning/t/th/thank%20you.jsonl',
+  )
+  assert.equal(pageUrl('I'), 'https://kaikki.org/dictionary/English/meaning/I/I/I.jsonl')
+})
+
+test('English Tatoeba matching is by whole words; usable sentences are short and plain', () => {
+  assert.ok(holds("I'm from Vietnam.", 'from'))
+  assert.ok(!holds('A friend of mine.', 'from'))
+  assert.ok(holds('Good morning, Lan!', 'good morning'))
+  assert.ok(holds("It's red.", 'red'))
+  assert.ok(!holds('He sat down.', 'a'))
+  assert.ok(usable('My name is Jack.', 8))
+  assert.ok(!usable('Tom is my friend.', 8))
+  assert.ok(!usable('lowercase start.', 8))
+  assert.ok(!usable('One two three four five six seven eight nine.', 8))
 })

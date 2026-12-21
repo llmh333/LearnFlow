@@ -3,7 +3,7 @@
 Chạy tay, không chạy trong app. Node 22 chạy thẳng file `.ts` (không cần build). Kết quả là YAML ở
 `backend/src/main/resources/content/` với `status: draft`; người duyệt mới chuyển sang `reviewed`.
 Quy ước nội dung và giấy phép: `.claude/rules/content.md`. Phần dùng chung: `lib/`, `enrich-ai.ts`;
-nguồn riêng từng ngôn ngữ: `<lang>/` (hiện có `ja/`).
+nguồn riêng từng ngôn ngữ: `<lang>/` (`ja/`, `en/`).
 
 ## Luồng
 
@@ -16,17 +16,26 @@ nguồn (tải về, không commit)  →  import-*.ts  →  candidates.json  →
 | `ja/import-kanjidic.ts --input kanjidic2-en.json --level N5 --out kanji.json` | KANJIDIC2 JSON (jmdict-simplified) | chữ Hán theo cấp, kèm âm Hán Việt, `readings` on/kun, số nét |
 | `ja/import-jmdict.ts --input jmdict-eng.json --words words.tsv --out words.json` | JMdict JSON + danh sách từ | id JMdict, từ loại, nghĩa tiếng Anh (nghĩa đầu tiên) |
 | `ja/import-tatoeba.ts --sentences … --vie-links … --vie … --eng-links … --eng … --words words.tsv --out s.json` | file per-language của Tatoeba | câu ngắn chứa từ, kèm id + tác giả (CC BY) |
+| `en/import-wiktionary.ts --fetch <dir> --words words.tsv` | danh sách từ | tải trang từng từ của kaikki.org (bỏ qua file đã có) |
+| `en/import-wiktionary.ts --dir <dir> --words words.tsv --cefrj cefrj.csv --fix fixes.tsv --out words.json` | trang kaikki + CEFR-J | IPA giọng Mỹ, từ loại, dạng bất quy tắc, cấp CEFR-J; báo từ thiếu IPA hoặc không phải A1 |
+| `en/import-tatoeba.ts --eng … --vie … --links … --words words.tsv --out s.json` | file per-language của Tatoeba | câu Anh ngắn có bản dịch Việt, kèm id + tác giả hai câu |
 | `enrich-ai.ts --in x.json --out file.yaml [--vi file.tsv] [--model …]` | candidates | YAML; tiếng Việt lấy từ `--vi` hoặc Claude API |
 
 `words.tsv`: `key<TAB>written<TAB>reading<TAB>level`. File `--vi`: `key<TAB>nghĩa|nghĩa…` (câu: `dịch|cách đọc`;
-kanji thêm cột 3 là âm Hán Việt giữ lại). Dữ liệu đầu vào đã dùng nằm ở `data/` để chạy lại được.
+kanji thêm cột 3 là âm Hán Việt giữ lại; từ thêm cột 3 là nghĩa tiếng Anh giữ lại, cột 4 là ghi chú).
+Tiếng Anh: `words.tsv` là `key<TAB>written<TAB>từ loại<TAB>unit`; `fixes.tsv` là `key<TAB>IPA<TAB>forms<TAB>level`
+(sửa tay: dạng mạnh thay dạng yếu, IPA Mỹ khi Wiktionary chỉ có giọng Anh, dạng từ còn thiếu, cấp cho từ CEFR-J không có). Dữ liệu đầu vào đã dùng nằm ở `data/` để chạy lại được.
 
 ## Nguồn tải
 
 - JMdict / KANJIDIC2: https://github.com/scriptin/jmdict-simplified/releases (`jmdict-eng-*.json.tgz`,
   `kanjidic2-en-*.json.tgz`), CC BY-SA 4.0 © EDRDG.
 - Tatoeba: https://downloads.tatoeba.org/exports/per_language/ (`jpn_sentences_detailed`, `jpn-vie_links`,
-  `vie_sentences`, `jpn-eng_links`, `eng_sentences`), CC BY 2.0 FR. Không dùng audio.
+  `vie_sentences`, `jpn-eng_links`, `eng_sentences`; tiếng Anh: `eng_sentences_detailed`, `vie_sentences_detailed`,
+  `vie-eng_links`), CC BY 2.0 FR. Không dùng audio.
+- Wiktionary (tiếng Anh): trang từng từ của https://kaikki.org/dictionary/English/ (wiktextract), CC BY-SA 4.0.
+- CEFR-J Wordlist 1.5: https://github.com/openlanguageprofiles/olp-en-cefrj (`cefrj-vocabulary-profile-1.5.csv`),
+  dùng thương mại được nếu trích dẫn.
 
 ## Chế độ AI
 
@@ -43,3 +52,11 @@ Mặc định model `claude-opus-5-5`. Header của YAML ghi model và prompt đ
 - `ja/n5/unit-02-03.words.yaml`: 38 từ (JMdict), nghĩa Việt giống migration V22.
 - `ja/n5/unit-02-03.sentences.yaml`: 9 câu Tatoeba chọn tay (đúng cấp N5, qua content-reviewer) từ 151 ứng viên;
   id các câu giữ lại nằm trong `data/n5-units-02-03.sentences.vi.tsv`.
+
+## Đã chạy (2026-12-21, tiếng Anh)
+
+- `en/a1/unit-01-03.words.yaml`: 104 từ A1 unit 1–3 (Wiktionary qua kaikki.org, tải 2026-12-21; CEFR-J 1.5),
+  danh sách `data/en-a1-units-01-03.words.tsv`, sửa tay `data/en-a1-units-01-03.fixes.tsv`, nghĩa Việt
+  `data/en-a1-units-01-03.words.vi.tsv`.
+- Câu Tatoeba của `en/a1/unit-01.yaml`…`unit-03.yaml`: chọn tay từ 387 ứng viên (`--per-word 4 --max-words 7`),
+  bản dịch Việt giữ của Tatoeba (sửa nếu sai), ghi cả hai tác giả.
