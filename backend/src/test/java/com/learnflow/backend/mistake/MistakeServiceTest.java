@@ -3,6 +3,7 @@ package com.learnflow.backend.mistake;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -11,6 +12,7 @@ import static org.mockito.Mockito.when;
 import com.learnflow.backend.account.AccountService;
 import com.learnflow.backend.common.web.PageResponse;
 import com.learnflow.backend.curriculum.CurriculumService;
+import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.mistake.MistakeService.Scored;
@@ -19,8 +21,10 @@ import com.learnflow.backend.mistake.dto.response.MistakeResponse;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import org.assertj.core.groups.Tuple;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -40,6 +44,30 @@ class MistakeServiceTest {
     @Mock private MistakeRepository repository;
     @Mock private CurriculumService curriculumService;
     @Mock private AccountService accountService;
+
+    @BeforeEach
+    void languages() {
+        when(accountService.studyLanguage(1L)).thenReturn("ja");
+        when(curriculumService.languageOfKey(anyString())).thenReturn("ja");
+        when(curriculumService.getSentences(anyCollection()))
+                .thenAnswer(inv -> {
+                    Collection<Long> ids = inv.getArgument(0);
+                    return ids.stream()
+                            .map(id ->
+                                    new SentenceItemResponse(
+                                            id, "ja.s" + id, "文", "ぶん", null, "Câu"))
+                            .toList();
+                });
+        when(curriculumService.getKana(anyCollection()))
+                .thenAnswer(inv -> {
+                    Collection<Long> ids = inv.getArgument(0);
+                    return ids.stream()
+                            .map(id ->
+                                    new KanaResponse(
+                                            id, "ja.kana" + id, "あ", "a", null, null, "a", 1))
+                            .toList();
+                });
+    }
 
     private MistakeService service() {
         return new MistakeService(repository, curriculumService, accountService);
@@ -101,7 +129,7 @@ class MistakeServiceTest {
 
     @Test
     void dueMistake_answeredRight_isFixedOnce_andTwiceResolves() {
-        Mistake open = Mistake.exercise(1L, Skill.LISTENING, 7L, null, NOW, TODAY);
+        Mistake open = Mistake.exercise(1L, "ja", Skill.LISTENING, 7L, null, NOW, TODAY);
         when(repository.findOpenAbout(eq(1L), anyCollection(), anyCollection()))
                 .thenReturn(List.of(open));
 
@@ -121,7 +149,7 @@ class MistakeServiceTest {
 
     @Test
     void openMistakeOfAnotherSkill_isNotTouched() {
-        Mistake open = Mistake.exercise(1L, Skill.LISTENING, 7L, null, NOW, TODAY);
+        Mistake open = Mistake.exercise(1L, "ja", Skill.LISTENING, 7L, null, NOW, TODAY);
         when(repository.findOpenAbout(eq(1L), anyCollection(), anyCollection()))
                 .thenReturn(new ArrayList<>(List.of(open)));
 
@@ -141,8 +169,9 @@ class MistakeServiceTest {
 
     @Test
     void list_describesMistakesWithOnlyOneKindOfTarget() {
-        Mistake aboutSentence = Mistake.exercise(1L, Skill.LISTENING, 7L, null, NOW, TODAY);
-        when(repository.findByUserIdAndResolvedAtIsNullOrderByLastWrongAtDescIdDesc(eq(1L), any()))
+        Mistake aboutSentence = Mistake.exercise(1L, "ja", Skill.LISTENING, 7L, null, NOW, TODAY);
+        when(repository.findByUserIdAndLanguageCodeAndResolvedAtIsNullOrderByLastWrongAtDescIdDesc(
+                        eq(1L), eq("ja"), any()))
                 .thenReturn(new PageImpl<>(List.of(aboutSentence)));
         when(curriculumService.getSentences(anyCollection()))
                 .thenReturn(List.of(new SentenceItemResponse(7L, "s7", "文", "ぶん", null, "Câu")));

@@ -10,4 +10,6 @@ public record UpdateProfileRequest(
         @Size(max = 64) String timezone,
         LearningGoal goal,
         Integer dailyMinutes,
-        @Min(0) @Max(50) Integer dailyNewItems) {}
+        @Min(0) @Max(50) Integer dailyNewItems,
+        /** Code of an enabled language to study from now on (D70), e.g. "en". */
+        @Size(max = 10) String studyLanguage) {}

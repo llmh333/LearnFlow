@@ -14,7 +14,7 @@ import java.util.Set;
 public interface LanguageRules {
 
     /** Every language content can be written in, by code. */
-    Map<String, LanguageRules> ALL = Map.of("ja", new JapaneseRules());
+    Map<String, LanguageRules> ALL = Map.of("ja", new JapaneseRules(), "en", new EnglishRules());
 
     static Optional<LanguageRules> forCode(String code) {
         return Optional.ofNullable(code == null ? null : ALL.get(code));
@@ -39,6 +39,24 @@ public interface LanguageRules {
      * matches the sentence's text and reading.
      */
     List<String> checkFurigana(String furigana, String text, String reading);
+
+    /** Whether kana items may be written in this language (Japanese only). */
+    boolean usesKana();
+
+    /**
+     * Whether words are separated by spaces (D74, D75): tap-to-look-up then takes the whole word
+     * under the tap, and a grammar cloze only hides whole words.
+     */
+    boolean separatesWords();
+
+    /** Which kind of question a learned word is asked with in review (D73). */
+    WordQuestions wordQuestions();
+
+    /**
+     * Regular inflected spellings of a word, lower case, without the word itself (D71): plurals,
+     * verb endings. Empty for languages whose words are not looked up by form.
+     */
+    List<String> inflections(String written, List<String> partOfSpeech);
 
     /**
      * Word classes a grammar cloze draws its wrong options from (D63): a hidden part is offered

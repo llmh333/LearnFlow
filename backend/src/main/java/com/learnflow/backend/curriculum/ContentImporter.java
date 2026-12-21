@@ -212,6 +212,7 @@ public class ContentImporter implements ApplicationRunner {
                             replace(e.getMeaningsVi(), d.meaningsVi());
                             replace(e.getMeaningsEn(), ContentBundle.orEmpty(d.meaningsEn()));
                             replace(e.getPartOfSpeech(), ContentBundle.orEmpty(d.partOfSpeech()));
+                            replace(e.getForms(), ContentBundle.wordForms(d));
                             e.setLanguage(languageOfKey.apply(d.key()));
                             e.setLevel(level.apply(lang.apply(d.key()), d.level()));
                             e.setNote(d.note());

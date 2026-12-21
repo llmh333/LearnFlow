@@ -60,5 +60,6 @@ class LanguageIntegrationTest extends AbstractIntegrationTest {
                         .getResponseBody();
 
         assertThat(languages).extracting(LanguageResponse::code).containsExactly("ja");
+        assertThat(languages.getFirst().speechLocale()).isEqualTo("ja-JP");
     }
 }

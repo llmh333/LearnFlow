@@ -21,28 +21,31 @@ public interface MistakeRepository extends JpaRepository<Mistake, Long> {
             Long userId, Collection<Long> sentenceIds, Collection<Long> kanaIds);
 
     /** Exercise mistakes due by {@code day}, oldest due first. */
-    List<Mistake> findByUserIdAndResolvedAtIsNullAndDueOnLessThanEqualOrderByDueOnAscIdAsc(
-            Long userId, LocalDate day, Pageable page);
+    List<Mistake>
+            findByUserIdAndLanguageCodeAndResolvedAtIsNullAndDueOnLessThanEqualOrderByDueOnAscIdAsc(
+                    Long userId, String languageCode, LocalDate day, Pageable page);
 
-    long countByUserIdAndResolvedAtIsNullAndDueOnLessThanEqual(Long userId, LocalDate day);
+    long countByUserIdAndLanguageCodeAndResolvedAtIsNullAndDueOnLessThanEqual(
+            Long userId, String languageCode, LocalDate day);
 
     /** Open exercise mistakes of one skill. */
-    List<Mistake> findByUserIdAndSkillAndResolvedAtIsNullAndDueOnIsNotNull(
-            Long userId, Skill skill);
+    List<Mistake> findByUserIdAndLanguageCodeAndSkillAndResolvedAtIsNullAndDueOnIsNotNull(
+            Long userId, String languageCode, Skill skill);
 
     /** Open exercise mistakes per skill: {@code [skill, count]}. */
     @Query(
             "select m.skill, count(m) from Mistake m where m.userId = :userId"
+                    + " and m.languageCode = :languageCode"
                     + " and m.resolvedAt is null and m.dueOn is not null group by m.skill")
-    List<Object[]> countOpenBySkill(Long userId);
+    List<Object[]> countOpenBySkill(Long userId, String languageCode);
 
     /** Open mistakes (any source), most recently wrong first. */
-    Page<Mistake> findByUserIdAndResolvedAtIsNullOrderByLastWrongAtDescIdDesc(
-            Long userId, Pageable page);
+    Page<Mistake> findByUserIdAndLanguageCodeAndResolvedAtIsNullOrderByLastWrongAtDescIdDesc(
+            Long userId, String languageCode, Pageable page);
 
     /** Fixed mistakes, most recently fixed first. */
-    Page<Mistake> findByUserIdAndResolvedAtIsNotNullOrderByResolvedAtDescIdDesc(
-            Long userId, Pageable page);
+    Page<Mistake> findByUserIdAndLanguageCodeAndResolvedAtIsNotNullOrderByResolvedAtDescIdDesc(
+            Long userId, String languageCode, Pageable page);
 
     Optional<Mistake> findByIdAndUserId(Long id, Long userId);
 
