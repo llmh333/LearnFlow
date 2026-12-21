@@ -114,6 +114,22 @@ chữ/âm đã dạy tới unit đó (không vượt nội dung unit dạy).
 - Mục `reviewed` chỉ được trỏ tới mục `reviewed` (course của unit, item của lesson, câu ví dụ); vi phạm là
   lỗi import.
 
+## Tiếng Anh (R8, D71–D75)
+
+- Thư mục `content/en/`; khoá `en.course.a1`, unit `en.a1.u01`, bài `en.a1.u01.l01`, passage `en.passage.a1.u01.l01`.
+- Key từ `en.word.<từ viết thường, cách bằng ->` (`en.word.good-morning`, `en.word.i`); hai từ loại cùng chữ thêm
+  `-n`/`-v`/`-adj` (`en.word.book-n`, `en.word.book-v`). Câu tự viết `en.sentence.<slug câu>`, câu Tatoeba
+  `en.sentence.tatoeba-<id>`.
+- `written` bắt buộc (từ đúng chính tả Mỹ); `reading` là **IPA giọng Mỹ, dạng mạnh**, không có `/`, không dấu chấm
+  âm tiết, không dấu dài `ː`, không dấu nối `͡` (`ˈwɔtɚ`, `ðæt`); `partOfSpeech` bắt buộc; `forms` chỉ ghi dạng bất
+  quy tắc và biến thể Anh–Anh (`[went, gone]`, `[children]`, `[colour]`) — dạng có quy tắc do `EnglishRules` tính.
+- Không có `furigana`, `kana`, `characters`; câu không cần `reading`.
+- Mẫu ngữ pháp viết theo ký hiệu D75: chỗ trống viết hoa (`S`, `N`, `Adj`, `V-ing`), phần cố định viết thường
+  (trừ `I`), `+` nối các phần, `／` cho phương án, `・` cho mẫu thay thế: `S + am／is／are + from + N`.
+- Nguồn: IPA, từ loại, dạng từ từ Wiktionary (`source: wiktionary`, script `scripts/content/en/`); cấp theo CEFR-J,
+  từ CEFR-J không có (tên nước, cụm cố định) thì LearnFlow tự gán, ghi trong `data/*.fixes.tsv`. Câu Tatoeba ghi
+  cả tác giả câu Anh và câu Việt: `sourceAuthor: CK; vi tucm`.
+
 ## Nguyên tắc
 
 - **File YAML trong thư mục nội dung là nguồn sự thật.** Duyệt nội dung chính là review PR.
@@ -133,6 +149,8 @@ chữ/âm đã dạy tới unit đó (không vượt nội dung unit dạy).
 |---|---|---|
 | JMdict, KANJIDIC2 | CC BY-SA 4.0 | Ghi nguồn; dữ liệu phái sinh giữ CC BY-SA. Không dùng số liệu tần suất của Halpern |
 | Tatoeba | CC BY 2.0 FR (một phần CC0) | Ghi nguồn và link; không dùng audio của Tatoeba |
+| Wiktionary (qua kaikki.org) | CC BY-SA 4.0 | Ghi nguồn; dữ liệu phái sinh (IPA, dạng từ) giữ CC BY-SA. Không dùng audio |
+| CEFR-J Wordlist 1.5 | Miễn phí cho nghiên cứu và thương mại, có trích dẫn | Trích dẫn: "The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies." |
 | Danh sách JLPT của Waller | CC BY theo các repo phân phối lại (chưa xác minh trực tiếp; tanos.co.uk không truy cập được) | Đã nạp N5/N4 ở `DRAFT` bằng migration V21–V23. **Xác minh giấy phép (và việc nghĩa tiếng Anh có lấy từ JMdict, CC BY-SA, hay không) trước khi chuyển sang `reviewed`** |
 | AnimCJK | LGPL / Arphic | Giao diện không còn hiện dòng ghi nguồn (D43) |
 

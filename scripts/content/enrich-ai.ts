@@ -9,6 +9,8 @@
 // Vietnamese translation, the optional second one the kana reading and the optional third one the
 // furigana in bracket form, 先生[せんせい]はあそこよ。 (D45; the backend loader checks it). Kanji may add a third column
 // with the Hán Việt reading(s) to keep, replacing KANJIDIC2's full list (which mixes in Nôm readings).
+// Words may add a third column with the English meanings to keep (replacing the source's gloss) and a
+// fourth with a note for the learner; words with `forms` (English, D71) keep them.
 // Without --vi the script calls the Claude API (`npm install` here first; credentials from
 // ANTHROPIC_API_KEY or `ant auth login`).
 import { existsSync } from 'node:fs'
@@ -46,6 +48,7 @@ export function toYamlItem(
   c: Candidate,
   vi: string[],
   hanViet?: string[],
+  extra: string[][] = [],
 ) {
   const base = { key: c.key, status: 'draft', source }
   if (kind === 'kanji') {
@@ -68,9 +71,11 @@ export function toYamlItem(
       written: c.written as string | null,
       reading: c.reading as string,
       meaningsVi: vi,
-      meaningsEn: c.meaningsEn as string[],
+      meaningsEn: extra[0]?.length ? extra[0] : (c.meaningsEn as string[]),
       partOfSpeech: c.partOfSpeech as string[],
+      forms: c.forms as string[] | undefined,
       level: (c.level as string | null)?.toLowerCase(),
+      note: extra[1]?.join('; '),
     }
   }
   return {
@@ -150,7 +155,14 @@ if (import.meta.main) {
   if (missing.length) throw new Error(`No Vietnamese for: ${missing.map((m) => m.key).join(', ')}`)
 
   const yamlItems = items.map((c) =>
-    toYamlItem(kind, source, c, vi.get(c.key) ?? [], columns.get(c.key)?.[1]),
+    toYamlItem(
+      kind,
+      source,
+      c,
+      vi.get(c.key) ?? [],
+      columns.get(c.key)?.[1],
+      kind === 'word' ? (columns.get(c.key)?.slice(1) ?? []) : [],
+    ),
   )
   const sectionName = kind === 'word' ? 'words' : kind === 'sentence' ? 'sentences' : 'characters'
   const header = [

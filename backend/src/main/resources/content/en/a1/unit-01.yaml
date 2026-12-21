@@ -1,0 +1,403 @@
+# A1 Unit 1 — Chào hỏi và giới thiệu (R8). Words: unit-01-03.words.yaml. AI-drafted except the
+# Tatoeba sentences (CC BY 2.0 FR; English author, then the Vietnamese
+# translation's author and id, "edited" where LearnFlow changed it); a person must review
+# before flipping status to reviewed.
+units:
+  - key: en.a1.u01
+    course: en.course.a1
+    position: 1
+    title: Chào hỏi và giới thiệu
+    description: Chào hỏi, nói tên, quê quán và nghề nghiệp của mình.
+    canDo:
+      - 'Chào được theo thời điểm trong ngày, cảm ơn, xin lỗi và tạm biệt (good morning, thank you, goodbye).'
+      - 'Hỏi và nói được tên: "What''s your name?" – "My name is Lan."'
+      - 'Nói được mình đến từ đâu và là người nước nào: "I''m from Vietnam. I''m Vietnamese."'
+      - 'Nói được nghề của mình và của người khác với a/an: "I''m a student. She is a doctor."'
+    status: draft
+    lessons:
+      - key: en.a1.u01.l01
+        title: Lời chào
+        status: draft
+        items:
+          - en.word.hello
+          - en.word.hi
+          - en.word.good-morning
+          - en.word.good-afternoon
+          - en.word.good-evening
+          - en.word.good-night
+          - en.word.goodbye
+          - en.word.bye
+          - en.word.thank-you
+          - en.word.sorry
+          - en.word.yes
+          - en.word.no
+          - en.sentence.tatoeba-373330
+          - en.sentence.tatoeba-329713
+          - en.sentence.tatoeba-374827
+          - en.sentence.tatoeba-516745
+      - key: en.a1.u01.l02
+        title: Tên của bạn
+        status: draft
+        items:
+          - en.word.name
+          - en.word.my
+          - en.word.your
+          - en.word.i
+          - en.word.you
+          - en.word.be
+          - en.word.nice
+          - en.word.meet
+          - en.word.and
+          - en.word.what
+          - en.word.too
+          - en.grammar.my-name-is
+          - en.grammar.i-am-you-are
+          - en.sentence.tatoeba-408293
+          - en.sentence.tatoeba-1646
+          - en.sentence.my-name-is-lan
+          - en.sentence.i-am-lan
+          - en.sentence.you-are-mark
+          - en.sentence.nice-to-meet-you
+      - key: en.a1.u01.l03
+        title: Bạn đến từ đâu?
+        status: draft
+        items:
+          - en.word.where
+          - en.word.from
+          - en.word.city
+          - en.word.vietnam
+          - en.word.vietnamese
+          - en.word.england
+          - en.word.english
+          - en.word.japan
+          - en.word.japanese
+          - en.grammar.from
+          - en.sentence.where-are-you-from
+          - en.sentence.i-am-from-vietnam
+          - en.sentence.i-am-from-hanoi
+          - en.sentence.tatoeba-7796108
+      - key: en.a1.u01.l04
+        title: Nghề nghiệp
+        status: draft
+        items:
+          - en.word.a
+          - en.word.an
+          - en.word.not
+          - en.word.student
+          - en.word.teacher
+          - en.word.doctor
+          - en.word.nurse
+          - en.word.engineer
+          - en.word.job
+          - en.word.he
+          - en.word.she
+          - en.grammar.a-an
+          - en.grammar.he-she-is
+          - en.sentence.tatoeba-256018
+          - en.sentence.i-am-an-engineer
+          - en.sentence.tatoeba-5901913
+          - en.sentence.tatoeba-309938
+
+grammar:
+  - key: en.grammar.my-name-is
+    status: draft
+    source: ai
+    pattern: my name is + N
+    meaningVi: tên tôi là N
+    explanationVi: >-
+      Cách nói tên thông dụng nhất. Tiếng Anh đặt "của ai" trước danh từ: my name (tên của tôi),
+      your name (tên của bạn). Hỏi tên: What's your name? (What's = What is). Khi nói nhanh, người
+      bản xứ cũng hay nói I'm Lan.
+    level: a1
+    examples:
+      - en.sentence.tatoeba-1646
+      - en.sentence.my-name-is-lan
+  - key: en.grammar.i-am-you-are
+    status: draft
+    source: ai
+    pattern: I + am ・ you + are
+    meaningVi: tôi là…, bạn là…
+    explanationVi: >-
+      Động từ be (là, thì, ở) đổi theo chủ ngữ: I đi với am, you đi với are. Câu tiếng Anh luôn cần
+      động từ: không nói "I Lan" mà phải nói I am Lan. Khi nói nhanh: I'm, you're. Câu hỏi đảo be lên
+      trước chủ ngữ: Are you Mark? – Yes, I am. / No, I'm not.
+    level: a1
+    examples:
+      - en.sentence.i-am-lan
+      - en.sentence.you-are-mark
+  - key: en.grammar.from
+    status: draft
+    source: ai
+    pattern: S + am／is／are + from + N ・ where + am／is／are + S + from
+    meaningVi: S đến từ N; S đến từ đâu?
+    explanationVi: >-
+      Nói quê quán: I'm from Vietnam (tôi đến từ Việt Nam), I'm from Hanoi. Hỏi: Where are you from?
+      — from đứng cuối câu hỏi. Tên nước, tên thành phố luôn viết hoa. Nói quốc tịch thì dùng tính từ,
+      không cần from: I'm Vietnamese (tôi là người Việt Nam).
+    level: a1
+    examples:
+      - en.sentence.i-am-from-vietnam
+      - en.sentence.where-are-you-from
+      - en.sentence.i-am-from-hanoi
+  - key: en.grammar.a-an
+    status: draft
+    source: ai
+    pattern: a／an + N
+    meaningVi: một N (nói nghề, nói một vật)
+    explanationVi: >-
+      Danh từ đếm được số ít cần a hoặc an đứng trước. Nói nghề nghiệp cũng phải có: I'm a student
+      (không nói "I'm student"). Dùng an khi từ sau bắt đầu bằng âm nguyên âm: an engineer, an apple;
+      còn lại dùng a: a doctor, a teacher. Chọn theo âm đọc, không theo chữ viết.
+    level: a1
+    examples:
+      - en.sentence.tatoeba-256018
+      - en.sentence.i-am-an-engineer
+  - key: en.grammar.he-she-is
+    status: draft
+    source: ai
+    pattern: he／she + is + N
+    meaningVi: anh ấy / cô ấy là N
+    explanationVi: >-
+      He (anh ấy, ông ấy) và she (cô ấy, bà ấy) đi với is. Nói nhanh: he's, she's. Tiếng Anh phân biệt
+      nam và nữ ở ngôi thứ ba, không phân biệt tuổi tác như tiếng Việt. Câu hỏi: Is she a doctor? –
+      Yes, she is. / No, she isn't.
+    level: a1
+    examples:
+      - en.sentence.tatoeba-5901913
+      - en.sentence.tatoeba-309938
+
+sentences:
+  - key: en.sentence.tatoeba-373330
+    status: draft
+    source: tatoeba
+    sourceRef: 373330
+    sourceAuthor: CK; vi tucm #510482 (edited)
+    text: Hello!
+    translationVi: Xin chào!
+  - key: en.sentence.tatoeba-329713
+    status: draft
+    source: tatoeba
+    sourceRef: 329713
+    sourceAuthor: YURY0608; vi Balamax #3744117
+    text: Good morning!
+    translationVi: Chào buổi sáng!
+  - key: en.sentence.tatoeba-374827
+    status: draft
+    source: tatoeba
+    sourceRef: 374827
+    sourceAuthor: sysko; vi autuno #510444
+    text: Thank you!
+    translationVi: Cám ơn!
+  - key: en.sentence.tatoeba-516745
+    status: draft
+    source: tatoeba
+    sourceRef: 516745
+    sourceAuthor: minshirui; vi quoctrong018 #10670132
+    text: Goodbye!
+    translationVi: Tạm biệt!
+  - key: en.sentence.tatoeba-408293
+    status: draft
+    source: tatoeba
+    sourceRef: 408293
+    sourceAuthor: CK; vi ChinesePoster #4950229
+    text: What's your name?
+    translationVi: Tên bạn là gì?
+  - key: en.sentence.tatoeba-1646
+    status: draft
+    source: tatoeba
+    sourceRef: 1646
+    sourceAuthor: CN; vi quoctrong018 #10670164 (edited)
+    text: My name is Jack.
+    translationVi: Tên tôi là Jack.
+  - key: en.sentence.my-name-is-lan
+    status: draft
+    source: ai
+    text: Hello, my name is Lan.
+    translationVi: Xin chào, tên tôi là Lan.
+  - key: en.sentence.i-am-lan
+    status: draft
+    source: ai
+    text: Hi, I am Lan.
+    translationVi: Chào bạn, mình là Lan.
+  - key: en.sentence.you-are-mark
+    status: draft
+    source: ai
+    text: You are Mark.
+    translationVi: Bạn là Mark.
+  - key: en.sentence.nice-to-meet-you
+    status: draft
+    source: ai
+    text: Nice to meet you.
+    translationVi: Rất vui được gặp bạn.
+  - key: en.sentence.where-are-you-from
+    status: draft
+    source: ai
+    text: Where are you from?
+    translationVi: Bạn đến từ đâu?
+  - key: en.sentence.i-am-from-vietnam
+    status: draft
+    source: ai
+    text: I'm from Vietnam.
+    translationVi: Tôi đến từ Việt Nam.
+  - key: en.sentence.i-am-from-hanoi
+    status: draft
+    source: ai
+    text: I am from Hanoi.
+    translationVi: Tôi đến từ Hà Nội.
+  - key: en.sentence.tatoeba-7796108
+    status: draft
+    source: tatoeba
+    sourceRef: 7796108
+    sourceAuthor: sharris123; vi phuc #4255463
+    text: I am Vietnamese.
+    translationVi: Tôi là người Việt Nam.
+  - key: en.sentence.tatoeba-256018
+    status: draft
+    source: tatoeba
+    sourceRef: 256018
+    sourceAuthor: CK; vi leucammieuvu #13896757
+    text: I'm a doctor.
+    translationVi: Tôi là bác sĩ.
+  - key: en.sentence.i-am-an-engineer
+    status: draft
+    source: ai
+    text: I am an engineer.
+    translationVi: Tôi là kỹ sư.
+  - key: en.sentence.tatoeba-5901913
+    status: draft
+    source: tatoeba
+    sourceRef: 5901913
+    sourceAuthor: OsoHombre; vi leucammieuvu #13249742
+    text: He's a student.
+    translationVi: Anh ấy là học sinh.
+  - key: en.sentence.tatoeba-309938
+    status: draft
+    source: tatoeba
+    sourceRef: 309938
+    sourceAuthor: CC; vi truongap #5162192
+    text: She is a doctor.
+    translationVi: Cô ấy là bác sĩ.
+  # Passage lines
+  - key: en.sentence.good-morning-mark
+    status: draft
+    source: ai
+    text: Good morning, Mark!
+    translationVi: Chào buổi sáng, Mark!
+  - key: en.sentence.hi-lan-good-morning
+    status: draft
+    source: ai
+    text: Hi, Lan! Good morning.
+    translationVi: Chào Lan! Chào buổi sáng.
+  - key: en.sentence.goodbye-lan
+    status: draft
+    source: ai
+    text: Goodbye, Lan.
+    translationVi: Tạm biệt Lan.
+  - key: en.sentence.bye
+    status: draft
+    source: ai
+    text: Bye!
+    translationVi: Tạm biệt!
+  - key: en.sentence.i-am-lan-what-is-your-name
+    status: draft
+    source: ai
+    text: Hi, I am Lan. What is your name?
+    translationVi: Chào bạn, mình là Lan. Bạn tên là gì?
+  - key: en.sentence.my-name-is-mark
+    status: draft
+    source: ai
+    text: My name is Mark.
+    translationVi: Tên mình là Mark.
+  - key: en.sentence.nice-to-meet-you-too
+    status: draft
+    source: ai
+    text: Nice to meet you too.
+    translationVi: Mình cũng rất vui được gặp bạn.
+  - key: en.sentence.i-am-from-england
+    status: draft
+    source: ai
+    text: I'm from England.
+    translationVi: Mình đến từ nước Anh.
+  - key: en.sentence.are-you-japanese
+    status: draft
+    source: ai
+    text: Are you Japanese?
+    translationVi: Bạn là người Nhật à?
+  - key: en.sentence.no-i-am-vietnamese
+    status: draft
+    source: ai
+    text: No, I'm Vietnamese. I'm from Hanoi.
+    translationVi: Không, mình là người Việt Nam. Mình đến từ Hà Nội.
+  - key: en.sentence.what-is-your-job
+    status: draft
+    source: ai
+    text: What is your job?
+    translationVi: Bạn làm nghề gì?
+  - key: en.sentence.i-am-a-student-and-you
+    status: draft
+    source: ai
+    text: I'm a student. And you?
+    translationVi: Mình là sinh viên. Còn bạn?
+  - key: en.sentence.i-am-a-teacher
+    status: draft
+    source: ai
+    text: I'm a teacher.
+    translationVi: Mình là giáo viên.
+  - key: en.sentence.is-anna-a-teacher
+    status: draft
+    source: ai
+    text: Is Anna a teacher?
+    translationVi: Anna là giáo viên à?
+  - key: en.sentence.no-she-is-a-nurse
+    status: draft
+    source: ai
+    text: No, she isn't. She's a nurse.
+    translationVi: Không phải. Cô ấy là y tá.
+
+passages:
+  - key: en.passage.a1.u01.l01
+    lesson: en.a1.u01.l01
+    kind: dialogue
+    title: Ở lớp
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.good-morning-mark }
+      - { speaker: 'Mark', sentence: en.sentence.hi-lan-good-morning }
+      - { speaker: 'Mark', sentence: en.sentence.goodbye-lan }
+      - { speaker: 'Lan', sentence: en.sentence.bye }
+  - key: en.passage.a1.u01.l02
+    lesson: en.a1.u01.l02
+    kind: dialogue
+    title: Làm quen
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.tatoeba-373330 }
+      - { speaker: 'Lan', sentence: en.sentence.i-am-lan-what-is-your-name }
+      - { speaker: 'Mark', sentence: en.sentence.my-name-is-mark }
+      - { speaker: 'Mark', sentence: en.sentence.nice-to-meet-you }
+      - { speaker: 'Lan', sentence: en.sentence.nice-to-meet-you-too }
+  - key: en.passage.a1.u01.l03
+    lesson: en.a1.u01.l03
+    kind: dialogue
+    title: Bạn đến từ đâu?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.where-are-you-from }
+      - { speaker: 'Mark', sentence: en.sentence.i-am-from-england }
+      - { speaker: 'Mark', sentence: en.sentence.are-you-japanese }
+      - { speaker: 'Lan', sentence: en.sentence.no-i-am-vietnamese }
+  - key: en.passage.a1.u01.l04
+    lesson: en.a1.u01.l04
+    kind: dialogue
+    title: Bạn làm nghề gì?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-is-your-job }
+      - { speaker: 'Lan', sentence: en.sentence.i-am-a-student-and-you }
+      - { speaker: 'Mark', sentence: en.sentence.i-am-a-teacher }
+      - { speaker: 'Lan', sentence: en.sentence.is-anna-a-teacher }
+      - { speaker: 'Mark', sentence: en.sentence.no-she-is-a-nurse }

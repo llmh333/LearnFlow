@@ -119,7 +119,9 @@ public final class EnglishRules implements LanguageRules {
 
     /**
      * Pairs a Vietnamese translation cannot tell apart: Vietnamese marks neither definiteness
-     * (a/the) nor tense (is/was, do/did), so neither is offered against the other.
+     * (a/the) nor tense (is/was, do/did), so neither is offered against the other. Options that
+     * also make a correct sentence are left out too: "Where are you at?", "I'm in Vietnam", "Who /
+     * Where is this?" (A1 content review).
      */
     @Override
     public Map<String, Set<String>> grammarClozeExclusions() {
@@ -134,7 +136,9 @@ public final class EnglishRules implements LanguageRules {
                 Map.entry("were", Set.of("are")),
                 Map.entry("do", Set.of("did")),
                 Map.entry("does", Set.of("did")),
-                Map.entry("did", Set.of("do", "does")));
+                Map.entry("did", Set.of("do", "does")),
+                Map.entry("from", Set.of("at", "in")),
+                Map.entry("what", Set.of("who", "where")));
     }
 
     static String plural(String w) {
