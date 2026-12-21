@@ -86,6 +86,17 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D65 | Ngữ cảnh AI (2026-12-15) | `AIContextBuilder` đọc qua Service: cấp, unit đang học, ≤ 40 từ đã học, ≤ 15 điểm ngữ pháp, ≤ 5 lỗi mở; tối đa ~2.000 ký tự |
 | D66 | Ask AI về ngữ pháp (2026-12-15) | Ngăn kéo hỏi–đáp ở bài học, trang ngữ pháp, sổ lỗi; `POST /ai/grammar/explain` thêm `grammarKey`, `mistakeId` |
 | D67 | Hội thoại AI theo unit (2026-12-15) | Tình huống `UNIT` cho unit đã học; lỗi trong tóm tắt thành `mistake` `AI_CONVERSATION`, `due_on` luôn null (CHECK ở DB): AI không xếp lịch ôn |
+| D68 | Tiếng Anh trong lộ trình (2026-12-19) | Phase **R8** tiếng Anh, bắt đầu sau R6, làm song song với R7; tiếng Trung vẫn để sau | Khung D18 đã sẵn; phạm vi theo ngôn ngữ (D70) làm sớm thì R7 và tiếng Trung cùng hưởng. Plan: `plan/phase-r8-english.md`. |
+| D69 | Khung cấp và phạm vi tiếng Anh (2026-12-19) | CEFR, seed A1–C2; R8 làm khoá `en.course.a1` (10 unit, ~500 từ, 25–30 điểm ngữ pháp); không có khoá khởi đầu kiểu Kana; mở "Beta" khi unit 1–3 `reviewed` | Người Việt đã đọc được chữ Latin; mở sớm để có phản hồi thật. |
+| D70 | Ngôn ngữ đang học (2026-12-19) | `user_profile.study_language_id`, đổi qua `PATCH /account/profile`; mọi API học tập lọc theo ngôn ngữ này ở server; streak, phút học, ngày nghỉ bù dùng chung; giới hạn từ mới theo từng ngôn ngữ | Một nguồn sự thật ở server, không thêm `lang` vào hàng chục endpoint. |
+| D71 | Từ tiếng Anh (2026-12-19) | Bảng `word`: `written` = từ, `reading` = IPA giọng Mỹ; `partOfSpeech` bắt buộc; YAML `forms` cho dạng bất quy tắc, dạng có quy tắc tính trong `EnglishRules` | Không thêm bảng (D18); IPA khớp giọng TTS `en-US`. |
+| D72 | Nguồn dữ liệu tiếng Anh (2026-12-19) | Ứng viên CEFR-J/Octanove (xếp cấp), Wiktionary qua kaikki.org (IPA), Tatoeba Anh–Việt; xác minh giấy phép trước khi viết script; không dùng Oxford 3000/EVP | Giấy phép đóng; cùng quy trình với JLPT ở R1. |
+| D73 | Kiểu hỏi từ tiếng Anh (2026-12-19) | `MEANING_TO_SPELLING`, `AUDIO_TO_SPELLING` mới; không hỏi cách đọc; gõ chính tả từ khoảng ôn ≥ 6 ngày; `QuestionPicker` nhận hồ sơ từ từ `LanguageRules` | Chính tả là kỹ năng thật cần ôn; dùng chung SM-2. |
+| D74 | Bốn kỹ năng tiếng Anh (2026-12-19) | TTS/Web Speech `en-US` (cột `language.speech_locale`); shadowing chấm theo tỉ lệ từ khớp; tra từ tách theo khoảng trắng và dạng từ; viết = sắp câu + gõ câu ngắn | Phần riêng ngôn ngữ chỉ ở `LanguageRules` và `speech_locale`. |
+| D75 | Câu che ngữ pháp tiếng Anh (2026-12-19) | `GrammarCloze` thêm ranh giới từ (`separatesWords()`); lớp từ và cặp loại trừ trong `EnglishRules`, `content-reviewer` chốt | Dùng lại D63 không viết thêm nội dung. |
+| D76 | Frontend theo ngôn ngữ (2026-12-19) | Hook `useStudyLanguage()` thay mọi `'ja'` viết cứng; furigana/kana chỉ khi `ja`; bỏ `uiStore.selectedLanguageCode`; đổi ngôn ngữ xoá cache học tập | Một chỗ quyết định thay vì ~30 chỗ. |
+| D77 | Onboarding tiếng Anh (2026-12-19) | Bước đầu chọn ngôn ngữ; tiếng Anh: "Mới bắt đầu" → unit 1, "Đã biết cơ bản" → xếp lớp 15 câu, ≥ 80% thì test-out unit 1–5 | Dùng lại test-out. |
+| D78 | AI Tutor tiếng Anh (2026-12-19) | Cấp lấy từ khoá đang học của ngôn ngữ đang học; prompt theo ngôn ngữ (IPA, nghĩa Việt, lỗi người Việt hay mắc); `UNIT` cho unit tiếng Anh | Khung AI của R6 dùng lại được. |
 
 ## 3. Nguồn nội dung tiếng Nhật
 
@@ -97,6 +108,18 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | [Tatoeba](https://tatoeba.org/en/downloads) | Câu ví dụ Nhật–Anh (phần lớn từ Tanaka Corpus) | CC BY 2.0 FR (một phần CC0). Audio có giấy phép riêng theo từng người thu | Ghi nguồn và link. Không dùng audio Tatoeba ở phase đầu. |
 | AnimCJK (đã có trong repo) | Thứ tự nét Kana/Kanji | LGPL / Arphic (đã ghi nguồn ở `WordStrokeOrder.tsx`) | Giữ nguyên. |
 | AI (Claude) | Nghĩa tiếng Việt, gom từ thành bài theo chủ đề, giải thích ngữ pháp bằng tiếng Việt, hội thoại và bài đọc ngắn theo cấp | — | Mọi nội dung AI sinh đều ở trạng thái `draft` cho tới khi được duyệt. |
+
+### Nguồn nội dung tiếng Anh (R8, D72 — xác minh 2026-12-19)
+
+| Nguồn | Dùng cho | Giấy phép | Hệ quả |
+|---|---|---|---|
+| [CEFR-J Vocabulary Profile 1.5](https://github.com/openlanguageprofiles/olp-en-cefrj) (Tono Laboratory, TUFS) | Gắn cấp A1–B2 cho từ | Theo README: dùng cho nghiên cứu và **thương mại**, miễn phí, với điều kiện trích dẫn đúng | Ghi nguồn: "The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies." Không có file LICENSE riêng, nên giữ bản README lúc tải. |
+| CEFR-J Grammar Profile 20180315 (cùng repo) | Đối chiếu cấp của điểm ngữ pháp | Như trên | Chỉ dịch một phần từ bản tiếng Nhật; chỉ dùng để đối chiếu, giải thích ngữ pháp tự viết. |
+| Wiktionary, qua bản trích [kaikki.org](https://kaikki.org/dictionary/rawdata.html) (wiktextract) | IPA giọng Mỹ, từ loại, dạng bất quy tắc | Nội dung Wiktionary: CC BY-SA 4.0 (và GFDL). Trang kaikki.org không nêu giấy phép riêng, chỉ xin trích dẫn và link | Coi như CC BY-SA 4.0: ghi nguồn, dữ liệu phái sinh giữ SA (như JMdict). Không dùng bộ audio của kaikki. |
+| [Tatoeba](https://tatoeba.org/en/downloads) | Câu ví dụ Anh–Việt | CC BY 2.0 FR (một phần CC0) | Ghi nguồn và link từng câu (`sourceRef`, `sourceAuthor`). **Không** dùng audio (giấy phép theo từng file; trống = không được dùng ngoài Tatoeba). |
+| Octanove Vocabulary Profile C1/C2 | — | CC BY-SA 4.0 | Không cần cho A1–A2; để dành khi làm C1. |
+
+Không dùng: Oxford 3000/5000, English Vocabulary Profile (giấy phép đóng).
 
 → App cần một trang **"Nguồn dữ liệu & giấy phép"** công khai.
 
@@ -228,8 +251,9 @@ Mỗi phase: chạy được, qua cổng kiểm tra `mvnw verify` + `lint/build/
 | **R5b** Luyện tập | Luyện tập là nơi người học tự tìm đến | Trang luyện tập trong menu, tuỳ chọn phiên, luyện kana, nhập vai hội thoại, điểm kỹ năng tách khỏi ôn tập, phút luyện tính vào streak (`plan/phase-r5b-practice.md`) | Nhập vai trọn một hội thoại N5; người học Kana luyện được ngay |
 | **R6** Ngữ pháp + sổ lỗi tự động + AI theo ngữ cảnh | Vòng học khép kín | Trang ngữ pháp, thẻ ôn ngữ pháp, sổ lỗi tự ghi từ bài tập và hội thoại AI, AI nhận ngữ cảnh bài (`plan/phase-r6-grammar-mistakes.md`) | Câu sai hôm nay xuất hiện lại trong phiên ôn sau |
 | **R7** Hoàn thiện N5 → N4 | Đủ nội dung | Duyệt toàn bộ N5, bắt đầu N4, PWA cho Android, nhắc học qua email | Hoàn thành N5 |
+| **R8** Tiếng Anh A1 (song song R7) | Ngôn ngữ thứ hai trên cùng khung | Ngôn ngữ đang học ở server, `EnglishRules`, khoá CEFR A1, kiểu hỏi chính tả, frontend theo ngôn ngữ (`plan/phase-r8-english.md`) | Người mới chọn English học trọn unit 1 A1 |
 
-Sau R7: N3, thanh toán mở quota AI, rồi tới tiếng Anh/Trung theo cùng khung.
+Sau R7/R8: N3, A2, thanh toán mở quota AI, rồi tới tiếng Trung theo cùng khung.
 
 ## 8. Rủi ro
 

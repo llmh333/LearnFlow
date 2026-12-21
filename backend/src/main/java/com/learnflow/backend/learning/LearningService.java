@@ -102,7 +102,8 @@ public class LearningService {
         List<PoolDialogueResponse> dialogues = new ArrayList<>();
         Set<Long> seenSentences = new HashSet<>();
         Set<Long> seenKana = new HashSet<>();
-        for (CourseResponse tree : curriculumService.listCourses()) {
+        String language = accountService.studyLanguage(userId);
+        for (CourseResponse tree : curriculumService.listCourses(language)) {
             CourseProgressResponse course = getCourseProgress(userId, tree.key());
             for (UnitProgressResponse unit : course.units()) {
                 boolean used = false;
@@ -152,10 +153,7 @@ public class LearningService {
     @Transactional(readOnly = true)
     public Position position(Long userId, String language) {
         Position last = new Position(null, null, null);
-        for (CourseResponse tree : curriculumService.listCourses()) {
-            if (!tree.language().equals(language)) {
-                continue;
-            }
+        for (CourseResponse tree : curriculumService.listCourses(language)) {
             CourseProgressResponse course = getCourseProgress(userId, tree.key());
             for (UnitProgressResponse unit : course.units()) {
                 last = new Position(tree.level(), unit.key(), unit.title());
@@ -425,23 +423,28 @@ public class LearningService {
 
     /** Kana, words, kanji (D24) and grammar points (D63) become cards; sentences do not. */
     private int createCards(Long userId, LessonContentResponse lesson, boolean alreadyKnown) {
+        String language = curriculumService.languageOfKey(lesson.key());
         return srsService.createCards(
                         userId,
+                        language,
                         CardTarget.KANA,
                         lesson.kana().stream().map(KanaResponse::id).toList(),
                         alreadyKnown)
                 + srsService.createCards(
                         userId,
+                        language,
                         CardTarget.WORD,
                         lesson.words().stream().map(WordItemResponse::id).toList(),
                         alreadyKnown)
                 + srsService.createCards(
                         userId,
+                        language,
                         CardTarget.HAN_CHARACTER,
                         lesson.characters().stream().map(HanCharacterItemResponse::id).toList(),
                         alreadyKnown)
                 + srsService.createCards(
                         userId,
+                        language,
                         CardTarget.GRAMMAR_POINT,
                         lesson.grammar().stream().map(GrammarItemResponse::id).toList(),
                         alreadyKnown);

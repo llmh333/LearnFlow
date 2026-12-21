@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Flex, Switch } from 'antd'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { cn } from '@/lib/cn'
@@ -10,6 +11,7 @@ import type { Passage } from '@/types/domain'
  * tapping a character looks up its word (D46).
  */
 export function PassageReader({ passage }: { passage: Passage }) {
+  const study = useStudyLanguage()
   const [furigana, setFurigana] = useState(true)
   const [translation, setTranslation] = useState(true)
   const speakers = [...new Set(passage.lines.map((l) => l.speaker).filter(Boolean))]
@@ -59,7 +61,7 @@ export function PassageReader({ passage }: { passage: Passage }) {
                   showFurigana={furigana}
                   className="text-lg leading-loose text-slate-800 dark:text-slate-100"
                 />
-                <PronounceButton word={line.sentence.text} languageCode="ja" size={14} />
+                <PronounceButton word={line.sentence.text} languageCode={study.code} size={14} />
               </Flex>
               {translation && (
                 <span lang="vi" className="text-sm text-slate-600 dark:text-slate-300">

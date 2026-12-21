@@ -82,6 +82,22 @@ public interface WordRepository extends JpaRepository<Word, Long> {
     List<Word> findStartingWithAny(
             String language, boolean includeDrafts, Collection<String> starts);
 
+    /**
+     * Words of one language whose headword or one of whose forms is {@code word} (lower case):
+     * candidates for tap-to-look-up in languages with spaces (D74).
+     */
+    @Query(
+            value =
+                    """
+                    SELECT w.* FROM word w
+                    JOIN language l ON l.id = w.language_id
+                    WHERE l.code = :language
+                      AND (:includeDrafts OR w.status = 'REVIEWED')
+                      AND (lower(w.written) = :word OR :word = ANY (w.forms))
+                    """,
+            nativeQuery = true)
+    List<Word> findByHeadwordOrForm(String language, boolean includeDrafts, String word);
+
     /** {@code limit} items of one language and level: multiple-choice distractors. */
     @Query(
             "select w from Word w join w.level p where w.language.code = :language and p.code ="

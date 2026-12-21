@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { StudyLanguageContext, studyLanguageOf } from '@/hooks/useLanguages'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -287,6 +288,55 @@ describe('ReviewPage', () => {
       expect.objectContaining({
         attempts: [{ skill: 'WRITING', sentenceId: 601, kanaId: undefined, score: 100 }],
       }),
+    )
+  })
+
+  it('asks an English word by its spelling, ignoring case', async () => {
+    const apple = {
+      id: 9,
+      key: 'en.word.apple',
+      language: 'en',
+      written: 'apple',
+      reading: 'ˈæpəl',
+      meaningsVi: ['quả táo'],
+      partOfSpeech: ['noun'],
+      level: 'A1',
+      note: null,
+    }
+    DUE.cards = [
+      {
+        cardId: 40,
+        state: 'REVIEW',
+        questionType: 'MEANING_TO_SPELLING',
+        kana: null,
+        word: apple,
+        character: null,
+        answer: 'apple',
+        options: [],
+      },
+    ]
+    DUE.totalDue = 1
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    render(
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter>
+          <StudyLanguageContext.Provider value={studyLanguageOf('en')}>
+            <ReviewPage />
+          </StudyLanguageContext.Provider>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    )
+
+    expect(await screen.findByText('quả táo')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Type the word')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: ' Apple ' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+
+    expect(await screen.findByText('Done: 1 cards reviewed.')).toBeInTheDocument()
+    expect(submitReview).toHaveBeenCalledWith(
+      40,
+      expect.objectContaining({ questionType: 'MEANING_TO_SPELLING', correct: true }),
     )
   })
 })

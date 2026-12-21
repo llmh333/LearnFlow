@@ -1,10 +1,14 @@
 package com.learnflow.backend.account.domain;
 
+import com.learnflow.backend.language.domain.Language;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.Instant;
 import lombok.AccessLevel;
@@ -42,12 +46,23 @@ public class UserProfile {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    /** The language every learning page is scoped to (D70). */
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "study_language_id", nullable = false)
+    private Language studyLanguage;
+
     public UserProfile(
-            Long userId, String timezone, short dailyMinutes, short dailyNewItems, Instant now) {
+            Long userId,
+            String timezone,
+            short dailyMinutes,
+            short dailyNewItems,
+            Language studyLanguage,
+            Instant now) {
         this.userId = userId;
         this.timezone = timezone;
         this.dailyMinutes = dailyMinutes;
         this.dailyNewItems = dailyNewItems;
+        this.studyLanguage = studyLanguage;
         this.updatedAt = now;
     }
 }

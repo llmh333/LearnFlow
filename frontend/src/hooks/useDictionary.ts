@@ -21,7 +21,7 @@ export function useLookup(lang: string, text: string, offset: number | null) {
   return useQuery({
     queryKey: dictionaryKeys.lookup(lang, text, offset ?? -1),
     queryFn: () => fetchLookup(lang, text, offset!),
-    enabled: offset !== null && text.length > 0,
+    enabled: offset !== null && text.length > 0 && lang.length > 0,
     staleTime: 10 * 60 * 1000,
   })
 }

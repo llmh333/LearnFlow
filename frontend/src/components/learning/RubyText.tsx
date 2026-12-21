@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { cn } from '@/lib/cn'
 import { sentenceSegments, type Segment } from '@/lib/furigana'
 
@@ -27,6 +28,7 @@ export function RubyText({
   highlight?: { start: number; end: number } | null
   className?: string
 }) {
+  const study = useStudyLanguage()
   const segments: Segment[] = furigana
     ? sentenceSegments(text, furigana)
     : [{ text, reading: reading && reading !== text ? reading : null }]
@@ -51,7 +53,7 @@ export function RubyText({
     })
 
   return (
-    <span lang="ja" className={cn('[ruby-position:over]', className)}>
+    <span lang={study.code || undefined} className={cn('[ruby-position:over]', className)}>
       {segments.map((seg, i) =>
         seg.reading && showFurigana ? (
           <ruby key={i}>

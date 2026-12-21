@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Flex, Tag } from 'antd'
 import { CheckOutlined, LockOutlined, PlayCircleFilled } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
@@ -14,6 +15,7 @@ const STATE_TAGS: Record<LessonState, { color: string; label: string }> = {
 }
 
 function LessonRow({ lesson }: { lesson: LessonProgressItem }) {
+  const study = useStudyLanguage()
   const locked = lesson.state === 'LOCKED'
   const tag = STATE_TAGS[lesson.state]
   const body = (
@@ -36,7 +38,7 @@ function LessonRow({ lesson }: { lesson: LessonProgressItem }) {
         ) : (
           <CheckOutlined className="text-lime-600" />
         )}
-        <span lang="ja" className="font-bold">
+        <span lang={study.code || undefined} className="font-bold">
           {lesson.title}
         </span>
       </Flex>

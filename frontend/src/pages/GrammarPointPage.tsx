@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Link, useParams } from 'react-router-dom'
 import { Alert, Flex, Spin, Tag } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
@@ -13,6 +14,7 @@ import { ApiError } from '@/api/client'
 
 /** One grammar point (D64): pattern, explanation, examples, where it is taught, Ask AI (D66). */
 export function GrammarPointPage() {
+  const study = useStudyLanguage()
   const key = useParams().grammarKey ?? ''
   const point = useGrammarPoint(key)
   const [askOpen, setAskOpen] = useState(false)
@@ -51,7 +53,7 @@ export function GrammarPointPage() {
       {back}
       <Flex vertical gap={8} align="center">
         <span
-          lang="ja"
+          lang={study.code || undefined}
           className="text-center text-3xl font-extrabold text-sky-700 dark:text-sky-300"
         >
           {grammar.pattern}

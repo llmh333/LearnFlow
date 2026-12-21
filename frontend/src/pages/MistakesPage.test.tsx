@@ -57,7 +57,7 @@ vi.mock('@/api/mistakes', () => ({
     Promise.resolve(status === 'open' ? OPEN : { ...OPEN, content: [], totalElements: 0 }),
 }))
 vi.mock('@/api/account', () => ({ fetchProfile: () => Promise.resolve({ timezone: 'UTC' }) }))
-vi.mock('@/hooks/useLanguages', () => ({ useActiveLanguageCode: () => 'ja' }))
+vi.mock('@/hooks/useLanguages', () => ({ useStudyLanguage: () => ({ code: 'ja' }) }))
 vi.mock('@/api/ai', () => ({
   explainGrammar: (...args: unknown[]) => {
     explain(...args)

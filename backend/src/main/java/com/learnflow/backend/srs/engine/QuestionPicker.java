@@ -30,12 +30,19 @@ public final class QuestionPicker {
      *
      * @param variant changes from day to day for one card (e.g. card id + epoch day)
      */
-    public static QuestionType forWord(Schedule schedule, boolean writtenWithKanji, long variant) {
+    public static QuestionType forWord(
+            Schedule schedule, boolean writtenWithKanji, boolean spelled, long variant) {
         return switch (schedule.state()) {
             case NEW, LEARNING, RELEARNING -> QuestionType.WORD_TO_MEANING;
             case REVIEW -> {
                 if (schedule.intervalDays() < WRITE_FROM_DAYS) {
                     yield QuestionType.AUDIO_TO_MEANING;
+                }
+                if (spelled) {
+                    // D73: a spelled language alternates typing from the meaning and from audio.
+                    yield Math.floorMod(variant, 2) == 1
+                            ? QuestionType.AUDIO_TO_SPELLING
+                            : QuestionType.MEANING_TO_SPELLING;
                 }
                 yield writtenWithKanji && Math.floorMod(variant, 2) == 1
                         ? QuestionType.WORD_TO_READING

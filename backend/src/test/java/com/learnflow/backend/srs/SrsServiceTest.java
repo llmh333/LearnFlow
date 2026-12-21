@@ -4,7 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -35,6 +37,7 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -60,6 +63,12 @@ class SrsServiceTest {
     @Mock private ReviewLogRepository logRepository;
     @Mock private CurriculumService curriculumService;
     @Mock private AccountService accountService;
+
+    @BeforeEach
+    void studiesJapanese() {
+        lenient().when(accountService.studyLanguage(1L)).thenReturn("ja");
+        lenient().when(curriculumService.languageOfKey(anyString())).thenReturn("ja");
+    }
 
     private SrsService service() {
         return new SrsService(
@@ -107,13 +116,14 @@ class SrsServiceTest {
     }
 
     private static SrsCard card(Long id, CardTarget target, Long targetId, CardState state) {
-        SrsCard card = SrsCard.create(1L, target, targetId, state, 10, 2.5, NOW, NOW);
+        SrsCard card = SrsCard.create(1L, "ja", target, targetId, state, 10, 2.5, NOW, NOW);
         ReflectionTestUtils.setField(card, "id", id);
         return card;
     }
 
     private static SrsCard card(Long id, Long kanaId, CardState state, double interval) {
-        SrsCard card = SrsCard.create(1L, CardTarget.KANA, kanaId, state, interval, 2.5, NOW, NOW);
+        SrsCard card =
+                SrsCard.create(1L, "ja", CardTarget.KANA, kanaId, state, interval, 2.5, NOW, NOW);
         ReflectionTestUtils.setField(card, "id", id);
         return card;
     }
@@ -123,7 +133,7 @@ class SrsServiceTest {
         when(cardRepository.findByUserIdAndKanaIdIn(eq(1L), anyList()))
                 .thenReturn(List.of(card(9L, 1L, CardState.REVIEW, 3)));
 
-        int created = service().createCards(1L, CardTarget.KANA, List.of(1L, 2L, 2L), false);
+        int created = service().createCards(1L, "ja", CardTarget.KANA, List.of(1L, 2L, 2L), false);
 
         assertThat(created).isEqualTo(1);
         @SuppressWarnings("unchecked")
@@ -139,7 +149,7 @@ class SrsServiceTest {
     void createKanaCards_alreadyKnown_startInReviewAndComeBackInFourDays() {
         when(cardRepository.findByUserIdAndKanaIdIn(eq(1L), anyList())).thenReturn(List.of());
 
-        service().createCards(1L, CardTarget.KANA, List.of(1L), true);
+        service().createCards(1L, "ja", CardTarget.KANA, List.of(1L), true);
 
         @SuppressWarnings("unchecked")
         ArgumentCaptor<List<SrsCard>> saved = ArgumentCaptor.forClass(List.class);
@@ -245,10 +255,11 @@ class SrsServiceTest {
 
     @Test
     void due_newCard_asksRomajiWithFourOptionsIncludingTheAnswer() {
-        when(cardRepository.findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
-                        eq(1L), eq(NOW), any()))
+        when(cardRepository.findByUserIdAndLanguageCodeAndDueAtLessThanEqualOrderByDueAtAsc(
+                        eq(1L), eq("ja"), eq(NOW), any()))
                 .thenReturn(List.of(card(10L, 1L, CardState.NEW, 0)));
-        when(cardRepository.countByUserIdAndDueAtLessThanEqual(1L, NOW)).thenReturn(7L);
+        when(cardRepository.countByUserIdAndLanguageCodeAndDueAtLessThanEqual(1L, "ja", NOW))
+                .thenReturn(7L);
         when(curriculumService.getKana(List.of(1L))).thenReturn(List.of(A));
         when(curriculumService.listKana(KanaScript.HIRAGANA))
                 .thenReturn(List.of(A, I, U, E, O, JI, DI));
@@ -267,8 +278,8 @@ class SrsServiceTest {
 
     @Test
     void due_audioQuestion_neverOffersAKanaThatSoundsTheSame() {
-        when(cardRepository.findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
-                        eq(1L), eq(NOW), any()))
+        when(cardRepository.findByUserIdAndLanguageCodeAndDueAtLessThanEqualOrderByDueAtAsc(
+                        eq(1L), eq("ja"), eq(NOW), any()))
                 .thenReturn(List.of(card(10L, 6L, CardState.REVIEW, 2)));
         when(curriculumService.getKana(List.of(6L))).thenReturn(List.of(JI));
         when(curriculumService.listKana(KanaScript.HIRAGANA))
@@ -285,7 +296,9 @@ class SrsServiceTest {
     void newCardsToday_countsFromTheUsersLocalMidnight() {
         Instant midnight = Instant.parse("2026-01-01T17:00:00Z");
         when(accountService.startOfToday(1L)).thenReturn(midnight);
-        when(cardRepository.countByUserIdAndCreatedAtGreaterThanEqual(1L, midnight)).thenReturn(5L);
+        when(cardRepository.countByUserIdAndLanguageCodeAndCreatedAtGreaterThanEqual(
+                        1L, "ja", midnight))
+                .thenReturn(5L);
 
         assertThat(service().newCardsToday(1L)).isEqualTo(5);
     }
@@ -293,8 +306,8 @@ class SrsServiceTest {
     @Test
     void due_newWord_asksItsMeaningWithoutOtherMeaningsOfTheSameWord() {
         WordItemResponse taberu = word(1L, "食べる", "たべる", "ăn");
-        when(cardRepository.findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
-                        eq(1L), eq(NOW), any()))
+        when(cardRepository.findByUserIdAndLanguageCodeAndDueAtLessThanEqualOrderByDueAtAsc(
+                        eq(1L), eq("ja"), eq(NOW), any()))
                 .thenReturn(List.of(card(10L, CardTarget.WORD, 1L, CardState.NEW)));
         when(curriculumService.getWords(List.of(1L))).thenReturn(List.of(taberu));
         when(curriculumService.wordPool("ja", "n5"))
@@ -320,8 +333,8 @@ class SrsServiceTest {
     @Test
     void due_reviewKanji_asksAReadingAndNeverOffersAnotherReadingOfIt() {
         HanCharacterItemResponse gaku = kanji(1L, "学", "học", List.of("ガク"), List.of("まな(ぶ)"));
-        when(cardRepository.findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
-                        eq(1L), eq(NOW), any()))
+        when(cardRepository.findByUserIdAndLanguageCodeAndDueAtLessThanEqualOrderByDueAtAsc(
+                        eq(1L), eq("ja"), eq(NOW), any()))
                 .thenReturn(List.of(card(10L, CardTarget.HAN_CHARACTER, 1L, CardState.REVIEW)));
         when(curriculumService.getHanCharacters(List.of(1L))).thenReturn(List.of(gaku));
         when(curriculumService.hanCharacterPool("ja", "n5"))
@@ -344,8 +357,8 @@ class SrsServiceTest {
     @Test
     void due_matureWord_typedQuestionHasNoOptions() {
         WordItemResponse kore = word(1L, null, "これ", "cái này");
-        when(cardRepository.findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
-                        eq(1L), eq(NOW), any()))
+        when(cardRepository.findByUserIdAndLanguageCodeAndDueAtLessThanEqualOrderByDueAtAsc(
+                        eq(1L), eq("ja"), eq(NOW), any()))
                 .thenReturn(List.of(card(10L, CardTarget.WORD, 1L, CardState.REVIEW)));
         when(curriculumService.getWords(List.of(1L))).thenReturn(List.of(kore));
         when(curriculumService.wordPool("ja", "n5")).thenReturn(List.of(kore));

@@ -338,6 +338,7 @@ class AiTutorServiceTest {
         verify(mistakeService)
                 .recordAiMistakes(
                         eq(USER_ID),
+                        eq("ja"),
                         eq(
                                 List.of(
                                         new AiFound(7L, "私が", "私は", "topic"),
@@ -396,7 +397,7 @@ class AiTutorServiceTest {
     }
 
     private static Language newLanguage(String code, String name) {
-        Language language = new Language(code, name, true);
+        Language language = new Language(code, name, true, code + "-XX");
         try {
             var field = Language.class.getDeclaredField("id");
             field.setAccessible(true);

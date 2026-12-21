@@ -91,4 +91,53 @@ class GrammarClozeTest {
             assertThat(kore.options()).isSubsetOf(CLASSES.get(1));
         }
     }
+
+    private static final List<List<String>> ENGLISH =
+            List.of(List.of("a", "an", "the"), List.of("in", "on", "at", "to", "from"));
+
+    @Test
+    void wholeWords_placeholdersAreCapitalised_exceptI_andPlusIsSkipped() {
+        assertThat(GrammarCloze.fixedParts("S + am／is／are + N", true))
+                .containsExactly(List.of("am", "is", "are"));
+        assertThat(GrammarCloze.fixedParts("I am + N", true))
+                .containsExactly(List.of("I"), List.of("am"));
+    }
+
+    @Test
+    void wholeWords_aPartInsideAnotherWordDoesNotCount() {
+        Cloze cloze =
+                GrammarCloze.of(
+                        "a + N", "I have a cat.", ENGLISH, Map.of(), true, 0, new Random(1));
+
+        assertThat(cloze.before()).isEqualTo("I have ");
+        assertThat(cloze.answer()).isEqualTo("a");
+        assertThat(cloze.after()).isEqualTo(" cat.");
+        assertThat(cloze.options()).contains("an", "the").hasSize(4);
+    }
+
+    @Test
+    void wholeWords_capitalisedAnswer_capitalisesTheOptions() {
+        Cloze cloze =
+                GrammarCloze.of(
+                        "the + N", "The bag is red.", ENGLISH, Map.of(), true, 0, new Random(1));
+
+        assertThat(cloze.answer()).isEqualTo("The");
+        assertThat(cloze.before()).isEmpty();
+        assertThat(cloze.options()).allMatch(o -> Character.isUpperCase(o.charAt(0)));
+    }
+
+    @Test
+    void wholeWords_excludedOptionsAreNotOffered() {
+        Cloze cloze =
+                GrammarCloze.of(
+                        "a + N",
+                        "It is a pen.",
+                        ENGLISH,
+                        Map.of("a", Set.of("the")),
+                        true,
+                        0,
+                        new Random(1));
+
+        assertThat(cloze.options()).contains("a").doesNotContain("the");
+    }
 }

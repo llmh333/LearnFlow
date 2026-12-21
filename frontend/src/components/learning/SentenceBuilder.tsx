@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Flex } from 'antd'
 import { CheckCircleFilled, CloseCircleFilled } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
@@ -20,6 +21,7 @@ export function SentenceBuilder({
   answer: string[]
   onDone: (correct: boolean) => void
 }) {
+  const study = useStudyLanguage()
   // Indexes into `pieces`, so two equal pieces stay distinct.
   const [placed, setPlaced] = useState<number[]>([])
   const [result, setResult] = useState<boolean | null>(null)
@@ -50,7 +52,7 @@ export function SentenceBuilder({
             type="button"
             variant="outline"
             size="sm"
-            lang="ja"
+            lang={study.code || undefined}
             disabled={result !== null}
             onClick={() => setPlaced(placed.filter((p) => p !== i))}
           >
@@ -65,7 +67,7 @@ export function SentenceBuilder({
             type="button"
             variant="secondary"
             size="sm"
-            lang="ja"
+            lang={study.code || undefined}
             className={cn(placed.includes(i) && 'invisible')}
             disabled={result !== null || placed.includes(i)}
             onClick={() => setPlaced([...placed, i])}
@@ -99,7 +101,7 @@ export function SentenceBuilder({
         >
           <Flex align="center" gap={8} className="text-lg font-extrabold">
             {result ? <CheckCircleFilled /> : <CloseCircleFilled />}
-            <span lang="ja">{result ? 'Correct!' : sentence.text}</span>
+            <span lang={study.code || undefined}>{result ? 'Correct!' : sentence.text}</span>
           </Flex>
           <Button
             type="button"

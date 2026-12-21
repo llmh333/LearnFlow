@@ -9,7 +9,9 @@ public record ProfileResponse(
         LearningGoal goal,
         int dailyMinutes,
         int dailyNewItems,
-        Instant onboardedAt) {
+        Instant onboardedAt,
+        /** Code of the language every learning page is scoped to (D70). */
+        String studyLanguage) {
 
     public static ProfileResponse from(UserProfile p) {
         return new ProfileResponse(
@@ -17,6 +19,7 @@ public record ProfileResponse(
                 p.getGoal(),
                 p.getDailyMinutes(),
                 p.getDailyNewItems(),
-                p.getOnboardedAt());
+                p.getOnboardedAt(),
+                p.getStudyLanguage().getCode());
     }
 }

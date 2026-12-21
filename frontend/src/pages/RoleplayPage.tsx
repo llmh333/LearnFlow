@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Alert, Flex, Radio, Segmented, Spin } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
@@ -86,6 +87,7 @@ type Phase =
   | { kind: 'done'; role: string; level: Level; results: ExerciseResult[]; seconds: number }
 
 function Roleplay({ dialogue }: { dialogue: Dialogue }) {
+  const study = useStudyLanguage()
   const navigate = useNavigate()
   const finish = useFinishPractice()
   const roles = speakersOf(dialogue)
@@ -154,7 +156,7 @@ function Roleplay({ dialogue }: { dialogue: Dialogue }) {
             setReplaying(true)
             stopReplay.current = speakAll(
               dialogue.passage.lines.map((l) => l.sentence.text),
-              'ja',
+              study.code,
               { onEnd: () => setReplaying(false) },
             )
           }}

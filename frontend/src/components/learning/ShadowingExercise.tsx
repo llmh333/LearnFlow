@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { cn } from '@/lib/cn'
+import { useStudyLanguage } from '@/hooks/useLanguages'
+import { wordOverlapScore } from '@/lib/englishText'
 import { pronunciationScore, scoreBand, type ScoreBand } from '@/lib/japaneseText'
 import {
   giveMicConsent,
@@ -82,6 +84,7 @@ export function ShadowingExercise({
   challenge?: boolean
   instruction?: string
 }) {
+  const study = useStudyLanguage()
   const supported = isRecognitionSupported()
   const [hint, setHint] = useState(false)
   const showText = !challenge || hint
@@ -101,13 +104,16 @@ export function ShadowingExercise({
     }
     setFailure(null)
     setListening(true)
-    const s = listenOnce()
+    const s = listenOnce(study.speechLocale || undefined)
     session.current = s
     s.result
       .then((alternatives) => {
         const scored = alternatives.map((text) => ({
           text,
-          score: pronunciationScore(text, sentence.text, sentence.reading),
+          // D74: words heard in order where words are spaced; sound similarity for Japanese (D50).
+          score: study.separatesWords
+            ? wordOverlapScore(text, sentence.text)
+            : pronunciationScore(text, sentence.text, sentence.reading),
         }))
         const top = scored.reduce((a, b) => (b.score > a.score ? b : a))
         setHeard(top)
@@ -131,7 +137,7 @@ export function ShadowingExercise({
               furigana={sentence.furigana}
               className="text-2xl font-bold leading-loose text-slate-800 dark:text-slate-100"
             />
-            <PronounceButton word={sentence.text} languageCode="ja" size={18} />
+            <PronounceButton word={sentence.text} languageCode={study.code} size={18} />
           </Flex>
         )}
         <span
@@ -176,7 +182,7 @@ export function ShadowingExercise({
             {BAND_TEXT[scoreBand(heard.score)]} · {heard.score}%
           </span>
           <span className="text-sm text-slate-500">
-            Heard: <span lang="ja">{heard.text}</span>
+            Heard: <span lang={study.code || undefined}>{heard.text}</span>
           </span>
         </Flex>
       )}

@@ -25,7 +25,11 @@ public enum QuestionType {
      */
     GRAMMAR_CLOZE(false),
     /** See an example's meaning, put its shuffled pieces back in order (D63). */
-    GRAMMAR_BUILD(false);
+    GRAMMAR_BUILD(false),
+    /** See the meaning, type the word's spelling (D73, languages with spaces). */
+    MEANING_TO_SPELLING(false),
+    /** Hear the word, type its spelling (D73, languages with spaces). */
+    AUDIO_TO_SPELLING(false);
 
     private final boolean selfGraded;
 

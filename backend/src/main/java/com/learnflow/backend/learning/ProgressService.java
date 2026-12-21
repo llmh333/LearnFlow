@@ -89,7 +89,8 @@ public class ProgressService {
     public TodayResponse today(Long userId) {
         LocalDate today = accountService.today(userId);
         ProfileResponse profile = accountService.getProfile(userId);
-        List<CourseResponse> trees = curriculumService.listCourses();
+        List<CourseResponse> trees =
+                curriculumService.listCourses(accountService.studyLanguage(userId));
         List<CourseProgressResponse> courses = courseProgress(userId, trees);
         Map<Long, LessonSummaryResponse> lessonsById =
                 trees.stream()
@@ -164,7 +165,9 @@ public class ProgressService {
         LocalDate today = accountService.today(userId);
         ProfileResponse profile = accountService.getProfile(userId);
         List<CourseProgressResponse> courses =
-                courseProgress(userId, curriculumService.listCourses());
+                courseProgress(
+                        userId,
+                        curriculumService.listCourses(accountService.studyLanguage(userId)));
         Map<LocalDate, Long> seconds = secondsByDay(userId, today);
 
         List<DayResponse> lastWeek = new ArrayList<>();

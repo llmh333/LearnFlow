@@ -266,6 +266,85 @@ class ContentBundleTest {
     }
 
     @Test
+    void englishWords_needHeadwordPartOfSpeechIpaAndPlainForms() {
+        String bad =
+                """
+                words:
+                  - key: en.word.a
+                    status: draft
+                    source: ai
+                    reading: /wɔtɚ/
+                    meaningsVi: [nước]
+                  - key: en.word.b
+                    written: go
+                    status: draft
+                    source: ai
+                    reading: ɡoʊ
+                    meaningsVi: [đi]
+                    partOfSpeech: [verb]
+                    forms: [Went]
+                    level: n5
+                  - key: ja.word.c
+                    status: draft
+                    source: ai
+                    reading: たべる
+                    meaningsVi: [ăn]
+                    forms: [たべた]
+                kana:
+                  - key: en.kana.a
+                    character: あ
+                    romaji: a
+                    script: hiragana
+                    group: basic
+                    row: a
+                    position: 1
+                    status: draft
+                    source: ai
+                """;
+
+        assertThatThrownBy(() -> ContentBundle.load(List.of(file(SOURCES), file(bad)), true))
+                .isInstanceOfSatisfying(
+                        ContentValidationException.class,
+                        e ->
+                                assertThat(e.getErrors())
+                                        .contains(
+                                                "item en.word.a: reading must be a US IPA"
+                                                        + " transcription without slashes, e.g."
+                                                        + " ˈwɔtɚ",
+                                                "item en.word.a: written is required",
+                                                "item en.word.a: partOfSpeech must have at least"
+                                                        + " one entry",
+                                                "item en.word.b: forms must be single lower-case"
+                                                        + " words",
+                                                "item en.word.b: level must be one of [A1, A2,"
+                                                        + " B1, B2, C1, C2] for en",
+                                                "item ja.word.c: forms are not used for ja",
+                                                "item en.kana.a: en has no kana"));
+    }
+
+    @Test
+    void englishWord_formsAreItsIrregularOnesPlusTheRegularOnes() {
+        String words =
+                """
+                words:
+                  - key: en.word.go
+                    written: go
+                    status: draft
+                    source: ai
+                    reading: ɡoʊ
+                    meaningsVi: [đi]
+                    partOfSpeech: [verb]
+                    forms: [went, gone]
+                    level: a1
+                """;
+
+        var word = ContentBundle.load(List.of(file(SOURCES), file(words)), true).words().getFirst();
+
+        assertThat(ContentBundle.wordForms(word))
+                .containsExactly("went", "gone", "goes", "goed", "going");
+    }
+
+    @Test
     void characterReadings_keepTheirKindAndOrder() {
         String yaml =
                 """

@@ -2,7 +2,10 @@ import { Flex } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { ChoiceQuestion } from './ChoiceQuestion'
 import { DictationExercise, PlayPrompt } from './DictationExercise'
+import { useStudyLanguage } from '@/hooks/useLanguages'
+import { sameWords } from '@/lib/englishText'
 import { soundsTheSame } from '@/lib/japaneseText'
+import { MeaningPrompt } from './KanaPrompt'
 import { PassageReader } from './PassageReader'
 import { SentenceBuilder } from './SentenceBuilder'
 import { ShadowingExercise } from './ShadowingExercise'
@@ -18,6 +21,7 @@ export function SkillExerciseView({
   exercise: Exercise
   onDone: (score: number | null) => void
 }) {
+  const study = useStudyLanguage()
   const scored = (correct: boolean) => onDone(correct ? 100 : 0)
   switch (exercise.kind) {
     case 'dictation':
@@ -108,11 +112,27 @@ export function SkillExerciseView({
         />
       )
     case 'typeReading':
+      // D74: in a language with spaces, write the short sentence from its meaning.
+      if (study.separatesWords) {
+        return (
+          <TypingAnswer
+            spelling
+            prompt={<MeaningPrompt meaning={exercise.sentence.translationVi} />}
+            instruction="Write it in the language you study"
+            answer={exercise.sentence.text}
+            matches={sameWords}
+            onAnswer={scored}
+          />
+        )
+      }
       return (
         <TypingAnswer
           prompt={
             <Flex vertical gap={4} align="center">
-              <span lang="ja" className="text-3xl font-bold text-slate-800 dark:text-slate-100">
+              <span
+                lang={study.code || undefined}
+                className="text-3xl font-bold text-slate-800 dark:text-slate-100"
+              >
                 {exercise.sentence.text}
               </span>
               <span lang="vi" className="text-sm text-slate-600 dark:text-slate-300">

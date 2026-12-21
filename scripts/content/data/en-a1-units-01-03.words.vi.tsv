@@ -1,0 +1,107 @@
+# key	meanings in Vietnamese (a|b)	English meanings kept	note for the learner
+en.word.hello	xin chào	hello	Câu chào dùng được với mọi người, mọi lúc trong ngày.
+en.word.hi	chào (thân mật)	hi	Dùng với bạn bè, người quen; với người lớn tuổi hay khi trang trọng nên nói hello.
+en.word.goodbye	tạm biệt	goodbye
+en.word.bye	tạm biệt (thân mật)	bye	Dạng ngắn, thân mật của goodbye.
+en.word.good-morning	chào buổi sáng	good morning	Dùng từ sáng sớm đến khoảng 12 giờ trưa.
+en.word.good-afternoon	chào buổi chiều	good afternoon	Dùng từ khoảng 12 giờ trưa đến chiều tối.
+en.word.good-evening	chào buổi tối	good evening	Là lời chào khi gặp nhau buổi tối, không dùng để chúc ngủ ngon.
+en.word.good-night	chúc ngủ ngon|chào (khi chia tay buổi tối)	good night	Chỉ dùng khi chia tay hoặc đi ngủ, không dùng để chào khi gặp.
+en.word.thank-you	cảm ơn	thank you	Thân mật hơn có thể nói thanks.
+en.word.sorry	xin lỗi|lấy làm tiếc	sorry	Thường nói I'm sorry. Để gọi ai hoặc xin đi qua, người ta nói excuse me.
+en.word.yes	vâng|có|đúng	yes
+en.word.no	không	no
+en.word.name	tên	name
+en.word.my	của tôi	my	Đứng trước danh từ: my name (tên tôi). Tiếng Anh đặt "của ai" trước danh từ, ngược với tiếng Việt.
+en.word.your	của bạn	your	Đứng trước danh từ: your name (tên bạn). Dùng cho cả một người và nhiều người.
+en.word.i	tôi|mình	I	Luôn viết hoa, kể cả ở giữa câu.
+en.word.you	bạn|các bạn	you	Dùng cho mọi người nghe, không phân biệt tuổi tác hay số ít, số nhiều.
+en.word.be	là|thì|ở	be	Chia theo chủ ngữ: I am, you are, he/she/it is. Nói nhanh: I'm, you're, he's, she's.
+en.word.nice	tốt|dễ chịu|đẹp	nice	Nice to meet you: rất vui được gặp bạn.
+en.word.meet	gặp|làm quen	meet	Quá khứ là met.
+en.word.and	và	and
+en.word.what	gì|cái gì	what	What's = what is. What's your name? Tên bạn là gì?
+en.word.too	cũng	too	Đứng cuối câu: Nice to meet you too (mình cũng rất vui được gặp bạn).
+en.word.where	ở đâu	where
+en.word.from	từ|đến từ	from	I'm from Vietnam: tôi đến từ Việt Nam.
+en.word.city	thành phố	city	Số nhiều là cities.
+en.word.vietnam	Việt Nam	Vietnam	Tên nước luôn viết hoa, không có mạo từ: from Vietnam.
+en.word.vietnamese	(thuộc) Việt Nam|người Việt Nam|tiếng Việt	Vietnamese	Tính từ chỉ quốc tịch và ngôn ngữ luôn viết hoa: I'm Vietnamese (tôi là người Việt Nam).
+en.word.england	nước Anh	England	England là một phần của Vương quốc Anh (the UK).
+en.word.english	(thuộc) Anh|tiếng Anh	English	Luôn viết hoa. I speak English: tôi nói tiếng Anh.
+en.word.japan	Nhật Bản	Japan
+en.word.japanese	(thuộc) Nhật Bản|người Nhật|tiếng Nhật	Japanese	Luôn viết hoa.
+en.word.student	học sinh|sinh viên	student	Dùng cho cả học sinh phổ thông và sinh viên đại học.
+en.word.teacher	giáo viên|thầy giáo|cô giáo	teacher	Không dùng teacher để gọi thầy cô; người bản xứ gọi Mr/Ms + họ (Ms. Smith).
+en.word.doctor	bác sĩ	doctor
+en.word.nurse	y tá	nurse
+en.word.engineer	kỹ sư	engineer	Bắt đầu bằng âm nguyên âm nên nói an engineer.
+en.word.job	công việc|nghề	job	What's your job? Bạn làm nghề gì?
+en.word.he	anh ấy|ông ấy|cậu ấy	he	Chỉ một người nam (hoặc con vật đực đã biết).
+en.word.she	cô ấy|chị ấy|bà ấy	she	Chỉ một người nữ.
+en.word.a	một	a, an (indefinite article)	Đứng trước danh từ số ít đếm được bắt đầu bằng phụ âm: a student, a doctor. Trong câu thường đọc nhẹ là /ə/.
+en.word.not	không	not	Đứng sau be: I am not, she is not. Nói nhanh: I'm not, she isn't, it isn't.
+en.word.an	một	an (indefinite article)	Dùng thay a trước âm nguyên âm: an engineer, an apple. Trong câu thường đọc nhẹ là /ən/.
+en.word.family	gia đình	family
+en.word.mother	mẹ	mother	Trong nhà hay gọi mom (Mỹ) hoặc mum (Anh).
+en.word.father	bố|cha	father	Trong nhà hay gọi dad.
+en.word.parent	bố hoặc mẹ	parent	Số nhiều parents: bố mẹ.
+en.word.brother	anh trai|em trai	brother	Tiếng Anh không phân biệt anh hay em; cần thì nói older brother, younger brother.
+en.word.sister	chị gái|em gái	sister	Cần thì nói older sister, younger sister.
+en.word.son	con trai	son
+en.word.daughter	con gái	daughter	Chữ gh không đọc.
+en.word.grandmother	bà	grandmother	Thân mật: grandma.
+en.word.grandfather	ông	grandfather	Thân mật: grandpa.
+en.word.this	đây|cái này|người này	this	This is my mother: đây là mẹ tôi.
+en.word.his	của anh ấy|của ông ấy	his
+en.word.her	của cô ấy|của chị ấy	her	Cũng là tân ngữ của she (I know her), học ở bài sau.
+en.word.our	của chúng tôi|của chúng ta	our
+en.word.their	của họ	their
+en.word.friend	bạn|bạn bè	friend
+en.word.we	chúng tôi|chúng ta	we	Đi với are: we are. We are students: danh từ số nhiều thêm -s (học kỹ ở unit 3).
+en.word.they	họ|chúng nó	they	Dùng cho người, con vật và đồ vật số nhiều; đi với are.
+en.word.young	trẻ	young
+en.word.old	già|cũ	old	Dùng cho người (già) và đồ vật (cũ).
+en.word.tall	cao	tall	Dùng cho người và vật dựng đứng; tòa nhà cao cũng là tall.
+en.word.short	thấp|ngắn	short	Trái nghĩa của tall (người) và long (vật).
+en.word.happy	vui|hạnh phúc	happy
+en.word.beautiful	đẹp	beautiful	Thường khen phụ nữ, cảnh vật; khen nam giới thì dùng handsome.
+en.word.very	rất	very	Đứng trước tính từ: very tall (rất cao).
+en.word.have	có	have	He, she, it đi với has: she has a cat.
+en.word.husband	chồng	husband
+en.word.wife	vợ	wife	Số nhiều là wives.
+en.word.child	đứa trẻ|con (của ai)	child	Số nhiều bất quy tắc: children.
+en.word.cat	con mèo	cat
+en.word.dog	con chó	dog
+en.word.book	quyển sách	book
+en.word.pen	cái bút|bút bi|bút mực	pen
+en.word.pencil	bút chì	pencil
+en.word.bag	cái túi|cặp sách	bag
+en.word.desk	bàn học|bàn làm việc	desk	Desk là bàn để học, làm việc; bàn ăn là table.
+en.word.chair	cái ghế	chair
+en.word.table	cái bàn	table
+en.word.it	nó	it	Chỉ đồ vật, con vật. It's = it is.
+en.word.that	kia|cái kia|đó	that	Chỉ vật ở xa người nói; vật ở gần dùng this.
+en.word.door	cửa ra vào	door
+en.word.window	cửa sổ	window
+en.word.phone	điện thoại	phone
+en.word.computer	máy tính	computer
+en.word.key	chìa khóa	key
+en.word.the	(không dịch) cái, con… đã biết	the (definite article)	Dùng khi người nghe đã biết đang nói tới vật nào: the door (cái cửa đó). Đọc /ði/ trước nguyên âm: the apple.
+en.word.these	những cái này	these	Số nhiều của this; đi với are.
+en.word.those	những cái kia	those	Số nhiều của that; đi với are.
+en.word.cup	cái cốc|cái tách	cup
+en.word.box	cái hộp	box	Số nhiều là boxes.
+en.word.watch	đồng hồ đeo tay	watch	Số nhiều là watches. Watch còn là động từ "xem", học ở bài sau.
+en.word.umbrella	cái ô|cái dù	umbrella	Bắt đầu bằng âm nguyên âm nên nói an umbrella.
+en.word.egg	quả trứng	egg	An egg.
+en.word.apple	quả táo	apple	An apple.
+en.word.color	màu|màu sắc	color	Người Anh viết colour.
+en.word.red	đỏ|màu đỏ	red
+en.word.blue	xanh dương|màu xanh dương	blue	Tiếng Việt "xanh" có thể là blue hoặc green.
+en.word.green	xanh lá|màu xanh lá	green
+en.word.black	đen|màu đen	black
+en.word.white	trắng|màu trắng	white
+en.word.big	to|lớn	big
+en.word.small	nhỏ|bé	small
+en.word.new	mới	new

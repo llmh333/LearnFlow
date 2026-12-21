@@ -12,12 +12,13 @@ public interface SrsCardRepository extends JpaRepository<SrsCard, Long> {
 
     Optional<SrsCard> findByIdAndUserId(Long id, Long userId);
 
-    List<SrsCard> findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
-            Long userId, Instant now, Pageable page);
+    List<SrsCard> findByUserIdAndLanguageCodeAndDueAtLessThanEqualOrderByDueAtAsc(
+            Long userId, String languageCode, Instant now, Pageable page);
 
-    long countByUserIdAndDueAtLessThanEqual(Long userId, Instant now);
+    long countByUserIdAndLanguageCodeAndDueAtLessThanEqual(
+            Long userId, String languageCode, Instant now);
 
-    List<SrsCard> findByUserId(Long userId);
+    List<SrsCard> findByUserIdAndLanguageCode(Long userId, String languageCode);
 
     List<SrsCard> findByUserIdAndKanaIdIn(Long userId, Collection<Long> kanaIds);
 
@@ -27,12 +28,13 @@ public interface SrsCardRepository extends JpaRepository<SrsCard, Long> {
 
     List<SrsCard> findByUserIdAndGrammarPointIdIn(Long userId, Collection<Long> grammarPointIds);
 
-    List<SrsCard> findByUserIdAndWordIdIsNotNullOrderByCreatedAtDescIdDesc(
-            Long userId, Pageable page);
+    List<SrsCard> findByUserIdAndLanguageCodeAndWordIdIsNotNullOrderByCreatedAtDescIdDesc(
+            Long userId, String languageCode, Pageable page);
 
-    List<SrsCard> findByUserIdAndGrammarPointIdIsNotNullOrderByCreatedAtDescIdDesc(
-            Long userId, Pageable page);
+    List<SrsCard> findByUserIdAndLanguageCodeAndGrammarPointIdIsNotNullOrderByCreatedAtDescIdDesc(
+            Long userId, String languageCode, Pageable page);
 
     /** Cards created since the start of the user's local day: the "new items today" count. */
-    long countByUserIdAndCreatedAtGreaterThanEqual(Long userId, Instant since);
+    long countByUserIdAndLanguageCodeAndCreatedAtGreaterThanEqual(
+            Long userId, String languageCode, Instant since);
 }

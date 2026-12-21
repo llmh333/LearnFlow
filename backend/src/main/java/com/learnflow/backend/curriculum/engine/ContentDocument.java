@@ -84,6 +84,8 @@ public record ContentDocument(
             List<String> meaningsVi,
             List<String> meaningsEn,
             List<String> partOfSpeech,
+            /** Irregular inflected forms (en: went, gone); regular ones come from the rules. */
+            List<String> forms,
             String level,
             String note,
             List<String> examples,
