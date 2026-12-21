@@ -20,6 +20,7 @@ import { useProfile, useUpdateProfile } from '@/hooks/useAccount'
 import { useLanguages } from '@/hooks/useLanguages'
 import { COURSES, COURSES_BY_CODE, DAILY_TARGET_OPTIONS, GOAL_OPTIONS } from '@/lib/courses'
 import { cn } from '@/lib/cn'
+import { languageTraits } from '@/lib/languages'
 import { useUiStore } from '@/stores/uiStore'
 import type { LearningGoal } from '@/types/domain'
 
@@ -53,22 +54,39 @@ const START_OPTIONS: {
   },
 ]
 
+/**
+ * Languages without kana start at unit 1 of their first course. The English placement test (D77)
+ * is added with the A1 units it tests out of.
+ */
+const SPACED_START_OPTIONS: typeof START_OPTIONS = [
+  {
+    value: 'NEW',
+    code: 'A1',
+    name: 'Mới bắt đầu',
+    description: 'Học từ unit 1 của khoá A1: chào hỏi, giới thiệu bản thân, gia đình.',
+    pillColor: START_OPTIONS[0].pillColor,
+  },
+]
+
 export function OnboardingPage() {
   const navigate = useNavigate()
   const { data: profile } = useProfile()
   const updateProfileMutation = useUpdateProfile()
 
   const languages = useLanguages()
-  const setSelectedLanguageCode = useUiStore((state) => state.setSelectedLanguageCode)
   const setOnboarded = useUiStore((state) => state.setOnboarded)
 
   // Only languages the backend has enabled have a course (D3); the others are shown as coming soon.
   const enabledCodes = new Set((languages.data ?? []).map((language) => language.code))
-  const isAvailable = (code: string) => enabledCodes.size === 0 || enabledCodes.has(code)
+  const isAvailable = (code: string) => enabledCodes.has(code)
 
   // Step state
   const [step, setStep] = useState<OnboardingStep>(1)
-  const [selectedLanguage, setSelectedLanguage] = useState<string>('ja')
+  const [selectedLanguage, setSelectedLanguage] = useState<string>(
+    () => profile?.studyLanguage ?? '',
+  )
+  // The profile may load after the first render; default to its language once it has.
+  const language = selectedLanguage || profile?.studyLanguage || languages.data?.[0]?.code || ''
   const [start, setStart] = useState<Start>('NEW')
   const [selectedGoal, setSelectedGoal] = useState<LearningGoal>(
     () => profile?.goal || 'CONVERSATION',
@@ -77,9 +95,10 @@ export function OnboardingPage() {
     () => profile?.dailyMinutes || 10,
   )
 
-  const activeCourse = COURSES_BY_CODE[selectedLanguage] ?? COURSES[0]
+  const activeCourse = COURSES_BY_CODE[language] ?? COURSES[0]
 
-  const startOption = START_OPTIONS.find((option) => option.value === start) ?? START_OPTIONS[0]
+  const startOptions = languageTraits(language).usesKana ? START_OPTIONS : SPACED_START_OPTIONS
+  const startOption = startOptions.find((option) => option.value === start) ?? startOptions[0]
 
   function handleSelectLanguage(code: string) {
     if (isAvailable(code)) setSelectedLanguage(code)
@@ -98,13 +117,13 @@ export function OnboardingPage() {
   }
 
   function handleFinish() {
+    // The study language is saved on the server with the rest (D70, D77).
     updateProfileMutation.mutate(
-      { goal: selectedGoal, dailyMinutes: selectedDailyMinutes },
+      { goal: selectedGoal, dailyMinutes: selectedDailyMinutes, studyLanguage: language },
       {
         onSuccess: () => {
-          setSelectedLanguageCode(selectedLanguage)
           setOnboarded(true)
-          navigate(start === 'KNOWS_KANA' ? '/placement' : '/today', { replace: true })
+          navigate(startOption.value === 'KNOWS_KANA' ? '/placement' : '/today', { replace: true })
         },
       },
     )
@@ -195,7 +214,7 @@ export function OnboardingPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               {COURSES.map((course) => {
-                const isSelected = selectedLanguage === course.code
+                const isSelected = language === course.code
                 const available = isAvailable(course.code)
                 return (
                   <button
@@ -289,8 +308,8 @@ export function OnboardingPage() {
             </Flex>
 
             <div className="space-y-3 pt-2">
-              {START_OPTIONS.map((level) => {
-                const isSelected = start === level.value
+              {startOptions.map((level) => {
+                const isSelected = startOption.value === level.value
                 return (
                   <button
                     key={level.value}

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Flex, Segmented } from 'antd'
 import { SoundOutlined } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
+import { useStudyLanguage } from '@/hooks/useLanguages'
+import { sameWords } from '@/lib/englishText'
 import { soundsTheSame } from '@/lib/japaneseText'
 import { speak } from '@/lib/speech'
 import { TypingAnswer } from './TypingAnswer'
@@ -14,6 +16,7 @@ const RATES = [
 ]
 
 export function PlayPrompt({ text }: { text: string }) {
+  const study = useStudyLanguage()
   const [rate, setRate] = useState(1)
   return (
     <Flex vertical gap={12} align="center">
@@ -22,7 +25,7 @@ export function PlayPrompt({ text }: { text: string }) {
         variant="sky"
         className="h-20 w-20 rounded-full p-0 text-3xl"
         aria-label="Play the sentence"
-        onClick={() => speak(text, 'ja', { rate })}
+        onClick={() => speak(text, study.code, { rate })}
       >
         <SoundOutlined />
       </Button>
@@ -37,7 +40,10 @@ export function PlayPrompt({ text }: { text: string }) {
   )
 }
 
-/** Dictation (D48): hear a sentence, type it in romaji or kana. */
+/**
+ * Dictation (D48): hear a sentence, type it in romaji or kana; in a language with spaces, type its
+ * words (D74).
+ */
 export function DictationExercise({
   sentence,
   onDone,
@@ -45,7 +51,20 @@ export function DictationExercise({
   sentence: SentenceItem
   onDone: (correct: boolean) => void
 }) {
+  const study = useStudyLanguage()
   const reading = sentence.reading ?? sentence.text
+  if (study.separatesWords) {
+    return (
+      <TypingAnswer
+        spelling
+        prompt={<PlayPrompt text={sentence.text} />}
+        instruction="Type what you hear"
+        answer={sentence.text}
+        matches={sameWords}
+        onAnswer={(correct) => onDone(correct)}
+      />
+    )
+  }
   return (
     <TypingAnswer
       prompt={<PlayPrompt text={sentence.text} />}

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { IpaText } from './KanaPrompt'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Link } from 'react-router-dom'
 import { Flex, Tag } from 'antd'
 import { AskAiDrawer } from '@/components/grammar/AskAiDrawer'
@@ -10,16 +12,20 @@ import type { IntroItem } from '@/lib/lessonItems'
 import type { GrammarItem, SentenceItem } from '@/types/domain'
 
 function Sentence({ sentence }: { sentence: SentenceItem }) {
+  const study = useStudyLanguage()
   return (
     <Flex vertical gap={2} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800">
       <Flex align="center" gap={6}>
-        <span lang="ja" className="text-lg font-semibold text-slate-800 dark:text-slate-100">
+        <span
+          lang={study.code || undefined}
+          className="text-lg font-semibold text-slate-800 dark:text-slate-100"
+        >
           {sentence.text}
         </span>
-        <PronounceButton word={sentence.text} languageCode="ja" size={14} />
+        <PronounceButton word={sentence.text} languageCode={study.code} size={14} />
       </Flex>
       {sentence.reading && (
-        <span lang="ja" className="text-xs text-slate-500 dark:text-slate-400">
+        <span lang={study.code || undefined} className="text-xs text-slate-500 dark:text-slate-400">
           {sentence.reading}
         </span>
       )}
@@ -30,6 +36,7 @@ function Sentence({ sentence }: { sentence: SentenceItem }) {
 
 /** Introduces one lesson item before the practice: what it is, how it sounds, how it is written. */
 export function LessonIntroCard({ intro }: { intro: IntroItem }) {
+  const study = useStudyLanguage()
   switch (intro.kind) {
     case 'kana': {
       const k = intro.item
@@ -55,12 +62,28 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
       return (
         <Flex vertical gap={12} align="center" className="w-full">
           <Flex align="center" gap={12}>
-            <RubyText
-              text={w.written ?? w.reading}
-              reading={w.written ? w.reading : null}
-              className="text-5xl font-bold text-slate-800 dark:text-slate-100"
+            {study.usesKana ? (
+              <RubyText
+                text={w.written ?? w.reading}
+                reading={w.written ? w.reading : null}
+                className="text-5xl font-bold text-slate-800 dark:text-slate-100"
+              />
+            ) : (
+              <Flex vertical align="center">
+                <span
+                  lang={study.code}
+                  className="text-5xl font-bold text-slate-800 dark:text-slate-100"
+                >
+                  {w.written ?? w.reading}
+                </span>
+                <IpaText ipa={w.reading} className="text-lg" />
+              </Flex>
+            )}
+            <PronounceButton
+              word={study.usesKana ? w.reading : (w.written ?? w.reading)}
+              languageCode={study.code}
+              size={20}
             />
-            <PronounceButton word={w.reading} languageCode="ja" size={20} />
           </Flex>
           <p className="text-center text-xl font-bold text-slate-700 dark:text-slate-200">
             {w.meaningsVi.join(', ')}
@@ -118,11 +141,12 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
 
 /** A grammar point in a lesson, with a way to the grammar book (D64) and to ask AI (D66). */
 function GrammarIntro({ grammar: g }: { grammar: GrammarItem }) {
+  const study = useStudyLanguage()
   const [askOpen, setAskOpen] = useState(false)
   return (
     <Flex vertical gap={12} className="w-full">
       <span
-        lang="ja"
+        lang={study.code || undefined}
         className="text-center text-3xl font-extrabold text-sky-700 dark:text-sky-300"
       >
         {g.pattern}

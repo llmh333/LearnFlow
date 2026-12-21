@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Alert, Flex, Progress, Spin } from 'antd'
 import {
   AimOutlined,
@@ -47,6 +48,7 @@ function stepDetail(step: TodayStep): string {
 }
 
 function StepRow({ step }: { step: TodayStep }) {
+  const study = useStudyLanguage()
   const Icon = STEP_ICONS[step.kind]
   return (
     <Flex
@@ -61,7 +63,10 @@ function StepRow({ step }: { step: TodayStep }) {
     >
       {step.done ? <CheckCircleFilled className="text-lg" /> : <Icon className="text-lg" />}
       <Flex vertical className="min-w-0 flex-1">
-        <span lang={step.kind === 'LESSON' ? 'ja' : undefined} className="truncate font-bold">
+        <span
+          lang={step.kind === 'LESSON' ? study.code || undefined : undefined}
+          className="truncate font-bold"
+        >
           {stepTitle(step)}
         </span>
         <span className="text-xs text-slate-500 dark:text-slate-400">{stepDetail(step)}</span>

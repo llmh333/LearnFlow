@@ -17,6 +17,7 @@ import { TypingAnswer } from '@/components/learning/TypingAnswer'
 import { PracticeResults } from '@/components/practice/PracticeResults'
 import { useDueMistakes } from '@/hooks/useMistakes'
 import { useFinishPractice } from '@/hooks/usePractice'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { useDueCards, useSubmitReview } from '@/hooks/useReviews'
 import { mistakeParts, sentenceBuild } from '@/lib/skillExercises'
 import type { Mistake, ReviewAnswer, ReviewCard, Skill } from '@/types/domain'
@@ -30,13 +31,17 @@ function GrammarBuild({
   onAnswer: (answer: ReviewAnswer) => void
 }) {
   const sentence = card.sentence!
+  const study = useStudyLanguage()
   const [startedAt] = useState(() => Date.now())
   const built = useMemo(() => sentenceBuild(sentence), [sentence])
   // A sentence too short to cut is asked as a pick of its own text, always right: rare by design.
   const pieces = built ?? { pieces: [sentence.text], answer: [sentence.text] }
   return (
     <Flex vertical gap={8} align="center" className="w-full">
-      <span lang="ja" className="text-sm font-bold text-sky-700 dark:text-sky-300">
+      <span
+        lang={study.code || undefined}
+        className="text-sm font-bold text-sky-700 dark:text-sky-300"
+      >
         {card.grammar!.pattern}
       </span>
       <SentenceBuilder
@@ -55,6 +60,11 @@ function GrammarBuild({
   )
 }
 
+/** What to speak for a word: its kana reading, or its spelling when the reading is IPA. */
+function spoken(word: { written: string | null; reading: string }, usesKana = true): string {
+  return usesKana ? word.reading : (word.written ?? word.reading)
+}
+
 /** Asks one due card in the way its question type says (D25). */
 function CardQuestion({
   card,
@@ -63,6 +73,8 @@ function CardQuestion({
   card: ReviewCard
   onAnswer: (answer: ReviewAnswer) => void
 }) {
+  const study = useStudyLanguage()
+  const lang = study.code || undefined
   const choice = (prompt: ReactNode, instruction: string, largeOptions = false) => (
     <ChoiceQuestion
       prompt={prompt}
@@ -80,7 +92,11 @@ function CardQuestion({
     case 'KANA_TO_ROMAJI':
       return choice(<KanaPrompt character={kana!.character} />, 'Pick the romaji')
     case 'AUDIO_TO_KANA':
-      return choice(<ListenPrompt text={kana!.character} />, 'Pick the kana you hear', true)
+      return choice(
+        <ListenPrompt text={kana!.character} languageCode="ja" />,
+        'Pick the kana you hear',
+        true,
+      )
     case 'WRITE_KANA':
       return (
         <StrokePractice
@@ -97,7 +113,11 @@ function CardQuestion({
         'Pick the meaning',
       )
     case 'AUDIO_TO_MEANING':
-      return choice(<ListenPrompt text={word!.reading} />, 'Pick the meaning of what you hear')
+      // Spoken from the spelling where the reading is a transcription (IPA, D71), not kana.
+      return choice(
+        <ListenPrompt text={spoken(word!, study.usesKana)} />,
+        'Pick the meaning of what you hear',
+      )
     case 'WORD_TO_READING':
       return choice(<WordPrompt text={word!.written ?? word!.reading} />, 'Pick the reading', true)
     case 'MEANING_TO_KANA':
@@ -105,6 +125,27 @@ function CardQuestion({
         <TypingAnswer
           prompt={<MeaningPrompt meaning={word!.meaningsVi.join(', ')} />}
           instruction="Type the word in kana or romaji"
+          answer={card.answer}
+          onAnswer={(correct, responseMs) =>
+            onAnswer({ questionType: card.questionType, correct, responseMs })
+          }
+        />
+      )
+    case 'MEANING_TO_SPELLING':
+    case 'AUDIO_TO_SPELLING':
+      return (
+        <TypingAnswer
+          spelling
+          prompt={
+            card.questionType === 'AUDIO_TO_SPELLING' ? (
+              <ListenPrompt text={card.answer} />
+            ) : (
+              <MeaningPrompt meaning={word!.meaningsVi.join(', ')} />
+            )
+          }
+          instruction={
+            card.questionType === 'AUDIO_TO_SPELLING' ? 'Type the word you hear' : 'Type the word'
+          }
           answer={card.answer}
           onAnswer={(correct, responseMs) =>
             onAnswer({ questionType: card.questionType, correct, responseMs })
@@ -122,11 +163,11 @@ function CardQuestion({
     case 'GRAMMAR_CLOZE':
       return choice(
         <Flex vertical gap={8} align="center">
-          <span lang="ja" className="text-sm font-bold text-sky-700 dark:text-sky-300">
+          <span lang={lang} className="text-sm font-bold text-sky-700 dark:text-sky-300">
             {card.grammar!.pattern}
           </span>
           <span
-            lang="ja"
+            lang={lang}
             className="text-center text-2xl font-bold text-slate-800 dark:text-slate-100"
           >
             {card.cloze!.before}

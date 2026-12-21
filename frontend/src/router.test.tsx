@@ -8,6 +8,10 @@ vi.mock('@/components/common/ProtectedRoute', () => ({
   ProtectedRoute: ({ children }: { children: ReactNode }) => children,
 }))
 vi.mock('@/components/common/AppLayout', () => ({ AppLayout: () => <Outlet /> }))
+vi.mock('@/hooks/useLanguages', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/useLanguages')>()),
+  StudyLanguageProvider: ({ children }: { children: ReactNode }) => children,
+}))
 vi.mock('@/pages/CoursesPage', () => ({ CoursesPage: () => <p>courses page</p> }))
 vi.mock('@/pages/TodayPage', () => ({ TodayPage: () => <p>today page</p> }))
 vi.mock('@/pages/PracticeHubPage', () => ({ PracticeHubPage: () => <p>practice page</p> }))

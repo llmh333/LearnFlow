@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom'
 import { AppLayout } from '@/components/common/AppLayout'
+import { StudyLanguageProvider } from '@/hooks/useLanguages'
 import { ParamRedirect } from '@/components/common/ParamRedirect'
 import { ProtectedRoute } from '@/components/common/ProtectedRoute'
 import { RouteErrorPage } from '@/components/common/RouteErrorPage'
@@ -48,7 +49,9 @@ export const routes: RouteObject[] = [
     errorElement: <RouteErrorPage />,
     element: (
       <ProtectedRoute>
-        <AppLayout />
+        <StudyLanguageProvider>
+          <AppLayout />
+        </StudyLanguageProvider>
       </ProtectedRoute>
     ),
     children: [

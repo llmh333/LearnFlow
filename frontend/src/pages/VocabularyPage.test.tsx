@@ -2,8 +2,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { useUiStore } from '@/stores/uiStore'
 import { VocabularyPage } from './VocabularyPage'
+import { StudyLanguageProvider } from '@/hooks/useLanguages'
 
 const MOCK_LEVELS = [
   { level: 'N5', name: 'JLPT N5', wordCount: 718 },
@@ -68,7 +68,14 @@ vi.mock('@/components/review/WordStrokeOrder', () => ({
 }))
 
 vi.mock('@/api/languages', () => ({
-  fetchLanguages: vi.fn(() => Promise.resolve([{ id: 1, code: 'ja', name: 'Tiếng Nhật' }])),
+  fetchLanguages: vi.fn(() =>
+    Promise.resolve([{ id: 1, code: 'ja', name: 'Tiếng Nhật', speechLocale: 'ja-JP' }]),
+  ),
+}))
+
+let studyLanguage = 'ja'
+vi.mock('@/api/account', () => ({
+  fetchProfile: vi.fn(() => Promise.resolve({ studyLanguage })),
 }))
 
 vi.mock('@/api/dictionary', () => ({
@@ -88,7 +95,14 @@ function renderVocabularyPage() {
     <QueryClientProvider client={queryClient}>
       <MemoryRouter initialEntries={['/vocabulary']}>
         <Routes>
-          <Route path="/vocabulary" element={<VocabularyPage />} />
+          <Route
+            path="/vocabulary"
+            element={
+              <StudyLanguageProvider>
+                <VocabularyPage />
+              </StudyLanguageProvider>
+            }
+          />
           <Route path="/ai-tutor" element={<div>AI Tutor Playground</div>} />
         </Routes>
       </MemoryRouter>
@@ -99,7 +113,7 @@ function renderVocabularyPage() {
 describe('VocabularyPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    useUiStore.getState().setSelectedLanguageCode('ja')
+    studyLanguage = 'ja'
   })
 
   it('renders vocabulary studio header, level tabs from API and word cards', async () => {
@@ -180,17 +194,13 @@ describe('VocabularyPage', () => {
 
   it('shows empty state and does not call dictionary API when language is unsupported', async () => {
     const { fetchWords, fetchLevelCounts } = await import('@/api/dictionary')
-    useUiStore.getState().setSelectedLanguageCode('en')
+    // A study language that was turned off again after the learner picked it.
+    studyLanguage = 'en'
 
     renderVocabularyPage()
 
     expect(await screen.findByText('Từ điển cho ngôn ngữ này sắp có')).toBeInTheDocument()
     expect(fetchWords).not.toHaveBeenCalled()
     expect(fetchLevelCounts).not.toHaveBeenCalled()
-
-    // Can switch to Japanese
-    const switchBtn = screen.getByRole('button', { name: /Chuyển sang Tiếng Nhật/i })
-    fireEvent.click(switchBtn)
-    expect(useUiStore.getState().selectedLanguageCode).toBe('ja')
   })
 })

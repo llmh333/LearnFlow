@@ -24,6 +24,8 @@ export interface Language {
   id: number
   code: string
   name: string
+  /** BCP 47 locale for speech synthesis and recognition (D74), e.g. ja-JP. */
+  speechLocale: string
 }
 export type LearningGoal = 'JLPT' | 'CONVERSATION' | 'TRAVEL'
 
@@ -34,6 +36,8 @@ export interface Profile {
   dailyMinutes: number
   dailyNewItems: number
   onboardedAt: string | null
+  /** Code of the language every learning page is scoped to (D70). */
+  studyLanguage: string
 }
 
 export type ProfileUpdate = Partial<Omit<Profile, 'onboardedAt'>>
@@ -293,6 +297,8 @@ export type QuestionType =
   | 'KANJI_TO_READING'
   | 'GRAMMAR_CLOZE'
   | 'GRAMMAR_BUILD'
+  | 'MEANING_TO_SPELLING'
+  | 'AUDIO_TO_SPELLING'
 export type Rating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
 
 /**

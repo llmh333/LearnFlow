@@ -68,8 +68,6 @@ function getInitialOnboarded(): boolean {
 }
 
 interface UiState {
-  selectedLanguageCode: string
-  setSelectedLanguageCode: (code: string) => void
   userLevels: Record<string, string>
   setUserLevel: (langCode: string, level: string) => void
   isOnboarded: boolean
@@ -84,10 +82,8 @@ if (typeof document !== 'undefined') {
   applyTheme(initialTheme)
 }
 
-/** UI-only state (not server state): selected language, course levels, onboarding flag, and theme. */
+/** UI-only state (not server state): course levels, onboarding flag and theme. The study language is on the server profile (D70). */
 export const useUiStore = create<UiState>((set) => ({
-  selectedLanguageCode: 'en',
-  setSelectedLanguageCode: (code) => set({ selectedLanguageCode: code }),
   userLevels: getInitialLevels(),
   setUserLevel: (langCode, level) =>
     set((state) => {

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Alert, Flex, Spin, message } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
@@ -20,6 +21,7 @@ function BackLink({ courseKey }: { courseKey?: string }) {
 
 /** Plays one lesson of any course full screen and saves the result (D28). */
 export function LessonPage() {
+  const study = useStudyLanguage()
   const { lessonKey = '' } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
@@ -62,7 +64,10 @@ export function LessonPage() {
   return (
     <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
       <BackLink courseKey={lesson.data.courseKey} />
-      <h1 lang="ja" className="text-xl font-extrabold text-slate-800 dark:text-slate-100">
+      <h1
+        lang={study.code || undefined}
+        className="text-xl font-extrabold text-slate-800 dark:text-slate-100"
+      >
         {lesson.data.title}
       </h1>
       {limitError && (

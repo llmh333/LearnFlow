@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Flex, Alert } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
@@ -46,6 +47,7 @@ export function PracticeResults({
   /** More actions, shown before the way back. */
   children?: ReactNode
 }) {
+  const study = useStudyLanguage()
   const scored = results.filter((r) => r.score !== null)
   const average =
     scored.length === 0
@@ -75,7 +77,7 @@ export function PracticeResults({
             gap={12}
             className="rounded-xl border-2 border-slate-200 px-4 py-3 dark:border-slate-700"
           >
-            <span lang="ja" className="min-w-0 truncate text-lg font-bold">
+            <span lang={study.code || undefined} className="min-w-0 truncate text-lg font-bold">
               {r.text}
             </span>
             <span
