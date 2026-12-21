@@ -39,6 +39,27 @@ public final class JapaneseRules implements LanguageRules {
         return FuriganaParser.check(furigana, text, reading);
     }
 
+    @Override
+    public boolean usesKana() {
+        return true;
+    }
+
+    @Override
+    public boolean separatesWords() {
+        return false;
+    }
+
+    /** Recall is typed in kana; a word with kanji is also asked for its reading (D24). */
+    @Override
+    public WordQuestions wordQuestions() {
+        return WordQuestions.READING;
+    }
+
+    @Override
+    public List<String> inflections(String written, List<String> partOfSpeech) {
+        return List.of();
+    }
+
     static boolean isHiragana(int cp) {
         return cp >= 0x3041 && cp <= 0x309F;
     }

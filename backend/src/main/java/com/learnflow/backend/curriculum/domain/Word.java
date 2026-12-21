@@ -55,6 +55,11 @@ public class Word {
     @Column(name = "part_of_speech", nullable = false, columnDefinition = "text[]")
     private List<String> partOfSpeech = new ArrayList<>();
 
+    /** Inflected spellings, lower case (D71): irregular ones from content, regular ones derived. */
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(nullable = false, columnDefinition = "text[]")
+    private List<String> forms = new ArrayList<>();
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "language_id")
     private Language language;

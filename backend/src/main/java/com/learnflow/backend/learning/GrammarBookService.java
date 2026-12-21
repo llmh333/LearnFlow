@@ -1,5 +1,6 @@
 package com.learnflow.backend.learning;
 
+import com.learnflow.backend.account.AccountService;
 import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
@@ -37,12 +38,15 @@ public class GrammarBookService {
     private final CurriculumService curriculumService;
     private final SrsService srsService;
     private final MistakeService mistakeService;
+    private final AccountService accountService;
 
     public GrammarBookService(
             LearningService learningService,
             CurriculumService curriculumService,
             SrsService srsService,
-            MistakeService mistakeService) {
+            MistakeService mistakeService,
+            AccountService accountService) {
+        this.accountService = accountService;
         this.learningService = learningService;
         this.curriculumService = curriculumService;
         this.srsService = srsService;
@@ -95,7 +99,8 @@ public class GrammarBookService {
     // for N5–N4, cache lesson content when the course tree grows.
     private Map<Long, Taught> taught(Long userId) {
         Map<Long, Taught> taught = new LinkedHashMap<>();
-        for (CourseResponse tree : curriculumService.listCourses()) {
+        String language = accountService.studyLanguage(userId);
+        for (CourseResponse tree : curriculumService.listCourses(language)) {
             CourseProgressResponse course = learningService.getCourseProgress(userId, tree.key());
             for (UnitProgressResponse unit : course.units()) {
                 for (LessonProgressResponse lesson : unit.lessons()) {

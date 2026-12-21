@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -23,6 +24,13 @@ public final class GrammarCloze {
     /** A placeholder of the pattern notation: N, N1, V, A, Adj… */
     private static final Pattern PLACEHOLDER = Pattern.compile("[A-Za-z]+[0-9]*");
 
+    /**
+     * A placeholder in a pattern of a language written in latin letters (D75): capitalised (S, N,
+     * V-ing, Adj), except the pronoun I; lower-case words are the fixed parts.
+     */
+    private static final Pattern SPACED_PLACEHOLDER =
+            Pattern.compile("(?!I$)[A-Z][A-Za-z-]*[0-9]*");
+
     private GrammarCloze() {}
 
     /** The sentence split around the hidden part, and the options (answer included, shuffled). */
@@ -34,13 +42,24 @@ public final class GrammarCloze {
      * sentence before".
      */
     public static List<List<String>> fixedParts(String pattern) {
+        return fixedParts(pattern, false);
+    }
+
+    /**
+     * As {@link #fixedParts(String)}; with {@code wholeWords} only capitalised words are
+     * placeholders, and parts without a letter ({@code +}) are skipped.
+     */
+    public static List<List<String>> fixedParts(String pattern, boolean wholeWords) {
+        Pattern placeholder = wholeWords ? SPACED_PLACEHOLDER : PLACEHOLDER;
         List<List<String>> groups = new ArrayList<>();
         for (String variant : pattern.split("・")) {
             for (String token : variant.replace("～", " ").trim().split("\\s+")) {
                 List<String> group = new ArrayList<>();
                 for (String alternative : token.split("／")) {
                     String part = alternative.strip();
-                    if (!part.isEmpty() && !PLACEHOLDER.matcher(part).matches()) {
+                    if (!part.isEmpty()
+                            && !placeholder.matcher(part).matches()
+                            && part.codePoints().anyMatch(Character::isLetter)) {
                         group.add(part);
                     }
                 }
@@ -67,7 +86,24 @@ public final class GrammarCloze {
             Map<String, Set<String>> exclusions,
             long variant,
             Random random) {
-        List<List<String>> groups = fixedParts(pattern);
+        return of(pattern, text, classes, exclusions, false, variant, random);
+    }
+
+    /**
+     * As {@link #of(String, String, List, Map, long, Random)}; with {@code wholeWords} (languages
+     * with spaces, D75) a part only counts where it stands as whole words, in any letter case
+     * ({@code a} is not found in {@code cat}, {@code the} is found in {@code The}), and the options
+     * take the hidden word's capital when it starts with one.
+     */
+    public static Cloze of(
+            String pattern,
+            String text,
+            List<List<String>> classes,
+            Map<String, Set<String>> exclusions,
+            boolean wholeWords,
+            long variant,
+            Random random) {
+        List<List<String>> groups = fixedParts(pattern, wholeWords);
         List<String> all = groups.stream().flatMap(List::stream).toList();
         List<String> candidates = new ArrayList<>();
         for (String part : all) {
@@ -76,9 +112,11 @@ public final class GrammarCloze {
                     all.stream()
                             .anyMatch(o ->
                                     o.length() > part.length()
-                                            && o.contains(part)
-                                            && text.contains(o));
-            if (occurrences(text, part) == 1 && !insideLonger && !candidates.contains(part)) {
+                                            && overlaps(o, part, wholeWords)
+                                            && occurrences(text, o, wholeWords) > 0);
+            if (occurrences(text, part, wholeWords) == 1
+                    && !insideLonger
+                    && !candidates.contains(part)) {
                 candidates.add(part);
             }
         }
@@ -112,9 +150,7 @@ public final class GrammarCloze {
                     break;
                 }
                 // An option inside the answer or around it (です / ですか) could read as right too.
-                if (!excluded.contains(option)
-                        && !option.contains(answer)
-                        && !answer.contains(option)) {
+                if (!excluded.contains(option) && !overlaps(option, answer, wholeWords)) {
                     options.add(option);
                 }
             }
@@ -128,9 +164,43 @@ public final class GrammarCloze {
             choices.set(0, answer);
             Collections.shuffle(choices, random);
         }
-        int at = text.indexOf(answer);
+        int at = indexOf(text, answer, 0, wholeWords);
+        String shown = text.substring(at, at + answer.length());
+        if (wholeWords && !shown.equals(answer) && Character.isUpperCase(shown.charAt(0))) {
+            choices = choices.stream().map(GrammarCloze::capitalized).toList();
+        }
         return new Cloze(
-                text.substring(0, at), answer, text.substring(at + answer.length()), choices);
+                text.substring(0, at), shown, text.substring(at + answer.length()), choices);
+    }
+
+    /** Whether one part holds the other: as substrings, or as whole words in word mode. */
+    private static boolean overlaps(String a, String b, boolean wholeWords) {
+        if (!wholeWords) {
+            return a.contains(b) || b.contains(a);
+        }
+        return indexOf(a, b, 0, true) >= 0 || indexOf(b, a, 0, true) >= 0;
+    }
+
+    private static String capitalized(String s) {
+        return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
+    }
+
+    /** The next place {@code part} occurs from {@code from}, or -1. */
+    private static int indexOf(String text, String part, int from, boolean wholeWords) {
+        if (!wholeWords) {
+            return text.indexOf(part, from);
+        }
+        String lower = text.toLowerCase(Locale.ROOT);
+        String p = part.toLowerCase(Locale.ROOT);
+        for (int i = lower.indexOf(p, from); i >= 0; i = lower.indexOf(p, i + 1)) {
+            boolean startsWord = i == 0 || !Character.isLetter(text.charAt(i - 1));
+            int end = i + p.length();
+            boolean endsWord = end == text.length() || !Character.isLetter(text.charAt(end));
+            if (startsWord && endsWord) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     private static List<String> shuffled(List<String> list, Random random) {
@@ -139,9 +209,11 @@ public final class GrammarCloze {
         return copy;
     }
 
-    private static int occurrences(String text, String part) {
+    private static int occurrences(String text, String part, boolean wholeWords) {
         int count = 0;
-        for (int i = text.indexOf(part); i >= 0; i = text.indexOf(part, i + 1)) {
+        for (int i = indexOf(text, part, 0, wholeWords);
+                i >= 0;
+                i = indexOf(text, part, i + 1, wholeWords)) {
             count++;
         }
         return count;

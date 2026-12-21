@@ -5,6 +5,7 @@ import com.learnflow.backend.account.dto.request.UpdateProfileRequest;
 import com.learnflow.backend.account.dto.response.ProfileResponse;
 import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.NotFoundException;
+import com.learnflow.backend.language.LanguageService;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -22,11 +23,17 @@ public class AccountService {
     private static final short DEFAULT_DAILY_MINUTES = 10;
     private static final short DEFAULT_DAILY_NEW_ITEMS = 10;
 
+    /** Everyone starts with the language the app first taught; onboarding may change it (D77). */
+    private static final String DEFAULT_STUDY_LANGUAGE = "ja";
+
     private final UserProfileRepository profileRepository;
+    private final LanguageService languageService;
     private final Clock clock;
 
-    public AccountService(UserProfileRepository profileRepository, Clock clock) {
+    public AccountService(
+            UserProfileRepository profileRepository, LanguageService languageService, Clock clock) {
         this.profileRepository = profileRepository;
+        this.languageService = languageService;
         this.clock = clock;
     }
 
@@ -38,6 +45,7 @@ public class AccountService {
                         validTimezone(timezone),
                         DEFAULT_DAILY_MINUTES,
                         DEFAULT_DAILY_NEW_ITEMS,
+                        languageService.getByCode(DEFAULT_STUDY_LANGUAGE),
                         Instant.now(clock)));
     }
 
@@ -66,8 +74,23 @@ public class AccountService {
         if (request.dailyNewItems() != null) {
             profile.setDailyNewItems(request.dailyNewItems().shortValue());
         }
+        if (request.studyLanguage() != null) {
+            profile.setStudyLanguage(
+                    languageService
+                            .findEnabled(request.studyLanguage())
+                            .orElseThrow(() ->
+                                    new BadRequestException(
+                                            "studyLanguage",
+                                            "must be a language the app teaches")));
+        }
         profile.setUpdatedAt(Instant.now(clock));
         return ProfileResponse.from(profile);
+    }
+
+    /** Code of the language the learner studies now; every learning page uses only it (D70). */
+    @Transactional(readOnly = true)
+    public String studyLanguage(Long userId) {
+        return find(userId).getStudyLanguage().getCode();
     }
 
     /** Today in the learner's timezone — use this, never a UTC date, for any per-day rule. */

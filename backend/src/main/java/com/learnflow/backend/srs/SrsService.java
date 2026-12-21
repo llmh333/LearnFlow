@@ -89,7 +89,11 @@ public class SrsService {
     // shortcut: two concurrent calls for the same item can both pass the existence check, and the
     // second then fails on the partial unique index; acceptable while a user has one device.
     public int createCards(
-            Long userId, CardTarget target, Collection<Long> ids, boolean alreadyKnown) {
+            Long userId,
+            String language,
+            CardTarget target,
+            Collection<Long> ids,
+            boolean alreadyKnown) {
         if (ids.isEmpty()) {
             return 0;
         }
@@ -102,7 +106,7 @@ public class SrsService {
                 new LinkedHashSet<>(ids)
                         .stream()
                                 .filter(id -> !existing.contains(id))
-                                .map(id -> newCard(userId, target, id, alreadyKnown, now))
+                                .map(id -> newCard(userId, language, target, id, alreadyKnown, now))
                                 .toList();
         cardRepository.saveAll(cards);
         return cards.size();
@@ -115,17 +119,18 @@ public class SrsService {
      * @return true when a card was created, false when the word already had one
      */
     public boolean addWord(Long userId, Long wordId) {
-        if (curriculumService.getWords(List.of(wordId)).isEmpty()) {
-            throw new NotFoundException("Word not found: " + wordId);
-        }
-        return createCards(userId, CardTarget.WORD, List.of(wordId), false) == 1;
+        WordItemResponse word =
+                curriculumService.getWords(List.of(wordId)).stream()
+                        .findFirst()
+                        .orElseThrow(() -> new NotFoundException("Word not found: " + wordId));
+        return createCards(userId, word.language(), CardTarget.WORD, List.of(wordId), false) == 1;
     }
 
-    /** Cards created since the start of the user's local day (D7). */
+    /** Cards of the studied language created since the start of the user's local day (D7, D70). */
     @Transactional(readOnly = true)
     public long newCardsToday(Long userId) {
-        return cardRepository.countByUserIdAndCreatedAtGreaterThanEqual(
-                userId, accountService.startOfToday(userId));
+        return cardRepository.countByUserIdAndLanguageCodeAndCreatedAtGreaterThanEqual(
+                userId, accountService.studyLanguage(userId), accountService.startOfToday(userId));
     }
 
     @Transactional(readOnly = true)
@@ -138,10 +143,11 @@ public class SrsService {
                 .toList();
     }
 
-    /** How many cards are due now. */
+    /** How many cards of the studied language are due now (D70). */
     @Transactional(readOnly = true)
     public long dueCount(Long userId) {
-        return cardRepository.countByUserIdAndDueAtLessThanEqual(userId, Instant.now(clock));
+        return cardRepository.countByUserIdAndLanguageCodeAndDueAtLessThanEqual(
+                userId, accountService.studyLanguage(userId), Instant.now(clock));
     }
 
     /** Reviews answered on one local day. */
@@ -177,8 +183,10 @@ public class SrsService {
     public List<WordItemResponse> recentWords(Long userId, int limit) {
         List<Long> ids =
                 cardRepository
-                        .findByUserIdAndWordIdIsNotNullOrderByCreatedAtDescIdDesc(
-                                userId, PageRequest.of(0, limit))
+                        .findByUserIdAndLanguageCodeAndWordIdIsNotNullOrderByCreatedAtDescIdDesc(
+                                userId,
+                                accountService.studyLanguage(userId),
+                                PageRequest.of(0, limit))
                         .stream()
                         .map(SrsCard::getWordId)
                         .toList();
@@ -190,8 +198,10 @@ public class SrsService {
     public List<GrammarItemResponse> learnedGrammar(Long userId, int limit) {
         List<Long> ids =
                 cardRepository
-                        .findByUserIdAndGrammarPointIdIsNotNullOrderByCreatedAtDescIdDesc(
-                                userId, PageRequest.of(0, limit))
+                        .findByUserIdAndLanguageCodeAndGrammarPointIdIsNotNullOrderByCreatedAtDescIdDesc(
+                                userId,
+                                accountService.studyLanguage(userId),
+                                PageRequest.of(0, limit))
                         .stream()
                         .map(SrsCard::getGrammarPointId)
                         .toList();
@@ -203,10 +213,12 @@ public class SrsService {
         return ids.stream().map(byId::get).filter(Objects::nonNull).toList();
     }
 
-    /** Every card of the user, without content: what progress counts are built from. */
+    /** Every card of the studied language, without content: what progress counts use (D70). */
     @Transactional(readOnly = true)
     public List<CardSummaryResponse> cardSummaries(Long userId) {
-        return cardRepository.findByUserId(userId).stream()
+        return cardRepository
+                .findByUserIdAndLanguageCode(userId, accountService.studyLanguage(userId))
+                .stream()
                 .map(c -> new CardSummaryResponse(c.target(), c.getState(), c.getIntervalDays()))
                 .toList();
     }
@@ -215,9 +227,13 @@ public class SrsService {
     @Transactional(readOnly = true)
     public DueCardsResponse due(Long userId, int limit) {
         Instant now = Instant.now(clock);
+        String language = accountService.studyLanguage(userId);
         List<SrsCard> cards =
-                cardRepository.findByUserIdAndDueAtLessThanEqualOrderByDueAtAsc(
-                        userId, now, PageRequest.of(0, Math.clamp(limit, 1, MAX_DUE_LIMIT)));
+                cardRepository.findByUserIdAndLanguageCodeAndDueAtLessThanEqualOrderByDueAtAsc(
+                        userId,
+                        language,
+                        now,
+                        PageRequest.of(0, Math.clamp(limit, 1, MAX_DUE_LIMIT)));
         Questions questions =
                 new Questions(
                         byId(
@@ -238,7 +254,8 @@ public class SrsService {
                                 GrammarItemResponse::id),
                         accountService.today(userId).toEpochDay());
         return new DueCardsResponse(
-                cardRepository.countByUserIdAndDueAtLessThanEqual(userId, now),
+                cardRepository.countByUserIdAndLanguageCodeAndDueAtLessThanEqual(
+                        userId, language, now),
                 cards.stream().map(questions::ask).filter(Objects::nonNull).toList());
     }
 
@@ -315,13 +332,14 @@ public class SrsService {
             long variant = card.getId() + epochDay;
             SentenceItemResponse sentence =
                     g.examples().get((int) Math.floorMod(variant, g.examples().size()));
-            String language = g.key().substring(0, g.key().indexOf('.'));
+            String language = curriculumService.languageOfKey(g.key());
             GrammarCloze.Cloze cloze =
                     GrammarCloze.of(
                             g.pattern(),
                             sentence.text(),
                             curriculumService.grammarClozeClasses(language),
                             curriculumService.grammarClozeExclusions(language),
+                            curriculumService.separatesWords(language),
                             variant / 2,
                             random);
             QuestionType type = QuestionPicker.forGrammar(scheduleOf(card), cloze != null, variant);
@@ -393,7 +411,10 @@ public class SrsService {
         private ReviewCardResponse askWord(SrsCard card, WordItemResponse w, Random random) {
             QuestionType type =
                     QuestionPicker.forWord(
-                            scheduleOf(card), w.written() != null, card.getId() + epochDay);
+                            scheduleOf(card),
+                            w.written() != null,
+                            curriculumService.asksSpelling(w.language()),
+                            card.getId() + epochDay);
             List<WordItemResponse> pool =
                     wordPools.computeIfAbsent(
                             w.language() + "/" + w.level(),
@@ -428,6 +449,8 @@ public class SrsService {
                                         w.reading(),
                                         pool.stream().map(WordItemResponse::reading).toList(),
                                         random));
+                case MEANING_TO_SPELLING, AUDIO_TO_SPELLING ->
+                        card(card, type, null, w, null, w.written(), List.of());
                 default -> card(card, type, null, w, null, w.reading(), List.of());
             };
         }
@@ -507,10 +530,16 @@ public class SrsService {
     }
 
     private SrsCard newCard(
-            Long userId, CardTarget target, Long id, boolean alreadyKnown, Instant now) {
+            Long userId,
+            String language,
+            CardTarget target,
+            Long id,
+            boolean alreadyKnown,
+            Instant now) {
         return alreadyKnown
                 ? SrsCard.create(
                         userId,
+                        language,
                         target,
                         id,
                         CardState.REVIEW,
@@ -520,6 +549,7 @@ public class SrsService {
                         now)
                 : SrsCard.create(
                         userId,
+                        language,
                         target,
                         id,
                         CardState.NEW,

@@ -12,7 +12,9 @@ import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
 import com.learnflow.backend.curriculum.dto.response.PassageResponse;
 import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
+import com.learnflow.backend.curriculum.engine.ContentBundle;
 import com.learnflow.backend.curriculum.engine.LanguageRules;
+import com.learnflow.backend.curriculum.engine.WordQuestions;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -68,6 +70,28 @@ public class CurriculumService {
         return courseRepository.findAllByOrderByPositionAsc().stream()
                 .map(CourseResponse::from)
                 .toList();
+    }
+
+    /** Courses of one language, in order (D70). */
+    public List<CourseResponse> listCourses(String language) {
+        return listCourses().stream().filter(c -> c.language().equals(language)).toList();
+    }
+
+    /** Whether words of this language are separated by spaces (D74, D75). */
+    public boolean separatesWords(String language) {
+        return LanguageRules.forCode(language).map(LanguageRules::separatesWords).orElse(false);
+    }
+
+    /** Whether learned words of this language are asked by spelling rather than reading (D73). */
+    public boolean asksSpelling(String language) {
+        return LanguageRules.forCode(language)
+                .map(rules -> rules.wordQuestions() == WordQuestions.SPELLING)
+                .orElse(false);
+    }
+
+    /** Language of any content item, lesson or unit, from its key (D18): ja.n5.u01.l01 → ja. */
+    public String languageOfKey(String key) {
+        return ContentBundle.languageOf(key);
     }
 
     /** One course tree (units and lessons in order); 404 for an unknown key. */

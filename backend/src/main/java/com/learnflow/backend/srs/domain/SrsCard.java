@@ -59,8 +59,13 @@ public class SrsCard {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    /** Language of the content, so reviews can be scoped to the language studied (D70). */
+    @Column(name = "language_code", nullable = false)
+    private String languageCode;
+
     public static SrsCard create(
             Long userId,
+            String languageCode,
             CardTarget target,
             Long targetId,
             CardState state,
@@ -70,6 +75,7 @@ public class SrsCard {
             Instant now) {
         SrsCard card = new SrsCard();
         card.userId = userId;
+        card.languageCode = languageCode;
         switch (target) {
             case KANA -> card.kanaId = targetId;
             case WORD -> card.wordId = targetId;

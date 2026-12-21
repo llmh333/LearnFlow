@@ -109,6 +109,18 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | AnimCJK (đã có trong repo) | Thứ tự nét Kana/Kanji | LGPL / Arphic (đã ghi nguồn ở `WordStrokeOrder.tsx`) | Giữ nguyên. |
 | AI (Claude) | Nghĩa tiếng Việt, gom từ thành bài theo chủ đề, giải thích ngữ pháp bằng tiếng Việt, hội thoại và bài đọc ngắn theo cấp | — | Mọi nội dung AI sinh đều ở trạng thái `draft` cho tới khi được duyệt. |
 
+### Nguồn nội dung tiếng Anh (R8, D72 — xác minh 2026-12-19)
+
+| Nguồn | Dùng cho | Giấy phép | Hệ quả |
+|---|---|---|---|
+| [CEFR-J Vocabulary Profile 1.5](https://github.com/openlanguageprofiles/olp-en-cefrj) (Tono Laboratory, TUFS) | Gắn cấp A1–B2 cho từ | Theo README: dùng cho nghiên cứu và **thương mại**, miễn phí, với điều kiện trích dẫn đúng | Ghi nguồn: "The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies." Không có file LICENSE riêng, nên giữ bản README lúc tải. |
+| CEFR-J Grammar Profile 20180315 (cùng repo) | Đối chiếu cấp của điểm ngữ pháp | Như trên | Chỉ dịch một phần từ bản tiếng Nhật; chỉ dùng để đối chiếu, giải thích ngữ pháp tự viết. |
+| Wiktionary, qua bản trích [kaikki.org](https://kaikki.org/dictionary/rawdata.html) (wiktextract) | IPA giọng Mỹ, từ loại, dạng bất quy tắc | Nội dung Wiktionary: CC BY-SA 4.0 (và GFDL). Trang kaikki.org không nêu giấy phép riêng, chỉ xin trích dẫn và link | Coi như CC BY-SA 4.0: ghi nguồn, dữ liệu phái sinh giữ SA (như JMdict). Không dùng bộ audio của kaikki. |
+| [Tatoeba](https://tatoeba.org/en/downloads) | Câu ví dụ Anh–Việt | CC BY 2.0 FR (một phần CC0) | Ghi nguồn và link từng câu (`sourceRef`, `sourceAuthor`). **Không** dùng audio (giấy phép theo từng file; trống = không được dùng ngoài Tatoeba). |
+| Octanove Vocabulary Profile C1/C2 | — | CC BY-SA 4.0 | Không cần cho A1–A2; để dành khi làm C1. |
+
+Không dùng: Oxford 3000/5000, English Vocabulary Profile (giấy phép đóng).
+
 → App cần một trang **"Nguồn dữ liệu & giấy phép"** công khai.
 
 ### 3.1. Quy trình nội dung (content pipeline)

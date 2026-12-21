@@ -14,6 +14,7 @@ import com.learnflow.backend.curriculum.engine.ContentBundle;
 import com.learnflow.backend.curriculum.engine.LanguageRules;
 import com.learnflow.backend.curriculum.engine.WordMatcher;
 import com.learnflow.backend.curriculum.engine.WordMatcher.Candidate;
+import com.learnflow.backend.curriculum.engine.WordMatcher.SpacedCandidate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -126,6 +127,9 @@ public class DictionaryService {
         if (offset == null || offset < 0 || offset >= text.length()) {
             throw new BadRequestException("offset", "Offset must point at a character of the text");
         }
+        if (rules.separatesWords()) {
+            return lookupSpaced(rules, text, offset);
+        }
         List<Word> words =
                 wordRepository.findStartingWithAny(
                         rules.code(), includeDrafts, WordMatcher.startCharacters(text, offset));
@@ -144,6 +148,34 @@ public class DictionaryService {
                     int end = offset + Character.charCount(text.codePointAt(offset));
                     return new LookupResponse(offset, end, null);
                 });
+    }
+
+    /** Whole-word lookup (D74): the tapped word or, on a space or mark, just that character. */
+    private LookupResponse lookupSpaced(LanguageRules rules, String text, int offset) {
+        return WordMatcher.tokenAt(text, offset)
+                .map(token -> {
+                    List<Word> words =
+                            wordRepository.findByHeadwordOrForm(
+                                    rules.code(), includeDrafts, token.word());
+                    Map<Long, Word> byId = new HashMap<>();
+                    words.forEach(w -> byId.put(w.getId(), w));
+                    return WordMatcher.wordAt(
+                                    token,
+                                    words.stream()
+                                            .map(w ->
+                                                    new SpacedCandidate(
+                                                            w.getId(),
+                                                            w.getWritten(),
+                                                            w.getForms()))
+                                            .toList())
+                            .map(m ->
+                                    new LookupResponse(
+                                            m.start(),
+                                            m.end(),
+                                            WordSummaryResponse.from(byId.get(m.wordId()))))
+                            .orElseGet(() -> new LookupResponse(token.start(), token.end(), null));
+                })
+                .orElseGet(() -> new LookupResponse(offset, offset + 1, null));
     }
 
     private static LanguageRules rules(String language) {

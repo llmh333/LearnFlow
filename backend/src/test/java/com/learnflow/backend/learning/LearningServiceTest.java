@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -189,8 +190,10 @@ class LearningServiceTest {
                     }
                     return p;
                 });
+        when(accountService.studyLanguage(1L)).thenReturn("ja");
+        when(curriculumService.languageOfKey(anyString())).thenReturn("ja");
         when(accountService.getProfile(1L))
-                .thenReturn(new ProfileResponse("Asia/Ho_Chi_Minh", null, 10, 10, null));
+                .thenReturn(new ProfileResponse("Asia/Ho_Chi_Minh", null, 10, 10, null, "ja"));
     }
 
     @Test
@@ -211,12 +214,13 @@ class LearningServiceTest {
                 .isInstanceOf(ConflictException.class);
         assertThatThrownBy(() -> service().completeLesson(1L, "l12", 90, 60))
                 .isInstanceOf(ConflictException.class);
-        verify(srsService, never()).createCards(any(), any(), anyList(), anyBoolean());
+        verify(srsService, never()).createCards(any(), any(), any(), anyList(), anyBoolean());
     }
 
     @Test
     void completeLesson_createsCardsAndOpensTheNextLesson() {
-        when(srsService.createCards(1L, CardTarget.KANA, List.of(1L, 2L), false)).thenReturn(2);
+        when(srsService.createCards(1L, "ja", CardTarget.KANA, List.of(1L, 2L), false))
+                .thenReturn(2);
 
         CompleteLessonResponse result = service().completeLesson(1L, "l11", 90, 60);
 
@@ -253,7 +257,7 @@ class LearningServiceTest {
 
         assertThat(result.passed()).isFalse();
         assertThat(stored).isEmpty();
-        verify(srsService, never()).createCards(any(), any(), anyList(), anyBoolean());
+        verify(srsService, never()).createCards(any(), any(), any(), anyList(), anyBoolean());
     }
 
     @Test
@@ -263,8 +267,8 @@ class LearningServiceTest {
         assertThat(result.passed()).isTrue();
         assertThat(result.testedOutLessonKeys()).containsExactly("l11", "l12");
         assertThat(result.nextLessonKey()).isEqualTo("l21");
-        verify(srsService).createCards(1L, CardTarget.KANA, List.of(1L, 2L), true);
-        verify(srsService).createCards(1L, CardTarget.KANA, List.of(3L), true);
+        verify(srsService).createCards(1L, "ja", CardTarget.KANA, List.of(1L, 2L), true);
+        verify(srsService).createCards(1L, "ja", CardTarget.KANA, List.of(3L), true);
     }
 
     @Test
@@ -337,8 +341,8 @@ class LearningServiceTest {
                                 List.of(),
                                 List.of(),
                                 null));
-        when(srsService.createCards(1L, CardTarget.WORD, List.of(7L), false)).thenReturn(1);
-        when(srsService.createCards(1L, CardTarget.HAN_CHARACTER, List.of(8L), false))
+        when(srsService.createCards(1L, "ja", CardTarget.WORD, List.of(7L), false)).thenReturn(1);
+        when(srsService.createCards(1L, "ja", CardTarget.HAN_CHARACTER, List.of(8L), false))
                 .thenReturn(1);
 
         assertThat(service().completeLesson(1L, "l11", 80, 60).newCards()).isEqualTo(2);

@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -50,6 +51,7 @@ public final class ContentBundle {
     public record ContentFile(String name, String yaml) {}
 
     private static final Pattern ROMAJI = Pattern.compile("[a-z]+");
+    private static final Pattern FORM = Pattern.compile("[a-z]+(?:['-][a-z]+)*");
 
     private static final ObjectMapper MAPPER =
             JsonMapper.builder().enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).build();
@@ -386,6 +388,9 @@ public final class ContentBundle {
 
     private static void checkKana(List<String> errors, KanaDef k) {
         String where = "item " + k.key();
+        rulesOf(k)
+                .filter(rules -> !rules.usesKana())
+                .ifPresent(rules -> errors.add(where + ": " + rules.code() + " has no kana"));
         require(errors, where, "script", k.script());
         require(errors, where, "group", k.group());
         require(errors, where, "row", k.row());
@@ -411,6 +416,7 @@ public final class ContentBundle {
                         errors.add(where + ": reading must be " + rules.readingRule());
                     }
                     checkLevel(errors, where, rules, w.level());
+                    checkWordForms(errors, where, rules, w);
                 });
         requireMeanings(errors, where, "meaningsVi", w.meaningsVi());
         checkOptionalStrings(errors, where, "meaningsEn", w.meaningsEn());
@@ -418,8 +424,47 @@ public final class ContentBundle {
         checkOptionalStrings(errors, where, "examples", w.examples());
     }
 
+    /**
+     * Languages with spaces between words (D71): the headword is required and is what is spelled, a
+     * part of speech is required (inflections depend on it) and irregular forms are single lower
+     * case words. Other languages list no forms.
+     */
+    private static void checkWordForms(
+            List<String> errors, String where, LanguageRules rules, WordDef w) {
+        if (!rules.separatesWords()) {
+            if (w.forms() != null && !w.forms().isEmpty()) {
+                errors.add(where + ": forms are not used for " + rules.code());
+            }
+            return;
+        }
+        require(errors, where, "written", w.written());
+        requireMeanings(errors, where, "partOfSpeech", w.partOfSpeech());
+        if (w.forms() != null
+                && !w.forms().stream().allMatch(f -> f != null && FORM.matcher(f).matches())) {
+            errors.add(where + ": forms must be single lower-case words");
+        }
+    }
+
+    /**
+     * Every spelling a word is looked up by, besides its headword (D71): its irregular forms from
+     * the content plus the regular ones its language derives, lower case, without duplicates.
+     */
+    public static List<String> wordForms(WordDef w) {
+        Set<String> forms = new LinkedHashSet<>(orEmpty(w.forms()));
+        rulesOf(w)
+                .ifPresent(rules -> forms.addAll(rules.inflections(w.written(), w.partOfSpeech())));
+        if (w.written() != null) {
+            forms.remove(w.written().toLowerCase(Locale.ROOT));
+        }
+        return new ArrayList<>(forms);
+    }
+
     private static void checkCharacter(List<String> errors, CharacterDef k) {
         String where = "item " + k.key();
+        rulesOf(k)
+                .filter(rules -> rules.characterReadingKinds().isEmpty())
+                .ifPresent(rules ->
+                        errors.add(where + ": " + rules.code() + " has no han characters"));
         String c = k.character();
         if (c == null
                 || c.codePointCount(0, c.length()) != 1

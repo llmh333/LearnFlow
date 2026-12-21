@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
@@ -21,6 +22,12 @@ public final class WordMatcher {
 
     /** A dictionary word: {@code written} is null for words written in kana only. */
     public record Candidate(long id, String written, String reading) {}
+
+    /** A dictionary word of a language with spaces: headword plus inflected forms, lower case. */
+    public record SpacedCandidate(long id, String written, List<String> forms) {}
+
+    /** The whole word under a tap in a language with spaces, as typed and lower-cased. */
+    public record Token(int start, int end, String word) {}
 
     /** {@code text.substring(start, end)} is the word {@code wordId}. */
     public record Match(int start, int end, long wordId) {}
@@ -59,6 +66,55 @@ public final class WordMatcher {
                                 .thenComparing(h -> !h.written())
                                 .thenComparingLong(h -> h.match().wordId()))
                 .map(Hit::match);
+    }
+
+    /**
+     * The word under {@code offset} in a language with spaces between words (D74): a run of
+     * letters, joined by an apostrophe or hyphen inside it (don't, well-known). Empty when the tap
+     * is on a space or punctuation.
+     */
+    public static Optional<Token> tokenAt(String text, int offset) {
+        if (offset < 0 || offset >= text.length() || !Character.isLetter(text.charAt(offset))) {
+            return Optional.empty();
+        }
+        int start = offset;
+        while (start > 0 && inWord(text, start - 1)) {
+            start--;
+        }
+        int end = offset + 1;
+        while (end < text.length() && inWord(text, end)) {
+            end++;
+        }
+        while (!Character.isLetter(text.charAt(start))) {
+            start++;
+        }
+        while (!Character.isLetter(text.charAt(end - 1))) {
+            end--;
+        }
+        return Optional.of(
+                new Token(start, end, text.substring(start, end).toLowerCase(Locale.ROOT)));
+    }
+
+    /**
+     * The word whose headword or one of whose forms is the tapped word: a headword match wins over
+     * a form match (bed over be + d), then the lower word id.
+     */
+    public static Optional<Match> wordAt(Token token, List<SpacedCandidate> candidates) {
+        return candidates.stream()
+                .filter(c -> isHeadword(c, token) || c.forms().contains(token.word()))
+                .min(
+                        Comparator.<SpacedCandidate, Boolean>comparing(c -> !isHeadword(c, token))
+                                .thenComparingLong(SpacedCandidate::id))
+                .map(c -> new Match(token.start(), token.end(), c.id()));
+    }
+
+    private static boolean isHeadword(SpacedCandidate c, Token token) {
+        return c.written() != null && c.written().toLowerCase(Locale.ROOT).equals(token.word());
+    }
+
+    private static boolean inWord(String text, int i) {
+        char c = text.charAt(i);
+        return Character.isLetter(c) || c == '\'' || c == '\u2019' || c == '-';
     }
 
     private static void hit(

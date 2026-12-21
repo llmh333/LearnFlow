@@ -120,8 +120,9 @@ class ProgressServiceTest {
         scores(Map.of());
         when(learningService.practicePool(1L)).thenReturn(pool(false, false));
         when(accountService.today(1L)).thenReturn(TODAY);
+        when(accountService.studyLanguage(1L)).thenReturn("ja");
         when(accountService.getProfile(1L))
-                .thenReturn(new ProfileResponse("Asia/Ho_Chi_Minh", null, 10, 10, null));
+                .thenReturn(new ProfileResponse("Asia/Ho_Chi_Minh", null, 10, 10, null, "ja"));
         CourseResponse kana =
                 new CourseResponse(
                         1L,
@@ -160,7 +161,7 @@ class ProgressServiceTest {
                                         List.of(),
                                         ContentStatus.DRAFT,
                                         List.of(lesson(200L, "n.l1")))));
-        when(curriculumService.listCourses()).thenReturn(List.of(kana, n5));
+        when(curriculumService.listCourses("ja")).thenReturn(List.of(kana, n5));
         when(learningService.getCourseProgress(1L, "kana"))
                 .thenReturn(
                         new CourseProgressResponse(

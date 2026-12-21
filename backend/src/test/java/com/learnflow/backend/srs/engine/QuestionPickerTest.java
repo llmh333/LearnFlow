@@ -38,13 +38,13 @@ class QuestionPickerTest {
             value = CardState.class,
             names = {"NEW", "LEARNING", "RELEARNING"})
     void unlearnedWords_askTheMeaningBySight(CardState state) {
-        assertThat(QuestionPicker.forWord(new Schedule(state, 0, 2.5), true, 0))
+        assertThat(QuestionPicker.forWord(new Schedule(state, 0, 2.5), true, false, 0))
                 .isEqualTo(QuestionType.WORD_TO_MEANING);
     }
 
     @Test
     void youngReviewWords_askTheMeaningByEar() {
-        assertThat(QuestionPicker.forWord(new Schedule(CardState.REVIEW, 3, 2.5), true, 1))
+        assertThat(QuestionPicker.forWord(new Schedule(CardState.REVIEW, 3, 2.5), true, false, 1))
                 .isEqualTo(QuestionType.AUDIO_TO_MEANING);
     }
 
@@ -52,17 +52,19 @@ class QuestionPickerTest {
     void matureWordsWithKanji_alternateBetweenTypingAndPickingTheReading() {
         Schedule mature = new Schedule(CardState.REVIEW, 10, 2.5);
 
-        assertThat(QuestionPicker.forWord(mature, true, 4)).isEqualTo(QuestionType.MEANING_TO_KANA);
-        assertThat(QuestionPicker.forWord(mature, true, 5)).isEqualTo(QuestionType.WORD_TO_READING);
+        assertThat(QuestionPicker.forWord(mature, true, false, 4))
+                .isEqualTo(QuestionType.MEANING_TO_KANA);
+        assertThat(QuestionPicker.forWord(mature, true, false, 5))
+                .isEqualTo(QuestionType.WORD_TO_READING);
     }
 
     @Test
     void matureKanaOnlyWords_areAlwaysTyped() {
         Schedule mature = new Schedule(CardState.REVIEW, 10, 2.5);
 
-        assertThat(QuestionPicker.forWord(mature, false, 4))
+        assertThat(QuestionPicker.forWord(mature, false, false, 4))
                 .isEqualTo(QuestionType.MEANING_TO_KANA);
-        assertThat(QuestionPicker.forWord(mature, false, 5))
+        assertThat(QuestionPicker.forWord(mature, false, false, 5))
                 .isEqualTo(QuestionType.MEANING_TO_KANA);
     }
 
@@ -102,5 +104,18 @@ class QuestionPickerTest {
     void grammarWithoutACloze_isRebuilt() {
         assertThat(QuestionPicker.forGrammar(new Schedule(CardState.NEW, 0, 2.5), false, 0))
                 .isEqualTo(QuestionType.GRAMMAR_BUILD);
+    }
+
+    @Test
+    void spelledWord_learnedLate_alternatesTypingFromMeaningAndFromAudio() {
+        Schedule mature = new Schedule(CardState.REVIEW, 10, 2.5);
+        assertThat(QuestionPicker.forWord(mature, true, true, 4))
+                .isEqualTo(QuestionType.MEANING_TO_SPELLING);
+        assertThat(QuestionPicker.forWord(mature, true, true, 5))
+                .isEqualTo(QuestionType.AUDIO_TO_SPELLING);
+        assertThat(QuestionPicker.forWord(new Schedule(CardState.REVIEW, 3, 2.5), true, true, 5))
+                .isEqualTo(QuestionType.AUDIO_TO_MEANING);
+        assertThat(QuestionPicker.forWord(new Schedule(CardState.NEW, 0, 2.5), true, true, 5))
+                .isEqualTo(QuestionType.WORD_TO_MEANING);
     }
 }

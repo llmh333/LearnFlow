@@ -26,6 +26,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -87,15 +88,37 @@ public class MistakeService {
                 open.put(key(m.getSkill(), m.getSentenceId(), m.getKanaId()), m);
             }
         }
+        Map<Long, String> sentenceLanguages =
+                languagesOf(
+                        relevant.stream().map(Scored::sentenceId),
+                        ids ->
+                                curriculumService.getSentences(ids).stream()
+                                        .collect(
+                                                Collectors.toMap(
+                                                        SentenceItemResponse::id,
+                                                        SentenceItemResponse::key)));
+        Map<Long, String> kanaLanguages =
+                languagesOf(
+                        relevant.stream().map(Scored::kanaId),
+                        ids ->
+                                curriculumService.getKana(ids).stream()
+                                        .collect(
+                                                Collectors.toMap(
+                                                        KanaResponse::id, KanaResponse::key)));
         List<Mistake> created = new ArrayList<>();
         for (Scored a : relevant) {
             String key = key(a.skill(), a.sentenceId(), a.kanaId());
             Mistake mistake = open.get(key);
             if (mistake == null) {
-                if (MistakeSchedule.isWrong(a.score())) {
+                String language =
+                        a.sentenceId() != null
+                                ? sentenceLanguages.get(a.sentenceId())
+                                : kanaLanguages.get(a.kanaId());
+                if (MistakeSchedule.isWrong(a.score()) && language != null) {
                     Mistake m =
                             Mistake.exercise(
                                     userId,
+                                    language,
                                     a.skill(),
                                     a.sentenceId(),
                                     a.kanaId(),
@@ -123,12 +146,13 @@ public class MistakeService {
             Long grammarPointId, String original, String corrected, String explanation) {}
 
     /** Saves the AI's mistakes as never-due entries (D67): readable, never put into review. */
-    public void recordAiMistakes(Long userId, List<AiFound> found, Instant now) {
+    public void recordAiMistakes(Long userId, String language, List<AiFound> found, Instant now) {
         repository.saveAll(
                 found.stream()
                         .map(f ->
                                 Mistake.fromAi(
                                         userId,
+                                        language,
                                         f.grammarPointId(),
                                         f.original(),
                                         f.corrected(),
@@ -154,27 +178,35 @@ public class MistakeService {
     public DueMistakesResponse due(Long userId, int limit) {
         LocalDate today = accountService.today(userId);
         List<Mistake> due =
-                repository.findByUserIdAndResolvedAtIsNullAndDueOnLessThanEqualOrderByDueOnAscIdAsc(
-                        userId, today, PageRequest.of(0, Math.clamp(limit, 1, MAX_DUE_LIMIT)));
+                repository
+                        .findByUserIdAndLanguageCodeAndResolvedAtIsNullAndDueOnLessThanEqualOrderByDueOnAscIdAsc(
+                                userId,
+                                accountService.studyLanguage(userId),
+                                today,
+                                PageRequest.of(0, Math.clamp(limit, 1, MAX_DUE_LIMIT)));
         return new DueMistakesResponse(dueCount(userId, today), describe(due));
     }
 
-    /** How many mistakes are due on {@code today}. */
+    /** How many mistakes of the studied language are due on {@code today} (D70). */
     @Transactional(readOnly = true)
     public long dueCount(Long userId, LocalDate today) {
-        return repository.countByUserIdAndResolvedAtIsNullAndDueOnLessThanEqual(userId, today);
+        return repository.countByUserIdAndLanguageCodeAndResolvedAtIsNullAndDueOnLessThanEqual(
+                userId, accountService.studyLanguage(userId), today);
     }
 
     /** Open (most recently wrong first) or fixed (most recently fixed first) mistakes. */
     @Transactional(readOnly = true)
     public PageResponse<MistakeResponse> list(Long userId, boolean resolved, int page, int size) {
         PageRequest request = PageRequest.of(Math.max(page, 0), Math.clamp(size, 1, MAX_PAGE_SIZE));
+        String language = accountService.studyLanguage(userId);
         Page<Mistake> found =
                 resolved
-                        ? repository.findByUserIdAndResolvedAtIsNotNullOrderByResolvedAtDescIdDesc(
-                                userId, request)
-                        : repository.findByUserIdAndResolvedAtIsNullOrderByLastWrongAtDescIdDesc(
-                                userId, request);
+                        ? repository
+                                .findByUserIdAndLanguageCodeAndResolvedAtIsNotNullOrderByResolvedAtDescIdDesc(
+                                        userId, language, request)
+                        : repository
+                                .findByUserIdAndLanguageCodeAndResolvedAtIsNullOrderByLastWrongAtDescIdDesc(
+                                        userId, language, request);
         List<MistakeResponse> content = describe(found.getContent());
         return new PageResponse<>(
                 content,
@@ -188,7 +220,8 @@ public class MistakeService {
     @Transactional(readOnly = true)
     public Map<Skill, Integer> openCounts(Long userId) {
         Map<Skill, Integer> counts = new EnumMap<>(Skill.class);
-        for (Object[] row : repository.countOpenBySkill(userId)) {
+        for (Object[] row :
+                repository.countOpenBySkill(userId, accountService.studyLanguage(userId))) {
             counts.put((Skill) row[0], ((Number) row[1]).intValue());
         }
         return counts;
@@ -208,7 +241,8 @@ public class MistakeService {
     @Transactional(readOnly = true)
     public Targets openTargets(Long userId, Skill skill) {
         List<Mistake> open =
-                repository.findByUserIdAndSkillAndResolvedAtIsNullAndDueOnIsNotNull(userId, skill);
+                repository.findByUserIdAndLanguageCodeAndSkillAndResolvedAtIsNullAndDueOnIsNotNull(
+                        userId, accountService.studyLanguage(userId), skill);
         return new Targets(
                 open.stream()
                         .map(Mistake::getSentenceId)
@@ -218,6 +252,18 @@ public class MistakeService {
                         .map(Mistake::getKanaId)
                         .filter(Objects::nonNull)
                         .collect(Collectors.toSet()));
+    }
+
+    /** Language of each item by id, from the keys {@code fetch} returns (D18 key prefix). */
+    private Map<Long, String> languagesOf(
+            Stream<Long> ids, Function<Collection<Long>, Map<Long, String>> fetch) {
+        Set<Long> wanted = ids.filter(Objects::nonNull).collect(Collectors.toSet());
+        Map<Long, String> languages = new HashMap<>();
+        if (!wanted.isEmpty()) {
+            fetch.apply(wanted)
+                    .forEach((id, key) -> languages.put(id, curriculumService.languageOfKey(key)));
+        }
+        return languages;
     }
 
     /** Loads what each mistake is about, three queries for the whole list. */

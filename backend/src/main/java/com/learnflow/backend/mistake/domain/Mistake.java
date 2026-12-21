@@ -74,11 +74,24 @@ public class Mistake {
     @Column(name = "resolved_at")
     private Instant resolvedAt;
 
+    /**
+     * Language of what the mistake is about, so the book is scoped to the language studied (D70).
+     */
+    @Column(name = "language_code", nullable = false)
+    private String languageCode;
+
     /** A sentence or kana scored below 50 (exactly one of the two ids is set). */
     public static Mistake exercise(
-            Long userId, Skill skill, Long sentenceId, Long kanaId, Instant now, LocalDate dueOn) {
+            Long userId,
+            String languageCode,
+            Skill skill,
+            Long sentenceId,
+            Long kanaId,
+            Instant now,
+            LocalDate dueOn) {
         Mistake m = new Mistake();
         m.userId = userId;
+        m.languageCode = languageCode;
         m.source = MistakeSource.EXERCISE;
         m.skill = skill;
         m.sentenceId = sentenceId;
@@ -94,6 +107,7 @@ public class Mistake {
     /** A mistake the AI found in a conversation: never due (D67). */
     public static Mistake fromAi(
             Long userId,
+            String languageCode,
             Long grammarPointId,
             String original,
             String corrected,
@@ -101,6 +115,7 @@ public class Mistake {
             Instant now) {
         Mistake m = new Mistake();
         m.userId = userId;
+        m.languageCode = languageCode;
         m.source = MistakeSource.AI_CONVERSATION;
         m.grammarPointId = grammarPointId;
         m.original = original;

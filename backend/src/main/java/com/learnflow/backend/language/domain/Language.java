@@ -30,9 +30,14 @@ public class Language {
     @Column(nullable = false)
     private boolean enabled;
 
-    public Language(String code, String name, boolean enabled) {
+    /** BCP 47 tag for the browser voice and speech recognition, e.g. ja-JP (D74). */
+    @Column(name = "speech_locale", nullable = false)
+    private String speechLocale;
+
+    public Language(String code, String name, boolean enabled, String speechLocale) {
         this.code = code;
         this.name = name;
         this.enabled = enabled;
+        this.speechLocale = speechLocale;
     }
 }

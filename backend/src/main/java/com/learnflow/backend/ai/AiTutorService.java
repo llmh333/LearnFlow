@@ -314,6 +314,7 @@ public class AiTutorService {
                     // D67: a key outside the list sent to the AI is dropped, not trusted.
                     mistakeService.recordAiMistakes(
                             userId,
+                            pending.language(),
                             summary.mistakes().stream()
                                     .map(m ->
                                             new AiFound(
