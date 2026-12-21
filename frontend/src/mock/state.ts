@@ -51,7 +51,8 @@ function loadPersistedState(): void {
   try {
     const savedProfile = localStorage.getItem(MOCK_PROFILE_KEY)
     if (savedProfile) {
-      inMemoryProfile = JSON.parse(savedProfile) as Profile
+      // Profiles saved before R8 have no study language.
+      inMemoryProfile = { ...DEFAULT_MOCK_PROFILE, ...(JSON.parse(savedProfile) as Profile) }
     }
     const savedConvos = localStorage.getItem(MOCK_CONVOS_KEY)
     if (savedConvos) {
@@ -107,7 +108,12 @@ export function createMockConversation(
   const newId = Date.now()
   const newConversation: ConversationDetail = {
     conversationId: newId,
-    language: { id: 1, code: languageCode, name: languageCode.toUpperCase() },
+    language: {
+      id: 1,
+      code: languageCode,
+      name: languageCode.toUpperCase(),
+      speechLocale: languageCode,
+    },
     scenario: scenario ?? 'General Practice',
     startedAt: new Date().toISOString(),
     endedAt: null,

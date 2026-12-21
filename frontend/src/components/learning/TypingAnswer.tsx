@@ -3,24 +3,29 @@ import { Flex, Input } from 'antd'
 import { CheckCircleFilled, CloseCircleFilled } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
+import { matchesSpelling } from '@/lib/englishText'
 import { matchesReading, romajiToKana } from '@/lib/romajiToKana'
 
 /**
  * Type the reading (D26): romaji is turned into kana as you type, kana and katakana are accepted
- * as they are. Check, see right/wrong, then continue.
+ * as they are. With `spelling` (languages written in latin letters, D73) the word is typed as it is
+ * spelled instead. Check, see right/wrong, then continue.
  */
 export function TypingAnswer({
   prompt,
   instruction,
   answer,
-  matches = matchesReading,
+  spelling = false,
+  matches = spelling ? matchesSpelling : matchesReading,
   shownAnswer,
   onAnswer,
 }: {
   prompt: ReactNode
   instruction: string
-  /** The reading in kana. */
+  /** The reading in kana, or the spelling when `spelling` is set. */
   answer: string
+  /** Type the spelling: no romaji to kana, case and outer spaces ignored. */
+  spelling?: boolean
   /** How a typed answer is compared with `answer`; the reading must match by default. */
   matches?: (typed: string, answer: string) => boolean
   /** What to show as the answer when it is wrong; `answer` by default. */
@@ -47,15 +52,20 @@ export function TypingAnswer({
           disabled={result !== null}
           onChange={(e) => setTyped(e.target.value)}
           onPressEnter={check}
-          placeholder="Type in romaji or kana"
+          placeholder={spelling ? 'Type the word' : 'Type in romaji or kana'}
           aria-label="Your answer"
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
         />
-        <span lang="ja" className="min-h-6 text-center text-xl text-slate-600 dark:text-slate-300">
-          {romajiToKana(typed)}
-        </span>
+        {!spelling && (
+          <span
+            lang="ja"
+            className="min-h-6 text-center text-xl text-slate-600 dark:text-slate-300"
+          >
+            {romajiToKana(typed)}
+          </span>
+        )}
       </Flex>
       {result === null ? (
         <Button
@@ -82,7 +92,7 @@ export function TypingAnswer({
         >
           <Flex align="center" gap={8} className="text-lg font-extrabold">
             {result.correct ? <CheckCircleFilled /> : <CloseCircleFilled />}
-            <span lang="ja">
+            <span lang={spelling ? undefined : 'ja'}>
               {result.correct ? 'Correct!' : `Answer: ${shownAnswer ?? answer}`}
             </span>
           </Flex>

@@ -1,3 +1,4 @@
+import { isSpacedText, spacedPieces, wordsOf } from './englishText'
 import { sentencePieces } from './furigana'
 import { normalizeJapanese } from './japaneseText'
 import { OPTION_COUNT, shuffle } from './kanaQuiz'
@@ -67,6 +68,8 @@ export const PART_ORDER: Skill[] = ['LISTENING', 'READING', 'SPEAKING', 'WRITING
 
 /** Longest reading, in kana, worth typing from dictation. */
 export const MAX_DICTATION_LENGTH = 16
+/** Longest spaced sentence, in words, worth typing from dictation (D74). */
+export const MAX_DICTATION_WORDS = 8
 
 const PER_PART = 2
 const SHADOWING_COUNT = 3
@@ -115,6 +118,7 @@ function meaningOptions(
 }
 
 function canDictate(s: SentenceItem): boolean {
+  if (isSpacedText(s.text)) return wordsOf(s.text).length <= MAX_DICTATION_WORDS
   const reading = normalizeJapanese(s.reading ?? s.text)
   return (
     reading.length > 0 &&
@@ -124,7 +128,7 @@ function canDictate(s: SentenceItem): boolean {
 }
 
 function buildable(s: SentenceItem): string[] | null {
-  const pieces = sentencePieces(s.text)
+  const pieces = isSpacedText(s.text) ? spacedPieces(s.text) : sentencePieces(s.text)
   return pieces.length >= 3 ? pieces : null
 }
 

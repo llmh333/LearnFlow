@@ -65,7 +65,7 @@ export const MOCK_SENTENCE_CORRECTION: SentenceCorrectionResult = {
 export const MOCK_INITIAL_CONVERSATIONS: ConversationDetail[] = [
   {
     conversationId: 101,
-    language: { id: 1, code: 'en', name: 'English' },
+    language: { id: 1, code: 'en', name: 'English', speechLocale: 'en-US' },
     scenario: '☕ Ordering Coffee & Breakfast at a London Café',
     startedAt: '2026-11-19T10:30:00Z',
     endedAt: null,

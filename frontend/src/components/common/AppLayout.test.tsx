@@ -59,10 +59,12 @@ vi.mock('@/hooks/useLearning', () => ({
 }))
 vi.mock('@/hooks/useAccount', () => ({
   useProfile: () => ({ data: { onboardedAt: '2026-12-01T00:00:00Z' }, isLoading: false }),
+  useChangeStudyLanguage: () => ({ mutate: () => {}, isPending: false }),
 }))
 vi.mock('@/hooks/useHealth', () => ({ useHealth: () => ({ data: undefined }) }))
 vi.mock('@/hooks/useLanguages', () => ({
-  useLanguages: () => ({ data: [{ id: 3, code: 'ja', name: 'Japanese' }] }),
+  useLanguages: () => ({ data: [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }] }),
+  useStudyLanguage: () => ({ code: 'ja', separatesWords: false, usesKana: true }),
 }))
 vi.mock('@/components/account/ProfileDialog', () => ({ ProfileDialog: () => null }))
 
@@ -83,7 +85,7 @@ function renderLayout(path = '/today') {
 
 describe('AppLayout', () => {
   beforeEach(() => {
-    useUiStore.setState({ isOnboarded: true, selectedLanguageCode: 'ja' })
+    useUiStore.setState({ isOnboarded: true })
   })
 
   it('links every learning section from the navigation rail', () => {

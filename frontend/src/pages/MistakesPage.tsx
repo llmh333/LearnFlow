@@ -4,13 +4,14 @@ import { Alert, Flex, Pagination, Progress, Segmented, Spin, Tag } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { AskAiDrawer } from '@/components/grammar/AskAiDrawer'
 import { useMistakes } from '@/hooks/useMistakes'
-import { useActiveLanguageCode } from '@/hooks/useLanguages'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { mistakeText } from '@/lib/mistakes'
 import { SKILL_EMOJI, SKILL_LABELS } from '@/lib/skillExercises'
 import type { MistakeStatus } from '@/api/mistakes'
 import type { Mistake } from '@/types/domain'
 
 function MistakeCard({ mistake, onAsk }: { mistake: Mistake; onAsk: () => void }) {
+  const study = useStudyLanguage()
   const navigate = useNavigate()
   const fromAi = mistake.source === 'AI_CONVERSATION'
   const open = mistake.resolvedAt === null
@@ -34,7 +35,7 @@ function MistakeCard({ mistake, onAsk }: { mistake: Mistake; onAsk: () => void }
         )}
         {mistake.grammar && (
           <Link to={`/grammar/${encodeURIComponent(mistake.grammar.key)}`}>
-            <Tag color="geekblue" className="!m-0" lang="ja">
+            <Tag color="geekblue" className="!m-0" lang={study.code || undefined}>
               📘 {mistake.grammar.pattern}
             </Tag>
           </Link>
@@ -42,10 +43,16 @@ function MistakeCard({ mistake, onAsk }: { mistake: Mistake; onAsk: () => void }
       </Flex>
       {fromAi ? (
         <Flex vertical gap={2}>
-          <span lang="ja" className="text-base text-red-600 line-through dark:text-red-400">
+          <span
+            lang={study.code || undefined}
+            className="text-base text-red-600 line-through dark:text-red-400"
+          >
             {mistake.original}
           </span>
-          <span lang="ja" className="text-lg font-bold text-emerald-700 dark:text-emerald-400">
+          <span
+            lang={study.code || undefined}
+            className="text-lg font-bold text-emerald-700 dark:text-emerald-400"
+          >
             {mistake.corrected}
           </span>
           {mistake.explanation && (
@@ -56,7 +63,10 @@ function MistakeCard({ mistake, onAsk }: { mistake: Mistake; onAsk: () => void }
         </Flex>
       ) : (
         <Flex vertical gap={2}>
-          <span lang="ja" className="text-lg font-bold text-slate-800 dark:text-slate-100">
+          <span
+            lang={study.code || undefined}
+            className="text-lg font-bold text-slate-800 dark:text-slate-100"
+          >
             {mistakeText(mistake)}
           </span>
           {mistake.sentence && (
@@ -106,7 +116,7 @@ export function MistakesPage() {
   const [status, setStatus] = useState<MistakeStatus>('open')
   const [page, setPage] = useState(0)
   const [asking, setAsking] = useState<Mistake | null>(null)
-  const languageCode = useActiveLanguageCode() ?? 'ja'
+  const languageCode = useStudyLanguage().code
   const mistakes = useMistakes(status, page)
 
   return (

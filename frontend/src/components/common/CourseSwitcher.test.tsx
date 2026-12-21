@@ -2,10 +2,17 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CourseSwitcher } from './CourseSwitcher'
-import { useUiStore } from '@/stores/uiStore'
+
+const changeLanguage = vi.fn()
+let enabled = [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }]
 
 vi.mock('@/hooks/useLanguages', () => ({
-  useLanguages: () => ({ data: [{ id: 3, code: 'ja', name: 'Japanese' }] }),
+  useLanguages: () => ({ data: enabled }),
+  useStudyLanguage: () => ({ code: 'ja', separatesWords: false, usesKana: true }),
+}))
+
+vi.mock('@/hooks/useAccount', () => ({
+  useChangeStudyLanguage: () => ({ mutate: changeLanguage, isPending: false }),
 }))
 
 vi.mock('@/hooks/useLearning', () => ({
@@ -29,11 +36,11 @@ const open = () =>
 
 describe('CourseSwitcher', () => {
   beforeEach(() => {
-    // A stale choice of a language without content falls back to an enabled one.
-    useUiStore.setState({ selectedLanguageCode: 'en' })
+    changeLanguage.mockClear()
+    enabled = [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }]
   })
 
-  it('shows the enabled language and the level of the current course', () => {
+  it("shows the profile's study language and the level of the current course", () => {
     renderComponent()
 
     expect(screen.getByRole('button', { name: /current course: japanese/i })).toBeInTheDocument()
@@ -48,6 +55,16 @@ describe('CourseSwitcher', () => {
     expect(screen.getAllByText('Coming soon')).toHaveLength(2)
     expect(screen.getByRole('radio', { name: /chinese/i })).toBeDisabled()
     expect(screen.getByRole('radio', { name: /english/i })).toBeDisabled()
+  })
+
+  it('switches the study language on the server once English is enabled', () => {
+    enabled = [...enabled, { id: 4, code: 'en', name: 'English', speechLocale: 'en-US' }]
+    renderComponent()
+    open()
+
+    fireEvent.click(screen.getByRole('radio', { name: /english/i }))
+
+    expect(changeLanguage).toHaveBeenCalledWith('en')
   })
 
   it('shows the current course and opens the learning path', () => {

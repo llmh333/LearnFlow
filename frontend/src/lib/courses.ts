@@ -220,17 +220,3 @@ export function courseLevelLabel(courseKey: string | null | undefined, languageC
   if (!slug) return COURSES_BY_CODE[languageCode]?.defaultLevel ?? ''
   return slug === 'kana' ? 'Kana' : slug.toUpperCase()
 }
-
-/**
- * The language to study: the stored choice if the backend has enabled it (D3), otherwise the first
- * enabled language. With no list to check against, the stored choice stands.
- */
-export function resolveLanguageCode(
-  storedCode: string,
-  enabledLanguages: ReadonlyArray<{ code: string }> | undefined,
-): string {
-  if (!enabledLanguages || enabledLanguages.length === 0) return storedCode
-  return enabledLanguages.some((language) => language.code === storedCode)
-    ? storedCode
-    : enabledLanguages[0].code
-}

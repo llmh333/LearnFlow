@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Flex } from 'antd'
 import { SoundOutlined } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
@@ -61,13 +62,14 @@ function PartnerTurn({
   sentence: SentenceItem
   onNext: () => void
 }) {
+  const study = useStudyLanguage()
   const next = useRef(onNext)
   next.current = onNext
   useEffect(() => {
     // Move on by itself once the line is spoken; "Continue" covers browsers without a voice.
     // An end that arrives after this turn is gone (cancelled, or "Continue" pressed) is ignored.
     let active = true
-    speak(sentence.text, 'ja', {
+    speak(sentence.text, study.code, {
       onEnd: () => {
         if (active) next.current()
       },
@@ -76,7 +78,7 @@ function PartnerTurn({
       active = false
       if (isSpeechSupported()) window.speechSynthesis.cancel()
     }
-  }, [sentence.text])
+  }, [sentence.text, study.code])
 
   return (
     <Flex vertical gap={12}>
@@ -87,7 +89,7 @@ function PartnerTurn({
           variant="ghost"
           size="sm"
           aria-label="Hear it again"
-          onClick={() => speak(sentence.text, 'ja')}
+          onClick={() => speak(sentence.text, study.code)}
         >
           <SoundOutlined />
         </Button>

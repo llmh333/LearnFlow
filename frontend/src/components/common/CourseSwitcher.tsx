@@ -9,17 +9,11 @@ import {
   LanguageFlagBadge,
 } from '@/assets'
 import { Button } from '@/components/ui/Button'
-import { useLanguages } from '@/hooks/useLanguages'
+import { useChangeStudyLanguage } from '@/hooks/useAccount'
+import { useLanguages, useStudyLanguage } from '@/hooks/useLanguages'
 import { useToday } from '@/hooks/useLearning'
-import {
-  COURSES,
-  COURSES_BY_CODE,
-  courseLevelLabel,
-  resolveLanguageCode,
-  type CourseDefinition,
-} from '@/lib/courses'
+import { COURSES, COURSES_BY_CODE, courseLevelLabel, type CourseDefinition } from '@/lib/courses'
 import { cn } from '@/lib/cn'
-import { useUiStore } from '@/stores/uiStore'
 
 interface CourseSwitcherProps {
   className?: string
@@ -29,14 +23,15 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
   const [isOpen, setIsOpen] = useState(false)
   const navigate = useNavigate()
 
-  const storedLanguageCode = useUiStore((state) => state.selectedLanguageCode)
-  const setSelectedLanguageCode = useUiStore((state) => state.setSelectedLanguageCode)
   const languages = useLanguages()
+  const study = useStudyLanguage()
+  const changeLanguage = useChangeStudyLanguage()
   const today = useToday()
 
   // Only languages the backend has enabled can be studied (D3); the others show as coming soon.
+  // The choice lives on the server profile (D70), so every page and device follows it.
   const enabledCodes = new Set((languages.data ?? []).map((language) => language.code))
-  const selectedLanguageCode = resolveLanguageCode(storedLanguageCode, languages.data)
+  const selectedLanguageCode = study.code
   const activeCourse = COURSES_BY_CODE[selectedLanguageCode] ?? COURSES[0]
   const currentLevel = courseLevelLabel(today.data?.courseKey, selectedLanguageCode)
   const currentCourseTitle = today.data?.courseTitle ?? null
@@ -93,7 +88,11 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
       {/* Courses: a radio group, so arrow keys move between them */}
       <Radio.Group
         value={selectedLanguageCode}
-        onChange={(event) => setSelectedLanguageCode(event.target.value as string)}
+        onChange={(event) => {
+          const code = event.target.value as string
+          if (code !== selectedLanguageCode) changeLanguage.mutate(code)
+        }}
+        disabled={changeLanguage.isPending}
         aria-label="Course"
         className="w-full"
       >
@@ -103,7 +102,7 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
               key={course.code}
               course={course}
               isCurrent={course.code === selectedLanguageCode}
-              available={enabledCodes.size === 0 || enabledCodes.has(course.code)}
+              available={enabledCodes.has(course.code)}
               level={course.code === selectedLanguageCode ? currentLevel : course.defaultLevel}
               currentCourseTitle={currentCourseTitle}
               onOpenPath={handleOpenPath}

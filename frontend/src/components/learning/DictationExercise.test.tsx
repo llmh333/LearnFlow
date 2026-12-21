@@ -1,7 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { DictationExercise } from './DictationExercise'
+import { StudyLanguageContext, studyLanguageOf } from '@/hooks/useLanguages'
 import type { SentenceItem } from '@/types/domain'
+import type { ReactElement } from 'react'
+
+function renderIn(code: string, ui: ReactElement) {
+  return render(
+    <StudyLanguageContext.Provider value={studyLanguageOf(code)}>
+      {ui}
+    </StudyLanguageContext.Provider>,
+  )
+}
 
 const speak = vi.fn()
 vi.mock('@/lib/speech', () => ({
@@ -20,7 +30,7 @@ const SENTENCE: SentenceItem = {
 
 describe('DictationExercise', () => {
   it('plays the sentence at the chosen speed', () => {
-    render(<DictationExercise sentence={SENTENCE} onDone={vi.fn()} />)
+    renderIn('ja', <DictationExercise sentence={SENTENCE} onDone={vi.fn()} />)
     fireEvent.click(screen.getByText('0.7×'))
     fireEvent.click(screen.getByRole('button', { name: 'Play the sentence' }))
     expect(speak).toHaveBeenCalledWith('これは何ですか。', 'ja', { rate: 0.7 })
@@ -43,5 +53,28 @@ describe('DictationExercise', () => {
     fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'sore' } })
     fireEvent.click(screen.getByRole('button', { name: 'Check' }))
     expect(screen.getByRole('status')).toHaveTextContent('これは何ですか。 (これはなんですか。)')
+  })
+
+  it('in English, takes the words typed by ear whatever the case or punctuation', () => {
+    const onDone = vi.fn()
+    const english: SentenceItem = {
+      id: 2,
+      key: 'en.s2',
+      text: "I don't know.",
+      reading: null,
+      furigana: null,
+      translationVi: 'Tôi không biết.',
+    }
+    renderIn('en', <DictationExercise sentence={english} onDone={onDone} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Play the sentence' }))
+    expect(speak).toHaveBeenLastCalledWith("I don't know.", 'en', { rate: 1 })
+    fireEvent.change(screen.getByRole('textbox', { name: 'Your answer' }), {
+      target: { value: 'i do not know' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+
+    expect(onDone).toHaveBeenCalledWith(true)
   })
 })

@@ -32,8 +32,7 @@ import { PronounceButton } from '@/components/ui/PronounceButton'
 import { WordStrokeOrder } from '@/components/review/WordStrokeOrder'
 import { useLevelCounts, useWordDetail, useWords } from '@/hooks/useDictionary'
 import { useAddWordToReview } from '@/hooks/useReviews'
-import { useLanguages } from '@/hooks/useLanguages'
-import { useUiStore } from '@/stores/uiStore'
+import { useLanguages, useStudyLanguage } from '@/hooks/useLanguages'
 import type { LevelCount, WordSummary } from '@/types/domain'
 import { cn } from '@/lib/cn'
 
@@ -74,11 +73,11 @@ function getPosLabel(pos: string): string {
 
 export function VocabularyPage() {
   const navigate = useNavigate()
-  const selectedLanguageCode = useUiStore((s) => s.selectedLanguageCode)
-  const setSelectedLanguageCode = useUiStore((s) => s.setSelectedLanguageCode)
-
-  const { data: languages, isLoading: isLanguagesLoading } = useLanguages()
-  const currentLanguage = (languages ?? []).find((l) => l.code === selectedLanguageCode)
+  // The dictionary of the language the learner studies (D70); changed in the course switcher.
+  const study = useStudyLanguage()
+  const selectedLanguageCode = study.code
+  const { isLoading: isLanguagesLoading } = useLanguages()
+  const currentLanguage = study.language
   const isSupported = Boolean(currentLanguage)
 
   // Search & filter state
@@ -314,18 +313,7 @@ export function VocabularyPage() {
                 </p>
               </div>
             }
-          >
-            {languages?.some((l) => l.code === 'ja') && (
-              <Button
-                type="primary"
-                size="large"
-                onClick={() => setSelectedLanguageCode('ja')}
-                className="!rounded-2xl !bg-[#58cc02] hover:!bg-[#61e002] !border-b-4 !border-[#46a302] !text-white font-black cursor-pointer transition-all mt-2"
-              >
-                Chuyển sang Tiếng Nhật 🇯🇵
-              </Button>
-            )}
-          </Empty>
+          ></Empty>
         </Card>
       )}
 
@@ -778,13 +766,13 @@ export function VocabularyPage() {
             )}
 
             {/* Stroke order diagram if word has Kanji */}
-            {wordDetail.written && selectedLanguageCode === 'ja' && (
+            {wordDetail.written && study.usesKana && (
               <div className="space-y-2 pt-2">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
                   Thứ tự nét viết chữ Hán (Stroke Order)
                 </h4>
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#131F24] border-2 border-slate-100 dark:border-slate-800 flex justify-center">
-                  <WordStrokeOrder word={wordDetail.written} languageCode="ja" />
+                  <WordStrokeOrder word={wordDetail.written} languageCode={selectedLanguageCode} />
                 </div>
               </div>
             )}

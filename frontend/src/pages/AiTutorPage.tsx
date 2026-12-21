@@ -13,7 +13,6 @@ import {
   PlusOutlined,
   ThunderboltOutlined,
 } from '@ant-design/icons'
-import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
 import { ChatWindow } from '@/components/ai-tutor/ChatWindow'
 import { ConversationList } from '@/components/ai-tutor/ConversationList'
 import { ConversationSummaryCard } from '@/components/ai-tutor/ConversationSummaryCard'
@@ -33,9 +32,8 @@ import {
   useSendConversationMessage,
 } from '@/hooks/useAiTutor'
 import { useProfile } from '@/hooks/useAccount'
-import { useActiveLanguageCode } from '@/hooks/useLanguages'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { useFinishedUnits } from '@/hooks/useLearning'
-import { useUiStore } from '@/stores/uiStore'
 import { ApiError } from '@/api/client'
 import { streamConversationMessage, UNIT_SCENARIO } from '@/api/ai'
 import type { ConversationMessageItem, ConversationSummaryResult } from '@/api/ai'
@@ -724,8 +722,9 @@ function ChatTab({
 }
 
 export function AiTutorPage() {
-  const languageCode = useActiveLanguageCode()
-  const setSelectedLanguageCode = useUiStore((state) => state.setSelectedLanguageCode)
+  // D78: the tutor practises the language the learner studies; it is changed in the course switcher.
+  const study = useStudyLanguage()
+  const languageCode = study.code || undefined
   const [mode, setMode] = useState<AiTutorMode>('chat')
   const [params] = useSearchParams()
 
@@ -759,9 +758,11 @@ export function AiTutorPage() {
             </div>
           </Flex>
 
-          <div className="w-full sm:w-44 shrink-0">
-            <LanguageSwitcher value={languageCode ?? ''} onChange={setSelectedLanguageCode} />
-          </div>
+          {study.language && (
+            <Tag className="!m-0 !self-start !rounded-full !px-3 !py-1 !text-sm !font-bold sm:!self-center">
+              {study.language.name}
+            </Tag>
+          )}
         </Flex>
       </Card>
 

@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AiTutorPage } from './AiTutorPage'
 import { ApiError } from '@/api/client'
+import { StudyLanguageProvider } from '@/hooks/useLanguages'
 import type { ConversationMessageItem } from '@/api/ai'
 
 vi.mock('@/api/ai', () => ({
@@ -73,6 +74,7 @@ vi.mock('@/api/account', () => ({
       goal: 'JLPT',
       dailyMinutes: 10,
       dailyNewItems: 10,
+      studyLanguage: 'ja',
     }),
   ),
 }))
@@ -88,7 +90,9 @@ function renderAiTutorPage(entry = '/ai-tutor') {
   return render(
     <QueryClientProvider client={queryClient}>
       <MemoryRouter initialEntries={[entry]}>
-        <AiTutorPage />
+        <StudyLanguageProvider>
+          <AiTutorPage />
+        </StudyLanguageProvider>
       </MemoryRouter>
     </QueryClientProvider>,
   )

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Link } from 'react-router-dom'
 import { Alert, Flex, Input, Spin, Tag } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
@@ -11,6 +12,7 @@ import { GRAMMAR_MASTERY, groupGrammar } from '@/lib/grammarBook'
  * of lessons not done yet stay readable as reference, dimmed.
  */
 export function GrammarPage() {
+  const study = useStudyLanguage()
   const book = useGrammarBook()
   const [query, setQuery] = useState('')
 
@@ -56,7 +58,7 @@ export function GrammarPage() {
                     <Flex align="center" justify="space-between" gap={8}>
                       <Flex vertical className="min-w-0">
                         <span
-                          lang="ja"
+                          lang={study.code || undefined}
                           className="truncate text-lg font-bold text-slate-800 dark:text-slate-100"
                         >
                           {item.pattern}

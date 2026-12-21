@@ -19,8 +19,9 @@ vi.mock('@/hooks/useAccount', () => ({
   }),
 }))
 
+let enabled = [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }]
 vi.mock('@/hooks/useLanguages', () => ({
-  useLanguages: () => ({ data: [{ id: 3, code: 'ja', name: 'Japanese' }] }),
+  useLanguages: () => ({ data: enabled }),
 }))
 
 function renderOnboarding() {
@@ -54,7 +55,8 @@ function answer(start: RegExp, goal: RegExp, minutes: RegExp) {
 describe('OnboardingPage', () => {
   beforeEach(() => {
     mutate.mockClear()
-    useUiStore.setState({ isOnboarded: false, selectedLanguageCode: 'en' })
+    useUiStore.setState({ isOnboarded: false })
+    enabled = [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }]
   })
 
   it('offers only enabled languages; English and Chinese are coming soon', () => {
@@ -71,10 +73,9 @@ describe('OnboardingPage', () => {
 
     answer(/mới bắt đầu/i, /thi chứng chỉ/i, /15 phút/i)
 
-    expect(mutate).toHaveBeenCalledWith({ goal: 'JLPT', dailyMinutes: 15 })
+    expect(mutate).toHaveBeenCalledWith({ goal: 'JLPT', dailyMinutes: 15, studyLanguage: 'ja' })
     expect(screen.getByText('Today page')).toBeInTheDocument()
     expect(useUiStore.getState().isOnboarded).toBe(true)
-    expect(useUiStore.getState().selectedLanguageCode).toBe('ja')
   })
 
   it('sends a learner who can read kana to the placement test', () => {
@@ -82,7 +83,33 @@ describe('OnboardingPage', () => {
 
     answer(/đã đọc được kana/i, /du lịch/i, /^5 phút/i)
 
-    expect(mutate).toHaveBeenCalledWith({ goal: 'TRAVEL', dailyMinutes: 5 })
+    expect(mutate).toHaveBeenCalledWith({ goal: 'TRAVEL', dailyMinutes: 5, studyLanguage: 'ja' })
     expect(screen.getByText('Placement page')).toBeInTheDocument()
+  })
+
+  it('saves English as the study language and starts it at A1 unit 1', () => {
+    enabled = [
+      { id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' },
+      { id: 4, code: 'en', name: 'English', speechLocale: 'en-US' },
+    ]
+    renderOnboarding()
+
+    fireEvent.click(screen.getByRole('button', { name: /english/i }))
+    next()
+    expect(screen.queryByRole('button', { name: /đã đọc được kana/i })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /mới bắt đầu/i }))
+    next()
+    fireEvent.click(screen.getByRole('button', { name: /giao tiếp/i }))
+    next()
+    fireEvent.click(screen.getByRole('button', { name: /^10 phút/i }))
+    next()
+    fireEvent.click(screen.getByRole('button', { name: /bắt đầu học ngay/i }))
+
+    expect(mutate).toHaveBeenCalledWith({
+      goal: 'CONVERSATION',
+      dailyMinutes: 10,
+      studyLanguage: 'en',
+    })
+    expect(screen.getByText('Today page')).toBeInTheDocument()
   })
 })
