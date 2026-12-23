@@ -1,0 +1,154 @@
+# key	meanings in Vietnamese (a|b)	English meanings kept	note for the learner
+en.word.one	một	one
+en.word.two	hai	two
+en.word.three	ba	three
+en.word.four	bốn	four
+en.word.five	năm	five
+en.word.six	sáu	six
+en.word.seven	bảy	seven
+en.word.eight	tám	eight
+en.word.nine	chín	nine
+en.word.ten	mười	ten
+en.word.eleven	mười một	eleven
+en.word.twelve	mười hai	twelve
+en.word.twenty	hai mươi	twenty	Từ 21 trở đi ghép bằng dấu gạch: twenty-one, twenty-two.
+en.word.thirty	ba mươi	thirty	Thirteen (13) và thirty (30) rất dễ nhầm: thirTEEN nhấn ở cuối, THIRty nhấn ở đầu.
+en.word.hundred	một trăm	hundred	Không thêm -s: one hundred, two hundred.
+en.word.how	thế nào	how	How old are you? hỏi tuổi; How are you? hỏi thăm sức khỏe.
+en.word.age	tuổi	age
+en.word.time	thời gian|giờ	time	What time is it? hỏi mấy giờ.
+en.word.o-clock	giờ đúng	o'clock	Chỉ dùng với giờ chẵn: It's three o'clock.
+en.word.hour	giờ (khoảng thời gian)|tiếng	hour	Chữ h câm: đọc như our.
+en.word.minute	phút	minute
+en.word.half	một nửa|rưỡi	half	half past two = hai giờ rưỡi. Số nhiều là halves.
+en.word.past	qua|sau (giờ)	past	ten past five = năm giờ mười.
+en.word.clock	đồng hồ (treo tường|để bàn)	clock	Đồng hồ đeo tay là watch.
+en.word.now	bây giờ	now
+en.word.early	sớm	early
+en.word.late	muộn|trễ	late
+en.word.monday	thứ Hai	Monday	Tên thứ luôn viết hoa.
+en.word.tuesday	thứ Ba	Tuesday
+en.word.wednesday	thứ Tư	Wednesday	Chữ d câm: đọc là WENZ-day.
+en.word.thursday	thứ Năm	Thursday
+en.word.friday	thứ Sáu	Friday
+en.word.saturday	thứ Bảy	Saturday
+en.word.sunday	Chủ nhật	Sunday
+en.word.day	ngày	day
+en.word.week	tuần	week
+en.word.today	hôm nay	today
+en.word.tomorrow	ngày mai	tomorrow
+en.word.weekend	cuối tuần	weekend	Dùng on the weekend (Mỹ) hay at the weekend (Anh).
+en.word.when	khi nào	when
+en.word.on	vào (thứ|ngày)|trên	on	Dùng với thứ và ngày: on Monday, on May 5.
+en.word.month	tháng	month
+en.word.year	năm	year
+en.word.birthday	sinh nhật	birthday
+en.word.date	ngày (trong tháng)|ngày tháng	date
+en.word.january	tháng Một	January	Tên tháng luôn viết hoa.
+en.word.february	tháng Hai	February	Chữ r đầu thường bị bỏ khi nói nhanh.
+en.word.march	tháng Ba	March
+en.word.april	tháng Tư	April
+en.word.may	tháng Năm	May
+en.word.june	tháng Sáu	June
+en.word.july	tháng Bảy	July
+en.word.august	tháng Tám	August
+en.word.september	tháng Chín	September
+en.word.october	tháng Mười	October
+en.word.november	tháng Mười một	November
+en.word.december	tháng Mười hai	December
+en.word.in	trong|vào (tháng|năm|buổi)	in	Dùng với tháng và năm: in June, in 2025.
+en.word.at	lúc|tại	at	Dùng với giờ: at seven o'clock.
+en.word.get	nhận được|trở nên	get	get up = thức dậy.
+en.word.up	lên	up	get up, wake up.
+en.word.wake	thức dậy	wake	Hay đi với up: wake up.
+en.word.wash	rửa|giặt	wash
+en.word.brush	chải|đánh (răng)	brush	brush your teeth = đánh răng.
+en.word.teeth	răng (nhiều)	teeth	Số ít là tooth.
+en.word.breakfast	bữa sáng	breakfast
+en.word.lunch	bữa trưa	lunch
+en.word.dinner	bữa tối	dinner	Cũng chỉ bữa ăn chính trong ngày.
+en.word.eat	ăn	eat
+en.word.drink	uống	drink
+en.word.go	đi	go	He goes, she goes: ngôi thứ ba thêm -es.
+en.word.work	làm việc	work
+en.word.school	trường học	school
+en.word.home	nhà	home	go home không cần to.
+en.word.come	đến	come
+en.word.study	học	study	He studies: y đổi thành ies.
+en.word.read	đọc	read	Đọc là /ɹid/, quá khứ cũng viết read nhưng đọc /ɹɛd/.
+en.word.write	viết	write
+en.word.watch-v	xem	watch	He watches: thêm -es.
+en.word.tv	ti vi	TV
+en.word.listen	nghe	listen	Luôn đi với to: listen to music.
+en.word.music	âm nhạc	music
+en.word.cook	nấu ăn	cook
+en.word.clean	dọn dẹp|lau chùi	clean
+en.word.sleep	ngủ	sleep
+en.word.bed	giường	bed	go to bed = đi ngủ.
+en.word.play	chơi	play
+en.word.walk	đi bộ	walk
+en.word.do	làm	do	Cũng là trợ động từ: Do you work?
+en.word.every	mỗi|mọi	every	every day = mỗi ngày.
+en.word.always	luôn luôn	always	Đứng trước động từ thường, sau be.
+en.word.usually	thường (theo thói quen)	usually
+en.word.often	hay|thường xuyên	often	Chữ t thường câm: OFF-en. Often (hay làm) nhẹ hơn usually (gần như lúc nào cũng vậy).
+en.word.sometimes	đôi khi	sometimes
+en.word.never	không bao giờ	never
+en.word.live	sống|ở	live	Đọc /lɪv/. Khác với tính từ live /laɪv/.
+en.word.like	thích	like
+en.word.love	yêu|rất thích	love
+en.word.want	muốn	want
+en.word.need	cần	need
+en.word.morning	buổi sáng	morning	in the morning = vào buổi sáng.
+en.word.after	sau|sau khi	after
+en.word.before	trước|trước khi	before
+en.word.then	sau đó	then
+en.word.food	đồ ăn|thức ăn	food	Không đếm được: không nói foods.
+en.word.water	nước	water	Không đếm được.
+en.word.rice	cơm|gạo	rice	Không đếm được.
+en.word.bread	bánh mì	bread	Không đếm được: a piece of bread.
+en.word.milk	sữa	milk
+en.word.coffee	cà phê	coffee
+en.word.tea	trà	tea
+en.word.juice	nước ép	juice
+en.word.meat	thịt	meat
+en.word.chicken	gà|thịt gà	chicken
+en.word.fish	cá	fish
+en.word.fruit	trái cây	fruit
+en.word.vegetable	rau củ	vegetable	Thường dùng số nhiều: vegetables.
+en.word.banana	chuối	banana
+en.word.orange	cam	orange	Cũng là màu cam.
+en.word.tomato	cà chua	tomato
+en.word.potato	khoai tây	potato
+en.word.sugar	đường	sugar
+en.word.salt	muối	salt
+en.word.cake	bánh ngọt	cake
+en.word.soup	súp|canh	soup
+en.word.shop	cửa hàng	shop
+en.word.market	chợ	market
+en.word.buy	mua	buy
+en.word.sell	bán	sell
+en.word.price	giá	price
+en.word.money	tiền	money	Không đếm được.
+en.word.dollar	đô la	dollar
+en.word.cheap	rẻ	cheap
+en.word.expensive	đắt	expensive
+en.word.much	nhiều	much	Dùng với danh từ không đếm được: how much water.
+en.word.many	nhiều	many	Dùng với danh từ đếm được số nhiều: how many eggs.
+en.word.some	một ít|một vài	some	Thường dùng trong câu khẳng định và lời mời, đề nghị.
+en.word.any	nào	any	Dùng trong câu phủ định và câu hỏi.
+en.word.lot	rất nhiều	lot	a lot of = rất nhiều.
+en.word.bottle	chai	bottle
+en.word.glass	cái ly|cốc thủy tinh	glass	a glass of water.
+en.word.bowl	cái bát	bowl
+en.word.plate	cái đĩa	plate
+en.word.hungry	đói	hungry
+en.word.thirsty	khát	thirsty
+en.word.delicious	ngon	delicious
+en.word.please	làm ơn|xin vui lòng	please
+en.word.menu	thực đơn	menu
+en.word.order	gọi (món)|đặt	order
+en.word.would	trợ động từ lịch sự	would	would like = muốn (lịch sự).
+en.word.hot	nóng|cay	hot	Cũng dùng cho món cay.
+en.word.cold	lạnh	cold
+en.word.sweet	ngọt	sweet

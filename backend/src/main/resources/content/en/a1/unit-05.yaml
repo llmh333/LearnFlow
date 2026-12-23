@@ -1,0 +1,602 @@
+# A1 Unit 5 — Thói quen hằng ngày (R8). Words: unit-04-06.words.yaml. AI-drafted; a person must review
+# before flipping status to reviewed.
+units:
+  - key: en.a1.u05
+    course: en.course.a1
+    position: 5
+    title: Thói quen hằng ngày
+    description: 'Nói về một ngày của bạn bằng thì hiện tại đơn: thói quen, tần suất, phủ định và câu hỏi.'
+    canDo:
+      - 'Kể lại buổi sáng và một ngày của mình: "I get up at six. I brush my teeth."'
+      - 'Nói về người khác với -s: "She works at a school."'
+      - 'Nói tần suất với always, usually, often, sometimes, never.'
+      - 'Phủ định và hỏi bằng do／does: "I do not eat meat. Do you live in Hanoi?"'
+    status: draft
+    lessons:
+      - key: en.a1.u05.l01
+        title: Buổi sáng của tôi
+        status: draft
+        items:
+          - en.word.wake
+          - en.word.get
+          - en.word.up
+          - en.word.wash
+          - en.word.brush
+          - en.word.teeth
+          - en.word.breakfast
+          - en.word.morning
+          - en.word.eat
+          - en.word.drink
+          - en.word.then
+          - en.grammar.present-simple
+          - en.sentence.i-wake-up-at-six-o-clock
+          - en.sentence.i-get-up-at-half-past-six
+          - en.sentence.i-wash-my-face
+          - en.sentence.i-brush-my-teeth
+          - en.sentence.we-eat-breakfast-at-seven
+          - en.sentence.they-drink-coffee-in-the-morning
+          - en.sentence.you-eat-rice-and-fish-every-day
+          - en.sentence.then-i-go-to-school
+          - en.sentence.i-get-up-at-six
+      - key: en.a1.u05.l02
+        title: Ở trường và ở nhà
+        status: draft
+        items:
+          - en.word.go
+          - en.word.work
+          - en.word.school
+          - en.word.home
+          - en.word.come
+          - en.word.study
+          - en.word.read
+          - en.word.write
+          - en.word.listen
+          - en.word.music
+          - en.word.lunch
+          - en.word.dinner
+          - en.word.after
+          - en.word.before
+          - en.grammar.he-she-s
+          - en.sentence.i-go-to-school-at-eight
+          - en.sentence.we-go-home-after-school
+          - en.sentence.i-read-a-book-before-bed
+          - en.sentence.i-study-english-every-day
+          - en.sentence.they-come-home-at-five
+          - en.sentence.he-works-at-a-school
+          - en.sentence.she-works-at-home
+          - en.sentence.he-studies-at-night
+          - en.sentence.she-goes-to-school-by-bus
+          - en.sentence.my-mother-writes-a-letter
+          - en.sentence.my-father-reads-the-news
+          - en.sentence.the-teacher-listens-to-music
+          - en.sentence.lan-wakes-up-at-six
+          - en.sentence.she-eats-breakfast-with-her-family
+          - en.sentence.then-she-goes-to-school
+          - en.sentence.she-studies-english-every-day
+          - en.sentence.after-school-she-goes-home
+          - en.sentence.she-reads-a-book-before-bed
+      - key: en.a1.u05.l03
+        title: Việc nhà và thời gian rảnh
+        status: draft
+        items:
+          - en.word.watch-v
+          - en.word.tv
+          - en.word.cook
+          - en.word.clean
+          - en.word.play
+          - en.word.walk
+          - en.word.sleep
+          - en.word.bed
+          - en.word.every
+          - en.word.always
+          - en.word.usually
+          - en.word.often
+          - en.word.sometimes
+          - en.word.never
+          - en.grammar.frequency-adverbs
+          - en.sentence.she-cooks-dinner-at-six
+          - en.sentence.he-cleans-the-kitchen
+          - en.sentence.my-dog-sleeps-in-my-bed
+          - en.sentence.the-dog-plays-in-the-garden
+          - en.sentence.i-always-get-up-early
+          - en.sentence.she-usually-walks-to-school
+          - en.sentence.he-often-watches-tv
+          - en.sentence.we-sometimes-play-games
+          - en.sentence.i-never-drink-coffee-at-night
+          - en.sentence.they-are-always-late
+          - en.sentence.i-walk-every-morning
+          - en.sentence.we-clean-the-house-every-week
+          - en.sentence.she-never-watches-tv-at-night
+          - en.sentence.what-do-you-do-on-sunday
+          - en.sentence.i-sometimes-play-games
+          - en.sentence.do-you-get-up-early-on-sunday
+          - en.sentence.i-never-get-up-early-on-sunday
+      - key: en.a1.u05.l04
+        title: Thích, muốn và hỏi đáp
+        status: draft
+        items:
+          - en.word.do
+          - en.word.live
+          - en.word.like
+          - en.word.love
+          - en.word.want
+          - en.word.need
+          - en.grammar.do-not
+          - en.grammar.do-does-question
+          - en.sentence.i-do-not-eat-meat
+          - en.sentence.she-does-not-drink-milk
+          - en.sentence.we-do-not-work-on-sunday
+          - en.sentence.he-does-not-like-coffee
+          - en.sentence.do-you-live-in-hanoi
+          - en.sentence.yes-i-do
+          - en.sentence.no-i-do-not
+          - en.sentence.does-she-work-on-sunday
+          - en.sentence.yes-she-does
+          - en.sentence.no-she-does-not
+          - en.sentence.i-like-music
+          - en.sentence.i-love-my-family
+          - en.sentence.i-want-a-cup-of-tea
+          - en.sentence.i-need-a-new-phone
+          - en.sentence.do-you-want-a-drink
+          - en.sentence.what-time-do-you-get-up
+          - en.sentence.i-always-get-up-at-six
+          - en.sentence.what-do-you-do
+          - en.sentence.i-am-a-teacher
+          - en.sentence.i-work-at-a-school
+          - en.sentence.do-you-like-your-job
+          - en.sentence.yes-i-do-i-love-it
+
+grammar:
+  - key: en.grammar.present-simple
+    status: draft
+    source: ai
+    pattern: I／you／we／they + V
+    meaningVi: tôi／bạn／chúng tôi／họ + động từ (thói quen)
+    explanationVi: >-
+      Thì hiện tại đơn nói về thói quen và việc lặp lại hằng ngày. Với I, you, we, they động từ giữ
+      nguyên: I get up, they drink. Tiếng Việt không đổi hình thức động từ nên người Việt hay quên -s;
+      hãy để ý ở bài này: chủ ngữ đổi thì động từ có thể đổi. Thời gian đứng cuối câu: I get up at
+      six.
+    level: a1
+    examples:
+      - en.sentence.i-wake-up-at-six-o-clock
+      - en.sentence.we-eat-breakfast-at-seven
+      - en.sentence.they-drink-coffee-in-the-morning
+  - key: en.grammar.he-she-s
+    status: draft
+    source: ai
+    pattern: he／she／it + V-s
+    meaningVi: anh ấy／cô ấy／nó + động từ thêm -s
+    explanationVi: >-
+      Với he, she, it (và một người hay một vật số ít như my mother, the teacher) động từ thêm -s: he
+      works, she walks. Động từ tận cùng -ch, -sh, -s, -x, -o thêm -es: watches, washes, goes. Tận
+      cùng phụ âm + y đổi y thành ies: study → studies. Have đổi thành has: she has a book. Đây là lỗi
+      người Việt rất hay mắc: nhớ -s khi nói về một người khác.
+    level: a1
+    examples:
+      - en.sentence.he-works-at-a-school
+      - en.sentence.she-goes-to-school-by-bus
+      - en.sentence.he-studies-at-night
+  - key: en.grammar.frequency-adverbs
+    status: draft
+    source: ai
+    pattern: S + always／usually／often／sometimes／never + V
+    meaningVi: luôn luôn／thường／hay／đôi khi／không bao giờ
+    explanationVi: >-
+      Trạng từ chỉ tần suất đứng trước động từ thường: I always get up early, she usually walks. Với
+      be thì đứng sau be: They are always late. Never đã mang nghĩa phủ định nên không dùng thêm not:
+      I never drink coffee at night. Every day, every week đứng cuối câu: I walk every morning.
+    level: a1
+    examples:
+      - en.sentence.i-always-get-up-early
+      - en.sentence.she-usually-walks-to-school
+      - en.sentence.i-never-drink-coffee-at-night
+  - key: en.grammar.do-not
+    status: draft
+    source: ai
+    pattern: S + do／does + not + V
+    meaningVi: không + động từ
+    explanationVi: >-
+      Phủ định của động từ thường dùng do not (don't) với I, you, we, they và does not (doesn't) với
+      he, she, it. Sau does not động từ trở về dạng gốc, không thêm -s nữa: She does not work (không
+      nói "she does not works"). Câu phủ định với be thì dùng am not, is not, are not.
+    level: a1
+    examples:
+      - en.sentence.i-do-not-eat-meat
+      - en.sentence.she-does-not-drink-milk
+      - en.sentence.we-do-not-work-on-sunday
+  - key: en.grammar.do-does-question
+    status: draft
+    source: ai
+    pattern: do／does + S + V
+    meaningVi: … có … không?
+    explanationVi: >-
+      Câu hỏi yes/no với động từ thường mở đầu bằng do hoặc does: Do you live in Hanoi? Does she work
+      on Sunday? Does dùng với he, she, it và động từ sau đó là dạng gốc. Trả lời ngắn: Yes, I do. /
+      No, I do not. / Yes, she does. / No, she does not. Câu hỏi có từ để hỏi: What time do you get
+      up?
+    level: a1
+    examples:
+      - en.sentence.do-you-live-in-hanoi
+      - en.sentence.does-she-work-on-sunday
+      - en.sentence.what-time-do-you-get-up
+
+sentences:
+  - key: en.sentence.i-wake-up-at-six-o-clock
+    status: draft
+    source: ai
+    text: I wake up at six o'clock.
+    translationVi: Tôi thức dậy lúc sáu giờ.
+  - key: en.sentence.i-get-up-at-half-past-six
+    status: draft
+    source: ai
+    text: I get up at half past six.
+    translationVi: Tôi dậy lúc sáu giờ rưỡi.
+  - key: en.sentence.i-wash-my-face
+    status: draft
+    source: ai
+    text: I wash my face.
+    translationVi: Tôi rửa mặt.
+  - key: en.sentence.i-brush-my-teeth
+    status: draft
+    source: ai
+    text: I brush my teeth.
+    translationVi: Tôi đánh răng.
+  - key: en.sentence.we-eat-breakfast-at-seven
+    status: draft
+    source: ai
+    text: We eat breakfast at seven.
+    translationVi: Chúng tôi ăn sáng lúc bảy giờ.
+  - key: en.sentence.they-drink-coffee-in-the-morning
+    status: draft
+    source: ai
+    text: They drink coffee in the morning.
+    translationVi: Họ uống cà phê vào buổi sáng.
+  - key: en.sentence.you-eat-rice-and-fish-every-day
+    status: draft
+    source: ai
+    text: You eat rice and fish every day.
+    translationVi: Bạn ăn cơm với cá mỗi ngày.
+  - key: en.sentence.then-i-go-to-school
+    status: draft
+    source: ai
+    text: Then I go to school.
+    translationVi: Sau đó tôi đến trường.
+  - key: en.sentence.i-go-to-school-at-eight
+    status: draft
+    source: ai
+    text: I go to school at eight.
+    translationVi: Tôi đến trường lúc tám giờ.
+  - key: en.sentence.we-go-home-after-school
+    status: draft
+    source: ai
+    text: We go home after school.
+    translationVi: Chúng tôi về nhà sau giờ học.
+  - key: en.sentence.i-read-a-book-before-bed
+    status: draft
+    source: ai
+    text: I read a book before bed.
+    translationVi: Tôi đọc sách trước khi đi ngủ.
+  - key: en.sentence.i-study-english-every-day
+    status: draft
+    source: ai
+    text: I study English every day.
+    translationVi: Tôi học tiếng Anh mỗi ngày.
+  - key: en.sentence.they-come-home-at-five
+    status: draft
+    source: ai
+    text: They come home at five.
+    translationVi: Họ về nhà lúc năm giờ.
+  - key: en.sentence.he-works-at-a-school
+    status: draft
+    source: ai
+    text: He works at a school.
+    translationVi: Anh ấy làm việc ở một trường học.
+  - key: en.sentence.she-works-at-home
+    status: draft
+    source: ai
+    text: She works at home.
+    translationVi: Cô ấy làm việc ở nhà.
+  - key: en.sentence.he-studies-at-night
+    status: draft
+    source: ai
+    text: He studies at night.
+    translationVi: Anh ấy học vào buổi tối.
+  - key: en.sentence.she-goes-to-school-by-bus
+    status: draft
+    source: ai
+    text: She goes to school by bus.
+    translationVi: Cô ấy đến trường bằng xe buýt.
+  - key: en.sentence.my-mother-writes-a-letter
+    status: draft
+    source: ai
+    text: My mother writes a letter.
+    translationVi: Mẹ tôi viết một lá thư.
+  - key: en.sentence.my-father-reads-the-news
+    status: draft
+    source: ai
+    text: My father reads the news.
+    translationVi: Bố tôi đọc tin tức.
+  - key: en.sentence.the-teacher-listens-to-music
+    status: draft
+    source: ai
+    text: The teacher listens to music.
+    translationVi: Cô giáo nghe nhạc.
+  - key: en.sentence.she-cooks-dinner-at-six
+    status: draft
+    source: ai
+    text: She cooks dinner at six.
+    translationVi: Cô ấy nấu bữa tối lúc sáu giờ.
+  - key: en.sentence.he-cleans-the-kitchen
+    status: draft
+    source: ai
+    text: He cleans the kitchen.
+    translationVi: Anh ấy dọn bếp.
+  - key: en.sentence.my-dog-sleeps-in-my-bed
+    status: draft
+    source: ai
+    text: My dog sleeps in my bed.
+    translationVi: Con chó của tôi ngủ trên giường của tôi.
+  - key: en.sentence.the-dog-plays-in-the-garden
+    status: draft
+    source: ai
+    text: The dog plays in the garden.
+    translationVi: Con chó chơi ở ngoài vườn.
+  - key: en.sentence.i-always-get-up-early
+    status: draft
+    source: ai
+    text: I always get up early.
+    translationVi: Tôi luôn dậy sớm.
+  - key: en.sentence.she-usually-walks-to-school
+    status: draft
+    source: ai
+    text: She usually walks to school.
+    translationVi: Cô ấy thường đi bộ đến trường.
+  - key: en.sentence.he-often-watches-tv
+    status: draft
+    source: ai
+    text: He often watches TV.
+    translationVi: Anh ấy thường xem ti vi.
+  - key: en.sentence.we-sometimes-play-games
+    status: draft
+    source: ai
+    text: We sometimes play games.
+    translationVi: Thỉnh thoảng chúng tôi chơi trò chơi.
+  - key: en.sentence.i-never-drink-coffee-at-night
+    status: draft
+    source: ai
+    text: I never drink coffee at night.
+    translationVi: Tôi không bao giờ uống cà phê vào buổi tối.
+  - key: en.sentence.they-are-always-late
+    status: draft
+    source: ai
+    text: They are always late.
+    translationVi: Họ luôn đến muộn.
+  - key: en.sentence.i-walk-every-morning
+    status: draft
+    source: ai
+    text: I walk every morning.
+    translationVi: Tôi đi bộ mỗi buổi sáng.
+  - key: en.sentence.we-clean-the-house-every-week
+    status: draft
+    source: ai
+    text: We clean the house every week.
+    translationVi: Chúng tôi dọn nhà mỗi tuần.
+  - key: en.sentence.i-do-not-eat-meat
+    status: draft
+    source: ai
+    text: I do not eat meat.
+    translationVi: Tôi không ăn thịt.
+  - key: en.sentence.she-does-not-drink-milk
+    status: draft
+    source: ai
+    text: She does not drink milk.
+    translationVi: Cô ấy không uống sữa.
+  - key: en.sentence.we-do-not-work-on-sunday
+    status: draft
+    source: ai
+    text: We do not work on Sunday.
+    translationVi: Chúng tôi không làm việc vào Chủ nhật.
+  - key: en.sentence.he-does-not-like-coffee
+    status: draft
+    source: ai
+    text: He does not like coffee.
+    translationVi: Anh ấy không thích cà phê.
+  - key: en.sentence.do-you-live-in-hanoi
+    status: draft
+    source: ai
+    text: Do you live in Hanoi?
+    translationVi: Bạn sống ở Hà Nội à?
+  - key: en.sentence.yes-i-do
+    status: draft
+    source: ai
+    text: Yes, I do.
+    translationVi: Vâng, có.
+  - key: en.sentence.no-i-do-not
+    status: draft
+    source: ai
+    text: No, I do not.
+    translationVi: Không, tôi không.
+  - key: en.sentence.does-she-work-on-sunday
+    status: draft
+    source: ai
+    text: Does she work on Sunday?
+    translationVi: Cô ấy có làm việc vào Chủ nhật không?
+  - key: en.sentence.yes-she-does
+    status: draft
+    source: ai
+    text: Yes, she does.
+    translationVi: Có, cô ấy có.
+  - key: en.sentence.no-she-does-not
+    status: draft
+    source: ai
+    text: No, she does not.
+    translationVi: Không, cô ấy không.
+  - key: en.sentence.i-like-music
+    status: draft
+    source: ai
+    text: I like music.
+    translationVi: Tôi thích âm nhạc.
+  - key: en.sentence.i-love-my-family
+    status: draft
+    source: ai
+    text: I love my family.
+    translationVi: Tôi yêu gia đình tôi.
+  - key: en.sentence.i-want-a-cup-of-tea
+    status: draft
+    source: ai
+    text: I want a cup of tea.
+    translationVi: Tôi muốn một tách trà.
+  - key: en.sentence.i-need-a-new-phone
+    status: draft
+    source: ai
+    text: I need a new phone.
+    translationVi: Tôi cần một chiếc điện thoại mới.
+  - key: en.sentence.do-you-want-a-drink
+    status: draft
+    source: ai
+    text: Do you want a drink?
+    translationVi: Bạn có muốn uống gì không?
+  - key: en.sentence.what-do-you-do
+    status: draft
+    source: ai
+    text: What do you do?
+    translationVi: Bạn làm nghề gì?
+  - key: en.sentence.i-work-at-a-school
+    status: draft
+    source: ai
+    text: I work at a school.
+    translationVi: Tôi làm việc ở một trường học.
+  - key: en.sentence.i-get-up-at-six
+    status: draft
+    source: ai
+    text: I get up at six.
+    translationVi: Tôi dậy lúc sáu giờ.
+  - key: en.sentence.i-sometimes-play-games
+    status: draft
+    source: ai
+    text: I sometimes play games.
+    translationVi: Đôi khi tôi chơi trò chơi.
+  - key: en.sentence.what-do-you-do-on-sunday
+    status: draft
+    source: ai
+    text: What do you do on Sunday?
+    translationVi: Chủ nhật bạn làm gì?
+  - key: en.sentence.i-never-get-up-early-on-sunday
+    status: draft
+    source: ai
+    text: I never get up early on Sunday!
+    translationVi: Chủ nhật tôi không bao giờ dậy sớm!
+  - key: en.sentence.do-you-get-up-early-on-sunday
+    status: draft
+    source: ai
+    text: Do you get up early on Sunday?
+    translationVi: Chủ nhật bạn có dậy sớm không?
+  - key: en.sentence.do-you-like-your-job
+    status: draft
+    source: ai
+    text: Do you like your job?
+    translationVi: Bạn có thích công việc của mình không?
+  - key: en.sentence.yes-i-do-i-love-it
+    status: draft
+    source: ai
+    text: Yes, I do. I love it.
+    translationVi: Có, tôi thích. Tôi rất thích.
+  - key: en.sentence.what-time-do-you-get-up
+    status: draft
+    source: ai
+    text: What time do you get up?
+    translationVi: Bạn dậy lúc mấy giờ?
+  - key: en.sentence.i-always-get-up-at-six
+    status: draft
+    source: ai
+    text: I always get up at six.
+    translationVi: Tôi luôn dậy lúc sáu giờ.
+  - key: en.sentence.lan-wakes-up-at-six
+    status: draft
+    source: ai
+    text: Lan wakes up at six.
+    translationVi: Lan thức dậy lúc sáu giờ.
+  - key: en.sentence.she-eats-breakfast-with-her-family
+    status: draft
+    source: ai
+    text: She eats breakfast with her family.
+    translationVi: Cô ấy ăn sáng cùng gia đình.
+  - key: en.sentence.then-she-goes-to-school
+    status: draft
+    source: ai
+    text: Then she goes to school.
+    translationVi: Sau đó cô ấy đến trường.
+  - key: en.sentence.she-studies-english-every-day
+    status: draft
+    source: ai
+    text: She studies English every day.
+    translationVi: Cô ấy học tiếng Anh mỗi ngày.
+  - key: en.sentence.after-school-she-goes-home
+    status: draft
+    source: ai
+    text: After school she goes home.
+    translationVi: Tan học cô ấy về nhà.
+  - key: en.sentence.she-never-watches-tv-at-night
+    status: draft
+    source: ai
+    text: She never watches TV at night.
+    translationVi: Cô ấy không bao giờ xem ti vi vào buổi tối.
+  - key: en.sentence.she-reads-a-book-before-bed
+    status: draft
+    source: ai
+    text: She reads a book before bed.
+    translationVi: Cô ấy đọc sách trước khi đi ngủ.
+
+passages:
+  - key: en.passage.a1.u05.l01
+    lesson: en.a1.u05.l01
+    kind: reading
+    title: Buổi sáng của tôi
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.i-get-up-at-six }
+      - { sentence: en.sentence.i-wash-my-face }
+      - { sentence: en.sentence.i-brush-my-teeth }
+      - { sentence: en.sentence.we-eat-breakfast-at-seven }
+      - { sentence: en.sentence.then-i-go-to-school }
+  - key: en.passage.a1.u05.l02
+    lesson: en.a1.u05.l02
+    kind: reading
+    title: Một ngày của Lan
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.lan-wakes-up-at-six }
+      - { sentence: en.sentence.she-eats-breakfast-with-her-family }
+      - { sentence: en.sentence.then-she-goes-to-school }
+      - { sentence: en.sentence.she-studies-english-every-day }
+      - { sentence: en.sentence.after-school-she-goes-home }
+      - { sentence: en.sentence.she-reads-a-book-before-bed }
+  - key: en.passage.a1.u05.l03
+    lesson: en.a1.u05.l03
+    kind: dialogue
+    title: Cuối tuần của bạn
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-do-you-do-on-sunday }
+      - { speaker: 'Lan', sentence: en.sentence.i-sometimes-play-games }
+      - { speaker: 'Lan', sentence: en.sentence.we-clean-the-house-every-week }
+      - { speaker: 'Mark', sentence: en.sentence.do-you-get-up-early-on-sunday }
+      - { speaker: 'Lan', sentence: en.sentence.i-never-get-up-early-on-sunday }
+  - key: en.passage.a1.u05.l04
+    lesson: en.a1.u05.l04
+    kind: dialogue
+    title: Công việc của bạn
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-do-you-do }
+      - { speaker: 'Lan', sentence: en.sentence.i-am-a-teacher }
+      - { speaker: 'Lan', sentence: en.sentence.i-work-at-a-school }
+      - { speaker: 'Mark', sentence: en.sentence.do-you-like-your-job }
+      - { speaker: 'Lan', sentence: en.sentence.yes-i-do-i-love-it }
+      - { speaker: 'Mark', sentence: en.sentence.what-time-do-you-get-up }
+      - { speaker: 'Lan', sentence: en.sentence.i-always-get-up-at-six }

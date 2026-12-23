@@ -1,0 +1,533 @@
+# A1 Unit 4 — Số, giờ và ngày tháng (R8). Words: unit-04-06.words.yaml. AI-drafted; a person must review
+# before flipping status to reviewed.
+units:
+  - key: en.a1.u04
+    course: en.course.a1
+    position: 4
+    title: Số, giờ và ngày tháng
+    description: Đếm số, hỏi tuổi, nói giờ, các ngày trong tuần và tháng trong năm.
+    canDo:
+      - 'Đếm từ 1 đến 100 và nói được tuổi: "I am twenty years old."'
+      - 'Hỏi và nói giờ: "What time is it?" – "It is half past seven."'
+      - 'Nói được các thứ trong tuần và dùng on: "I work on Tuesday."'
+      - 'Nói được tháng và ngày sinh nhật: "My birthday is in May."'
+    status: draft
+    lessons:
+      - key: en.a1.u04.l01
+        title: Con số và tuổi
+        status: draft
+        items:
+          - en.word.one
+          - en.word.two
+          - en.word.three
+          - en.word.four
+          - en.word.five
+          - en.word.six
+          - en.word.seven
+          - en.word.eight
+          - en.word.nine
+          - en.word.ten
+          - en.word.eleven
+          - en.word.twelve
+          - en.word.twenty
+          - en.word.thirty
+          - en.word.hundred
+          - en.word.how
+          - en.word.age
+          - en.grammar.how-old
+          - en.sentence.one-two-three
+          - en.sentence.i-have-two-cats
+          - en.sentence.i-have-five-books
+          - en.sentence.there-are-seven-days-in-a-week
+          - en.sentence.the-bag-is-ten-dollars
+          - en.sentence.how-old-are-you
+          - en.sentence.i-am-twenty-years-old
+          - en.sentence.my-father-is-thirty-years-old
+          - en.sentence.how-old-is-your-sister
+          - en.sentence.she-is-twelve-years-old
+          - en.sentence.the-book-is-a-hundred-years-old
+      - key: en.a1.u04.l02
+        title: Mấy giờ rồi?
+        status: draft
+        items:
+          - en.word.time
+          - en.word.o-clock
+          - en.word.hour
+          - en.word.minute
+          - en.word.half
+          - en.word.past
+          - en.word.clock
+          - en.word.now
+          - en.word.early
+          - en.word.late
+          - en.grammar.what-time
+          - en.sentence.what-time-is-it
+          - en.sentence.it-is-three-o-clock
+          - en.sentence.it-is-ten-past-five
+          - en.sentence.it-is-half-past-seven
+          - en.sentence.it-is-twelve-o-clock-now
+          - en.sentence.i-am-early
+          - en.sentence.you-are-late
+          - en.sentence.the-clock-is-on-the-table
+          - en.sentence.what-time-is-the-class
+          - en.sentence.the-class-is-at-nine-o-clock
+          - en.sentence.wait-a-minute
+          - en.sentence.it-is-eleven-o-clock
+          - en.sentence.hello-mark-what-time-is-it
+          - en.sentence.it-is-half-past-eight
+          - en.sentence.the-class-is-at-nine-o-clock-we-are-early
+          - en.sentence.yes-we-are
+      - key: en.a1.u04.l03
+        title: Các ngày trong tuần
+        status: draft
+        items:
+          - en.word.monday
+          - en.word.tuesday
+          - en.word.wednesday
+          - en.word.thursday
+          - en.word.friday
+          - en.word.saturday
+          - en.word.sunday
+          - en.word.day
+          - en.word.week
+          - en.word.today
+          - en.word.tomorrow
+          - en.word.weekend
+          - en.word.when
+          - en.word.on
+          - en.grammar.on-day
+          - en.sentence.what-day-is-it-today
+          - en.sentence.it-is-monday-today
+          - en.sentence.today-is-friday
+          - en.sentence.i-work-on-tuesday
+          - en.sentence.i-am-at-home-on-sunday
+          - en.sentence.tomorrow-is-saturday
+          - en.sentence.we-study-on-wednesday-and-thursday
+          - en.sentence.when-is-the-party
+          - en.sentence.the-party-is-on-saturday
+          - en.sentence.the-weekend-is-saturday-and-sunday
+      - key: en.a1.u04.l04
+        title: Tháng và sinh nhật
+        status: draft
+        items:
+          - en.word.month
+          - en.word.year
+          - en.word.birthday
+          - en.word.date
+          - en.word.january
+          - en.word.february
+          - en.word.march
+          - en.word.april
+          - en.word.may
+          - en.word.june
+          - en.word.july
+          - en.word.august
+          - en.word.september
+          - en.word.october
+          - en.word.november
+          - en.word.december
+          - en.word.in
+          - en.word.at
+          - en.grammar.birthday-in-on
+          - en.sentence.my-birthday-is-in-may
+          - en.sentence.my-birthday-is-on-march-fifth
+          - en.sentence.when-is-your-birthday
+          - en.sentence.there-are-twelve-months-in-a-year
+          - en.sentence.january-is-the-first-month
+          - en.sentence.december-is-the-last-month
+          - en.sentence.it-is-cold-in-january
+          - en.sentence.what-is-the-date-today
+          - en.sentence.today-is-june-tenth
+          - en.sentence.her-birthday-is-on-april-second
+          - en.sentence.the-party-is-at-seven-o-clock
+          - en.sentence.it-is-my-birthday-today
+          - en.sentence.happy-birthday-lan
+          - en.sentence.thank-you-mark
+          - en.sentence.how-old-are-you-now-lan
+          - en.sentence.i-am-twenty-today
+          - en.sentence.the-party-is-on-saturday
+          - en.sentence.see-you-on-saturday
+
+grammar:
+  - key: en.grammar.how-old
+    status: draft
+    source: ai
+    pattern: how old + am／is／are + S ・ S + am／is／are + N + years old
+    meaningVi: S bao nhiêu tuổi? ・ S N tuổi
+    explanationVi: >-
+      Hỏi tuổi bằng How old + be + chủ ngữ: How old are you? Trả lời bằng số rồi years old, hoặc chỉ
+      nói số: I am twenty (years old). Tiếng Việt nói "hai mươi tuổi", tiếng Anh phải có động từ be: I
+      am twenty, không nói "I twenty". Từ 21 đến 99 ghép bằng dấu gạch: twenty-one. Cẩn thận thirteen
+      /θɝˈtin/ nhấn ở cuối và thirty /ˈθɝti/ nhấn ở đầu.
+    level: a1
+    examples:
+      - en.sentence.how-old-are-you
+      - en.sentence.i-am-twenty-years-old
+      - en.sentence.my-father-is-thirty-years-old
+  - key: en.grammar.what-time
+    status: draft
+    source: ai
+    pattern: what time + is + N ・ it is + N + o'clock ・ it is + N + past + N ・ it is + half past + N
+    meaningVi: Mấy giờ rồi? ・ Bây giờ là N giờ
+    explanationVi: >-
+      Hỏi giờ: What time is it? Trả lời: It is + số + o'clock cho giờ chẵn (three o'clock). Số phút +
+      past + giờ cho phút từ 1 đến 29: ten past five (5 giờ 10). Rưỡi nói half past: half past seven
+      (7 giờ rưỡi). Chủ ngữ it ở đây không có nghĩa "nó", chỉ là chủ ngữ giả vì tiếng Anh câu nào cũng
+      cần chủ ngữ. Nói giờ của một sự kiện dùng at: The class is at nine o'clock.
+    level: a1
+    examples:
+      - en.sentence.what-time-is-it
+      - en.sentence.it-is-three-o-clock
+      - en.sentence.it-is-half-past-seven
+  - key: en.grammar.on-day
+    status: draft
+    source: ai
+    pattern: what day + is + N + today ・ it is + Day ・ on + Day
+    meaningVi: Hôm nay thứ mấy? ・ Hôm nay là thứ N ・ vào thứ N
+    explanationVi: >-
+      Hỏi thứ: What day is it today? Trả lời: It is Monday. Nói việc xảy ra vào thứ nào dùng on: I
+      work on Tuesday. Tên các thứ luôn viết hoa. Muốn nói "vào các thứ Hai" thêm -s: I study on
+      Mondays (mỗi thứ Hai).
+    level: a1
+    examples:
+      - en.sentence.what-day-is-it-today
+      - en.sentence.it-is-monday-today
+      - en.sentence.i-work-on-tuesday
+  - key: en.grammar.birthday-in-on
+    status: draft
+    source: ai
+    pattern: my birthday is + in + Month ・ my birthday is + on + Month + N ・ when is + N
+    meaningVi: Sinh nhật tôi vào tháng/ngày … ・ … khi nào?
+    explanationVi: >-
+      Nói tháng dùng in: in May. Nói ngày cụ thể dùng on: on March fifth (ngày 5 tháng Ba, đọc số thứ
+      tự). Hỏi thời điểm bằng When is + danh từ: When is your birthday? Tên tháng viết hoa, tiếng Anh
+      nói tháng trước ngày: June tenth. Ngày dùng số thứ tự: first (1), second (2), third (3), fourth
+      (4), fifth (5), tenth (10); the last = cuối cùng.
+    level: a1
+    examples:
+      - en.sentence.my-birthday-is-in-may
+      - en.sentence.my-birthday-is-on-march-fifth
+      - en.sentence.when-is-your-birthday
+
+sentences:
+  - key: en.sentence.one-two-three
+    status: draft
+    source: ai
+    text: One, two, three!
+    translationVi: Một, hai, ba!
+  - key: en.sentence.i-have-two-cats
+    status: draft
+    source: ai
+    text: I have two cats.
+    translationVi: Tôi có hai con mèo.
+  - key: en.sentence.i-have-five-books
+    status: draft
+    source: ai
+    text: I have five books.
+    translationVi: Tôi có năm quyển sách.
+  - key: en.sentence.there-are-seven-days-in-a-week
+    status: draft
+    source: ai
+    text: There are seven days in a week.
+    translationVi: Một tuần có bảy ngày.
+  - key: en.sentence.the-bag-is-ten-dollars
+    status: draft
+    source: ai
+    text: The bag is ten dollars.
+    translationVi: Cái túi giá mười đô la.
+  - key: en.sentence.how-old-are-you
+    status: draft
+    source: ai
+    text: How old are you?
+    translationVi: Bạn bao nhiêu tuổi?
+  - key: en.sentence.i-am-twenty-years-old
+    status: draft
+    source: ai
+    text: I am twenty years old.
+    translationVi: Tôi hai mươi tuổi.
+  - key: en.sentence.my-father-is-thirty-years-old
+    status: draft
+    source: ai
+    text: My father is thirty years old.
+    translationVi: Bố tôi ba mươi tuổi.
+  - key: en.sentence.how-old-is-your-sister
+    status: draft
+    source: ai
+    text: How old is your sister?
+    translationVi: Em gái bạn bao nhiêu tuổi?
+  - key: en.sentence.she-is-twelve-years-old
+    status: draft
+    source: ai
+    text: She is twelve years old.
+    translationVi: Em ấy mười hai tuổi.
+  - key: en.sentence.the-book-is-a-hundred-years-old
+    status: draft
+    source: ai
+    text: The book is a hundred years old.
+    translationVi: Quyển sách này một trăm tuổi.
+  - key: en.sentence.what-time-is-it
+    status: draft
+    source: ai
+    text: What time is it?
+    translationVi: Mấy giờ rồi?
+  - key: en.sentence.it-is-three-o-clock
+    status: draft
+    source: ai
+    text: It is three o'clock.
+    translationVi: Bây giờ là ba giờ.
+  - key: en.sentence.it-is-ten-past-five
+    status: draft
+    source: ai
+    text: It is ten past five.
+    translationVi: Bây giờ là năm giờ mười.
+  - key: en.sentence.it-is-half-past-seven
+    status: draft
+    source: ai
+    text: It is half past seven.
+    translationVi: Bây giờ là bảy giờ rưỡi.
+  - key: en.sentence.it-is-twelve-o-clock-now
+    status: draft
+    source: ai
+    text: It is twelve o'clock now.
+    translationVi: Bây giờ là mười hai giờ.
+  - key: en.sentence.i-am-early
+    status: draft
+    source: ai
+    text: I am early.
+    translationVi: Tôi đến sớm.
+  - key: en.sentence.you-are-late
+    status: draft
+    source: ai
+    text: You are late.
+    translationVi: Bạn đến muộn.
+  - key: en.sentence.the-clock-is-on-the-table
+    status: draft
+    source: ai
+    text: The clock is on the table.
+    translationVi: Cái đồng hồ ở trên bàn.
+  - key: en.sentence.what-time-is-the-class
+    status: draft
+    source: ai
+    text: What time is the class?
+    translationVi: Lớp học mấy giờ?
+  - key: en.sentence.the-class-is-at-nine-o-clock
+    status: draft
+    source: ai
+    text: The class is at nine o'clock.
+    translationVi: Lớp học lúc chín giờ.
+  - key: en.sentence.wait-a-minute
+    status: draft
+    source: ai
+    text: Wait a minute.
+    translationVi: Đợi một phút.
+  - key: en.sentence.what-day-is-it-today
+    status: draft
+    source: ai
+    text: What day is it today?
+    translationVi: Hôm nay là thứ mấy?
+  - key: en.sentence.it-is-monday-today
+    status: draft
+    source: ai
+    text: It is Monday today.
+    translationVi: Hôm nay là thứ Hai.
+  - key: en.sentence.today-is-friday
+    status: draft
+    source: ai
+    text: Today is Friday.
+    translationVi: Hôm nay là thứ Sáu.
+  - key: en.sentence.i-work-on-tuesday
+    status: draft
+    source: ai
+    text: I work on Tuesday.
+    translationVi: Tôi đi làm vào thứ Ba.
+  - key: en.sentence.i-am-at-home-on-sunday
+    status: draft
+    source: ai
+    text: I am at home on Sunday.
+    translationVi: Tôi ở nhà vào Chủ nhật.
+  - key: en.sentence.tomorrow-is-saturday
+    status: draft
+    source: ai
+    text: Tomorrow is Saturday.
+    translationVi: Ngày mai là thứ Bảy.
+  - key: en.sentence.we-study-on-wednesday-and-thursday
+    status: draft
+    source: ai
+    text: We study on Wednesday and Thursday.
+    translationVi: Chúng tôi học vào thứ Tư và thứ Năm.
+  - key: en.sentence.when-is-the-party
+    status: draft
+    source: ai
+    text: When is the party?
+    translationVi: Khi nào có bữa tiệc?
+  - key: en.sentence.the-party-is-on-saturday
+    status: draft
+    source: ai
+    text: The party is on Saturday.
+    translationVi: Bữa tiệc vào thứ Bảy.
+  - key: en.sentence.the-weekend-is-saturday-and-sunday
+    status: draft
+    source: ai
+    text: The weekend is Saturday and Sunday.
+    translationVi: Cuối tuần là thứ Bảy và Chủ nhật.
+  - key: en.sentence.my-birthday-is-in-may
+    status: draft
+    source: ai
+    text: My birthday is in May.
+    translationVi: Sinh nhật tôi vào tháng Năm.
+  - key: en.sentence.my-birthday-is-on-march-fifth
+    status: draft
+    source: ai
+    text: My birthday is on March fifth.
+    translationVi: Sinh nhật tôi vào ngày 5 tháng Ba.
+  - key: en.sentence.when-is-your-birthday
+    status: draft
+    source: ai
+    text: When is your birthday?
+    translationVi: Sinh nhật bạn khi nào?
+  - key: en.sentence.there-are-twelve-months-in-a-year
+    status: draft
+    source: ai
+    text: There are twelve months in a year.
+    translationVi: Một năm có mười hai tháng.
+  - key: en.sentence.january-is-the-first-month
+    status: draft
+    source: ai
+    text: January is the first month.
+    translationVi: Tháng Một là tháng đầu tiên.
+  - key: en.sentence.december-is-the-last-month
+    status: draft
+    source: ai
+    text: December is the last month.
+    translationVi: Tháng Mười hai là tháng cuối cùng.
+  - key: en.sentence.it-is-cold-in-january
+    status: draft
+    source: ai
+    text: It is cold in January.
+    translationVi: Tháng Một trời lạnh.
+  - key: en.sentence.what-is-the-date-today
+    status: draft
+    source: ai
+    text: What is the date today?
+    translationVi: Hôm nay là ngày mấy?
+  - key: en.sentence.today-is-june-tenth
+    status: draft
+    source: ai
+    text: Today is June tenth.
+    translationVi: Hôm nay là ngày 10 tháng Sáu.
+  - key: en.sentence.her-birthday-is-on-april-second
+    status: draft
+    source: ai
+    text: Her birthday is on April second.
+    translationVi: Sinh nhật cô ấy vào ngày 2 tháng Tư.
+  - key: en.sentence.happy-birthday-lan
+    status: draft
+    source: ai
+    text: Happy birthday, Lan!
+    translationVi: Chúc mừng sinh nhật, Lan!
+  - key: en.sentence.thank-you-mark
+    status: draft
+    source: ai
+    text: Thank you, Mark!
+    translationVi: Cảm ơn bạn, Mark!
+  - key: en.sentence.how-old-are-you-now-lan
+    status: draft
+    source: ai
+    text: How old are you now, Lan?
+    translationVi: Bây giờ bạn bao nhiêu tuổi rồi, Lan?
+  - key: en.sentence.i-am-twenty-today
+    status: draft
+    source: ai
+    text: I am twenty today.
+    translationVi: Hôm nay tôi hai mươi tuổi.
+  - key: en.sentence.the-party-is-at-seven-o-clock
+    status: draft
+    source: ai
+    text: The party is at seven o'clock.
+    translationVi: Bữa tiệc lúc bảy giờ.
+  - key: en.sentence.see-you-on-saturday
+    status: draft
+    source: ai
+    text: See you on Saturday!
+    translationVi: Hẹn gặp bạn vào thứ Bảy!
+  - key: en.sentence.hello-mark-what-time-is-it
+    status: draft
+    source: ai
+    text: Hello, Mark. What time is it?
+    translationVi: Chào Mark. Mấy giờ rồi?
+  - key: en.sentence.it-is-half-past-eight
+    status: draft
+    source: ai
+    text: It is half past eight.
+    translationVi: Tám giờ rưỡi rồi.
+  - key: en.sentence.the-class-is-at-nine-o-clock-we-are-early
+    status: draft
+    source: ai
+    text: The class is at nine o'clock. We are early!
+    translationVi: Lớp học lúc chín giờ. Chúng ta đến sớm rồi!
+  - key: en.sentence.yes-we-are
+    status: draft
+    source: ai
+    text: Yes, we are.
+    translationVi: Ừ, đúng rồi.
+  - key: en.sentence.it-is-my-birthday-today
+    status: draft
+    source: ai
+    text: It is my birthday today.
+    translationVi: Hôm nay là sinh nhật của tôi.
+  - key: en.sentence.it-is-eleven-o-clock
+    status: draft
+    source: ai
+    text: It is eleven o'clock.
+    translationVi: Bây giờ là mười một giờ.
+
+passages:
+  - key: en.passage.a1.u04.l01
+    lesson: en.a1.u04.l01
+    kind: dialogue
+    title: Bạn bao nhiêu tuổi?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.how-old-are-you }
+      - { speaker: 'Lan', sentence: en.sentence.i-am-twenty-years-old }
+      - { speaker: 'Lan', sentence: en.sentence.how-old-is-your-sister }
+      - { speaker: 'Mark', sentence: en.sentence.she-is-twelve-years-old }
+  - key: en.passage.a1.u04.l02
+    lesson: en.a1.u04.l02
+    kind: dialogue
+    title: Đến lớp
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.hello-mark-what-time-is-it }
+      - { speaker: 'Mark', sentence: en.sentence.it-is-half-past-eight }
+      - { speaker: 'Lan', sentence: en.sentence.the-class-is-at-nine-o-clock-we-are-early }
+      - { speaker: 'Mark', sentence: en.sentence.yes-we-are }
+  - key: en.passage.a1.u04.l03
+    lesson: en.a1.u04.l03
+    kind: reading
+    title: Tuần của Lan
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.i-work-on-tuesday }
+      - { sentence: en.sentence.we-study-on-wednesday-and-thursday }
+      - { sentence: en.sentence.i-am-at-home-on-sunday }
+      - { sentence: en.sentence.the-weekend-is-saturday-and-sunday }
+  - key: en.passage.a1.u04.l04
+    lesson: en.a1.u04.l04
+    kind: dialogue
+    title: Sinh nhật của Lan
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-is-the-date-today }
+      - { speaker: 'Lan', sentence: en.sentence.today-is-june-tenth }
+      - { speaker: 'Lan', sentence: en.sentence.it-is-my-birthday-today }
+      - { speaker: 'Mark', sentence: en.sentence.happy-birthday-lan }
+      - { speaker: 'Lan', sentence: en.sentence.thank-you-mark }
+      - { speaker: 'Mark', sentence: en.sentence.how-old-are-you-now-lan }
+      - { speaker: 'Lan', sentence: en.sentence.i-am-twenty-today }
+      - { speaker: 'Mark', sentence: en.sentence.the-party-is-on-saturday }
+      - { speaker: 'Lan', sentence: en.sentence.see-you-on-saturday }
