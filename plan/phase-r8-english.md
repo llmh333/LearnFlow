@@ -97,35 +97,35 @@
 ## Checklist
 
 ### A. Nền tảng backend — `phase/r8-english/platform`
-- [ ] Xác minh giấy phép CEFR-J / Octanove / Wiktionary (kaikki) / Tatoeba; ghi bảng nguồn ở §6 plan chính (D72)
-- [ ] V50–V53 + entity/repository; test DB: levels CEFR khớp `EnglishRules` (`languageRuleLevels_matchTheSeededLevels`)
-- [ ] `study_language_id` trong `user_profile` + `PATCH /account/profile { studyLanguage }` + integration test (401, 400 `errors.studyLanguage` với ngôn ngữ chưa bật hoặc không có)
-- [ ] Lọc theo ngôn ngữ ở khoá học, Hôm nay, tiến độ, Review, luyện tập, sổ lỗi, sổ ngữ pháp + integration test:
+- [x] Xác minh giấy phép CEFR-J / Octanove / Wiktionary (kaikki) / Tatoeba; ghi bảng nguồn ở §6 plan chính (D72)
+- [x] V50–V53 + entity/repository; test DB: levels CEFR khớp `EnglishRules` (`languageRuleLevels_matchTheSeededLevels`)
+- [x] `study_language_id` trong `user_profile` + `PATCH /account/profile { studyLanguage }` + integration test (401, 400 `errors.studyLanguage` với ngôn ngữ chưa bật hoặc không có)
+- [x] Lọc theo ngôn ngữ ở khoá học, Hôm nay, tiến độ, Review, luyện tập, sổ lỗi, sổ ngữ pháp + integration test:
       một người học hai ngôn ngữ không thấy thẻ/lỗi/bài của ngôn ngữ kia; streak vẫn chung
-- [ ] `EnglishRules` + `ContentBundle` (IPA, `written`, `partOfSpeech`, `forms`, cấm kana/characters/furigana) + unit test
-- [ ] `WordMatcher` theo từ và dạng từ + unit test (`went` → `go`, `boxes` → `box`, `a` không khớp trong `cat`)
-- [ ] `QuestionPicker` theo hồ sơ từ, `MEANING_TO_SPELLING`/`AUDIO_TO_SPELLING` + unit test
-- [ ] `GrammarCloze` ranh giới từ + unit test
+- [x] `EnglishRules` + `ContentBundle` (IPA, `written`, `partOfSpeech`, `forms`, cấm kana/characters/furigana) + unit test
+- [x] `WordMatcher` theo từ và dạng từ + unit test (`went` → `go`, `boxes` → `box`, `a` không khớp trong `cat`)
+- [x] `QuestionPicker` theo hồ sơ từ, `MEANING_TO_SPELLING`/`AUDIO_TO_SPELLING` + unit test
+- [x] `GrammarCloze` ranh giới từ + unit test
 - [ ] ArchUnit: không lớp nào ngoài `curriculum.engine` so sánh mã ngôn ngữ dạng chuỗi (`"ja"`, `"en"`) — nếu viết được bằng ArchUnit; không thì grep trong CI
 
 ### B. Nội dung A1 unit 1–3 — `phase/r8-english/content-u01-03`
-- [ ] `scripts/content/en/` (Wiktionary IPA, Tatoeba en–vi) + test script
-- [ ] `content/en/a1/`: khoá, unit 1–3 (từ, ngữ pháp, câu, hội thoại/bài đọc), `canDo` cho mỗi unit
-- [ ] `GrammarClozeContentTest` chạy cả nội dung `en`; `content-reviewer` duyệt nội dung và danh sách câu che
-- [ ] `content.md` + `content-reviewer.md` có mục tiếng Anh
+- [x] `scripts/content/en/` (Wiktionary IPA, Tatoeba en–vi) + test script
+- [x] `content/en/a1/`: khoá, unit 1–3 (từ, ngữ pháp, câu, hội thoại/bài đọc), `canDo` cho mỗi unit
+- [x] `GrammarClozeContentTest` chạy cả nội dung `en`; `content-reviewer` duyệt nội dung và danh sách câu che
+- [x] `content.md` + `content-reviewer.md` có mục tiếng Anh
 
 ### C. Frontend — `phase/r8-english/frontend`
-- [ ] Types/API/hooks: `speechLocale`, `studyLanguage`, `useStudyLanguage()`
-- [ ] Bỏ `selectedLanguageCode`; `CourseSwitcher` đổi ngôn ngữ qua server, xoá cache + test
-- [ ] Thay mọi `'ja'` viết cứng; ẩn furigana/kana/on-kun khi không phải `ja` + test
-- [ ] IPA trên thẻ từ; kiểu hỏi chính tả trong Review + test
-- [ ] Shadowing chấm theo từ; tra từ theo từ + test
-- [ ] Onboarding chọn ngôn ngữ, nhánh tiếng Anh + bài xếp lớp + test
-- [ ] Mock mode: khoá A1 unit 1 chạy trọn luồng
+- [x] Types/API/hooks: `speechLocale`, `studyLanguage`, `useStudyLanguage()`
+- [x] Bỏ `selectedLanguageCode`; `CourseSwitcher` đổi ngôn ngữ qua server, xoá cache + test
+- [x] Thay mọi `'ja'` viết cứng; ẩn furigana/kana/on-kun khi không phải `ja` + test
+- [x] IPA trên thẻ từ; kiểu hỏi chính tả trong Review + test
+- [x] Shadowing chấm theo từ; tra từ theo từ + test
+- [x] Onboarding chọn ngôn ngữ, nhánh tiếng Anh + bài xếp lớp + test
+- [x] Mock mode: khoá A1 unit 1 chạy trọn luồng
 
 ### D. AI — `phase/r8-english/ai`
-- [ ] `AIContextBuilder` lấy cấp theo khoá đang học của ngôn ngữ đang học + unit test
-- [ ] Prompt tiếng Anh (IPA, nghĩa Việt, lỗi người Việt hay mắc); rà tình huống `en` cho A1; `UNIT` với unit tiếng Anh + test
+- [x] `AIContextBuilder` lấy cấp theo khoá đang học của ngôn ngữ đang học + unit test
+- [x] Prompt tiếng Anh (IPA, nghĩa Việt, lỗi người Việt hay mắc); rà tình huống `en` cho A1; `UNIT` với unit tiếng Anh + test
 
 ### E. Mở cho người dùng
 - [ ] Unit 1–3 `reviewed`; migration bật `en` (`enabled = true`) trong PR riêng, chỉ merge khi A–D đã merge
