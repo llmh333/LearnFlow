@@ -44,4 +44,13 @@ class AIPromptsTest {
     void conversation_capsReplyLength() {
         assertThat(AIPrompts.CONVERSATION_MAX_TOKENS).isBetween(150, 400);
     }
+
+    @Test
+    void english_asksForIpaAndNamesVietnameseMistakes_japaneseDoesNot() {
+        String en = AIPrompts.conversation("en", "A1", "Cafe", "ctx");
+        assertThat(en).contains("American IPA").contains("missing plural -s");
+        assertThat(AIPrompts.grammarExplain("en", "A1", "ctx")).contains("American IPA");
+        assertThat(AIPrompts.correctSentence("en", "A1")).contains("Vietnamese speaker");
+        assertThat(prompt).doesNotContain("IPA").doesNotContain("Vietnamese speaker");
+    }
 }
