@@ -193,7 +193,9 @@ class LearningServiceTest {
         when(accountService.studyLanguage(1L)).thenReturn("ja");
         when(curriculumService.languageOfKey(anyString())).thenReturn("ja");
         when(accountService.getProfile(1L))
-                .thenReturn(new ProfileResponse("Asia/Ho_Chi_Minh", null, 10, 10, null, "ja"));
+                .thenReturn(
+                        new ProfileResponse(
+                                "Asia/Ho_Chi_Minh", null, 10, 10, null, "ja", false, 20));
     }
 
     @Test

@@ -122,7 +122,9 @@ class ProgressServiceTest {
         when(accountService.today(1L)).thenReturn(TODAY);
         when(accountService.studyLanguage(1L)).thenReturn("ja");
         when(accountService.getProfile(1L))
-                .thenReturn(new ProfileResponse("Asia/Ho_Chi_Minh", null, 10, 10, null, "ja"));
+                .thenReturn(
+                        new ProfileResponse(
+                                "Asia/Ho_Chi_Minh", null, 10, 10, null, "ja", false, 20));
         CourseResponse kana =
                 new CourseResponse(
                         1L,

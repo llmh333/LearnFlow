@@ -146,6 +146,18 @@ public class AuthService {
         return UserResponse.from(user);
     }
 
+    /** Where to write to a learner: the reminder email (R7). */
+    public record Contact(String email, String displayName) {}
+
+    @Transactional(readOnly = true)
+    public Contact contact(Long userId) {
+        User user =
+                userRepository
+                        .findById(userId)
+                        .orElseThrow(() -> new NotFoundException("User not found: " + userId));
+        return new Contact(user.getEmail(), user.getDisplayName());
+    }
+
     private AuthSession startSession(User user) {
         return session(user, refreshTokenService.issue(user));
     }
