@@ -11,6 +11,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.time.LocalDate;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -45,6 +46,18 @@ public class UserProfile {
 
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
+    /** Opt-in daily email for a learner who has not studied yet today (R7). */
+    @Column(name = "reminder_enabled", nullable = false)
+    private boolean reminderEnabled;
+
+    /** The learner's local hour the reminder is due, 0–23. */
+    @Column(name = "reminder_hour", nullable = false)
+    private short reminderHour = 20;
+
+    /** Local date of the last reminder, so one day never gets two. */
+    @Column(name = "reminder_sent_on")
+    private LocalDate reminderSentOn;
 
     /** The language every learning page is scoped to (D70). */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

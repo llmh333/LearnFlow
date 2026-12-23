@@ -111,5 +111,29 @@ class AccountIntegrationTest extends AbstractIntegrationTest {
                 .expectBody()
                 .jsonPath("$.errors.dailyNewItems")
                 .exists();
+
+        client().patch()
+                .uri("/api/v1/account/profile")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("reminderEnabled", true, "reminderHour", 7))
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.reminderEnabled")
+                .isEqualTo(true)
+                .jsonPath("$.reminderHour")
+                .isEqualTo(7);
+
+        client().patch()
+                .uri("/api/v1/account/profile")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("reminderHour", 24))
+                .exchange()
+                .expectStatus()
+                .isBadRequest()
+                .expectBody()
+                .jsonPath("$.errors.reminderHour")
+                .exists();
     }
 }
