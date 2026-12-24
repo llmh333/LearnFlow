@@ -1,0 +1,80 @@
+# HSK 1 Unit 0 — Phát âm và số đếm (R9). Words: unit-00-03.words.yaml. AI-drafted; a person must review before reviewed.
+units:
+  - key: zh.hsk1.u00
+    course: zh.course.hsk1
+    position: 1
+    title: Phát âm và số đếm
+    description: Đọc Pinyin có dấu thanh của các số từ 0 đến 10 và làm quen với bốn thanh điệu.
+    canDo:
+      - 'Đọc đúng Pinyin có dấu thanh của các số 0–10.'
+      - 'Đếm từ 0 đến 10 bằng tiếng Trung.'
+      - 'Nhận ra bốn thanh điệu qua các số: yī, èr, sān, sì.'
+    status: draft
+    lessons:
+      - key: zh.hsk1.u00.l01
+        title: Số 0–5
+        status: draft
+        items:
+          - zh.word.ling
+          - zh.word.yi
+          - zh.word.er
+          - zh.word.san
+          - zh.word.si
+          - zh.word.wu
+          - zh.sentence.ling-yi-er-san-si-wu
+          - zh.sentence.yi-er-san
+          - zh.sentence.san-si-wu
+      - key: zh.hsk1.u00.l02
+        title: Số 6–10
+        status: draft
+        items:
+          - zh.word.liu
+          - zh.word.qi
+          - zh.word.ba
+          - zh.word.jiu
+          - zh.word.shi
+          - zh.sentence.liu-qi-ba-jiu-shi
+          - zh.sentence.qi-ba-jiu
+          - zh.sentence.yi-er-san-si-wu-liu-qi-ba-jiu-shi
+
+grammar:
+
+sentences:
+  - key: zh.sentence.ling-yi-er-san-si-wu
+    status: draft
+    source: ai
+    text: '零一二三四五。'
+    reading: 'Líng yī èr sān sì wǔ.'
+    translationVi: 'Không, một, hai, ba, bốn, năm.'
+  - key: zh.sentence.yi-er-san
+    status: draft
+    source: ai
+    text: '一二三。'
+    reading: 'Yī èr sān.'
+    translationVi: 'Một, hai, ba.'
+  - key: zh.sentence.san-si-wu
+    status: draft
+    source: ai
+    text: '三四五。'
+    reading: 'Sān sì wǔ.'
+    translationVi: 'Ba, bốn, năm.'
+  - key: zh.sentence.liu-qi-ba-jiu-shi
+    status: draft
+    source: ai
+    text: '六七八九十。'
+    reading: 'Liù qī bā jiǔ shí.'
+    translationVi: 'Sáu, bảy, tám, chín, mười.'
+  - key: zh.sentence.qi-ba-jiu
+    status: draft
+    source: ai
+    text: '七八九。'
+    reading: 'Qī bā jiǔ.'
+    translationVi: 'Bảy, tám, chín.'
+  - key: zh.sentence.yi-er-san-si-wu-liu-qi-ba-jiu-shi
+    status: draft
+    source: ai
+    text: '一二三四五六七八九十。'
+    reading: 'Yī èr sān sì wǔ liù qī bā jiǔ shí.'
+    translationVi: 'Một đến mười.'
+
+passages:

@@ -50,8 +50,8 @@ class CurriculumIntegrationTest extends AbstractIntegrationTest {
         assertThat(words).isPositive();
         assertThat(kana).isEqualTo(208);
         // Tests import drafts too, so the passages of N5 units 1–3 (6) and of English A1 units
-        // 1–10 (39, one per lesson) are in (D44).
-        assertThat(passages).isEqualTo(45);
+        // 1–10 (39, one per lesson) and of Chinese HSK 1 units 1–3 (9) are in (D44).
+        assertThat(passages).isEqualTo(54);
 
         importer.importAll();
 
