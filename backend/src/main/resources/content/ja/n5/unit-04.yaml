@@ -5,7 +5,7 @@ units:
     title: Giờ và thứ trong tuần
     description: Hỏi và nói giờ, thứ trong tuần — số 1–10, 〜時, 何曜日, でした.
     canDo:
-      - "Hỏi giờ bằng 「今は何時ですか」 và nói giờ như 「今は三時半です」."
+      - "Hỏi được giờ bằng 「今は何時ですか」 và nói giờ như 「今は三時半です」."
       - "Nói được hôm nay, ngày mai, hôm qua là thứ mấy: 「明日は火曜日です」."
     status: draft
     lessons:
@@ -35,8 +35,6 @@ units:
           - ja.sentence.sumimasen-ima-nanji
           - ja.sentence.ima-sanji-han
           - ja.sentence.sanjihan-desu-ka
-          - ja.sentence.gozen-kuji
-          - ja.sentence.gogo-goji
       - key: ja.n5.u04.l02
         title: Hôm nay thứ mấy?
         status: draft
@@ -65,10 +63,12 @@ units:
           - ja.sentence.ashita-doyoubi-ka
           - ja.sentence.ashita-doyoubi
           - ja.sentence.kinou-nichiyoubi-deshita
-          - ja.sentence.kyou-suiyoubi-deshita-ka
+          - ja.sentence.kinou-suiyoubi-deshita-ka
+          - ja.sentence.gozen-kuji
+          - ja.sentence.gogo-goji
           - ja.sentence.asa-shichiji
           - ja.sentence.yoru-kuji
-          - ja.sentence.hiru-juuniji
+          - ja.sentence.hiru-ichiji
 grammar:
   - key: ja.grammar.ima-ji-desu
     status: draft
@@ -76,7 +76,7 @@ grammar:
     pattern: 今は N時 です ・ 今は 何時 ですか
     meaningVi: Bây giờ là … giờ ・ Bây giờ là mấy giờ?
     explanationVi: >-
-      Hỏi giờ bằng 何時 (なんじ) và trả lời bằng số + 時 (じ): 今は三時です。Thêm 半 (はん) để nói rưỡi: 三時半です。Chú ý cách đọc đặc biệt: 四時 = よじ, 七時 = しちじ, 九時 = くじ. Mở lời lịch sự bằng すみません: すみません、今は何時ですか。
+      Hỏi giờ bằng 何時 (なんじ = 何 + 時) và trả lời bằng số + 時 (じ): 今は三時です。Thêm 半 (はん) để nói rưỡi: 三時半です。Chú ý cách đọc đặc biệt: 四時 = よじ, 七時 = しちじ, 九時 = くじ. Mở lời lịch sự bằng すみません: すみません、今は何時ですか。
     level: n5
     examples:
       - ja.sentence.ima-nanji
@@ -88,7 +88,7 @@ grammar:
     pattern: 今日／明日は N曜日 です ・ 何曜日 ですか
     meaningVi: Hôm nay／ngày mai là thứ … ・ Thứ mấy?
     explanationVi: >-
-      曜日 (ようび) là "thứ trong tuần"; hỏi bằng 何曜日 (なんようび). Bảy thứ: 月 げつ (Hai), 火 か (Ba), 水 すい (Tư), 木 もく (Năm), 金 きん (Sáu), 土 ど (Bảy), 日 にち (Chủ nhật), thêm ようび. Trước 曜日 thứ bắt đầu bằng thời điểm + は: 今日は月曜日です。
+      曜日 (ようび) là "thứ trong tuần"; hỏi bằng 何曜日 (なんようび). Bảy thứ: 月 げつ (Hai), 火 か (Ba), 水 すい (Tư), 木 もく (Năm), 金 きん (Sáu), 土 ど (Bảy), 日 にち (Chủ nhật), thêm ようび. Cấu trúc: thời điểm (今日／明日／昨日) + は + thứ + です: 今日は月曜日です。Gợi nhớ: 月 mặt trăng, 火 lửa, 水 nước, 木 cây, 金 vàng/kim loại, 土 đất, 日 mặt trời.
     level: n5
     examples:
       - ja.sentence.kyou-nanyoubi
@@ -98,13 +98,13 @@ grammar:
     status: draft
     source: ai
     pattern: N でした ・ N でしたか
-    meaningVi: đã là N ・ đã là N à?
+    meaningVi: là N (quá khứ) ・ đã là N à?
     explanationVi: >-
-      Quá khứ của です là でした. Hỏi quá khứ thêm か: 昨日は水曜日でしたか。Dùng cho cả thời điểm: 昨日は日曜日でした。(Hôm qua là Chủ nhật.) Phủ định quá khứ (じゃありませんでした) học sau.
+      Quá khứ của です là でした. Hỏi quá khứ thêm か: 昨日は水曜日でしたか。Dùng cho cả thời điểm: 昨日は日曜日でした。(Hôm qua là Chủ nhật.) Tiếng Nhật đánh dấu thì ngay trên です (でした), còn tiếng Việt không có dấu hiệu thì. Phủ định quá khứ (じゃありませんでした) học sau.
     level: n5
     examples:
       - ja.sentence.kinou-nichiyoubi-deshita
-      - ja.sentence.kyou-suiyoubi-deshita-ka
+      - ja.sentence.kinou-suiyoubi-deshita-ka
 sentences:
   - key: ja.sentence.ima-nanji
     status: draft
@@ -225,7 +225,7 @@ sentences:
     reading: きのうはにちようびでした。
     furigana: 昨日[きのう]は日曜日[にちようび]でした。
     translationVi: Hôm qua là Chủ nhật.
-  - key: ja.sentence.kyou-suiyoubi-deshita-ka
+  - key: ja.sentence.kinou-suiyoubi-deshita-ka
     status: draft
     source: learnflow
     text: 昨日は水曜日でしたか。
@@ -246,13 +246,13 @@ sentences:
     reading: いまはよるのくじです。
     furigana: 今[いま]は夜[よる]の九時[くじ]です。
     translationVi: Bây giờ là 9 giờ tối.
-  - key: ja.sentence.hiru-juuniji
+  - key: ja.sentence.hiru-ichiji
     status: draft
     source: learnflow
-    text: 今は昼の十二時です。
-    reading: いまはひるのじゅうにじです。
-    furigana: 今[いま]は昼[ひる]の十二時[じゅうにじ]です。
-    translationVi: Bây giờ là 12 giờ trưa.
+    text: 今は昼の一時です。
+    reading: いまはひるのいちじです。
+    furigana: 今[いま]は昼[ひる]の一時[いちじ]です。
+    translationVi: Bây giờ là 1 giờ trưa.
 # N5 Unit 4 (giờ và thứ trong tuần). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
 # Words come from the JLPT list (V22); readings and Vietnamese meanings as in that list.
 words:
@@ -292,7 +292,7 @@ words:
     meaningsEn: ["four"]
     partOfSpeech: [noun]
     level: n5
-    note: "Đọc し; khi đứng trước 時 đọc よ (四時 = よじ)."
+    note: "Đọc し hoặc よん; riêng 四時 là よじ (không đọc よんじ)."
   - key: "ja.word.go"
     status: draft
     source: ai
@@ -365,7 +365,7 @@ words:
     written: "半"
     reading: "はん"
     meaningsVi: ["rưỡi", "một nửa"]
-    meaningsEn: ["half (e.g., にじはん | half-past two)"]
+    meaningsEn: ["half; half past the hour"]
     partOfSpeech: [noun]
     level: n5
     note: "Đặt sau giờ: 三時半 (さんじはん) = 3 giờ rưỡi."
@@ -501,19 +501,21 @@ words:
     source: ai
     written: "午前"
     reading: "ごぜん"
-    meaningsVi: ["buổi sáng"]
+    meaningsVi: ["buổi sáng (trước 12 giờ trưa)", "sáng (AM)"]
     meaningsEn: ["morning, A.M."]
     partOfSpeech: [noun]
     level: n5
+    note: "午前／午後 đứng trước giờ (午前九時), còn 朝／夜 đi với の (朝の七時)."
   - key: "ja.word.gogo"
     status: draft
     source: ai
     written: "午後"
     reading: "ごご"
-    meaningsVi: ["buổi chiều"]
+    meaningsVi: ["buổi chiều (sau 12 giờ trưa)", "chiều (PM)"]
     meaningsEn: ["afternoon, P.M."]
     partOfSpeech: [noun]
     level: n5
+    note: "午前／午後 đứng trước giờ (午後五時), còn 朝／夜 đi với の (夜の九時)."
 passages:
   - key: ja.passage.n5.u04.l01
     lesson: ja.n5.u04.l01
@@ -523,7 +525,6 @@ passages:
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.sumimasen-ima-nanji }
-      - { speaker: 'Tanaka', sentence: ja.sentence.ima-sanji }
       - { speaker: 'Tanaka', sentence: ja.sentence.ima-sanji-han }
       - { speaker: 'Mai', sentence: ja.sentence.sanjihan-desu-ka }
   - key: ja.passage.n5.u04.l02
