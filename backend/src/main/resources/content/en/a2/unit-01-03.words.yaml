@@ -341,3 +341,168 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
     note: "Quá khứ phân từ: tried."
+  - key: "en.word.comfortable"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:comfortable"
+    written: "comfortable"
+    reading: "ˈkʌmftəbəl"
+    meaningsVi: ["thoải mái", "dễ chịu"]
+    meaningsEn: ["comfortable"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+    note: "Đọc ba âm tiết: ˈkʌmftəbəl."
+  - key: "en.word.convenient"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:convenient"
+    written: "convenient"
+    reading: "kənˈvinjənt"
+    meaningsVi: ["tiện lợi", "thuận tiện"]
+    meaningsEn: ["convenient"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+  - key: "en.word.popular"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:popular"
+    written: "popular"
+    reading: "ˈpɑpjəlɚ"
+    meaningsVi: ["được ưa chuộng", "phổ biến"]
+    meaningsEn: ["popular"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+    note: "Nói về nơi, món, người được nhiều người thích."
+  - key: "en.word.crowded"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:crowded"
+    written: "crowded"
+    reading: "ˈkɹaʊdɪd"
+    meaningsVi: ["đông đúc"]
+    meaningsEn: ["crowded"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+  - key: "en.word.quiet"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:quiet"
+    written: "quiet"
+    reading: "ˈkwaɪət"
+    meaningsVi: ["yên tĩnh", "im lặng"]
+    meaningsEn: ["quiet"]
+    partOfSpeech: ["adjective"]
+    level: "a1"
+  - key: "en.word.noisy"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:noisy"
+    written: "noisy"
+    reading: "ˈnɔɪzi"
+    meaningsVi: ["ồn ào"]
+    meaningsEn: ["noisy"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+  - key: "en.word.safe"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:safe"
+    written: "safe"
+    reading: "ˈseɪf"
+    meaningsVi: ["an toàn"]
+    meaningsEn: ["safe"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+  - key: "en.word.dangerous"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:dangerous"
+    written: "dangerous"
+    reading: "ˈdeɪndʒɹəs"
+    meaningsVi: ["nguy hiểm"]
+    meaningsEn: ["dangerous"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+  - key: "en.word.dirty"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:dirty"
+    written: "dirty"
+    reading: "ˈdɝti"
+    meaningsVi: ["bẩn", "dơ"]
+    meaningsEn: ["dirty"]
+    partOfSpeech: ["adjective"]
+    level: "a1"
+  - key: "en.word.famous"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:famous"
+    written: "famous"
+    reading: "ˈfeɪməs"
+    meaningsVi: ["nổi tiếng"]
+    meaningsEn: ["famous"]
+    partOfSpeech: ["adjective"]
+    level: "a1"
+    note: "famous = rất nhiều người biết đến."
+  - key: "en.word.interesting"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:interesting"
+    written: "interesting"
+    reading: "ˈɪntəɹəstɪŋ"
+    meaningsVi: ["thú vị", "hay"]
+    meaningsEn: ["interesting"]
+    partOfSpeech: ["adjective"]
+    level: "a1"
+  - key: "en.word.boring"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:boring"
+    written: "boring"
+    reading: "ˈbɔɹɪŋ"
+    meaningsVi: ["chán", "tẻ nhạt"]
+    meaningsEn: ["boring"]
+    partOfSpeech: ["adjective"]
+    level: "a1"
+    note: "boring = làm người khác chán; bored = cảm thấy chán."
+  - key: "en.word.modern"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:modern"
+    written: "modern"
+    reading: "ˈmɑdɚn"
+    meaningsVi: ["hiện đại"]
+    meaningsEn: ["modern"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+  - key: "en.word.ancient"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:ancient"
+    written: "ancient"
+    reading: "ˈeɪnʃənt"
+    meaningsVi: ["cổ xưa", "cổ"]
+    meaningsEn: ["ancient"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+  - key: "en.word.quick"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:quick"
+    written: "quick"
+    reading: "kwɪk"
+    meaningsVi: ["nhanh"]
+    meaningsEn: ["quick"]
+    partOfSpeech: ["adjective"]
+    level: "a2"
+    note: "quick dùng được cho tốc độ và thời gian ngắn: quicker, the quickest; fast (nhanh) cũng thường dùng."
+  - key: "en.word.slow"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:slow"
+    written: "slow"
+    reading: "sloʊ"
+    meaningsVi: ["chậm"]
+    meaningsEn: ["slow"]
+    partOfSpeech: ["adjective"]
+    level: "a1"
