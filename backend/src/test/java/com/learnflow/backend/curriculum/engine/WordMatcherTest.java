@@ -29,6 +29,19 @@ class WordMatcherTest {
     }
 
     @Test
+    void chinese_prefersTheLongestWrittenWord_andIgnoresPinyinReadings() {
+        List<Candidate> zh =
+                List.of(
+                        new Candidate(10, "老", "lǎo"),
+                        new Candidate(11, "老师", "lǎo shī"),
+                        new Candidate(12, "师", "shī"));
+
+        assertThat(WordMatcher.wordAt("他是老师。", 2, zh)).contains(new Match(2, 4, 11));
+        assertThat(WordMatcher.wordAt("他是老师。", 3, zh)).contains(new Match(2, 4, 11));
+        assertThat(WordMatcher.wordAt("shī", 0, zh)).contains(new Match(0, 3, 12));
+    }
+
+    @Test
     void findsTheWordWhenTheTapIsInsideIt() {
         assertThat(WordMatcher.wordAt("私は学生です。", 3, ALL)).contains(new Match(2, 4, 2));
         assertThat(WordMatcher.wordAt("トイレはあそこです。", 2, ALL)).contains(new Match(0, 3, 6));
