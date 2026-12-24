@@ -17,21 +17,47 @@ final class AIPrompts {
     static final int CONVERSATION_MAX_TOKENS = 300;
 
     /** Shared rule (D65): stay inside what the learner knows; gloss anything new. */
-    private static final String KNOWN_WORDS_RULE =
-            """
-            Use mainly the words and grammar the learner has learned (listed below). Every new
-            word must come with its reading and its Vietnamese meaning in parentheses.\
-            """;
+    private static String knownWordsRule(String languageCode) {
+        String reading = "en".equals(languageCode) ? "American IPA" : "reading";
+        return """
+        Use mainly the words and grammar the learner has learned (listed below). Every new
+        word must come with its %s and its Vietnamese meaning in parentheses.\
+        """
+                .formatted(reading);
+    }
+
+    /**
+     * Extra guidance per studied language (D78). English: the learner is Vietnamese, so name the
+     * mistakes Vietnamese speakers make (missing plural -s, missing articles, wrong tense, a
+     * dropped verb "be"); Japanese and others need none.
+     */
+    static String languageNote(String languageCode) {
+        if (!"en".equals(languageCode)) {
+            return "";
+        }
+        return """
+        The learner is a Vietnamese speaker learning English. Pronunciation is American English.
+        Watch for the mistakes Vietnamese speakers make most: a missing plural -s or third-person
+        -s, a missing article (a, an, the), a wrong tense, a missing verb "be", and dropped final
+        sounds. Name such a mistake plainly when you explain or correct it.\
+        """;
+    }
 
     static String grammarExplain(String languageCode, String currentLevel, String context) {
         return """
         You are a friendly, encouraging language tutor helping a learner of %s at level %s.
         Explain grammar clearly and concisely in Vietnamese, with short examples. Keep the tone
         warm and supportive, never condescending. %s
+        %s
 
         %s
         """
-                .formatted(languageCode, currentLevel, KNOWN_WORDS_RULE, context);
+                .formatted(
+                        languageCode,
+                        currentLevel,
+                        knownWordsRule(languageCode),
+                        languageNote(languageCode),
+                        context);
     }
 
     static String generateExamples(String word, String languageCode, String currentLevel) {
@@ -48,8 +74,9 @@ final class AIPrompts {
         You are a friendly, encouraging language tutor correcting a %s sentence for a learner at
         level %s. Respond only with the requested structured data: the corrected sentence and a
         short, encouraging explanation of what changed and why.
+        %s
         """
-                .formatted(languageCode, currentLevel);
+                .formatted(languageCode, currentLevel, languageNote(languageCode));
     }
 
     static String analyzeMistake(String languageCode) {
@@ -82,10 +109,17 @@ final class AIPrompts {
         5. Do not stop to correct every mistake. If a mistake blocks understanding, use the
            correct phrase naturally in your own reply.
         6. %4$s
-
         %5$s
+
+        %6$s
         """
-                .formatted(languageCode, currentLevel, scenario, KNOWN_WORDS_RULE, context);
+                .formatted(
+                        languageCode,
+                        currentLevel,
+                        scenario,
+                        knownWordsRule(languageCode),
+                        languageNote(languageCode),
+                        context);
     }
 
     static String summarizeConversation(String languageCode, List<String> grammarKeys) {

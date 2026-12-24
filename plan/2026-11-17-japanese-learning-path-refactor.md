@@ -97,6 +97,11 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D76 | Frontend theo ngôn ngữ (2026-12-19) | Hook `useStudyLanguage()` thay mọi `'ja'` viết cứng; furigana/kana chỉ khi `ja`; bỏ `uiStore.selectedLanguageCode`; đổi ngôn ngữ xoá cache học tập | Một chỗ quyết định thay vì ~30 chỗ. |
 | D77 | Onboarding tiếng Anh (2026-12-19) | Bước đầu chọn ngôn ngữ; tiếng Anh: "Mới bắt đầu" → unit 1, "Đã biết cơ bản" → xếp lớp 15 câu, ≥ 80% thì test-out unit 1–5 | Dùng lại test-out. |
 | D78 | AI Tutor tiếng Anh (2026-12-19) | Cấp lấy từ khoá đang học của ngôn ngữ đang học; prompt theo ngôn ngữ (IPA, nghĩa Việt, lỗi người Việt hay mắc); `UNIT` cho unit tiếng Anh | Khung AI của R6 dùng lại được. |
+| D79 | PWA Android (2026-12-23) | Manifest + icon + service worker nhỏ, không thêm dependency; chỉ cache vỏ ứng dụng và asset có hash, không cache `/api`; chỉ đăng ký ở production. Plan: `plan/phase-r7-n5-n4.md` | Cài được lên màn hình chính; học offline để sau |
+| D80 | Nhắc học qua email (2026-12-23) | Tuỳ chọn tắt mặc định, giờ theo giờ địa phương người học, job mỗi giờ, tối đa một email/ngày cho người chưa học phút nào, không gửi lại khi lỗi | Streak là thói quen chung; không spam |
+| D81 | Tiếng Trung phổ thông HSK 1 (2026-12-23) | Phase **R9**, HSK 2.0 cấp 1 (150 từ), chữ giản thể, Pinyin có dấu; khoá `zh.course.hsk1` 6 unit (unit 0 phát âm); seed HSK1–HSK6, chỉ làm HSK 1. Plan: `plan/phase-r9-chinese.md` | Cùng khung R8; danh sách đủ nhỏ để duyệt kỹ |
+| D82 | Nguồn dữ liệu tiếng Trung (2026-12-23) | complete-hsk-vocabulary (MIT; nghĩa/Pinyin gốc từ CC-CEDICT, CC BY-SA 4.0), Tatoeba cmn–vie (CC BY 2.0 FR); nghĩa Việt/giải thích do AI nháp + người duyệt. Rủi ro: danh sách HSK là tài liệu của Hanban | Xác minh giấy phép trước khi nhập, như R1/R8 |
+| D83–D88 | Tiếng Trung: dữ liệu, kiểu hỏi, bốn kỹ năng, cloze, frontend, AI (2026-12-23) | Xem bảng quyết định trong `plan/phase-r9-chinese.md` | |
 
 ## 3. Nguồn nội dung tiếng Nhật
 
@@ -155,6 +160,17 @@ bảng nội dung global trong Postgres
 | N3 | +~1.800 | +~370 | +~100 |
 
 Số liệu chỉ để ước lượng công sức, sẽ chốt lại khi đã có danh sách nguồn.
+
+
+### Nguồn nội dung tiếng Trung (R9, D82 — xác minh 2026-12-23)
+
+| Nguồn | Dùng cho | Giấy phép | Hệ quả |
+|---|---|---|---|
+| [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (drkameleon) | Danh sách HSK 2.0/3.0 (cột `level`, `old-1` = HSK 2.0 cấp 1, 150 từ), Pinyin, từ loại | MIT (© 2026 Yanis Zafirópulos); nghĩa tiếng Anh và Pinyin gốc từ CC-CEDICT | Ghi tác giả ở trang nguồn; chỉ lấy danh sách và Pinyin, nghĩa tiếng Việt tự viết |
+| [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) | Pinyin, nghĩa Anh (qua bản trên) | CC BY-SA 4.0 | Ghi nguồn trên từng mục (`source`) và ở trang nguồn; nội dung phái sinh giữ CC BY-SA |
+| [Tatoeba](https://tatoeba.org/en/downloads) cặp `cmn`–`vie` | Câu ví dụ | CC BY 2.0 FR | Lưu id và tác giả của hai câu, như tiếng Anh |
+| Danh sách HSK chính thức (Hanban/CLEC) | Xếp cấp | Tài liệu gốc không có giấy phép mở | Dùng như danh sách sự kiện (từ, cấp), không chép giải thích; xem rủi ro ở D82 |
+| AI (Claude) | Nghĩa tiếng Việt, giải thích ngữ pháp, hội thoại, bài đọc | Do dự án sở hữu | Bắt buộc người duyệt trước khi `reviewed` |
 
 ## 4. Tính năng cốt lõi
 
@@ -250,7 +266,8 @@ Mỗi phase: chạy được, qua cổng kiểm tra `mvnw verify` + `lint/build/
 | **R5** Nghe/Nói/Đọc | Đủ 4 kỹ năng | Shadowing + Web Speech, chép chính tả, `passage` với furigana và tra từ | Mỗi bài N5 có bài tập cho cả 4 kỹ năng |
 | **R5b** Luyện tập | Luyện tập là nơi người học tự tìm đến | Trang luyện tập trong menu, tuỳ chọn phiên, luyện kana, nhập vai hội thoại, điểm kỹ năng tách khỏi ôn tập, phút luyện tính vào streak (`plan/phase-r5b-practice.md`) | Nhập vai trọn một hội thoại N5; người học Kana luyện được ngay |
 | **R6** Ngữ pháp + sổ lỗi tự động + AI theo ngữ cảnh | Vòng học khép kín | Trang ngữ pháp, thẻ ôn ngữ pháp, sổ lỗi tự ghi từ bài tập và hội thoại AI, AI nhận ngữ cảnh bài (`plan/phase-r6-grammar-mistakes.md`) | Câu sai hôm nay xuất hiện lại trong phiên ôn sau |
-| **R7** Hoàn thiện N5 → N4 | Đủ nội dung | Duyệt toàn bộ N5, bắt đầu N4, PWA cho Android, nhắc học qua email | Hoàn thành N5 |
+| **R7** Hoàn thiện N5 → N4 | Đủ nội dung | Duyệt toàn bộ N5, bắt đầu N4, PWA cho Android, nhắc học qua email (`plan/phase-r7-n5-n4.md`) | Hoàn thành N5 |
+| **R9** Tiếng Trung HSK 1 | Ngôn ngữ thứ ba trên cùng khung | `ChineseRules`, Pinyin, kiểu hỏi Pinyin, khoá HSK 1 6 unit (`plan/phase-r9-chinese.md`) | Học trọn unit 1 HSK 1 từ đầu tới cuối |
 | **R8** Tiếng Anh A1 (song song R7) | Ngôn ngữ thứ hai trên cùng khung | Ngôn ngữ đang học ở server, `EnglishRules`, khoá CEFR A1, kiểu hỏi chính tả, frontend theo ngôn ngữ (`plan/phase-r8-english.md`) | Người mới chọn English học trọn unit 1 A1 |
 
 Sau R7/R8: N3, A2, thanh toán mở quota AI, rồi tới tiếng Trung theo cùng khung.

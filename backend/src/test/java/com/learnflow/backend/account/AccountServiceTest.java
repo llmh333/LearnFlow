@@ -6,6 +6,7 @@ import static org.mockito.Mockito.when;
 
 import com.learnflow.backend.account.domain.UserProfile;
 import com.learnflow.backend.account.dto.request.UpdateProfileRequest;
+import com.learnflow.backend.account.dto.response.ProfileResponse;
 import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.language.LanguageService;
 import com.learnflow.backend.language.domain.Language;
@@ -13,6 +14,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -80,7 +82,9 @@ class AccountServiceTest {
         assertThatThrownBy(() ->
                         service()
                                 .updateProfile(
-                                        1L, new UpdateProfileRequest(null, null, 7, null, null)))
+                                        1L,
+                                        new UpdateProfileRequest(
+                                                null, null, 7, null, null, null, null)))
                 .isInstanceOfSatisfying(
                         BadRequestException.class,
                         e -> assertThat(e.getErrors()).containsKey("dailyMinutes"));
@@ -91,7 +95,10 @@ class AccountServiceTest {
         givenProfile("Asia/Ho_Chi_Minh");
 
         var response =
-                service().updateProfile(1L, new UpdateProfileRequest(null, null, 15, null, null));
+                service()
+                        .updateProfile(
+                                1L,
+                                new UpdateProfileRequest(null, null, 15, null, null, null, null));
 
         assertThat(response.dailyMinutes()).isEqualTo(15);
         assertThat(response.dailyNewItems()).isEqualTo(10);
@@ -104,7 +111,10 @@ class AccountServiceTest {
         when(languageService.findEnabled("en")).thenReturn(Optional.of(EN));
 
         var response =
-                service().updateProfile(1L, new UpdateProfileRequest(null, null, null, null, "en"));
+                service()
+                        .updateProfile(
+                                1L,
+                                new UpdateProfileRequest(null, null, null, null, "en", null, null));
 
         assertThat(response.studyLanguage()).isEqualTo("en");
     }
@@ -117,7 +127,9 @@ class AccountServiceTest {
         assertThatThrownBy(() ->
                         service()
                                 .updateProfile(
-                                        1L, new UpdateProfileRequest(null, null, null, null, "xx")))
+                                        1L,
+                                        new UpdateProfileRequest(
+                                                null, null, null, null, "xx", null, null)))
                 .isInstanceOfSatisfying(
                         BadRequestException.class,
                         e -> assertThat(e.getErrors()).containsKey("studyLanguage"));
@@ -128,5 +140,51 @@ class AccountServiceTest {
         givenProfile("UTC");
 
         assertThat(service().studyLanguage(1L)).isEqualTo("ja");
+    }
+
+    @Test
+    void remindersDue_atTheLearnersLocalHour_onceADay() {
+        // 17:30 UTC = 00:30 in Vietnam, 17:30 in UTC.
+        UserProfile vn = new UserProfile(1L, "Asia/Ho_Chi_Minh", (short) 10, (short) 10, JA, NOW);
+        vn.setReminderEnabled(true);
+        vn.setReminderHour((short) 0);
+        UserProfile utc = new UserProfile(2L, "UTC", (short) 10, (short) 10, JA, NOW);
+        utc.setReminderEnabled(true);
+        utc.setReminderHour((short) 17);
+        UserProfile sent = new UserProfile(3L, "UTC", (short) 10, (short) 10, JA, NOW);
+        sent.setReminderEnabled(true);
+        sent.setReminderHour((short) 17);
+        sent.setReminderSentOn(LocalDate.of(2026, 1, 1));
+        UserProfile otherHour = new UserProfile(4L, "UTC", (short) 10, (short) 10, JA, NOW);
+        otherHour.setReminderEnabled(true);
+        otherHour.setReminderHour((short) 20);
+        when(profileRepository.findByReminderEnabledTrue())
+                .thenReturn(List.of(vn, utc, sent, otherHour));
+
+        assertThat(service().remindersDue()).containsExactly(1L, 2L);
+    }
+
+    @Test
+    void markReminderHandled_recordsTheLearnersToday() {
+        UserProfile vn = new UserProfile(1L, "Asia/Ho_Chi_Minh", (short) 10, (short) 10, JA, NOW);
+        when(profileRepository.findById(1L)).thenReturn(Optional.of(vn));
+
+        service().markReminderHandled(1L);
+
+        assertThat(vn.getReminderSentOn()).isEqualTo(LocalDate.of(2026, 1, 2));
+    }
+
+    @Test
+    void updateProfile_setsTheReminder() {
+        givenProfile("UTC");
+
+        ProfileResponse response =
+                service()
+                        .updateProfile(
+                                1L,
+                                new UpdateProfileRequest(null, null, null, null, null, true, 7));
+
+        assertThat(response.reminderEnabled()).isTrue();
+        assertThat(response.reminderHour()).isEqualTo(7);
     }
 }

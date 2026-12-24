@@ -1,0 +1,372 @@
+# A1 Unit 9 — Đi lại và hỏi đường (R8). Words: unit-07-10.words.yaml. AI-drafted; a person must review
+# before flipping status to reviewed.
+units:
+  - key: en.a1.u09
+    course: en.course.a1
+    position: 9
+    title: Đi lại và hỏi đường
+    description: Gọi tên phương tiện, hỏi đường và chỉ đường, nói điều mình có thể hoặc không thể làm.
+    canDo:
+      - 'Nói đi bằng phương tiện gì: "I go to school by bus."'
+      - 'Nói mình có thể làm gì: "I can swim. I cannot drive."'
+      - 'Nhờ giúp đỡ lịch sự: "Can you help me, please?"'
+      - 'Hỏi đường và chỉ đường: "Turn left. Go straight. It is on the right."'
+    status: draft
+    lessons:
+      - key: en.a1.u09.l01
+        title: Phương tiện
+        status: draft
+        items:
+          - en.word.car
+          - en.word.bus
+          - en.word.train
+          - en.word.bike
+          - en.word.plane
+          - en.word.taxi
+          - en.word.ticket
+          - en.word.airport
+          - en.word.traffic
+          - en.grammar.by-transport
+          - en.sentence.i-go-to-school-by-bus
+          - en.sentence.she-goes-to-work-by-train
+          - en.sentence.he-goes-to-the-station-by-bike
+          - en.sentence.my-father-goes-to-work-by-car
+          - en.sentence.we-go-to-japan-by-plane
+          - en.sentence.i-go-to-the-airport-by-taxi
+          - en.sentence.how-do-you-go-to-school
+          - en.sentence.i-buy-a-ticket-at-the-station
+          - en.sentence.there-is-a-lot-of-traffic
+          - en.sentence.lan-goes-to-work-by-bus
+          - en.sentence.mark-goes-to-work-by-bike
+          - en.sentence.her-father-goes-by-car-and-there-is-a-lot-of-traffic
+      - key: en.a1.u09.l02
+        title: Tôi có thể…
+        status: draft
+        items:
+          - en.word.can
+          - en.word.speak
+          - en.word.help
+          - en.word.drive
+          - en.word.ride
+          - en.grammar.can-cannot
+          - en.sentence.i-can-swim
+          - en.sentence.she-can-speak-english
+          - en.sentence.he-can-ride-a-bike
+          - en.sentence.i-cannot-drive
+          - en.sentence.they-cannot-dance
+          - en.sentence.can-you-cook
+          - en.sentence.she-cannot-drive
+          - en.sentence.yes-i-can
+          - en.sentence.no-i-cannot
+          - en.sentence.can-you-help-me-please
+          - en.sentence.can-you-speak-japanese
+          - en.sentence.no-i-cannot-i-can-speak-english
+          - en.sentence.ok-my-japanese-is-not-good
+      - key: en.a1.u09.l03
+        title: Hỏi đường
+        status: draft
+        items:
+          - en.word.map
+          - en.word.road
+          - en.word.corner
+          - en.word.left
+          - en.word.right
+          - en.word.straight
+          - en.word.turn
+          - en.word.stop
+          - en.word.far
+          - en.word.take
+          - en.grammar.directions
+          - en.sentence.turn-left-at-the-corner
+          - en.sentence.turn-right
+          - en.sentence.go-straight
+          - en.sentence.stop-here
+          - en.sentence.the-bank-is-on-the-right
+          - en.sentence.the-station-is-on-the-left
+          - en.sentence.is-it-far
+          - en.sentence.no-it-is-not-far
+          - en.sentence.take-the-first-road-on-the-left
+          - en.sentence.i-have-a-map
+          - en.sentence.sorry-where-is-the-station
+          - en.sentence.go-straight-then-turn-left-at-the-corner
+          - en.sentence.no-it-is-not-far-it-is-on-the-right
+          - en.sentence.thank-you-very-much
+
+grammar:
+  - key: en.grammar.can-cannot
+    status: draft
+    source: ai
+    pattern: S + can + V ・ S + cannot + V ・ can + S + V
+    meaningVi: S có thể V ・ S không thể V ・ S có thể V không?
+    explanationVi: >-
+      Can nói khả năng hoặc sự cho phép và đứng trước động từ nguyên mẫu, không chia theo ngôi: I can
+      swim. She can speak English. Phủ định là cannot (viết liền) hoặc can not, nói nhanh là can't.
+      Câu hỏi đưa can lên đầu: Can you drive? Can cũng dùng để nhờ vả: Can you help me, please? Trả
+      lời: Yes, I can. / No, I cannot.
+    level: a1
+    examples:
+      - en.sentence.i-can-swim
+      - en.sentence.she-cannot-drive
+      - en.sentence.can-you-help-me-please
+  - key: en.grammar.by-transport
+    status: draft
+    source: ai
+    pattern: S + go + to + N + by + N ・ how + do／does + S + go + to + N
+    meaningVi: S đi đến N bằng phương tiện ・ S đi đến N bằng phương tiện gì?
+    explanationVi: >-
+      Nói đi bằng phương tiện gì dùng by + danh từ, không có a／the: by bus, by car, by train, by bike,
+      by plane, by taxi. Hỏi How do you go to school? Trả lời I go to school by bus. Ở bài sau sẽ học
+      thêm các động từ take, ride, drive.
+    level: a1
+    examples:
+      - en.sentence.i-go-to-school-by-bus
+      - en.sentence.she-goes-to-work-by-train
+      - en.sentence.how-do-you-go-to-school
+  - key: en.grammar.directions
+    status: draft
+    source: ai
+    pattern: turn left／right ・ go straight ・ it is on the left／right ・ how do + S + get + to + N
+    meaningVi: rẽ trái／phải ・ đi thẳng ・ nó ở bên trái／phải ・ đến N bằng cách nào?
+    explanationVi: >-
+      Chỉ đường dùng câu mệnh lệnh: động từ nguyên mẫu ở đầu câu, không có chủ ngữ. Turn left. Turn
+      right. Go straight. Stop here. Nói vị trí: It is on the left. It is on the right. It is on the
+      corner. Hỏi đường: Sorry, how do I get to the station? hoặc Where is the station? Cảm ơn bằng
+      Thank you.
+    level: a1
+    examples:
+      - en.sentence.turn-left-at-the-corner
+      - en.sentence.go-straight
+      - en.sentence.the-bank-is-on-the-right
+
+sentences:
+  - key: en.sentence.i-go-to-school-by-bus
+    status: draft
+    source: ai
+    text: I go to school by bus.
+    translationVi: Tôi đi học bằng xe buýt.
+  - key: en.sentence.she-goes-to-work-by-train
+    status: draft
+    source: ai
+    text: She goes to work by train.
+    translationVi: Cô ấy đi làm bằng tàu hoả.
+  - key: en.sentence.he-goes-to-the-station-by-bike
+    status: draft
+    source: ai
+    text: He goes to the station by bike.
+    translationVi: Anh ấy đi đến nhà ga bằng xe đạp.
+  - key: en.sentence.my-father-goes-to-work-by-car
+    status: draft
+    source: ai
+    text: My father goes to work by car.
+    translationVi: Bố tôi đi làm bằng ô tô.
+  - key: en.sentence.we-go-to-japan-by-plane
+    status: draft
+    source: ai
+    text: We go to Japan by plane.
+    translationVi: Chúng tôi đến Nhật bằng máy bay.
+  - key: en.sentence.i-go-to-the-airport-by-taxi
+    status: draft
+    source: ai
+    text: I go to the airport by taxi.
+    translationVi: Tôi đi taxi đến sân bay.
+  - key: en.sentence.how-do-you-go-to-school
+    status: draft
+    source: ai
+    text: How do you go to school?
+    translationVi: Bạn đi học bằng phương tiện gì?
+  - key: en.sentence.i-buy-a-ticket-at-the-station
+    status: draft
+    source: ai
+    text: I buy a ticket at the station.
+    translationVi: Tôi mua vé ở nhà ga.
+  - key: en.sentence.there-is-a-lot-of-traffic
+    status: draft
+    source: ai
+    text: There is a lot of traffic.
+    translationVi: Đường đang rất đông xe.
+  - key: en.sentence.lan-goes-to-work-by-bus
+    status: draft
+    source: ai
+    text: Lan goes to work by bus.
+    translationVi: Lan đi làm bằng xe buýt.
+  - key: en.sentence.mark-goes-to-work-by-bike
+    status: draft
+    source: ai
+    text: Mark goes to work by bike.
+    translationVi: Mark đi làm bằng xe đạp.
+  - key: en.sentence.her-father-goes-by-car-and-there-is-a-lot-of-traffic
+    status: draft
+    source: ai
+    text: Her father goes by car, and there is a lot of traffic.
+    translationVi: Bố của họ đi bằng ô tô, và giao thông rất đông.
+  - key: en.sentence.i-can-swim
+    status: draft
+    source: ai
+    text: I can swim.
+    translationVi: Tôi biết bơi.
+  - key: en.sentence.she-can-speak-english
+    status: draft
+    source: ai
+    text: She can speak English.
+    translationVi: Cô ấy nói được tiếng Anh.
+  - key: en.sentence.he-can-ride-a-bike
+    status: draft
+    source: ai
+    text: He can ride a bike.
+    translationVi: Anh ấy biết đi xe đạp.
+  - key: en.sentence.i-cannot-drive
+    status: draft
+    source: ai
+    text: I cannot drive.
+    translationVi: Tôi không biết lái xe.
+  - key: en.sentence.they-cannot-dance
+    status: draft
+    source: ai
+    text: They cannot dance.
+    translationVi: Họ không biết nhảy.
+  - key: en.sentence.can-you-cook
+    status: draft
+    source: ai
+    text: Can you cook?
+    translationVi: Bạn biết nấu ăn không?
+  - key: en.sentence.she-cannot-drive
+    status: draft
+    source: ai
+    text: She cannot drive.
+    translationVi: Cô ấy không biết lái xe.
+  - key: en.sentence.yes-i-can
+    status: draft
+    source: ai
+    text: Yes, I can.
+    translationVi: Có, tôi có thể.
+  - key: en.sentence.no-i-cannot
+    status: draft
+    source: ai
+    text: No, I cannot.
+    translationVi: Không, tôi không thể.
+  - key: en.sentence.can-you-help-me-please
+    status: draft
+    source: ai
+    text: Can you help me, please?
+    translationVi: Bạn giúp tôi được không?
+  - key: en.sentence.can-you-speak-japanese
+    status: draft
+    source: ai
+    text: Can you speak Japanese?
+    translationVi: Bạn nói được tiếng Nhật không?
+  - key: en.sentence.no-i-cannot-i-can-speak-english
+    status: draft
+    source: ai
+    text: No, I cannot. I can speak English.
+    translationVi: Không. Tôi nói được tiếng Anh.
+  - key: en.sentence.ok-my-japanese-is-not-good
+    status: draft
+    source: ai
+    text: OK. My Japanese is not good.
+    translationVi: Ừ. Tiếng Nhật của tôi chưa tốt.
+  - key: en.sentence.turn-left-at-the-corner
+    status: draft
+    source: ai
+    text: Turn left at the corner.
+    translationVi: Rẽ trái ở góc đường.
+  - key: en.sentence.turn-right
+    status: draft
+    source: ai
+    text: Turn right.
+    translationVi: Rẽ phải.
+  - key: en.sentence.go-straight
+    status: draft
+    source: ai
+    text: Go straight.
+    translationVi: Đi thẳng.
+  - key: en.sentence.stop-here
+    status: draft
+    source: ai
+    text: Stop here.
+    translationVi: Dừng ở đây.
+  - key: en.sentence.the-bank-is-on-the-right
+    status: draft
+    source: ai
+    text: The bank is on the right.
+    translationVi: Ngân hàng ở bên phải.
+  - key: en.sentence.the-station-is-on-the-left
+    status: draft
+    source: ai
+    text: The station is on the left.
+    translationVi: Nhà ga ở bên trái.
+  - key: en.sentence.is-it-far
+    status: draft
+    source: ai
+    text: Is it far?
+    translationVi: Có xa không?
+  - key: en.sentence.no-it-is-not-far
+    status: draft
+    source: ai
+    text: No, it is not far.
+    translationVi: Không, không xa.
+  - key: en.sentence.take-the-first-road-on-the-left
+    status: draft
+    source: ai
+    text: Take the first road on the left.
+    translationVi: Đi vào con đường đầu tiên bên trái.
+  - key: en.sentence.i-have-a-map
+    status: draft
+    source: ai
+    text: I have a map.
+    translationVi: Tôi có một tấm bản đồ.
+  - key: en.sentence.sorry-where-is-the-station
+    status: draft
+    source: ai
+    text: Sorry, where is the station?
+    translationVi: Xin lỗi, nhà ga ở đâu?
+  - key: en.sentence.go-straight-then-turn-left-at-the-corner
+    status: draft
+    source: ai
+    text: Go straight. Then turn left at the corner.
+    translationVi: Đi thẳng. Rồi rẽ trái ở góc đường.
+  - key: en.sentence.no-it-is-not-far-it-is-on-the-right
+    status: draft
+    source: ai
+    text: No, it is not far. It is on the right.
+    translationVi: Không, không xa. Nó ở bên phải.
+  - key: en.sentence.thank-you-very-much
+    status: draft
+    source: ai
+    text: Thank you very much.
+    translationVi: Cảm ơn bạn nhiều.
+
+passages:
+  - key: en.passage.a1.u09.l01
+    lesson: en.a1.u09.l01
+    kind: reading
+    title: Đi làm
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.lan-goes-to-work-by-bus }
+      - { sentence: en.sentence.mark-goes-to-work-by-bike }
+      - { sentence: en.sentence.her-father-goes-by-car-and-there-is-a-lot-of-traffic }
+  - key: en.passage.a1.u09.l02
+    lesson: en.a1.u09.l02
+    kind: dialogue
+    title: Bạn có thể giúp tôi không?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.can-you-help-me-please }
+      - { speaker: 'Lan', sentence: en.sentence.yes-i-can }
+      - { speaker: 'Mark', sentence: en.sentence.can-you-speak-japanese }
+      - { speaker: 'Lan', sentence: en.sentence.no-i-cannot-i-can-speak-english }
+      - { speaker: 'Mark', sentence: en.sentence.ok-my-japanese-is-not-good }
+  - key: en.passage.a1.u09.l03
+    lesson: en.a1.u09.l03
+    kind: dialogue
+    title: Nhà ga ở đâu?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.sorry-where-is-the-station }
+      - { speaker: 'Lan', sentence: en.sentence.go-straight-then-turn-left-at-the-corner }
+      - { speaker: 'Mark', sentence: en.sentence.is-it-far }
+      - { speaker: 'Lan', sentence: en.sentence.no-it-is-not-far-it-is-on-the-right }
+      - { speaker: 'Mark', sentence: en.sentence.thank-you-very-much }

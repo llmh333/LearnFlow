@@ -7,4 +7,6 @@ export const DEFAULT_MOCK_PROFILE: Profile = {
   dailyNewItems: 10,
   onboardedAt: '2026-11-19T08:00:00Z',
   studyLanguage: 'ja',
+  reminderEnabled: false,
+  reminderHour: 20,
 }

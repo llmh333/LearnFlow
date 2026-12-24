@@ -28,8 +28,6 @@ public class AIContextBuilder {
         this.mistakeService = mistakeService;
     }
 
-    // shortcut: grammar cards are not filtered by language (only ja is enabled); filter once a
-    // second language gets grammar content.
     public LearnerContext build(Long userId, String languageCode) {
         Position position = learningService.position(userId, languageCode);
         return new LearnerContext(

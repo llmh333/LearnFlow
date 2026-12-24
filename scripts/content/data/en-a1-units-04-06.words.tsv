@@ -1,0 +1,154 @@
+# key	written	part of speech	unit
+en.word.one	one	number	u04
+en.word.two	two	number	u04
+en.word.three	three	number	u04
+en.word.four	four	number	u04
+en.word.five	five	number	u04
+en.word.six	six	number	u04
+en.word.seven	seven	number	u04
+en.word.eight	eight	number	u04
+en.word.nine	nine	number	u04
+en.word.ten	ten	number	u04
+en.word.eleven	eleven	number	u04
+en.word.twelve	twelve	number	u04
+en.word.twenty	twenty	number	u04
+en.word.thirty	thirty	number	u04
+en.word.hundred	hundred	number	u04
+en.word.how	how	adverb	u04
+en.word.age	age	noun	u04
+en.word.time	time	noun	u04
+en.word.o-clock	o'clock	adverb	u04
+en.word.hour	hour	noun	u04
+en.word.minute	minute	noun	u04
+en.word.half	half	noun	u04
+en.word.past	past	preposition	u04
+en.word.clock	clock	noun	u04
+en.word.now	now	adverb	u04
+en.word.early	early	adjective|adverb	u04
+en.word.late	late	adjective|adverb	u04
+en.word.monday	Monday	proper noun	u04
+en.word.tuesday	Tuesday	proper noun	u04
+en.word.wednesday	Wednesday	proper noun	u04
+en.word.thursday	Thursday	proper noun	u04
+en.word.friday	Friday	proper noun	u04
+en.word.saturday	Saturday	proper noun	u04
+en.word.sunday	Sunday	proper noun	u04
+en.word.day	day	noun	u04
+en.word.week	week	noun	u04
+en.word.today	today	adverb|noun	u04
+en.word.tomorrow	tomorrow	adverb|noun	u04
+en.word.weekend	weekend	noun	u04
+en.word.when	when	adverb	u04
+en.word.on	on	preposition	u04
+en.word.month	month	noun	u04
+en.word.year	year	noun	u04
+en.word.birthday	birthday	noun	u04
+en.word.date	date	noun	u04
+en.word.january	January	proper noun	u04
+en.word.february	February	proper noun	u04
+en.word.march	March	proper noun	u04
+en.word.april	April	proper noun	u04
+en.word.may	May	proper noun	u04
+en.word.june	June	proper noun	u04
+en.word.july	July	proper noun	u04
+en.word.august	August	proper noun	u04
+en.word.september	September	proper noun	u04
+en.word.october	October	proper noun	u04
+en.word.november	November	proper noun	u04
+en.word.december	December	proper noun	u04
+en.word.in	in	preposition	u04
+en.word.at	at	preposition	u04
+en.word.get	get	verb	u05
+en.word.up	up	adverb	u05
+en.word.wake	wake	verb	u05
+en.word.wash	wash	verb	u05
+en.word.brush	brush	verb	u05
+en.word.teeth	teeth	noun	u05
+en.word.breakfast	breakfast	noun	u05
+en.word.lunch	lunch	noun	u05
+en.word.dinner	dinner	noun	u05
+en.word.eat	eat	verb	u05
+en.word.drink	drink	verb	u05
+en.word.go	go	verb	u05
+en.word.work	work	verb	u05
+en.word.school	school	noun	u05
+en.word.home	home	noun	u05
+en.word.come	come	verb	u05
+en.word.study	study	verb	u05
+en.word.read	read	verb	u05
+en.word.write	write	verb	u05
+en.word.watch-v	watch	verb	u05
+en.word.tv	TV	noun	u05
+en.word.listen	listen	verb	u05
+en.word.music	music	noun	u05
+en.word.cook	cook	verb	u05
+en.word.clean	clean	verb	u05
+en.word.sleep	sleep	verb	u05
+en.word.bed	bed	noun	u05
+en.word.play	play	verb	u05
+en.word.walk	walk	verb	u05
+en.word.do	do	verb	u05
+en.word.every	every	determiner	u05
+en.word.always	always	adverb	u05
+en.word.usually	usually	adverb	u05
+en.word.often	often	adverb	u05
+en.word.sometimes	sometimes	adverb	u05
+en.word.never	never	adverb	u05
+en.word.live	live	verb	u05
+en.word.like	like	verb	u05
+en.word.love	love	verb	u05
+en.word.want	want	verb	u05
+en.word.need	need	verb	u05
+en.word.morning	morning	noun	u05
+en.word.after	after	preposition	u05
+en.word.before	before	preposition	u05
+en.word.then	then	adverb	u05
+en.word.food	food	noun	u06
+en.word.water	water	noun	u06
+en.word.rice	rice	noun	u06
+en.word.bread	bread	noun	u06
+en.word.milk	milk	noun	u06
+en.word.coffee	coffee	noun	u06
+en.word.tea	tea	noun	u06
+en.word.juice	juice	noun	u06
+en.word.meat	meat	noun	u06
+en.word.chicken	chicken	noun	u06
+en.word.fish	fish	noun	u06
+en.word.fruit	fruit	noun	u06
+en.word.vegetable	vegetable	noun	u06
+en.word.banana	banana	noun	u06
+en.word.orange	orange	noun	u06
+en.word.tomato	tomato	noun	u06
+en.word.potato	potato	noun	u06
+en.word.sugar	sugar	noun	u06
+en.word.salt	salt	noun	u06
+en.word.cake	cake	noun	u06
+en.word.soup	soup	noun	u06
+en.word.shop	shop	noun	u06
+en.word.market	market	noun	u06
+en.word.buy	buy	verb	u06
+en.word.sell	sell	verb	u06
+en.word.price	price	noun	u06
+en.word.money	money	noun	u06
+en.word.dollar	dollar	noun	u06
+en.word.cheap	cheap	adjective	u06
+en.word.expensive	expensive	adjective	u06
+en.word.much	much	determiner	u06
+en.word.many	many	determiner	u06
+en.word.some	some	determiner	u06
+en.word.any	any	determiner	u06
+en.word.lot	lot	noun	u06
+en.word.bottle	bottle	noun	u06
+en.word.glass	glass	noun	u06
+en.word.bowl	bowl	noun	u06
+en.word.plate	plate	noun	u06
+en.word.hungry	hungry	adjective	u06
+en.word.thirsty	thirsty	adjective	u06
+en.word.delicious	delicious	adjective	u06
+en.word.please	please	adverb	u06
+en.word.menu	menu	noun	u06
+en.word.order	order	verb	u06
+en.word.would	would	verb	u06
+en.word.hot	hot	adjective	u06
+en.word.cold	cold	adjective	u06
+en.word.sweet	sweet	adjective	u06

@@ -1,4 +1,4 @@
-import { Alert, Flex, Form, InputNumber, Select, Spin } from 'antd'
+import { Alert, Flex, Form, InputNumber, Select, Spin, Switch } from 'antd'
 import { useNavigate } from 'react-router-dom'
 import { ApiError } from '@/api/client'
 import { Button } from '@/components/ui/Button'
@@ -20,6 +20,8 @@ interface ProfileFormValues {
   goal: LearningGoal | ''
   dailyMinutes: number
   dailyNewItems: number
+  reminderEnabled: boolean
+  reminderHour: number
 }
 
 interface ProfileDialogProps {
@@ -82,6 +84,8 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
         goal: profile.goal ?? '',
         dailyMinutes: profile.dailyMinutes,
         dailyNewItems: profile.dailyNewItems,
+        reminderEnabled: profile.reminderEnabled,
+        reminderHour: profile.reminderHour,
       }}
       onFinish={handleFinish}
     >
@@ -161,6 +165,34 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
         rules={[{ required: true, type: 'integer', min: 0, max: 50, message: 'Enter 0–50' }]}
       >
         <InputNumber size="large" min={0} max={50} precision={0} className="w-full" />
+      </Form.Item>
+
+      <Form.Item
+        name="reminderEnabled"
+        valuePropName="checked"
+        label={<span className={labelClass}>Daily reminder email</span>}
+      >
+        <Switch aria-label="Daily reminder email" />
+      </Form.Item>
+
+      <Form.Item
+        noStyle
+        shouldUpdate={(prev, next) => prev.reminderEnabled !== next.reminderEnabled}
+      >
+        {({ getFieldValue }) =>
+          getFieldValue('reminderEnabled') && (
+            <Form.Item name="reminderHour" label={<span className={labelClass}>Remind me at</span>}>
+              <Select
+                size="large"
+                aria-label="Reminder hour"
+                options={Array.from({ length: 24 }, (_, h) => ({
+                  value: h,
+                  label: `${String(h).padStart(2, '0')}:00`,
+                }))}
+              />
+            </Form.Item>
+          )
+        }
       </Form.Item>
 
       {update.isError && !(update.error instanceof ApiError && update.error.errors) && (

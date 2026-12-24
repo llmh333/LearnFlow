@@ -109,32 +109,32 @@ trong PR 1.
 ## Checklist
 
 ### A. Backend — sổ lỗi và ngữ pháp
-- [ ] V46 `mistake` + entity + repository; `MistakeSchedule` + unit test (sai, 50–79, đúng lần 1, đúng lần 2, chưa đến hạn)
-- [ ] `SkillService.record` → `MistakeService.onAttempts`; một lỗi mở cho mỗi mục; integration test: sai hôm nay → đến hạn
+- [x] V46 `mistake` + entity + repository; `MistakeSchedule` + unit test (sai, 50–79, đúng lần 1, đúng lần 2, chưa đến hạn)
+- [x] `SkillService.record` → `MistakeService.onAttempts`; một lỗi mở cho mỗi mục; integration test: sai hôm nay → đến hạn
   ngày mai → hai lần đúng ở hai ngày → xong
-- [ ] `GET /mistakes`, `GET /mistakes/due` + integration test (401, lỗi của người khác không thấy, 400 `errors`)
-- [ ] D55 sửa: `source=mistakes` và số lỗi trên trang luyện tập lấy từ sổ lỗi + test
-- [ ] Bước REVIEW của Hôm nay tính lỗi đến hạn + test `TodayPlanner`
-- [ ] V47, `CardTarget.GRAMMAR_POINT`, `GRAMMAR_CLOZE`/`GRAMMAR_BUILD`; thẻ ngữ pháp khi hoàn thành bài; V48 bù thẻ
-- [ ] `GrammarCloze` + unit test; test chạy qua mọi điểm ngữ pháp N5 của nội dung; `content-reviewer` duyệt danh sách câu che
-- [ ] `GET /learning/grammar`, `GET /learning/grammar/{key}` + integration test
-- [ ] ArchUnit: `mistake` không phụ thuộc `ai`
+- [x] `GET /mistakes`, `GET /mistakes/due` + integration test (401, lỗi của người khác không thấy, 400 `errors`)
+- [x] D55 sửa: `source=mistakes` và số lỗi trên trang luyện tập lấy từ sổ lỗi + test
+- [x] Bước REVIEW của Hôm nay tính lỗi đến hạn + test `TodayPlanner`
+- [x] V47, `CardTarget.GRAMMAR_POINT`, `GRAMMAR_CLOZE`/`GRAMMAR_BUILD`; thẻ ngữ pháp khi hoàn thành bài; V48 bù thẻ
+- [x] `GrammarCloze` + unit test; test chạy qua mọi điểm ngữ pháp N5 của nội dung; `content-reviewer` duyệt danh sách câu che
+- [x] `GET /learning/grammar`, `GET /learning/grammar/{key}` + integration test
+- [x] ArchUnit: `mistake` không phụ thuộc `ai`
 
 ### B. AI theo ngữ cảnh
-- [ ] `AIContextBuilder` đọc dữ liệu thật (D65) + unit test cắt ngữ cảnh; prompt dùng từ đã học
-- [ ] `POST /ai/grammar/explain` nhận `grammarKey`, `mistakeId` (lỗi của người khác → 404) + integration test
-- [ ] Tình huống `UNIT` (unit chưa học → 400) và danh sách tình huống tiếng Nhật + test
-- [ ] Lỗi trong tóm tắt hội thoại → sổ lỗi, `due_on` null, gắn điểm ngữ pháp khi key hợp lệ + test
-- [ ] Frontend AI Tutor: chọn unit, thông báo lỗi đã lưu + test
+- [x] `AIContextBuilder` đọc dữ liệu thật (D65) + unit test cắt ngữ cảnh; prompt dùng từ đã học
+- [x] `POST /ai/grammar/explain` nhận `grammarKey`, `mistakeId` (lỗi của người khác → 404) + integration test
+- [x] Tình huống `UNIT` (unit chưa học → 400) và danh sách tình huống tiếng Nhật + test
+- [x] Lỗi trong tóm tắt hội thoại → sổ lỗi, `due_on` null, gắn điểm ngữ pháp khi key hợp lệ + test
+- [x] Frontend AI Tutor: chọn unit, thông báo lỗi đã lưu + test
 
 ### C. Frontend
-- [ ] Types/API/hooks cho sổ lỗi và grammar book
-- [ ] Mục menu "Grammar"; `GrammarPage`, `GrammarPointPage` + test
-- [ ] `MistakesPage` + lối vào từ Me & Progress, trang luyện tập, Review + test
-- [ ] Review: thẻ ngữ pháp (CLOZE, BUILD) và vòng "Fix your mistakes" + test
-- [ ] `AskAiDrawer` ở bài học, trang ngữ pháp, sổ lỗi + test
-- [ ] Hôm nay hiện số lỗi đến hạn trong bước Review
-- [ ] Mock mode đủ để chạy toàn bộ luồng trên trình duyệt
+- [x] Types/API/hooks cho sổ lỗi và grammar book
+- [x] Mục menu "Grammar"; `GrammarPage`, `GrammarPointPage` + test
+- [x] `MistakesPage` + lối vào từ Me & Progress, trang luyện tập, Review + test
+- [x] Review: thẻ ngữ pháp (CLOZE, BUILD) và vòng "Fix your mistakes" + test
+- [x] `AskAiDrawer` ở bài học, trang ngữ pháp, sổ lỗi + test
+- [x] Hôm nay hiện số lỗi đến hạn trong bước Review
+- [x] Mock mode đủ để chạy toàn bộ luồng trên trình duyệt
 
 ### D. Đóng phase
 - [ ] Trên prod: làm sai một câu khi luyện → hôm sau câu đó có trong Review → đúng hai lần ở hai ngày → rời sổ lỗi

@@ -10,6 +10,8 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.List;
 import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -83,8 +85,36 @@ public class AccountService {
                                             "studyLanguage",
                                             "must be a language the app teaches")));
         }
+        if (request.reminderEnabled() != null) {
+            profile.setReminderEnabled(request.reminderEnabled());
+        }
+        if (request.reminderHour() != null) {
+            profile.setReminderHour(request.reminderHour().shortValue());
+        }
         profile.setUpdatedAt(Instant.now(clock));
         return ProfileResponse.from(profile);
+    }
+
+    /**
+     * Learners whose reminder is due now: it is on, their local clock shows their reminder hour and
+     * none was sent on their local date yet (R7).
+     */
+    @Transactional(readOnly = true)
+    public List<Long> remindersDue() {
+        Instant now = Instant.now(clock);
+        return profileRepository.findByReminderEnabledTrue().stream()
+                .filter(p -> {
+                    ZonedDateTime local = now.atZone(ZoneId.of(p.getTimezone()));
+                    return local.getHour() == p.getReminderHour()
+                            && !local.toLocalDate().equals(p.getReminderSentOn());
+                })
+                .map(UserProfile::getUserId)
+                .toList();
+    }
+
+    /** Records that today's reminder was handled, so the next run skips this learner. */
+    public void markReminderHandled(Long userId) {
+        find(userId).setReminderSentOn(today(userId));
     }
 
     /** Code of the language the learner studies now; every learning page uses only it (D70). */

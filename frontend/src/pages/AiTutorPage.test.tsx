@@ -75,6 +75,8 @@ vi.mock('@/api/account', () => ({
       dailyMinutes: 10,
       dailyNewItems: 10,
       studyLanguage: 'ja',
+      reminderEnabled: false,
+      reminderHour: 20,
     }),
   ),
 }))

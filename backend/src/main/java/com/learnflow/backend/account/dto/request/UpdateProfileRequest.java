@@ -12,4 +12,8 @@ public record UpdateProfileRequest(
         Integer dailyMinutes,
         @Min(0) @Max(50) Integer dailyNewItems,
         /** Code of an enabled language to study from now on (D70), e.g. "en". */
-        @Size(max = 10) String studyLanguage) {}
+        @Size(max = 10) String studyLanguage,
+        /** Turn the daily study reminder email on or off (R7). */
+        Boolean reminderEnabled,
+        /** Local hour the reminder is sent, 0–23. */
+        @Min(0) @Max(23) Integer reminderHour) {}

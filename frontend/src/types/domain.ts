@@ -38,6 +38,9 @@ export interface Profile {
   onboardedAt: string | null
   /** Code of the language every learning page is scoped to (D70). */
   studyLanguage: string
+  /** Daily study reminder email (R7): on or off, and the local hour it is sent. */
+  reminderEnabled: boolean
+  reminderHour: number
 }
 
 export type ProfileUpdate = Partial<Omit<Profile, 'onboardedAt'>>

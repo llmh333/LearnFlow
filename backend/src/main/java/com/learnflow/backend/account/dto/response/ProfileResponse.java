@@ -11,7 +11,9 @@ public record ProfileResponse(
         int dailyNewItems,
         Instant onboardedAt,
         /** Code of the language every learning page is scoped to (D70). */
-        String studyLanguage) {
+        String studyLanguage,
+        boolean reminderEnabled,
+        int reminderHour) {
 
     public static ProfileResponse from(UserProfile p) {
         return new ProfileResponse(
@@ -20,6 +22,8 @@ public record ProfileResponse(
                 p.getDailyMinutes(),
                 p.getDailyNewItems(),
                 p.getOnboardedAt(),
-                p.getStudyLanguage().getCode());
+                p.getStudyLanguage().getCode(),
+                p.isReminderEnabled(),
+                p.getReminderHour());
     }
 }
