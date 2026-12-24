@@ -11,6 +11,8 @@ vi.mock('@/hooks/useDictionary', () => ({
     return { data: offset === null ? undefined : result, isLoading: false, isError: false }
   },
 }))
+let studyCode = 'ja'
+vi.mock('@/hooks/useLanguages', () => ({ useStudyLanguage: () => ({ code: studyCode }) }))
 const addWord = vi.fn()
 vi.mock('@/hooks/useReviews', () => ({
   useAddWordToReview: () => ({
@@ -62,6 +64,33 @@ describe('PassageReader', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Translation' }))
     expect(container.querySelector('rt')).toBeNull()
     expect(screen.queryByText('Đó là từ điển.')).not.toBeInTheDocument()
+  })
+
+  it('labels the reading switch Pinyin for Chinese and hides the Pinyin with it', () => {
+    studyCode = 'zh'
+    try {
+      const zh: Passage = {
+        ...PASSAGE,
+        lines: [
+          {
+            speaker: null,
+            sentence: {
+              ...PASSAGE.lines[0].sentence,
+              text: '你好！',
+              reading: 'Nǐ hǎo!',
+              furigana: null,
+            },
+          },
+        ],
+      }
+      const { container } = render(<PassageReader passage={zh} />)
+      expect(container.querySelector('rt')?.textContent).toBe('Nǐ hǎo!')
+
+      fireEvent.click(screen.getByRole('switch', { name: 'Pinyin' }))
+      expect(container.querySelector('rt')).toBeNull()
+    } finally {
+      studyCode = 'ja'
+    }
   })
 
   it('looks up the tapped word and adds it to the reviews', async () => {
