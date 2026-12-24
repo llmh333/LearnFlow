@@ -66,8 +66,8 @@
 ### B. Nội dung HSK 1 — `phase/r9-chinese/content-*`
 - [ ] `scripts/content/zh/` + test script
 - [x] Unit 0–3 (từ, ngữ pháp, câu, hội thoại/bài đọc, `canDo`) + `content-reviewer` — đã merge ở trạng thái draft (#120), chưa có người duyệt
-- [ ] Unit 4–5
-- [ ] `content.md`, `content-reviewer.md` có mục tiếng Trung
+- [x] Unit 4–5 — đã merge ở trạng thái draft (#122, #125), chưa có người duyệt
+- [x] `content.md`, `content-reviewer.md` có mục tiếng Trung
 
 ### C. Frontend — `phase/r9-chinese/frontend`
 - [ ] `useStudyLanguage` cho `zh`; `lang`, font, TTS/nhận giọng `zh-CN` + test
