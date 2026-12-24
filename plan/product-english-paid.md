@@ -32,7 +32,7 @@ nội dung đã được người bản ngữ/giáo viên duyệt** và **AI đ�
 ## 3. Việc triển khai ngay (đợt này)
 
 - [x] Mở tiếng Anh (V60) + `reviewed` cho A1 unit 1–10; test chuyển sang dùng `zh` làm ngôn ngữ chưa mở.
-- [ ] Nhãn "Beta" trên khoá tiếng Anh ở trang chọn khoá.
+- [x] Nhãn "Beta" trên khoá tiếng Anh ở bộ chọn khoá.
 - [ ] Thu thập chỉ số dùng thử (đã có `review_log`/`study_session`): ghi vào plan khi có người dùng.
 
 ## 4. Câu hỏi còn lại cho chủ dự án (không chặn công việc kỹ thuật)
