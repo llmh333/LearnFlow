@@ -54,6 +54,15 @@ sources:
     licenseUrl: https://github.com/openlanguageprofiles/olp-en-cefrj#terms-of-use
     attribution: >-
       The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies.
+  - key: hsk
+    name: complete-hsk-vocabulary (HSK 2.0 level 1 word list)
+    url: https://github.com/drkameleon/complete-hsk-vocabulary
+    license: MIT
+    licenseUrl: https://github.com/drkameleon/complete-hsk-vocabulary/blob/main/LICENSE
+    attribution: >-
+      HSK word list from complete-hsk-vocabulary by Yanis Zafirópulos (MIT); its meanings come from
+      CC-CEDICT (CC BY-SA 4.0, https://cc-cedict.org). Pinyin and Vietnamese meanings are written
+      by LearnFlow with AI assistance and checked against the list.
   - key: ai
     name: LearnFlow (AI-assisted, human-reviewed)
     license: Apache-2.0

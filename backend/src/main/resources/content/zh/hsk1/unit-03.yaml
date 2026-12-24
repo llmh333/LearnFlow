@@ -1,0 +1,405 @@
+# HSK 1 Unit 3 — Thời gian, nơi chốn và việc làm hằng ngày (R9). Words: unit-00-03.words.yaml. AI-drafted; a person must review before reviewed.
+units:
+  - key: zh.hsk1.u03
+    course: zh.course.hsk1
+    position: 4
+    title: Thời gian, nơi chốn và việc làm hằng ngày
+    description: Nói giờ, ngày tháng, ở đâu, đi đâu và những việc muốn làm hoặc biết làm.
+    canDo:
+      - 'Hỏi và nói giờ: 现在几点？现在八点。'
+      - 'Nói thứ và ngày tháng: 今天是星期五。'
+      - 'Nói ở đâu và đi đâu: 我在学校。我去学校。'
+      - 'Nói muốn hoặc biết làm gì: 我想学习汉语。我会读。'
+    status: draft
+    lessons:
+      - key: zh.hsk1.u03.l01
+        title: Giờ và ngày
+        status: draft
+        items:
+          - zh.word.xian-zai
+          - zh.word.dian
+          - zh.word.fen-zhong
+          - zh.word.jin-tian
+          - zh.word.ming-tian
+          - zh.word.zuo-tian
+          - zh.word.yue
+          - zh.word.nian
+          - zh.word.ri
+          - zh.word.xing-qi
+          - zh.word.shang-wu
+          - zh.word.zhong-wu
+          - zh.word.xia-wu
+          - zh.word.shi-hou
+          - zh.grammar.time-word
+          - zh.sentence.xianzai-ji-dian
+          - zh.sentence.xianzai-ba-dian
+          - zh.sentence.xianzai-shi-shangwu
+          - zh.sentence.xianzai-shi-xiawu-san-dian
+          - zh.sentence.zhongwu-shi-er-dian
+          - zh.sentence.jintian-shi-xingqi-wu
+          - zh.sentence.mingtian-shi-xingqi-liu
+          - zh.sentence.zuotian-shi-xingqi-si
+          - zh.sentence.jintian-shi-shi-er-yue-ba-ri
+          - zh.sentence.yi-nian-you-shi-er-ge-yue
+          - zh.sentence.ni-shenme-shihou-gongzuo
+          - zh.sentence.jintian-xingqi-ji
+          - zh.sentence.jintian-xingqi-wu-mingtian-xingqi-liu
+          - zh.sentence.xiexie
+      - key: zh.hsk1.u03.l02
+        title: Ở đâu, đi đâu
+        status: draft
+        items:
+          - zh.word.zai
+          - zh.word.qu
+          - zh.word.lai
+          - zh.word.hui-2
+          - zh.word.zhu
+          - zh.word.xue-xiao
+          - zh.grammar.zai-place
+          - zh.sentence.wo-zai-jia
+          - zh.sentence.ta-bu-zai-xuexiao
+          - zh.sentence.ta-zai-xuexiao
+          - zh.sentence.ni-qu-xuexiao-ma
+          - zh.sentence.wo-qu-xuexiao
+          - zh.sentence.ta-mingtian-lai
+          - zh.sentence.wo-xiawu-hui-jia
+          - zh.sentence.ni-shenme-shihou-hui-jia
+          - zh.sentence.wo-zhu-zai-beijing
+          - zh.sentence.wo-jia-zai-beijing
+          - zh.sentence.zaijian
+      - key: zh.hsk1.u03.l03
+        title: Việc hằng ngày
+        status: draft
+        items:
+          - zh.word.hui
+          - zh.word.xiang
+          - zh.word.xue-xi
+          - zh.word.du
+          - zh.word.xie-2
+          - zh.word.shuo-hua
+          - zh.word.kan
+          - zh.word.kan-jian
+          - zh.word.ting
+          - zh.word.shui-jiao
+          - zh.word.kai
+          - zh.word.da-dian-hua
+          - zh.grammar.hui-xiang
+          - zh.sentence.wo-xiang-xuexi-hanyu
+          - zh.sentence.wo-hui-du-hanyu
+          - zh.sentence.wo-bu-hui-xie
+          - zh.sentence.ta-zai-shuohua
+          - zh.sentence.wo-xiang-kan-shu
+          - zh.sentence.wo-kanjian-ta
+          - zh.sentence.wo-xiang-ting
+          - zh.sentence.wo-xiang-shuijiao
+          - zh.sentence.wo-shi-dian-shuijiao
+          - zh.sentence.qing-kai-dianshi
+          - zh.sentence.wo-xiang-da-dianhua
+          - zh.sentence.ni-hui-xie-hanyu-ma
+          - zh.sentence.wo-shi-xuesheng-wo-xiang-xuexi-hanyu
+          - zh.sentence.wo-hui-du-wo-bu-hui-xie
+
+grammar:
+  - key: zh.grammar.time-word
+    status: draft
+    source: ai
+    pattern: 现在 + Num + 点 ・ S + Time + V + N
+    meaningVi: bây giờ … giờ ・ S + lúc nào + làm gì
+    explanationVi: >-
+      Giờ nói bằng số + 点 (diǎn): 现在八点。Hỏi giờ: 现在几点？ Từ chỉ thời gian đặt trước động từ (khác tiếng
+      Việt hay đặt cuối): 我八点睡觉 = tôi ngủ lúc tám giờ, 明天我去学校 = ngày mai tôi đi học. Từ chỉ thời gian
+      có thể đứng trước hoặc sau chủ ngữ nhưng không đứng sau động từ. Thứ trong tuần: 星期 + số: 星期一 …
+      星期五. Ngày tháng nói theo thứ tự lớn → nhỏ: 十二月八日.
+    level: hsk1
+    examples:
+      - zh.sentence.xianzai-ji-dian
+      - zh.sentence.xianzai-ba-dian
+      - zh.sentence.wo-shi-dian-shuijiao
+  - key: zh.grammar.zai-place
+    status: draft
+    source: ai
+    pattern: S + 在 + Place ・ S + 不在 + Place ・ S + 在 + Place + V
+    meaningVi: S ở Place ・ S không ở Place ・ S làm V ở Place
+    explanationVi: >-
+      在 (zài) nói ai ở đâu: 我在家。Phủ định đặt 不 trước 在: 他不在家。Khi 在 + nơi chốn đứng trước động từ thì
+      chỉ nơi xảy ra hành động: 我在学校学习 = tôi học ở trường. Nơi chốn (在 + nơi) đứng trước động từ,
+      giống từ chỉ thời gian. Với 住 (sống) có thể đặt sau: 我住在北京.
+    level: hsk1
+    examples:
+      - zh.sentence.wo-zai-jia
+      - zh.sentence.ta-bu-zai-xuexiao
+      - zh.sentence.wo-zhu-zai-beijing
+  - key: zh.grammar.hui-xiang
+    status: draft
+    source: ai
+    pattern: S + 会 + V ・ S + 想 + V ・ S + 不 + 会／想 + V
+    meaningVi: S biết V ・ S muốn V ・ S không biết／không muốn V
+    explanationVi: >-
+      想 (xiǎng) + động từ = muốn làm gì: 我想睡觉。会 (huì) + động từ = biết làm gì nhờ đã học, hoặc sẽ làm
+      gì: 我会读。Phủ định đặt 不 trước 想 hoặc 会: 我不想去, 我不会写. Động từ đứng ngay sau 想 và 会, không cần "to"
+      hay từ nối như tiếng Anh.
+    level: hsk1
+    examples:
+      - zh.sentence.wo-xiang-shuijiao
+      - zh.sentence.wo-hui-du-hanyu
+      - zh.sentence.wo-bu-hui-xie
+
+sentences:
+  - key: zh.sentence.xianzai-ji-dian
+    status: draft
+    source: ai
+    text: '现在几点？'
+    reading: 'Xiànzài jǐ diǎn?'
+    translationVi: 'Bây giờ mấy giờ?'
+  - key: zh.sentence.xianzai-ba-dian
+    status: draft
+    source: ai
+    text: '现在八点。'
+    reading: 'Xiànzài bā diǎn.'
+    translationVi: 'Bây giờ là tám giờ.'
+  - key: zh.sentence.xianzai-shi-shangwu
+    status: draft
+    source: ai
+    text: '现在是上午。'
+    reading: 'Xiànzài shì shàngwǔ.'
+    translationVi: 'Bây giờ là buổi sáng.'
+  - key: zh.sentence.xianzai-shi-xiawu-san-dian
+    status: draft
+    source: ai
+    text: '现在是下午三点。'
+    reading: 'Xiànzài shì xiàwǔ sān diǎn.'
+    translationVi: 'Bây giờ là ba giờ chiều.'
+  - key: zh.sentence.zhongwu-shi-er-dian
+    status: draft
+    source: ai
+    text: '中午十二点。'
+    reading: 'Zhōngwǔ shí''èr diǎn.'
+    translationVi: 'Mười hai giờ trưa.'
+  - key: zh.sentence.jintian-shi-xingqi-wu
+    status: draft
+    source: ai
+    text: '今天是星期五。'
+    reading: 'Jīntiān shì xīngqī wǔ.'
+    translationVi: 'Hôm nay là thứ Sáu.'
+  - key: zh.sentence.mingtian-shi-xingqi-liu
+    status: draft
+    source: ai
+    text: '明天是星期六。'
+    reading: 'Míngtiān shì xīngqī liù.'
+    translationVi: 'Ngày mai là thứ Bảy.'
+  - key: zh.sentence.zuotian-shi-xingqi-si
+    status: draft
+    source: ai
+    text: '昨天是星期四。'
+    reading: 'Zuótiān shì xīngqī sì.'
+    translationVi: 'Hôm qua là thứ Năm.'
+  - key: zh.sentence.jintian-shi-shi-er-yue-ba-ri
+    status: draft
+    source: ai
+    text: '今天是十二月八日。'
+    reading: 'Jīntiān shì shí''èr yuè bā rì.'
+    translationVi: 'Hôm nay là ngày tám tháng mười hai.'
+  - key: zh.sentence.yi-nian-you-shi-er-ge-yue
+    status: draft
+    source: ai
+    text: '一年有十二个月。'
+    reading: 'Yì nián yǒu shí''èr gè yuè.'
+    translationVi: 'Một năm có mười hai tháng.'
+  - key: zh.sentence.ni-shenme-shihou-gongzuo
+    status: draft
+    source: ai
+    text: '你什么时候工作？'
+    reading: 'Nǐ shénme shíhou gōngzuò?'
+    translationVi: 'Khi nào bạn làm việc?'
+  - key: zh.sentence.jintian-xingqi-ji
+    status: draft
+    source: ai
+    text: '今天星期几？'
+    reading: 'Jīntiān xīngqī jǐ?'
+    translationVi: 'Hôm nay là thứ mấy?'
+  - key: zh.sentence.jintian-xingqi-wu-mingtian-xingqi-liu
+    status: draft
+    source: ai
+    text: '今天星期五。明天星期六。'
+    reading: 'Jīntiān xīngqī wǔ. Míngtiān xīngqī liù.'
+    translationVi: 'Hôm nay thứ Sáu. Ngày mai thứ Bảy.'
+  - key: zh.sentence.wo-zai-jia
+    status: draft
+    source: ai
+    text: '我在家。'
+    reading: 'Wǒ zài jiā.'
+    translationVi: 'Tôi ở nhà.'
+  - key: zh.sentence.ta-bu-zai-xuexiao
+    status: draft
+    source: ai
+    text: '他不在学校。'
+    reading: 'Tā bú zài xuéxiào.'
+    translationVi: 'Anh ấy không ở trường.'
+  - key: zh.sentence.ta-zai-xuexiao
+    status: draft
+    source: ai
+    text: '她在学校。'
+    reading: 'Tā zài xuéxiào.'
+    translationVi: 'Cô ấy ở trường.'
+  - key: zh.sentence.ni-qu-xuexiao-ma
+    status: draft
+    source: ai
+    text: '你去学校吗？'
+    reading: 'Nǐ qù xuéxiào ma?'
+    translationVi: 'Bạn có đi học không?'
+  - key: zh.sentence.wo-qu-xuexiao
+    status: draft
+    source: ai
+    text: '我去学校。'
+    reading: 'Wǒ qù xuéxiào.'
+    translationVi: 'Tôi đi học.'
+  - key: zh.sentence.ta-mingtian-lai
+    status: draft
+    source: ai
+    text: '他明天来。'
+    reading: 'Tā míngtiān lái.'
+    translationVi: 'Ngày mai anh ấy đến.'
+  - key: zh.sentence.wo-xiawu-hui-jia
+    status: draft
+    source: ai
+    text: '我下午回家。'
+    reading: 'Wǒ xiàwǔ huí jiā.'
+    translationVi: 'Buổi chiều tôi về nhà.'
+  - key: zh.sentence.ni-shenme-shihou-hui-jia
+    status: draft
+    source: ai
+    text: '你什么时候回家？'
+    reading: 'Nǐ shénme shíhou huí jiā?'
+    translationVi: 'Khi nào bạn về nhà?'
+  - key: zh.sentence.wo-zhu-zai-beijing
+    status: draft
+    source: ai
+    text: '我住在北京。'
+    reading: 'Wǒ zhù zài běijīng.'
+    translationVi: 'Tôi sống ở Bắc Kinh.'
+  - key: zh.sentence.wo-jia-zai-beijing
+    status: draft
+    source: ai
+    text: '我家在北京。'
+    reading: 'Wǒ jiā zài běijīng.'
+    translationVi: 'Nhà tôi ở Bắc Kinh.'
+  - key: zh.sentence.wo-xiang-xuexi-hanyu
+    status: draft
+    source: ai
+    text: '我想学习汉语。'
+    reading: 'Wǒ xiǎng xuéxí hànyǔ.'
+    translationVi: 'Tôi muốn học tiếng Trung.'
+  - key: zh.sentence.wo-hui-du-hanyu
+    status: draft
+    source: ai
+    text: '我会读汉语。'
+    reading: 'Wǒ huì dú hànyǔ.'
+    translationVi: 'Tôi biết đọc tiếng Trung.'
+  - key: zh.sentence.wo-bu-hui-xie
+    status: draft
+    source: ai
+    text: '我不会写。'
+    reading: 'Wǒ bú huì xiě.'
+    translationVi: 'Tôi không biết viết.'
+  - key: zh.sentence.ta-zai-shuohua
+    status: draft
+    source: ai
+    text: '他在说话。'
+    reading: 'Tā zài shuōhuà.'
+    translationVi: 'Anh ấy đang nói chuyện.'
+  - key: zh.sentence.wo-xiang-kan-shu
+    status: draft
+    source: ai
+    text: '我想看书。'
+    reading: 'Wǒ xiǎng kàn shū.'
+    translationVi: 'Tôi muốn đọc sách.'
+  - key: zh.sentence.wo-kanjian-ta
+    status: draft
+    source: ai
+    text: '我看见她。'
+    reading: 'Wǒ kànjiàn tā.'
+    translationVi: 'Tôi nhìn thấy cô ấy.'
+  - key: zh.sentence.wo-xiang-ting
+    status: draft
+    source: ai
+    text: '我想听。'
+    reading: 'Wǒ xiǎng tīng.'
+    translationVi: 'Tôi muốn nghe.'
+  - key: zh.sentence.wo-xiang-shuijiao
+    status: draft
+    source: ai
+    text: '我想睡觉。'
+    reading: 'Wǒ xiǎng shuìjiào.'
+    translationVi: 'Tôi muốn đi ngủ.'
+  - key: zh.sentence.wo-shi-dian-shuijiao
+    status: draft
+    source: ai
+    text: '我十点睡觉。'
+    reading: 'Wǒ shí diǎn shuìjiào.'
+    translationVi: 'Tôi ngủ lúc mười giờ.'
+  - key: zh.sentence.qing-kai-dianshi
+    status: draft
+    source: ai
+    text: '请开电视。'
+    reading: 'Qǐng kāi diànshì.'
+    translationVi: 'Làm ơn bật ti vi.'
+  - key: zh.sentence.wo-xiang-da-dianhua
+    status: draft
+    source: ai
+    text: '我想打电话。'
+    reading: 'Wǒ xiǎng dǎ diànhuà.'
+    translationVi: 'Tôi muốn gọi điện thoại.'
+  - key: zh.sentence.ni-hui-xie-hanyu-ma
+    status: draft
+    source: ai
+    text: '你会写汉语吗？'
+    reading: 'Nǐ huì xiě hànyǔ ma?'
+    translationVi: 'Bạn biết viết tiếng Trung không?'
+  - key: zh.sentence.wo-shi-xuesheng-wo-xiang-xuexi-hanyu
+    status: draft
+    source: ai
+    text: '我是学生，我想学习汉语。'
+    reading: 'Wǒ shì xuésheng, wǒ xiǎng xuéxí hànyǔ.'
+    translationVi: 'Tôi là học sinh, tôi muốn học tiếng Trung.'
+  - key: zh.sentence.wo-hui-du-wo-bu-hui-xie
+    status: draft
+    source: ai
+    text: '我会读，我不会写。'
+    reading: 'Wǒ huì dú, wǒ bú huì xiě.'
+    translationVi: 'Tôi biết đọc, tôi không biết viết.'
+
+passages:
+  - key: zh.passage.hsk1.u03.l01
+    lesson: zh.hsk1.u03.l01
+    kind: dialogue
+    title: Mấy giờ rồi?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Wang', sentence: zh.sentence.xianzai-ji-dian }
+      - { speaker: 'Lan', sentence: zh.sentence.xianzai-ba-dian }
+      - { speaker: 'Wang', sentence: zh.sentence.jintian-xingqi-ji }
+      - { speaker: 'Lan', sentence: zh.sentence.jintian-xingqi-wu-mingtian-xingqi-liu }
+      - { speaker: 'Wang', sentence: zh.sentence.xiexie }
+  - key: zh.passage.hsk1.u03.l02
+    lesson: zh.hsk1.u03.l02
+    kind: dialogue
+    title: Đi đâu đấy?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Wang', sentence: zh.sentence.ni-qu-xuexiao-ma }
+      - { speaker: 'Lan', sentence: zh.sentence.wo-qu-xuexiao }
+      - { speaker: 'Wang', sentence: zh.sentence.ni-shenme-shihou-hui-jia }
+      - { speaker: 'Lan', sentence: zh.sentence.wo-xiawu-hui-jia }
+      - { speaker: 'Wang', sentence: zh.sentence.zaijian }
+  - key: zh.passage.hsk1.u03.l03
+    lesson: zh.hsk1.u03.l03
+    kind: reading
+    title: Một ngày của Lan
+    status: draft
+    source: ai
+    lines:
+      - { sentence: zh.sentence.wo-shi-xuesheng-wo-xiang-xuexi-hanyu }
+      - { sentence: zh.sentence.wo-hui-du-wo-bu-hui-xie }
+      - { sentence: zh.sentence.wo-shi-dian-shuijiao }
