@@ -356,4 +356,27 @@ class PracticeIntegrationTest extends AbstractIntegrationTest {
             jdbc.update("update language set enabled = false where code = 'zh'");
         }
     }
+
+    @Test
+    void chineseLearner_todayPlansTheChineseCourse() {
+        String token = register();
+        jdbc.update("update language set enabled = true where code = 'zh'");
+        try {
+            client().patch()
+                    .uri("/api/v1/account/profile")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                    .body(Map.of("studyLanguage", "zh"))
+                    .exchange()
+                    .expectStatus()
+                    .isOk();
+
+            TodayResponse today = get(token, "/api/v1/learning/today", TodayResponse.class);
+
+            assertThat(today.courseKey()).isEqualTo("zh.course.hsk1");
+            assertThat(today.steps())
+                    .anyMatch(x -> x.lessonKey() != null && x.lessonKey().startsWith("zh.hsk1."));
+        } finally {
+            jdbc.update("update language set enabled = false where code = 'zh'");
+        }
+    }
 }
