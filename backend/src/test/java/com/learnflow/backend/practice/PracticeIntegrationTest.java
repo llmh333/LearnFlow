@@ -15,15 +15,18 @@ import com.learnflow.backend.practice.dto.response.PracticeResponse;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
 /** Practice over the shipped content (drafts are imported in the test profile). */
 class PracticeIntegrationTest extends AbstractIntegrationTest {
 
     @LocalServerPort private int port;
+    @Autowired private JdbcTemplate jdbc;
 
     private RestTestClient client() {
         return RestTestClient.bindToServer().baseUrl("http://localhost:" + port).build();
@@ -329,5 +332,28 @@ class PracticeIntegrationTest extends AbstractIntegrationTest {
                 .expectBody(new ParameterizedTypeReference<List<DialogueResponse>>() {})
                 .returnResult()
                 .getResponseBody();
+    }
+
+    @Test
+    void chineseLearner_practisesReadingWithChineseSentencesOnly() {
+        String token = register();
+        testOut(token, "zh.course.hsk1");
+        jdbc.update("update language set enabled = true where code = 'zh'");
+        try {
+            client().patch()
+                    .uri("/api/v1/account/profile")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                    .body(Map.of("studyLanguage", "zh"))
+                    .exchange()
+                    .expectStatus()
+                    .isOk();
+
+            PracticeResponse reading = session(token, "reading");
+
+            assertThat(reading.sentences()).isNotEmpty();
+            assertThat(reading.sentences()).allMatch(x -> x.key().startsWith("zh.sentence."));
+        } finally {
+            jdbc.update("update language set enabled = false where code = 'zh'");
+        }
     }
 }
