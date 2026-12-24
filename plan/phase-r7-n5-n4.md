@@ -45,9 +45,9 @@
 - [ ] Trên prod: bật nhắc, giờ đến mà chưa học → nhận một email; học rồi → không nhận; có SMTP thật
 
 ### C. N5 unit 4–10 — mỗi 2–3 unit một PR `phase/r7-n5-content/u04-06`, …
-- [ ] Unit 4–6 (từ, kanji, ngữ pháp, câu, hội thoại/bài đọc, `canDo`) + `content-reviewer`
-- [ ] Unit 7–8
-- [ ] Unit 9–10
+- [x] Unit 4–6: giờ và thứ, động từ ます, tính từ (#129–#131), đã qua `content-reviewer`, trạng thái `draft`
+- [x] Unit 7–8: mua sắm và giá, có/ở và vị trí (#132, #133), `draft`
+- [x] Unit 9–10: quá khứ, muốn và rủ (#135, #136), `draft`. Thứ tự chủ đề khác bản thiết kế ở trên (thuận ngữ pháp hơn). Các unit viết tay (câu `source: learnflow`, từ lấy từ danh sách JLPT V22 nhưng ghi `source: ai`), chưa có kanji mới; còn thiếu: kanji N5 còn lại, câu Tatoeba, và giấy phép danh sách Waller chưa xác minh
 - [ ] Người duyệt chuyển `reviewed`; kiểm tra `GrammarClozeContentTest` chạy cả nội dung mới
 
 ### D. N4 và xếp lớp — `phase/r7-n4-start`
