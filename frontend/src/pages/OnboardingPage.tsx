@@ -18,6 +18,7 @@ import {
 import { Button } from '@/components/ui/Button'
 import { useProfile, useUpdateProfile } from '@/hooks/useAccount'
 import { useLanguages } from '@/hooks/useLanguages'
+import { useCourseProgress } from '@/hooks/useLearning'
 import { COURSES, COURSES_BY_CODE, DAILY_TARGET_OPTIONS, GOAL_OPTIONS } from '@/lib/courses'
 import { cn } from '@/lib/cn'
 import { languageTraits } from '@/lib/languages'
@@ -26,7 +27,7 @@ import type { LearningGoal } from '@/types/domain'
 
 type OnboardingStep = 1 | 2 | 3 | 4 | 5
 
-type Start = 'NEW' | 'KNOWS_KANA'
+type Start = 'NEW' | 'KNOWS_KANA' | 'KNOWS_N5'
 
 /** Where a learner starts (D32): the Kana course, or the kana placement test to skip it. */
 const START_OPTIONS: {
@@ -58,6 +59,20 @@ const START_OPTIONS: {
  * Languages without kana start at unit 1 of their first course. The English placement test (D77)
  * is added with the A1 units it tests out of.
  */
+/**
+ * "Already studied N5" (D32): a 15-question check skips the whole N5 course. Shown only once N5
+ * has all its units (0–10) in the catalog, so a test never skips content that is not there.
+ */
+const N5_UNITS = 11
+const KNOWS_N5_OPTION: (typeof START_OPTIONS)[number] = {
+  value: 'KNOWS_N5',
+  code: 'N4',
+  name: 'Đã học N5',
+  description: 'Làm bài kiểm tra 15 câu; đạt thì bỏ qua khoá N5 và học tiếp N4.',
+  pillColor:
+    'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-700',
+}
+
 const SPACED_START_OPTIONS: typeof START_OPTIONS = [
   {
     value: 'NEW',
@@ -106,12 +121,16 @@ export function OnboardingPage() {
 
   const activeCourse = COURSES_BY_CODE[language] ?? COURSES[0]
 
+  const n5 = useCourseProgress('ja.course.n5')
+  const n5Complete = (n5.data?.units.length ?? 0) >= N5_UNITS
   const startOptions =
-    language === 'zh'
-      ? ZH_START_OPTIONS
-      : languageTraits(language).usesKana
-        ? START_OPTIONS
-        : SPACED_START_OPTIONS
+    language === 'ja' && n5Complete
+      ? [...START_OPTIONS, KNOWS_N5_OPTION]
+      : language === 'zh'
+        ? ZH_START_OPTIONS
+        : languageTraits(language).usesKana
+          ? START_OPTIONS
+          : SPACED_START_OPTIONS
   const startOption = startOptions.find((option) => option.value === start) ?? startOptions[0]
 
   function handleSelectLanguage(code: string) {
@@ -137,7 +156,14 @@ export function OnboardingPage() {
       {
         onSuccess: () => {
           setOnboarded(true)
-          navigate(startOption.value === 'KNOWS_KANA' ? '/placement' : '/today', { replace: true })
+          navigate(
+            startOption.value === 'KNOWS_KANA'
+              ? '/placement'
+              : startOption.value === 'KNOWS_N5'
+                ? '/placement?course=ja.course.n5'
+                : '/today',
+            { replace: true },
+          )
         },
       },
     )

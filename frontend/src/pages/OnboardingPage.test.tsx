@@ -24,6 +24,11 @@ vi.mock('@/hooks/useLanguages', () => ({
   useLanguages: () => ({ data: enabled }),
 }))
 
+let n5Units: unknown[] = []
+vi.mock('@/hooks/useLearning', () => ({
+  useCourseProgress: () => ({ data: { units: n5Units } }),
+}))
+
 function renderOnboarding() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
@@ -57,6 +62,7 @@ describe('OnboardingPage', () => {
     mutate.mockClear()
     useUiStore.setState({ isOnboarded: false })
     enabled = [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }]
+    n5Units = []
   })
 
   it('offers only enabled languages; English and Chinese are coming soon', () => {
@@ -111,5 +117,19 @@ describe('OnboardingPage', () => {
       studyLanguage: 'en',
     })
     expect(screen.getByText('Today page')).toBeInTheDocument()
+  })
+
+  it('offers the N5 check only once N5 has all its units', () => {
+    renderOnboarding()
+    next()
+    expect(screen.getByRole('button', { name: /đã đọc được kana/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /đã học n5/i })).toBeNull()
+  })
+
+  it('sends a learner who knows N5 to the N5 placement test', () => {
+    n5Units = new Array(11).fill({})
+    renderOnboarding()
+    answer(/đã học n5/i, /du lịch/i, /^5 phút/i)
+    expect(screen.getByText('Placement page')).toBeInTheDocument()
   })
 })

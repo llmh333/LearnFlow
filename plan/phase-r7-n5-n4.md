@@ -51,8 +51,8 @@
 - [ ] Người duyệt chuyển `reviewed`; kiểm tra `GrammarClozeContentTest` chạy cả nội dung mới
 
 ### D. N4 và xếp lớp — `phase/r7-n4-start`
-- [ ] `ja.course.n4` + unit 1 nháp
-- [ ] Onboarding "Đã học N5" + bài xếp lớp + test
+- [x] `ja.course.n4` + unit 1 nháp (thể て)
+- [x] Onboarding "Đã học N5" + bài xếp lớp 15 câu + test (chỉ hiện khi N5 có đủ 11 unit trong catalog)
 
 ### E. Đóng phase
 - [ ] Release dev → main; học trọn một unit N5 mới từ đầu tới cuối trên prod
