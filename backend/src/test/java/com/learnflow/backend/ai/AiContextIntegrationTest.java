@@ -10,6 +10,7 @@ import com.learnflow.backend.ai.provider.AIProvider;
 import com.learnflow.backend.ai.provider.ConversationMistake;
 import com.learnflow.backend.ai.provider.ConversationRequest;
 import com.learnflow.backend.ai.provider.ConversationSummary;
+import com.learnflow.backend.ai.provider.ConversationSummaryRequest;
 import com.learnflow.backend.ai.provider.GrammarExplainRequest;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
@@ -129,28 +130,31 @@ class AiContextIntegrationTest extends AbstractIntegrationTest {
     @Test
     void unitConversation_usesTheUnit_andItsMistakesLandInTheBook_neverDue() {
         when(aiProvider.continueConversation(any())).thenReturn("こんにちは！");
+        // Only the newest learned grammar is offered to the AI, so name whichever key it was
+        // offered.
+        String[] named = new String[1];
         when(aiProvider.summarizeConversation(any()))
-                .thenReturn(
-                        new ConversationSummary(
-                                "Tốt lắm!",
-                                List.of(
-                                        new ConversationMistake(
-                                                "Grammar",
-                                                "も",
-                                                "わたしは がくせい です",
-                                                "わたしも がくせい です",
-                                                "dùng も",
-                                                "ja.grammar.n-mo"),
-                                        new ConversationMistake(
-                                                "Usage",
-                                                "?",
-                                                "a",
-                                                "b",
-                                                "x",
-                                                "ja.grammar.invented")),
-                                List.of(),
-                                List.of(),
-                                List.of()));
+                .thenAnswer(invocation -> {
+                    named[0] =
+                            ((ConversationSummaryRequest) invocation.getArgument(0))
+                                    .grammarKeys()
+                                    .get(0);
+                    return new ConversationSummary(
+                            "Tốt lắm!",
+                            List.of(
+                                    new ConversationMistake(
+                                            "Grammar",
+                                            "も",
+                                            "わたしは がくせい です",
+                                            "わたしも がくせい です",
+                                            "dùng も",
+                                            named[0]),
+                                    new ConversationMistake(
+                                            "Usage", "?", "a", "b", "x", "ja.grammar.invented")),
+                            List.of(),
+                            List.of(),
+                            List.of());
+                });
         String token = register();
         String other = register();
         finishN5(token);
@@ -164,7 +168,9 @@ class AiContextIntegrationTest extends AbstractIntegrationTest {
         assertThat(turn.getValue().context())
                 .contains("Unit words:")
                 .contains("Grammar the learner has learned")
-                .contains("ja.grammar.n-mo");
+                // Only the newest grammar cards are listed, so which keys appear shifts as N5
+                // grows.
+                .contains("ja.grammar.");
 
         post(token, "/api/v1/ai/conversation/" + conversationId + "/end", Map.of())
                 .expectStatus()
@@ -190,9 +196,8 @@ class AiContextIntegrationTest extends AbstractIntegrationTest {
         assertThat(open)
                 .filteredOn(m -> "わたしは がくせい です".equals(m.get("original")))
                 .singleElement()
-                .satisfies(m ->
-                        assertThat(castMap(m.get("grammar")).get("key"))
-                                .isEqualTo("ja.grammar.n-mo"));
+                .satisfies(
+                        m -> assertThat(castMap(m.get("grammar")).get("key")).isEqualTo(named[0]));
         assertThat(open)
                 .filteredOn(m -> "a".equals(m.get("original")))
                 .singleElement()
@@ -215,7 +220,7 @@ class AiContextIntegrationTest extends AbstractIntegrationTest {
                                         .get("id"))
                         .longValue();
         when(aiProvider.explainGrammar(any())).thenReturn("Giải thích");
-        post(token, "/api/v1/ai/grammar/explain", explain("ja.grammar.n-mo", mistakeId))
+        post(token, "/api/v1/ai/grammar/explain", explain(named[0], mistakeId))
                 .expectStatus()
                 .isOk();
         ArgumentCaptor<GrammarExplainRequest> asked =

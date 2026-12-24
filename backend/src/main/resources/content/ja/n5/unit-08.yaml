@@ -1,0 +1,418 @@
+units:
+  - key: ja.n5.u08
+    course: ja.course.n5
+    position: 9
+    title: Có gì, ở đâu
+    description: Nói có gì, ai ở đâu và vị trí — あります, います, に, の上・下・中・前・後ろ・隣.
+    canDo:
+      - "Nói được có gì ở đâu: 「机の上に本があります」「猫は箱の中にいます」."
+      - "Hỏi và chỉ được vị trí: 「銀行はどこにありますか」「駅の隣にあります」."
+    status: draft
+    lessons:
+      - key: ja.n5.u08.l01
+        title: Có gì, có ai?
+        status: draft
+        items:
+          - ja.word.aru
+          - ja.word.iru
+          - ja.word.inu
+          - ja.word.neko
+          - ja.word.tori
+          - ja.word.hito
+          - ja.word.hako
+          - ja.word.ki
+          - ja.word.ue
+          - ja.word.shita
+          - ja.word.naka
+          - ja.grammar.aru-iru
+          - ja.grammar.ni-aru
+          - ja.grammar.no-ue
+          - ja.sentence.tsukue-no-ue-ni-hon-ga-arimasu
+          - ja.sentence.hako-no-naka-ni-neko-ga-imasu
+          - ja.sentence.ki-no-shita-ni-inu-ga-imasu
+          - ja.sentence.heya-ni-hito-ga-imasu
+          - ja.sentence.heya-ni-neko-ga-imasen
+          - ja.sentence.isu-no-ue-ni-kasa-ga-arimasen
+          - ja.sentence.kasa-wa-doko-ni-arimasu-ka
+          - ja.sentence.kasa-wa-isu-no-shita-ni-arimasu
+          - ja.sentence.neko-wa-doko-ni-imasu-ka
+          - ja.sentence.neko-wa-hako-no-naka-ni-imasu
+          - ja.sentence.heya-ni-neko-ga-imasu-ka
+          - ja.sentence.neko-ga-imasu
+          - ja.sentence.ki-no-ue-ni-tori-ga-imasu
+      - key: ja.n5.u08.l02
+        title: Ở phía nào?
+        status: draft
+        items:
+          - ja.word.mae
+          - ja.word.ushiro
+          - ja.word.tonari
+          - ja.word.soto
+          - ja.sentence.eki-no-mae-ni-mise-ga-arimasu
+          - ja.sentence.gakkou-no-ushiro-ni-eki-ga-arimasu
+          - ja.sentence.eki-no-tonari-ni-ginkou-ga-arimasu
+          - ja.sentence.heya-no-soto-ni-inu-ga-imasu
+          - ja.sentence.inu-wa-ki-no-ushiro-ni-imasu
+          - ja.sentence.ginkou-wa-doko-ni-arimasu-ka
+          - ja.sentence.eki-no-tonari-ni-arimasu
+          - ja.sentence.yuubinkyoku-wa-doko-ni-arimasu-ka
+          - ja.sentence.eki-no-mae-ni-arimasu
+grammar:
+  - key: ja.grammar.aru-iru
+    status: draft
+    source: ai
+    pattern: Nơi chốn に N が あります／います
+    meaningVi: Ở nơi chốn có N
+    explanationVi: >-
+      Nói "có" một vật hoặc một sinh vật ở một nơi: 机の上に本があります (có sách trên bàn). Với đồ vật và cây cối dùng あります (phủ định ありません); với người và động vật dùng います (phủ định いません). Nơi chốn + に đứng trước, vật được nói đến + が đứng sau. Không dùng một động từ cho cả hai: 猫があります là sai. Hỏi: 部屋に猫がいますか。 Trả lời: 猫がいます／いません.
+    level: n5
+    examples:
+      - ja.sentence.tsukue-no-ue-ni-hon-ga-arimasu
+      - ja.sentence.heya-ni-hito-ga-imasu
+      - ja.sentence.heya-ni-neko-ga-imasen
+  - key: ja.grammar.ni-aru
+    status: draft
+    source: ai
+    pattern: N は nơi chốn に あります／います
+    meaningVi: N ở nơi chốn
+    explanationVi: >-
+      Nói vật hay người đã biết ở đâu: 傘は椅子の下にあります。Hỏi vị trí bằng どこに: 傘はどこにありますか。 Chú ý so với ở trên: に + が nói "ở nơi đó có gì"; は + に nói "cái đó ở đâu".
+    level: n5
+    examples:
+      - ja.sentence.kasa-wa-doko-ni-arimasu-ka
+      - ja.sentence.kasa-wa-isu-no-shita-ni-arimasu
+      - ja.sentence.neko-wa-hako-no-naka-ni-imasu
+  - key: ja.grammar.no-ue
+    status: draft
+    source: ai
+    pattern: N の 上／下／中／前／後ろ／隣／外
+    meaningVi: trên／dưới／trong／trước／sau／bên cạnh／ngoài N
+    explanationVi: >-
+      Từ chỉ vị trí đứng sau の: 駅の前 (trước ga), 箱の中 (trong hộp), 駅の隣 (cạnh ga). Cấu trúc ngược tiếng Việt: danh từ trước, từ vị trí sau. Thường đi với に: 駅の前に店があります。 後ろ là phía sau (không nhất thiết sát nhau); 隣 là bên cạnh, sát nhau, thường cùng loại: 駅の隣に銀行があります。 Các từ này là danh từ, nên nói 駅の前 (không phải 駅前に như ở dạng ghép).
+    level: n5
+    examples:
+      - ja.sentence.eki-no-mae-ni-mise-ga-arimasu
+      - ja.sentence.eki-no-tonari-ni-ginkou-ga-arimasu
+      - ja.sentence.heya-no-soto-ni-inu-ga-imasu
+sentences:
+  - key: ja.sentence.tsukue-no-ue-ni-hon-ga-arimasu
+    status: draft
+    source: learnflow
+    text: 机の上に本があります。
+    reading: つくえのうえにほんがあります。
+    furigana: 机[つくえ]の上[うえ]に本[ほん]があります。
+    translationVi: Trên bàn có sách.
+  - key: ja.sentence.hako-no-naka-ni-neko-ga-imasu
+    status: draft
+    source: learnflow
+    text: 箱の中に猫がいます。
+    reading: はこのなかにねこがいます。
+    furigana: 箱[はこ]の中[なか]に猫[ねこ]がいます。
+    translationVi: Trong hộp có con mèo.
+  - key: ja.sentence.ki-no-shita-ni-inu-ga-imasu
+    status: draft
+    source: learnflow
+    text: 木の下に犬がいます。
+    reading: きのしたにいぬがいます。
+    furigana: 木[き]の下[した]に犬[いぬ]がいます。
+    translationVi: Dưới gốc cây có con chó.
+  - key: ja.sentence.heya-ni-hito-ga-imasu
+    status: draft
+    source: learnflow
+    text: 部屋に人がいます。
+    reading: へやにひとがいます。
+    furigana: 部屋[へや]に人[ひと]がいます。
+    translationVi: Trong phòng có người.
+  - key: ja.sentence.heya-ni-neko-ga-imasen
+    status: draft
+    source: learnflow
+    text: 部屋に猫がいません。
+    reading: へやにねこがいません。
+    furigana: 部屋[へや]に猫[ねこ]がいません。
+    translationVi: Trong phòng không có con mèo.
+  - key: ja.sentence.isu-no-ue-ni-kasa-ga-arimasen
+    status: draft
+    source: learnflow
+    text: 椅子の上に傘がありません。
+    reading: いすのうえにかさがありません。
+    furigana: 椅子[いす]の上[うえ]に傘[かさ]がありません。
+    translationVi: Trên ghế không có ô.
+  - key: ja.sentence.kasa-wa-doko-ni-arimasu-ka
+    status: draft
+    source: learnflow
+    text: 傘はどこにありますか。
+    reading: かさはどこにありますか。
+    furigana: 傘[かさ]はどこにありますか。
+    translationVi: Cái ô ở đâu?
+  - key: ja.sentence.kasa-wa-isu-no-shita-ni-arimasu
+    status: draft
+    source: learnflow
+    text: 傘は椅子の下にあります。
+    reading: かさはいすのしたにあります。
+    furigana: 傘[かさ]は椅子[いす]の下[した]にあります。
+    translationVi: Cái ô ở dưới ghế.
+  - key: ja.sentence.neko-wa-doko-ni-imasu-ka
+    status: draft
+    source: learnflow
+    text: 猫はどこにいますか。
+    reading: ねこはどこにいますか。
+    furigana: 猫[ねこ]はどこにいますか。
+    translationVi: Con mèo ở đâu?
+  - key: ja.sentence.neko-wa-hako-no-naka-ni-imasu
+    status: draft
+    source: learnflow
+    text: 猫は箱の中にいます。
+    reading: ねこははこのなかにいます。
+    furigana: 猫[ねこ]は箱[はこ]の中[なか]にいます。
+    translationVi: Con mèo ở trong hộp.
+  - key: ja.sentence.heya-ni-neko-ga-imasu-ka
+    status: draft
+    source: learnflow
+    text: 部屋に猫がいますか。
+    reading: へやにねこがいますか。
+    furigana: 部屋[へや]に猫[ねこ]がいますか。
+    translationVi: Trong phòng có con mèo không?
+  - key: ja.sentence.neko-ga-imasu
+    status: draft
+    source: learnflow
+    text: 猫がいます。
+    reading: ねこがいます。
+    furigana: 猫[ねこ]がいます。
+    translationVi: Có một con mèo.
+  - key: ja.sentence.eki-no-mae-ni-mise-ga-arimasu
+    status: draft
+    source: learnflow
+    text: 駅の前に店があります。
+    reading: えきのまえにみせがあります。
+    furigana: 駅[えき]の前[まえ]に店[みせ]があります。
+    translationVi: Trước ga có cửa hàng.
+  - key: ja.sentence.gakkou-no-ushiro-ni-eki-ga-arimasu
+    status: draft
+    source: learnflow
+    text: 学校の後ろに駅があります。
+    reading: がっこうのうしろにえきがあります。
+    furigana: 学校[がっこう]の後[うし]ろに駅[えき]があります。
+    translationVi: Sau trường có nhà ga.
+  - key: ja.sentence.ki-no-ue-ni-tori-ga-imasu
+    status: draft
+    source: learnflow
+    text: 木の上に鳥がいます。
+    reading: きのうえにとりがいます。
+    furigana: 木[き]の上[うえ]に鳥[とり]がいます。
+    translationVi: Trên cây có con chim.
+  - key: ja.sentence.eki-no-tonari-ni-ginkou-ga-arimasu
+    status: draft
+    source: learnflow
+    text: 駅の隣に銀行があります。
+    reading: えきのとなりにぎんこうがあります。
+    furigana: 駅[えき]の隣[となり]に銀行[ぎんこう]があります。
+    translationVi: Bên cạnh ga có ngân hàng.
+  - key: ja.sentence.heya-no-soto-ni-inu-ga-imasu
+    status: draft
+    source: learnflow
+    text: 部屋の外に犬がいます。
+    reading: へやのそとにいぬがいます。
+    furigana: 部屋[へや]の外[そと]に犬[いぬ]がいます。
+    translationVi: Ngoài phòng có con chó.
+  - key: ja.sentence.inu-wa-ki-no-ushiro-ni-imasu
+    status: draft
+    source: learnflow
+    text: 犬は木の後ろにいます。
+    reading: いぬはきのうしろにいます。
+    furigana: 犬[いぬ]は木[き]の後[うし]ろにいます。
+    translationVi: Con chó ở sau cái cây.
+  - key: ja.sentence.ginkou-wa-doko-ni-arimasu-ka
+    status: draft
+    source: learnflow
+    text: 銀行はどこにありますか。
+    reading: ぎんこうはどこにありますか。
+    furigana: 銀行[ぎんこう]はどこにありますか。
+    translationVi: Ngân hàng ở đâu?
+  - key: ja.sentence.eki-no-tonari-ni-arimasu
+    status: draft
+    source: learnflow
+    text: 駅の隣にあります。
+    reading: えきのとなりにあります。
+    furigana: 駅[えき]の隣[となり]にあります。
+    translationVi: Ở bên cạnh ga.
+  - key: ja.sentence.yuubinkyoku-wa-doko-ni-arimasu-ka
+    status: draft
+    source: learnflow
+    text: 郵便局はどこにありますか。
+    reading: ゆうびんきょくはどこにありますか。
+    furigana: 郵便局[ゆうびんきょく]はどこにありますか。
+    translationVi: Bưu điện ở đâu?
+  - key: ja.sentence.eki-no-mae-ni-arimasu
+    status: draft
+    source: learnflow
+    text: 駅の前にあります。
+    reading: えきのまえにあります。
+    furigana: 駅[えき]の前[まえ]にあります。
+    translationVi: Ở phía trước ga.
+# N5 Unit 8 (có, ở và vị trí). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
+# Words come from the JLPT list (V22).
+words:
+  - key: "ja.word.aru"
+    status: draft
+    source: ai
+    written: "在る"
+    reading: "ある"
+    meaningsVi: ["có", "ở (đồ vật)"]
+    meaningsEn: ["to be, to have"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Dùng cho vật không tự di chuyển (đồ vật, cây cối, toà nhà): あります. Phủ định: ありません."
+  - key: "ja.word.iru"
+    status: draft
+    source: ai
+    written: "居る"
+    reading: "いる"
+    meaningsVi: ["có", "ở (người, động vật)"]
+    meaningsEn: ["to be, to exist (animate)"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Dùng cho người và động vật: います. Phủ định: いません. Nghĩa có hoặc ở giống ある nhưng dùng cho người và động vật."
+  - key: "ja.word.inu"
+    status: draft
+    source: ai
+    written: "犬"
+    reading: "いぬ"
+    meaningsVi: ["con chó"]
+    meaningsEn: ["dog"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.neko"
+    status: draft
+    source: ai
+    written: "猫"
+    reading: "ねこ"
+    meaningsVi: ["con mèo"]
+    meaningsEn: ["cat"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.tori"
+    status: draft
+    source: ai
+    written: "鳥"
+    reading: "とり"
+    meaningsVi: ["con chim", "gà"]
+    meaningsEn: ["bird"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Trên thực đơn 鳥 thường chỉ thịt gà (鶏肉)."
+  - key: "ja.word.hito"
+    status: draft
+    source: ai
+    written: "人"
+    reading: "ひと"
+    meaningsVi: ["người"]
+    meaningsEn: ["man, person"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.hako"
+    status: draft
+    source: ai
+    written: "箱"
+    reading: "はこ"
+    meaningsVi: ["cái hộp"]
+    meaningsEn: ["box"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.ki"
+    status: draft
+    source: ai
+    written: "木"
+    reading: "き"
+    meaningsVi: ["cây", "gỗ"]
+    meaningsEn: ["tree, wood, timber"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.ue"
+    status: draft
+    source: ai
+    written: "上"
+    reading: "うえ"
+    meaningsVi: ["trên", "phía trên"]
+    meaningsEn: ["above (up, top, etc.), over, on top of"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Danh từ chỉ vị trí: 机の上 (trên bàn)."
+  - key: "ja.word.shita"
+    status: draft
+    source: ai
+    written: "下"
+    reading: "した"
+    meaningsVi: ["dưới", "phía dưới"]
+    meaningsEn: ["under, below, beneath"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.naka"
+    status: draft
+    source: ai
+    written: "中"
+    reading: "なか"
+    meaningsVi: ["bên trong", "trong"]
+    meaningsEn: ["inside, middle, among"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.mae"
+    status: draft
+    source: ai
+    written: "前"
+    reading: "まえ"
+    meaningsVi: ["trước", "phía trước"]
+    meaningsEn: ["before, in front"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.ushiro"
+    status: draft
+    source: ai
+    written: "後ろ"
+    reading: "うしろ"
+    meaningsVi: ["phía sau", "đằng sau"]
+    meaningsEn: ["back, behind, rear"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Phía sau: 木の後ろ."
+  - key: "ja.word.tonari"
+    status: draft
+    source: ai
+    written: "隣"
+    reading: "となり"
+    meaningsVi: ["bên cạnh", "nhà bên"]
+    meaningsEn: ["next to, next door to"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Bên cạnh, sát nhau: 駅の隣."
+  - key: "ja.word.soto"
+    status: draft
+    source: ai
+    written: "外"
+    reading: "そと"
+    meaningsVi: ["bên ngoài"]
+    meaningsEn: ["outside, exterior"]
+    partOfSpeech: [noun]
+    level: n5
+passages:
+  - key: ja.passage.n5.u08.l01
+    lesson: ja.n5.u08.l01
+    kind: dialogue
+    title: Con mèo ở đâu?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.heya-ni-neko-ga-imasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.neko-ga-imasu }
+      - { speaker: 'Mai', sentence: ja.sentence.neko-wa-doko-ni-imasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.neko-wa-hako-no-naka-ni-imasu }
+  - key: ja.passage.n5.u08.l02
+    lesson: ja.n5.u08.l02
+    kind: dialogue
+    title: Hỏi đường
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.ginkou-wa-doko-ni-arimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.eki-no-tonari-ni-arimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.yuubinkyoku-wa-doko-ni-arimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.eki-no-mae-ni-arimasu }

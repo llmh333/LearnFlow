@@ -73,7 +73,7 @@
 - [ ] `useStudyLanguage` cho `zh`; `lang`, font, TTS/nhận giọng `zh-CN` + test
 - [ ] Gõ và chấm Pinyin (dấu/số thanh), kiểu hỏi `WORD_TO_READING`, `MEANING_TO_WRITTEN` + test — phần gõ Pinyin đã làm (#121)
 - [ ] Dòng Pinyin bật/tắt ở bài đọc/hội thoại; tra từ dài nhất + test
-- [ ] Onboarding nhánh tiếng Trung + bài xếp lớp + test
+- [x] Onboarding nhánh tiếng Trung + bài xếp lớp + test
 - [ ] Mock mode unit 0–1
 
 ### D. AI — `phase/r9-chinese/ai`
