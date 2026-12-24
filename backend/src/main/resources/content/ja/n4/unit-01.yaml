@@ -27,6 +27,8 @@ units:
           - ja.sentence.koko-ni-kaite-kudasai
           - ja.sentence.kyoushitsu-ni-haitte-kudasai
           - ja.sentence.koko-ni-kite-kudasai
+          - ja.sentence.gakkou-ni-itte-kudasai
+          - ja.sentence.koko-ni-tatte-kudasai
           - ja.sentence.eigo-wo-oshiete-kudasai
           - ja.sentence.mizu-wo-nonde-kudasai
           - ja.sentence.mite-kudasai
@@ -55,7 +57,7 @@ grammar:
     pattern: V て (cách chia thể て)
     meaningVi: thể て của động từ
     explanationVi: >-
-      Thể て là nền cho nhờ vả, đang làm và nhiều mẫu khác. Nhóm 2 (食べる, 見る, 教える): bỏ る thêm て (食べて, 見て, 教えて). Nhóm 1 theo âm cuối: う・つ・る → って (待つ → 待って, 座る → 座って, 使う → 使って), む・ぶ・ぬ → んで (飲む → 飲んで, 読む → 読んで), く → いて (書く → 書いて, 聞く → 聞いて), す → して (話す → 話して). Ngoại lệ: 行く → 行って. Bất quy tắc: 来る → 来て (きて), する → して.
+      Thể て là nền cho nhờ vả, đang làm và nhiều mẫu khác. Nhóm 2 (食べる, 見る, 教える): bỏ る thêm て (食べて, 見て, 教えて). Nhóm 1 theo âm cuối: う・つ・る → って (待つ → 待って, 座る → 座って, 使う → 使って), む・ぶ・ぬ → んで (飲む → 飲んで, 読む → 読んで), く → いて (書く → 書いて, 聞く → 聞いて), ぐ → いで (泳ぐ → 泳いで), す → して (話す → 話して). Ngoại lệ: 行く → 行って. Chú ý 入る, 座る, 帰る đuôi る nhưng thuộc nhóm 1 (入って, 座って). Bất quy tắc: 来る → 来て (きて), する → して.
     level: n4
     examples:
       - ja.sentence.hon-wo-yonde-kudasai
@@ -79,7 +81,7 @@ grammar:
     pattern: V て います
     meaningVi: đang V
     explanationVi: >-
-      Việc đang diễn ra: thể て + います. 今、本を読んでいます。 Phủ định: ～ていません. Cùng dạng này còn diễn tả trạng thái kéo dài (sẽ học sau); ở đây chỉ dùng nghĩa "đang". Chú ý: 待っています (đang đợi) khác 待ちます (sẽ đợi).
+      Việc đang diễn ra: thể て + います. 今、本を読んでいます。 Phủ định: ～ていません. Cùng dạng này còn diễn tả trạng thái kéo dài (sẽ học sau); ở đây chỉ dùng nghĩa "đang". Chú ý: 待っています (đang đợi) khác 待ちます (sẽ đợi, đợi như thói quen).
     level: n4
     examples:
       - ja.sentence.ima-hon-wo-yonde-imasu
@@ -142,6 +144,20 @@ sentences:
     reading: みずをのんでください。
     furigana: 水[みず]を飲[の]んでください。
     translationVi: Xin hãy uống nước.
+  - key: ja.sentence.gakkou-ni-itte-kudasai
+    status: draft
+    source: learnflow
+    text: 学校に行ってください。
+    reading: がっこうにいってください。
+    furigana: 学校[がっこう]に行[い]ってください。
+    translationVi: Xin hãy đến trường.
+  - key: ja.sentence.koko-ni-tatte-kudasai
+    status: draft
+    source: learnflow
+    text: ここに立ってください。
+    reading: ここにたってください。
+    furigana: ここに立[た]ってください。
+    translationVi: Xin hãy đứng ở đây.
   - key: ja.sentence.mite-kudasai
     status: draft
     source: learnflow
@@ -155,7 +171,7 @@ sentences:
     text: 聞いてください。
     reading: きいてください。
     furigana: 聞[き]いてください。
-    translationVi: Xin hãy nghe.
+    translationVi: Xin hãy nghe (hoặc: hãy hỏi).
   - key: ja.sentence.boorupen-wo-tsukatte-kudasai
     status: draft
     source: learnflow
@@ -229,9 +245,9 @@ sentences:
   - key: ja.sentence.tomodachi-wa-nani-wo-tabete-imasu-ka
     status: draft
     source: learnflow
-    text: 友達は何を食べていますか。
-    reading: ともだちはなにをたべていますか。
-    furigana: 友達[ともだち]は何[なに]を食[た]べていますか。
+    text: お友達は何を食べていますか。
+    reading: おともだちはなにをたべていますか。
+    furigana: お友達[ともだち]は何[なに]を食[た]べていますか。
     translationVi: Bạn của bạn đang ăn gì?
   - key: ja.sentence.pan-wo-tabete-imasu
     status: draft
@@ -239,7 +255,7 @@ sentences:
     text: パンを食べています。
     reading: パンをたべています。
     furigana: パンを食[た]べています。
-    translationVi: Đang ăn bánh mì.
+    translationVi: (Bạn tôi) đang ăn bánh mì.
 # N4 Unit 1 (thể て). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
 # Words come from the JLPT list (V22).
 words:
@@ -268,11 +284,11 @@ words:
     source: ai
     written: "入る"
     reading: "はいる"
-    meaningsVi: ["vào", "đi vào", "chứa"]
+    meaningsVi: ["vào", "đi vào"]
     meaningsEn: ["to enter, to contain, to hold"]
     partOfSpeech: [verb]
     level: n5
-    note: "Nhóm 1 (る → り + ます, て: 入って); 入ります."
+    note: "Nhóm 1 dù đuôi る (る → り + ます, て: 入って); không phải nhóm 2 như 食べる."
   - key: "ja.word.oshieru"
     status: draft
     source: ai
