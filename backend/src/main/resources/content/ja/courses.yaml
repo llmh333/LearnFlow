@@ -12,3 +12,10 @@ courses:
     description: Từ vựng, ngữ pháp và hội thoại cơ bản cấp N5.
     position: 2
     status: reviewed
+  - key: ja.course.n4
+    language: ja
+    level: n4
+    title: Sơ cấp N4
+    description: Thể て, nhờ vả, việc đang diễn ra và ngữ pháp cấp N4.
+    position: 3
+    status: draft
