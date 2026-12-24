@@ -164,7 +164,8 @@ class AiContextIntegrationTest extends AbstractIntegrationTest {
         assertThat(turn.getValue().context())
                 .contains("Unit words:")
                 .contains("Grammar the learner has learned")
-                .contains("ja.grammar.n-mo");
+                // Only the newest grammar cards are listed, so which keys appear shifts as N5 grows.
+                .contains("ja.grammar.");
 
         post(token, "/api/v1/ai/conversation/" + conversationId + "/end", Map.of())
                 .expectStatus()
