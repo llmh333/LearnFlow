@@ -1,0 +1,286 @@
+# A2 Unit 10 — Nối ý (R8). Words: unit-06-10.words.yaml. AI-drafted; a person must review
+# before flipping status to reviewed.
+units:
+  - key: en.a2.u10
+    course: en.course.a2
+    position: 10
+    title: Nối ý
+    description: 'Nối ý và giải thích: if, because, so, although, however và who, which.'
+    canDo:
+      - 'Nói được điều kiện và kết quả: "If it rains, we will stay at home."'
+      - 'Nêu được lý do và kết quả: "I stayed at home because I was ill. I was ill, so I stayed at home."'
+      - 'Nói được ý đối lập: "Although it was cold, we went out."'
+      - 'Nói rõ được người hay vật nào: "This is the girl who lives here. This is the bag which I bought."'
+    status: draft
+    lessons:
+      - key: en.a2.u10.l01
+        title: Nếu… thì…
+        status: draft
+        items:
+          - en.word.if
+          - en.word.problem
+          - en.word.solution
+          - en.word.idea
+          - en.grammar.first-conditional
+          - en.sentence.if-it-rains-we-will-stay-at-home
+          - en.sentence.if-you-study-you-will-succeed
+          - en.sentence.i-will-call-you-if-i-have-a-problem
+          - en.sentence.that-is-a-good-idea
+          - en.sentence.it-is-a-big-problem
+          - en.sentence.we-need-a-solution
+          - en.sentence.i-have-a-problem
+          - en.sentence.if-you-have-a-problem-i-will-help-you
+          - en.sentence.i-need-a-solution
+          - en.sentence.i-have-an-idea
+      - key: en.a2.u10.l02
+        title: Vì… nên…
+        status: draft
+        items:
+          - en.word.because
+          - en.word.reason
+          - en.word.result
+          - en.word.although
+          - en.word.however
+          - en.grammar.because-so-although
+          - en.sentence.i-stayed-at-home-because-i-was-ill
+          - en.sentence.i-was-ill-so-i-stayed-at-home
+          - en.sentence.although-it-was-cold-we-went-out
+          - en.sentence.it-was-cold-however-we-went-out
+          - en.sentence.what-is-the-reason
+          - en.sentence.the-result-was-good
+          - en.sentence.it-was-cold
+          - en.sentence.however-we-went-to-the-park
+      - key: en.a2.u10.l03
+        title: Người nào, cái nào
+        status: draft
+        items:
+          - en.word.who
+          - en.word.which
+          - en.word.example
+          - en.grammar.who-which
+          - en.sentence.this-is-the-girl-who-lives-here
+          - en.sentence.this-is-the-bag-which-i-bought
+          - en.sentence.he-is-the-man-who-works-here
+          - en.sentence.the-book-which-i-read-was-good
+          - en.sentence.for-example-i-like-fish
+          - en.sentence.who-is-the-teacher
+          - en.sentence.this-is-my-friend-lan
+          - en.sentence.i-know-the-girl-who-lives-here
+          - en.sentence.i-like-the-bag-which-she-bought
+
+grammar:
+  - key: en.grammar.first-conditional
+    status: draft
+    source: ai
+    pattern: If + S + V (hiện tại), S + will + V
+    meaningVi: Nếu S V thì S sẽ V
+    explanationVi: >-
+      Câu điều kiện loại 1 nói điều có thể xảy ra ở tương lai. Mệnh đề if dùng hiện tại đơn (không
+      dùng will): If it rains, we will stay at home. Mệnh đề kết quả dùng will + động từ nguyên mẫu.
+      Có thể đổi chỗ, bỏ dấu phẩy: We will stay at home if it rains. Lưu ý: tiếng Việt “nếu mưa” nhưng
+      tiếng Anh không nói if it will rain.
+    level: a2
+    examples:
+      - en.sentence.if-it-rains-we-will-stay-at-home
+      - en.sentence.if-you-study-you-will-succeed
+      - en.sentence.i-will-call-you-if-i-have-a-problem
+  - key: en.grammar.because-so-although
+    status: draft
+    source: ai
+    pattern: S + V + because + S + V ・ S + V, so + S + V ・ Although + S + V, S + V
+    meaningVi: vì … ・ nên … ・ mặc dù …
+    explanationVi: >-
+      Because nêu lý do: I stayed at home because I was ill. So nêu kết quả: I was ill, so I stayed at
+      home. Although (mặc dù) nối hai ý đối lập, không dùng thêm but: Although it was cold, we went
+      out. However (tuy nhiên) mở đầu một câu mới đối lập: It was cold. However, we went out. Lưu ý:
+      tiếng Việt “vì… nên…” dùng cùng lúc, tiếng Anh chỉ dùng một trong because hoặc so.
+    level: a2
+    examples:
+      - en.sentence.i-stayed-at-home-because-i-was-ill
+      - en.sentence.i-was-ill-so-i-stayed-at-home
+      - en.sentence.although-it-was-cold-we-went-out
+  - key: en.grammar.who-which
+    status: draft
+    source: ai
+    pattern: N (người) + who + V ・ N (vật) + which + V
+    meaningVi: người mà … ・ vật mà …
+    explanationVi: >-
+      Who và which nối thêm thông tin về danh từ đứng trước: who cho người, which cho vật. This is the
+      girl who lives here. This is the bag which I bought. Who／which thay cho người hay vật đó nên
+      không thêm he／it (không nói the bag which I bought it). Lưu ý: không dùng which cho người; tiếng
+      Việt chỉ dùng “mà”, tiếng Anh chọn who hoặc which.
+    level: a2
+    examples:
+      - en.sentence.this-is-the-girl-who-lives-here
+      - en.sentence.this-is-the-bag-which-i-bought
+      - en.sentence.he-is-the-man-who-works-here
+
+sentences:
+  - key: en.sentence.if-it-rains-we-will-stay-at-home
+    status: draft
+    source: ai
+    text: If it rains, we will stay at home.
+    translationVi: Nếu trời mưa, chúng tôi sẽ ở nhà.
+  - key: en.sentence.if-you-study-you-will-succeed
+    status: draft
+    source: ai
+    text: If you study, you will succeed.
+    translationVi: Nếu bạn học, bạn sẽ thành công.
+  - key: en.sentence.i-will-call-you-if-i-have-a-problem
+    status: draft
+    source: ai
+    text: I will call you if I have a problem.
+    translationVi: Tôi sẽ gọi cho bạn nếu tôi gặp vấn đề.
+  - key: en.sentence.that-is-a-good-idea
+    status: draft
+    source: ai
+    text: That is a good idea.
+    translationVi: Đó là một ý hay.
+  - key: en.sentence.it-is-a-big-problem
+    status: draft
+    source: ai
+    text: It is a big problem.
+    translationVi: Đó là một vấn đề lớn.
+  - key: en.sentence.we-need-a-solution
+    status: draft
+    source: ai
+    text: We need a solution.
+    translationVi: Chúng ta cần một giải pháp.
+  - key: en.sentence.i-have-a-problem
+    status: draft
+    source: ai
+    text: I have a problem.
+    translationVi: Tôi có một vấn đề.
+  - key: en.sentence.if-you-have-a-problem-i-will-help-you
+    status: draft
+    source: ai
+    text: If you have a problem, I will help you.
+    translationVi: Nếu bạn có vấn đề, tôi sẽ giúp bạn.
+  - key: en.sentence.i-need-a-solution
+    status: draft
+    source: ai
+    text: I need a solution.
+    translationVi: Tôi cần một giải pháp.
+  - key: en.sentence.i-have-an-idea
+    status: draft
+    source: ai
+    text: I have an idea.
+    translationVi: Tôi có một ý tưởng.
+  - key: en.sentence.i-stayed-at-home-because-i-was-ill
+    status: draft
+    source: ai
+    text: I stayed at home because I was ill.
+    translationVi: Tôi ở nhà vì tôi bị ốm.
+  - key: en.sentence.i-was-ill-so-i-stayed-at-home
+    status: draft
+    source: ai
+    text: I was ill, so I stayed at home.
+    translationVi: Tôi bị ốm nên tôi ở nhà.
+  - key: en.sentence.although-it-was-cold-we-went-out
+    status: draft
+    source: ai
+    text: Although it was cold, we went out.
+    translationVi: Mặc dù trời lạnh, chúng tôi vẫn đi ra ngoài.
+  - key: en.sentence.it-was-cold-however-we-went-out
+    status: draft
+    source: ai
+    text: It was cold. However, we went out.
+    translationVi: Trời lạnh. Tuy nhiên, chúng tôi vẫn đi ra ngoài.
+  - key: en.sentence.what-is-the-reason
+    status: draft
+    source: ai
+    text: What is the reason?
+    translationVi: Lý do là gì?
+  - key: en.sentence.the-result-was-good
+    status: draft
+    source: ai
+    text: The result was good.
+    translationVi: Kết quả tốt.
+  - key: en.sentence.it-was-cold
+    status: draft
+    source: ai
+    text: It was cold.
+    translationVi: Trời lạnh.
+  - key: en.sentence.however-we-went-to-the-park
+    status: draft
+    source: ai
+    text: However, we went to the park.
+    translationVi: Tuy nhiên, chúng tôi đến công viên.
+  - key: en.sentence.this-is-the-girl-who-lives-here
+    status: draft
+    source: ai
+    text: This is the girl who lives here.
+    translationVi: Đây là cô gái sống ở đây.
+  - key: en.sentence.this-is-the-bag-which-i-bought
+    status: draft
+    source: ai
+    text: This is the bag which I bought.
+    translationVi: Đây là chiếc túi mà tôi đã mua.
+  - key: en.sentence.he-is-the-man-who-works-here
+    status: draft
+    source: ai
+    text: He is the man who works here.
+    translationVi: Ông ấy là người làm việc ở đây.
+  - key: en.sentence.the-book-which-i-read-was-good
+    status: draft
+    source: ai
+    text: The book which I read was good.
+    translationVi: Quyển sách mà tôi đã đọc rất hay.
+  - key: en.sentence.for-example-i-like-fish
+    status: draft
+    source: ai
+    text: For example, I like fish.
+    translationVi: Ví dụ, tôi thích cá.
+  - key: en.sentence.who-is-the-teacher
+    status: draft
+    source: ai
+    text: Who is the teacher?
+    translationVi: Ai là giáo viên?
+  - key: en.sentence.this-is-my-friend-lan
+    status: draft
+    source: ai
+    text: This is my friend Lan.
+    translationVi: Đây là bạn tôi, Lan.
+  - key: en.sentence.i-know-the-girl-who-lives-here
+    status: draft
+    source: ai
+    text: I know the girl who lives here.
+    translationVi: Tôi biết cô gái sống ở đây.
+  - key: en.sentence.i-like-the-bag-which-she-bought
+    status: draft
+    source: ai
+    text: I like the bag which she bought.
+    translationVi: Tôi thích chiếc túi mà cô ấy đã mua.
+
+passages:
+  - key: en.passage.a2.u10.l01
+    lesson: en.a2.u10.l01
+    kind: dialogue
+    title: Một vấn đề
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.i-have-a-problem }
+      - { speaker: 'Lan', sentence: en.sentence.if-you-have-a-problem-i-will-help-you }
+      - { speaker: 'Mark', sentence: en.sentence.i-need-a-solution }
+      - { speaker: 'Lan', sentence: en.sentence.i-have-an-idea }
+  - key: en.passage.a2.u10.l02
+    lesson: en.a2.u10.l02
+    kind: reading
+    title: Một ngày lạnh
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.it-was-cold }
+      - { sentence: en.sentence.however-we-went-to-the-park }
+      - { sentence: en.sentence.the-result-was-good }
+  - key: en.passage.a2.u10.l03
+    lesson: en.a2.u10.l03
+    kind: reading
+    title: Bạn của tôi
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.this-is-my-friend-lan }
+      - { sentence: en.sentence.i-know-the-girl-who-lives-here }
+      - { sentence: en.sentence.i-like-the-bag-which-she-bought }

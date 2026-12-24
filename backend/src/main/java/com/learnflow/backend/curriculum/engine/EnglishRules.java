@@ -110,7 +110,8 @@ public final class EnglishRules implements LanguageRules {
                 List.of("a", "an", "the"),
                 List.of("in", "on", "at", "to", "from", "with", "for", "of", "by"),
                 List.of("am", "is", "are", "was", "were"),
-                List.of("do", "does", "did", "can", "will", "have", "has"),
+                List.of("do", "does", "did", "can", "could", "may", "will", "have", "has"),
+                List.of("if", "when", "while", "because", "so", "although"),
                 List.of(
                         "I", "you", "he", "she", "it", "we", "they", "me", "him", "her", "us",
                         "them"),
@@ -138,7 +139,12 @@ public final class EnglishRules implements LanguageRules {
                 Map.entry("does", Set.of("did", "will")),
                 Map.entry("did", Set.of("do", "does")),
                 Map.entry("will", Set.of("do", "does", "can")),
-                Map.entry("can", Set.of("will")),
+                Map.entry("can", Set.of("will", "could", "may")),
+                Map.entry("could", Set.of("can", "may")),
+                Map.entry("may", Set.of("can", "could")),
+                Map.entry("when", Set.of("while", "if")),
+                Map.entry("while", Set.of("when")),
+                Map.entry("if", Set.of("when")),
                 Map.entry("from", Set.of("at", "in")),
                 Map.entry("what", Set.of("who", "where")));
     }

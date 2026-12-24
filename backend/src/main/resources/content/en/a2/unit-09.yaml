@@ -1,0 +1,255 @@
+# A2 Unit 9 — Lịch sự (R8). Words: unit-06-10.words.yaml. AI-drafted; a person must review
+# before flipping status to reviewed.
+units:
+  - key: en.a2.u09
+    course: en.course.a2
+    position: 9
+    title: Lịch sự
+    description: Nhờ vả, xin phép, đề nghị và mời một cách lịch sự bằng could, may, would you mind.
+    canDo:
+      - 'Nhờ được người khác: "Could you help me? Would you mind calling me?"'
+      - 'Xin phép được: "May I borrow your phone?"'
+      - 'Đề nghị và mời được người khác: "Would you like some tea? I would love to."'
+      - 'Nhận lời hoặc từ chối được một cách lịch sự.'
+    status: draft
+    lessons:
+      - key: en.a2.u09.l01
+        title: Nhờ giúp
+        status: draft
+        items:
+          - en.word.request
+          - en.word.ask
+          - en.word.answer
+          - en.word.polite
+          - en.word.mind
+          - en.grammar.could-would-requests
+          - en.sentence.could-you-call-me-tonight
+          - en.sentence.would-you-mind-calling-me
+          - en.sentence.no-not-at-all
+          - en.sentence.could-you-answer-the-phone
+          - en.sentence.please-ask-my-teacher
+          - en.sentence.it-is-a-polite-request
+          - en.sentence.of-course
+      - key: en.a2.u09.l02
+        title: Xin phép
+        status: draft
+        items:
+          - en.word.borrow
+          - en.word.lend
+          - en.word.return
+          - en.word.permission
+          - en.word.possible
+          - en.grammar.may-can-permission
+          - en.sentence.may-i-borrow-your-phone
+          - en.sentence.can-i-ask-a-question
+          - en.sentence.yes-of-course
+          - en.sentence.i-will-return-it-tonight
+          - en.sentence.can-you-lend-me-a-book
+          - en.sentence.is-it-possible
+          - en.sentence.i-need-your-permission
+          - en.sentence.do-not-worry
+      - key: en.a2.u09.l03
+        title: Mời và từ chối
+        status: draft
+        items:
+          - en.word.invite
+          - en.word.offer
+          - en.word.accept
+          - en.word.rude
+          - en.grammar.offers-invitations
+          - en.sentence.would-you-like-some-tea
+          - en.sentence.would-you-like-to-come
+          - en.sentence.i-would-love-to
+          - en.sentence.i-will-invite-my-friends
+          - en.sentence.she-will-accept-the-offer
+          - en.sentence.that-is-rude
+          - en.sentence.i-would-love-to-but-i-am-busy
+          - en.sentence.would-you-like-to-come-to-my-house
+          - en.sentence.yes-please
+
+grammar:
+  - key: en.grammar.could-would-requests
+    status: draft
+    source: ai
+    pattern: Could／Can + you + V ・ Would you mind + V-ing
+    meaningVi: Bạn có thể V giúp tôi không? ・ Bạn có phiền V không?
+    explanationVi: >-
+      Could you và can you dùng để nhờ; could lịch sự hơn: Could you call me tonight? Would you mind +
+      V-ing là cách nhờ rất lịch sự: Would you mind calling me? Với could／can you trả lời nhận lời
+      bằng Sure. / Of course. Với would you mind, trả lời No, not at all. (“No” nghĩa là không phiền).
+      Lưu ý: tiếng Việt “có thể… không” nhưng tiếng Anh tăng độ lịch sự bằng could, would, please.
+    level: a2
+    examples:
+      - en.sentence.could-you-call-me-tonight
+      - en.sentence.would-you-mind-calling-me
+      - en.sentence.no-not-at-all
+  - key: en.grammar.may-can-permission
+    status: draft
+    source: ai
+    pattern: May／Can／Could + I + V
+    meaningVi: Tôi có thể V không? (xin phép)
+    explanationVi: >-
+      Xin phép bằng May I, Can I hoặc Could I + động từ nguyên mẫu: May I borrow your phone? Can I ask
+      a question? May lịch sự nhất. Trả lời: Yes, of course. / Sure. / Sorry, no. Lưu ý: may và could
+      không thêm s hay to: May I come in (không nói May I to come).
+    level: a2
+    examples:
+      - en.sentence.may-i-borrow-your-phone
+      - en.sentence.can-i-ask-a-question
+      - en.sentence.yes-of-course
+  - key: en.grammar.offers-invitations
+    status: draft
+    source: ai
+    pattern: Would you like + N ・ Would you like to + V ・ I would love to
+    meaningVi: Bạn có muốn N／V không? ・ Tôi rất muốn
+    explanationVi: >-
+      Would you like là cách mời lịch sự: Would you like some tea? Would you like to come? Nhận lời:
+      Yes, please. / I would love to. Từ chối lịch sự: No, thank you. / I would love to, but I am
+      busy. Lưu ý: khác Do you want, would you like lịch sự hơn, nhất là khi nói với người lạ.
+    level: a2
+    examples:
+      - en.sentence.would-you-like-some-tea
+      - en.sentence.would-you-like-to-come
+      - en.sentence.i-would-love-to
+
+sentences:
+  - key: en.sentence.could-you-call-me-tonight
+    status: draft
+    source: ai
+    text: Could you call me tonight?
+    translationVi: Tối nay bạn có thể gọi cho tôi không?
+  - key: en.sentence.would-you-mind-calling-me
+    status: draft
+    source: ai
+    text: Would you mind calling me?
+    translationVi: Bạn có phiền gọi cho tôi không?
+  - key: en.sentence.no-not-at-all
+    status: draft
+    source: ai
+    text: No, not at all.
+    translationVi: Không, không phiền chút nào.
+  - key: en.sentence.could-you-answer-the-phone
+    status: draft
+    source: ai
+    text: Could you answer the phone?
+    translationVi: Bạn có thể nghe điện thoại giúp tôi không?
+  - key: en.sentence.please-ask-my-teacher
+    status: draft
+    source: ai
+    text: Please ask my teacher.
+    translationVi: Xin hãy hỏi thầy giáo của tôi.
+  - key: en.sentence.it-is-a-polite-request
+    status: draft
+    source: ai
+    text: It is a polite request.
+    translationVi: Đó là một lời đề nghị lịch sự.
+  - key: en.sentence.of-course
+    status: draft
+    source: ai
+    text: Of course.
+    translationVi: Tất nhiên.
+  - key: en.sentence.may-i-borrow-your-phone
+    status: draft
+    source: ai
+    text: May I borrow your phone?
+    translationVi: Tôi có thể mượn điện thoại của bạn không?
+  - key: en.sentence.can-i-ask-a-question
+    status: draft
+    source: ai
+    text: Can I ask a question?
+    translationVi: Tôi có thể hỏi một câu không?
+  - key: en.sentence.yes-of-course
+    status: draft
+    source: ai
+    text: Yes, of course.
+    translationVi: Vâng, tất nhiên.
+  - key: en.sentence.i-will-return-it-tonight
+    status: draft
+    source: ai
+    text: I will return it tonight.
+    translationVi: Tối nay tôi sẽ trả lại.
+  - key: en.sentence.can-you-lend-me-a-book
+    status: draft
+    source: ai
+    text: Can you lend me a book?
+    translationVi: Bạn có thể cho tôi mượn một quyển sách không?
+  - key: en.sentence.is-it-possible
+    status: draft
+    source: ai
+    text: Is it possible?
+    translationVi: Có thể được không?
+  - key: en.sentence.i-need-your-permission
+    status: draft
+    source: ai
+    text: I need your permission.
+    translationVi: Tôi cần sự cho phép của bạn.
+  - key: en.sentence.would-you-like-to-come
+    status: draft
+    source: ai
+    text: Would you like to come?
+    translationVi: Bạn có muốn đến không?
+  - key: en.sentence.i-would-love-to
+    status: draft
+    source: ai
+    text: I would love to.
+    translationVi: Tôi rất muốn.
+  - key: en.sentence.i-will-invite-my-friends
+    status: draft
+    source: ai
+    text: I will invite my friends.
+    translationVi: Tôi sẽ mời bạn bè.
+  - key: en.sentence.she-will-accept-the-offer
+    status: draft
+    source: ai
+    text: She will accept the offer.
+    translationVi: Cô ấy sẽ nhận lời đề nghị.
+  - key: en.sentence.that-is-rude
+    status: draft
+    source: ai
+    text: That is rude.
+    translationVi: Thế là bất lịch sự.
+  - key: en.sentence.i-would-love-to-but-i-am-busy
+    status: draft
+    source: ai
+    text: I would love to, but I am busy.
+    translationVi: Tôi rất muốn, nhưng tôi đang bận.
+  - key: en.sentence.would-you-like-to-come-to-my-house
+    status: draft
+    source: ai
+    text: Would you like to come to my house?
+    translationVi: Bạn có muốn đến nhà tôi không?
+
+passages:
+  - key: en.passage.a2.u09.l01
+    lesson: en.a2.u09.l01
+    kind: dialogue
+    title: Nhờ một chút
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.would-you-mind-calling-me }
+      - { speaker: 'Mark', sentence: en.sentence.no-not-at-all }
+      - { speaker: 'Lan', sentence: en.sentence.could-you-answer-the-phone }
+      - { speaker: 'Mark', sentence: en.sentence.of-course }
+  - key: en.passage.a2.u09.l02
+    lesson: en.a2.u09.l02
+    kind: dialogue
+    title: Mượn điện thoại
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.may-i-borrow-your-phone }
+      - { speaker: 'Lan', sentence: en.sentence.yes-of-course }
+      - { speaker: 'Mark', sentence: en.sentence.i-will-return-it-tonight }
+      - { speaker: 'Lan', sentence: en.sentence.do-not-worry }
+  - key: en.passage.a2.u09.l03
+    lesson: en.a2.u09.l03
+    kind: dialogue
+    title: Lời mời
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.would-you-like-to-come-to-my-house }
+      - { speaker: 'Mark', sentence: en.sentence.i-would-love-to-but-i-am-busy }
+      - { speaker: 'Lan', sentence: en.sentence.would-you-like-some-tea }
+      - { speaker: 'Mark', sentence: en.sentence.yes-please }

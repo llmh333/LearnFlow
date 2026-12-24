@@ -1,0 +1,309 @@
+# A2 Unit 7 — Công việc (R8). Words: unit-06-10.words.yaml. AI-drafted; a person must review
+# before flipping status to reviewed.
+units:
+  - key: en.a2.u07
+    course: en.course.a2
+    position: 7
+    title: Công việc
+    description: Nói về nghề nghiệp, nơi làm việc, thời gian đã làm và điều mình giỏi.
+    canDo:
+      - 'Nói được nghề của mình và người khác: "He is a farmer. She is a lawyer."'
+      - 'Nói được mình giỏi gì: "I am good at cooking."'
+      - 'Nói được đã làm việc bao lâu: "I have worked here for two years. She has lived here since last year."'
+      - 'Nói được việc trước đây hay làm: "I used to work in a factory."'
+    status: draft
+    lessons:
+      - key: en.a2.u07.l01
+        title: Nghề của tôi
+        status: draft
+        items:
+          - en.word.farmer
+          - en.word.pilot
+          - en.word.waiter
+          - en.word.dentist
+          - en.word.lawyer
+          - en.grammar.good-at
+          - en.sentence.he-is-a-farmer
+          - en.sentence.she-is-a-pilot
+          - en.sentence.my-brother-is-a-waiter
+          - en.sentence.my-mother-is-a-dentist
+          - en.sentence.she-is-a-lawyer
+          - en.sentence.he-is-good-at-swimming
+          - en.sentence.she-is-good-at-english
+          - en.sentence.i-am-not-good-at-cooking
+          - en.sentence.what-is-your-job
+          - en.sentence.i-am-a-lawyer
+          - en.sentence.are-you-good-at-your-job
+          - en.sentence.i-am-good-at-english
+      - key: en.a2.u07.l02
+        title: Nơi làm việc
+        status: draft
+        items:
+          - en.word.company
+          - en.word.office
+          - en.word.factory
+          - en.word.manager
+          - en.word.boss
+          - en.grammar.for-since
+          - en.sentence.i-have-worked-here-for-two-years
+          - en.sentence.she-has-lived-here-since-last-year
+          - en.sentence.how-long-have-you-worked-here
+          - en.sentence.he-has-worked-in-a-factory-for-a-week
+          - en.sentence.my-boss-is-in-the-office
+          - en.sentence.she-is-the-manager-of-the-company
+          - en.sentence.it-is-a-small-company
+          - en.sentence.is-your-boss-in-the-office
+          - en.sentence.yes-she-is-the-manager-of-the-company
+      - key: en.a2.u07.l03
+        title: Việc hằng ngày
+        status: draft
+        items:
+          - en.word.customer
+          - en.word.meeting
+          - en.word.interview
+          - en.word.email
+          - en.word.report
+          - en.grammar.used-to
+          - en.sentence.i-used-to-work-in-a-factory
+          - en.sentence.she-used-to-live-in-a-village
+          - en.sentence.did-you-use-to-live-here
+          - en.sentence.i-have-a-meeting-today
+          - en.sentence.she-has-an-interview-tomorrow
+          - en.sentence.i-will-write-an-email
+          - en.sentence.he-is-writing-a-report
+          - en.sentence.the-customer-is-happy
+          - en.sentence.now-i-work-in-an-office
+          - en.sentence.today-i-have-a-meeting-and-i-will-write-an-email
+
+grammar:
+  - key: en.grammar.good-at
+    status: draft
+    source: ai
+    pattern: S + be + good at + V-ing／N ・ S + be + not + good at + V-ing／N
+    meaningVi: S giỏi V／N ・ S không giỏi V／N
+    explanationVi: >-
+      Be good at + danh từ hoặc V-ing nói mình giỏi việc gì: He is good at swimming. She is good at
+      English. Giới từ at luôn đi sau good, và sau at động từ ở dạng V-ing (không dùng to + V). Phủ
+      định: I am not good at cooking. Lưu ý: không nói good in hay good on; tiếng Việt “giỏi về” nhưng
+      tiếng Anh dùng at.
+    level: a2
+    examples:
+      - en.sentence.he-is-good-at-swimming
+      - en.sentence.she-is-good-at-english
+      - en.sentence.i-am-not-good-at-cooking
+  - key: en.grammar.for-since
+    status: draft
+    source: ai
+    pattern: S + have／has + V3 + for + khoảng thời gian ・ S + have／has + V3 + since + mốc thời gian
+    meaningVi: S đã V được (khoảng) ・ S đã V từ (mốc)
+    explanationVi: >-
+      Hiện tại hoàn thành nói việc bắt đầu trong quá khứ và còn đến bây giờ. For + khoảng thời gian
+      (for two years, for a week); since + mốc thời gian (since 2020, since last year, since Monday).
+      Câu hỏi How long: How long have you worked here? Lưu ý: tiếng Việt “được hai năm”, “từ năm
+      ngoái”; tiếng Anh dùng for hoặc since tuỳ khoảng hay mốc.
+    level: a2
+    examples:
+      - en.sentence.i-have-worked-here-for-two-years
+      - en.sentence.she-has-lived-here-since-last-year
+      - en.sentence.how-long-have-you-worked-here
+  - key: en.grammar.used-to
+    status: draft
+    source: ai
+    pattern: S + used to + V ・ S + did not + use to + V
+    meaningVi: S đã từng V (trước đây) ・ S trước đây không V
+    explanationVi: >-
+      Used to nói thói quen hay trạng thái trong quá khứ mà bây giờ không còn: I used to work in a
+      factory. Dạng giống nhau cho mọi chủ ngữ, sau used to là động từ nguyên mẫu. Phủ định và câu hỏi
+      dùng did + use to (không có d): I did not use to like fish. Did you use to live here? Lưu ý:
+      khác be used to + V-ing (đã quen với), sẽ học sau.
+    level: a2
+    examples:
+      - en.sentence.i-used-to-work-in-a-factory
+      - en.sentence.she-used-to-live-in-a-village
+      - en.sentence.did-you-use-to-live-here
+
+sentences:
+  - key: en.sentence.he-is-a-farmer
+    status: draft
+    source: ai
+    text: He is a farmer.
+    translationVi: Anh ấy là nông dân.
+  - key: en.sentence.she-is-a-pilot
+    status: draft
+    source: ai
+    text: She is a pilot.
+    translationVi: Cô ấy là phi công.
+  - key: en.sentence.my-brother-is-a-waiter
+    status: draft
+    source: ai
+    text: My brother is a waiter.
+    translationVi: Anh trai tôi là nhân viên phục vụ.
+  - key: en.sentence.my-mother-is-a-dentist
+    status: draft
+    source: ai
+    text: My mother is a dentist.
+    translationVi: Mẹ tôi là nha sĩ.
+  - key: en.sentence.she-is-a-lawyer
+    status: draft
+    source: ai
+    text: She is a lawyer.
+    translationVi: Cô ấy là luật sư.
+  - key: en.sentence.he-is-good-at-swimming
+    status: draft
+    source: ai
+    text: He is good at swimming.
+    translationVi: Anh ấy bơi giỏi.
+  - key: en.sentence.she-is-good-at-english
+    status: draft
+    source: ai
+    text: She is good at English.
+    translationVi: Cô ấy giỏi tiếng Anh.
+  - key: en.sentence.i-am-not-good-at-cooking
+    status: draft
+    source: ai
+    text: I am not good at cooking.
+    translationVi: Tôi không giỏi nấu ăn.
+  - key: en.sentence.i-am-a-lawyer
+    status: draft
+    source: ai
+    text: I am a lawyer.
+    translationVi: Tôi là luật sư.
+  - key: en.sentence.are-you-good-at-your-job
+    status: draft
+    source: ai
+    text: Are you good at your job?
+    translationVi: Bạn có giỏi nghề của mình không?
+  - key: en.sentence.i-am-good-at-english
+    status: draft
+    source: ai
+    text: I am good at English.
+    translationVi: Tôi giỏi tiếng Anh.
+  - key: en.sentence.i-have-worked-here-for-two-years
+    status: draft
+    source: ai
+    text: I have worked here for two years.
+    translationVi: Tôi đã làm việc ở đây được hai năm.
+  - key: en.sentence.she-has-lived-here-since-last-year
+    status: draft
+    source: ai
+    text: She has lived here since last year.
+    translationVi: Cô ấy sống ở đây từ năm ngoái.
+  - key: en.sentence.how-long-have-you-worked-here
+    status: draft
+    source: ai
+    text: How long have you worked here?
+    translationVi: Bạn đã làm việc ở đây bao lâu rồi?
+  - key: en.sentence.he-has-worked-in-a-factory-for-a-week
+    status: draft
+    source: ai
+    text: He has worked in a factory for a week.
+    translationVi: Anh ấy đã làm ở một nhà máy được một tuần.
+  - key: en.sentence.my-boss-is-in-the-office
+    status: draft
+    source: ai
+    text: My boss is in the office.
+    translationVi: Sếp tôi ở trong văn phòng.
+  - key: en.sentence.she-is-the-manager-of-the-company
+    status: draft
+    source: ai
+    text: She is the manager of the company.
+    translationVi: Cô ấy là quản lý của công ty.
+  - key: en.sentence.it-is-a-small-company
+    status: draft
+    source: ai
+    text: It is a small company.
+    translationVi: Đó là một công ty nhỏ.
+  - key: en.sentence.is-your-boss-in-the-office
+    status: draft
+    source: ai
+    text: Is your boss in the office?
+    translationVi: Sếp của bạn có ở trong văn phòng không?
+  - key: en.sentence.yes-she-is-the-manager-of-the-company
+    status: draft
+    source: ai
+    text: Yes, she is the manager of the company.
+    translationVi: Có, cô ấy là quản lý của công ty.
+  - key: en.sentence.i-used-to-work-in-a-factory
+    status: draft
+    source: ai
+    text: I used to work in a factory.
+    translationVi: Trước đây tôi làm việc ở một nhà máy.
+  - key: en.sentence.she-used-to-live-in-a-village
+    status: draft
+    source: ai
+    text: She used to live in a village.
+    translationVi: Trước đây cô ấy sống ở một ngôi làng.
+  - key: en.sentence.did-you-use-to-live-here
+    status: draft
+    source: ai
+    text: Did you use to live here?
+    translationVi: Trước đây bạn có sống ở đây không?
+  - key: en.sentence.i-have-a-meeting-today
+    status: draft
+    source: ai
+    text: I have a meeting today.
+    translationVi: Hôm nay tôi có một cuộc họp.
+  - key: en.sentence.she-has-an-interview-tomorrow
+    status: draft
+    source: ai
+    text: She has an interview tomorrow.
+    translationVi: Ngày mai cô ấy có một buổi phỏng vấn.
+  - key: en.sentence.i-will-write-an-email
+    status: draft
+    source: ai
+    text: I will write an email.
+    translationVi: Tôi sẽ viết một email.
+  - key: en.sentence.he-is-writing-a-report
+    status: draft
+    source: ai
+    text: He is writing a report.
+    translationVi: Anh ấy đang viết một bản báo cáo.
+  - key: en.sentence.the-customer-is-happy
+    status: draft
+    source: ai
+    text: The customer is happy.
+    translationVi: Khách hàng vui.
+  - key: en.sentence.now-i-work-in-an-office
+    status: draft
+    source: ai
+    text: Now I work in an office.
+    translationVi: Bây giờ tôi làm việc ở một văn phòng.
+  - key: en.sentence.today-i-have-a-meeting-and-i-will-write-an-email
+    status: draft
+    source: ai
+    text: Today I have a meeting and I will write an email.
+    translationVi: Hôm nay tôi có một cuộc họp và tôi sẽ viết một email.
+
+passages:
+  - key: en.passage.a2.u07.l01
+    lesson: en.a2.u07.l01
+    kind: dialogue
+    title: Bạn làm nghề gì?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-is-your-job }
+      - { speaker: 'Lan', sentence: en.sentence.i-am-a-lawyer }
+      - { speaker: 'Mark', sentence: en.sentence.are-you-good-at-your-job }
+      - { speaker: 'Lan', sentence: en.sentence.i-am-good-at-english }
+  - key: en.passage.a2.u07.l02
+    lesson: en.a2.u07.l02
+    kind: dialogue
+    title: Ở công ty
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.how-long-have-you-worked-here }
+      - { speaker: 'Lan', sentence: en.sentence.i-have-worked-here-for-two-years }
+      - { speaker: 'Mark', sentence: en.sentence.is-your-boss-in-the-office }
+      - { speaker: 'Lan', sentence: en.sentence.yes-she-is-the-manager-of-the-company }
+  - key: en.passage.a2.u07.l03
+    lesson: en.a2.u07.l03
+    kind: reading
+    title: Một ngày làm việc
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.i-used-to-work-in-a-factory }
+      - { sentence: en.sentence.now-i-work-in-an-office }
+      - { sentence: en.sentence.today-i-have-a-meeting-and-i-will-write-an-email }
