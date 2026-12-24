@@ -1,0 +1,314 @@
+# HSK 1 Unit 4 — Ăn uống và mua sắm (R9). Words: unit-04-05.words.yaml. AI-drafted; a person must review before reviewed.
+units:
+  - key: zh.hsk1.u04
+    course: zh.course.hsk1
+    position: 5
+    title: Ăn uống và mua sắm
+    description: Nói mình thích ăn uống gì, hỏi giá và mua đồ ở cửa hàng.
+    canDo:
+      - 'Nói thích gì: 我喜欢吃苹果。我爱喝茶。'
+      - 'Gọi tên đồ ăn thức uống và trái cây.'
+      - 'Hỏi giá: 这个多少钱？五块。'
+      - 'Nói quá nhiều hoặc quá ít: 太多了，太少了。'
+    status: draft
+    lessons:
+      - key: zh.hsk1.u04.l01
+        title: Ăn và uống
+        status: draft
+        items:
+          - zh.word.ai
+          - zh.word.xi-huan
+          - zh.word.chi
+          - zh.word.he-2
+          - zh.word.cai
+          - zh.word.cha
+          - zh.word.mi-fan
+          - zh.word.ping-guo
+          - zh.word.shui
+          - zh.word.shui-guo
+          - zh.grammar.xihuan
+          - zh.sentence.wo-xihuan-chi-mifan
+          - zh.sentence.wo-ai-he-cha
+          - zh.sentence.ni-xihuan-chi-shenme
+          - zh.sentence.wo-xihuan-chi-pingguo
+          - zh.sentence.wo-xiang-he-shui
+          - zh.sentence.ta-bu-xihuan-chi-cai
+          - zh.sentence.pingguo-shi-shuiguo
+          - zh.sentence.ni-xiang-chi-shuiguo-ma
+          - zh.sentence.ni-he-cha-ma
+          - zh.sentence.ni-xiang-he-shenme
+          - zh.sentence.wo-xiang-he-cha
+          - zh.sentence.ni-xihuan-chi-shuiguo-ma
+      - key: zh.hsk1.u04.l02
+        title: Mua đồ
+        status: draft
+        items:
+          - zh.word.mai
+          - zh.word.qian
+          - zh.word.kuai
+          - zh.word.duo-shao
+          - zh.word.shao
+          - zh.word.tai
+          - zh.word.le
+          - zh.word.ben
+          - zh.word.yi-fu
+          - zh.word.shang-dian
+          - zh.word.fan-guan
+          - zh.grammar.duoshao-qian
+          - zh.grammar.tai-le
+          - zh.sentence.wo-qu-shangdian-mai-yifu
+          - zh.sentence.ni-xiang-mai-shenme
+          - zh.sentence.wo-xiang-mai-san-ben-shu
+          - zh.sentence.zhe-ge-duoshao-qian
+          - zh.sentence.wu-kuai
+          - zh.sentence.zhe-ben-shu-duoshao-qian
+          - zh.sentence.ni-you-ji-ben-shu
+          - zh.sentence.tai-duo-le
+          - zh.sentence.tai-shao-le
+          - zh.sentence.zhe-ge-bu-tai-da
+          - zh.sentence.wo-meiyou-qian
+          - zh.sentence.women-qu-fanguan-chi-mifan
+          - zh.sentence.ni-hao-ni-xiang-mai-shenme
+          - zh.sentence.wo-xiang-mai-pingguo-zhe-ge-duoshao-qian
+          - zh.sentence.wo-xiang-mai-san-ge
+          - zh.sentence.hao
+
+grammar:
+  - key: zh.grammar.xihuan
+    status: draft
+    source: ai
+    pattern: S + 喜欢 + N ・ S + 喜欢 + V + N ・ S + 不喜欢 + V + N
+    meaningVi: S thích N ・ S thích làm V N ・ S không thích V N
+    explanationVi: >-
+      喜欢 (xǐhuan) = thích, đứng trước danh từ hoặc động từ: 我喜欢茶。我喜欢吃苹果。Phủ định đặt 不 trước 喜欢:
+      她不喜欢吃菜。爱 (ài) mạnh hơn, gần "yêu thích": 我爱喝茶。Phân biệt: 想 là muốn (ý định lúc này: 我想吃苹果), 喜欢
+      là thích (sở thích chung: 我喜欢吃苹果). Hỏi: 你喜欢吃什么？ (bạn thích ăn gì?), 什么 đứng đúng chỗ của cái
+      được hỏi.
+    level: hsk1
+    examples:
+      - zh.sentence.wo-xihuan-chi-pingguo
+      - zh.sentence.ta-bu-xihuan-chi-cai
+      - zh.sentence.ni-xihuan-chi-shenme
+  - key: zh.grammar.duoshao-qian
+    status: draft
+    source: ai
+    pattern: N + 多少 + 钱 ・ Num + 块
+    meaningVi: N bao nhiêu tiền ・ … đồng (tệ)
+    explanationVi: >-
+      Hỏi giá: 这个多少钱？ (cái này bao nhiêu tiền?). Trả lời bằng số + 块 (kuài, đồng tệ ở khẩu ngữ):
+      五块。Hỏi số lượng lớn dùng 多少, số lượng nhỏ (dưới 10) dùng 几: 你有几本书？ (bạn có mấy quyển sách?),
+      nhưng 这个多少钱 luôn dùng 多少. Lượng từ của sách là 本: 三本书.
+    level: hsk1
+    examples:
+      - zh.sentence.zhe-ge-duoshao-qian
+      - zh.sentence.wu-kuai
+      - zh.sentence.ni-you-ji-ben-shu
+  - key: zh.grammar.tai-le
+    status: draft
+    source: ai
+    pattern: 太 + Adj + 了 ・ 不太 + Adj
+    meaningVi: quá … rồi ・ không … lắm
+    explanationVi: >-
+      太 + tính từ + 了 diễn tả mức độ quá cao, nói mức độ quá cao, có thể khen hoặc chê: 太好了 (tốt quá),
+      太多了 (nhiều quá), 太少了 (ít quá). 了 ở đây là trợ từ cuối câu. Dạng phủ định nhẹ: 不太 + tính từ =
+      không … lắm: 这个不太大. Đừng đặt 很 và 太 cùng lúc.
+    level: hsk1
+    examples:
+      - zh.sentence.tai-duo-le
+      - zh.sentence.tai-shao-le
+      - zh.sentence.zhe-ge-bu-tai-da
+
+sentences:
+  - key: zh.sentence.wo-xihuan-chi-mifan
+    status: draft
+    source: ai
+    text: '我喜欢吃米饭。'
+    reading: 'Wǒ xǐhuan chī mǐfàn.'
+    translationVi: 'Tôi thích ăn cơm.'
+  - key: zh.sentence.wo-ai-he-cha
+    status: draft
+    source: ai
+    text: '我爱喝茶。'
+    reading: 'Wǒ ài hē chá.'
+    translationVi: 'Tôi rất thích uống trà.'
+  - key: zh.sentence.ni-xihuan-chi-shenme
+    status: draft
+    source: ai
+    text: '你喜欢吃什么？'
+    reading: 'Nǐ xǐhuan chī shénme?'
+    translationVi: 'Bạn thích ăn gì?'
+  - key: zh.sentence.wo-xihuan-chi-pingguo
+    status: draft
+    source: ai
+    text: '我喜欢吃苹果。'
+    reading: 'Wǒ xǐhuan chī píngguǒ.'
+    translationVi: 'Tôi thích ăn táo.'
+  - key: zh.sentence.wo-xiang-he-shui
+    status: draft
+    source: ai
+    text: '我想喝水。'
+    reading: 'Wǒ xiǎng hē shuǐ.'
+    translationVi: 'Tôi muốn uống nước.'
+  - key: zh.sentence.ta-bu-xihuan-chi-cai
+    status: draft
+    source: ai
+    text: '她不喜欢吃菜。'
+    reading: 'Tā bù xǐhuan chī cài.'
+    translationVi: 'Cô ấy không thích ăn rau.'
+  - key: zh.sentence.pingguo-shi-shuiguo
+    status: draft
+    source: ai
+    text: '苹果是水果。'
+    reading: 'Píngguǒ shì shuǐguǒ.'
+    translationVi: 'Táo là trái cây.'
+  - key: zh.sentence.ni-xiang-chi-shuiguo-ma
+    status: draft
+    source: ai
+    text: '你想吃水果吗？'
+    reading: 'Nǐ xiǎng chī shuǐguǒ ma?'
+    translationVi: 'Bạn có muốn ăn trái cây không?'
+  - key: zh.sentence.ni-he-cha-ma
+    status: draft
+    source: ai
+    text: '你喝茶吗？'
+    reading: 'Nǐ hē chá ma?'
+    translationVi: 'Bạn uống trà không?'
+  - key: zh.sentence.ni-xiang-he-shenme
+    status: draft
+    source: ai
+    text: '你想喝什么？'
+    reading: 'Nǐ xiǎng hē shénme?'
+    translationVi: 'Bạn muốn uống gì?'
+  - key: zh.sentence.wo-xiang-he-cha
+    status: draft
+    source: ai
+    text: '我想喝茶。'
+    reading: 'Wǒ xiǎng hē chá.'
+    translationVi: 'Tôi muốn uống trà.'
+  - key: zh.sentence.ni-xihuan-chi-shuiguo-ma
+    status: draft
+    source: ai
+    text: '你喜欢吃水果吗？'
+    reading: 'Nǐ xǐhuan chī shuǐguǒ ma?'
+    translationVi: 'Bạn có thích ăn trái cây không?'
+  - key: zh.sentence.wo-qu-shangdian-mai-yifu
+    status: draft
+    source: ai
+    text: '我去商店买衣服。'
+    reading: 'Wǒ qù shāngdiàn mǎi yīfu.'
+    translationVi: 'Tôi đi cửa hàng mua quần áo.'
+  - key: zh.sentence.ni-xiang-mai-shenme
+    status: draft
+    source: ai
+    text: '你想买什么？'
+    reading: 'Nǐ xiǎng mǎi shénme?'
+    translationVi: 'Bạn muốn mua gì?'
+  - key: zh.sentence.wo-xiang-mai-san-ben-shu
+    status: draft
+    source: ai
+    text: '我想买三本书。'
+    reading: 'Wǒ xiǎng mǎi sān běn shū.'
+    translationVi: 'Tôi muốn mua ba quyển sách.'
+  - key: zh.sentence.zhe-ge-duoshao-qian
+    status: draft
+    source: ai
+    text: '这个多少钱？'
+    reading: 'Zhè gè duōshao qián?'
+    translationVi: 'Cái này bao nhiêu tiền?'
+  - key: zh.sentence.wu-kuai
+    status: draft
+    source: ai
+    text: '五块。'
+    reading: 'Wǔ kuài.'
+    translationVi: 'Năm đồng.'
+  - key: zh.sentence.zhe-ben-shu-duoshao-qian
+    status: draft
+    source: ai
+    text: '这本书多少钱？'
+    reading: 'Zhè běn shū duōshao qián?'
+    translationVi: 'Quyển sách này bao nhiêu tiền?'
+  - key: zh.sentence.ni-you-ji-ben-shu
+    status: draft
+    source: ai
+    text: '你有几本书？'
+    reading: 'Nǐ yǒu jǐ běn shū?'
+    translationVi: 'Bạn có mấy quyển sách?'
+  - key: zh.sentence.tai-duo-le
+    status: draft
+    source: ai
+    text: '太多了！'
+    reading: 'Tài duō le!'
+    translationVi: 'Nhiều quá!'
+  - key: zh.sentence.tai-shao-le
+    status: draft
+    source: ai
+    text: '太少了。'
+    reading: 'Tài shǎo le.'
+    translationVi: 'Ít quá.'
+  - key: zh.sentence.zhe-ge-bu-tai-da
+    status: draft
+    source: ai
+    text: '这个不太大。'
+    reading: 'Zhè gè bù tài dà.'
+    translationVi: 'Cái này không to lắm.'
+  - key: zh.sentence.wo-meiyou-qian
+    status: draft
+    source: ai
+    text: '我没有钱。'
+    reading: 'Wǒ méiyǒu qián.'
+    translationVi: 'Tôi không có tiền.'
+  - key: zh.sentence.women-qu-fanguan-chi-mifan
+    status: draft
+    source: ai
+    text: '我们去饭馆吃米饭。'
+    reading: 'Wǒmen qù fànguǎn chī mǐfàn.'
+    translationVi: 'Chúng ta đi quán ăn ăn cơm.'
+  - key: zh.sentence.ni-hao-ni-xiang-mai-shenme
+    status: draft
+    source: ai
+    text: '你好！你想买什么？'
+    reading: 'Nǐ hǎo! Nǐ xiǎng mǎi shénme?'
+    translationVi: 'Xin chào! Bạn muốn mua gì?'
+  - key: zh.sentence.wo-xiang-mai-pingguo-zhe-ge-duoshao-qian
+    status: draft
+    source: ai
+    text: '我想买苹果。这个多少钱？'
+    reading: 'Wǒ xiǎng mǎi píngguǒ. Zhè gè duōshao qián?'
+    translationVi: 'Tôi muốn mua táo. Cái này bao nhiêu tiền?'
+  - key: zh.sentence.wo-xiang-mai-san-ge
+    status: draft
+    source: ai
+    text: '我想买三个。'
+    reading: 'Wǒ xiǎng mǎi sān gè.'
+    translationVi: 'Tôi muốn mua ba quả.'
+  - key: zh.sentence.hao
+    status: draft
+    source: ai
+    text: '好。'
+    reading: 'Hǎo.'
+    translationVi: 'Được.'
+
+passages:
+  - key: zh.passage.hsk1.u04.l01
+    lesson: zh.hsk1.u04.l01
+    kind: dialogue
+    title: Uống gì?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: zh.sentence.ni-xiang-he-shenme }
+      - { speaker: 'Wang', sentence: zh.sentence.wo-xiang-he-cha }
+      - { speaker: 'Lan', sentence: zh.sentence.ni-xihuan-chi-shuiguo-ma }
+      - { speaker: 'Wang', sentence: zh.sentence.wo-xihuan-chi-pingguo }
+  - key: zh.passage.hsk1.u04.l02
+    lesson: zh.hsk1.u04.l02
+    kind: dialogue
+    title: Ở cửa hàng
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Wang', sentence: zh.sentence.ni-hao-ni-xiang-mai-shenme }
+      - { speaker: 'Lan', sentence: zh.sentence.wo-xiang-mai-pingguo-zhe-ge-duoshao-qian }
+      - { speaker: 'Wang', sentence: zh.sentence.wu-kuai }
+      - { speaker: 'Lan', sentence: zh.sentence.wo-xiang-mai-san-ge }
+      - { speaker: 'Wang', sentence: zh.sentence.hao }

@@ -15,6 +15,9 @@ import { useToday } from '@/hooks/useLearning'
 import { COURSES, COURSES_BY_CODE, courseLevelLabel, type CourseDefinition } from '@/lib/courses'
 import { cn } from '@/lib/cn'
 
+/** Courses open to learners but not yet checked by a native speaker (product-english-paid.md, D89). */
+const BETA_COURSES = new Set(['en'])
+
 interface CourseSwitcherProps {
   className?: string
 }
@@ -218,6 +221,11 @@ function CourseOption({
                 <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
                   {course.nativeName}
                 </span>
+                {BETA_COURSES.has(course.code) && available && (
+                  <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                    Beta
+                  </span>
+                )}
               </Flex>
               <span className="block text-[11px] text-slate-400 font-medium">{course.tagline}</span>
             </span>

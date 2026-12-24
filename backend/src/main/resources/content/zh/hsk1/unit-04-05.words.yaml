@@ -1,0 +1,403 @@
+# HSK 1 words (R9, D81–D83). Headwords from complete-hsk-vocabulary (old-1 = HSK 2.0 level 1, MIT);
+# Pinyin and Vietnamese meanings written by LearnFlow with AI assistance — a person must review before "reviewed".
+words:
+  - key: 'zh.word.ai'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:爱'
+    written: '爱'
+    reading: 'ài'
+    meaningsVi: ['yêu', 'thích']
+    meaningsEn: ['to love']
+    partOfSpeech: ['verb']
+    level: hsk1
+  - key: 'zh.word.xi-huan'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:喜欢'
+    written: '喜欢'
+    reading: 'xǐ huan'
+    meaningsVi: ['thích']
+    meaningsEn: ['to like']
+    partOfSpeech: ['verb']
+    level: hsk1
+  - key: 'zh.word.chi'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:吃'
+    written: '吃'
+    reading: 'chī'
+    meaningsVi: ['ăn']
+    meaningsEn: ['to eat']
+    partOfSpeech: ['verb']
+    level: hsk1
+  - key: 'zh.word.he-2'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:喝'
+    written: '喝'
+    reading: 'hē'
+    meaningsVi: ['uống']
+    meaningsEn: ['to drink']
+    partOfSpeech: ['verb']
+    level: hsk1
+  - key: 'zh.word.cai'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:菜'
+    written: '菜'
+    reading: 'cài'
+    meaningsVi: ['rau', 'món ăn']
+    meaningsEn: ['dish; vegetable']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.cha'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:茶'
+    written: '茶'
+    reading: 'chá'
+    meaningsVi: ['trà']
+    meaningsEn: ['tea']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.mi-fan'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:米饭'
+    written: '米饭'
+    reading: 'mǐ fàn'
+    meaningsVi: ['cơm']
+    meaningsEn: ['cooked rice']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.ping-guo'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:苹果'
+    written: '苹果'
+    reading: 'píng guǒ'
+    meaningsVi: ['quả táo']
+    meaningsEn: ['apple']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.shui'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:水'
+    written: '水'
+    reading: 'shuǐ'
+    meaningsVi: ['nước']
+    meaningsEn: ['water']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.shui-guo'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:水果'
+    written: '水果'
+    reading: 'shuǐ guǒ'
+    meaningsVi: ['trái cây']
+    meaningsEn: ['fruit']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.mai'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:买'
+    written: '买'
+    reading: 'mǎi'
+    meaningsVi: ['mua']
+    meaningsEn: ['to buy']
+    partOfSpeech: ['verb']
+    level: hsk1
+  - key: 'zh.word.qian'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:钱'
+    written: '钱'
+    reading: 'qián'
+    meaningsVi: ['tiền']
+    meaningsEn: ['money']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.kuai'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:块'
+    written: '块'
+    reading: 'kuài'
+    meaningsVi: ['đồng (đơn vị tiền)']
+    meaningsEn: ['yuan']
+    partOfSpeech: ['measure word']
+    level: hsk1
+  - key: 'zh.word.duo-shao'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:多少'
+    written: '多少'
+    reading: 'duō shao'
+    meaningsVi: ['bao nhiêu']
+    meaningsEn: ['how many']
+    partOfSpeech: ['pronoun']
+    level: hsk1
+  - key: 'zh.word.shao'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:少'
+    written: '少'
+    reading: 'shǎo'
+    meaningsVi: ['ít']
+    meaningsEn: ['few']
+    partOfSpeech: ['adjective']
+    level: hsk1
+  - key: 'zh.word.tai'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:太'
+    written: '太'
+    reading: 'tài'
+    meaningsVi: ['quá']
+    meaningsEn: ['too']
+    partOfSpeech: ['adverb']
+    level: hsk1
+  - key: 'zh.word.le'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:了'
+    written: '了'
+    reading: 'le'
+    meaningsVi: ['rồi (trợ từ)']
+    meaningsEn: ['completed action or change']
+    partOfSpeech: ['particle']
+    level: hsk1
+  - key: 'zh.word.ben'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:本'
+    written: '本'
+    reading: 'běn'
+    meaningsVi: ['quyển']
+    meaningsEn: ['measure word for books']
+    partOfSpeech: ['measure word']
+    level: hsk1
+  - key: 'zh.word.yi-fu'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:衣服'
+    written: '衣服'
+    reading: 'yī fu'
+    meaningsVi: ['quần áo']
+    meaningsEn: ['clothes']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.shang-dian'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:商店'
+    written: '商店'
+    reading: 'shāng diàn'
+    meaningsVi: ['cửa hàng']
+    meaningsEn: ['shop']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.fan-guan'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:饭馆'
+    written: '饭馆'
+    reading: 'fàn guǎn'
+    meaningsVi: ['quán ăn', 'nhà hàng']
+    meaningsEn: ['restaurant']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.tian-qi'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:天气'
+    written: '天气'
+    reading: 'tiān qì'
+    meaningsVi: ['thời tiết']
+    meaningsEn: ['weather']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.xia-yu'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:下雨'
+    written: '下雨'
+    reading: 'xià yǔ'
+    meaningsVi: ['mưa', 'trời mưa']
+    meaningsEn: ['to rain']
+    partOfSpeech: ['verb']
+    level: hsk1
+  - key: 'zh.word.re'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:热'
+    written: '热'
+    reading: 'rè'
+    meaningsVi: ['nóng']
+    meaningsEn: ['hot']
+    partOfSpeech: ['adjective']
+    level: hsk1
+  - key: 'zh.word.leng'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:冷'
+    written: '冷'
+    reading: 'lěng'
+    meaningsVi: ['lạnh']
+    meaningsEn: ['cold']
+    partOfSpeech: ['adjective']
+    level: hsk1
+  - key: 'zh.word.qian-mian'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:前面'
+    written: '前面'
+    reading: 'qián mian'
+    meaningsVi: ['phía trước']
+    meaningsEn: ['in front']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.hou-mian'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:后面'
+    written: '后面'
+    reading: 'hòu mian'
+    meaningsVi: ['phía sau']
+    meaningsEn: ['behind']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.li'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:里'
+    written: '里'
+    reading: 'lǐ'
+    meaningsVi: ['trong', 'bên trong']
+    meaningsEn: ['inside']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.shang'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:上'
+    written: '上'
+    reading: 'shàng'
+    meaningsVi: ['trên']
+    meaningsEn: ['on']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.xia'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:下'
+    written: '下'
+    reading: 'xià'
+    meaningsVi: ['dưới']
+    meaningsEn: ['under']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.yi-yuan'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:医院'
+    written: '医院'
+    reading: 'yī yuàn'
+    meaningsVi: ['bệnh viện']
+    meaningsEn: ['hospital']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.huo-che-zhan'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:火车站'
+    written: '火车站'
+    reading: 'huǒ chē zhàn'
+    meaningsVi: ['ga tàu hỏa']
+    meaningsEn: ['train station']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.chu-zu-che'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:出租车'
+    written: '出租车'
+    reading: 'chū zū chē'
+    meaningsVi: ['xe taxi']
+    meaningsEn: ['taxi']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.fei-ji'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:飞机'
+    written: '飞机'
+    reading: 'fēi jī'
+    meaningsVi: ['máy bay']
+    meaningsEn: ['airplane']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.dian-ying'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:电影'
+    written: '电影'
+    reading: 'diàn yǐng'
+    meaningsVi: ['phim', 'bộ phim']
+    meaningsEn: ['movie']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.neng'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:能'
+    written: '能'
+    reading: 'néng'
+    meaningsVi: ['có thể']
+    meaningsEn: ['can']
+    partOfSpeech: ['verb']
+    level: hsk1
+  - key: 'zh.word.zuo-2'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:做'
+    written: '做'
+    reading: 'zuò'
+    meaningsVi: ['làm']
+    meaningsEn: ['to do']
+    partOfSpeech: ['verb']
+    level: hsk1
+  - key: 'zh.word.zi'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:字'
+    written: '字'
+    reading: 'zì'
+    meaningsVi: ['chữ']
+    meaningsEn: ['character']
+    partOfSpeech: ['noun']
+    level: hsk1
+  - key: 'zh.word.zen-me'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:怎么'
+    written: '怎么'
+    reading: 'zěn me'
+    meaningsVi: ['bằng cách nào', 'làm sao']
+    meaningsEn: ['how']
+    partOfSpeech: ['pronoun']
+    level: hsk1
+  - key: 'zh.word.zen-me-yang'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:怎么样'
+    written: '怎么样'
+    reading: 'zěn me yàng'
+    meaningsVi: ['thế nào', 'ra sao']
+    meaningsEn: ['how about']
+    partOfSpeech: ['pronoun']
+    level: hsk1

@@ -1,0 +1,341 @@
+# HSK 1 Unit 5 — Thời tiết, nơi chốn và đi lại (R9). Words: unit-04-05.words.yaml. AI-drafted; a person must review before reviewed.
+units:
+  - key: zh.hsk1.u05
+    course: zh.course.hsk1
+    position: 6
+    title: Thời tiết, nơi chốn và đi lại
+    description: Nói thời tiết, vị trí của đồ vật và địa điểm, cách đi lại và việc đã làm.
+    canDo:
+      - 'Nói về thời tiết: 今天天气很好。明天下雨。'
+      - 'Nói vị trí: 书在桌子上。医院在火车站前面。'
+      - 'Hỏi cách đi: 你怎么去医院？我坐出租车去。'
+      - 'Nói việc đã làm và việc có thể làm: 昨天我看了电影。我明天能来。'
+    status: draft
+    lessons:
+      - key: zh.hsk1.u05.l01
+        title: Thời tiết và vị trí
+        status: draft
+        items:
+          - zh.word.tian-qi
+          - zh.word.xia-yu
+          - zh.word.re
+          - zh.word.leng
+          - zh.word.qian-mian
+          - zh.word.hou-mian
+          - zh.word.li
+          - zh.word.shang
+          - zh.word.xia
+          - zh.grammar.fangwei
+          - zh.sentence.jintian-tianqi-hen-hao
+          - zh.sentence.jintian-hen-re
+          - zh.sentence.tianqi-hen-leng
+          - zh.sentence.mingtian-xia-yu
+          - zh.sentence.shu-zai-zhuozi-shang
+          - zh.sentence.mao-zai-zhuozi-shang
+          - zh.sentence.beizi-li-you-shui
+          - zh.sentence.wo-jia-qianmian-you-shangdian
+          - zh.sentence.shangdian-houmian-shi-fanguan
+          - zh.sentence.jintian-tianqi-zenmeyang
+          - zh.sentence.hen-re
+          - zh.sentence.mingtian-xia-yu-ma
+          - zh.sentence.mingtian-xia-yu-tianqi-hen-leng
+      - key: zh.hsk1.u05.l02
+        title: Đi lại
+        status: draft
+        items:
+          - zh.word.yi-yuan
+          - zh.word.huo-che-zhan
+          - zh.word.chu-zu-che
+          - zh.word.fei-ji
+          - zh.word.zen-me
+          - zh.word.zen-me-yang
+          - zh.grammar.zenme
+          - zh.sentence.ni-zenme-qu-yiyuan
+          - zh.sentence.wo-zuo-chuzuche-qu
+          - zh.sentence.ta-zuo-feiji-qu-beijing
+          - zh.sentence.yiyuan-zai-huochezhan-qianmian
+          - zh.sentence.wo-qu-huochezhan
+          - zh.sentence.jintian-tianqi-zenmeyang
+          - zh.sentence.yiyuan-zai-na
+      - key: zh.hsk1.u05.l03
+        title: Có thể và đã làm
+        status: draft
+        items:
+          - zh.word.dian-ying
+          - zh.word.neng
+          - zh.word.zuo-2
+          - zh.word.zi
+          - zh.grammar.neng-le
+          - zh.sentence.ni-neng-lai-ma
+          - zh.sentence.wo-mingtian-neng-lai
+          - zh.sentence.wo-neng-shuohua
+          - zh.sentence.ni-neng-zuo-shenme
+          - zh.sentence.wo-bu-neng-qu
+          - zh.sentence.zuotian-wo-kan-le-dianying
+          - zh.sentence.ta-qu-le-yiyuan
+          - zh.sentence.ni-kan-dianying-ma
+          - zh.sentence.wo-xiang-kan-dianying
+          - zh.sentence.jintian-xia-yu-wo-bu-neng-qu-shangdian
+          - zh.sentence.wo-zai-jia-he-cha-kan-shu
+
+grammar:
+  - key: zh.grammar.fangwei
+    status: draft
+    source: ai
+    pattern: N + 在 + N + 上／下／里／前面／后面
+    meaningVi: N ở trên／dưới／trong／phía trước／phía sau N
+    explanationVi: >-
+      Từ chỉ vị trí đứng sau danh từ (ngược với tiếng Việt, nơi giới từ đứng trước): 书在桌子上 = sách ở
+      trên bàn, 杯子里有水 = trong cốc có nước. 上 (trên), 下 (dưới), 里 (trong) đi sau danh từ; 前面 và 后面 chỉ
+      phía trước, phía sau: 医院在火车站前面。Phủ định dùng 不在. Cũng nói theo kiểu nơi chốn + 有／是 + N: 杯子里有水 =
+      trong cốc có nước, 商店后面是饭馆 = phía sau cửa hàng là quán ăn.
+    level: hsk1
+    examples:
+      - zh.sentence.shu-zai-zhuozi-shang
+      - zh.sentence.beizi-li-you-shui
+      - zh.sentence.yiyuan-zai-huochezhan-qianmian
+  - key: zh.grammar.zenme
+    status: draft
+    source: ai
+    pattern: 怎么 + V ・ N + 怎么样
+    meaningVi: V như thế nào／bằng cách nào ・ N thế nào
+    explanationVi: >-
+      怎么 + động từ hỏi cách làm: 你怎么去医院？ (bạn đến bệnh viện bằng cách nào?) Trả lời bằng phương tiện:
+      我坐出租车去。Dùng 坐 (zuò, ngồi) cho phương tiện có chỗ ngồi: 坐出租车, 坐飞机. 怎么样 hỏi nhận xét, tình trạng:
+      今天天气怎么样？ (hôm nay thời tiết thế nào?) Trả lời: 很好。
+    level: hsk1
+    examples:
+      - zh.sentence.ni-zenme-qu-yiyuan
+      - zh.sentence.wo-zuo-chuzuche-qu
+      - zh.sentence.jintian-tianqi-zenmeyang
+  - key: zh.grammar.neng-le
+    status: draft
+    source: ai
+    pattern: S + 能 + V ・ S + 不能 + V ・ S + V + 了
+    meaningVi: S có thể V ・ S không thể V ・ S đã V rồi
+    explanationVi: >-
+      能 (néng) + động từ = có thể làm (có khả năng hoặc được phép): 我能说话。Phủ định: 不能. Khác 会: 会 là
+      biết làm nhờ đã học, 能 là có điều kiện để làm. Thêm 了 sau động từ báo hành động đã hoàn thành:
+      我看了电影 = tôi đã xem phim. Tiếng Trung không đổi động từ theo thì, 了 và từ chỉ thời gian là cách
+      đánh dấu.
+    level: hsk1
+    examples:
+      - zh.sentence.ni-neng-lai-ma
+      - zh.sentence.zuotian-wo-kan-le-dianying
+      - zh.sentence.ta-qu-le-yiyuan
+
+sentences:
+  - key: zh.sentence.jintian-tianqi-hen-hao
+    status: draft
+    source: ai
+    text: '今天天气很好。'
+    reading: 'Jīntiān tiānqì hěn hǎo.'
+    translationVi: 'Hôm nay thời tiết rất đẹp.'
+  - key: zh.sentence.jintian-hen-re
+    status: draft
+    source: ai
+    text: '今天很热。'
+    reading: 'Jīntiān hěn rè.'
+    translationVi: 'Hôm nay rất nóng.'
+  - key: zh.sentence.tianqi-hen-leng
+    status: draft
+    source: ai
+    text: '天气很冷。'
+    reading: 'Tiānqì hěn lěng.'
+    translationVi: 'Trời rất lạnh.'
+  - key: zh.sentence.mingtian-xia-yu
+    status: draft
+    source: ai
+    text: '明天下雨。'
+    reading: 'Míngtiān xià yǔ.'
+    translationVi: 'Ngày mai trời mưa.'
+  - key: zh.sentence.shu-zai-zhuozi-shang
+    status: draft
+    source: ai
+    text: '书在桌子上。'
+    reading: 'Shū zài zhuōzi shàng.'
+    translationVi: 'Sách ở trên bàn.'
+  - key: zh.sentence.mao-zai-zhuozi-shang
+    status: draft
+    source: ai
+    text: '猫在桌子上。'
+    reading: 'Māo zài zhuōzi shàng.'
+    translationVi: 'Con mèo ở trên bàn.'
+  - key: zh.sentence.beizi-li-you-shui
+    status: draft
+    source: ai
+    text: '杯子里有水。'
+    reading: 'Bēizi lǐ yǒu shuǐ.'
+    translationVi: 'Trong cốc có nước.'
+  - key: zh.sentence.wo-jia-qianmian-you-shangdian
+    status: draft
+    source: ai
+    text: '我家前面有商店。'
+    reading: 'Wǒ jiā qiánmian yǒu shāngdiàn.'
+    translationVi: 'Trước nhà tôi có cửa hàng.'
+  - key: zh.sentence.shangdian-houmian-shi-fanguan
+    status: draft
+    source: ai
+    text: '商店后面是饭馆。'
+    reading: 'Shāngdiàn hòumian shì fànguǎn.'
+    translationVi: 'Phía sau cửa hàng là quán ăn.'
+  - key: zh.sentence.jintian-tianqi-zenmeyang
+    status: draft
+    source: ai
+    text: '今天天气怎么样？'
+    reading: 'Jīntiān tiānqì zěnmeyàng?'
+    translationVi: 'Hôm nay thời tiết thế nào?'
+  - key: zh.sentence.hen-re
+    status: draft
+    source: ai
+    text: '很热。'
+    reading: 'Hěn rè.'
+    translationVi: 'Rất nóng.'
+  - key: zh.sentence.mingtian-xia-yu-ma
+    status: draft
+    source: ai
+    text: '明天下雨吗？'
+    reading: 'Míngtiān xià yǔ ma?'
+    translationVi: 'Ngày mai trời có mưa không?'
+  - key: zh.sentence.mingtian-xia-yu-tianqi-hen-leng
+    status: draft
+    source: ai
+    text: '明天下雨，天气很冷。'
+    reading: 'Míngtiān xià yǔ, tiānqì hěn lěng.'
+    translationVi: 'Ngày mai trời mưa, trời rất lạnh.'
+  - key: zh.sentence.ni-zenme-qu-yiyuan
+    status: draft
+    source: ai
+    text: '你怎么去医院？'
+    reading: 'Nǐ zěnme qù yīyuàn?'
+    translationVi: 'Bạn đến bệnh viện bằng cách nào?'
+  - key: zh.sentence.wo-zuo-chuzuche-qu
+    status: draft
+    source: ai
+    text: '我坐出租车去。'
+    reading: 'Wǒ zuò chūzūchē qù.'
+    translationVi: 'Tôi đi bằng taxi.'
+  - key: zh.sentence.ta-zuo-feiji-qu-beijing
+    status: draft
+    source: ai
+    text: '他坐飞机去北京。'
+    reading: 'Tā zuò fēijī qù Běijīng.'
+    translationVi: 'Anh ấy đi Bắc Kinh bằng máy bay.'
+  - key: zh.sentence.yiyuan-zai-huochezhan-qianmian
+    status: draft
+    source: ai
+    text: '医院在火车站前面。'
+    reading: 'Yīyuàn zài huǒchēzhàn qiánmian.'
+    translationVi: 'Bệnh viện ở phía trước ga tàu.'
+  - key: zh.sentence.wo-qu-huochezhan
+    status: draft
+    source: ai
+    text: '我去火车站。'
+    reading: 'Wǒ qù huǒchēzhàn.'
+    translationVi: 'Tôi đi đến ga tàu.'
+  - key: zh.sentence.yiyuan-zai-na
+    status: draft
+    source: ai
+    text: '医院在哪？'
+    reading: 'Yīyuàn zài nǎ?'
+    translationVi: 'Bệnh viện ở đâu?'
+  - key: zh.sentence.ni-neng-lai-ma
+    status: draft
+    source: ai
+    text: '你能来吗？'
+    reading: 'Nǐ néng lái ma?'
+    translationVi: 'Bạn có thể đến không?'
+  - key: zh.sentence.wo-mingtian-neng-lai
+    status: draft
+    source: ai
+    text: '我明天能来。'
+    reading: 'Wǒ míngtiān néng lái.'
+    translationVi: 'Ngày mai tôi có thể đến.'
+  - key: zh.sentence.wo-neng-shuohua
+    status: draft
+    source: ai
+    text: '我能说话。'
+    reading: 'Wǒ néng shuōhuà.'
+    translationVi: 'Tôi nói chuyện được.'
+  - key: zh.sentence.ni-neng-zuo-shenme
+    status: draft
+    source: ai
+    text: '你能做什么？'
+    reading: 'Nǐ néng zuò shénme?'
+    translationVi: 'Bạn có thể làm gì?'
+  - key: zh.sentence.wo-bu-neng-qu
+    status: draft
+    source: ai
+    text: '我不能去。'
+    reading: 'Wǒ bù néng qù.'
+    translationVi: 'Tôi không thể đi.'
+  - key: zh.sentence.zuotian-wo-kan-le-dianying
+    status: draft
+    source: ai
+    text: '昨天我看了电影。'
+    reading: 'Zuótiān wǒ kàn le diànyǐng.'
+    translationVi: 'Hôm qua tôi đã xem phim.'
+  - key: zh.sentence.ta-qu-le-yiyuan
+    status: draft
+    source: ai
+    text: '他去了医院。'
+    reading: 'Tā qù le yīyuàn.'
+    translationVi: 'Anh ấy đã đến bệnh viện.'
+  - key: zh.sentence.ni-kan-dianying-ma
+    status: draft
+    source: ai
+    text: '你看电影吗？'
+    reading: 'Nǐ kàn diànyǐng ma?'
+    translationVi: 'Bạn có xem phim không?'
+  - key: zh.sentence.wo-xiang-kan-dianying
+    status: draft
+    source: ai
+    text: '我想看电影。'
+    reading: 'Wǒ xiǎng kàn diànyǐng.'
+    translationVi: 'Tôi muốn xem phim.'
+  - key: zh.sentence.jintian-xia-yu-wo-bu-neng-qu-shangdian
+    status: draft
+    source: ai
+    text: '今天下雨，我不能去商店。'
+    reading: 'Jīntiān xià yǔ, wǒ bù néng qù shāngdiàn.'
+    translationVi: 'Hôm nay trời mưa, tôi không thể đi cửa hàng.'
+  - key: zh.sentence.wo-zai-jia-he-cha-kan-shu
+    status: draft
+    source: ai
+    text: '我在家喝茶，看书。'
+    reading: 'Wǒ zài jiā hē chá, kàn shū.'
+    translationVi: 'Tôi ở nhà uống trà, đọc sách.'
+
+passages:
+  - key: zh.passage.hsk1.u05.l01
+    lesson: zh.hsk1.u05.l01
+    kind: dialogue
+    title: Trời thế nào?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: zh.sentence.jintian-tianqi-zenmeyang }
+      - { speaker: 'Wang', sentence: zh.sentence.hen-re }
+      - { speaker: 'Lan', sentence: zh.sentence.mingtian-xia-yu-ma }
+      - { speaker: 'Wang', sentence: zh.sentence.mingtian-xia-yu-tianqi-hen-leng }
+  - key: zh.passage.hsk1.u05.l02
+    lesson: zh.hsk1.u05.l02
+    kind: dialogue
+    title: Đến bệnh viện
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Wang', sentence: zh.sentence.yiyuan-zai-na }
+      - { speaker: 'Lan', sentence: zh.sentence.yiyuan-zai-huochezhan-qianmian }
+      - { speaker: 'Wang', sentence: zh.sentence.ni-zenme-qu-yiyuan }
+      - { speaker: 'Lan', sentence: zh.sentence.wo-zuo-chuzuche-qu }
+  - key: zh.passage.hsk1.u05.l03
+    lesson: zh.hsk1.u05.l03
+    kind: reading
+    title: Ngày mưa
+    status: draft
+    source: ai
+    lines:
+      - { sentence: zh.sentence.zuotian-wo-kan-le-dianying }
+      - { sentence: zh.sentence.jintian-xia-yu-wo-bu-neng-qu-shangdian }
+      - { sentence: zh.sentence.wo-zai-jia-he-cha-kan-shu }
