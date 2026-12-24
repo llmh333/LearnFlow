@@ -72,7 +72,7 @@
 ### C. Frontend — `phase/r9-chinese/frontend`
 - [x] `useStudyLanguage` cho `zh`; TTS/nhận giọng `zh-CN` (`lib/speech.ts`, `speech.test.ts`); font chưa kiểm
 - [ ] Gõ và chấm Pinyin (dấu/số thanh), kiểu hỏi `WORD_TO_READING`, `MEANING_TO_WRITTEN` + test — phần gõ Pinyin đã làm (#121)
-- [ ] Dòng Pinyin bật/tắt ở bài đọc/hội thoại; tra từ dài nhất + test
+- [x] Dòng Pinyin bật/tắt ở bài đọc/hội thoại (`PassageReader`: công tắc đổi nhãn thành Pinyin cho `zh`) + test; tra từ dài nhất (xem WordMatcher)
 - [x] Onboarding nhánh tiếng Trung + bài xếp lớp + test
 - [ ] Mock mode unit 0–1
 

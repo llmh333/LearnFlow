@@ -13,6 +13,8 @@ import type { Passage } from '@/types/domain'
 export function PassageReader({ passage }: { passage: Passage }) {
   const study = useStudyLanguage()
   const [furigana, setFurigana] = useState(true)
+  const isZh = study.code === 'zh'
+  const readingLabel = isZh ? 'Pinyin' : 'Furigana'
   const [translation, setTranslation] = useState(true)
   const speakers = [...new Set(passage.lines.map((l) => l.speaker).filter(Boolean))]
 
@@ -21,8 +23,13 @@ export function PassageReader({ passage }: { passage: Passage }) {
       <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">{passage.title}</h2>
       <Flex wrap gap={16} className="text-sm text-slate-600 dark:text-slate-300">
         <label className="flex items-center gap-2">
-          <Switch size="small" checked={furigana} onChange={setFurigana} aria-label="Furigana" />
-          Furigana
+          <Switch
+            size="small"
+            checked={furigana}
+            onChange={setFurigana}
+            aria-label={readingLabel}
+          />
+          {readingLabel}
         </label>
         <label className="flex items-center gap-2">
           <Switch
