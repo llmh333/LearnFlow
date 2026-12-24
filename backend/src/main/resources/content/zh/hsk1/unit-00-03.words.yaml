@@ -347,7 +347,7 @@ words:
     sourceRef: 'hsk:坐'
     written: '坐'
     reading: 'zuò'
-    meaningsVi: ['ngồi']
+    meaningsVi: ['ngồi', 'đi (bằng xe, máy bay)']
     meaningsEn: ['to sit']
     partOfSpeech: ['verb']
     level: hsk1
