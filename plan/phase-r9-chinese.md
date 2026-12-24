@@ -77,7 +77,7 @@
 - [ ] Mock mode unit 0–1
 
 ### D. AI — `phase/r9-chinese/ai`
-- [x] Prompt tiếng Trung (Pinyin, nghĩa Việt, lỗi người Việt hay mắc), cấp `HSK 1`, `UNIT` cho unit tiếng Trung + test (prompt, cấp HSK 1: #119; `UNIT` cho unit tiếng Trung chưa kiểm)
+- [x] Prompt tiếng Trung (Pinyin, nghĩa Việt, lỗi người Việt hay mắc), cấp `HSK 1`, `UNIT` cho unit tiếng Trung + test (prompt, cấp HSK 1: #119; `UNIT` cho unit tiếng Trung: `AiContextIntegrationTest.chineseUnitConversation_*`)
 
 ### E. Mở cho người dùng
 - [ ] Unit 0–3 `reviewed` (do người duyệt xác nhận); migration bật `zh` (`enabled = true`) trong PR riêng, chỉ merge khi A–D xong
