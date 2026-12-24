@@ -1,0 +1,363 @@
+units:
+  - key: ja.n5.u09
+    course: ja.course.n5
+    position: 10
+    title: Chuyện đã qua
+    description: Kể việc đã làm — ました, ませんでした, 昨日・先週・去年, と.
+    canDo:
+      - "Kể được việc đã làm hôm qua, tuần trước: 「昨日、映画を見ました」."
+      - "Nói được mình đã làm gì cùng ai: 「友達と話しました」."
+    status: draft
+    lessons:
+      - key: ja.n5.u09.l01
+        title: Hôm qua bạn làm gì?
+        status: draft
+        items:
+          - ja.word.senshuu
+          - ja.word.kyonen
+          - ja.word.kesa
+          - ja.word.yuube
+          - ja.word.ototoi
+          - ja.word.kaeru
+          - ja.grammar.mashita
+          - ja.grammar.jikan-ni-nashi
+          - ja.sentence.kinou-eiga-wo-mimashita
+          - ja.sentence.kinou-pan-wo-tabemashita
+          - ja.sentence.kesa-shichiji-ni-okimashita
+          - ja.sentence.yuube-juuji-ni-nemashita
+          - ja.sentence.kinou-gakkou-e-ikimasen-deshita
+          - ja.sentence.kinou-terebi-wo-mimasen-deshita
+          - ja.sentence.kinou-nani-wo-tabemashita-ka
+          - ja.sentence.senshuu-hon-wo-kaimashita
+          - ja.sentence.ototoi-tegami-wo-kakimashita
+          - ja.sentence.kyonen-gakkou-e-ikimashita
+          - ja.sentence.nanji-ni-kaerimashita-ka
+          - ja.sentence.rokuji-ni-kaerimashita
+      - key: ja.n5.u09.l02
+        title: Đi cùng ai?
+        status: draft
+        items:
+          - ja.word.tomodachi
+          - ja.word.hanasu
+          - ja.word.asobu
+          - ja.word.hataraku
+          - ja.grammar.to-v
+          - ja.sentence.tomodachi-to-gakkou-e-ikimashita
+          - ja.sentence.tomodachi-to-eiga-wo-mimashita
+          - ja.sentence.tomodachi-to-hanashimashita
+          - ja.sentence.senshuu-tomodachi-to-asobimashita
+          - ja.sentence.kinou-hatarakimashita
+          - ja.sentence.dare-to-ikimashita-ka
+          - ja.sentence.kinou-dare-to-hanashimashita-ka
+          - ja.sentence.senshuu-tomodachi-to-asobimashita-ka
+          - ja.sentence.senshuu-tomodachi-to-eiga-wo-mimashita
+grammar:
+  - key: ja.grammar.mashita
+    status: draft
+    source: ai
+    pattern: V ました ・ V ませんでした
+    meaningVi: đã V ・ không／chưa V (trong quá khứ)
+    explanationVi: >-
+      Quá khứ lịch sự: đổi ます thành ました (食べます → 食べました), và ません thành ませんでした (食べません → 食べませんでした). Hỏi thêm か: 何を食べましたか。 Liên hệ bài でした ở unit 4: です → でした, ます → ました. Tiếng Việt thêm "đã", tiếng Nhật đổi đuôi động từ.
+    level: n5
+    examples:
+      - ja.sentence.kinou-eiga-wo-mimashita
+      - ja.sentence.kinou-gakkou-e-ikimasen-deshita
+      - ja.sentence.kinou-nani-wo-tabemashita-ka
+  - key: ja.grammar.jikan-ni-nashi
+    status: draft
+    source: ai
+    pattern: 時刻 に V ・ 昨日／先週／去年 V
+    meaningVi: V lúc … giờ ・ V hôm qua／tuần trước／năm ngoái
+    explanationVi: >-
+      Giờ giấc cụ thể có に: 六時に帰りました. Từ chỉ thời gian tương đối (昨日, 今朝, 先週, 去年, 毎日) không có に: 昨日、映画を見ました. Dấu phẩy sau từ chỉ thời gian là cách viết thường gặp, không bắt buộc.
+    level: n5
+    examples:
+      - ja.sentence.rokuji-ni-kaerimashita
+      - ja.sentence.kesa-shichiji-ni-okimashita
+      - ja.sentence.senshuu-hon-wo-kaimashita
+  - key: ja.grammar.to-v
+    status: draft
+    source: ai
+    pattern: N と V
+    meaningVi: V cùng N
+    explanationVi: >-
+      と sau danh từ chỉ người cùng làm: 友達と話しました (nói chuyện với bạn), 友達と映画を見ました (xem phim cùng bạn). Hỏi cùng ai: 誰と行きましたか。 Chú ý trật tự: と + N đứng trước động từ (友達と行きました), khác tiếng Việt đặt "với bạn" sau động từ. と nối hai danh từ (A と B) sẽ học sau.
+    level: n5
+    examples:
+      - ja.sentence.tomodachi-to-gakkou-e-ikimashita
+      - ja.sentence.tomodachi-to-hanashimashita
+      - ja.sentence.dare-to-ikimashita-ka
+sentences:
+  - key: ja.sentence.kinou-eiga-wo-mimashita
+    status: draft
+    source: learnflow
+    text: 昨日、映画を見ました。
+    reading: きのう、えいがをみました。
+    furigana: 昨日[きのう]、映画[えいが]を見[み]ました。
+    translationVi: Hôm qua tôi đã xem phim.
+  - key: ja.sentence.kinou-pan-wo-tabemashita
+    status: draft
+    source: learnflow
+    text: 昨日、パンを食べました。
+    reading: きのう、パンをたべました。
+    furigana: 昨日[きのう]、パンを食[た]べました。
+    translationVi: Hôm qua tôi đã ăn bánh mì.
+  - key: ja.sentence.kesa-shichiji-ni-okimashita
+    status: draft
+    source: learnflow
+    text: 今朝、七時に起きました。
+    reading: けさ、しちじにおきました。
+    furigana: 今朝[けさ]、七時[しちじ]に起[お]きました。
+    translationVi: Sáng nay tôi dậy lúc 7 giờ.
+  - key: ja.sentence.yuube-juuji-ni-nemashita
+    status: draft
+    source: learnflow
+    text: 昨夜、十時に寝ました。
+    reading: ゆうべ、じゅうじにねました。
+    furigana: 昨夜[ゆうべ]、十時[じゅうじ]に寝[ね]ました。
+    translationVi: Tối qua tôi đi ngủ lúc 10 giờ.
+  - key: ja.sentence.kinou-gakkou-e-ikimasen-deshita
+    status: draft
+    source: learnflow
+    text: 昨日、学校へ行きませんでした。
+    reading: きのう、がっこうへいきませんでした。
+    furigana: 昨日[きのう]、学校[がっこう]へ行[い]きませんでした。
+    translationVi: Hôm qua tôi không đi học.
+  - key: ja.sentence.kinou-terebi-wo-mimasen-deshita
+    status: draft
+    source: learnflow
+    text: 昨日、テレビを見ませんでした。
+    reading: きのう、テレビをみませんでした。
+    furigana: 昨日[きのう]、テレビを見[み]ませんでした。
+    translationVi: Hôm qua tôi không xem ti vi.
+  - key: ja.sentence.kinou-nani-wo-tabemashita-ka
+    status: draft
+    source: learnflow
+    text: 昨日、何を食べましたか。
+    reading: きのう、なにをたべましたか。
+    furigana: 昨日[きのう]、何[なに]を食[た]べましたか。
+    translationVi: Hôm qua bạn đã ăn gì?
+  - key: ja.sentence.senshuu-hon-wo-kaimashita
+    status: draft
+    source: learnflow
+    text: 先週、本を買いました。
+    reading: せんしゅう、ほんをかいました。
+    furigana: 先週[せんしゅう]、本[ほん]を買[か]いました。
+    translationVi: Tuần trước tôi đã mua sách.
+  - key: ja.sentence.ototoi-tegami-wo-kakimashita
+    status: draft
+    source: learnflow
+    text: 一昨日、手紙を書きました。
+    reading: おととい、てがみをかきました。
+    furigana: 一昨日[おととい]、手紙[てがみ]を書[か]きました。
+    translationVi: Hôm kia tôi đã viết thư.
+  - key: ja.sentence.kyonen-gakkou-e-ikimashita
+    status: draft
+    source: learnflow
+    text: 去年、学校へ行きました。
+    reading: きょねん、がっこうへいきました。
+    furigana: 去年[きょねん]、学校[がっこう]へ行[い]きました。
+    translationVi: Năm ngoái tôi đã đến trường.
+  - key: ja.sentence.nanji-ni-kaerimashita-ka
+    status: draft
+    source: learnflow
+    text: 何時に帰りましたか。
+    reading: なんじにかえりましたか。
+    furigana: 何時[なんじ]に帰[かえ]りましたか。
+    translationVi: Bạn về lúc mấy giờ?
+  - key: ja.sentence.rokuji-ni-kaerimashita
+    status: draft
+    source: learnflow
+    text: 六時に帰りました。
+    reading: ろくじにかえりました。
+    furigana: 六時[ろくじ]に帰[かえ]りました。
+    translationVi: Tôi về lúc 6 giờ.
+  - key: ja.sentence.tomodachi-to-gakkou-e-ikimashita
+    status: draft
+    source: learnflow
+    text: 友達と学校へ行きました。
+    reading: ともだちとがっこうへいきました。
+    furigana: 友達[ともだち]と学校[がっこう]へ行[い]きました。
+    translationVi: Tôi đã đi học cùng bạn.
+  - key: ja.sentence.tomodachi-to-eiga-wo-mimashita
+    status: draft
+    source: learnflow
+    text: 友達と映画を見ました。
+    reading: ともだちとえいがをみました。
+    furigana: 友達[ともだち]と映画[えいが]を見[み]ました。
+    translationVi: Tôi đã xem phim cùng bạn.
+  - key: ja.sentence.tomodachi-to-hanashimashita
+    status: draft
+    source: learnflow
+    text: 友達と話しました。
+    reading: ともだちとはなしました。
+    furigana: 友達[ともだち]と話[はな]しました。
+    translationVi: Tôi đã nói chuyện với bạn.
+  - key: ja.sentence.senshuu-tomodachi-to-asobimashita
+    status: draft
+    source: learnflow
+    text: 先週、友達と遊びました。
+    reading: せんしゅう、ともだちとあそびました。
+    furigana: 先週[せんしゅう]、友達[ともだち]と遊[あそ]びました。
+    translationVi: Tuần trước tôi đã đi chơi với bạn.
+  - key: ja.sentence.kinou-hatarakimashita
+    status: draft
+    source: learnflow
+    text: 昨日、働きました。
+    reading: きのう、はたらきました。
+    furigana: 昨日[きのう]、働[はたら]きました。
+    translationVi: Hôm qua tôi đã đi làm.
+  - key: ja.sentence.dare-to-ikimashita-ka
+    status: draft
+    source: learnflow
+    text: 誰と行きましたか。
+    reading: だれといきましたか。
+    furigana: 誰[だれ]と行[い]きましたか。
+    translationVi: Bạn đã đi với ai?
+  - key: ja.sentence.kinou-dare-to-hanashimashita-ka
+    status: draft
+    source: learnflow
+    text: 昨日、誰と話しましたか。
+    reading: きのう、だれとはなしましたか。
+    furigana: 昨日[きのう]、誰[だれ]と話[はな]しましたか。
+    translationVi: Hôm qua bạn đã nói chuyện với ai?
+  - key: ja.sentence.senshuu-tomodachi-to-asobimashita-ka
+    status: draft
+    source: learnflow
+    text: 先週、友達と遊びましたか。
+    reading: せんしゅう、ともだちとあそびましたか。
+    furigana: 先週[せんしゅう]、友達[ともだち]と遊[あそ]びましたか。
+    translationVi: Tuần trước bạn có đi chơi với bạn bè không?
+  - key: ja.sentence.senshuu-tomodachi-to-eiga-wo-mimashita
+    status: draft
+    source: learnflow
+    text: 先週、友達と映画を見ました。
+    reading: せんしゅう、ともだちとえいがをみました。
+    furigana: 先週[せんしゅう]、友達[ともだち]と映画[えいが]を見[み]ました。
+    translationVi: Tuần trước tôi đã xem phim với bạn.
+# N5 Unit 9 (quá khứ). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
+# Words come from the JLPT list (V22).
+words:
+  - key: "ja.word.senshuu"
+    status: draft
+    source: ai
+    written: "先週"
+    reading: "せんしゅう"
+    meaningsVi: ["tuần trước"]
+    meaningsEn: ["last week"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.kyonen"
+    status: draft
+    source: ai
+    written: "去年"
+    reading: "きょねん"
+    meaningsVi: ["năm ngoái"]
+    meaningsEn: ["last year"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Năm ngoái; trước đó là 一昨年 (おととし)."
+  - key: "ja.word.kesa"
+    status: draft
+    source: ai
+    written: "今朝"
+    reading: "けさ"
+    meaningsVi: ["sáng nay"]
+    meaningsEn: ["this morning"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "今朝 đọc けさ (sáng nay)."
+  - key: "ja.word.yuube"
+    status: draft
+    source: ai
+    written: "昨夜"
+    reading: "ゆうべ"
+    meaningsVi: ["tối qua", "đêm qua"]
+    meaningsEn: ["last night"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "昨夜 đọc ゆうべ (hoặc さくや); trong bài này đọc ゆうべ."
+  - key: "ja.word.ototoi"
+    status: draft
+    source: ai
+    written: "一昨日"
+    reading: "おととい"
+    meaningsVi: ["ngày hôm kia"]
+    meaningsEn: ["the day before yesterday"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "一昨日 đọc おととい (hôm kia)."
+  - key: "ja.word.kaeru"
+    status: draft
+    source: ai
+    written: "帰る"
+    reading: "かえる"
+    meaningsVi: ["về", "trở về"]
+    meaningsEn: ["to go back, to go home, to return"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Đuôi る nhưng thuộc nhóm 1 (ngoại lệ): 帰ります (かえります), 帰りました. Khác 起きる và 寝る thuộc nhóm 2."
+  - key: "ja.word.tomodachi"
+    status: draft
+    source: ai
+    written: "友達"
+    reading: "ともだち"
+    meaningsVi: ["bạn bè", "bạn"]
+    meaningsEn: ["friend"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "友達 dùng cho cả một người bạn lẫn bạn bè nói chung."
+  - key: "ja.word.hanasu"
+    status: draft
+    source: ai
+    written: "話す"
+    reading: "はなす"
+    meaningsVi: ["nói", "nói chuyện"]
+    meaningsEn: ["to speak"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 1 (す → し + ます): 話します, 話しました."
+  - key: "ja.word.asobu"
+    status: draft
+    source: ai
+    written: "遊ぶ"
+    reading: "あそぶ"
+    meaningsVi: ["chơi", "đi chơi"]
+    meaningsEn: ["to play", "to spend time pleasantly", "to hang out"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 1 (ぶ → び + ます): 遊びます, 遊びました."
+  - key: "ja.word.hataraku"
+    status: draft
+    source: ai
+    written: "働く"
+    reading: "はたらく"
+    meaningsVi: ["làm việc"]
+    meaningsEn: ["to work"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 1 (く → き + ます): 働きます."
+passages:
+  - key: ja.passage.n5.u09.l01
+    lesson: ja.n5.u09.l01
+    kind: dialogue
+    title: Hôm qua
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.kinou-nani-wo-tabemashita-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.kinou-pan-wo-tabemashita }
+      - { speaker: 'Mai', sentence: ja.sentence.nanji-ni-kaerimashita-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.rokuji-ni-kaerimashita }
+  - key: ja.passage.n5.u09.l02
+    lesson: ja.n5.u09.l02
+    kind: dialogue
+    title: Đi chơi với bạn
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.kinou-dare-to-hanashimashita-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.tomodachi-to-hanashimashita }
+      - { speaker: 'Mai', sentence: ja.sentence.senshuu-tomodachi-to-asobimashita-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.senshuu-tomodachi-to-eiga-wo-mimashita }
