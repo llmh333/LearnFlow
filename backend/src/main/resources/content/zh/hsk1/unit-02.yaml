@@ -18,6 +18,10 @@ units:
         items:
           - zh.word.wo-men
           - zh.word.jia
+          - zh.word.you
+          - zh.word.ge
+          - zh.word.da
+          - zh.word.zhe
           - zh.word.ba-ba
           - zh.word.ma-ma
           - zh.word.er-zi
@@ -41,15 +45,12 @@ units:
         title: Có, không có và tuổi
         status: draft
         items:
-          - zh.word.you
           - zh.word.mei
-          - zh.word.ge
           - zh.word.gou
           - zh.word.mao
           - zh.word.sui
           - zh.word.ji
           - zh.word.duo
-          - zh.word.da
           - zh.word.xiao
           - zh.word.piao-liang
           - zh.grammar.you-meiyou
@@ -71,7 +72,7 @@ units:
           - zh.sentence.wo-you-gou-wo-meiyou-mao
           - zh.sentence.ni-de-gou-da-ma
           - zh.sentence.hen-da
-          - zh.sentence.wo-you-san-ge-pengyou-wo-meiyou-gou
+          - zh.sentence.wo-de-pengyou-you-mao
       - key: zh.hsk1.u02.l03
         title: Đồ vật quanh nhà
         status: draft
@@ -83,11 +84,11 @@ units:
           - zh.word.dian-nao
           - zh.word.dian-shi
           - zh.word.dong-xi
-          - zh.word.zhe
           - zh.word.na
           - zh.word.na-2
           - zh.word.xie
           - zh.sentence.zhe-shi-shenme
+          - zh.sentence.zhe-shi-wo-de-shu
           - zh.sentence.zhe-shi-shu
           - zh.sentence.na-shi-diannao
           - zh.sentence.zhe-shi-wo-de-zhuozi
@@ -110,8 +111,8 @@ grammar:
     pattern: S + 有 + N ・ S + 没有 + N ・ S + 有 + N + 吗
     meaningVi: S có N ・ S không có N ・ S có N không?
     explanationVi: >-
-      有 (yǒu) là "có". Phủ định của 有 là 没有 (méiyǒu), thường nói gọn là 没, không bao giờ dùng 不有.
-      我有狗。我没有猫。Câu hỏi thêm 吗: 你有狗吗？ hoặc hỏi dạng chọn 有没有: 你有没有狗？ Trả lời ngắn: 有。/ 没有。
+      有 (yǒu) là "có". Phủ định của 有 là 没有 (méiyǒu), luôn nói 没有 (hoặc 没 đứng sát trước 有), không bao
+      giờ nói 不有. 我有狗。我没有猫。Câu hỏi thêm 吗: 你有狗吗？ hoặc hỏi dạng chọn 有没有: 你有没有狗？ Trả lời ngắn: 有。/ 没有。
     level: hsk1
     examples:
       - zh.sentence.wo-you-gou
@@ -123,9 +124,9 @@ grammar:
     pattern: N + 的 + N ・ Pron + 的 + N
     meaningVi: N của N ・ N của người (đại từ)
     explanationVi: >-
-      的 (de) nối người sở hữu với vật hoặc người bị sở hữu, thứ tự ngược với tiếng Việt: 我的书 = sách
-      của tôi ("tôi của sách"). Người sở hữu đứng trước 的, vật đứng sau. Với người thân hoặc nơi rất
-      gần gũi có thể bỏ 的: 我妈妈, 我家. Câu 这是我的书 có thể rút gọn còn 这是我的 (đây là của tôi).
+      的 (de) nối người sở hữu với vật hoặc người bị sở hữu, người sở hữu đứng trước 的, vật đứng sau,
+      ngược với tiếng Việt: 我的书 = "của tôi sách" = sách của tôi. Với người thân hoặc nơi rất gần gũi
+      có thể bỏ 的: 我妈妈, 我家. Câu 这是我的书 có thể rút gọn còn 这是我的 (đây là của tôi).
     level: hsk1
     examples:
       - zh.sentence.zhe-shi-wo-de-shu
@@ -139,8 +140,7 @@ grammar:
     explanationVi: >-
       Tiếng Trung cần lượng từ giữa số (hoặc 这, 那, 哪) và danh từ: 一个朋友, 这个人. 个 (gè) là lượng từ thông
       dụng nhất, dùng cho người và nhiều vật. Học viên Việt hay quên lượng từ: không nói 三朋友 mà phải
-      nói 三个朋友. Với 两 (hai, đếm đồ vật) và 二 (số thứ tự): 二 đứng một mình khi đếm số, còn đếm vật ghi
-      两个 — bài này chỉ dùng 二.
+      nói 三个朋友.
     level: hsk1
     examples:
       - zh.sentence.wo-you-san-ge-pengyou
@@ -207,7 +207,7 @@ sentences:
     status: draft
     source: ai
     text: '我有一个儿子和一个女儿。'
-    reading: 'Wǒ yǒu yí gè érzi hé yí gè nǚ''ér.'
+    reading: 'Wǒ yǒu yī gè érzi hé yī gè nǚ''ér.'
     translationVi: 'Tôi có một con trai và một con gái.'
   - key: zh.sentence.wo-de-jia-hen-da
     status: draft
@@ -238,7 +238,7 @@ sentences:
     source: ai
     text: '你有朋友吗？'
     reading: 'Nǐ yǒu péngyou ma?'
-    translationVi: 'Bạn có bạn bè không?'
+    translationVi: 'Bạn có người bạn nào không?'
   - key: zh.sentence.wo-you-san-ge-pengyou
     status: draft
     source: ai
@@ -317,18 +317,24 @@ sentences:
     text: '很大。'
     reading: 'Hěn dà.'
     translationVi: 'Rất to.'
-  - key: zh.sentence.wo-you-san-ge-pengyou-wo-meiyou-gou
+  - key: zh.sentence.wo-de-pengyou-you-mao
     status: draft
     source: ai
-    text: '我有三个朋友，我没有狗。'
-    reading: 'Wǒ yǒu sān gè péngyou, wǒ méiyǒu gǒu.'
-    translationVi: 'Tôi có ba người bạn, tôi không có chó.'
+    text: '我的朋友有猫。'
+    reading: 'Wǒ de péngyou yǒu māo.'
+    translationVi: 'Bạn của tôi có mèo.'
   - key: zh.sentence.zhe-shi-shenme
     status: draft
     source: ai
     text: '这是什么？'
     reading: 'Zhè shì shénme?'
     translationVi: 'Đây là cái gì?'
+  - key: zh.sentence.zhe-shi-wo-de-shu
+    status: draft
+    source: ai
+    text: '这是我的书。'
+    reading: 'Zhè shì wǒ de shū.'
+    translationVi: 'Đây là sách của tôi.'
   - key: zh.sentence.zhe-shi-shu
     status: draft
     source: ai
@@ -413,12 +419,6 @@ sentences:
     text: '是。'
     reading: 'Shì.'
     translationVi: 'Vâng.'
-  - key: zh.sentence.zhe-shi-wo-de-shu
-    status: draft
-    source: ai
-    text: '这是我的书。'
-    reading: 'Zhè shì wǒ de shū.'
-    translationVi: 'Đây là sách của tôi.'
 
 passages:
   - key: zh.passage.hsk1.u02.l01
@@ -442,7 +442,7 @@ passages:
       - { speaker: 'Lan', sentence: zh.sentence.wo-you-gou-wo-meiyou-mao }
       - { speaker: 'Wang', sentence: zh.sentence.ni-de-gou-da-ma }
       - { speaker: 'Lan', sentence: zh.sentence.hen-da }
-      - { speaker: 'Wang', sentence: zh.sentence.wo-you-san-ge-pengyou-wo-meiyou-gou }
+      - { speaker: 'Wang', sentence: zh.sentence.wo-de-pengyou-you-mao }
   - key: zh.passage.hsk1.u02.l03
     lesson: zh.hsk1.u02.l03
     kind: dialogue

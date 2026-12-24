@@ -4,11 +4,11 @@ units:
     course: zh.course.hsk1
     position: 1
     title: Phát âm và số đếm
-    description: Làm quen với Pinyin, bốn thanh điệu và các số từ 0 đến 10.
+    description: Đọc Pinyin có dấu thanh của các số từ 0 đến 10 và làm quen với bốn thanh điệu.
     canDo:
       - 'Đọc đúng Pinyin có dấu thanh của các số 0–10.'
       - 'Đếm từ 0 đến 10 bằng tiếng Trung.'
-      - 'Phân biệt bốn thanh điệu: ā á ǎ à.'
+      - 'Nhận ra bốn thanh điệu qua các số: yī, èr, sān, sì.'
     status: draft
     lessons:
       - key: zh.hsk1.u00.l01

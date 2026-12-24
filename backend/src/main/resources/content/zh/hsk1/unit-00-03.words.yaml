@@ -341,6 +341,16 @@ words:
     meaningsEn: ['please']
     partOfSpeech: ['verb']
     level: hsk1
+  - key: 'zh.word.zuo'
+    status: draft
+    source: hsk
+    sourceRef: 'hsk:坐'
+    written: '坐'
+    reading: 'zuò'
+    meaningsVi: ['ngồi']
+    meaningsEn: ['to sit']
+    partOfSpeech: ['verb']
+    level: hsk1
   - key: 'zh.word.wei'
     status: draft
     source: hsk
@@ -397,7 +407,7 @@ words:
     sourceRef: 'hsk:小姐'
     written: '小姐'
     reading: 'xiǎo jie'
-    meaningsVi: ['cô', 'tiểu thư']
+    meaningsVi: ['cô (cách gọi nữ trẻ)']
     meaningsEn: ['Miss']
     partOfSpeech: ['noun']
     level: hsk1
@@ -787,7 +797,7 @@ words:
     sourceRef: 'hsk:点'
     written: '点'
     reading: 'diǎn'
-    meaningsVi: ['giờ', 'giờ (chỉ thời gian)']
+    meaningsVi: ['giờ (chỉ thời gian)']
     meaningsEn: ['o''clock']
     partOfSpeech: ['measure word']
     level: hsk1

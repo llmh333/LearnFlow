@@ -85,17 +85,17 @@ units:
           - zh.word.da-dian-hua
           - zh.grammar.hui-xiang
           - zh.sentence.wo-xiang-xuexi-hanyu
-          - zh.sentence.wo-hui-du-hanyu
+          - zh.sentence.wo-hui-du
           - zh.sentence.wo-bu-hui-xie
           - zh.sentence.ta-zai-shuohua
           - zh.sentence.wo-xiang-kan-shu
           - zh.sentence.wo-kanjian-ta
-          - zh.sentence.wo-xiang-ting
+          - zh.sentence.wo-xiang-ting-hanyu
           - zh.sentence.wo-xiang-shuijiao
           - zh.sentence.wo-shi-dian-shuijiao
           - zh.sentence.qing-kai-dianshi
           - zh.sentence.wo-xiang-da-dianhua
-          - zh.sentence.ni-hui-xie-hanyu-ma
+          - zh.sentence.ni-hui-xie-ma
           - zh.sentence.wo-shi-xuesheng-wo-xiang-xuexi-hanyu
           - zh.sentence.wo-hui-du-wo-bu-hui-xie
 
@@ -123,7 +123,8 @@ grammar:
     explanationVi: >-
       在 (zài) nói ai ở đâu: 我在家。Phủ định đặt 不 trước 在: 他不在家。Khi 在 + nơi chốn đứng trước động từ thì
       chỉ nơi xảy ra hành động: 我在学校学习 = tôi học ở trường. Nơi chốn (在 + nơi) đứng trước động từ,
-      giống từ chỉ thời gian. Với 住 (sống) có thể đặt sau: 我住在北京.
+      giống từ chỉ thời gian. Với 住 (sống) có thể đặt sau: 我住在北京. Ngoài ra 在 + động từ còn diễn tả
+      hành động đang diễn ra: 他在说话 = anh ấy đang nói chuyện.
     level: hsk1
     examples:
       - zh.sentence.wo-zai-jia
@@ -136,12 +137,12 @@ grammar:
     meaningVi: S biết V ・ S muốn V ・ S không biết／không muốn V
     explanationVi: >-
       想 (xiǎng) + động từ = muốn làm gì: 我想睡觉。会 (huì) + động từ = biết làm gì nhờ đã học, hoặc sẽ làm
-      gì: 我会读。Phủ định đặt 不 trước 想 hoặc 会: 我不想去, 我不会写. Động từ đứng ngay sau 想 và 会, không cần "to"
-      hay từ nối như tiếng Anh.
+      gì: 我会读。Phủ định đặt 不 trước 想 hoặc 会: 我不想去, 我不会写. Động từ đứng ngay sau 想 và 会, không cần thêm
+      từ nối nào như "để" hay "thì" trong tiếng Việt.
     level: hsk1
     examples:
       - zh.sentence.wo-xiang-shuijiao
-      - zh.sentence.wo-hui-du-hanyu
+      - zh.sentence.wo-hui-du
       - zh.sentence.wo-bu-hui-xie
 
 sentences:
@@ -203,7 +204,7 @@ sentences:
     status: draft
     source: ai
     text: '一年有十二个月。'
-    reading: 'Yì nián yǒu shí''èr gè yuè.'
+    reading: 'Yī nián yǒu shí''èr gè yuè.'
     translationVi: 'Một năm có mười hai tháng.'
   - key: zh.sentence.ni-shenme-shihou-gongzuo
     status: draft
@@ -233,7 +234,7 @@ sentences:
     status: draft
     source: ai
     text: '他不在学校。'
-    reading: 'Tā bú zài xuéxiào.'
+    reading: 'Tā bù zài xuéxiào.'
     translationVi: 'Anh ấy không ở trường.'
   - key: zh.sentence.ta-zai-xuexiao
     status: draft
@@ -275,13 +276,13 @@ sentences:
     status: draft
     source: ai
     text: '我住在北京。'
-    reading: 'Wǒ zhù zài běijīng.'
+    reading: 'Wǒ zhù zài Běijīng.'
     translationVi: 'Tôi sống ở Bắc Kinh.'
   - key: zh.sentence.wo-jia-zai-beijing
     status: draft
     source: ai
     text: '我家在北京。'
-    reading: 'Wǒ jiā zài běijīng.'
+    reading: 'Wǒ jiā zài Běijīng.'
     translationVi: 'Nhà tôi ở Bắc Kinh.'
   - key: zh.sentence.wo-xiang-xuexi-hanyu
     status: draft
@@ -289,17 +290,17 @@ sentences:
     text: '我想学习汉语。'
     reading: 'Wǒ xiǎng xuéxí hànyǔ.'
     translationVi: 'Tôi muốn học tiếng Trung.'
-  - key: zh.sentence.wo-hui-du-hanyu
+  - key: zh.sentence.wo-hui-du
     status: draft
     source: ai
-    text: '我会读汉语。'
-    reading: 'Wǒ huì dú hànyǔ.'
-    translationVi: 'Tôi biết đọc tiếng Trung.'
+    text: '我会读。'
+    reading: 'Wǒ huì dú.'
+    translationVi: 'Tôi biết đọc.'
   - key: zh.sentence.wo-bu-hui-xie
     status: draft
     source: ai
     text: '我不会写。'
-    reading: 'Wǒ bú huì xiě.'
+    reading: 'Wǒ bù huì xiě.'
     translationVi: 'Tôi không biết viết.'
   - key: zh.sentence.ta-zai-shuohua
     status: draft
@@ -319,12 +320,12 @@ sentences:
     text: '我看见她。'
     reading: 'Wǒ kànjiàn tā.'
     translationVi: 'Tôi nhìn thấy cô ấy.'
-  - key: zh.sentence.wo-xiang-ting
+  - key: zh.sentence.wo-xiang-ting-hanyu
     status: draft
     source: ai
-    text: '我想听。'
-    reading: 'Wǒ xiǎng tīng.'
-    translationVi: 'Tôi muốn nghe.'
+    text: '我想听汉语。'
+    reading: 'Wǒ xiǎng tīng hànyǔ.'
+    translationVi: 'Tôi muốn nghe tiếng Trung.'
   - key: zh.sentence.wo-xiang-shuijiao
     status: draft
     source: ai
@@ -349,12 +350,12 @@ sentences:
     text: '我想打电话。'
     reading: 'Wǒ xiǎng dǎ diànhuà.'
     translationVi: 'Tôi muốn gọi điện thoại.'
-  - key: zh.sentence.ni-hui-xie-hanyu-ma
+  - key: zh.sentence.ni-hui-xie-ma
     status: draft
     source: ai
-    text: '你会写汉语吗？'
-    reading: 'Nǐ huì xiě hànyǔ ma?'
-    translationVi: 'Bạn biết viết tiếng Trung không?'
+    text: '你会写吗？'
+    reading: 'Nǐ huì xiě ma?'
+    translationVi: 'Bạn biết viết không?'
   - key: zh.sentence.wo-shi-xuesheng-wo-xiang-xuexi-hanyu
     status: draft
     source: ai
@@ -365,7 +366,7 @@ sentences:
     status: draft
     source: ai
     text: '我会读，我不会写。'
-    reading: 'Wǒ huì dú, wǒ bú huì xiě.'
+    reading: 'Wǒ huì dú, wǒ bù huì xiě.'
     translationVi: 'Tôi biết đọc, tôi không biết viết.'
 
 passages:
@@ -396,10 +397,11 @@ passages:
   - key: zh.passage.hsk1.u03.l03
     lesson: zh.hsk1.u03.l03
     kind: reading
-    title: Một ngày của Lan
+    title: Lan học tiếng Trung
     status: draft
     source: ai
     lines:
       - { sentence: zh.sentence.wo-shi-xuesheng-wo-xiang-xuexi-hanyu }
       - { sentence: zh.sentence.wo-hui-du-wo-bu-hui-xie }
+      - { sentence: zh.sentence.wo-xiang-ting-hanyu }
       - { sentence: zh.sentence.wo-shi-dian-shuijiao }

@@ -19,12 +19,15 @@ units:
           - zh.word.ni
           - zh.word.hen
           - zh.word.hao
+          - zh.word.wo
+          - zh.word.ma
           - zh.word.zai-jian
           - zh.word.xie-xie
           - zh.word.bu-ke-qi
           - zh.word.dui-bu-qi
           - zh.word.mei-guan-xi
           - zh.word.qing
+          - zh.word.zuo
           - zh.word.wei
           - zh.sentence.ni-hao
           - zh.sentence.ni-hao-ma
@@ -41,12 +44,10 @@ units:
         title: Tôi là…
         status: draft
         items:
-          - zh.word.wo
           - zh.word.ta
           - zh.word.ta-2
           - zh.word.shi-2
           - zh.word.bu
-          - zh.word.ma
           - zh.word.ne
           - zh.word.de
           - zh.word.lao-shi
@@ -105,9 +106,9 @@ grammar:
     meaningVi: S là N ・ S không phải là N
     explanationVi: >-
       是 (shì) nối chủ ngữ với một danh từ, giống "là" trong tiếng Việt: 我是学生。Phủ định đặt 不 ngay trước
-      是: 他不是老师。Lưu ý: 是 không đứng trước tính từ (không nói 我是高兴), tính từ dùng 很 hoặc đứng một mình.
-      不 đọc thanh 4 (bù) nhưng đổi thành thanh 2 (bú) trước một âm tiết thanh 4, như 不是 (bú shì); sách
-      vẫn ghi bù.
+      是: 他不是老师。Lưu ý: 是 không đứng trước tính từ (không nói 我是高兴), nói 我很高兴 (dùng 很 + tính từ). 不 đọc
+      thanh 4 (bù) nhưng đổi thành thanh 2 (bú) trước một âm tiết thanh 4, như 不是 (bù shì); sách vẫn
+      ghi bù.
     level: hsk1
     examples:
       - zh.sentence.wo-shi-xuesheng
@@ -176,7 +177,7 @@ sentences:
     status: draft
     source: ai
     text: '不客气。'
-    reading: 'Bú kèqi.'
+    reading: 'Bù kèqi.'
     translationVi: 'Đừng khách sáo.'
   - key: zh.sentence.duibuqi
     status: draft
@@ -218,7 +219,7 @@ sentences:
     status: draft
     source: ai
     text: '他不是老师。'
-    reading: 'Tā bú shì lǎoshī.'
+    reading: 'Tā bù shì lǎoshī.'
     translationVi: 'Anh ấy không phải là giáo viên.'
   - key: zh.sentence.ta-shi-laoshi
     status: draft
@@ -236,13 +237,13 @@ sentences:
     status: draft
     source: ai
     text: '你是中国人吗？'
-    reading: 'Nǐ shì zhōngguó rén ma?'
+    reading: 'Nǐ shì Zhōngguó rén ma?'
     translationVi: 'Bạn là người Trung Quốc phải không?'
   - key: zh.sentence.wo-bu-shi-zhongguo-ren
     status: draft
     source: ai
     text: '我不是中国人。'
-    reading: 'Wǒ bú shì zhōngguó rén.'
+    reading: 'Wǒ bù shì Zhōngguó rén.'
     translationVi: 'Tôi không phải là người Trung Quốc.'
   - key: zh.sentence.wo-shi-xuesheng-ni-ne
     status: draft
@@ -260,7 +261,7 @@ sentences:
     status: draft
     source: ai
     text: '王先生是北京人。'
-    reading: 'Wáng xiānsheng shì běijīng rén.'
+    reading: 'Wáng xiānsheng shì Běijīng rén.'
     translationVi: 'Ông Vương là người Bắc Kinh.'
   - key: zh.sentence.li-xiaojie-shi-laoshi
     status: draft
@@ -284,7 +285,7 @@ sentences:
     status: draft
     source: ai
     text: '是，我是北京人。'
-    reading: 'Shì, wǒ shì běijīng rén.'
+    reading: 'Shì, wǒ shì Běijīng rén.'
     translationVi: 'Vâng, tôi là người Bắc Kinh.'
   - key: zh.sentence.ni-jiao-shenme-mingzi
     status: draft
