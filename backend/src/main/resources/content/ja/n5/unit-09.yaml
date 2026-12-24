@@ -30,7 +30,7 @@ units:
           - ja.sentence.kinou-nani-wo-tabemashita-ka
           - ja.sentence.senshuu-hon-wo-kaimashita
           - ja.sentence.ototoi-tegami-wo-kakimashita
-          - ja.sentence.kyonen-nihon-e-ikimashita
+          - ja.sentence.kyonen-gakkou-e-ikimashita
           - ja.sentence.nanji-ni-kaerimashita-ka
           - ja.sentence.rokuji-ni-kaerimashita
       - key: ja.n5.u09.l02
@@ -46,7 +46,7 @@ units:
           - ja.sentence.tomodachi-to-eiga-wo-mimashita
           - ja.sentence.tomodachi-to-hanashimashita
           - ja.sentence.senshuu-tomodachi-to-asobimashita
-          - ja.sentence.mainichi-hatarakimasu
+          - ja.sentence.kinou-hatarakimashita
           - ja.sentence.dare-to-ikimashita-ka
           - ja.sentence.kinou-dare-to-hanashimashita-ka
           - ja.sentence.senshuu-tomodachi-to-asobimashita-ka
@@ -56,9 +56,9 @@ grammar:
     status: draft
     source: ai
     pattern: V ました ・ V ませんでした
-    meaningVi: đã V ・ đã không V
+    meaningVi: đã V ・ không／chưa V (trong quá khứ)
     explanationVi: >-
-      Quá khứ lịch sự: đổi ます thành ました (食べます → 食べました), và ません thành ませんでした (食べません → 食べませんでした). Hỏi thêm か: 何を食べましたか。 Liên hệ N でした (unit 4): です → でした, ます → ました. Tiếng Nhật không có thì hoàn thành riêng như tiếng Việt "đã", thì nằm trên động từ.
+      Quá khứ lịch sự: đổi ます thành ました (食べます → 食べました), và ません thành ませんでした (食べません → 食べませんでした). Hỏi thêm か: 何を食べましたか。 Liên hệ bài でした ở unit 4: です → でした, ます → ました. Tiếng Việt thêm "đã", tiếng Nhật đổi đuôi động từ.
     level: n5
     examples:
       - ja.sentence.kinou-eiga-wo-mimashita
@@ -82,7 +82,7 @@ grammar:
     pattern: N と V
     meaningVi: V cùng N
     explanationVi: >-
-      と sau danh từ chỉ người cùng làm: 友達と話しました (nói chuyện với bạn), 友達と映画を見ました (xem phim cùng bạn). Hỏi cùng ai: 誰と行きましたか。 と còn nối hai danh từ ở tiếng Nhật, nhưng ở đây chỉ dùng nghĩa "cùng".
+      と sau danh từ chỉ người cùng làm: 友達と話しました (nói chuyện với bạn), 友達と映画を見ました (xem phim cùng bạn). Hỏi cùng ai: 誰と行きましたか。 Chú ý trật tự: と + N đứng trước động từ (友達と行きました), khác tiếng Việt đặt "với bạn" sau động từ. と nối hai danh từ (A と B) sẽ học sau.
     level: n5
     examples:
       - ja.sentence.tomodachi-to-gakkou-e-ikimashita
@@ -152,13 +152,13 @@ sentences:
     reading: おととい、てがみをかきました。
     furigana: 一昨日[おととい]、手紙[てがみ]を書[か]きました。
     translationVi: Hôm kia tôi đã viết thư.
-  - key: ja.sentence.kyonen-nihon-e-ikimashita
+  - key: ja.sentence.kyonen-gakkou-e-ikimashita
     status: draft
     source: learnflow
-    text: 去年、日本へ行きました。
-    reading: きょねん、にほんへいきました。
-    furigana: 去年[きょねん]、日本[にほん]へ行[い]きました。
-    translationVi: Năm ngoái tôi đã đi Nhật.
+    text: 去年、学校へ行きました。
+    reading: きょねん、がっこうへいきました。
+    furigana: 去年[きょねん]、学校[がっこう]へ行[い]きました。
+    translationVi: Năm ngoái tôi đã đến trường.
   - key: ja.sentence.nanji-ni-kaerimashita-ka
     status: draft
     source: learnflow
@@ -201,13 +201,13 @@ sentences:
     reading: せんしゅう、ともだちとあそびました。
     furigana: 先週[せんしゅう]、友達[ともだち]と遊[あそ]びました。
     translationVi: Tuần trước tôi đã đi chơi với bạn.
-  - key: ja.sentence.mainichi-hatarakimasu
+  - key: ja.sentence.kinou-hatarakimashita
     status: draft
     source: learnflow
-    text: 毎日、働きます。
-    reading: まいにち、はたらきます。
-    furigana: 毎日[まいにち]、働[はたら]きます。
-    translationVi: Hằng ngày tôi đi làm.
+    text: 昨日、働きました。
+    reading: きのう、はたらきました。
+    furigana: 昨日[きのう]、働[はたら]きました。
+    translationVi: Hôm qua tôi đã đi làm.
   - key: ja.sentence.dare-to-ikimashita-ka
     status: draft
     source: learnflow
@@ -228,7 +228,7 @@ sentences:
     text: 先週、友達と遊びましたか。
     reading: せんしゅう、ともだちとあそびましたか。
     furigana: 先週[せんしゅう]、友達[ともだち]と遊[あそ]びましたか。
-    translationVi: Tuần trước bạn có đi chơi với bạn không?
+    translationVi: Tuần trước bạn có đi chơi với bạn bè không?
   - key: ja.sentence.senshuu-tomodachi-to-eiga-wo-mimashita
     status: draft
     source: learnflow
@@ -277,7 +277,7 @@ words:
     meaningsEn: ["last night"]
     partOfSpeech: [noun]
     level: n5
-    note: "昨夜 là cách viết chữ Hán đặc biệt: đọc ゆうべ (tối qua, đêm qua)."
+    note: "昨夜 đọc ゆうべ (hoặc さくや); trong bài này đọc ゆうべ."
   - key: "ja.word.ototoi"
     status: draft
     source: ai
@@ -297,7 +297,7 @@ words:
     meaningsEn: ["to go back, to go home, to return"]
     partOfSpeech: [verb]
     level: n5
-    note: "Đuôi る nhưng thuộc nhóm 1 (ngoại lệ): 帰ります (かえります), 帰りました."
+    note: "Đuôi る nhưng thuộc nhóm 1 (ngoại lệ): 帰ります (かえります), 帰りました. Khác 起きる và 寝る thuộc nhóm 2."
   - key: "ja.word.tomodachi"
     status: draft
     source: ai
@@ -307,7 +307,7 @@ words:
     meaningsEn: ["friend"]
     partOfSpeech: [noun]
     level: n5
-    note: "Cũng dùng nói về bạn bè nói chung: 友達と."
+    note: "友達 dùng cho cả một người bạn lẫn bạn bè nói chung."
   - key: "ja.word.hanasu"
     status: draft
     source: ai
@@ -353,7 +353,7 @@ passages:
   - key: ja.passage.n5.u09.l02
     lesson: ja.n5.u09.l02
     kind: dialogue
-    title: Cuối tuần của bạn
+    title: Đi chơi với bạn
     status: draft
     source: ai
     lines:
