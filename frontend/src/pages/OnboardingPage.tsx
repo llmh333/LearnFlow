@@ -68,6 +68,15 @@ const SPACED_START_OPTIONS: typeof START_OPTIONS = [
   },
 ]
 
+/** Chinese has no kana: it starts at HSK 1 unit 0 (Pinyin and tones). */
+const ZH_START_OPTIONS: typeof START_OPTIONS = [
+  {
+    ...SPACED_START_OPTIONS[0],
+    code: 'HSK 1',
+    description: 'Học từ unit 0 của khoá HSK 1: Pinyin, thanh điệu, rồi chào hỏi và gia đình.',
+  },
+]
+
 export function OnboardingPage() {
   const navigate = useNavigate()
   const { data: profile } = useProfile()
@@ -97,7 +106,12 @@ export function OnboardingPage() {
 
   const activeCourse = COURSES_BY_CODE[language] ?? COURSES[0]
 
-  const startOptions = languageTraits(language).usesKana ? START_OPTIONS : SPACED_START_OPTIONS
+  const startOptions =
+    language === 'zh'
+      ? ZH_START_OPTIONS
+      : languageTraits(language).usesKana
+        ? START_OPTIONS
+        : SPACED_START_OPTIONS
   const startOption = startOptions.find((option) => option.value === start) ?? startOptions[0]
 
   function handleSelectLanguage(code: string) {
