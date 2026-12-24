@@ -56,28 +56,28 @@
 
 ### A. Nền tảng backend — `phase/r9-chinese/platform`
 - [x] Xác minh giấy phép nguồn (D82); ghi bảng nguồn tiếng Trung ở §3 plan chính
-- [ ] V58–V60 + test DB: cấp HSK khớp `ChineseRules` (`languageRuleLevels_matchTheSeededLevels`)
-- [ ] `ChineseRules` + `ContentBundle` (Pinyin, cấm kana/furigana) + unit test
-- [ ] `QuestionPicker` hồ sơ `PINYIN`, `MEANING_TO_WRITTEN` + unit test
-- [ ] `GrammarCloze` cho tiếng Trung (lớp từ D86) + `GrammarClozeContentTest` chạy cả nội dung `zh`
+- [x] V58–V60 + test DB: cấp HSK khớp `ChineseRules` (`languageRuleLevels_matchTheSeededLevels`) — V58–V59 (không cần V60: không thêm kiểu hỏi mới, #119)
+- [x] `ChineseRules` + `ContentBundle` (Pinyin, cấm kana/furigana) + unit test (#119; ContentBundle không cần đổi)
+- [ ] `QuestionPicker` hồ sơ `PINYIN`, `MEANING_TO_WRITTEN` + unit test — đổi thiết kế: dùng lại `WORD_TO_READING` và `MEANING_TO_KANA` (gõ Pinyin ở frontend), chưa có `MEANING_TO_WRITTEN`
+- [x] `GrammarCloze` cho tiếng Trung (lớp từ D86) + `GrammarClozeContentTest` chạy cả nội dung `zh`
 - [ ] `WordMatcher` tra từ dài nhất cho `zh` + unit test
 - [ ] Integration test: người học ba ngôn ngữ chỉ thấy thẻ/lỗi/bài của ngôn ngữ đang học; streak chung
 
 ### B. Nội dung HSK 1 — `phase/r9-chinese/content-*`
 - [ ] `scripts/content/zh/` + test script
-- [ ] Unit 0–3 (từ, ngữ pháp, câu, hội thoại/bài đọc, `canDo`) + `content-reviewer`
+- [x] Unit 0–3 (từ, ngữ pháp, câu, hội thoại/bài đọc, `canDo`) + `content-reviewer` — đã merge ở trạng thái draft (#120), chưa có người duyệt
 - [ ] Unit 4–5
 - [ ] `content.md`, `content-reviewer.md` có mục tiếng Trung
 
 ### C. Frontend — `phase/r9-chinese/frontend`
 - [ ] `useStudyLanguage` cho `zh`; `lang`, font, TTS/nhận giọng `zh-CN` + test
-- [ ] Gõ và chấm Pinyin (dấu/số thanh), kiểu hỏi `WORD_TO_READING`, `MEANING_TO_WRITTEN` + test
+- [ ] Gõ và chấm Pinyin (dấu/số thanh), kiểu hỏi `WORD_TO_READING`, `MEANING_TO_WRITTEN` + test — phần gõ Pinyin đã làm (#121)
 - [ ] Dòng Pinyin bật/tắt ở bài đọc/hội thoại; tra từ dài nhất + test
 - [ ] Onboarding nhánh tiếng Trung + bài xếp lớp + test
 - [ ] Mock mode unit 0–1
 
 ### D. AI — `phase/r9-chinese/ai`
-- [ ] Prompt tiếng Trung (Pinyin, nghĩa Việt, lỗi người Việt hay mắc), cấp `HSK 1`, `UNIT` cho unit tiếng Trung + test
+- [x] Prompt tiếng Trung (Pinyin, nghĩa Việt, lỗi người Việt hay mắc), cấp `HSK 1`, `UNIT` cho unit tiếng Trung + test (prompt, cấp HSK 1: #119; `UNIT` cho unit tiếng Trung chưa kiểm)
 
 ### E. Mở cho người dùng
 - [ ] Unit 0–3 `reviewed` (do người duyệt xác nhận); migration bật `zh` (`enabled = true`) trong PR riêng, chỉ merge khi A–D xong
