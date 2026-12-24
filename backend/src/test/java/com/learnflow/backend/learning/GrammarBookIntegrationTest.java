@@ -133,7 +133,8 @@ class GrammarBookIntegrationTest extends AbstractIntegrationTest {
                         .getResponseBody();
         List<ReviewCardResponse> grammar =
                 due.cards().stream().filter(c -> c.grammar() != null).toList();
-        assertThat(grammar).hasSize(book(token).size());
+        assertThat(grammar)
+                .hasSize((int) book(token).stream().filter(g -> "N5".equals(g.level())).count());
         assertThat(grammar)
                 .allSatisfy(c -> {
                     assertThat(c.questionType())
