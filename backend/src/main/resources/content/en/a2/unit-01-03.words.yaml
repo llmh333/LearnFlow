@@ -170,3 +170,174 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
     note: "relax at the beach."
+  - key: "en.word.experience"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:experience"
+    written: "experience"
+    reading: "ɪkˈspɪɹiəns"
+    meaningsVi: ["kinh nghiệm", "trải nghiệm"]
+    meaningsEn: ["experience"]
+    partOfSpeech: ["noun"]
+    level: "a2"
+    note: "Không đếm được khi là \"kinh nghiệm\" (a lot of experience); đếm được khi là \"một trải nghiệm\" (a good experience)."
+  - key: "en.word.ever"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:ever"
+    written: "ever"
+    reading: "ˈɛvɚ"
+    meaningsVi: ["từng", "bao giờ"]
+    meaningsEn: ["ever"]
+    partOfSpeech: ["adverb"]
+    level: "a2"
+    note: "Dùng trong câu hỏi: Have you ever…? Trả lời bằng never hoặc kể việc đã làm."
+  - key: "en.word.already"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:already"
+    written: "already"
+    reading: "ɔlˈɹɛdi"
+    meaningsVi: ["đã … rồi"]
+    meaningsEn: ["already"]
+    partOfSpeech: ["adverb"]
+    level: "a1"
+    note: "Đứng giữa have và quá khứ phân từ: I have already eaten."
+  - key: "en.word.yet"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:yet"
+    written: "yet"
+    reading: "jɛt"
+    meaningsVi: ["chưa", "vẫn chưa"]
+    meaningsEn: ["yet"]
+    partOfSpeech: ["adverb"]
+    level: "a1"
+    note: "Dùng cuối câu phủ định và câu hỏi: Have you eaten yet? — Not yet."
+  - key: "en.word.climb"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:climb"
+    written: "climb"
+    reading: "ˈklaɪm"
+    meaningsVi: ["leo", "trèo"]
+    meaningsEn: ["to climb"]
+    partOfSpeech: ["verb"]
+    level: "a2"
+    note: "Chữ b không đọc: klaɪm."
+  - key: "en.word.paint"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:paint"
+    written: "paint"
+    reading: "peɪnt"
+    meaningsVi: ["vẽ tranh", "sơn"]
+    meaningsEn: ["to paint"]
+    partOfSpeech: ["verb"]
+    level: "a1"
+    note: "paint a picture = vẽ một bức tranh."
+  - key: "en.word.concert"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:concert"
+    written: "concert"
+    reading: "ˈkɑnsɚt"
+    meaningsVi: ["buổi hòa nhạc"]
+    meaningsEn: ["concert"]
+    partOfSpeech: ["noun"]
+    level: "a1"
+  - key: "en.word.festival"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:festival"
+    written: "festival"
+    reading: "ˈfɛstəvəl"
+    meaningsVi: ["lễ hội"]
+    meaningsEn: ["festival"]
+    partOfSpeech: ["noun"]
+    level: "a1"
+  - key: "en.word.mountain"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:mountain"
+    written: "mountain"
+    reading: "ˈmaʊntən"
+    meaningsVi: ["ngọn núi", "núi"]
+    meaningsEn: ["mountain"]
+    partOfSpeech: ["noun"]
+    level: "a1"
+    note: "Chữ t gần như không rõ: ˈmaʊntən."
+  - key: "en.word.lake"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:lake"
+    written: "lake"
+    reading: "leɪk"
+    meaningsVi: ["cái hồ", "hồ"]
+    meaningsEn: ["lake"]
+    partOfSpeech: ["noun"]
+    level: "a2"
+  - key: "en.word.river"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:river"
+    written: "river"
+    reading: "ˈɹɪvɚ"
+    meaningsVi: ["con sông", "sông"]
+    meaningsEn: ["river"]
+    partOfSpeech: ["noun"]
+    level: "a1"
+  - key: "en.word.forest"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:forest"
+    written: "forest"
+    reading: "ˈfɔɹɪst"
+    meaningsVi: ["khu rừng", "rừng"]
+    meaningsEn: ["forest"]
+    partOfSpeech: ["noun"]
+    level: "a2"
+  - key: "en.word.camp"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:camp"
+    written: "camp"
+    reading: "kæmp"
+    meaningsVi: ["cắm trại"]
+    meaningsEn: ["to camp"]
+    partOfSpeech: ["verb"]
+    level: "a2"
+    note: "go camping = đi cắm trại."
+  - key: "en.word.perform"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:perform"
+    written: "perform"
+    reading: "pɚˈfɔɹm"
+    meaningsVi: ["biểu diễn", "trình diễn"]
+    meaningsEn: ["to perform"]
+    partOfSpeech: ["verb"]
+    level: "a2"
+  - key: "en.word.lose"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:lose"
+    written: "lose"
+    reading: "luz"
+    meaningsVi: ["làm mất", "thua"]
+    meaningsEn: ["to lose"]
+    partOfSpeech: ["verb"]
+    forms: ["lost"]
+    level: "a2"
+    note: "Bất quy tắc: lose → lost → lost."
+  - key: "en.word.try"
+    status: "draft"
+    source: "wiktionary"
+    sourceRef: "wiktionary:try"
+    written: "try"
+    reading: "tɹaɪ"
+    meaningsVi: ["thử", "cố gắng"]
+    meaningsEn: ["to try"]
+    partOfSpeech: ["verb"]
+    level: "a2"
+    note: "Quá khứ phân từ: tried."
