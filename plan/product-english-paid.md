@@ -43,9 +43,9 @@ nội dung đã được người bản ngữ/giáo viên duyệt** và **AI đ�
 
 ## Tiến độ A2 (cập nhật 2026-12-24)
 
-- [x] `en.course.a2` (draft) và unit 1–3 nháp đã merge vào `dev` (#141–#143): kế hoạch/du lịch, kinh nghiệm
-  (hiện tại hoàn thành), so sánh; 48 từ, 9 điểm ngữ pháp, 12 hội thoại/bài đọc. Đều qua `content-reviewer`,
-  vẫn `draft` (prod ẩn), chưa có người bản ngữ duyệt.
-- [ ] Unit 4–10 (gợi ý: tương lai will, can/must/should, thì quá khứ tiếp diễn, trạng từ, sức khoẻ, công việc, mua sắm/dịch vụ).
-- [ ] Mức CEFR-J của từ A2 chỉ ước theo `data/cefrj.csv`; cần đối chiếu bản gốc khi có người duyệt.
-- [ ] D93 (1): người bản ngữ/giáo viên duyệt A1 + A2 — **cần chủ sản phẩm**.
+- [x] `en.course.a2` + 10 unit (khoảng 150 từ, 30 điểm ngữ pháp, ~330 câu, 30 hội thoại/bài đọc) đã merge vào `dev`
+  (#141–#146), mỗi cụm qua `content-reviewer`, rồi một lượt duyệt cuối toàn khoá.
+- [x] Chủ sản phẩm uỷ quyền Claude duyệt A1 và A2 (2026-12-24): A2 chuyển `reviewed` với căn cứ là các lượt
+  `content-reviewer` + sửa lỗi. **Đây không phải người bản ngữ duyệt**; D93 (1) vẫn mở.
+- [ ] Người bản ngữ/giáo viên tiếng Anh duyệt A1 + A2 trước khi bán gói Pro (D93) — cần chủ sản phẩm.
+- [ ] Đối chiếu mức CEFR-J (`data/cefrj.csv` là bản tải về, một số từ A2 gán `a1`), chọn một kiểu ký âm `ɔɹ`/`oɹ`.

@@ -1,5 +1,5 @@
-# A2 Unit 10 — Nối ý (R8). Words: unit-06-10.words.yaml. AI-drafted; a person must review
-# before flipping status to reviewed.
+# A2 Unit 10 — Nối ý (R8). Words: unit-06-10.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
 units:
   - key: en.a2.u10
     course: en.course.a2
@@ -11,11 +11,11 @@ units:
       - 'Nêu được lý do và kết quả: "I stayed at home because I was ill. I was ill, so I stayed at home."'
       - 'Nói được ý đối lập: "Although it was cold, we went out."'
       - 'Nói rõ được người hay vật nào: "This is the girl who lives here. This is the bag which I bought."'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a2.u10.l01
         title: Nếu… thì…
-        status: draft
+        status: reviewed
         items:
           - en.word.if
           - en.word.problem
@@ -34,7 +34,7 @@ units:
           - en.sentence.i-have-an-idea
       - key: en.a2.u10.l02
         title: Vì… nên…
-        status: draft
+        status: reviewed
         items:
           - en.word.because
           - en.word.reason
@@ -52,7 +52,7 @@ units:
           - en.sentence.however-we-went-to-the-park
       - key: en.a2.u10.l03
         title: Người nào, cái nào
-        status: draft
+        status: reviewed
         items:
           - en.word.who
           - en.word.which
@@ -60,7 +60,7 @@ units:
           - en.grammar.who-which
           - en.sentence.this-is-the-girl-who-lives-here
           - en.sentence.this-is-the-bag-which-i-bought
-          - en.sentence.he-is-the-man-who-works-here
+          - en.sentence.he-is-the-teacher-who-works-here
           - en.sentence.the-book-which-i-read-was-good
           - en.sentence.for-example-i-like-fish
           - en.sentence.who-is-the-teacher
@@ -70,7 +70,7 @@ units:
 
 grammar:
   - key: en.grammar.first-conditional
-    status: draft
+    status: reviewed
     source: ai
     pattern: If + S + V (hiện tại), S + will + V
     meaningVi: Nếu S V thì S sẽ V
@@ -85,7 +85,7 @@ grammar:
       - en.sentence.if-you-study-you-will-succeed
       - en.sentence.i-will-call-you-if-i-have-a-problem
   - key: en.grammar.because-so-although
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + V + because + S + V ・ S + V, so + S + V ・ Although + S + V, S + V
     meaningVi: vì … ・ nên … ・ mặc dù …
@@ -100,7 +100,7 @@ grammar:
       - en.sentence.i-was-ill-so-i-stayed-at-home
       - en.sentence.although-it-was-cold-we-went-out
   - key: en.grammar.who-which
-    status: draft
+    status: reviewed
     source: ai
     pattern: N (người) + who + V ・ N (vật) + which + V
     meaningVi: người mà … ・ vật mà …
@@ -113,141 +113,141 @@ grammar:
     examples:
       - en.sentence.this-is-the-girl-who-lives-here
       - en.sentence.this-is-the-bag-which-i-bought
-      - en.sentence.he-is-the-man-who-works-here
+      - en.sentence.he-is-the-teacher-who-works-here
 
 sentences:
   - key: en.sentence.if-it-rains-we-will-stay-at-home
-    status: draft
+    status: reviewed
     source: ai
     text: If it rains, we will stay at home.
     translationVi: Nếu trời mưa, chúng tôi sẽ ở nhà.
   - key: en.sentence.if-you-study-you-will-succeed
-    status: draft
+    status: reviewed
     source: ai
     text: If you study, you will succeed.
     translationVi: Nếu bạn học, bạn sẽ thành công.
   - key: en.sentence.i-will-call-you-if-i-have-a-problem
-    status: draft
+    status: reviewed
     source: ai
     text: I will call you if I have a problem.
     translationVi: Tôi sẽ gọi cho bạn nếu tôi gặp vấn đề.
   - key: en.sentence.that-is-a-good-idea
-    status: draft
+    status: reviewed
     source: ai
     text: That is a good idea.
     translationVi: Đó là một ý hay.
   - key: en.sentence.it-is-a-big-problem
-    status: draft
+    status: reviewed
     source: ai
     text: It is a big problem.
     translationVi: Đó là một vấn đề lớn.
   - key: en.sentence.we-need-a-solution
-    status: draft
+    status: reviewed
     source: ai
     text: We need a solution.
     translationVi: Chúng ta cần một giải pháp.
   - key: en.sentence.i-have-a-problem
-    status: draft
+    status: reviewed
     source: ai
     text: I have a problem.
     translationVi: Tôi có một vấn đề.
   - key: en.sentence.if-you-have-a-problem-i-will-help-you
-    status: draft
+    status: reviewed
     source: ai
     text: If you have a problem, I will help you.
     translationVi: Nếu bạn có vấn đề, tôi sẽ giúp bạn.
   - key: en.sentence.i-need-a-solution
-    status: draft
+    status: reviewed
     source: ai
     text: I need a solution.
     translationVi: Tôi cần một giải pháp.
   - key: en.sentence.i-have-an-idea
-    status: draft
+    status: reviewed
     source: ai
     text: I have an idea.
     translationVi: Tôi có một ý tưởng.
   - key: en.sentence.i-stayed-at-home-because-i-was-ill
-    status: draft
+    status: reviewed
     source: ai
     text: I stayed at home because I was ill.
     translationVi: Tôi ở nhà vì tôi bị ốm.
   - key: en.sentence.i-was-ill-so-i-stayed-at-home
-    status: draft
+    status: reviewed
     source: ai
     text: I was ill, so I stayed at home.
     translationVi: Tôi bị ốm nên tôi ở nhà.
   - key: en.sentence.although-it-was-cold-we-went-out
-    status: draft
+    status: reviewed
     source: ai
     text: Although it was cold, we went out.
     translationVi: Mặc dù trời lạnh, chúng tôi vẫn đi ra ngoài.
   - key: en.sentence.it-was-cold-however-we-went-out
-    status: draft
+    status: reviewed
     source: ai
     text: It was cold. However, we went out.
     translationVi: Trời lạnh. Tuy nhiên, chúng tôi vẫn đi ra ngoài.
   - key: en.sentence.what-is-the-reason
-    status: draft
+    status: reviewed
     source: ai
     text: What is the reason?
     translationVi: Lý do là gì?
   - key: en.sentence.the-result-was-good
-    status: draft
+    status: reviewed
     source: ai
     text: The result was good.
     translationVi: Kết quả tốt.
   - key: en.sentence.it-was-cold
-    status: draft
+    status: reviewed
     source: ai
     text: It was cold.
     translationVi: Trời lạnh.
   - key: en.sentence.however-we-went-to-the-park
-    status: draft
+    status: reviewed
     source: ai
     text: However, we went to the park.
     translationVi: Tuy nhiên, chúng tôi đến công viên.
   - key: en.sentence.this-is-the-girl-who-lives-here
-    status: draft
+    status: reviewed
     source: ai
     text: This is the girl who lives here.
     translationVi: Đây là cô gái sống ở đây.
   - key: en.sentence.this-is-the-bag-which-i-bought
-    status: draft
+    status: reviewed
     source: ai
     text: This is the bag which I bought.
     translationVi: Đây là chiếc túi mà tôi đã mua.
-  - key: en.sentence.he-is-the-man-who-works-here
-    status: draft
+  - key: en.sentence.he-is-the-teacher-who-works-here
+    status: reviewed
     source: ai
-    text: He is the man who works here.
-    translationVi: Ông ấy là người làm việc ở đây.
+    text: He is the teacher who works here.
+    translationVi: Ông ấy là thầy giáo làm việc ở đây.
   - key: en.sentence.the-book-which-i-read-was-good
-    status: draft
+    status: reviewed
     source: ai
     text: The book which I read was good.
     translationVi: Quyển sách mà tôi đã đọc rất hay.
   - key: en.sentence.for-example-i-like-fish
-    status: draft
+    status: reviewed
     source: ai
     text: For example, I like fish.
     translationVi: Ví dụ, tôi thích cá.
   - key: en.sentence.who-is-the-teacher
-    status: draft
+    status: reviewed
     source: ai
     text: Who is the teacher?
     translationVi: Ai là giáo viên?
   - key: en.sentence.this-is-my-friend-lan
-    status: draft
+    status: reviewed
     source: ai
     text: This is my friend Lan.
     translationVi: Đây là bạn tôi, Lan.
   - key: en.sentence.i-know-the-girl-who-lives-here
-    status: draft
+    status: reviewed
     source: ai
     text: I know the girl who lives here.
     translationVi: Tôi biết cô gái sống ở đây.
   - key: en.sentence.i-like-the-bag-which-she-bought
-    status: draft
+    status: reviewed
     source: ai
     text: I like the bag which she bought.
     translationVi: Tôi thích chiếc túi mà cô ấy đã mua.
@@ -257,7 +257,7 @@ passages:
     lesson: en.a2.u10.l01
     kind: dialogue
     title: Một vấn đề
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.i-have-a-problem }
@@ -268,7 +268,7 @@ passages:
     lesson: en.a2.u10.l02
     kind: reading
     title: Một ngày lạnh
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.it-was-cold }
@@ -278,7 +278,7 @@ passages:
     lesson: en.a2.u10.l03
     kind: reading
     title: Bạn của tôi
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.this-is-my-friend-lan }

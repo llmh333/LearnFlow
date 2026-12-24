@@ -2,7 +2,7 @@
 # Vietnamese: hand-written/AI-drafted in en-a2-units-06-10.words.vi.tsv; a person must review before "reviewed".
 words:
   - key: "en.word.later"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:later"
     written: "later"
@@ -13,7 +13,7 @@ words:
     level: "a1"
     note: "a week later = một tuần sau."
   - key: "en.word.finally"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:finally"
     written: "finally"
@@ -23,7 +23,7 @@ words:
     partOfSpeech: ["adverb"]
     level: "a2"
   - key: "en.word.during"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:during"
     written: "during"
@@ -34,7 +34,7 @@ words:
     level: "a2"
     note: "Sau during là danh từ: during the storm."
   - key: "en.word.fall"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:fall"
     written: "fall"
@@ -46,7 +46,7 @@ words:
     level: "a2"
     note: "Bất quy tắc: fall → fell → fallen."
   - key: "en.word.hurt"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:hurt"
     written: "hurt"
@@ -57,7 +57,7 @@ words:
     level: "a1"
     note: "Không đổi dạng: hurt → hurt → hurt."
   - key: "en.word.accident"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:accident"
     written: "accident"
@@ -67,7 +67,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.noise"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:noise"
     written: "noise"
@@ -78,7 +78,7 @@ words:
     level: "a1"
     note: "Không đếm được khi nói chung."
   - key: "en.word.storm"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:storm"
     written: "storm"
@@ -88,7 +88,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.wave"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:wave"
     written: "wave"
@@ -98,7 +98,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.fog"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:fog"
     written: "fog"
@@ -108,7 +108,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.ice"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:ice"
     written: "ice"
@@ -118,17 +118,17 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.dream"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:dream"
     written: "dream"
     reading: "dɹim"
     meaningsVi: ["giấc mơ", "mơ"]
     meaningsEn: ["dream"]
-    partOfSpeech: ["noun"]
+    partOfSpeech: ["noun", "verb"]
     level: "a1"
   - key: "en.word.cry"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:cry"
     written: "cry"
@@ -139,7 +139,7 @@ words:
     level: "a2"
     note: "cry → cried."
   - key: "en.word.farmer"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:farmer"
     written: "farmer"
@@ -149,7 +149,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.pilot"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:pilot"
     written: "pilot"
@@ -159,7 +159,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.waiter"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:waiter"
     written: "waiter"
@@ -170,7 +170,7 @@ words:
     level: "a1"
     note: "Nữ: waitress."
   - key: "en.word.dentist"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:dentist"
     written: "dentist"
@@ -180,7 +180,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.lawyer"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:lawyer"
     written: "lawyer"
@@ -190,7 +190,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.manager"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:manager"
     written: "manager"
@@ -200,7 +200,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.boss"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:boss"
     written: "boss"
@@ -210,7 +210,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.company"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:company"
     written: "company"
@@ -220,7 +220,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.office"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:office"
     written: "office"
@@ -230,7 +230,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.factory"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:factory"
     written: "factory"
@@ -240,7 +240,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.interview"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:interview"
     written: "interview"
@@ -250,7 +250,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.customer"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:customer"
     written: "customer"
@@ -260,7 +260,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.meeting"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:meeting"
     written: "meeting"
@@ -270,7 +270,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.email"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:email"
     written: "email"
@@ -280,7 +280,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.report"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:report"
     written: "report"
@@ -290,7 +290,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.enough"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:enough"
     written: "enough"
@@ -301,7 +301,7 @@ words:
     level: "a2"
     note: "Đứng sau tính từ: big enough; trước danh từ: enough money."
   - key: "en.word.few"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:few"
     written: "few"
@@ -312,7 +312,7 @@ words:
     level: "a2"
     note: "Dùng với danh từ đếm được: a few books."
   - key: "en.word.little"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:little"
     written: "little"
@@ -323,7 +323,7 @@ words:
     level: "a2"
     note: "Dùng với danh từ không đếm được: a little water."
   - key: "en.word.receipt"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:receipt"
     written: "receipt"
@@ -334,7 +334,7 @@ words:
     level: "a2"
     note: "Chữ p không đọc: ɹɪˈsit."
   - key: "en.word.change"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:change"
     written: "change"
@@ -345,7 +345,7 @@ words:
     level: "a1"
     note: "Không đếm được khi là tiền thừa."
   - key: "en.word.sale"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:sale"
     written: "sale"
@@ -356,7 +356,7 @@ words:
     level: "a1"
     note: "on sale = đang giảm giá."
   - key: "en.word.pay"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:pay"
     written: "pay"
@@ -368,7 +368,7 @@ words:
     level: "a1"
     note: "Bất quy tắc: pay → paid."
   - key: "en.word.cash"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:cash"
     written: "cash"
@@ -378,7 +378,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.credit"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:credit"
     written: "credit"
@@ -389,7 +389,7 @@ words:
     level: "a2"
     note: "credit card = thẻ tín dụng."
   - key: "en.word.bill"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:bill"
     written: "bill"
@@ -399,7 +399,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.size"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:size"
     written: "size"
@@ -409,7 +409,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.shopping"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:shopping"
     written: "shopping"
@@ -420,7 +420,7 @@ words:
     level: "a1"
     note: "go shopping = đi mua sắm."
   - key: "en.word.mall"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:mall"
     written: "mall"
@@ -430,7 +430,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.brand"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:brand"
     written: "brand"
@@ -440,7 +440,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.invite"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:invite"
     written: "invite"
@@ -450,7 +450,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
   - key: "en.word.offer"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:offer"
     written: "offer"
@@ -460,7 +460,7 @@ words:
     partOfSpeech: ["verb", "noun"]
     level: "a2"
   - key: "en.word.accept"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:accept"
     written: "accept"
@@ -470,7 +470,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
   - key: "en.word.borrow"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:borrow"
     written: "borrow"
@@ -481,7 +481,7 @@ words:
     level: "a1"
     note: "borrow from = mượn của; lend = cho mượn."
   - key: "en.word.lend"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:lend"
     written: "lend"
@@ -493,7 +493,7 @@ words:
     level: "a2"
     note: "Bất quy tắc: lend → lent."
   - key: "en.word.return"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:return"
     written: "return"
@@ -503,7 +503,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
   - key: "en.word.ask"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:ask"
     written: "ask"
@@ -513,17 +513,17 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.answer"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:answer"
     written: "answer"
     reading: "ˈænsɚ"
     meaningsVi: ["trả lời", "câu trả lời"]
     meaningsEn: ["to answer"]
-    partOfSpeech: ["verb"]
+    partOfSpeech: ["verb", "noun"]
     level: "a1"
   - key: "en.word.polite"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:polite"
     written: "polite"
@@ -533,7 +533,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.rude"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:rude"
     written: "rude"
@@ -543,7 +543,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.mind"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:mind"
     written: "mind"
@@ -554,7 +554,7 @@ words:
     level: "a2"
     note: "Would you mind…? = Bạn có phiền…?"
   - key: "en.word.possible"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:possible"
     written: "possible"
@@ -564,17 +564,17 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.permission"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:permission"
     written: "permission"
-    reading: "pəɹˈmɪʃən"
+    reading: "pɚˈmɪʃən"
     meaningsVi: ["sự cho phép"]
     meaningsEn: ["permission"]
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.request"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:request"
     written: "request"
@@ -584,7 +584,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.if"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:if"
     written: "if"
@@ -594,7 +594,7 @@ words:
     partOfSpeech: ["conjunction"]
     level: "a1"
   - key: "en.word.because"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:because"
     written: "because"
@@ -604,7 +604,7 @@ words:
     partOfSpeech: ["conjunction"]
     level: "a1"
   - key: "en.word.although"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:although"
     written: "although"
@@ -614,7 +614,7 @@ words:
     partOfSpeech: ["conjunction"]
     level: "a2"
   - key: "en.word.however"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:however"
     written: "however"
@@ -624,7 +624,7 @@ words:
     partOfSpeech: ["adverb"]
     level: "a2"
   - key: "en.word.reason"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:reason"
     written: "reason"
@@ -634,7 +634,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.result"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:result"
     written: "result"
@@ -644,7 +644,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.problem"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:problem"
     written: "problem"
@@ -654,7 +654,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.solution"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:solution"
     written: "solution"
@@ -664,7 +664,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.idea"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:idea"
     written: "idea"
@@ -674,7 +674,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.example"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:example"
     written: "example"
@@ -685,7 +685,7 @@ words:
     level: "a1"
     note: "for example = ví dụ."
   - key: "en.word.who"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:who"
     written: "who"
@@ -695,7 +695,7 @@ words:
     partOfSpeech: ["pronoun"]
     level: "a1"
   - key: "en.word.which"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:which"
     written: "which"

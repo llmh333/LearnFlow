@@ -1,5 +1,5 @@
-# A2 Unit 9 — Lịch sự (R8). Words: unit-06-10.words.yaml. AI-drafted; a person must review
-# before flipping status to reviewed.
+# A2 Unit 9 — Lịch sự (R8). Words: unit-06-10.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
 units:
   - key: en.a2.u09
     course: en.course.a2
@@ -11,11 +11,11 @@ units:
       - 'Xin phép được: "May I borrow your phone?"'
       - 'Đề nghị và mời được người khác: "Would you like some tea? I would love to."'
       - 'Nhận lời hoặc từ chối được một cách lịch sự.'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a2.u09.l01
         title: Nhờ giúp
-        status: draft
+        status: reviewed
         items:
           - en.word.request
           - en.word.ask
@@ -32,7 +32,7 @@ units:
           - en.sentence.of-course
       - key: en.a2.u09.l02
         title: Xin phép
-        status: draft
+        status: reviewed
         items:
           - en.word.borrow
           - en.word.lend
@@ -50,7 +50,7 @@ units:
           - en.sentence.do-not-worry
       - key: en.a2.u09.l03
         title: Mời và từ chối
-        status: draft
+        status: reviewed
         items:
           - en.word.invite
           - en.word.offer
@@ -69,7 +69,7 @@ units:
 
 grammar:
   - key: en.grammar.could-would-requests
-    status: draft
+    status: reviewed
     source: ai
     pattern: Could／Can + you + V ・ Would you mind + V-ing
     meaningVi: Bạn có thể V giúp tôi không? ・ Bạn có phiền V không?
@@ -84,7 +84,7 @@ grammar:
       - en.sentence.would-you-mind-calling-me
       - en.sentence.no-not-at-all
   - key: en.grammar.may-can-permission
-    status: draft
+    status: reviewed
     source: ai
     pattern: May／Can／Could + I + V
     meaningVi: Tôi có thể V không? (xin phép)
@@ -98,7 +98,7 @@ grammar:
       - en.sentence.can-i-ask-a-question
       - en.sentence.yes-of-course
   - key: en.grammar.offers-invitations
-    status: draft
+    status: reviewed
     source: ai
     pattern: Would you like + N ・ Would you like to + V ・ I would love to
     meaningVi: Bạn có muốn N／V không? ・ Tôi rất muốn
@@ -114,107 +114,107 @@ grammar:
 
 sentences:
   - key: en.sentence.could-you-call-me-tonight
-    status: draft
+    status: reviewed
     source: ai
     text: Could you call me tonight?
     translationVi: Tối nay bạn có thể gọi cho tôi không?
   - key: en.sentence.would-you-mind-calling-me
-    status: draft
+    status: reviewed
     source: ai
     text: Would you mind calling me?
     translationVi: Bạn có phiền gọi cho tôi không?
   - key: en.sentence.no-not-at-all
-    status: draft
+    status: reviewed
     source: ai
     text: No, not at all.
     translationVi: Không, không phiền chút nào.
   - key: en.sentence.could-you-answer-the-phone
-    status: draft
+    status: reviewed
     source: ai
     text: Could you answer the phone?
     translationVi: Bạn có thể nghe điện thoại giúp tôi không?
   - key: en.sentence.please-ask-my-teacher
-    status: draft
+    status: reviewed
     source: ai
     text: Please ask my teacher.
     translationVi: Xin hãy hỏi thầy giáo của tôi.
   - key: en.sentence.it-is-a-polite-request
-    status: draft
+    status: reviewed
     source: ai
     text: It is a polite request.
     translationVi: Đó là một lời đề nghị lịch sự.
   - key: en.sentence.of-course
-    status: draft
+    status: reviewed
     source: ai
     text: Of course.
     translationVi: Tất nhiên.
   - key: en.sentence.may-i-borrow-your-phone
-    status: draft
+    status: reviewed
     source: ai
     text: May I borrow your phone?
     translationVi: Tôi có thể mượn điện thoại của bạn không?
   - key: en.sentence.can-i-ask-a-question
-    status: draft
+    status: reviewed
     source: ai
     text: Can I ask a question?
     translationVi: Tôi có thể hỏi một câu không?
   - key: en.sentence.yes-of-course
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, of course.
     translationVi: Vâng, tất nhiên.
   - key: en.sentence.i-will-return-it-tonight
-    status: draft
+    status: reviewed
     source: ai
     text: I will return it tonight.
     translationVi: Tối nay tôi sẽ trả lại.
   - key: en.sentence.can-you-lend-me-a-book
-    status: draft
+    status: reviewed
     source: ai
     text: Can you lend me a book?
     translationVi: Bạn có thể cho tôi mượn một quyển sách không?
   - key: en.sentence.is-it-possible
-    status: draft
+    status: reviewed
     source: ai
     text: Is it possible?
     translationVi: Có thể được không?
   - key: en.sentence.i-need-your-permission
-    status: draft
+    status: reviewed
     source: ai
     text: I need your permission.
     translationVi: Tôi cần sự cho phép của bạn.
   - key: en.sentence.would-you-like-to-come
-    status: draft
+    status: reviewed
     source: ai
     text: Would you like to come?
     translationVi: Bạn có muốn đến không?
   - key: en.sentence.i-would-love-to
-    status: draft
+    status: reviewed
     source: ai
     text: I would love to.
     translationVi: Tôi rất muốn.
   - key: en.sentence.i-will-invite-my-friends
-    status: draft
+    status: reviewed
     source: ai
     text: I will invite my friends.
     translationVi: Tôi sẽ mời bạn bè.
   - key: en.sentence.she-will-accept-the-offer
-    status: draft
+    status: reviewed
     source: ai
     text: She will accept the offer.
     translationVi: Cô ấy sẽ nhận lời đề nghị.
   - key: en.sentence.that-is-rude
-    status: draft
+    status: reviewed
     source: ai
     text: That is rude.
     translationVi: Thế là bất lịch sự.
   - key: en.sentence.i-would-love-to-but-i-am-busy
-    status: draft
+    status: reviewed
     source: ai
     text: I would love to, but I am busy.
     translationVi: Tôi rất muốn, nhưng tôi đang bận.
   - key: en.sentence.would-you-like-to-come-to-my-house
-    status: draft
+    status: reviewed
     source: ai
     text: Would you like to come to my house?
     translationVi: Bạn có muốn đến nhà tôi không?
@@ -224,7 +224,7 @@ passages:
     lesson: en.a2.u09.l01
     kind: dialogue
     title: Nhờ một chút
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.would-you-mind-calling-me }
@@ -235,7 +235,7 @@ passages:
     lesson: en.a2.u09.l02
     kind: dialogue
     title: Mượn điện thoại
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.may-i-borrow-your-phone }
@@ -246,7 +246,7 @@ passages:
     lesson: en.a2.u09.l03
     kind: dialogue
     title: Lời mời
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.would-you-like-to-come-to-my-house }

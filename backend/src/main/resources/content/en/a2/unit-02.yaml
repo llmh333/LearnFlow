@@ -1,5 +1,5 @@
-# A2 Unit 2 — Kinh nghiệm (R8). Words: unit-01-03.words.yaml. AI-drafted; a person must review
-# before flipping status to reviewed.
+# A2 Unit 2 — Kinh nghiệm (R8). Words: unit-01-03.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
 units:
   - key: en.a2.u02
     course: en.course.a2
@@ -11,11 +11,11 @@ units:
       - 'Hỏi và trả lời được về kinh nghiệm: "Have you ever been to Japan? No, I have never been to Japan."'
       - 'Nói được việc đã làm rồi hoặc chưa: "I have already seen it. It has not started yet."'
       - 'Kể được một trải nghiệm ngắn về núi, hồ, lễ hội hay buổi hòa nhạc.'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a2.u02.l01
         title: Tôi đã từng…
-        status: draft
+        status: reviewed
         items:
           - en.word.experience
           - en.word.climb
@@ -34,7 +34,7 @@ units:
           - en.sentence.it-was-a-good-experience
       - key: en.a2.u02.l02
         title: Bạn đã bao giờ…?
-        status: draft
+        status: reviewed
         items:
           - en.word.ever
           - en.word.river
@@ -55,7 +55,7 @@ units:
           - en.sentence.yes-it-was
       - key: en.a2.u02.l03
         title: Lễ hội và hòa nhạc
-        status: draft
+        status: reviewed
         items:
           - en.word.concert
           - en.word.festival
@@ -78,7 +78,7 @@ units:
           - en.sentence.good-they-are-going-to-perform
       - key: en.a2.u02.l04
         title: Thử và thua
-        status: draft
+        status: reviewed
         items:
           - en.word.lose
           - en.word.try
@@ -88,12 +88,12 @@ units:
           - en.sentence.he-has-tried-he-has-lost
           - en.sentence.we-have-not-lost-our-bags
           - en.sentence.lan-has-lost-her-bag
-          - en.sentence.she-has-tried-again-and-again
+          - en.sentence.she-has-tried-three-times
           - en.sentence.she-has-not-seen-it-yet
 
 grammar:
   - key: en.grammar.present-perfect
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + have／has + V3 ・ S + have／has + not + V3
     meaningVi: S đã (từng) V ・ S chưa (từng) V
@@ -111,7 +111,7 @@ grammar:
       - en.sentence.she-has-visited-japan
       - en.sentence.he-has-not-been-to-japan
   - key: en.grammar.present-perfect-ever
-    status: draft
+    status: reviewed
     source: ai
     pattern: Have／Has + S + ever + V3 ・ S + have／has + never + V3
     meaningVi: S đã bao giờ V chưa? ・ S chưa bao giờ V
@@ -127,7 +127,7 @@ grammar:
       - en.sentence.yes-i-have
       - en.sentence.i-have-never-been-to-japan
   - key: en.grammar.already-yet
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + have／has + already + V3 ・ S + have／has + not + V3 + yet ・ Have／Has + S + V3 + yet
     meaningVi: S đã V rồi ・ S chưa V ・ S đã V chưa?
@@ -143,202 +143,202 @@ grammar:
 
 sentences:
   - key: en.sentence.i-have-climbed-a-mountain
-    status: draft
+    status: reviewed
     source: ai
     text: I have climbed a mountain.
     translationVi: Tôi đã từng leo núi.
   - key: en.sentence.she-has-visited-japan
-    status: draft
+    status: reviewed
     source: ai
     text: She has visited Japan.
     translationVi: Cô ấy đã từng đến Nhật Bản.
   - key: en.sentence.he-has-not-been-to-japan
-    status: draft
+    status: reviewed
     source: ai
     text: He has not been to Japan.
     translationVi: Anh ấy chưa từng đến Nhật Bản.
   - key: en.sentence.we-have-seen-a-big-lake
-    status: draft
+    status: reviewed
     source: ai
     text: We have seen a big lake.
     translationVi: Chúng tôi đã từng thấy một cái hồ lớn.
   - key: en.sentence.they-have-eaten-fish-in-japan
-    status: draft
+    status: reviewed
     source: ai
     text: They have eaten fish in Japan.
     translationVi: Họ đã từng ăn cá ở Nhật Bản.
   - key: en.sentence.i-have-had-a-good-experience-in-japan
-    status: draft
+    status: reviewed
     source: ai
     text: I have had a good experience in Japan.
     translationVi: Tôi đã có một trải nghiệm tốt ở Nhật Bản.
   - key: en.sentence.she-has-been-to-the-lake
-    status: draft
+    status: reviewed
     source: ai
     text: She has been to the lake.
     translationVi: Cô ấy đã từng đến hồ.
   - key: en.sentence.lan-has-climbed-a-mountain
-    status: draft
+    status: reviewed
     source: ai
     text: Lan has climbed a mountain.
     translationVi: Lan đã từng leo núi.
   - key: en.sentence.she-has-seen-a-big-lake
-    status: draft
+    status: reviewed
     source: ai
     text: She has seen a big lake.
     translationVi: Cô ấy đã từng thấy một cái hồ lớn.
   - key: en.sentence.it-was-a-good-experience
-    status: draft
+    status: reviewed
     source: ai
     text: It was a good experience.
     translationVi: Đó là một trải nghiệm tốt.
   - key: en.sentence.have-you-ever-climbed-a-mountain
-    status: draft
+    status: reviewed
     source: ai
     text: Have you ever climbed a mountain?
     translationVi: Bạn đã bao giờ leo núi chưa?
   - key: en.sentence.yes-i-have
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, I have.
     translationVi: Có, tôi đã.
   - key: en.sentence.no-i-have-not
-    status: draft
+    status: reviewed
     source: ai
     text: No, I have not.
     translationVi: Chưa, tôi chưa từng.
   - key: en.sentence.i-have-never-been-to-japan
-    status: draft
+    status: reviewed
     source: ai
     text: I have never been to Japan.
     translationVi: Tôi chưa bao giờ đến Nhật Bản.
   - key: en.sentence.have-you-ever-camped-near-a-river
-    status: draft
+    status: reviewed
     source: ai
     text: Have you ever camped near a river?
     translationVi: Bạn đã bao giờ cắm trại gần một con sông chưa?
   - key: en.sentence.has-she-ever-camped-in-a-forest
-    status: draft
+    status: reviewed
     source: ai
     text: Has she ever camped in a forest?
     translationVi: Cô ấy đã bao giờ cắm trại trong rừng chưa?
   - key: en.sentence.we-have-camped-near-a-lake
-    status: draft
+    status: reviewed
     source: ai
     text: We have camped near a lake.
     translationVi: Chúng tôi đã từng cắm trại gần một cái hồ.
   - key: en.sentence.have-you-ever-camped-in-a-forest
-    status: draft
+    status: reviewed
     source: ai
     text: Have you ever camped in a forest?
     translationVi: Bạn đã bao giờ cắm trại trong rừng chưa?
   - key: en.sentence.no-i-have-not-i-have-never-camped
-    status: draft
+    status: reviewed
     source: ai
     text: No, I have not. I have never camped.
     translationVi: Chưa. Tôi chưa bao giờ cắm trại.
   - key: en.sentence.i-have-camped-near-a-river
-    status: draft
+    status: reviewed
     source: ai
     text: I have camped near a river.
     translationVi: Tôi đã từng cắm trại gần một con sông.
   - key: en.sentence.yes-it-was
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, it was.
     translationVi: Vâng, vui lắm.
   - key: en.sentence.i-have-already-seen-the-concert
-    status: draft
+    status: reviewed
     source: ai
     text: I have already seen the concert.
     translationVi: Tôi đã xem buổi hòa nhạc rồi.
   - key: en.sentence.the-concert-has-not-started-yet
-    status: draft
+    status: reviewed
     source: ai
     text: The concert has not started yet.
     translationVi: Buổi hòa nhạc vẫn chưa bắt đầu.
   - key: en.sentence.has-the-festival-started-yet
-    status: draft
+    status: reviewed
     source: ai
     text: Has the festival started yet?
     translationVi: Lễ hội đã bắt đầu chưa?
   - key: en.sentence.not-yet
-    status: draft
+    status: reviewed
     source: ai
     text: Not yet.
     translationVi: Chưa.
   - key: en.sentence.she-has-already-painted-a-picture
-    status: draft
+    status: reviewed
     source: ai
     text: She has already painted a picture.
     translationVi: Cô ấy đã vẽ xong một bức tranh.
   - key: en.sentence.they-have-performed-at-the-festival
-    status: draft
+    status: reviewed
     source: ai
     text: They have performed at the festival.
     translationVi: Họ đã biểu diễn ở lễ hội.
   - key: en.sentence.have-you-finished-yet
-    status: draft
+    status: reviewed
     source: ai
     text: Have you finished yet?
     translationVi: Bạn xong chưa?
   - key: en.sentence.we-have-already-eaten
-    status: draft
+    status: reviewed
     source: ai
     text: We have already eaten.
     translationVi: Chúng tôi đã ăn rồi.
   - key: en.sentence.has-the-concert-started-yet
-    status: draft
+    status: reviewed
     source: ai
     text: Has the concert started yet?
     translationVi: Buổi hòa nhạc đã bắt đầu chưa?
   - key: en.sentence.have-you-eaten-yet
-    status: draft
+    status: reviewed
     source: ai
     text: Have you eaten yet?
     translationVi: Bạn ăn chưa?
   - key: en.sentence.good-they-are-going-to-perform
-    status: draft
+    status: reviewed
     source: ai
     text: Good. They are going to perform.
     translationVi: Tốt. Họ sắp biểu diễn.
   - key: en.sentence.i-have-lost-my-bag
-    status: draft
+    status: reviewed
     source: ai
     text: I have lost my bag.
     translationVi: Tôi đã làm mất túi.
   - key: en.sentence.have-you-tried-this-food
-    status: draft
+    status: reviewed
     source: ai
     text: Have you tried this food?
     translationVi: Bạn đã thử món này chưa?
   - key: en.sentence.i-have-never-tried-fish
-    status: draft
+    status: reviewed
     source: ai
     text: I have never tried fish.
     translationVi: Tôi chưa bao giờ thử cá.
   - key: en.sentence.he-has-tried-he-has-lost
-    status: draft
+    status: reviewed
     source: ai
     text: He has tried. He has lost.
     translationVi: Anh ấy đã thử. Anh ấy đã thua.
   - key: en.sentence.we-have-not-lost-our-bags
-    status: draft
+    status: reviewed
     source: ai
     text: We have not lost our bags.
     translationVi: Chúng tôi chưa làm mất túi.
   - key: en.sentence.lan-has-lost-her-bag
-    status: draft
+    status: reviewed
     source: ai
     text: Lan has lost her bag.
     translationVi: Lan đã làm mất túi.
-  - key: en.sentence.she-has-tried-again-and-again
-    status: draft
+  - key: en.sentence.she-has-tried-three-times
+    status: reviewed
     source: ai
-    text: She has tried again and again.
-    translationVi: Cô ấy đã thử đi thử lại.
+    text: She has tried three times.
+    translationVi: Cô ấy đã thử ba lần.
   - key: en.sentence.she-has-not-seen-it-yet
-    status: draft
+    status: reviewed
     source: ai
     text: She has not seen it yet.
     translationVi: Cô ấy vẫn chưa thấy nó.
@@ -348,7 +348,7 @@ passages:
     lesson: en.a2.u02.l01
     kind: reading
     title: Một trải nghiệm
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.lan-has-climbed-a-mountain }
@@ -358,7 +358,7 @@ passages:
     lesson: en.a2.u02.l02
     kind: dialogue
     title: Chúng ta đã từng…
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.have-you-ever-camped-in-a-forest }
@@ -370,7 +370,7 @@ passages:
     lesson: en.a2.u02.l03
     kind: dialogue
     title: Ở lễ hội
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.has-the-concert-started-yet }
@@ -382,9 +382,9 @@ passages:
     lesson: en.a2.u02.l04
     kind: reading
     title: Chiếc túi
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.lan-has-lost-her-bag }
-      - { sentence: en.sentence.she-has-tried-again-and-again }
+      - { sentence: en.sentence.she-has-tried-three-times }
       - { sentence: en.sentence.she-has-not-seen-it-yet }

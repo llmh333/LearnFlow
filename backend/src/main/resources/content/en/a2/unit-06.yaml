@@ -1,5 +1,5 @@
-# A2 Unit 6 — Kể chuyện (R8). Words: unit-06-10.words.yaml. AI-drafted; a person must review
-# before flipping status to reviewed.
+# A2 Unit 6 — Kể chuyện (R8). Words: unit-06-10.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
 units:
   - key: en.a2.u06
     course: en.course.a2
@@ -11,11 +11,11 @@ units:
       - 'Hỏi được: "What were you doing at ten?"'
       - 'Kể được hai việc đan xen: "I was cooking when my friend called. While I was walking, it started to rain."'
       - 'Kể được một sự việc ngắn có mở đầu và kết thúc: an accident, a storm, a dream.'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a2.u06.l01
         title: Lúc đó
-        status: draft
+        status: reviewed
         items:
           - en.word.later
           - en.word.noise
@@ -31,12 +31,14 @@ units:
           - en.sentence.later-we-went-home
       - key: en.a2.u06.l02
         title: Việc này xen việc kia
-        status: draft
+        status: reviewed
         items:
           - en.word.during
           - en.word.fog
           - en.word.ice
           - en.word.wave
+          - en.word.fall
+          - en.word.finally
           - en.grammar.when-while
           - en.sentence.i-was-cooking-when-my-friend-called
           - en.sentence.while-i-was-walking-i-saw-my-teacher
@@ -50,14 +52,12 @@ units:
           - en.sentence.finally-we-were-safe
       - key: en.a2.u06.l03
         title: Chuyện đã xảy ra
-        status: draft
+        status: reviewed
         items:
           - en.word.accident
-          - en.word.fall
           - en.word.hurt
           - en.word.cry
           - en.word.dream
-          - en.word.finally
           - en.grammar.past-continuous-questions
           - en.sentence.were-you-sleeping
           - en.sentence.yes-i-was-sleeping
@@ -65,7 +65,7 @@ units:
           - en.sentence.where-was-he-going
           - en.sentence.there-was-an-accident-on-the-street
           - en.sentence.she-fell-and-cried
-          - en.sentence.he-fell-and-hurt-himself
+          - en.sentence.it-hurt
           - en.sentence.i-had-a-dream
           - en.sentence.finally-it-was-sunny
           - en.sentence.what-were-you-doing-at-ten-last-night
@@ -75,7 +75,7 @@ units:
 
 grammar:
   - key: en.grammar.past-continuous
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + was／were + V-ing ・ S + was／were + not + V-ing
     meaningVi: S đang V (lúc đó) ・ S không đang V (lúc đó)
@@ -91,7 +91,7 @@ grammar:
       - en.sentence.we-were-walking-in-the-park
       - en.sentence.she-was-not-cooking
   - key: en.grammar.when-while
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + was／were + V-ing + when + S + V-ed ・ While + S + was／were + V-ing, S + V-ed
     meaningVi: S đang V thì S khác V ・ Trong lúc S đang V, S khác V
@@ -107,7 +107,7 @@ grammar:
       - en.sentence.while-i-was-walking-i-saw-my-teacher
       - en.sentence.it-was-raining-when-we-arrived
   - key: en.grammar.past-continuous-questions
-    status: draft
+    status: reviewed
     source: ai
     pattern: Was／Were + S + V-ing ・ What + was／were + S + doing
     meaningVi: S có đang V không? ・ S đang làm gì?
@@ -123,157 +123,157 @@ grammar:
 
 sentences:
   - key: en.sentence.it-was-raining
-    status: draft
+    status: reviewed
     source: ai
     text: It was raining.
-    translationVi: Trời đang mưa.
+    translationVi: Lúc đó trời đang mưa.
   - key: en.sentence.we-were-walking-in-the-park
-    status: draft
+    status: reviewed
     source: ai
     text: We were walking in the park.
-    translationVi: Chúng tôi đang đi bộ trong công viên.
+    translationVi: Lúc đó chúng tôi đang đi bộ trong công viên.
   - key: en.sentence.she-was-not-cooking
-    status: draft
+    status: reviewed
     source: ai
     text: She was not cooking.
     translationVi: Lúc đó cô ấy không nấu ăn.
   - key: en.sentence.i-was-sleeping-at-ten
-    status: draft
+    status: reviewed
     source: ai
     text: I was sleeping at ten.
     translationVi: Lúc mười giờ tôi đang ngủ.
   - key: en.sentence.they-were-reading-in-the-room
-    status: draft
+    status: reviewed
     source: ai
     text: They were reading in the room.
-    translationVi: Họ đang đọc sách trong phòng.
+    translationVi: Lúc đó họ đang đọc sách trong phòng.
   - key: en.sentence.the-storm-was-big
-    status: draft
+    status: reviewed
     source: ai
     text: The storm was big.
     translationVi: Cơn bão rất lớn.
   - key: en.sentence.there-was-a-noise
-    status: draft
+    status: reviewed
     source: ai
     text: There was a noise.
     translationVi: Có một tiếng ồn.
   - key: en.sentence.later-we-went-home
-    status: draft
+    status: reviewed
     source: ai
     text: Later, we went home.
     translationVi: Sau đó, chúng tôi về nhà.
   - key: en.sentence.i-was-cooking-when-my-friend-called
-    status: draft
+    status: reviewed
     source: ai
     text: I was cooking when my friend called.
     translationVi: Tôi đang nấu ăn thì bạn tôi gọi.
   - key: en.sentence.while-i-was-walking-i-saw-my-teacher
-    status: draft
+    status: reviewed
     source: ai
     text: While I was walking, I saw my teacher.
     translationVi: Trong lúc đi bộ, tôi gặp thầy giáo.
   - key: en.sentence.it-was-raining-when-we-arrived
-    status: draft
+    status: reviewed
     source: ai
     text: It was raining when we arrived.
     translationVi: Lúc chúng tôi đến thì trời đang mưa.
   - key: en.sentence.it-was-cold-during-the-night
-    status: draft
+    status: reviewed
     source: ai
     text: It was cold during the night.
     translationVi: Suốt đêm trời lạnh.
   - key: en.sentence.there-was-fog-in-the-morning
-    status: draft
+    status: reviewed
     source: ai
     text: There was fog in the morning.
     translationVi: Buổi sáng có sương mù.
   - key: en.sentence.there-was-ice-on-the-street
-    status: draft
+    status: reviewed
     source: ai
     text: There was ice on the street.
     translationVi: Có băng trên đường.
   - key: en.sentence.a-big-wave-came
-    status: draft
+    status: reviewed
     source: ai
     text: A big wave came.
     translationVi: Một con sóng lớn ập tới.
   - key: en.sentence.we-were-walking-at-the-beach-when-a-big-wave-came
-    status: draft
+    status: reviewed
     source: ai
     text: We were walking at the beach when a big wave came.
     translationVi: Chúng tôi đang đi bộ trên bãi biển thì một con sóng lớn ập tới.
   - key: en.sentence.while-we-were-running-my-sister-fell
-    status: draft
+    status: reviewed
     source: ai
     text: While we were running, my sister fell.
     translationVi: Trong lúc chúng tôi đang chạy, chị tôi ngã.
   - key: en.sentence.finally-we-were-safe
-    status: draft
+    status: reviewed
     source: ai
     text: Finally, we were safe.
     translationVi: Cuối cùng, chúng tôi đã an toàn.
   - key: en.sentence.were-you-sleeping
-    status: draft
+    status: reviewed
     source: ai
     text: Were you sleeping?
     translationVi: Lúc đó bạn đang ngủ à?
   - key: en.sentence.yes-i-was-sleeping
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, I was sleeping.
     translationVi: Ừ, lúc đó tôi đang ngủ.
   - key: en.sentence.what-were-you-doing-at-ten
-    status: draft
+    status: reviewed
     source: ai
     text: What were you doing at ten?
     translationVi: Lúc mười giờ bạn đang làm gì?
   - key: en.sentence.where-was-he-going
-    status: draft
+    status: reviewed
     source: ai
     text: Where was he going?
     translationVi: Lúc đó anh ấy đang đi đâu?
   - key: en.sentence.there-was-an-accident-on-the-street
-    status: draft
+    status: reviewed
     source: ai
     text: There was an accident on the street.
     translationVi: Có một vụ tai nạn trên đường.
   - key: en.sentence.she-fell-and-cried
-    status: draft
+    status: reviewed
     source: ai
     text: She fell and cried.
     translationVi: Cô ấy ngã và khóc.
-  - key: en.sentence.he-fell-and-hurt-himself
-    status: draft
+  - key: en.sentence.it-hurt
+    status: reviewed
     source: ai
-    text: He fell and hurt himself.
-    translationVi: Anh ấy ngã và bị thương.
+    text: It hurt.
+    translationVi: Nó đau.
   - key: en.sentence.i-had-a-dream
-    status: draft
+    status: reviewed
     source: ai
     text: I had a dream.
     translationVi: Tôi đã mơ một giấc mơ.
   - key: en.sentence.finally-it-was-sunny
-    status: draft
+    status: reviewed
     source: ai
     text: Finally, it was sunny.
     translationVi: Cuối cùng trời nắng.
   - key: en.sentence.what-were-you-doing-at-ten-last-night
-    status: draft
+    status: reviewed
     source: ai
     text: What were you doing at ten last night?
     translationVi: Tối qua lúc mười giờ bạn đang làm gì?
   - key: en.sentence.i-was-sleeping-i-had-a-dream
-    status: draft
+    status: reviewed
     source: ai
     text: I was sleeping. I had a dream.
     translationVi: Tôi đang ngủ. Tôi đã mơ một giấc mơ.
   - key: en.sentence.were-you-there
-    status: draft
+    status: reviewed
     source: ai
     text: Were you there?
     translationVi: Bạn có ở đó không?
   - key: en.sentence.yes-i-was-there
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, I was there.
     translationVi: Ừ, lúc đó tôi ở đó.
@@ -283,7 +283,7 @@ passages:
     lesson: en.a2.u06.l01
     kind: reading
     title: Cơn bão
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.it-was-raining }
@@ -293,7 +293,7 @@ passages:
     lesson: en.a2.u06.l02
     kind: reading
     title: Bờ biển
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.we-were-walking-at-the-beach-when-a-big-wave-came }
@@ -303,7 +303,7 @@ passages:
     lesson: en.a2.u06.l03
     kind: dialogue
     title: Chuyện tối qua
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.what-were-you-doing-at-ten-last-night }

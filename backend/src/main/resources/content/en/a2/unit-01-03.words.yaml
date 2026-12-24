@@ -2,7 +2,7 @@
 # Vietnamese: hand-written/AI-drafted in en-a2-units-01-03.words.vi.tsv; a person must review before "reviewed".
 words:
   - key: "en.word.plan"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:plan"
     written: "plan"
@@ -13,7 +13,7 @@ words:
     level: "a1"
     note: "Cũng là động từ: plan to + V."
   - key: "en.word.tonight"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:tonight"
     written: "tonight"
@@ -23,7 +23,7 @@ words:
     partOfSpeech: ["adverb"]
     level: "a1"
   - key: "en.word.travel"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:travel"
     written: "travel"
@@ -33,7 +33,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.journey"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:journey"
     written: "journey"
@@ -44,7 +44,7 @@ words:
     level: "a2"
     note: "Chuyến đi dài; trip là chuyến đi ngắn hơn."
   - key: "en.word.abroad"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:abroad"
     written: "abroad"
@@ -55,7 +55,7 @@ words:
     level: "a2"
     note: "Không dùng \"to abroad\": go abroad, live abroad."
   - key: "en.word.country"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:country"
     written: "country"
@@ -65,7 +65,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.tourist"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:tourist"
     written: "tourist"
@@ -75,7 +75,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.beach"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:beach"
     written: "beach"
@@ -85,7 +85,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.island"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:island"
     written: "island"
@@ -96,7 +96,7 @@ words:
     level: "a1"
     note: "Chữ s không đọc: /ˈaɪlənd/."
   - key: "en.word.adventure"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:adventure"
     written: "adventure"
@@ -106,7 +106,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.decide"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:decide"
     written: "decide"
@@ -117,7 +117,7 @@ words:
     level: "a2"
     note: "Thường đi với to + V: decide to go."
   - key: "en.word.pack"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:pack"
     written: "pack"
@@ -128,7 +128,7 @@ words:
     level: "a2"
     note: "pack my bag = xếp đồ vào túi."
   - key: "en.word.arrive"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:arrive"
     written: "arrive"
@@ -139,7 +139,7 @@ words:
     level: "a1"
     note: "arrive at the hotel／station; arrive in Hanoi／Japan. Không nói arrive to."
   - key: "en.word.stay"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:stay"
     written: "stay"
@@ -149,7 +149,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.enjoy"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:enjoy"
     written: "enjoy"
@@ -160,7 +160,7 @@ words:
     level: "a1"
     note: "Sau enjoy dùng V-ing, không dùng to: enjoy swimming (không nói enjoy to swim)."
   - key: "en.word.relax"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:relax"
     written: "relax"
@@ -171,7 +171,7 @@ words:
     level: "a2"
     note: "relax at the beach."
   - key: "en.word.experience"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:experience"
     written: "experience"
@@ -182,7 +182,7 @@ words:
     level: "a2"
     note: "Không đếm được khi là \"kinh nghiệm\" (a lot of experience); đếm được khi là \"một trải nghiệm\" (a good experience)."
   - key: "en.word.ever"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:ever"
     written: "ever"
@@ -193,7 +193,7 @@ words:
     level: "a2"
     note: "Dùng trong câu hỏi: Have you ever…? Trả lời bằng never hoặc kể việc đã làm."
   - key: "en.word.already"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:already"
     written: "already"
@@ -204,7 +204,7 @@ words:
     level: "a1"
     note: "Đứng giữa have và quá khứ phân từ: I have already eaten."
   - key: "en.word.yet"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:yet"
     written: "yet"
@@ -215,18 +215,18 @@ words:
     level: "a1"
     note: "Dùng cuối câu phủ định và câu hỏi: Have you eaten yet? — Not yet."
   - key: "en.word.climb"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:climb"
     written: "climb"
-    reading: "ˈklaɪm"
+    reading: "klaɪm"
     meaningsVi: ["leo", "trèo"]
     meaningsEn: ["to climb"]
     partOfSpeech: ["verb"]
     level: "a2"
     note: "Chữ b không đọc: klaɪm."
   - key: "en.word.paint"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:paint"
     written: "paint"
@@ -237,7 +237,7 @@ words:
     level: "a1"
     note: "paint a picture = vẽ một bức tranh."
   - key: "en.word.concert"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:concert"
     written: "concert"
@@ -247,7 +247,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.festival"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:festival"
     written: "festival"
@@ -257,7 +257,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.mountain"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:mountain"
     written: "mountain"
@@ -268,7 +268,7 @@ words:
     level: "a1"
     note: "Chữ t gần như không rõ: ˈmaʊntən."
   - key: "en.word.lake"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:lake"
     written: "lake"
@@ -278,7 +278,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.river"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:river"
     written: "river"
@@ -288,7 +288,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.forest"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:forest"
     written: "forest"
@@ -298,7 +298,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.camp"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:camp"
     written: "camp"
@@ -309,7 +309,7 @@ words:
     level: "a2"
     note: "go camping = đi cắm trại."
   - key: "en.word.perform"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:perform"
     written: "perform"
@@ -319,7 +319,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
   - key: "en.word.lose"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:lose"
     written: "lose"
@@ -331,7 +331,7 @@ words:
     level: "a2"
     note: "Bất quy tắc: lose → lost → lost."
   - key: "en.word.try"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:try"
     written: "try"
@@ -342,7 +342,7 @@ words:
     level: "a2"
     note: "Quá khứ phân từ: tried."
   - key: "en.word.comfortable"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:comfortable"
     written: "comfortable"
@@ -353,7 +353,7 @@ words:
     level: "a2"
     note: "Đọc ba âm tiết: ˈkʌmftəbəl."
   - key: "en.word.convenient"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:convenient"
     written: "convenient"
@@ -363,7 +363,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.popular"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:popular"
     written: "popular"
@@ -374,7 +374,7 @@ words:
     level: "a2"
     note: "Nói về nơi, món, người được nhiều người thích."
   - key: "en.word.crowded"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:crowded"
     written: "crowded"
@@ -384,7 +384,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.quiet"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:quiet"
     written: "quiet"
@@ -394,7 +394,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.noisy"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:noisy"
     written: "noisy"
@@ -404,17 +404,17 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.safe"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:safe"
     written: "safe"
-    reading: "ˈseɪf"
+    reading: "seɪf"
     meaningsVi: ["an toàn"]
     meaningsEn: ["safe"]
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.dangerous"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:dangerous"
     written: "dangerous"
@@ -424,7 +424,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.dirty"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:dirty"
     written: "dirty"
@@ -434,7 +434,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.famous"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:famous"
     written: "famous"
@@ -445,7 +445,7 @@ words:
     level: "a1"
     note: "famous = rất nhiều người biết đến."
   - key: "en.word.interesting"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:interesting"
     written: "interesting"
@@ -455,7 +455,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.boring"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:boring"
     written: "boring"
@@ -466,7 +466,7 @@ words:
     level: "a1"
     note: "boring = làm người khác chán; bored = cảm thấy chán."
   - key: "en.word.modern"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:modern"
     written: "modern"
@@ -476,7 +476,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.ancient"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:ancient"
     written: "ancient"
@@ -486,7 +486,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.quick"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:quick"
     written: "quick"
@@ -497,7 +497,7 @@ words:
     level: "a2"
     note: "quick dùng được cho tốc độ và thời gian ngắn: quicker, the quickest; fast (nhanh) cũng thường dùng."
   - key: "en.word.slow"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:slow"
     written: "slow"
