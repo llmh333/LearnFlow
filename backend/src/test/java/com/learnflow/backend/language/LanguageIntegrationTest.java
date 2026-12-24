@@ -59,7 +59,9 @@ class LanguageIntegrationTest extends AbstractIntegrationTest {
                         .returnResult()
                         .getResponseBody();
 
-        assertThat(languages).extracting(LanguageResponse::code).containsExactly("ja");
-        assertThat(languages.getFirst().speechLocale()).isEqualTo("ja-JP");
+        assertThat(languages)
+                .extracting(LanguageResponse::code)
+                .containsExactlyInAnyOrder("ja", "en");
+        assertThat(languages).extracting(LanguageResponse::speechLocale).contains("ja-JP", "en-US");
     }
 }

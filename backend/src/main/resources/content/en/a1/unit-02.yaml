@@ -13,11 +13,11 @@ units:
       - 'Dùng đúng được my, your, his, her, our, their trước danh từ: "Her son is a doctor."'
       - 'Tả được người khác bằng một tính từ: "My grandfather is very old. She is happy."'
       - 'Nói được mình hoặc người khác có gì với have/has: "I have a brother. She has a cat."'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a1.u02.l01
         title: Người trong gia đình
-        status: draft
+        status: reviewed
         items:
           - en.word.family
           - en.word.mother
@@ -37,7 +37,7 @@ units:
           - en.sentence.my-father-is-a-doctor
       - key: en.a1.u02.l02
         title: Đây là bạn tôi
-        status: draft
+        status: reviewed
         items:
           - en.word.his
           - en.word.her
@@ -53,7 +53,7 @@ units:
           - en.sentence.tatoeba-310274
       - key: en.a1.u02.l03
         title: Họ thế nào?
-        status: draft
+        status: reviewed
         items:
           - en.word.young
           - en.word.old
@@ -69,7 +69,7 @@ units:
           - en.sentence.my-brother-is-tall
       - key: en.a1.u02.l04
         title: Tôi có một em trai
-        status: draft
+        status: reviewed
         items:
           - en.word.have
           - en.word.husband
@@ -85,7 +85,7 @@ units:
 
 grammar:
   - key: en.grammar.this-is
-    status: draft
+    status: reviewed
     source: ai
     pattern: this + is + N
     meaningVi: đây là N (giới thiệu người hoặc vật)
@@ -98,7 +98,7 @@ grammar:
       - en.sentence.this-is-my-mother
       - en.sentence.this-is-my-friend-mark
   - key: en.grammar.possessive
-    status: draft
+    status: reviewed
     source: ai
     pattern: my／your／his／her／our／their + N
     meaningVi: N của tôi / bạn / anh ấy / cô ấy / chúng tôi / họ
@@ -112,7 +112,7 @@ grammar:
       - en.sentence.tatoeba-555114
       - en.sentence.her-son-is-a-doctor
   - key: en.grammar.be-adjective
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + am／is／are + Adj ・ very + Adj
     meaningVi: S (thì) Adj; rất Adj
@@ -126,7 +126,7 @@ grammar:
       - en.sentence.my-grandfather-is-very-old
       - en.sentence.my-brother-is-tall
   - key: en.grammar.have-has
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + have／has + N
     meaningVi: S có N
@@ -142,94 +142,94 @@ grammar:
 
 sentences:
   - key: en.sentence.tatoeba-456443
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 456443
     sourceAuthor: lukaszpp; vi leucammieuvu #13249716
     text: My mother is a teacher.
     translationVi: Mẹ tôi là giáo viên.
   - key: en.sentence.tatoeba-1056859
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 1056859
     sourceAuthor: brauliobezerra; vi autuno #592846
     text: My brother is a teacher.
     translationVi: Anh tôi là giáo viên.
   - key: en.sentence.my-father-is-a-doctor
-    status: draft
+    status: reviewed
     source: ai
     text: My father is a doctor.
     translationVi: Bố tôi là bác sĩ.
   - key: en.sentence.this-is-my-mother
-    status: draft
+    status: reviewed
     source: ai
     text: This is my mother.
     translationVi: Đây là mẹ tôi.
   - key: en.sentence.this-is-my-friend-mark
-    status: draft
+    status: reviewed
     source: ai
     text: This is my friend Mark.
     translationVi: Đây là Mark, bạn của tôi.
   - key: en.sentence.tatoeba-555114
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 555114
     sourceAuthor: FeuDRenais; vi chaule3 #11452901
     text: He's my friend.
     translationVi: Anh ấy là bạn của tôi.
   - key: en.sentence.her-son-is-a-doctor
-    status: draft
+    status: reviewed
     source: ai
     text: Her son is a doctor.
     translationVi: Con trai của cô ấy là bác sĩ.
   - key: en.sentence.tatoeba-310274
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 310274
     sourceAuthor: CK; vi yippe #5759599
     text: Is she your sister?
     translationVi: Cô ấy là em gái bạn à?
   - key: en.sentence.tatoeba-3340753
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 3340753
     sourceAuthor: CM; vi leucammieuvu #13634601
     text: She's happy.
     translationVi: Cô ấy vui vẻ.
   - key: en.sentence.tatoeba-20097
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 20097
     sourceAuthor: CK; vi Aomori #1541706
     text: You are beautiful.
     translationVi: Bạn đẹp quá.
   - key: en.sentence.my-grandfather-is-very-old
-    status: draft
+    status: reviewed
     source: ai
     text: My grandfather is very old.
     translationVi: Ông tôi già lắm rồi.
   - key: en.sentence.my-brother-is-tall
-    status: draft
+    status: reviewed
     source: ai
     text: My brother is tall.
     translationVi: Anh trai tôi cao.
   - key: en.sentence.i-have-a-brother
-    status: draft
+    status: reviewed
     source: ai
     text: I have a brother.
     translationVi: Tôi có một anh trai.
   - key: en.sentence.she-has-a-cat
-    status: draft
+    status: reviewed
     source: ai
     text: She has a cat.
     translationVi: Cô ấy có một con mèo.
   - key: en.sentence.we-have-a-dog
-    status: draft
+    status: reviewed
     source: ai
     text: We have a dog.
     translationVi: Chúng tôi có một con chó.
   - key: en.sentence.tatoeba-263263
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 263263
     sourceAuthor: CK; vi leucammieuvu #13726692 (edited)
@@ -237,82 +237,82 @@ sentences:
     translationVi: Chúng tôi là vợ chồng.
   # Passage lines
   - key: en.sentence.this-is-my-family
-    status: draft
+    status: reviewed
     source: ai
     text: This is my family.
     translationVi: Đây là gia đình tôi.
   - key: en.sentence.my-father-is-an-engineer
-    status: draft
+    status: reviewed
     source: ai
     text: My father is an engineer.
     translationVi: Bố tôi là kỹ sư.
   - key: en.sentence.my-mother-is-a-nurse
-    status: draft
+    status: reviewed
     source: ai
     text: My mother is a nurse.
     translationVi: Mẹ tôi là y tá.
   - key: en.sentence.my-sister-is-a-student
-    status: draft
+    status: reviewed
     source: ai
     text: My sister is a student.
     translationVi: Chị gái tôi là sinh viên.
   - key: en.sentence.hi-mark-this-is-my-brother
-    status: draft
+    status: reviewed
     source: ai
     text: Hi, Mark! This is my brother, Nam.
     translationVi: Chào Mark! Đây là Nam, anh trai tôi.
   - key: en.sentence.hello-nam-nice-to-meet-you
-    status: draft
+    status: reviewed
     source: ai
     text: Hello, Nam. Nice to meet you.
     translationVi: Chào Nam. Rất vui được gặp bạn.
   - key: en.sentence.we-are-students
-    status: draft
+    status: reviewed
     source: ai
     text: We are students.
     translationVi: Chúng tôi là sinh viên.
   - key: en.sentence.our-teacher-is-from-england
-    status: draft
+    status: reviewed
     source: ai
     text: Our teacher is from England.
     translationVi: Giáo viên của chúng tôi đến từ nước Anh.
   - key: en.sentence.this-is-my-grandmother
-    status: draft
+    status: reviewed
     source: ai
     text: This is my grandmother.
     translationVi: Đây là bà tôi.
   - key: en.sentence.she-is-old-and-very-happy
-    status: draft
+    status: reviewed
     source: ai
     text: She is old and very happy.
     translationVi: Bà đã già và rất vui vẻ.
   - key: en.sentence.my-brother-is-tall-and-my-sister-is-short
-    status: draft
+    status: reviewed
     source: ai
     text: My brother is tall, and my sister is short.
     translationVi: Anh trai tôi cao, còn chị gái tôi thấp.
   - key: en.sentence.my-parents-are-young
-    status: draft
+    status: reviewed
     source: ai
     text: My parents are young.
     translationVi: Bố mẹ tôi còn trẻ.
   - key: en.sentence.i-have-a-cat-and-you
-    status: draft
+    status: reviewed
     source: ai
     text: I have a cat. And you?
     translationVi: Mình có một con mèo. Còn bạn?
   - key: en.sentence.i-have-a-dog
-    status: draft
+    status: reviewed
     source: ai
     text: I have a dog.
     translationVi: Mình có một con chó.
   - key: en.sentence.my-sister-has-a-child
-    status: draft
+    status: reviewed
     source: ai
     text: My sister has a child.
     translationVi: Chị gái mình có một đứa con.
   - key: en.sentence.her-husband-is-a-doctor
-    status: draft
+    status: reviewed
     source: ai
     text: Her husband is a doctor.
     translationVi: Chồng chị ấy là bác sĩ.
@@ -322,7 +322,7 @@ passages:
     lesson: en.a1.u02.l01
     kind: reading
     title: Gia đình của Lan
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.my-name-is-lan }
@@ -334,7 +334,7 @@ passages:
     lesson: en.a1.u02.l02
     kind: dialogue
     title: Gặp anh trai Lan
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.hi-mark-this-is-my-brother }
@@ -346,7 +346,7 @@ passages:
     lesson: en.a1.u02.l03
     kind: reading
     title: Ảnh gia đình
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.this-is-my-grandmother }
@@ -357,7 +357,7 @@ passages:
     lesson: en.a1.u02.l04
     kind: dialogue
     title: Gia đình và thú cưng
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.i-have-a-cat-and-you }
