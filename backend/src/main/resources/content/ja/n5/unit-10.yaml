@@ -17,11 +17,12 @@ units:
           - ja.word.yasumi
           - ja.word.natsuyasumi
           - ja.word.hoshii
+          - ja.word.au
           - ja.grammar.tai
           - ja.grammar.hoshii-ga
           - ja.sentence.watashi-wa-ryokou-e-ikitai-desu
           - ja.sentence.ocha-wo-nomitai-desu
-          - ja.sentence.watashi-wa-eiga-wo-mitai-desu
+          - ja.sentence.watashi-wa-eiga-wo-mitaku-nai-desu
           - ja.sentence.pan-ga-tabetai-desu
           - ja.sentence.mizu-wo-nomitaku-nai-desu
           - ja.sentence.natsuyasumi-ni-tomodachi-to-aitai-desu
@@ -35,7 +36,6 @@ units:
         title: Cùng làm nhé
         status: draft
         items:
-          - ja.word.au
           - ja.word.tsukuru
           - ja.grammar.masen-ka
           - ja.grammar.mashou
@@ -43,7 +43,7 @@ units:
           - ja.sentence.issho-ni-tabemashou
           - ja.sentence.issho-ni-eiga-wo-mimasen-ka
           - ja.sentence.ocha-wo-nomimasen-ka
-          - ja.sentence.ashita-issho-ni-aimashou
+          - ja.sentence.ashita-aimashou
           - ja.sentence.shichiji-ni-kimashou
           - ja.sentence.issho-ni-tsukurimashou
           - ja.sentence.pan-wo-tsukurimasen-ka
@@ -58,11 +58,11 @@ grammar:
     pattern: V ます-bỏ + たいです
     meaningVi: muốn V
     explanationVi: >-
-      Muốn làm gì: bỏ ます của động từ rồi thêm たいです: 食べます → 食べたいです, 行きます → 行きたいです. Vật muốn tác động dùng を hoặc が đều được: お茶を飲みたいです／お茶が飲みたいです. Phủ định: ～たくないです (飲みたくないです). Chỉ nói về mong muốn của chính mình; hỏi người khác: 何を見たいですか。
+      Muốn làm gì: lấy dạng bỏ ます của động từ (thân động từ) rồi thêm たいです: 食べます → 食べたいです, 行きます → 行きたいです. Vật muốn tác động dùng を hoặc が đều được: お茶を飲みたいです／お茶が飲みたいです. ～たい chia như tính từ い, nên phủ định là ～たくないです (飲みたくないです). Chỉ nói về mong muốn của chính mình; hỏi người khác: 何を見たいですか。
     level: n5
     examples:
       - ja.sentence.ocha-wo-nomitai-desu
-      - ja.sentence.watashi-wa-eiga-wo-mitai-desu
+      - ja.sentence.pan-ga-tabetai-desu
       - ja.sentence.mizu-wo-nomitaku-nai-desu
   - key: ja.grammar.hoshii-ga
     status: draft
@@ -75,14 +75,13 @@ grammar:
     examples:
       - ja.sentence.watashi-wa-kuruma-ga-hoshii-desu
       - ja.sentence.atarashii-tokei-ga-hoshii-desu
-      - ja.sentence.pan-ga-tabetai-desu
   - key: ja.grammar.masen-ka
     status: draft
     source: ai
     pattern: V ませんか
-    meaningVi: bạn có … không (lời rủ)
+    meaningVi: … nhé? ／ cùng … không?
     explanationVi: >-
-      Rủ nhẹ nhàng bằng dạng phủ định của ます thêm か: 一緒に映画を見ませんか。 Nghĩa đen hỏi "bạn không … sao?", dùng như lời mời lịch sự, khác với V ますか (hỏi thông tin).
+      Rủ nhẹ nhàng bằng dạng phủ định của ます thêm か: 一緒に映画を見ませんか。 Nghĩa đen hỏi "bạn không … sao?", dùng như lời mời lịch sự. Khác V ますか (hỏi có hay không, thông tin). Trả lời nhận lời: はい、V ましょう。
     level: n5
     examples:
       - ja.sentence.issho-ni-eiga-wo-mimasen-ka
@@ -115,13 +114,13 @@ sentences:
     reading: おちゃをのみたいです。
     furigana: お茶[ちゃ]を飲[の]みたいです。
     translationVi: Tôi muốn uống trà.
-  - key: ja.sentence.watashi-wa-eiga-wo-mitai-desu
+  - key: ja.sentence.watashi-wa-eiga-wo-mitaku-nai-desu
     status: draft
     source: learnflow
-    text: 私は映画を見たいです。
-    reading: わたしはえいがをみたいです。
-    furigana: 私[わたし]は映画[えいが]を見[み]たいです。
-    translationVi: Tôi muốn xem phim.
+    text: 私は映画を見たくないです。
+    reading: わたしはえいがをみたくないです。
+    furigana: 私[わたし]は映画[えいが]を見[み]たくないです。
+    translationVi: Tôi không muốn xem phim.
   - key: ja.sentence.pan-ga-tabetai-desu
     status: draft
     source: learnflow
@@ -142,7 +141,7 @@ sentences:
     text: 夏休みに友達と会いたいです。
     reading: なつやすみにともだちとあいたいです。
     furigana: 夏休[なつやす]みに友達[ともだち]と会[あ]いたいです。
-    translationVi: Kỳ nghỉ hè tôi muốn gặp bạn.
+    translationVi: Kỳ nghỉ hè, tôi muốn gặp bạn bè.
   - key: ja.sentence.watashi-wa-kuruma-ga-hoshii-desu
     status: draft
     source: learnflow
@@ -212,14 +211,14 @@ sentences:
     text: お茶を飲みませんか。
     reading: おちゃをのみませんか。
     furigana: お茶[ちゃ]を飲[の]みませんか。
-    translationVi: Bạn uống trà không?
-  - key: ja.sentence.ashita-issho-ni-aimashou
+    translationVi: Mình uống trà nhé?
+  - key: ja.sentence.ashita-aimashou
     status: draft
     source: learnflow
-    text: 明日、一緒に会いましょう。
-    reading: あした、いっしょにあいましょう。
-    furigana: 明日[あした]、一緒[いっしょ]に会[あ]いましょう。
-    translationVi: Ngày mai cùng gặp nhau nhé.
+    text: 明日、会いましょう。
+    reading: あした、あいましょう。
+    furigana: 明日[あした]、会[あ]いましょう。
+    translationVi: Ngày mai gặp nhau nhé.
   - key: ja.sentence.shichiji-ni-kimashou
     status: draft
     source: learnflow
@@ -251,10 +250,10 @@ sentences:
   - key: ja.sentence.mimashou
     status: draft
     source: learnflow
-    text: 見ましょう。
-    reading: みましょう。
-    furigana: 見[み]ましょう。
-    translationVi: Cùng xem nhé.
+    text: はい、見ましょう。
+    reading: はい、みましょう。
+    furigana: はい、見[み]ましょう。
+    translationVi: Vâng, cùng xem nhé.
   - key: ja.sentence.shichiji-ni-ikimasen-ka
     status: draft
     source: learnflow
@@ -290,7 +289,7 @@ words:
     meaningsEn: ["holiday", "day off", "absence"]
     partOfSpeech: [noun]
     level: n5
-    note: "Ngày nghỉ, kỳ nghỉ; cũng là việc nghỉ ngơi (休む)."
+    note: "Ngày nghỉ, kỳ nghỉ, việc nghỉ ngơi."
   - key: "ja.word.natsuyasumi"
     status: draft
     source: ai
@@ -330,7 +329,7 @@ words:
     meaningsEn: ["to make, to create"]
     partOfSpeech: [verb]
     level: n5
-    note: "Nhóm 1 (る → り + ます): 作ります (ngoại lệ không phải nhóm 2)."
+    note: "Nhóm 1 (る → り + ます): 作ります. Chú ý: đuôi る nhưng không phải nhóm 2."
 passages:
   - key: ja.passage.n5.u10.l01
     lesson: ja.n5.u10.l01
