@@ -130,6 +130,14 @@ chữ/âm đã dạy tới unit đó (không vượt nội dung unit dạy).
   từ CEFR-J không có (tên nước, cụm cố định) thì LearnFlow tự gán, ghi trong `data/*.fixes.tsv`. Câu Tatoeba ghi
   cả tác giả câu Anh và câu Việt: `sourceAuthor: CK; vi tucm`.
 
+## Tiếng Trung (R9, HSK 1)
+
+- Thư mục `content/zh/`; khoá `zh.course.hsk1`, unit `zh.hsk1.u00`…, chữ Hán giản thể, cấp `hsk1`. Khoá đang `enabled=false`
+  cho tới khi người đọc được tiếng Trung xác nhận nội dung.
+- `reading` là **Pinyin có dấu thanh**, âm tiết cách nhau một khoảng trắng (`nǐ hǎo`); không có `furigana`/`kana`.
+  Chữ Hán đơn dùng key `zh.hanzi.<chữ>`, `readings` có `pinyin`.
+- Nghĩa Việt viết tay hoặc AI nháp, `status: draft` đến khi có người duyệt. Nguồn và giấy phép: bảng §3 của plan chính.
+
 ## Nguyên tắc
 
 - **File YAML trong thư mục nội dung là nguồn sự thật.** Duyệt nội dung chính là review PR.

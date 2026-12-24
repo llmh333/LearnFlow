@@ -60,19 +60,19 @@
 - [x] `ChineseRules` + `ContentBundle` (Pinyin, cấm kana/furigana) + unit test (#119; ContentBundle không cần đổi)
 - [ ] `QuestionPicker` hồ sơ `PINYIN`, `MEANING_TO_WRITTEN` + unit test — đổi thiết kế: dùng lại `WORD_TO_READING` và `MEANING_TO_KANA` (gõ Pinyin ở frontend), chưa có `MEANING_TO_WRITTEN`
 - [x] `GrammarCloze` cho tiếng Trung (lớp từ D86) + `GrammarClozeContentTest` chạy cả nội dung `zh`
-- [ ] `WordMatcher` tra từ dài nhất cho `zh` + unit test
-- [ ] Integration test: người học ba ngôn ngữ chỉ thấy thẻ/lỗi/bài của ngôn ngữ đang học; streak chung
+- [x] `WordMatcher` tra từ dài nhất cho `zh` + unit test — khớp theo chữ Hán, test `chinese_prefersTheLongestWrittenWord_andIgnoresPinyinReadings`
+- [x] Integration test: người học ba ngôn ngữ chỉ thấy thẻ/bài của ngôn ngữ đang học (`StudyLanguageIntegrationTest`, ja/en/zh); lỗi và streak chung chưa có test riêng
 
 ### B. Nội dung HSK 1 — `phase/r9-chinese/content-*`
 - [ ] `scripts/content/zh/` + test script
 - [x] Unit 0–3 (từ, ngữ pháp, câu, hội thoại/bài đọc, `canDo`) + `content-reviewer` — đã merge ở trạng thái draft (#120), chưa có người duyệt
-- [ ] Unit 4–5
-- [ ] `content.md`, `content-reviewer.md` có mục tiếng Trung
+- [x] Unit 4–5 — đã merge ở trạng thái draft (#122, #125), chưa có người duyệt
+- [x] `content.md`, `content-reviewer.md` có mục tiếng Trung
 
 ### C. Frontend — `phase/r9-chinese/frontend`
-- [ ] `useStudyLanguage` cho `zh`; `lang`, font, TTS/nhận giọng `zh-CN` + test
+- [x] `useStudyLanguage` cho `zh`; TTS/nhận giọng `zh-CN` (`lib/speech.ts`, `speech.test.ts`); font chưa kiểm
 - [ ] Gõ và chấm Pinyin (dấu/số thanh), kiểu hỏi `WORD_TO_READING`, `MEANING_TO_WRITTEN` + test — phần gõ Pinyin đã làm (#121)
-- [ ] Dòng Pinyin bật/tắt ở bài đọc/hội thoại; tra từ dài nhất + test
+- [x] Dòng Pinyin bật/tắt ở bài đọc/hội thoại (`PassageReader`: công tắc đổi nhãn thành Pinyin cho `zh`) + test; tra từ dài nhất (xem WordMatcher)
 - [x] Onboarding nhánh tiếng Trung + bài xếp lớp + test
 - [ ] Mock mode unit 0–1
 

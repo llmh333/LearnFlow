@@ -148,4 +148,45 @@ class StudyLanguageIntegrationTest extends AbstractIntegrationTest {
         }
         assertThat(totalDue(token)).isEqualTo(1);
     }
+
+    @Test
+    void chineseLearner_seesOnlyChineseCourses_andJapaneseCardsStayHidden() {
+        String email = "lang-c-" + System.nanoTime() + "@example.com";
+        String token = register(email);
+        Long wordId =
+                client().get()
+                        .uri("/api/v1/learning/lessons/ja.n5.u00.l01")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .exchange()
+                        .expectStatus()
+                        .isOk()
+                        .expectBody(LessonResponse.class)
+                        .returnResult()
+                        .getResponseBody()
+                        .words()
+                        .getFirst()
+                        .id();
+        client().post()
+                .uri("/api/v1/reviews/words/" + wordId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectStatus()
+                .isCreated();
+
+        jdbc.update("update language set enabled = true where code = 'zh'");
+        try {
+            patchLanguage(token, "zh").expectStatus().isOk();
+
+            assertThat(totalDue(token)).isZero();
+            assertThat(courses(token)).isNotEmpty().allMatch(c -> c.language().equals("zh"));
+        } finally {
+            jdbc.update("update language set enabled = false where code = 'zh'");
+            jdbc.update(
+                    "update user_profile set study_language_id ="
+                            + " (select id from language where code = 'ja')"
+                            + " where user_id = (select id from app_user where email = ?)",
+                    email);
+        }
+        assertThat(totalDue(token)).isEqualTo(1);
+    }
 }
