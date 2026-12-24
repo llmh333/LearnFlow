@@ -1,4 +1,4 @@
-# A1 Unit 10 — Chuyện đã xảy ra (R8). Words: unit-07-10.words.yaml. AI-drafted; a person must review
+# A1 Unit 10 — Chuyện đã xảy ra (R8). Words: unit-07-10.words.yaml. AI-drafted, content-reviewer checked, marked reviewed by the project owner (no native speaker pass yet)
 # before flipping status to reviewed.
 units:
   - key: en.a1.u10
@@ -11,11 +11,11 @@ units:
       - 'Dùng was／were: "I was tired. They were at home."'
       - 'Kể việc đã làm với động từ có quy tắc và bất quy tắc: "I visited my grandmother. We went to the park."'
       - 'Phủ định và hỏi quá khứ: "I did not go. Did you see the movie?"'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a1.u10.l01
         title: Hôm qua
-        status: draft
+        status: reviewed
         items:
           - en.word.yesterday
           - en.word.last
@@ -38,7 +38,7 @@ units:
           - en.sentence.sleep-well-today
       - key: en.a1.u10.l02
         title: Việc đã làm
-        status: draft
+        status: reviewed
         items:
           - en.word.visit
           - en.word.call
@@ -56,7 +56,7 @@ units:
           - en.sentence.then-she-visited-her-grandmother
       - key: en.a1.u10.l03
         title: Động từ bất quy tắc
-        status: draft
+        status: reviewed
         items:
           - en.word.see
           - en.word.make
@@ -78,7 +78,7 @@ units:
           - en.sentence.he-gave-the-cake-to-his-friend
       - key: en.a1.u10.l04
         title: Kỳ nghỉ
-        status: draft
+        status: reviewed
         items:
           - en.word.holiday
           - en.word.trip
@@ -102,7 +102,7 @@ units:
 
 grammar:
   - key: en.grammar.was-were
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + was／were + Adj／N／at + N ・ S + was／were + not + Adj／N／at + N ・ was／were + S + Adj／N／at + N
     meaningVi: S đã (là／ở) … ・ S đã không (là／ở) … ・ S đã (là／ở) … phải không?
@@ -117,7 +117,7 @@ grammar:
       - en.sentence.they-were-at-home
       - en.sentence.were-you-at-school-yesterday
   - key: en.grammar.past-simple
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + Verb + yesterday／last + N ・ S + Verb + N + ago
     meaningVi: S đã làm gì (hôm qua／tuần trước／… trước)
@@ -134,7 +134,7 @@ grammar:
       - en.sentence.we-went-to-the-park-last-week
       - en.sentence.she-called-me-two-days-ago
   - key: en.grammar.did-questions
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + did + not + Verb ・ did + S + Verb ・ what + did + S + Verb
     meaningVi: S đã không V ・ S đã V chưa／phải không? ・ S đã V cái gì?
@@ -150,242 +150,242 @@ grammar:
 
 sentences:
   - key: en.sentence.i-was-tired-yesterday
-    status: draft
+    status: reviewed
     source: ai
     text: I was tired yesterday.
     translationVi: Hôm qua tôi mệt.
   - key: en.sentence.i-was-busy-last-week
-    status: draft
+    status: reviewed
     source: ai
     text: I was busy last week.
     translationVi: Tuần trước tôi bận.
   - key: en.sentence.they-were-at-home
-    status: draft
+    status: reviewed
     source: ai
     text: They were at home.
     translationVi: Họ đã ở nhà.
   - key: en.sentence.she-was-not-at-school-yesterday
-    status: draft
+    status: reviewed
     source: ai
     text: She was not at school yesterday.
     translationVi: Hôm qua cô ấy không ở trường.
   - key: en.sentence.we-were-not-hungry
-    status: draft
+    status: reviewed
     source: ai
     text: We were not hungry.
     translationVi: Lúc đó chúng tôi không đói.
   - key: en.sentence.were-you-at-school-yesterday
-    status: draft
+    status: reviewed
     source: ai
     text: Were you at school yesterday?
     translationVi: Hôm qua bạn có ở trường không?
   - key: en.sentence.yes-i-was
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, I was.
     translationVi: Ừ, tôi đã ở trường.
   - key: en.sentence.my-sister-was-at-home-two-days-ago
-    status: draft
+    status: reviewed
     source: ai
     text: My sister was at home two days ago.
     translationVi: Hai ngày trước chị tôi ở nhà.
   - key: en.sentence.where-were-you-yesterday
-    status: draft
+    status: reviewed
     source: ai
     text: Where were you yesterday?
     translationVi: Hôm qua bạn ở đâu?
   - key: en.sentence.i-was-at-home
-    status: draft
+    status: reviewed
     source: ai
     text: I was at home.
     translationVi: Tôi đã ở nhà.
   - key: en.sentence.were-you-tired
-    status: draft
+    status: reviewed
     source: ai
     text: Were you tired?
     translationVi: Hôm qua bạn mệt à?
   - key: en.sentence.yes-i-was-i-was-busy
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, I was. I was busy.
     translationVi: Ừ, tôi đã mệt. Tôi bận.
   - key: en.sentence.sleep-well-today
-    status: draft
+    status: reviewed
     source: ai
     text: Sleep well today.
     translationVi: Hôm nay hãy ngủ cho khoẻ.
   - key: en.sentence.i-visited-my-grandmother-yesterday
-    status: draft
+    status: reviewed
     source: ai
     text: I visited my grandmother yesterday.
     translationVi: Hôm qua tôi đã đến thăm bà.
   - key: en.sentence.she-called-me-two-days-ago
-    status: draft
+    status: reviewed
     source: ai
     text: She called me two days ago.
     translationVi: Hai ngày trước cô ấy đã gọi cho tôi.
   - key: en.sentence.the-movie-started-at-nine
-    status: draft
+    status: reviewed
     source: ai
     text: The movie started at nine.
     translationVi: Bộ phim bắt đầu lúc chín giờ.
   - key: en.sentence.the-movie-finished-at-ten
-    status: draft
+    status: reviewed
     source: ai
     text: The movie finished at ten.
     translationVi: Bộ phim kết thúc lúc mười giờ.
   - key: en.sentence.we-visited-a-museum-last-week
-    status: draft
+    status: reviewed
     source: ai
     text: We visited a museum last week.
     translationVi: Tuần trước chúng tôi đã đến thăm một bảo tàng.
   - key: en.sentence.i-finished-my-work
-    status: draft
+    status: reviewed
     source: ai
     text: I finished my work.
     translationVi: Tôi đã làm xong việc.
   - key: en.sentence.last-sunday-lan-started-work-at-nine
-    status: draft
+    status: reviewed
     source: ai
     text: Last Sunday, Lan started work at nine.
     translationVi: Chủ nhật tuần trước, Lan bắt đầu làm việc lúc chín giờ.
   - key: en.sentence.she-finished-at-ten-and-called-her-mother
-    status: draft
+    status: reviewed
     source: ai
     text: She finished at ten and called her mother.
     translationVi: Cô ấy xong lúc mười giờ và gọi cho mẹ.
   - key: en.sentence.then-she-visited-her-grandmother
-    status: draft
+    status: reviewed
     source: ai
     text: Then she visited her grandmother.
     translationVi: Sau đó cô ấy đến thăm bà.
   - key: en.sentence.we-went-to-the-park-last-week
-    status: draft
+    status: reviewed
     source: ai
     text: We went to the park last week.
     translationVi: Tuần trước chúng tôi đã đến công viên.
   - key: en.sentence.i-saw-a-good-movie
-    status: draft
+    status: reviewed
     source: ai
     text: I saw a good movie.
     translationVi: Tôi đã xem một bộ phim hay.
   - key: en.sentence.my-mother-made-a-cake
-    status: draft
+    status: reviewed
     source: ai
     text: My mother made a cake.
     translationVi: Mẹ tôi đã làm một chiếc bánh.
   - key: en.sentence.he-gave-me-a-book
-    status: draft
+    status: reviewed
     source: ai
     text: He gave me a book.
     translationVi: Anh ấy đã đưa cho tôi một quyển sách.
   - key: en.sentence.she-said-hello
-    status: draft
+    status: reviewed
     source: ai
     text: She said hello.
     translationVi: Cô ấy đã chào.
   - key: en.sentence.i-thought-it-was-a-good-movie
-    status: draft
+    status: reviewed
     source: ai
     text: I thought it was a good movie.
     translationVi: Tôi nghĩ đó là một bộ phim hay.
   - key: en.sentence.i-knew-his-name
-    status: draft
+    status: reviewed
     source: ai
     text: I knew his name.
     translationVi: Tôi đã biết tên anh ấy.
   - key: en.sentence.i-ate-rice-and-fish
-    status: draft
+    status: reviewed
     source: ai
     text: I ate rice and fish.
     translationVi: Tôi đã ăn cơm và cá.
   - key: en.sentence.i-bought-a-new-hat
-    status: draft
+    status: reviewed
     source: ai
     text: I bought a new hat.
     translationVi: Tôi đã mua một chiếc mũ mới.
   - key: en.sentence.yesterday-mark-went-to-the-market
-    status: draft
+    status: reviewed
     source: ai
     text: Yesterday Mark went to the market.
     translationVi: Hôm qua Mark đã đi chợ.
   - key: en.sentence.he-bought-some-fruit-and-made-a-cake
-    status: draft
+    status: reviewed
     source: ai
     text: He bought some fruit and made a cake.
     translationVi: Anh ấy đã mua trái cây và làm một chiếc bánh.
   - key: en.sentence.he-gave-the-cake-to-his-friend
-    status: draft
+    status: reviewed
     source: ai
     text: He gave the cake to his friend.
     translationVi: Anh ấy đã tặng chiếc bánh cho bạn.
   - key: en.sentence.i-did-not-go-to-school-yesterday
-    status: draft
+    status: reviewed
     source: ai
     text: I did not go to school yesterday.
     translationVi: Hôm qua tôi không đi học.
   - key: en.sentence.did-you-see-the-movie
-    status: draft
+    status: reviewed
     source: ai
     text: Did you see the movie?
     translationVi: Bạn đã xem bộ phim đó chưa?
   - key: en.sentence.yes-i-did
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, I did.
     translationVi: Rồi, tôi đã xem.
   - key: en.sentence.no-i-did-not
-    status: draft
+    status: reviewed
     source: ai
     text: No, I did not.
     translationVi: Không, tôi không xem.
   - key: en.sentence.what-did-you-do-yesterday
-    status: draft
+    status: reviewed
     source: ai
     text: What did you do yesterday?
     translationVi: Hôm qua bạn đã làm gì?
   - key: en.sentence.we-had-a-holiday-last-summer
-    status: draft
+    status: reviewed
     source: ai
     text: We had a holiday last summer.
     translationVi: Mùa hè năm ngoái chúng tôi có một kỳ nghỉ.
   - key: en.sentence.the-trip-was-fun
-    status: draft
+    status: reviewed
     source: ai
     text: The trip was fun.
     translationVi: Chuyến đi đã rất vui.
   - key: en.sentence.the-movie-was-good
-    status: draft
+    status: reviewed
     source: ai
     text: The movie was good.
     translationVi: Bộ phim đã hay.
   - key: en.sentence.we-did-not-have-much-money
-    status: draft
+    status: reviewed
     source: ai
     text: We did not have much money.
     translationVi: Lúc đó chúng tôi không có nhiều tiền.
   - key: en.sentence.what-did-you-do-last-summer
-    status: draft
+    status: reviewed
     source: ai
     text: What did you do last summer?
     translationVi: Mùa hè năm ngoái bạn đã làm gì?
   - key: en.sentence.i-went-to-japan-with-my-family
-    status: draft
+    status: reviewed
     source: ai
     text: I went to Japan with my family.
     translationVi: Tôi đã đến Nhật cùng gia đình.
   - key: en.sentence.was-it-fun
-    status: draft
+    status: reviewed
     source: ai
     text: Was it fun?
     translationVi: Chuyến đi có vui không?
   - key: en.sentence.yes-it-was-we-visited-a-museum-and-saw-a-good-movie
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, it was. We visited a museum and saw a good movie.
     translationVi: Có. Chúng tôi đã thăm một bảo tàng và xem một bộ phim hay.
   - key: en.sentence.i-did-not-have-a-holiday-last-summer
-    status: draft
+    status: reviewed
     source: ai
     text: I did not have a holiday last summer.
     translationVi: Mùa hè năm ngoái tôi không có kỳ nghỉ nào.
@@ -395,7 +395,7 @@ passages:
     lesson: en.a1.u10.l01
     kind: dialogue
     title: Hôm qua bạn ở đâu?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.where-were-you-yesterday }
@@ -407,7 +407,7 @@ passages:
     lesson: en.a1.u10.l02
     kind: reading
     title: Chủ nhật của Lan
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.last-sunday-lan-started-work-at-nine }
@@ -417,7 +417,7 @@ passages:
     lesson: en.a1.u10.l03
     kind: reading
     title: Một ngày của Mark
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.yesterday-mark-went-to-the-market }
@@ -427,7 +427,7 @@ passages:
     lesson: en.a1.u10.l04
     kind: dialogue
     title: Kỳ nghỉ hè
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.what-did-you-do-last-summer }

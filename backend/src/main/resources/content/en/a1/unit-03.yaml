@@ -13,11 +13,11 @@ units:
       - 'Hỏi được câu có/không với be và trả lời ngắn: "Is this your bag? – Yes, it is. / No, it isn''t."'
       - 'Nói được về nhiều đồ vật với these/those và danh từ số nhiều: "These are my books."'
       - 'Tả được đồ vật bằng màu và kích cỡ, tính từ đứng trước danh từ: "a small red bag".'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a1.u03.l01
         title: Trong lớp học
-        status: draft
+        status: reviewed
         items:
           - en.word.book
           - en.word.pen
@@ -34,7 +34,7 @@ units:
           - en.sentence.tatoeba-55769
       - key: en.a1.u03.l02
         title: Cái này hay cái kia?
-        status: draft
+        status: reviewed
         items:
           - en.word.that
           - en.word.door
@@ -50,7 +50,7 @@ units:
           - en.sentence.tatoeba-13091267
       - key: en.a1.u03.l03
         title: Nhiều đồ vật
-        status: draft
+        status: reviewed
         items:
           - en.word.these
           - en.word.those
@@ -67,7 +67,7 @@ units:
           - en.sentence.tatoeba-2251141
       - key: en.a1.u03.l04
         title: Màu sắc và kích cỡ
-        status: draft
+        status: reviewed
         items:
           - en.word.color
           - en.word.red
@@ -89,7 +89,7 @@ units:
 
 grammar:
   - key: en.grammar.what-is-this
-    status: draft
+    status: reviewed
     source: ai
     pattern: what + is + this ・ it + is + a／an + N
     meaningVi: đây là cái gì? – nó là một N
@@ -101,7 +101,7 @@ grammar:
       - en.sentence.what-is-this
       - en.sentence.it-is-a-book
   - key: en.grammar.is-this
-    status: draft
+    status: reviewed
     source: ai
     pattern: is + this／that + N
     meaningVi: đây / kia có phải là N không?
@@ -115,7 +115,7 @@ grammar:
       - en.sentence.tatoeba-6358160
       - en.sentence.is-that-your-phone
   - key: en.grammar.these-those
-    status: draft
+    status: reviewed
     source: ai
     pattern: these／those + are + N-s
     meaningVi: những cái này / những cái kia là N
@@ -129,7 +129,7 @@ grammar:
       - en.sentence.those-are-apples
       - en.sentence.tatoeba-5502211
   - key: en.grammar.adjective-noun
-    status: draft
+    status: reviewed
     source: ai
     pattern: a／an + Adj + N
     meaningVi: một N Adj (tính từ đứng trước danh từ)
@@ -145,202 +145,202 @@ grammar:
 
 sentences:
   - key: en.sentence.what-is-this
-    status: draft
+    status: reviewed
     source: ai
     text: What is this?
     translationVi: Đây là cái gì?
   - key: en.sentence.it-is-a-book
-    status: draft
+    status: reviewed
     source: ai
     text: It is a book.
     translationVi: Đó là một quyển sách.
   - key: en.sentence.tatoeba-413821
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 413821
     sourceAuthor: CK; vi dotheduyet1999 #9183316
     text: What's this?
     translationVi: Đây là cái gì?
   - key: en.sentence.tatoeba-55769
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 55769
     sourceAuthor: CK; vi leucammieuvu #13726747
     text: This is a desk.
     translationVi: Đây là một cái bàn.
   - key: en.sentence.tatoeba-66989
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 66989
     sourceAuthor: CK; vi LearnFlow
     text: What's that?
     translationVi: Kia là cái gì?
   - key: en.sentence.tatoeba-6274778
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 6274778
     sourceAuthor: CK; vi mqd #11108907 (edited)
     text: Is this your bag?
     translationVi: Đây có phải túi của bạn không?
   - key: en.sentence.tatoeba-6358160
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 6358160
     sourceAuthor: CK; vi leucammieuvu #13380640 (edited)
     text: Is that a pencil?
     translationVi: Kia có phải là bút chì không?
   - key: en.sentence.is-that-your-phone
-    status: draft
+    status: reviewed
     source: ai
     text: Is that your phone?
     translationVi: Kia có phải điện thoại của bạn không?
   - key: en.sentence.tatoeba-13091267
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 13091267
     sourceAuthor: rul; vi leucammieuvu #13901191
     text: That's your book.
     translationVi: Đấy là quyển sách của bạn.
   - key: en.sentence.these-are-my-books
-    status: draft
+    status: reviewed
     source: ai
     text: These are my books.
     translationVi: Đây là những quyển sách của tôi.
   - key: en.sentence.those-are-apples
-    status: draft
+    status: reviewed
     source: ai
     text: Those are apples.
     translationVi: Kia là những quả táo.
   - key: en.sentence.tatoeba-5502211
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 5502211
     sourceAuthor: CK; vi chaule3 #11412646
     text: Those are my daughters.
     translationVi: Đó là các con gái tôi.
   - key: en.sentence.tatoeba-2251141
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 2251141
     sourceAuthor: CK; vi leucammieuvu #13608470
     text: That's my umbrella.
     translationVi: Đấy là cái ô của tôi.
   - key: en.sentence.tatoeba-3821226
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 3821226
     sourceAuthor: CK; vi leucammieuvu #13634544
     text: It's red.
     translationVi: Cái này màu đỏ.
   - key: en.sentence.tatoeba-441382
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 441382
     sourceAuthor: CK; vi truongap #5161367
     text: This dog is white.
     translationVi: Con chó này màu trắng.
   - key: en.sentence.tatoeba-9467574
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 9467574
     sourceAuthor: CK; vi leucammieuvu #13600446
     text: It's a small dog.
     translationVi: Nó là một con chó nhỏ.
   - key: en.sentence.tatoeba-13232679
-    status: draft
+    status: reviewed
     source: tatoeba
     sourceRef: 13232679
     sourceAuthor: Vortarulo; vi nhuttan2004 #14033798
     text: I have a small dog.
     translationVi: Tôi có một con chó nhỏ.
   - key: en.sentence.this-is-a-new-phone
-    status: draft
+    status: reviewed
     source: ai
     text: This is a new phone.
     translationVi: Đây là một chiếc điện thoại mới.
   - key: en.sentence.the-bag-is-red
-    status: draft
+    status: reviewed
     source: ai
     text: The bag is red.
     translationVi: Cái túi màu đỏ.
   # Passage lines
   - key: en.sentence.what-is-this-mark
-    status: draft
+    status: reviewed
     source: ai
     text: Mark, what is this?
     translationVi: Mark ơi, đây là cái gì?
   - key: en.sentence.it-is-a-pencil
-    status: draft
+    status: reviewed
     source: ai
     text: It's a pencil.
     translationVi: Đó là một cây bút chì.
   - key: en.sentence.and-what-is-this
-    status: draft
+    status: reviewed
     source: ai
     text: And what is this?
     translationVi: Còn đây là cái gì?
   - key: en.sentence.it-is-a-pen
-    status: draft
+    status: reviewed
     source: ai
     text: It's a pen.
     translationVi: Đó là một cây bút.
   - key: en.sentence.is-this-your-key
-    status: draft
+    status: reviewed
     source: ai
     text: Is this your key?
     translationVi: Đây có phải chìa khóa của bạn không?
   - key: en.sentence.no-it-is-not
-    status: draft
+    status: reviewed
     source: ai
     text: No, it isn't.
     translationVi: Không phải.
   - key: en.sentence.is-that-your-key
-    status: draft
+    status: reviewed
     source: ai
     text: Is that your key?
     translationVi: Kia có phải chìa khóa của bạn không?
   - key: en.sentence.yes-it-is-thank-you
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, it is. Thank you!
     translationVi: Đúng rồi. Cảm ơn bạn!
   - key: en.sentence.these-are-my-cups
-    status: draft
+    status: reviewed
     source: ai
     text: These are my cups.
     translationVi: Đây là những cái cốc của tôi.
   - key: en.sentence.those-are-my-boxes
-    status: draft
+    status: reviewed
     source: ai
     text: Those are my boxes.
     translationVi: Kia là những cái hộp của tôi.
   - key: en.sentence.what-are-these
-    status: draft
+    status: reviewed
     source: ai
     text: What are these?
     translationVi: Đây là những cái gì?
   - key: en.sentence.they-are-eggs
-    status: draft
+    status: reviewed
     source: ai
     text: They're eggs.
     translationVi: Đó là trứng.
   - key: en.sentence.my-bag-is-big-and-black
-    status: draft
+    status: reviewed
     source: ai
     text: My bag is big and black.
     translationVi: Túi của tôi to và màu đen.
   - key: en.sentence.it-is-a-new-bag
-    status: draft
+    status: reviewed
     source: ai
     text: It's a new bag.
     translationVi: Đó là một cái túi mới.
   - key: en.sentence.lan-has-a-small-red-bag
-    status: draft
+    status: reviewed
     source: ai
     text: Lan has a small red bag.
     translationVi: Lan có một cái túi nhỏ màu đỏ.
   - key: en.sentence.her-phone-is-white
-    status: draft
+    status: reviewed
     source: ai
     text: Her phone is white.
     translationVi: Điện thoại của cô ấy màu trắng.
@@ -350,7 +350,7 @@ passages:
     lesson: en.a1.u03.l01
     kind: dialogue
     title: Đây là cái gì?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.what-is-this-mark }
@@ -362,7 +362,7 @@ passages:
     lesson: en.a1.u03.l02
     kind: dialogue
     title: Tìm chìa khóa
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.is-this-your-key }
@@ -373,7 +373,7 @@ passages:
     lesson: en.a1.u03.l03
     kind: dialogue
     title: Trong bếp
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.these-are-my-cups }
@@ -384,7 +384,7 @@ passages:
     lesson: en.a1.u03.l04
     kind: reading
     title: Túi của tôi
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.my-bag-is-big-and-black }

@@ -2,7 +2,7 @@
 # Vietnamese: hand-written/AI-drafted in en-a1-units-07-10.words.vi.tsv; a person must review before "reviewed".
 words:
   - key: "en.word.house"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:house"
     written: "house"
@@ -12,7 +12,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.room"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:room"
     written: "room"
@@ -22,7 +22,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.kitchen"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:kitchen"
     written: "kitchen"
@@ -32,7 +32,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.bathroom"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:bathroom"
     written: "bathroom"
@@ -42,7 +42,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.bedroom"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:bedroom"
     written: "bedroom"
@@ -52,7 +52,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.garden"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:garden"
     written: "garden"
@@ -62,7 +62,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.wall"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:wall"
     written: "wall"
@@ -72,7 +72,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.floor"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:floor"
     written: "floor"
@@ -82,7 +82,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.sofa"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:sofa"
     written: "sofa"
@@ -92,7 +92,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.lamp"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:lamp"
     written: "lamp"
@@ -102,7 +102,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.picture"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:picture"
     written: "picture"
@@ -112,7 +112,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.fridge"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:fridge"
     written: "fridge"
@@ -122,7 +122,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.toilet"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:toilet"
     written: "toilet"
@@ -133,7 +133,7 @@ words:
     level: "a1"
     note: "Ở Mỹ toilet là bồn cầu; nơi công cộng nói restroom hoặc bathroom."
   - key: "en.word.under"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:under"
     written: "under"
@@ -143,7 +143,7 @@ words:
     partOfSpeech: ["preposition"]
     level: "a1"
   - key: "en.word.behind"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:behind"
     written: "behind"
@@ -153,7 +153,7 @@ words:
     partOfSpeech: ["preposition"]
     level: "a1"
   - key: "en.word.near"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:near"
     written: "near"
@@ -163,7 +163,7 @@ words:
     partOfSpeech: ["preposition"]
     level: "a1"
   - key: "en.word.between"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:between"
     written: "between"
@@ -173,7 +173,7 @@ words:
     partOfSpeech: ["preposition"]
     level: "a1"
   - key: "en.word.here"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:here"
     written: "here"
@@ -183,7 +183,7 @@ words:
     partOfSpeech: ["adverb"]
     level: "a1"
   - key: "en.word.there"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:there"
     written: "there"
@@ -193,7 +193,7 @@ words:
     partOfSpeech: ["adverb"]
     level: "a1"
   - key: "en.word.street"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:street"
     written: "street"
@@ -203,7 +203,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.bank"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:bank"
     written: "bank"
@@ -213,7 +213,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.hospital"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:hospital"
     written: "hospital"
@@ -223,7 +223,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.park"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:park"
     written: "park"
@@ -233,7 +233,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.library"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:library"
     written: "library"
@@ -243,7 +243,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.restaurant"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:restaurant"
     written: "restaurant"
@@ -253,7 +253,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.station"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:station"
     written: "station"
@@ -263,7 +263,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.hotel"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:hotel"
     written: "hotel"
@@ -273,7 +273,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.museum"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:museum"
     written: "museum"
@@ -283,7 +283,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.village"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:village"
     written: "village"
@@ -293,7 +293,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.supermarket"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:supermarket"
     written: "supermarket"
@@ -303,7 +303,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.weather"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:weather"
     written: "weather"
@@ -313,7 +313,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.rain"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:rain"
     written: "rain"
@@ -323,7 +323,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.snow"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:snow"
     written: "snow"
@@ -333,7 +333,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.sun"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:sun"
     written: "sun"
@@ -343,7 +343,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.wind"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:wind"
     written: "wind"
@@ -353,7 +353,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.cloud"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:cloud"
     written: "cloud"
@@ -363,7 +363,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.sunny"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:sunny"
     written: "sunny"
@@ -373,7 +373,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.rainy"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:rainy"
     written: "rainy"
@@ -383,7 +383,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.cloudy"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:cloudy"
     written: "cloudy"
@@ -393,7 +393,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.windy"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:windy"
     written: "windy"
@@ -403,7 +403,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.warm"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:warm"
     written: "warm"
@@ -413,7 +413,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.cool"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:cool"
     written: "cool"
@@ -423,7 +423,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.spring"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:spring"
     written: "spring"
@@ -433,7 +433,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.summer"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:summer"
     written: "summer"
@@ -443,7 +443,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.autumn"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:autumn"
     written: "autumn"
@@ -454,7 +454,7 @@ words:
     level: "a1"
     note: "Người Mỹ hay nói fall."
   - key: "en.word.winter"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:winter"
     written: "winter"
@@ -464,7 +464,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.shirt"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:shirt"
     written: "shirt"
@@ -474,7 +474,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.trousers"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:trousers"
     written: "trousers"
@@ -485,7 +485,7 @@ words:
     level: "a1"
     note: "Người Mỹ hay nói pants."
   - key: "en.word.dress"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:dress"
     written: "dress"
@@ -495,7 +495,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.skirt"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:skirt"
     written: "skirt"
@@ -505,7 +505,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.shoes"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:shoes"
     written: "shoes"
@@ -515,7 +515,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.hat"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:hat"
     written: "hat"
@@ -525,7 +525,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.coat"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:coat"
     written: "coat"
@@ -536,7 +536,7 @@ words:
     level: "a1"
     note: "coat là áo khoác dày mặc mùa lạnh; jacket là áo khoác ngắn, mỏng hơn."
   - key: "en.word.jacket"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:jacket"
     written: "jacket"
@@ -547,7 +547,7 @@ words:
     level: "a1"
     note: "jacket là áo khoác ngắn, mỏng hơn coat."
   - key: "en.word.wear"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:wear"
     written: "wear"
@@ -558,7 +558,7 @@ words:
     forms: ["wore", "worn"]
     level: "a1"
   - key: "en.word.run"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:run"
     written: "run"
@@ -569,7 +569,7 @@ words:
     forms: ["ran", "run"]
     level: "a1"
   - key: "en.word.swim"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:swim"
     written: "swim"
@@ -580,7 +580,7 @@ words:
     forms: ["swam", "swum"]
     level: "a1"
   - key: "en.word.sing"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:sing"
     written: "sing"
@@ -591,7 +591,7 @@ words:
     forms: ["sang", "sung"]
     level: "a1"
   - key: "en.word.dance"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:dance"
     written: "dance"
@@ -601,7 +601,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.sit"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:sit"
     written: "sit"
@@ -612,7 +612,7 @@ words:
     forms: ["sat"]
     level: "a1"
   - key: "en.word.stand"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:stand"
     written: "stand"
@@ -623,7 +623,7 @@ words:
     forms: ["stood"]
     level: "a2"
   - key: "en.word.talk"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:talk"
     written: "talk"
@@ -633,7 +633,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.laugh"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:laugh"
     written: "laugh"
@@ -643,7 +643,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.car"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:car"
     written: "car"
@@ -653,7 +653,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.bus"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:bus"
     written: "bus"
@@ -663,7 +663,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.train"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:train"
     written: "train"
@@ -673,7 +673,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.bike"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:bike"
     written: "bike"
@@ -683,7 +683,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.plane"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:plane"
     written: "plane"
@@ -693,7 +693,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.taxi"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:taxi"
     written: "taxi"
@@ -703,7 +703,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.ticket"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:ticket"
     written: "ticket"
@@ -713,7 +713,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.map"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:map"
     written: "map"
@@ -723,7 +723,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.road"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:road"
     written: "road"
@@ -733,7 +733,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.corner"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:corner"
     written: "corner"
@@ -743,7 +743,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.left"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:left"
     written: "left"
@@ -753,7 +753,7 @@ words:
     partOfSpeech: ["adjective", "adverb", "noun"]
     level: "a1"
   - key: "en.word.right"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:right"
     written: "right"
@@ -763,7 +763,7 @@ words:
     partOfSpeech: ["adjective", "adverb", "noun"]
     level: "a1"
   - key: "en.word.straight"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:straight"
     written: "straight"
@@ -773,7 +773,7 @@ words:
     partOfSpeech: ["adverb", "adjective"]
     level: "a1"
   - key: "en.word.turn"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:turn"
     written: "turn"
@@ -783,7 +783,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.stop"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:stop"
     written: "stop"
@@ -793,7 +793,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.drive"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:drive"
     written: "drive"
@@ -804,7 +804,7 @@ words:
     forms: ["drove", "driven"]
     level: "a2"
   - key: "en.word.ride"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:ride"
     written: "ride"
@@ -815,7 +815,7 @@ words:
     forms: ["rode", "ridden"]
     level: "a1"
   - key: "en.word.take"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:take"
     written: "take"
@@ -826,7 +826,7 @@ words:
     forms: ["took", "taken"]
     level: "a1"
   - key: "en.word.far"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:far"
     written: "far"
@@ -836,7 +836,7 @@ words:
     partOfSpeech: ["adjective", "adverb"]
     level: "a1"
   - key: "en.word.can"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:can"
     written: "can"
@@ -847,7 +847,7 @@ words:
     forms: ["could"]
     level: "a1"
   - key: "en.word.help"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:help"
     written: "help"
@@ -857,7 +857,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.speak"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:speak"
     written: "speak"
@@ -868,7 +868,7 @@ words:
     forms: ["spoke", "spoken"]
     level: "a1"
   - key: "en.word.airport"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:airport"
     written: "airport"
@@ -878,7 +878,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.traffic"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:traffic"
     written: "traffic"
@@ -888,7 +888,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.yesterday"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:yesterday"
     written: "yesterday"
@@ -898,7 +898,7 @@ words:
     partOfSpeech: ["adverb", "noun"]
     level: "a1"
   - key: "en.word.last"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:last"
     written: "last"
@@ -908,7 +908,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a2"
   - key: "en.word.ago"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:ago"
     written: "ago"
@@ -918,7 +918,7 @@ words:
     partOfSpeech: ["adverb"]
     level: "a1"
   - key: "en.word.see"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:see"
     written: "see"
@@ -929,7 +929,7 @@ words:
     forms: ["saw", "seen"]
     level: "a1"
   - key: "en.word.make"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:make"
     written: "make"
@@ -940,7 +940,7 @@ words:
     forms: ["made"]
     level: "a1"
   - key: "en.word.visit"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:visit"
     written: "visit"
@@ -950,7 +950,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.call"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:call"
     written: "call"
@@ -960,7 +960,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
   - key: "en.word.start"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:start"
     written: "start"
@@ -970,7 +970,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.finish"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:finish"
     written: "finish"
@@ -980,7 +980,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.give"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:give"
     written: "give"
@@ -991,7 +991,7 @@ words:
     forms: ["gave", "given"]
     level: "a1"
   - key: "en.word.say"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:say"
     written: "say"
@@ -1002,7 +1002,7 @@ words:
     forms: ["said"]
     level: "a1"
   - key: "en.word.think"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:think"
     written: "think"
@@ -1013,7 +1013,7 @@ words:
     forms: ["thought"]
     level: "a1"
   - key: "en.word.know"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:know"
     written: "know"
@@ -1024,7 +1024,7 @@ words:
     forms: ["knew", "known"]
     level: "a1"
   - key: "en.word.holiday"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:holiday"
     written: "holiday"
@@ -1035,7 +1035,7 @@ words:
     level: "a1"
     note: "Có nghĩa “ngày lễ” (public holiday); Mỹ hay nói vacation cho chuyến nghỉ."
   - key: "en.word.trip"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:trip"
     written: "trip"
@@ -1045,7 +1045,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.movie"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:movie"
     written: "movie"
@@ -1055,7 +1055,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.fun"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:fun"
     written: "fun"
@@ -1065,7 +1065,7 @@ words:
     partOfSpeech: ["noun", "adjective"]
     level: "a1"
   - key: "en.word.tired"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:tired"
     written: "tired"
@@ -1075,7 +1075,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.busy"
-    status: "draft"
+    status: "reviewed"
     source: "wiktionary"
     sourceRef: "wiktionary:busy"
     written: "busy"

@@ -93,8 +93,8 @@ class StudyLanguageIntegrationTest extends AbstractIntegrationTest {
                         .getResponseBody();
         assertThat(profile.studyLanguage()).isEqualTo("ja");
 
-        // English is seeded but not enabled until its course is reviewed (R8 step E).
-        patchLanguage(token, "en")
+        // Chinese is seeded but not enabled until its course is reviewed (R9 step E).
+        patchLanguage(token, "zh")
                 .expectStatus()
                 .isBadRequest()
                 .expectBody()
@@ -134,7 +134,6 @@ class StudyLanguageIntegrationTest extends AbstractIntegrationTest {
         assertThat(totalDue(token)).isEqualTo(1);
         assertThat(courses(token)).isNotEmpty().allMatch(c -> c.language().equals("ja"));
 
-        jdbc.update("update language set enabled = true where code = 'en'");
         try {
             patchLanguage(token, "en").expectStatus().isOk();
 
@@ -146,7 +145,6 @@ class StudyLanguageIntegrationTest extends AbstractIntegrationTest {
                             + " (select id from language where code = 'ja')"
                             + " where user_id = (select id from app_user where email = ?)",
                     email);
-            jdbc.update("update language set enabled = false where code = 'en'");
         }
         assertThat(totalDue(token)).isEqualTo(1);
     }

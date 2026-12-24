@@ -128,10 +128,10 @@
 - [x] Prompt tiếng Anh (IPA, nghĩa Việt, lỗi người Việt hay mắc); rà tình huống `en` cho A1; `UNIT` với unit tiếng Anh + test
 
 ### E. Mở cho người dùng
-- [ ] Unit 1–3 `reviewed`; migration bật `en` (`enabled = true`) trong PR riêng, chỉ merge khi A–D đã merge
+- [x] Unit 1–10 `reviewed` (chủ dự án giao quyền, chưa có người bản ngữ duyệt: `plan/product-english-paid.md` D89); migration bật `en` (V60)
 - [ ] Release dev → main; trên prod: tài khoản mới chọn English → học unit 1 → hôm sau Review có thẻ tiếng Anh, không có thẻ tiếng Nhật
 - [ ] Tài khoản tiếng Nhật cũ: Hôm nay, Review, luyện tập không đổi sau deploy
-- [ ] Unit 4–10: mỗi 2–3 unit một PR nội dung, qua `content-reviewer`
+- [x] Unit 4–10: mỗi 2–3 unit một PR nội dung, qua `content-reviewer` (#113, #117)
 - [ ] Decision log cập nhật nếu có thay đổi; tick checklist sau khi PR cuối merge
 
 ## Thứ tự và phụ thuộc
