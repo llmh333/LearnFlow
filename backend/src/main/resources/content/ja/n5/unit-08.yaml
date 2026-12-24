@@ -26,6 +26,7 @@ units:
           - ja.word.naka
           - ja.grammar.aru-iru
           - ja.grammar.ni-aru
+          - ja.grammar.no-ue
           - ja.sentence.tsukue-no-ue-ni-hon-ga-arimasu
           - ja.sentence.hako-no-naka-ni-neko-ga-imasu
           - ja.sentence.ki-no-shita-ni-inu-ga-imasu
@@ -38,6 +39,7 @@ units:
           - ja.sentence.neko-wa-hako-no-naka-ni-imasu
           - ja.sentence.heya-ni-neko-ga-imasu-ka
           - ja.sentence.neko-ga-imasu
+          - ja.sentence.ki-no-ue-ni-tori-ga-imasu
       - key: ja.n5.u08.l02
         title: Ở phía nào?
         status: draft
@@ -46,9 +48,8 @@ units:
           - ja.word.ushiro
           - ja.word.tonari
           - ja.word.soto
-          - ja.grammar.no-ue
           - ja.sentence.eki-no-mae-ni-mise-ga-arimasu
-          - ja.sentence.gakkou-no-ushiro-ni-machi-ga-arimasu
+          - ja.sentence.gakkou-no-ushiro-ni-eki-ga-arimasu
           - ja.sentence.eki-no-tonari-ni-ginkou-ga-arimasu
           - ja.sentence.heya-no-soto-ni-inu-ga-imasu
           - ja.sentence.inu-wa-ki-no-ushiro-ni-imasu
@@ -63,7 +64,7 @@ grammar:
     pattern: Nơi chốn に N が あります／います
     meaningVi: Ở nơi chốn có N
     explanationVi: >-
-      Nói "có" một vật hoặc một sinh vật ở một nơi: 机の上に本があります (có sách trên bàn). Với đồ vật và cây cối dùng あります (phủ định ありません); với người và động vật dùng います (phủ định いません). Nơi chốn + に đứng trước, vật được nói đến + が đứng sau. Hỏi: 部屋に猫がいますか。
+      Nói "có" một vật hoặc một sinh vật ở một nơi: 机の上に本があります (có sách trên bàn). Với đồ vật và cây cối dùng あります (phủ định ありません); với người và động vật dùng います (phủ định いません). Nơi chốn + に đứng trước, vật được nói đến + が đứng sau. Không dùng một động từ cho cả hai: 猫があります là sai. Hỏi: 部屋に猫がいますか。 Trả lời: 猫がいます／いません.
     level: n5
     examples:
       - ja.sentence.tsukue-no-ue-ni-hon-ga-arimasu
@@ -87,7 +88,7 @@ grammar:
     pattern: N の 上／下／中／前／後ろ／隣／外
     meaningVi: trên／dưới／trong／trước／sau／bên cạnh／ngoài N
     explanationVi: >-
-      Từ chỉ vị trí đứng sau の: 駅の前 (trước ga), 箱の中 (trong hộp), 駅の隣 (cạnh ga). Cấu trúc ngược tiếng Việt: danh từ trước, từ vị trí sau. Thường đi với に: 駅の前に店があります。 Khác 学校の後ろに町があります, nhưng 隣 chỉ vật sát nhau cùng loại.
+      Từ chỉ vị trí đứng sau の: 駅の前 (trước ga), 箱の中 (trong hộp), 駅の隣 (cạnh ga). Cấu trúc ngược tiếng Việt: danh từ trước, từ vị trí sau. Thường đi với に: 駅の前に店があります。 後ろ là phía sau (không nhất thiết sát nhau); 隣 là bên cạnh, sát nhau, thường cùng loại: 駅の隣に銀行があります。 Các từ này là danh từ, nên nói 駅の前 (không phải 駅前に như ở dạng ghép).
     level: n5
     examples:
       - ja.sentence.eki-no-mae-ni-mise-ga-arimasu
@@ -185,13 +186,20 @@ sentences:
     reading: えきのまえにみせがあります。
     furigana: 駅[えき]の前[まえ]に店[みせ]があります。
     translationVi: Trước ga có cửa hàng.
-  - key: ja.sentence.gakkou-no-ushiro-ni-machi-ga-arimasu
+  - key: ja.sentence.gakkou-no-ushiro-ni-eki-ga-arimasu
     status: draft
     source: learnflow
-    text: 学校の後ろに町があります。
-    reading: がっこうのうしろにまちがあります。
-    furigana: 学校[がっこう]の後[うし]ろに町[まち]があります。
-    translationVi: Sau trường có một thị trấn.
+    text: 学校の後ろに駅があります。
+    reading: がっこうのうしろにえきがあります。
+    furigana: 学校[がっこう]の後[うし]ろに駅[えき]があります。
+    translationVi: Sau trường có nhà ga.
+  - key: ja.sentence.ki-no-ue-ni-tori-ga-imasu
+    status: draft
+    source: learnflow
+    text: 木の上に鳥がいます。
+    reading: きのうえにとりがいます。
+    furigana: 木[き]の上[うえ]に鳥[とり]がいます。
+    translationVi: Trên cây có con chim.
   - key: ja.sentence.eki-no-tonari-ni-ginkou-ga-arimasu
     status: draft
     source: learnflow
@@ -260,10 +268,10 @@ words:
     written: "居る"
     reading: "いる"
     meaningsVi: ["có", "ở (người, động vật)"]
-    meaningsEn: ["(humble) to be (animate), to exist"]
+    meaningsEn: ["to be, to exist (animate)"]
     partOfSpeech: [verb]
     level: n5
-    note: "Dùng cho người và động vật: います. Phủ định: いません. Cùng nghĩa có hoặc ở nhưng khác với ある."
+    note: "Dùng cho người và động vật: います. Phủ định: いません. Nghĩa có hoặc ở giống ある nhưng dùng cho người và động vật."
   - key: "ja.word.inu"
     status: draft
     source: ai
@@ -288,10 +296,10 @@ words:
     written: "鳥"
     reading: "とり"
     meaningsVi: ["con chim", "gà"]
-    meaningsEn: ["chicken (lit., bird)"]
+    meaningsEn: ["bird"]
     partOfSpeech: [noun]
     level: n5
-    note: "Cũng nghĩa là thịt gà (鶏肉)."
+    note: "Trên thực đơn 鳥 thường chỉ thịt gà (鶏肉)."
   - key: "ja.word.hito"
     status: draft
     source: ai
@@ -343,7 +351,7 @@ words:
     source: ai
     written: "中"
     reading: "なか"
-    meaningsVi: ["bên trong", "giữa"]
+    meaningsVi: ["bên trong", "trong"]
     meaningsEn: ["inside, middle, among"]
     partOfSpeech: [noun]
     level: n5
