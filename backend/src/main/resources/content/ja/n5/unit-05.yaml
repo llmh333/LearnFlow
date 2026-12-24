@@ -1,0 +1,507 @@
+units:
+  - key: ja.n5.u05
+    course: ja.course.n5
+    position: 6
+    title: Việc hằng ngày
+    description: Nói việc mình làm hằng ngày — động từ dạng ます, を, へ, に.
+    canDo:
+      - "Nói được mình ăn, uống, đọc, xem gì: 「パンを食べます」."
+      - "Nói được mình đi đâu và làm gì lúc mấy giờ: 「七時に起きます」."
+    status: draft
+    lessons:
+      - key: ja.n5.u05.l01
+        title: Ăn và uống
+        status: draft
+        items:
+          - ja.word.taberu
+          - ja.word.nomu
+          - ja.word.gohan
+          - ja.word.pan
+          - ja.word.ocha
+          - ja.word.mizu
+          - ja.grammar.wo-masu
+          - ja.grammar.masu-masen-ka
+          - ja.sentence.pan-wo-tabemasu
+          - ja.sentence.gohan-wo-tabemasu
+          - ja.sentence.ocha-wo-nomimasu
+          - ja.sentence.mizu-wo-nomimasu
+          - ja.sentence.watashi-wa-pan-wo-tabemasen
+          - ja.sentence.nani-wo-tabemasu-ka
+          - ja.sentence.nani-wo-nomimasu-ka
+      - key: ja.n5.u05.l02
+        title: Đọc, xem, nghe, viết
+        status: draft
+        items:
+          - ja.word.miru
+          - ja.word.kiku
+          - ja.word.yomu
+          - ja.word.kaku
+          - ja.word.terebi
+          - ja.word.ongaku
+          - ja.word.eiga
+          - ja.word.tegami
+          - ja.word.mainichi
+          - ja.sentence.mainichi-terebi-wo-mimasu
+          - ja.sentence.ongaku-wo-kikimasu
+          - ja.sentence.mainichi-hon-wo-yomimasu
+          - ja.sentence.tegami-wo-kakimasu
+          - ja.sentence.eiga-wo-mimasen
+          - ja.sentence.shinbun-wo-yomimasen
+          - ja.sentence.mainichi-nani-wo-yomimasu-ka
+          - ja.sentence.mainichi-shinbun-wo-yomimasu
+          - ja.sentence.hon-mo-yomimasu-ka
+          - ja.sentence.hon-mo-yomimasu
+      - key: ja.n5.u05.l03
+        title: Đi, đến, thức, ngủ
+        status: draft
+        items:
+          - ja.word.iku
+          - ja.word.kuru
+          - ja.word.neru
+          - ja.word.okiru
+          - ja.grammar.e-ikimasu
+          - ja.grammar.ji-ni
+          - ja.sentence.gakkou-e-ikimasu
+          - ja.sentence.eki-e-ikimasen
+          - ja.sentence.ashita-gakkou-e-kimasu
+          - ja.sentence.shichiji-ni-okimasu
+          - ja.sentence.juuji-ni-nemasu
+          - ja.sentence.mainichi-nanji-ni-okimasu-ka
+          - ja.sentence.mainichi-shichiji-ni-okimasu
+          - ja.sentence.nanji-ni-nemasu-ka
+grammar:
+  - key: ja.grammar.wo-masu
+    status: draft
+    source: ai
+    pattern: N を V ます
+    meaningVi: V (một hành động) N
+    explanationVi: >-
+      を đánh dấu vật chịu tác động của hành động, đứng giữa danh từ và động từ: パンを食べます (ăn bánh mì), お茶を飲みます (uống trà). Trật tự: N を V; động từ luôn ở cuối câu. Nhóm động từ: 食べる→食べます (bỏ る), 飲む→飲みます, 見る→見ます, 聞く→聞きます, 読む→読みます, 書く→書きます.
+    level: n5
+    examples:
+      - ja.sentence.pan-wo-tabemasu
+      - ja.sentence.ocha-wo-nomimasu
+      - ja.sentence.nani-wo-tabemasu-ka
+  - key: ja.grammar.masu-masen-ka
+    status: draft
+    source: ai
+    pattern: V ます ・ V ません ・ V ますか
+    meaningVi: V (khẳng định lịch sự) ・ không V ・ có V không?
+    explanationVi: >-
+      ます là đuôi lịch sự của động từ ở hiện tại và tương lai gần: 食べます. Phủ định thay ます bằng ません: 食べません. Hỏi thêm か: 食べますか. Tiếng Nhật không đổi động từ theo ngôi, nên 私は食べます／彼は食べます đều như nhau.
+    level: n5
+    examples:
+      - ja.sentence.watashi-wa-pan-wo-tabemasen
+      - ja.sentence.eiga-wo-mimasen
+      - ja.sentence.hon-mo-yomimasu-ka
+  - key: ja.grammar.e-ikimasu
+    status: draft
+    source: ai
+    pattern: N へ 行きます／来ます
+    meaningVi: đi／đến N
+    explanationVi: >-
+      へ (đọc え) chỉ hướng di chuyển: 学校へ行きます (đi đến trường), 学校へ来ます (đến trường). Bất quy tắc: 来ます đọc きます. Phủ định: 行きません.
+    level: n5
+    examples:
+      - ja.sentence.gakkou-e-ikimasu
+      - ja.sentence.eki-e-ikimasen
+      - ja.sentence.ashita-gakkou-e-kimasu
+  - key: ja.grammar.ji-ni
+    status: draft
+    source: ai
+    pattern: 時 に V ます
+    meaningVi: V vào lúc … giờ
+    explanationVi: >-
+      Điểm thời gian chính xác (giờ) thêm に trước động từ: 七時に起きます (dậy lúc 7 giờ), 十時に寝ます. Hỏi bằng 何時に: 何時に寝ますか。Không thêm に vào 毎日 hay 今日.
+    level: n5
+    examples:
+      - ja.sentence.shichiji-ni-okimasu
+      - ja.sentence.juuji-ni-nemasu
+      - ja.sentence.nanji-ni-nemasu-ka
+sentences:
+  - key: ja.sentence.pan-wo-tabemasu
+    status: draft
+    source: learnflow
+    text: パンを食べます。
+    reading: パンをたべます。
+    furigana: パンを食[た]べます。
+    translationVi: Tôi ăn bánh mì.
+  - key: ja.sentence.gohan-wo-tabemasu
+    status: draft
+    source: learnflow
+    text: ごはんを食べます。
+    reading: ごはんをたべます。
+    furigana: ごはんを食[た]べます。
+    translationVi: Tôi ăn cơm.
+  - key: ja.sentence.ocha-wo-nomimasu
+    status: draft
+    source: learnflow
+    text: お茶を飲みます。
+    reading: おちゃをのみます。
+    furigana: お茶[ちゃ]を飲[の]みます。
+    translationVi: Tôi uống trà.
+  - key: ja.sentence.mizu-wo-nomimasu
+    status: draft
+    source: learnflow
+    text: 水を飲みます。
+    reading: みずをのみます。
+    furigana: 水[みず]を飲[の]みます。
+    translationVi: Tôi uống nước.
+  - key: ja.sentence.watashi-wa-pan-wo-tabemasen
+    status: draft
+    source: learnflow
+    text: 私はパンを食べません。
+    reading: わたしはパンをたべません。
+    furigana: 私[わたし]はパンを食[た]べません。
+    translationVi: Tôi không ăn bánh mì.
+  - key: ja.sentence.nani-wo-tabemasu-ka
+    status: draft
+    source: learnflow
+    text: 何を食べますか。
+    reading: なにをたべますか。
+    furigana: 何[なに]を食[た]べますか。
+    translationVi: Bạn ăn gì?
+  - key: ja.sentence.nani-wo-nomimasu-ka
+    status: draft
+    source: learnflow
+    text: 何を飲みますか。
+    reading: なにをのみますか。
+    furigana: 何[なに]を飲[の]みますか。
+    translationVi: Bạn uống gì?
+  - key: ja.sentence.mainichi-terebi-wo-mimasu
+    status: draft
+    source: learnflow
+    text: 毎日テレビを見ます。
+    reading: まいにちテレビをみます。
+    furigana: 毎日[まいにち]テレビを見[み]ます。
+    translationVi: Ngày nào tôi cũng xem ti vi.
+  - key: ja.sentence.ongaku-wo-kikimasu
+    status: draft
+    source: learnflow
+    text: 音楽を聞きます。
+    reading: おんがくをききます。
+    furigana: 音楽[おんがく]を聞[き]きます。
+    translationVi: Tôi nghe nhạc.
+  - key: ja.sentence.mainichi-hon-wo-yomimasu
+    status: draft
+    source: learnflow
+    text: 毎日、本を読みます。
+    reading: まいにち、ほんをよみます。
+    furigana: 毎日[まいにち]、本[ほん]を読[よ]みます。
+    translationVi: Ngày nào tôi cũng đọc sách.
+  - key: ja.sentence.tegami-wo-kakimasu
+    status: draft
+    source: learnflow
+    text: 手紙を書きます。
+    reading: てがみをかきます。
+    furigana: 手紙[てがみ]を書[か]きます。
+    translationVi: Tôi viết thư.
+  - key: ja.sentence.eiga-wo-mimasen
+    status: draft
+    source: learnflow
+    text: 映画を見ません。
+    reading: えいがをみません。
+    furigana: 映画[えいが]を見[み]ません。
+    translationVi: Tôi không xem phim.
+  - key: ja.sentence.shinbun-wo-yomimasen
+    status: draft
+    source: learnflow
+    text: 新聞を読みません。
+    reading: しんぶんをよみません。
+    furigana: 新聞[しんぶん]を読[よ]みません。
+    translationVi: Tôi không đọc báo.
+  - key: ja.sentence.mainichi-nani-wo-yomimasu-ka
+    status: draft
+    source: learnflow
+    text: 毎日、何を読みますか。
+    reading: まいにち、なにをよみますか。
+    furigana: 毎日[まいにち]、何[なに]を読[よ]みますか。
+    translationVi: Hằng ngày bạn đọc gì?
+  - key: ja.sentence.mainichi-shinbun-wo-yomimasu
+    status: draft
+    source: learnflow
+    text: 毎日、新聞を読みます。
+    reading: まいにち、しんぶんをよみます。
+    furigana: 毎日[まいにち]、新聞[しんぶん]を読[よ]みます。
+    translationVi: Hằng ngày tôi đọc báo.
+  - key: ja.sentence.hon-mo-yomimasu-ka
+    status: draft
+    source: learnflow
+    text: 本も読みますか。
+    reading: ほんもよみますか。
+    furigana: 本[ほん]も読[よ]みますか。
+    translationVi: Bạn cũng đọc sách à?
+  - key: ja.sentence.hon-mo-yomimasu
+    status: draft
+    source: learnflow
+    text: 本も読みます。
+    reading: ほんもよみます。
+    furigana: 本[ほん]も読[よ]みます。
+    translationVi: Tôi cũng đọc sách.
+  - key: ja.sentence.gakkou-e-ikimasu
+    status: draft
+    source: learnflow
+    text: 学校へ行きます。
+    reading: がっこうへいきます。
+    furigana: 学校[がっこう]へ行[い]きます。
+    translationVi: Tôi đi đến trường.
+  - key: ja.sentence.eki-e-ikimasen
+    status: draft
+    source: learnflow
+    text: 駅へ行きません。
+    reading: えきへいきません。
+    furigana: 駅[えき]へ行[い]きません。
+    translationVi: Tôi không đi đến ga.
+  - key: ja.sentence.ashita-gakkou-e-kimasu
+    status: draft
+    source: learnflow
+    text: 明日、学校へ来ます。
+    reading: あした、がっこうへきます。
+    furigana: 明日[あした]、学校[がっこう]へ来[き]ます。
+    translationVi: Ngày mai tôi đến trường.
+  - key: ja.sentence.shichiji-ni-okimasu
+    status: draft
+    source: learnflow
+    text: 七時に起きます。
+    reading: しちじにおきます。
+    furigana: 七時[しちじ]に起[お]きます。
+    translationVi: Tôi dậy lúc 7 giờ.
+  - key: ja.sentence.juuji-ni-nemasu
+    status: draft
+    source: learnflow
+    text: 十時に寝ます。
+    reading: じゅうじにねます。
+    furigana: 十時[じゅうじ]に寝[ね]ます。
+    translationVi: Tôi đi ngủ lúc 10 giờ.
+  - key: ja.sentence.mainichi-nanji-ni-okimasu-ka
+    status: draft
+    source: learnflow
+    text: 毎日、何時に起きますか。
+    reading: まいにち、なんじにおきますか。
+    furigana: 毎日[まいにち]、何時[なんじ]に起[お]きますか。
+    translationVi: Hằng ngày bạn dậy lúc mấy giờ?
+  - key: ja.sentence.mainichi-shichiji-ni-okimasu
+    status: draft
+    source: learnflow
+    text: 毎日、七時に起きます。
+    reading: まいにち、しちじにおきます。
+    furigana: 毎日[まいにち]、七時[しちじ]に起[お]きます。
+    translationVi: Hằng ngày tôi dậy lúc 7 giờ.
+  - key: ja.sentence.nanji-ni-nemasu-ka
+    status: draft
+    source: learnflow
+    text: 何時に寝ますか。
+    reading: なんじにねますか。
+    furigana: 何時[なんじ]に寝[ね]ますか。
+    translationVi: Bạn đi ngủ lúc mấy giờ?
+# N5 Unit 5 (động từ ます). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
+# Words come from the JLPT list (V22).
+words:
+  - key: "ja.word.taberu"
+    status: draft
+    source: ai
+    written: "食べる"
+    reading: "たべる"
+    meaningsVi: ["ăn"]
+    meaningsEn: ["to eat"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 2 (bỏ る + ます): 食べます."
+  - key: "ja.word.nomu"
+    status: draft
+    source: ai
+    written: "飲む"
+    reading: "のむ"
+    meaningsVi: ["uống", "uống (thuốc)"]
+    meaningsEn: ["to drink"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 1 (đổi む → み + ます): 飲みます."
+  - key: "ja.word.gohan"
+    status: draft
+    source: ai
+    written: "御飯"
+    reading: "ごはん"
+    meaningsVi: ["cơm", "bữa ăn"]
+    meaningsEn: ["rice (cooked)", "meal"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Cũng viết ご飯; còn nghĩa bữa ăn (朝ごはん)."
+  - key: "ja.word.pan"
+    status: draft
+    source: ai
+    reading: "パン"
+    meaningsVi: ["bánh mì"]
+    meaningsEn: ["bread"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.ocha"
+    status: draft
+    source: ai
+    written: "お茶"
+    reading: "おちゃ"
+    meaningsVi: ["trà xanh", "trà"]
+    meaningsEn: ["(green) tea"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.mizu"
+    status: draft
+    source: ai
+    written: "水"
+    reading: "みず"
+    meaningsVi: ["nước"]
+    meaningsEn: ["water"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.miru"
+    status: draft
+    source: ai
+    written: "見る"
+    reading: "みる"
+    meaningsVi: ["nhìn", "xem"]
+    meaningsEn: ["to see, to look"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: "ja.word.kiku"
+    status: draft
+    source: ai
+    written: "聞く"
+    reading: "きく"
+    meaningsVi: ["nghe", "hỏi"]
+    meaningsEn: ["to hear, to listen, to ask"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: "ja.word.yomu"
+    status: draft
+    source: ai
+    written: "読む"
+    reading: "よむ"
+    meaningsVi: ["đọc"]
+    meaningsEn: ["to read"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: "ja.word.kaku"
+    status: draft
+    source: ai
+    written: "書く"
+    reading: "かく"
+    meaningsVi: ["viết"]
+    meaningsEn: ["to write"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: "ja.word.terebi"
+    status: draft
+    source: ai
+    reading: "テレビ"
+    meaningsVi: ["ti vi"]
+    meaningsEn: ["television, TV"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.ongaku"
+    status: draft
+    source: ai
+    written: "音楽"
+    reading: "おんがく"
+    meaningsVi: ["âm nhạc"]
+    meaningsEn: ["Music"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.eiga"
+    status: draft
+    source: ai
+    written: "映画"
+    reading: "えいが"
+    meaningsVi: ["phim (điện ảnh)"]
+    meaningsEn: ["movie, film"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.tegami"
+    status: draft
+    source: ai
+    written: "手紙"
+    reading: "てがみ"
+    meaningsVi: ["bức thư", "thư"]
+    meaningsEn: ["letter"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.mainichi"
+    status: draft
+    source: ai
+    written: "毎日"
+    reading: "まいにち"
+    meaningsVi: ["mỗi ngày", "hằng ngày"]
+    meaningsEn: ["every day"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.iku"
+    status: draft
+    source: ai
+    written: "行く"
+    reading: "いく"
+    meaningsVi: ["đi"]
+    meaningsEn: ["to go"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: "ja.word.kuru"
+    status: draft
+    source: ai
+    written: "来る"
+    reading: "くる"
+    meaningsVi: ["đến", "tới"]
+    meaningsEn: ["to come"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Bất quy tắc: 来ます đọc きます (không phải くます)."
+  - key: "ja.word.neru"
+    status: draft
+    source: ai
+    written: "寝る"
+    reading: "ねる"
+    meaningsVi: ["ngủ", "đi ngủ"]
+    meaningsEn: ["to sleep", "to go to sleep", "to go to bed"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: "ja.word.okiru"
+    status: draft
+    source: ai
+    written: "起きる"
+    reading: "おきる"
+    meaningsVi: ["thức dậy", "dậy"]
+    meaningsEn: ["to get up (e.g., from sleeping)", "to happen"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "起きます (おきます)."
+passages:
+  - key: ja.passage.n5.u05.l01
+    lesson: ja.n5.u05.l01
+    kind: dialogue
+    title: Ăn gì?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.nani-wo-tabemasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.pan-wo-tabemasu }
+      - { speaker: 'Mai', sentence: ja.sentence.nani-wo-nomimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ocha-wo-nomimasu }
+  - key: ja.passage.n5.u05.l02
+    lesson: ja.n5.u05.l02
+    kind: dialogue
+    title: Đọc gì?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.mainichi-nani-wo-yomimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.mainichi-shinbun-wo-yomimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.hon-mo-yomimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.hon-mo-yomimasu }
+  - key: ja.passage.n5.u05.l03
+    lesson: ja.n5.u05.l03
+    kind: dialogue
+    title: Mấy giờ dậy?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.mainichi-nanji-ni-okimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.mainichi-shichiji-ni-okimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.nanji-ni-nemasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.juuji-ni-nemasu }
