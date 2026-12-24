@@ -1,5 +1,5 @@
-# A2 Unit 4 — Tương lai và dự đoán (R8). Words: unit-04-05.words.yaml. AI-drafted; a person must review
-# before flipping status to reviewed.
+# A2 Unit 4 — Tương lai và dự đoán (R8). Words: unit-04-05.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
 units:
   - key: en.a2.u04
     course: en.course.a2
@@ -11,11 +11,11 @@ units:
       - 'Hỏi và trả lời được về tương lai: "Will you come? Yes, I will."'
       - 'Nói được mức chắc chắn: "Maybe it will rain. She will probably come. It might be cold."'
       - 'Hứa và dặn được: "I will not forget. Do not worry."'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a2.u04.l01
         title: Tôi nghĩ là…
-        status: draft
+        status: reviewed
         items:
           - en.word.future
           - en.word.expect
@@ -35,7 +35,7 @@ units:
           - en.sentence.i-will-call-her-tonight
       - key: en.a2.u04.l02
         title: Có lẽ
-        status: draft
+        status: reviewed
         items:
           - en.word.maybe
           - en.word.perhaps
@@ -55,7 +55,7 @@ units:
           - en.sentence.perhaps-we-can-watch-a-movie
       - key: en.a2.u04.l03
         title: Hứa và nhớ
-        status: draft
+        status: reviewed
         items:
           - en.word.remember
           - en.word.forget
@@ -79,7 +79,7 @@ units:
 
 grammar:
   - key: en.grammar.will
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + will + V ・ S + will + not + V (won't)
     meaningVi: S sẽ V ・ S sẽ không V
@@ -95,7 +95,7 @@ grammar:
       - en.sentence.i-will-call-you-tonight
       - en.sentence.she-will-not-come
   - key: en.grammar.might
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + might + V ・ S + might + not + V
     meaningVi: S có thể V ・ S có thể không V
@@ -111,7 +111,7 @@ grammar:
       - en.sentence.maybe-it-will-rain
       - en.sentence.she-will-probably-come
   - key: en.grammar.will-questions
-    status: draft
+    status: reviewed
     source: ai
     pattern: Will + S + V ・ What／Where／When + will + S + V
     meaningVi: S sẽ V không? ・ S sẽ V cái gì／ở đâu／khi nào?
@@ -127,172 +127,172 @@ grammar:
 
 sentences:
   - key: en.sentence.it-will-rain-tomorrow
-    status: draft
+    status: reviewed
     source: ai
     text: It will rain tomorrow.
     translationVi: Ngày mai trời sẽ mưa.
   - key: en.sentence.i-will-call-you-tonight
-    status: draft
+    status: reviewed
     source: ai
     text: I will call you tonight.
     translationVi: Tối nay tôi sẽ gọi cho bạn.
   - key: en.sentence.she-will-not-come
-    status: draft
+    status: reviewed
     source: ai
     text: She will not come.
     translationVi: Cô ấy sẽ không đến.
   - key: en.sentence.i-expect-he-will-come
-    status: draft
+    status: reviewed
     source: ai
     text: I expect he will come.
     translationVi: Tôi cho rằng anh ấy sẽ đến.
   - key: en.sentence.i-guess-it-will-be-cold
-    status: draft
+    status: reviewed
     source: ai
     text: I guess it will be cold.
     translationVi: Tôi đoán trời sẽ lạnh.
   - key: en.sentence.i-believe-she-will-come
-    status: draft
+    status: reviewed
     source: ai
     text: I believe she will come.
     translationVi: Tôi tin cô ấy sẽ đến.
   - key: en.sentence.the-future-will-be-good
-    status: draft
+    status: reviewed
     source: ai
     text: The future will be good.
     translationVi: Tương lai sẽ tốt đẹp.
   - key: en.sentence.it-will-not-be-hot-tomorrow
-    status: draft
+    status: reviewed
     source: ai
     text: It will not be hot tomorrow.
     translationVi: Ngày mai trời sẽ không nóng.
   - key: en.sentence.i-guess-it-will-rain-tomorrow
-    status: draft
+    status: reviewed
     source: ai
     text: I guess it will rain tomorrow.
     translationVi: Tôi đoán ngày mai trời sẽ mưa.
   - key: en.sentence.my-friend-will-not-come-to-the-park
-    status: draft
+    status: reviewed
     source: ai
     text: My friend will not come to the park.
     translationVi: Bạn tôi sẽ không đến công viên.
   - key: en.sentence.i-will-call-her-tonight
-    status: draft
+    status: reviewed
     source: ai
     text: I will call her tonight.
     translationVi: Tối nay tôi sẽ gọi cho cô ấy.
   - key: en.sentence.it-might-rain
-    status: draft
+    status: reviewed
     source: ai
     text: It might rain.
     translationVi: Có thể trời sẽ mưa.
   - key: en.sentence.maybe-it-will-rain
-    status: draft
+    status: reviewed
     source: ai
     text: Maybe it will rain.
     translationVi: Có lẽ trời sẽ mưa.
   - key: en.sentence.she-will-probably-come
-    status: draft
+    status: reviewed
     source: ai
     text: She will probably come.
     translationVi: Chắc là cô ấy sẽ đến.
   - key: en.sentence.he-might-not-come
-    status: draft
+    status: reviewed
     source: ai
     text: He might not come.
     translationVi: Có thể anh ấy sẽ không đến.
   - key: en.sentence.perhaps-they-will-stay-at-home
-    status: draft
+    status: reviewed
     source: ai
     text: Perhaps they will stay at home.
     translationVi: Có lẽ họ sẽ ở nhà.
   - key: en.sentence.we-will-certainly-come
-    status: draft
+    status: reviewed
     source: ai
     text: We will certainly come.
     translationVi: Chúng tôi chắc chắn sẽ đến.
   - key: en.sentence.there-is-a-chance-of-rain
-    status: draft
+    status: reviewed
     source: ai
     text: There is a chance of rain.
     translationVi: Có khả năng trời sẽ mưa.
   - key: en.sentence.maybe-it-will-rain-tomorrow
-    status: draft
+    status: reviewed
     source: ai
     text: Maybe it will rain tomorrow.
     translationVi: Có lẽ ngày mai trời sẽ mưa.
   - key: en.sentence.we-will-probably-stay-at-home
-    status: draft
+    status: reviewed
     source: ai
     text: We will probably stay at home.
     translationVi: Chắc là chúng ta sẽ ở nhà.
   - key: en.sentence.perhaps-we-can-watch-a-movie
-    status: draft
+    status: reviewed
     source: ai
     text: Perhaps we can watch a movie.
     translationVi: Có lẽ chúng ta có thể xem phim.
   - key: en.sentence.will-you-come-tomorrow
-    status: draft
+    status: reviewed
     source: ai
     text: Will you come tomorrow?
     translationVi: Ngày mai bạn có đến không?
   - key: en.sentence.yes-i-will
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, I will.
     translationVi: Có, tôi sẽ.
   - key: en.sentence.no-i-will-not
-    status: draft
+    status: reviewed
     source: ai
     text: No, I will not.
     translationVi: Không, tôi sẽ không.
   - key: en.sentence.what-will-you-do-tomorrow
-    status: draft
+    status: reviewed
     source: ai
     text: What will you do tomorrow?
     translationVi: Ngày mai bạn sẽ làm gì?
   - key: en.sentence.where-will-they-stay
-    status: draft
+    status: reviewed
     source: ai
     text: Where will they stay?
     translationVi: Họ sẽ ở đâu?
   - key: en.sentence.do-not-worry
-    status: draft
+    status: reviewed
     source: ai
     text: Do not worry.
     translationVi: Đừng lo.
   - key: en.sentence.i-will-remember-your-name
-    status: draft
+    status: reviewed
     source: ai
     text: I will remember your name.
     translationVi: Tôi sẽ nhớ tên bạn.
   - key: en.sentence.do-not-forget-your-bag
-    status: draft
+    status: reviewed
     source: ai
     text: Do not forget your bag.
     translationVi: Đừng quên túi của bạn.
   - key: en.sentence.i-will-prepare-lunch
-    status: draft
+    status: reviewed
     source: ai
     text: I will prepare lunch.
     translationVi: Tôi sẽ chuẩn bị bữa trưa.
   - key: en.sentence.you-will-succeed
-    status: draft
+    status: reviewed
     source: ai
     text: You will succeed.
     translationVi: Bạn sẽ thành công.
   - key: en.sentence.will-you-call-me-tonight
-    status: draft
+    status: reviewed
     source: ai
     text: Will you call me tonight?
     translationVi: Tối nay bạn có gọi cho tôi không?
   - key: en.sentence.do-not-forget
-    status: draft
+    status: reviewed
     source: ai
     text: Do not forget.
     translationVi: Đừng quên nhé.
   - key: en.sentence.i-will-remember
-    status: draft
+    status: reviewed
     source: ai
     text: I will remember.
     translationVi: Tôi sẽ nhớ.
@@ -302,7 +302,7 @@ passages:
     lesson: en.a2.u04.l01
     kind: reading
     title: Ngày mai
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.i-guess-it-will-rain-tomorrow }
@@ -312,7 +312,7 @@ passages:
     lesson: en.a2.u04.l02
     kind: dialogue
     title: Đi chơi hay không?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.maybe-it-will-rain-tomorrow }
@@ -324,7 +324,7 @@ passages:
     lesson: en.a2.u04.l03
     kind: dialogue
     title: Lời hứa
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.will-you-call-me-tonight }

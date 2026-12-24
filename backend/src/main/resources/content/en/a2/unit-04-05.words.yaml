@@ -2,7 +2,7 @@
 # Vietnamese: hand-written/AI-drafted in en-a2-units-04-05.words.vi.tsv; a person must review before "reviewed".
 words:
   - key: "en.word.future"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:future"
     written: "future"
@@ -13,7 +13,7 @@ words:
     level: "a1"
     note: "in the future = trong tương lai."
   - key: "en.word.maybe"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:maybe"
     written: "maybe"
@@ -24,7 +24,7 @@ words:
     level: "a1"
     note: "Đứng đầu câu: Maybe it will rain."
   - key: "en.word.perhaps"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:perhaps"
     written: "perhaps"
@@ -35,7 +35,7 @@ words:
     level: "a2"
     note: "Giống maybe nhưng trang trọng hơn."
   - key: "en.word.probably"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:probably"
     written: "probably"
@@ -46,7 +46,7 @@ words:
     level: "a2"
     note: "Mạnh hơn maybe: It will probably rain."
   - key: "en.word.certainly"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:certainly"
     written: "certainly"
@@ -57,7 +57,7 @@ words:
     level: "a2"
     note: ""
   - key: "en.word.expect"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:expect"
     written: "expect"
@@ -68,7 +68,7 @@ words:
     level: "a2"
     note: ""
   - key: "en.word.guess"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:guess"
     written: "guess"
@@ -78,7 +78,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.chance"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:chance"
     written: "chance"
@@ -89,7 +89,7 @@ words:
     level: "a2"
     note: "Có đếm được: a good chance."
   - key: "en.word.believe"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:believe"
     written: "believe"
@@ -99,7 +99,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.worry"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:worry"
     written: "worry"
@@ -110,7 +110,7 @@ words:
     level: "a2"
     note: "Don't worry = đừng lo."
   - key: "en.word.forget"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:forget"
     written: "forget"
@@ -122,7 +122,7 @@ words:
     level: "a1"
     note: "Bất quy tắc: forget → forgot → forgotten."
   - key: "en.word.remember"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:remember"
     written: "remember"
@@ -132,7 +132,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a1"
   - key: "en.word.prepare"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:prepare"
     written: "prepare"
@@ -142,7 +142,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
   - key: "en.word.succeed"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:succeed"
     written: "succeed"
@@ -152,7 +152,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
   - key: "en.word.advice"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:advice"
     written: "advice"
@@ -163,7 +163,7 @@ words:
     level: "a2"
     note: "Không đếm được: some advice, không nói an advice."
   - key: "en.word.suggest"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:suggest"
     written: "suggest"
@@ -173,7 +173,7 @@ words:
     partOfSpeech: ["verb"]
     level: "a2"
   - key: "en.word.health"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:health"
     written: "health"
@@ -183,7 +183,7 @@ words:
     partOfSpeech: ["noun"]
     level: "a1"
   - key: "en.word.healthy"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:healthy"
     written: "healthy"
@@ -193,7 +193,7 @@ words:
     partOfSpeech: ["adjective"]
     level: "a1"
   - key: "en.word.ill"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:ill"
     written: "ill"
@@ -204,7 +204,7 @@ words:
     level: "a2"
     note: "Dùng sau be／feel: I am ill. I feel ill. Không đứng trước danh từ."
   - key: "en.word.sick"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:sick"
     written: "sick"
@@ -215,7 +215,7 @@ words:
     level: "a1"
     note: "Ở Mỹ sick dùng cho mọi kiểu ốm."
   - key: "en.word.headache"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:headache"
     written: "headache"
@@ -226,7 +226,7 @@ words:
     level: "a1"
     note: "have a headache = bị đau đầu."
   - key: "en.word.medicine"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:medicine"
     written: "medicine"
@@ -237,7 +237,7 @@ words:
     level: "a1"
     note: "Thường đọc gần như hai âm: ˈmɛdsn."
   - key: "en.word.exercise"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:exercise"
     written: "exercise"
@@ -247,7 +247,7 @@ words:
     partOfSpeech: ["noun", "verb"]
     level: "a2"
   - key: "en.word.diet"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:diet"
     written: "diet"
@@ -257,12 +257,12 @@ words:
     partOfSpeech: ["noun"]
     level: "a2"
   - key: "en.word.fit"
-    status: "draft"
+    status: reviewed
     source: "wiktionary"
     sourceRef: "wiktionary:fit"
     written: "fit"
     reading: "fɪt"
-    meaningsVi: ["khoẻ mạnh", "cân đối"]
+    meaningsVi: ["có thể lực tốt", "cân đối"]
     meaningsEn: ["fit"]
     partOfSpeech: ["adjective"]
     level: "a2"

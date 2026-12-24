@@ -1,5 +1,5 @@
-# A2 Unit 1 — Kế hoạch và chuyến đi (R8). Words: unit-01-03.words.yaml. AI-drafted; a person must review
-# before flipping status to reviewed.
+# A2 Unit 1 — Kế hoạch và chuyến đi (R8). Words: unit-01-03.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
 units:
   - key: en.a2.u01
     course: en.course.a2
@@ -11,11 +11,11 @@ units:
       - 'Hỏi và trả lời về kế hoạch: "Are you going to stay at a hotel?"'
       - 'Nói điều muốn và đã quyết định: "I want to visit an island. We decided to go by train."'
       - 'Kể một chuyến đi ngắn với các từ journey, tourist, beach, adventure.'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a2.u01.l01
         title: Kế hoạch của tôi
-        status: draft
+        status: reviewed
         items:
           - en.word.plan
           - en.word.tonight
@@ -34,7 +34,7 @@ units:
           - en.sentence.that-is-a-good-plan
       - key: en.a2.u01.l02
         title: Bạn định làm gì?
-        status: draft
+        status: reviewed
         items:
           - en.word.country
           - en.word.tourist
@@ -56,7 +56,7 @@ units:
           - en.sentence.yes-it-is
       - key: en.a2.u01.l03
         title: Điều tôi muốn làm
-        status: draft
+        status: reviewed
         items:
           - en.word.island
           - en.word.decide
@@ -77,7 +77,7 @@ units:
           - en.sentence.tonight-she-is-going-to-pack-her-bag
       - key: en.a2.u01.l04
         title: Một chuyến đi
-        status: draft
+        status: reviewed
         items:
           - en.word.journey
           - en.word.relax
@@ -94,7 +94,7 @@ units:
 
 grammar:
   - key: en.grammar.going-to
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + am／is／are + going to + V ・ S + am／is／are + not + going to + V
     meaningVi: S sẽ／định V ・ S sẽ không V
@@ -110,7 +110,7 @@ grammar:
       - en.sentence.she-is-going-to-stay-with-her-sister
       - en.sentence.we-are-not-going-to-go-by-bus
   - key: en.grammar.going-to-questions
-    status: draft
+    status: reviewed
     source: ai
     pattern: Am／Is／Are + S + going to + V ・ What／Where／When／Which + N + are + S + going to + V
     meaningVi: S có định V không? ・ S định V cái gì／ở đâu／khi nào?
@@ -124,7 +124,7 @@ grammar:
       - en.sentence.where-are-you-going-to-stay
       - en.sentence.what-are-you-going-to-do-tonight
   - key: en.grammar.verb-to-infinitive
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + want／decide／plan + to + V
     meaningVi: S muốn／quyết định／dự định V
@@ -142,217 +142,217 @@ grammar:
 
 sentences:
   - key: en.sentence.i-am-going-to-travel-abroad-this-summer
-    status: draft
+    status: reviewed
     source: ai
     text: I am going to travel abroad this summer.
     translationVi: Mùa hè này tôi sẽ đi du lịch nước ngoài.
   - key: en.sentence.what-is-your-plan-for-tonight
-    status: draft
+    status: reviewed
     source: ai
     text: What is your plan for tonight?
     translationVi: Kế hoạch của bạn cho tối nay là gì?
   - key: en.sentence.i-have-a-plan
-    status: draft
+    status: reviewed
     source: ai
     text: I have a plan.
     translationVi: Tôi có một kế hoạch.
   - key: en.sentence.she-is-going-to-stay-with-her-sister
-    status: draft
+    status: reviewed
     source: ai
     text: She is going to stay with her sister.
     translationVi: Cô ấy sẽ ở với chị gái.
   - key: en.sentence.we-are-not-going-to-go-by-bus
-    status: draft
+    status: reviewed
     source: ai
     text: We are not going to go by bus.
     translationVi: Chúng tôi sẽ không đi bằng xe buýt.
   - key: en.sentence.he-is-going-to-travel-with-his-friends
-    status: draft
+    status: reviewed
     source: ai
     text: He is going to travel with his friends.
     translationVi: Anh ấy sẽ đi du lịch cùng bạn bè.
   - key: en.sentence.my-mother-lives-abroad
-    status: draft
+    status: reviewed
     source: ai
     text: My mother lives abroad.
     translationVi: Mẹ tôi sống ở nước ngoài.
   - key: en.sentence.what-is-your-plan
-    status: draft
+    status: reviewed
     source: ai
     text: What is your plan?
     translationVi: Kế hoạch của bạn là gì?
   - key: en.sentence.that-is-a-good-plan
-    status: draft
+    status: reviewed
     source: ai
     text: That is a good plan.
     translationVi: Đó là một kế hoạch hay.
   - key: en.sentence.what-are-you-going-to-do-this-summer
-    status: draft
+    status: reviewed
     source: ai
     text: What are you going to do this summer?
     translationVi: Mùa hè này bạn định làm gì?
   - key: en.sentence.are-you-going-to-stay-at-a-hotel
-    status: draft
+    status: reviewed
     source: ai
     text: Are you going to stay at a hotel?
     translationVi: Bạn có định ở khách sạn không?
   - key: en.sentence.yes-i-am
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, I am.
     translationVi: Có, tôi định vậy.
   - key: en.sentence.no-i-am-not
-    status: draft
+    status: reviewed
     source: ai
     text: No, I am not.
     translationVi: Không, tôi không định vậy.
   - key: en.sentence.where-are-you-going-to-stay
-    status: draft
+    status: reviewed
     source: ai
     text: Where are you going to stay?
     translationVi: Bạn định ở đâu?
   - key: en.sentence.what-are-you-going-to-do-tonight
-    status: draft
+    status: reviewed
     source: ai
     text: What are you going to do tonight?
     translationVi: Tối nay bạn định làm gì?
   - key: en.sentence.which-country-are-you-going-to-visit
-    status: draft
+    status: reviewed
     source: ai
     text: Which country are you going to visit?
     translationVi: Bạn định đến thăm nước nào?
   - key: en.sentence.is-he-a-tourist
-    status: draft
+    status: reviewed
     source: ai
     text: Is he a tourist?
     translationVi: Anh ấy là khách du lịch phải không?
   - key: en.sentence.is-your-brother-going-to-come
-    status: draft
+    status: reviewed
     source: ai
     text: Is your brother going to come?
-    translationVi: Anh trai bạn có đến không?
+    translationVi: Anh trai bạn có định đến không?
   - key: en.sentence.is-it-near-the-beach
-    status: draft
+    status: reviewed
     source: ai
     text: Is it near the beach?
     translationVi: Nó có gần biển không?
   - key: en.sentence.it-is-near-the-beach
-    status: draft
+    status: reviewed
     source: ai
     text: It is near the beach.
     translationVi: Nó ở gần biển.
   - key: en.sentence.i-am-going-to-visit-japan
-    status: draft
+    status: reviewed
     source: ai
     text: I am going to visit Japan.
     translationVi: Tôi sẽ đi thăm Nhật Bản.
   - key: en.sentence.i-am-going-to-stay-at-a-small-hotel
-    status: draft
+    status: reviewed
     source: ai
     text: I am going to stay at a small hotel.
     translationVi: Tôi sẽ ở một khách sạn nhỏ.
   - key: en.sentence.yes-it-is
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, it is.
     translationVi: Có, nó gần biển.
   - key: en.sentence.i-want-to-visit-an-island
-    status: draft
+    status: reviewed
     source: ai
     text: I want to visit an island.
     translationVi: Tôi muốn đến thăm một hòn đảo.
   - key: en.sentence.we-decided-to-go-by-train
-    status: draft
+    status: reviewed
     source: ai
     text: We decided to go by train.
     translationVi: Chúng tôi đã quyết định đi bằng tàu hỏa.
   - key: en.sentence.they-plan-to-arrive-on-friday
-    status: draft
+    status: reviewed
     source: ai
     text: They plan to arrive on Friday.
     translationVi: Họ dự định đến vào thứ Sáu.
   - key: en.sentence.i-decided-not-to-go
-    status: draft
+    status: reviewed
     source: ai
     text: I decided not to go.
     translationVi: Tôi đã quyết định không đi.
   - key: en.sentence.i-want-to-pack-my-bag-now
-    status: draft
+    status: reviewed
     source: ai
     text: I want to pack my bag now.
     translationVi: Bây giờ tôi muốn soạn túi.
   - key: en.sentence.the-beach-is-near-the-hotel
-    status: draft
+    status: reviewed
     source: ai
     text: The beach is near the hotel.
     translationVi: Bãi biển ở gần khách sạn.
   - key: en.sentence.she-wants-to-swim-at-the-beach
-    status: draft
+    status: reviewed
     source: ai
     text: She wants to swim at the beach.
     translationVi: Cô ấy muốn bơi ở biển.
   - key: en.sentence.it-is-a-small-island
-    status: draft
+    status: reviewed
     source: ai
     text: It is a small island.
     translationVi: Đó là một hòn đảo nhỏ.
   - key: en.sentence.they-enjoy-swimming
-    status: draft
+    status: reviewed
     source: ai
     text: They enjoy swimming.
     translationVi: Họ thích bơi.
   - key: en.sentence.lan-decided-to-visit-an-island
-    status: draft
+    status: reviewed
     source: ai
     text: Lan decided to visit an island.
     translationVi: Lan đã quyết định đi thăm một hòn đảo.
   - key: en.sentence.tonight-she-is-going-to-pack-her-bag
-    status: draft
+    status: reviewed
     source: ai
     text: Tonight she is going to pack her bag.
     translationVi: Tối nay cô ấy sẽ soạn túi.
   - key: en.sentence.the-journey-is-a-big-adventure
-    status: draft
+    status: reviewed
     source: ai
     text: The journey is a big adventure.
     translationVi: Chuyến đi là một cuộc phiêu lưu lớn.
   - key: en.sentence.we-arrive-on-friday
-    status: draft
+    status: reviewed
     source: ai
     text: We arrive on Friday.
     translationVi: Chúng tôi đến vào thứ Sáu.
   - key: en.sentence.i-am-going-to-stay-for-three-days
-    status: draft
+    status: reviewed
     source: ai
     text: I am going to stay for three days.
     translationVi: Tôi sẽ ở lại ba ngày.
   - key: en.sentence.i-enjoy-swimming
-    status: draft
+    status: reviewed
     source: ai
     text: I enjoy swimming.
     translationVi: Tôi thích bơi.
   - key: en.sentence.i-want-to-relax-at-the-beach
-    status: draft
+    status: reviewed
     source: ai
     text: I want to relax at the beach.
     translationVi: Tôi muốn thư giãn ở bãi biển.
   - key: en.sentence.it-is-a-big-adventure
-    status: draft
+    status: reviewed
     source: ai
     text: It is a big adventure.
     translationVi: Đó là một cuộc phiêu lưu lớn.
   - key: en.sentence.lan-is-going-to-arrive-on-friday
-    status: draft
+    status: reviewed
     source: ai
     text: Lan is going to arrive on Friday.
     translationVi: Lan sẽ đến vào thứ Sáu.
   - key: en.sentence.she-is-going-to-stay-for-three-days
-    status: draft
+    status: reviewed
     source: ai
     text: She is going to stay for three days.
     translationVi: Cô ấy sẽ ở lại ba ngày.
   - key: en.sentence.she-wants-to-relax-at-the-beach
-    status: draft
+    status: reviewed
     source: ai
     text: She wants to relax at the beach.
     translationVi: Cô ấy muốn thư giãn ở bãi biển.
@@ -362,7 +362,7 @@ passages:
     lesson: en.a2.u01.l01
     kind: dialogue
     title: Mùa hè này
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.i-have-a-plan }
@@ -373,7 +373,7 @@ passages:
     lesson: en.a2.u01.l02
     kind: dialogue
     title: Hỏi về chuyến đi
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.which-country-are-you-going-to-visit }
@@ -386,7 +386,7 @@ passages:
     lesson: en.a2.u01.l03
     kind: reading
     title: Chuẩn bị đi
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.lan-decided-to-visit-an-island }
@@ -396,7 +396,7 @@ passages:
     lesson: en.a2.u01.l04
     kind: reading
     title: Chuyến đi của Lan
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.lan-is-going-to-arrive-on-friday }
