@@ -1,0 +1,293 @@
+# A2 Unit 8 — Mua sắm (R8). Words: unit-06-10.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
+units:
+  - key: en.a2.u08
+    course: en.course.a2
+    position: 8
+    title: Mua sắm
+    description: 'Mua sắm và trả tiền: too, enough, a few, a little, a lot of và các từ về cửa hàng.'
+    canDo:
+      - 'Nói được quá hay đủ: "It is too expensive. I have enough money."'
+      - 'Nói được số lượng: "I have a little cash. I bought a few bags. We bought a lot of food."'
+      - 'Trả được tiền bằng tiền mặt hoặc thẻ: "I will pay in cash. Can I have the receipt?"'
+      - 'Hỏi được cỡ và nói được về giảm giá: "What size is it? It is on sale."'
+    status: reviewed
+    lessons:
+      - key: en.a2.u08.l01
+        title: Quá và đủ
+        status: reviewed
+        items:
+          - en.word.size
+          - en.word.brand
+          - en.word.enough
+          - en.grammar.too-enough
+          - en.sentence.it-is-too-expensive
+          - en.sentence.the-shirt-is-big-enough
+          - en.sentence.i-do-not-have-enough-money
+          - en.sentence.the-bag-is-too-small
+          - en.sentence.what-size-is-it
+          - en.sentence.this-brand-is-expensive
+          - en.sentence.is-it-big-enough
+          - en.sentence.what-size-is-this-shirt
+          - en.sentence.it-is-size-l
+          - en.sentence.it-is-too-big
+          - en.sentence.this-one-is-not-too-expensive
+      - key: en.a2.u08.l02
+        title: Ít và nhiều
+        status: reviewed
+        items:
+          - en.word.few
+          - en.word.little
+          - en.word.change
+          - en.word.cash
+          - en.grammar.few-little
+          - en.grammar.a-lot-of
+          - en.sentence.i-bought-a-few-bags
+          - en.sentence.i-have-a-little-cash
+          - en.sentence.we-have-a-few-friends-here
+          - en.sentence.we-bought-a-lot-of-food
+          - en.sentence.i-do-not-have-many-bags
+          - en.sentence.i-do-not-have-much-money
+          - en.sentence.here-is-your-change
+          - en.sentence.i-went-to-the-market-with-a-little-money
+          - en.sentence.i-bought-a-few-bags-and-a-lot-of-fruit
+          - en.sentence.i-do-not-have-much-change
+      - key: en.a2.u08.l03
+        title: Trả tiền
+        status: reviewed
+        items:
+          - en.word.pay
+          - en.word.credit
+          - en.word.bill
+          - en.word.receipt
+          - en.word.sale
+          - en.word.shopping
+          - en.word.mall
+          - en.sentence.i-will-pay-in-cash
+          - en.sentence.can-i-pay-by-credit-card
+          - en.sentence.can-i-have-the-bill-please
+          - en.sentence.can-i-have-the-receipt
+          - en.sentence.it-is-on-sale
+          - en.sentence.we-went-shopping-at-the-mall
+          - en.sentence.the-mall-is-big
+          - en.sentence.here-you-are
+          - en.sentence.here-is-your-change
+
+grammar:
+  - key: en.grammar.too-enough
+    status: reviewed
+    source: ai
+    pattern: S + be + too + Adj ・ S + be + Adj + enough ・ S + have + enough + N
+    meaningVi: S quá … ・ S đủ … ・ S có đủ N
+    explanationVi: >-
+      Too + tính từ nghĩa là quá mức, thường là điều không tốt: It is too expensive. Adj + enough
+      nghĩa là đủ: The shirt is big enough. Enough đứng sau tính từ nhưng trước danh từ: I have enough
+      money. Phủ định: not enough money (không đủ tiền), not big enough (chưa đủ lớn). Lưu ý: không
+      nói too much expensive; too đi thẳng trước tính từ.
+    level: a2
+    examples:
+      - en.sentence.it-is-too-expensive
+      - en.sentence.the-shirt-is-big-enough
+      - en.sentence.i-do-not-have-enough-money
+  - key: en.grammar.few-little
+    status: reviewed
+    source: ai
+    pattern: S + have + a few + N (đếm được, số nhiều) ・ S + have + a little + N (không đếm được)
+    meaningVi: S có vài N ・ S có một ít N
+    explanationVi: >-
+      A few đi với danh từ đếm được số nhiều: a few bags, a few friends. A little đi với danh từ không
+      đếm được: a little water, a little money. Bỏ a thì nghĩa chuyển sang rất ít, gần như không có:
+      few friends (hầu như không có bạn), little money (gần như không có tiền). Lưu ý: tiếng Việt
+      “vài／một ít”, tiếng Anh phải chọn few hoặc little theo loại danh từ.
+    level: a2
+    examples:
+      - en.sentence.i-bought-a-few-bags
+      - en.sentence.i-have-a-little-cash
+      - en.sentence.we-have-a-few-friends-here
+  - key: en.grammar.a-lot-of
+    status: reviewed
+    source: ai
+    pattern: S + have + a lot of + N ・ S + do／does + not + have + many／much + N
+    meaningVi: S có nhiều N ・ S không có nhiều N
+    explanationVi: >-
+      A lot of (hoặc lots of) dùng cho cả danh từ đếm được và không đếm được trong câu khẳng định: a
+      lot of bags, a lot of money. Trong câu phủ định và câu hỏi thường dùng many (đếm được) và much
+      (không đếm được): I do not have many bags. I do not have much money. Lưu ý: ở câu khẳng định
+      hiếm khi dùng much một mình (không nói I have much money).
+    level: a2
+    examples:
+      - en.sentence.we-bought-a-lot-of-food
+      - en.sentence.i-do-not-have-many-bags
+      - en.sentence.i-do-not-have-much-money
+
+sentences:
+  - key: en.sentence.it-is-too-expensive
+    status: reviewed
+    source: ai
+    text: It is too expensive.
+    translationVi: Nó đắt quá.
+  - key: en.sentence.the-shirt-is-big-enough
+    status: reviewed
+    source: ai
+    text: The shirt is big enough.
+    translationVi: Chiếc áo đủ rộng.
+  - key: en.sentence.i-do-not-have-enough-money
+    status: reviewed
+    source: ai
+    text: I do not have enough money.
+    translationVi: Tôi không có đủ tiền.
+  - key: en.sentence.the-bag-is-too-small
+    status: reviewed
+    source: ai
+    text: The bag is too small.
+    translationVi: Chiếc túi nhỏ quá.
+  - key: en.sentence.what-size-is-it
+    status: reviewed
+    source: ai
+    text: What size is it?
+    translationVi: Nó cỡ nào?
+  - key: en.sentence.this-brand-is-expensive
+    status: reviewed
+    source: ai
+    text: This brand is expensive.
+    translationVi: Thương hiệu này đắt.
+  - key: en.sentence.is-it-big-enough
+    status: reviewed
+    source: ai
+    text: Is it big enough?
+    translationVi: Nó có đủ lớn không?
+  - key: en.sentence.what-size-is-this-shirt
+    status: reviewed
+    source: ai
+    text: What size is this shirt?
+    translationVi: Chiếc áo này cỡ nào?
+  - key: en.sentence.it-is-size-l
+    status: reviewed
+    source: ai
+    text: It is size L.
+    translationVi: Nó là cỡ L.
+  - key: en.sentence.it-is-too-big
+    status: reviewed
+    source: ai
+    text: It is too big.
+    translationVi: Nó rộng quá.
+  - key: en.sentence.this-one-is-not-too-expensive
+    status: reviewed
+    source: ai
+    text: This one is not too expensive.
+    translationVi: Chiếc này không đắt quá.
+  - key: en.sentence.i-bought-a-few-bags
+    status: reviewed
+    source: ai
+    text: I bought a few bags.
+    translationVi: Tôi đã mua vài cái túi.
+  - key: en.sentence.i-have-a-little-cash
+    status: reviewed
+    source: ai
+    text: I have a little cash.
+    translationVi: Tôi có một ít tiền mặt.
+  - key: en.sentence.we-have-a-few-friends-here
+    status: reviewed
+    source: ai
+    text: We have a few friends here.
+    translationVi: Chúng tôi có vài người bạn ở đây.
+  - key: en.sentence.we-bought-a-lot-of-food
+    status: reviewed
+    source: ai
+    text: We bought a lot of food.
+    translationVi: Chúng tôi đã mua nhiều đồ ăn.
+  - key: en.sentence.i-do-not-have-many-bags
+    status: reviewed
+    source: ai
+    text: I do not have many bags.
+    translationVi: Tôi không có nhiều túi.
+  - key: en.sentence.here-is-your-change
+    status: reviewed
+    source: ai
+    text: Here is your change.
+    translationVi: Đây là tiền thừa của bạn.
+  - key: en.sentence.i-went-to-the-market-with-a-little-money
+    status: reviewed
+    source: ai
+    text: I went to the market with a little money.
+    translationVi: Tôi đi chợ với một ít tiền.
+  - key: en.sentence.i-bought-a-few-bags-and-a-lot-of-fruit
+    status: reviewed
+    source: ai
+    text: I bought a few bags and a lot of fruit.
+    translationVi: Tôi đã mua vài cái túi và nhiều trái cây.
+  - key: en.sentence.i-do-not-have-much-change
+    status: reviewed
+    source: ai
+    text: I do not have much change.
+    translationVi: Tôi không còn nhiều tiền lẻ.
+  - key: en.sentence.i-will-pay-in-cash
+    status: reviewed
+    source: ai
+    text: I will pay in cash.
+    translationVi: Tôi sẽ trả bằng tiền mặt.
+  - key: en.sentence.can-i-pay-by-credit-card
+    status: reviewed
+    source: ai
+    text: Can I pay by credit card?
+    translationVi: Tôi có thể trả bằng thẻ tín dụng không?
+  - key: en.sentence.can-i-have-the-bill-please
+    status: reviewed
+    source: ai
+    text: Can I have the bill, please?
+    translationVi: Cho tôi xin hóa đơn thanh toán được không?
+  - key: en.sentence.can-i-have-the-receipt
+    status: reviewed
+    source: ai
+    text: Can I have the receipt?
+    translationVi: Cho tôi xin biên lai được không?
+  - key: en.sentence.it-is-on-sale
+    status: reviewed
+    source: ai
+    text: It is on sale.
+    translationVi: Nó đang giảm giá.
+  - key: en.sentence.we-went-shopping-at-the-mall
+    status: reviewed
+    source: ai
+    text: We went shopping at the mall.
+    translationVi: Chúng tôi đã đi mua sắm ở trung tâm thương mại.
+  - key: en.sentence.the-mall-is-big
+    status: reviewed
+    source: ai
+    text: The mall is big.
+    translationVi: Trung tâm thương mại rất lớn.
+
+passages:
+  - key: en.passage.a2.u08.l01
+    lesson: en.a2.u08.l01
+    kind: dialogue
+    title: Chọn áo
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.what-size-is-this-shirt }
+      - { speaker: 'Mark', sentence: en.sentence.it-is-size-l }
+      - { speaker: 'Lan', sentence: en.sentence.it-is-too-big }
+      - { speaker: 'Mark', sentence: en.sentence.this-one-is-not-too-expensive }
+  - key: en.passage.a2.u08.l02
+    lesson: en.a2.u08.l02
+    kind: reading
+    title: Đi chợ
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.i-went-to-the-market-with-a-little-money }
+      - { sentence: en.sentence.i-bought-a-few-bags-and-a-lot-of-fruit }
+      - { sentence: en.sentence.i-do-not-have-much-change }
+  - key: en.passage.a2.u08.l03
+    lesson: en.a2.u08.l03
+    kind: dialogue
+    title: Ở quầy tính tiền
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.can-i-have-the-bill-please }
+      - { speaker: 'Lan', sentence: en.sentence.here-you-are }
+      - { speaker: 'Mark', sentence: en.sentence.i-will-pay-in-cash }
+      - { speaker: 'Lan', sentence: en.sentence.here-is-your-change }
+      - { speaker: 'Mark', sentence: en.sentence.can-i-have-the-receipt }

@@ -1,0 +1,387 @@
+# A2 Unit 3 — So sánh (R8). Words: unit-01-03.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
+units:
+  - key: en.a2.u03
+    course: en.course.a2
+    position: 3
+    title: So sánh
+    description: So sánh người, nơi chốn và đồ vật bằng so sánh hơn, so sánh nhất và as … as.
+    canDo:
+      - 'So sánh được hai thứ: "The train is faster than the bus."'
+      - 'Nói được cái nhất trong nhóm: "This is the most popular restaurant in the city."'
+      - 'Nói được hai thứ giống nhau: "My room is as quiet as your room."'
+      - 'Mô tả được một nơi bằng các tính từ như safe, noisy, crowded, modern.'
+    status: reviewed
+    lessons:
+      - key: en.a2.u03.l01
+        title: Hơn và kém
+        status: reviewed
+        items:
+          - en.word.quick
+          - en.word.slow
+          - en.word.quiet
+          - en.word.noisy
+          - en.grammar.comparative
+          - en.sentence.the-train-is-quicker-than-the-bus
+          - en.sentence.my-room-is-quieter-than-your-room
+          - en.sentence.the-bus-is-slower-than-the-train
+          - en.sentence.the-market-is-noisier-than-the-park
+          - en.sentence.my-sister-is-taller-than-me
+          - en.sentence.this-bag-is-cheaper-than-that-bag
+          - en.sentence.this-phone-is-bigger-than-that-phone
+          - en.sentence.my-room-is-small-and-quiet
+          - en.sentence.mark-has-a-big-room
+          - en.sentence.his-room-is-noisier-than-my-room
+          - en.sentence.i-like-my-room
+      - key: en.a2.u03.l02
+        title: Nơi nào tốt hơn?
+        status: reviewed
+        items:
+          - en.word.comfortable
+          - en.word.convenient
+          - en.word.safe
+          - en.word.dangerous
+          - en.sentence.this-hotel-is-more-comfortable-than-that-hotel
+          - en.sentence.the-bus-is-more-convenient-than-the-train
+          - en.sentence.this-street-is-safer-than-the-market
+          - en.sentence.the-road-is-more-dangerous-than-the-street
+          - en.sentence.which-is-more-convenient
+          - en.sentence.your-bag-is-better-than-my-bag
+          - en.sentence.which-hotel-is-more-comfortable
+          - en.sentence.this-one-is-more-convenient
+      - key: en.a2.u03.l03
+        title: Nhất trong nhóm
+        status: reviewed
+        items:
+          - en.word.popular
+          - en.word.famous
+          - en.word.modern
+          - en.word.ancient
+          - en.grammar.superlative
+          - en.sentence.this-is-the-most-popular-restaurant-in-the-city
+          - en.sentence.it-is-the-oldest-house-in-the-city
+          - en.sentence.he-is-the-quickest-in-my-class
+          - en.sentence.this-is-the-most-famous-museum-in-japan
+          - en.sentence.this-street-is-the-noisiest-in-the-city
+          - en.sentence.it-is-a-very-modern-city
+          - en.sentence.we-visited-an-ancient-village
+          - en.sentence.my-city-is-old-and-modern
+          - en.sentence.the-market-is-the-most-popular-in-the-city
+          - en.sentence.the-street-is-the-noisiest
+      - key: en.a2.u03.l04
+        title: Bằng nhau
+        status: reviewed
+        items:
+          - en.word.crowded
+          - en.word.dirty
+          - en.word.interesting
+          - en.word.boring
+          - en.grammar.as-as
+          - en.sentence.my-room-is-as-quiet-as-your-room
+          - en.sentence.this-street-is-not-as-crowded-as-the-market
+          - en.sentence.the-bike-is-as-quick-as-the-bus
+          - en.sentence.the-park-is-as-dirty-as-the-street
+          - en.sentence.this-book-is-more-interesting-than-that-book
+          - en.sentence.the-movie-was-not-as-interesting-as-the-book
+          - en.sentence.the-movie-was-boring
+          - en.sentence.was-the-movie-good
+          - en.sentence.it-was-boring
+          - en.sentence.was-it-as-interesting-as-the-book
+          - en.sentence.no-it-was-not-as-interesting-as-the-book
+
+grammar:
+  - key: en.grammar.comparative
+    status: reviewed
+    source: ai
+    pattern: S + be + Adj-er + than + N ・ S + be + more + Adj + than + N
+    meaningVi: S … hơn N
+    explanationVi: >-
+      So sánh hơn cho hai thứ. Tính từ một âm tiết và vài tính từ hai âm tiết quen thuộc (quiet,
+      noisy, dirty) thêm -er rồi dùng than: small → smaller, cheap → cheaper, quick → quicker, quiet →
+      quieter. Tận cùng e chỉ thêm r (safe → safer), phụ âm đơn sau một nguyên âm gấp đôi (big →
+      bigger), tận cùng y đổi thành -ier (noisy → noisier, dirty → dirtier). Các tính từ dài hơn
+      (comfortable, dangerous, interesting, popular…) dùng more: more comfortable, more dangerous,
+      more interesting. Bất quy tắc: good → better. Lưu ý: không dùng cả -er lẫn more cùng lúc (không
+      nói more bigger).
+    level: a2
+    examples:
+      - en.sentence.the-train-is-quicker-than-the-bus
+      - en.sentence.my-room-is-quieter-than-your-room
+      - en.sentence.this-hotel-is-more-comfortable-than-that-hotel
+  - key: en.grammar.superlative
+    status: reviewed
+    source: ai
+    pattern: S + be + the + Adj-est + (in／of + N) ・ S + be + the + most + Adj + (in／of + N)
+    meaningVi: S … nhất
+    explanationVi: >-
+      So sánh nhất nói về cái nổi bật nhất trong cả nhóm, luôn có the. Tính từ ngắn thêm -est (small →
+      the smallest, safe → the safest, big → the biggest, noisy → the noisiest); tính từ dài dùng the
+      most (the most popular, the most dangerous). Bất quy tắc: good → the best. Sau đó thường có in +
+      nơi chốn／nhóm (in the city, in my class) hoặc of + số nhiều (of all). Lưu ý: tiếng Việt chỉ cần
+      “nhất”, tiếng Anh cần the.
+    level: a2
+    examples:
+      - en.sentence.this-is-the-most-popular-restaurant-in-the-city
+      - en.sentence.it-is-the-oldest-house-in-the-city
+      - en.sentence.he-is-the-quickest-in-my-class
+  - key: en.grammar.as-as
+    status: reviewed
+    source: ai
+    pattern: S + be + as + Adj + as + N ・ S + be + not + as + Adj + as + N
+    meaningVi: S … bằng N ・ S không … bằng N
+    explanationVi: >-
+      As + tính từ + as nói hai thứ bằng nhau: My room is as quiet as your room. Phủ định not as … as
+      nghĩa là kém hơn: This street is not as crowded as the market. Tính từ giữ nguyên dạng gốc,
+      không thêm -er. Lưu ý: tiếng Việt “không … bằng” cũng dịch not as … as.
+    level: a2
+    examples:
+      - en.sentence.my-room-is-as-quiet-as-your-room
+      - en.sentence.this-street-is-not-as-crowded-as-the-market
+      - en.sentence.the-bike-is-as-quick-as-the-bus
+
+sentences:
+  - key: en.sentence.the-train-is-quicker-than-the-bus
+    status: reviewed
+    source: ai
+    text: The train is quicker than the bus.
+    translationVi: Tàu hỏa nhanh hơn xe buýt.
+  - key: en.sentence.my-room-is-quieter-than-your-room
+    status: reviewed
+    source: ai
+    text: My room is quieter than your room.
+    translationVi: Phòng tôi yên tĩnh hơn phòng bạn.
+  - key: en.sentence.the-bus-is-slower-than-the-train
+    status: reviewed
+    source: ai
+    text: The bus is slower than the train.
+    translationVi: Xe buýt chậm hơn tàu hỏa.
+  - key: en.sentence.the-market-is-noisier-than-the-park
+    status: reviewed
+    source: ai
+    text: The market is noisier than the park.
+    translationVi: Chợ ồn hơn công viên.
+  - key: en.sentence.my-sister-is-taller-than-me
+    status: reviewed
+    source: ai
+    text: My sister is taller than me.
+    translationVi: Chị tôi cao hơn tôi.
+  - key: en.sentence.this-bag-is-cheaper-than-that-bag
+    status: reviewed
+    source: ai
+    text: This bag is cheaper than that bag.
+    translationVi: Chiếc túi này rẻ hơn chiếc kia.
+  - key: en.sentence.this-phone-is-bigger-than-that-phone
+    status: reviewed
+    source: ai
+    text: This phone is bigger than that phone.
+    translationVi: Điện thoại này to hơn điện thoại kia.
+  - key: en.sentence.my-room-is-small-and-quiet
+    status: reviewed
+    source: ai
+    text: My room is small and quiet.
+    translationVi: Phòng tôi nhỏ và yên tĩnh.
+  - key: en.sentence.mark-has-a-big-room
+    status: reviewed
+    source: ai
+    text: Mark has a big room.
+    translationVi: Mark có một căn phòng lớn.
+  - key: en.sentence.his-room-is-noisier-than-my-room
+    status: reviewed
+    source: ai
+    text: His room is noisier than my room.
+    translationVi: Phòng của anh ấy ồn hơn phòng tôi.
+  - key: en.sentence.i-like-my-room
+    status: reviewed
+    source: ai
+    text: I like my room.
+    translationVi: Tôi thích phòng của mình.
+  - key: en.sentence.this-hotel-is-more-comfortable-than-that-hotel
+    status: reviewed
+    source: ai
+    text: This hotel is more comfortable than that hotel.
+    translationVi: Khách sạn này thoải mái hơn khách sạn kia.
+  - key: en.sentence.the-bus-is-more-convenient-than-the-train
+    status: reviewed
+    source: ai
+    text: The bus is more convenient than the train.
+    translationVi: Xe buýt tiện lợi hơn tàu hỏa.
+  - key: en.sentence.this-street-is-safer-than-the-market
+    status: reviewed
+    source: ai
+    text: This street is safer than the market.
+    translationVi: Con phố này an toàn hơn chợ.
+  - key: en.sentence.the-road-is-more-dangerous-than-the-street
+    status: reviewed
+    source: ai
+    text: The road is more dangerous than the street.
+    translationVi: Con đường nguy hiểm hơn con phố.
+  - key: en.sentence.which-is-more-convenient
+    status: reviewed
+    source: ai
+    text: Which is more convenient?
+    translationVi: Cái nào tiện lợi hơn?
+  - key: en.sentence.your-bag-is-better-than-my-bag
+    status: reviewed
+    source: ai
+    text: Your bag is better than my bag.
+    translationVi: Túi của bạn tốt hơn túi của tôi.
+  - key: en.sentence.which-hotel-is-more-comfortable
+    status: reviewed
+    source: ai
+    text: Which hotel is more comfortable?
+    translationVi: Khách sạn nào thoải mái hơn?
+  - key: en.sentence.this-one-is-more-convenient
+    status: reviewed
+    source: ai
+    text: This one is more convenient.
+    translationVi: Cái này tiện lợi hơn.
+  - key: en.sentence.this-is-the-most-popular-restaurant-in-the-city
+    status: reviewed
+    source: ai
+    text: This is the most popular restaurant in the city.
+    translationVi: Đây là nhà hàng được ưa chuộng nhất thành phố.
+  - key: en.sentence.it-is-the-oldest-house-in-the-city
+    status: reviewed
+    source: ai
+    text: It is the oldest house in the city.
+    translationVi: Đó là ngôi nhà cũ nhất trong thành phố.
+  - key: en.sentence.he-is-the-quickest-in-my-class
+    status: reviewed
+    source: ai
+    text: He is the quickest in my class.
+    translationVi: Anh ấy nhanh nhất lớp tôi.
+  - key: en.sentence.this-is-the-most-famous-museum-in-japan
+    status: reviewed
+    source: ai
+    text: This is the most famous museum in Japan.
+    translationVi: Đây là bảo tàng nổi tiếng nhất Nhật Bản.
+  - key: en.sentence.this-street-is-the-noisiest-in-the-city
+    status: reviewed
+    source: ai
+    text: This street is the noisiest in the city.
+    translationVi: Con phố này ồn nhất thành phố.
+  - key: en.sentence.it-is-a-very-modern-city
+    status: reviewed
+    source: ai
+    text: It is a very modern city.
+    translationVi: Đó là một thành phố rất hiện đại.
+  - key: en.sentence.we-visited-an-ancient-village
+    status: reviewed
+    source: ai
+    text: We visited an ancient village.
+    translationVi: Chúng tôi đã thăm một ngôi làng cổ.
+  - key: en.sentence.my-city-is-old-and-modern
+    status: reviewed
+    source: ai
+    text: My city is old and modern.
+    translationVi: Thành phố tôi vừa cũ vừa hiện đại.
+  - key: en.sentence.the-market-is-the-most-popular-in-the-city
+    status: reviewed
+    source: ai
+    text: The market is the most popular in the city.
+    translationVi: Chợ được ưa chuộng nhất thành phố.
+  - key: en.sentence.the-street-is-the-noisiest
+    status: reviewed
+    source: ai
+    text: The street is the noisiest.
+    translationVi: Con phố là nơi ồn nhất.
+  - key: en.sentence.my-room-is-as-quiet-as-your-room
+    status: reviewed
+    source: ai
+    text: My room is as quiet as your room.
+    translationVi: Phòng tôi yên tĩnh bằng phòng bạn.
+  - key: en.sentence.this-street-is-not-as-crowded-as-the-market
+    status: reviewed
+    source: ai
+    text: This street is not as crowded as the market.
+    translationVi: Con phố này không đông bằng chợ.
+  - key: en.sentence.the-bike-is-as-quick-as-the-bus
+    status: reviewed
+    source: ai
+    text: The bike is as quick as the bus.
+    translationVi: Xe đạp nhanh bằng xe buýt.
+  - key: en.sentence.the-park-is-as-dirty-as-the-street
+    status: reviewed
+    source: ai
+    text: The park is as dirty as the street.
+    translationVi: Công viên bẩn bằng con phố.
+  - key: en.sentence.this-book-is-more-interesting-than-that-book
+    status: reviewed
+    source: ai
+    text: This book is more interesting than that book.
+    translationVi: Quyển sách này thú vị hơn quyển kia.
+  - key: en.sentence.the-movie-was-not-as-interesting-as-the-book
+    status: reviewed
+    source: ai
+    text: The movie was not as interesting as the book.
+    translationVi: Bộ phim không thú vị bằng quyển sách.
+  - key: en.sentence.the-movie-was-boring
+    status: reviewed
+    source: ai
+    text: The movie was boring.
+    translationVi: Bộ phim chán lắm.
+  - key: en.sentence.was-the-movie-good
+    status: reviewed
+    source: ai
+    text: Was the movie good?
+    translationVi: Bộ phim có hay không?
+  - key: en.sentence.it-was-boring
+    status: reviewed
+    source: ai
+    text: It was boring.
+    translationVi: Phim chán lắm.
+  - key: en.sentence.was-it-as-interesting-as-the-book
+    status: reviewed
+    source: ai
+    text: Was it as interesting as the book?
+    translationVi: Phim có thú vị bằng quyển sách không?
+  - key: en.sentence.no-it-was-not-as-interesting-as-the-book
+    status: reviewed
+    source: ai
+    text: No, it was not as interesting as the book.
+    translationVi: Không, phim không thú vị bằng quyển sách.
+
+passages:
+  - key: en.passage.a2.u03.l01
+    lesson: en.a2.u03.l01
+    kind: reading
+    title: Hai căn phòng
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.my-room-is-small-and-quiet }
+      - { sentence: en.sentence.mark-has-a-big-room }
+      - { sentence: en.sentence.his-room-is-noisier-than-my-room }
+      - { sentence: en.sentence.i-like-my-room }
+  - key: en.passage.a2.u03.l02
+    lesson: en.a2.u03.l02
+    kind: dialogue
+    title: Chọn khách sạn
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.which-hotel-is-more-comfortable }
+      - { speaker: 'Lan', sentence: en.sentence.this-hotel-is-more-comfortable-than-that-hotel }
+      - { speaker: 'Mark', sentence: en.sentence.which-is-more-convenient }
+      - { speaker: 'Lan', sentence: en.sentence.this-one-is-more-convenient }
+  - key: en.passage.a2.u03.l03
+    lesson: en.a2.u03.l03
+    kind: reading
+    title: Thành phố của tôi
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.my-city-is-old-and-modern }
+      - { sentence: en.sentence.the-market-is-the-most-popular-in-the-city }
+      - { sentence: en.sentence.the-street-is-the-noisiest }
+  - key: en.passage.a2.u03.l04
+    lesson: en.a2.u03.l04
+    kind: dialogue
+    title: Sách hay phim?
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.was-the-movie-good }
+      - { speaker: 'Mark', sentence: en.sentence.it-was-boring }
+      - { speaker: 'Lan', sentence: en.sentence.was-it-as-interesting-as-the-book }
+      - { speaker: 'Mark', sentence: en.sentence.no-it-was-not-as-interesting-as-the-book }

@@ -1,0 +1,292 @@
+# A2 Unit 5 — Sức khoẻ và lời khuyên (R8). Words: unit-04-05.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
+units:
+  - key: en.a2.u05
+    course: en.course.a2
+    position: 5
+    title: Sức khoẻ và lời khuyên
+    description: Nói về bệnh và sức khoẻ, cho và nhận lời khuyên bằng should, have to.
+    canDo:
+      - 'Nói được mình bị sao: "I have a headache. I feel ill."'
+      - 'Cho được lời khuyên: "You should see a doctor. You should not work."'
+      - 'Nói được điều bắt buộc: "I have to take medicine. You do not have to come."'
+      - 'Nói được về thói quen lành mạnh: "I want to be fit. Her diet is healthy."'
+    status: reviewed
+    lessons:
+      - key: en.a2.u05.l01
+        title: Bạn bị sao?
+        status: reviewed
+        items:
+          - en.word.health
+          - en.word.ill
+          - en.word.sick
+          - en.word.headache
+          - en.word.medicine
+          - en.grammar.have-feel-illness
+          - en.sentence.i-have-a-headache
+          - en.sentence.i-feel-ill
+          - en.sentence.she-does-not-feel-ill
+          - en.sentence.he-is-sick-today
+          - en.sentence.my-health-is-good
+          - en.sentence.i-have-some-medicine
+          - en.sentence.are-you-ill
+          - en.sentence.yes-i-have-a-headache
+          - en.sentence.do-you-have-some-medicine
+          - en.sentence.yes-i-have-some-medicine
+      - key: en.a2.u05.l02
+        title: Lời khuyên
+        status: reviewed
+        items:
+          - en.word.advice
+          - en.word.suggest
+          - en.word.exercise
+          - en.grammar.should
+          - en.sentence.you-should-see-a-doctor
+          - en.sentence.you-should-not-work-today
+          - en.sentence.what-should-i-do
+          - en.sentence.she-should-stay-at-home
+          - en.sentence.that-is-good-advice
+          - en.sentence.i-suggest-you-see-a-doctor
+          - en.sentence.you-should-exercise
+          - en.sentence.i-should-not-work-today
+      - key: en.a2.u05.l03
+        title: Phải và không cần
+        status: reviewed
+        items:
+          - en.word.healthy
+          - en.word.diet
+          - en.word.fit
+          - en.grammar.have-to
+          - en.sentence.i-have-to-take-medicine
+          - en.sentence.he-has-to-stay-at-home
+          - en.sentence.you-do-not-have-to-come
+          - en.sentence.do-you-have-to-work-today
+          - en.sentence.her-diet-is-healthy
+          - en.sentence.i-want-to-be-fit
+          - en.sentence.she-does-not-have-to-take-medicine
+          - en.sentence.lan-wants-to-be-fit
+          - en.sentence.she-has-to-exercise-every-day
+          - en.sentence.she-does-not-have-to-stop-eating-cake
+
+grammar:
+  - key: en.grammar.have-feel-illness
+    status: reviewed
+    source: ai
+    pattern: S + have + a + N ・ S + feel + Adj
+    meaningVi: S bị … ・ S cảm thấy …
+    explanationVi: >-
+      Nói bệnh bằng have + a + danh từ: I have a headache. Nói cảm giác bằng feel + tính từ: I feel
+      ill. He feels sick. Với he／she／it dùng has／feels. Hỏi thăm: Are you ill? Lưu ý: tiếng Việt “bị
+      đau đầu” nhưng tiếng Anh dùng have, không dùng be (không nói I am headache).
+    level: a2
+    examples:
+      - en.sentence.i-have-a-headache
+      - en.sentence.i-feel-ill
+      - en.sentence.she-does-not-feel-ill
+  - key: en.grammar.should
+    status: reviewed
+    source: ai
+    pattern: S + should + V ・ S + should + not + V (shouldn't)
+    meaningVi: S nên V ・ S không nên V
+    explanationVi: >-
+      Should cho lời khuyên: You should see a doctor. Should dùng cho mọi chủ ngữ, không thêm s, sau
+      should là động từ nguyên mẫu không to: She should stay at home. Phủ định should not (shouldn't):
+      You should not work today. Hỏi xin lời khuyên: What should I do? Lưu ý: should là lời khuyên,
+      không bắt buộc; tiếng Việt “nên” thường dịch should.
+    level: a2
+    examples:
+      - en.sentence.you-should-see-a-doctor
+      - en.sentence.you-should-not-work-today
+      - en.sentence.what-should-i-do
+  - key: en.grammar.have-to
+    status: reviewed
+    source: ai
+    pattern: S + have／has + to + V ・ S + do／does + not + have to + V
+    meaningVi: S phải V ・ S không cần phải V
+    explanationVi: >-
+      Have to nói việc bắt buộc: I have to take medicine. He has to stay at home. Với he／she／it dùng
+      has to. Phủ định do not have to nghĩa là không cần phải làm, không bị bắt buộc (khác với bị
+      cấm). Lỗi hay gặp (sai): He have to, He has to rests. Đúng: He has to rest. Câu phủ định: You do
+      not have to come. Câu hỏi dùng do／does: Do you have to work? Lưu ý: tiếng Việt “không phải” có
+      thể là không cần hoặc không đúng, nhưng do not have to chỉ là không cần.
+    level: a2
+    examples:
+      - en.sentence.i-have-to-take-medicine
+      - en.sentence.he-has-to-stay-at-home
+      - en.sentence.you-do-not-have-to-come
+
+sentences:
+  - key: en.sentence.i-have-a-headache
+    status: reviewed
+    source: ai
+    text: I have a headache.
+    translationVi: Tôi bị đau đầu.
+  - key: en.sentence.i-feel-ill
+    status: reviewed
+    source: ai
+    text: I feel ill.
+    translationVi: Tôi thấy ốm.
+  - key: en.sentence.she-does-not-feel-ill
+    status: reviewed
+    source: ai
+    text: She does not feel ill.
+    translationVi: Cô ấy không thấy ốm.
+  - key: en.sentence.he-is-sick-today
+    status: reviewed
+    source: ai
+    text: He is sick today.
+    translationVi: Hôm nay anh ấy ốm.
+  - key: en.sentence.my-health-is-good
+    status: reviewed
+    source: ai
+    text: My health is good.
+    translationVi: Sức khoẻ tôi tốt.
+  - key: en.sentence.i-have-some-medicine
+    status: reviewed
+    source: ai
+    text: I have some medicine.
+    translationVi: Tôi có thuốc.
+  - key: en.sentence.are-you-ill
+    status: reviewed
+    source: ai
+    text: Are you ill?
+    translationVi: Bạn bị ốm à?
+  - key: en.sentence.yes-i-have-a-headache
+    status: reviewed
+    source: ai
+    text: Yes, I have a headache.
+    translationVi: Ừ, tôi bị đau đầu.
+  - key: en.sentence.do-you-have-some-medicine
+    status: reviewed
+    source: ai
+    text: Do you have some medicine?
+    translationVi: Bạn có thuốc không?
+  - key: en.sentence.yes-i-have-some-medicine
+    status: reviewed
+    source: ai
+    text: Yes, I have some medicine.
+    translationVi: Có, tôi có thuốc.
+  - key: en.sentence.you-should-see-a-doctor
+    status: reviewed
+    source: ai
+    text: You should see a doctor.
+    translationVi: Bạn nên đi khám bác sĩ.
+  - key: en.sentence.you-should-not-work-today
+    status: reviewed
+    source: ai
+    text: You should not work today.
+    translationVi: Hôm nay bạn không nên làm việc.
+  - key: en.sentence.what-should-i-do
+    status: reviewed
+    source: ai
+    text: What should I do?
+    translationVi: Tôi nên làm gì?
+  - key: en.sentence.she-should-stay-at-home
+    status: reviewed
+    source: ai
+    text: She should stay at home.
+    translationVi: Cô ấy nên ở nhà.
+  - key: en.sentence.that-is-good-advice
+    status: reviewed
+    source: ai
+    text: That is good advice.
+    translationVi: Đó là lời khuyên tốt.
+  - key: en.sentence.i-suggest-you-see-a-doctor
+    status: reviewed
+    source: ai
+    text: I suggest you see a doctor.
+    translationVi: Tôi khuyên bạn nên đi khám bác sĩ.
+  - key: en.sentence.you-should-exercise
+    status: reviewed
+    source: ai
+    text: You should exercise.
+    translationVi: Bạn nên tập thể dục.
+  - key: en.sentence.i-should-not-work-today
+    status: reviewed
+    source: ai
+    text: I should not work today.
+    translationVi: Hôm nay tôi không nên làm việc.
+  - key: en.sentence.i-have-to-take-medicine
+    status: reviewed
+    source: ai
+    text: I have to take medicine.
+    translationVi: Tôi phải uống thuốc.
+  - key: en.sentence.he-has-to-stay-at-home
+    status: reviewed
+    source: ai
+    text: He has to stay at home.
+    translationVi: Anh ấy phải ở nhà.
+  - key: en.sentence.you-do-not-have-to-come
+    status: reviewed
+    source: ai
+    text: You do not have to come.
+    translationVi: Bạn không cần phải đến.
+  - key: en.sentence.do-you-have-to-work-today
+    status: reviewed
+    source: ai
+    text: Do you have to work today?
+    translationVi: Hôm nay bạn có phải làm việc không?
+  - key: en.sentence.her-diet-is-healthy
+    status: reviewed
+    source: ai
+    text: Her diet is healthy.
+    translationVi: Chế độ ăn của cô ấy lành mạnh.
+  - key: en.sentence.i-want-to-be-fit
+    status: reviewed
+    source: ai
+    text: I want to be fit.
+    translationVi: Tôi muốn có thể lực tốt.
+  - key: en.sentence.she-does-not-have-to-take-medicine
+    status: reviewed
+    source: ai
+    text: She does not have to take medicine.
+    translationVi: Cô ấy không cần phải uống thuốc.
+  - key: en.sentence.lan-wants-to-be-fit
+    status: reviewed
+    source: ai
+    text: Lan wants to be fit.
+    translationVi: Lan muốn có thể lực tốt.
+  - key: en.sentence.she-has-to-exercise-every-day
+    status: reviewed
+    source: ai
+    text: She has to exercise every day.
+    translationVi: Cô ấy phải tập thể dục mỗi ngày.
+  - key: en.sentence.she-does-not-have-to-stop-eating-cake
+    status: reviewed
+    source: ai
+    text: She does not have to stop eating cake.
+    translationVi: Cô ấy không cần ngừng ăn bánh.
+
+passages:
+  - key: en.passage.a2.u05.l01
+    lesson: en.a2.u05.l01
+    kind: dialogue
+    title: Ở nhà
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.are-you-ill }
+      - { speaker: 'Lan', sentence: en.sentence.yes-i-have-a-headache }
+      - { speaker: 'Mark', sentence: en.sentence.do-you-have-some-medicine }
+      - { speaker: 'Lan', sentence: en.sentence.yes-i-have-some-medicine }
+  - key: en.passage.a2.u05.l02
+    lesson: en.a2.u05.l02
+    kind: dialogue
+    title: Xin lời khuyên
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.what-should-i-do }
+      - { speaker: 'Mark', sentence: en.sentence.you-should-see-a-doctor }
+      - { speaker: 'Lan', sentence: en.sentence.i-should-not-work-today }
+      - { speaker: 'Mark', sentence: en.sentence.that-is-good-advice }
+  - key: en.passage.a2.u05.l03
+    lesson: en.a2.u05.l03
+    kind: reading
+    title: Khoẻ mạnh hơn
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.lan-wants-to-be-fit }
+      - { sentence: en.sentence.she-has-to-exercise-every-day }
+      - { sentence: en.sentence.she-does-not-have-to-stop-eating-cake }

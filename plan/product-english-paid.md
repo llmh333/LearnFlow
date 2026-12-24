@@ -40,3 +40,12 @@ nội dung đã được người bản ngữ/giáo viên duyệt** và **AI đ�
 1. Giá bán và đơn vị thu tiền (cá nhân hay công ty).
 2. Có người bản ngữ/giáo viên nào duyệt nội dung không, hay thuê ngoài?
 3. Có muốn thêm tính năng "kèm 1–1 với giáo viên" làm gói cao cấp không?
+
+## Tiến độ A2 (cập nhật 2026-12-24)
+
+- [x] `en.course.a2` + 10 unit (khoảng 150 từ, 30 điểm ngữ pháp, ~330 câu, 30 hội thoại/bài đọc) đã merge vào `dev`
+  (#141–#146), mỗi cụm qua `content-reviewer`, rồi một lượt duyệt cuối toàn khoá.
+- [x] Chủ sản phẩm uỷ quyền Claude duyệt A1 và A2 (2026-12-24): A2 chuyển `reviewed` với căn cứ là các lượt
+  `content-reviewer` + sửa lỗi. **Đây không phải người bản ngữ duyệt**; D93 (1) vẫn mở.
+- [ ] Người bản ngữ/giáo viên tiếng Anh duyệt A1 + A2 trước khi bán gói Pro (D93) — cần chủ sản phẩm.
+- [ ] Đối chiếu mức CEFR-J (`data/cefrj.csv` là bản tải về, một số từ A2 gán `a1`), chọn một kiểu ký âm `ɔɹ`/`oɹ`.

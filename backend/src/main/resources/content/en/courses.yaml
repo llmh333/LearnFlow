@@ -7,3 +7,10 @@ courses:
     description: Chào hỏi, gia đình, đồ vật quanh ta và các câu giao tiếp đầu tiên, kèm phát âm IPA.
     position: 1
     status: reviewed
+  - key: en.course.a2
+    language: en
+    level: a2
+    title: Tiếng Anh A2
+    description: Kế hoạch, du lịch, kinh nghiệm và những câu chuyện dài hơn.
+    position: 2
+    status: reviewed

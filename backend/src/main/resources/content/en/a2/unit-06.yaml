@@ -1,0 +1,313 @@
+# A2 Unit 6 — Kể chuyện (R8). Words: unit-06-10.words.yaml. AI-drafted; signed off by Claude (owner delegation)
+# (D93 still asks for a native speaker check before selling Pro).
+units:
+  - key: en.a2.u06
+    course: en.course.a2
+    position: 6
+    title: Kể chuyện
+    description: 'Kể chuyện trong quá khứ: việc đang diễn ra lúc đó bằng thì quá khứ tiếp diễn, when và while.'
+    canDo:
+      - 'Nói được việc đang diễn ra lúc đó: "It was raining. We were walking in the park."'
+      - 'Hỏi được: "What were you doing at ten?"'
+      - 'Kể được hai việc đan xen: "I was cooking when my friend called. While I was walking, it started to rain."'
+      - 'Kể được một sự việc ngắn có mở đầu và kết thúc: an accident, a storm, a dream.'
+    status: reviewed
+    lessons:
+      - key: en.a2.u06.l01
+        title: Lúc đó
+        status: reviewed
+        items:
+          - en.word.later
+          - en.word.noise
+          - en.word.storm
+          - en.grammar.past-continuous
+          - en.sentence.it-was-raining
+          - en.sentence.we-were-walking-in-the-park
+          - en.sentence.she-was-not-cooking
+          - en.sentence.i-was-sleeping-at-ten
+          - en.sentence.they-were-reading-in-the-room
+          - en.sentence.the-storm-was-big
+          - en.sentence.there-was-a-noise
+          - en.sentence.later-we-went-home
+      - key: en.a2.u06.l02
+        title: Việc này xen việc kia
+        status: reviewed
+        items:
+          - en.word.during
+          - en.word.fog
+          - en.word.ice
+          - en.word.wave
+          - en.word.fall
+          - en.word.finally
+          - en.grammar.when-while
+          - en.sentence.i-was-cooking-when-my-friend-called
+          - en.sentence.while-i-was-walking-i-saw-my-teacher
+          - en.sentence.it-was-raining-when-we-arrived
+          - en.sentence.it-was-cold-during-the-night
+          - en.sentence.there-was-fog-in-the-morning
+          - en.sentence.there-was-ice-on-the-street
+          - en.sentence.a-big-wave-came
+          - en.sentence.we-were-walking-at-the-beach-when-a-big-wave-came
+          - en.sentence.while-we-were-running-my-sister-fell
+          - en.sentence.finally-we-were-safe
+      - key: en.a2.u06.l03
+        title: Chuyện đã xảy ra
+        status: reviewed
+        items:
+          - en.word.accident
+          - en.word.hurt
+          - en.word.cry
+          - en.word.dream
+          - en.grammar.past-continuous-questions
+          - en.sentence.were-you-sleeping
+          - en.sentence.yes-i-was-sleeping
+          - en.sentence.what-were-you-doing-at-ten
+          - en.sentence.where-was-he-going
+          - en.sentence.there-was-an-accident-on-the-street
+          - en.sentence.she-fell-and-cried
+          - en.sentence.it-hurt
+          - en.sentence.i-had-a-dream
+          - en.sentence.finally-it-was-sunny
+          - en.sentence.what-were-you-doing-at-ten-last-night
+          - en.sentence.i-was-sleeping-i-had-a-dream
+          - en.sentence.were-you-there
+          - en.sentence.yes-i-was-there
+
+grammar:
+  - key: en.grammar.past-continuous
+    status: reviewed
+    source: ai
+    pattern: S + was／were + V-ing ・ S + was／were + not + V-ing
+    meaningVi: S đang V (lúc đó) ・ S không đang V (lúc đó)
+    explanationVi: >-
+      Quá khứ tiếp diễn nói việc đang xảy ra tại một lúc trong quá khứ: It was raining. We were
+      walking in the park. I／he／she／it dùng was, you／we／they dùng were, sau đó là V-ing. Phủ định thêm
+      not: She was not cooking. Thường đi với một mốc: at ten, last night, all day. Lưu ý: khác quá
+      khứ đơn (việc đã xong): I walked in the park (đi bộ xong) – I was walking in the park (đang đi
+      bộ lúc đó).
+    level: a2
+    examples:
+      - en.sentence.it-was-raining
+      - en.sentence.we-were-walking-in-the-park
+      - en.sentence.she-was-not-cooking
+  - key: en.grammar.when-while
+    status: reviewed
+    source: ai
+    pattern: S + was／were + V-ing + when + S + V-ed ・ While + S + was／were + V-ing, S + V-ed
+    meaningVi: S đang V thì S khác V ・ Trong lúc S đang V, S khác V
+    explanationVi: >-
+      Dùng when và while để nối một việc kéo dài (quá khứ tiếp diễn) với một việc ngắn xen vào (quá
+      khứ đơn): I was cooking when my friend called. While I was walking, I saw my teacher. When + quá
+      khứ đơn (việc ngắn), while + quá khứ tiếp diễn (việc kéo dài). Khi while đứng đầu câu có dấu
+      phẩy sau mệnh đề. Lưu ý: tiếng Việt dùng “thì” hay “trong lúc”, tiếng Anh phải chọn đúng when
+      hay while.
+    level: a2
+    examples:
+      - en.sentence.i-was-cooking-when-my-friend-called
+      - en.sentence.while-i-was-walking-i-saw-my-teacher
+      - en.sentence.it-was-raining-when-we-arrived
+  - key: en.grammar.past-continuous-questions
+    status: reviewed
+    source: ai
+    pattern: Was／Were + S + V-ing ・ What + was／were + S + doing
+    meaningVi: S có đang V không? ・ S đang làm gì?
+    explanationVi: >-
+      Câu hỏi đưa was／were lên đầu: Were you sleeping? Trả lời ngắn: Yes, I was. / No, I was not. Câu
+      hỏi có từ để hỏi: What were you doing at ten? Where was he going? Lưu ý: trả lời ngắn không cần
+      V-ing, chỉ Yes, I was.
+    level: a2
+    examples:
+      - en.sentence.were-you-sleeping
+      - en.sentence.what-were-you-doing-at-ten
+      - en.sentence.where-was-he-going
+
+sentences:
+  - key: en.sentence.it-was-raining
+    status: reviewed
+    source: ai
+    text: It was raining.
+    translationVi: Lúc đó trời đang mưa.
+  - key: en.sentence.we-were-walking-in-the-park
+    status: reviewed
+    source: ai
+    text: We were walking in the park.
+    translationVi: Lúc đó chúng tôi đang đi bộ trong công viên.
+  - key: en.sentence.she-was-not-cooking
+    status: reviewed
+    source: ai
+    text: She was not cooking.
+    translationVi: Lúc đó cô ấy không nấu ăn.
+  - key: en.sentence.i-was-sleeping-at-ten
+    status: reviewed
+    source: ai
+    text: I was sleeping at ten.
+    translationVi: Lúc mười giờ tôi đang ngủ.
+  - key: en.sentence.they-were-reading-in-the-room
+    status: reviewed
+    source: ai
+    text: They were reading in the room.
+    translationVi: Lúc đó họ đang đọc sách trong phòng.
+  - key: en.sentence.the-storm-was-big
+    status: reviewed
+    source: ai
+    text: The storm was big.
+    translationVi: Cơn bão rất lớn.
+  - key: en.sentence.there-was-a-noise
+    status: reviewed
+    source: ai
+    text: There was a noise.
+    translationVi: Có một tiếng ồn.
+  - key: en.sentence.later-we-went-home
+    status: reviewed
+    source: ai
+    text: Later, we went home.
+    translationVi: Sau đó, chúng tôi về nhà.
+  - key: en.sentence.i-was-cooking-when-my-friend-called
+    status: reviewed
+    source: ai
+    text: I was cooking when my friend called.
+    translationVi: Tôi đang nấu ăn thì bạn tôi gọi.
+  - key: en.sentence.while-i-was-walking-i-saw-my-teacher
+    status: reviewed
+    source: ai
+    text: While I was walking, I saw my teacher.
+    translationVi: Trong lúc đi bộ, tôi gặp thầy giáo.
+  - key: en.sentence.it-was-raining-when-we-arrived
+    status: reviewed
+    source: ai
+    text: It was raining when we arrived.
+    translationVi: Lúc chúng tôi đến thì trời đang mưa.
+  - key: en.sentence.it-was-cold-during-the-night
+    status: reviewed
+    source: ai
+    text: It was cold during the night.
+    translationVi: Suốt đêm trời lạnh.
+  - key: en.sentence.there-was-fog-in-the-morning
+    status: reviewed
+    source: ai
+    text: There was fog in the morning.
+    translationVi: Buổi sáng có sương mù.
+  - key: en.sentence.there-was-ice-on-the-street
+    status: reviewed
+    source: ai
+    text: There was ice on the street.
+    translationVi: Có băng trên đường.
+  - key: en.sentence.a-big-wave-came
+    status: reviewed
+    source: ai
+    text: A big wave came.
+    translationVi: Một con sóng lớn ập tới.
+  - key: en.sentence.we-were-walking-at-the-beach-when-a-big-wave-came
+    status: reviewed
+    source: ai
+    text: We were walking at the beach when a big wave came.
+    translationVi: Chúng tôi đang đi bộ trên bãi biển thì một con sóng lớn ập tới.
+  - key: en.sentence.while-we-were-running-my-sister-fell
+    status: reviewed
+    source: ai
+    text: While we were running, my sister fell.
+    translationVi: Trong lúc chúng tôi đang chạy, chị tôi ngã.
+  - key: en.sentence.finally-we-were-safe
+    status: reviewed
+    source: ai
+    text: Finally, we were safe.
+    translationVi: Cuối cùng, chúng tôi đã an toàn.
+  - key: en.sentence.were-you-sleeping
+    status: reviewed
+    source: ai
+    text: Were you sleeping?
+    translationVi: Lúc đó bạn đang ngủ à?
+  - key: en.sentence.yes-i-was-sleeping
+    status: reviewed
+    source: ai
+    text: Yes, I was sleeping.
+    translationVi: Ừ, lúc đó tôi đang ngủ.
+  - key: en.sentence.what-were-you-doing-at-ten
+    status: reviewed
+    source: ai
+    text: What were you doing at ten?
+    translationVi: Lúc mười giờ bạn đang làm gì?
+  - key: en.sentence.where-was-he-going
+    status: reviewed
+    source: ai
+    text: Where was he going?
+    translationVi: Lúc đó anh ấy đang đi đâu?
+  - key: en.sentence.there-was-an-accident-on-the-street
+    status: reviewed
+    source: ai
+    text: There was an accident on the street.
+    translationVi: Có một vụ tai nạn trên đường.
+  - key: en.sentence.she-fell-and-cried
+    status: reviewed
+    source: ai
+    text: She fell and cried.
+    translationVi: Cô ấy ngã và khóc.
+  - key: en.sentence.it-hurt
+    status: reviewed
+    source: ai
+    text: It hurt.
+    translationVi: Nó đau.
+  - key: en.sentence.i-had-a-dream
+    status: reviewed
+    source: ai
+    text: I had a dream.
+    translationVi: Tôi đã mơ một giấc mơ.
+  - key: en.sentence.finally-it-was-sunny
+    status: reviewed
+    source: ai
+    text: Finally, it was sunny.
+    translationVi: Cuối cùng trời nắng.
+  - key: en.sentence.what-were-you-doing-at-ten-last-night
+    status: reviewed
+    source: ai
+    text: What were you doing at ten last night?
+    translationVi: Tối qua lúc mười giờ bạn đang làm gì?
+  - key: en.sentence.i-was-sleeping-i-had-a-dream
+    status: reviewed
+    source: ai
+    text: I was sleeping. I had a dream.
+    translationVi: Tôi đang ngủ. Tôi đã mơ một giấc mơ.
+  - key: en.sentence.were-you-there
+    status: reviewed
+    source: ai
+    text: Were you there?
+    translationVi: Bạn có ở đó không?
+  - key: en.sentence.yes-i-was-there
+    status: reviewed
+    source: ai
+    text: Yes, I was there.
+    translationVi: Ừ, lúc đó tôi ở đó.
+
+passages:
+  - key: en.passage.a2.u06.l01
+    lesson: en.a2.u06.l01
+    kind: reading
+    title: Cơn bão
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.it-was-raining }
+      - { sentence: en.sentence.the-storm-was-big }
+      - { sentence: en.sentence.later-we-went-home }
+  - key: en.passage.a2.u06.l02
+    lesson: en.a2.u06.l02
+    kind: reading
+    title: Bờ biển
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.we-were-walking-at-the-beach-when-a-big-wave-came }
+      - { sentence: en.sentence.while-we-were-running-my-sister-fell }
+      - { sentence: en.sentence.finally-we-were-safe }
+  - key: en.passage.a2.u06.l03
+    lesson: en.a2.u06.l03
+    kind: dialogue
+    title: Chuyện tối qua
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-were-you-doing-at-ten-last-night }
+      - { speaker: 'Lan', sentence: en.sentence.i-was-sleeping-i-had-a-dream }
+      - { speaker: 'Mark', sentence: en.sentence.there-was-an-accident-on-the-street }
+      - { speaker: 'Lan', sentence: en.sentence.were-you-there }
+      - { speaker: 'Mark', sentence: en.sentence.yes-i-was-there }
