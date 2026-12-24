@@ -47,8 +47,8 @@ words:
     sourceRef: 'hsk:菜'
     written: '菜'
     reading: 'cài'
-    meaningsVi: ['món ăn', 'rau']
-    meaningsEn: ['dish']
+    meaningsVi: ['rau', 'món ăn']
+    meaningsEn: ['dish; vegetable']
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.cha'
@@ -127,7 +127,7 @@ words:
     sourceRef: 'hsk:块'
     written: '块'
     reading: 'kuài'
-    meaningsVi: ['đồng (đơn vị tiền)', 'miếng']
+    meaningsVi: ['đồng (đơn vị tiền)']
     meaningsEn: ['yuan']
     partOfSpeech: ['measure word']
     level: hsk1
@@ -317,7 +317,7 @@ words:
     sourceRef: 'hsk:火车站'
     written: '火车站'
     reading: 'huǒ chē zhàn'
-    meaningsVi: ['ga tàu hoả']
+    meaningsVi: ['ga tàu hỏa']
     meaningsEn: ['train station']
     partOfSpeech: ['noun']
     level: hsk1
@@ -387,7 +387,7 @@ words:
     sourceRef: 'hsk:怎么'
     written: '怎么'
     reading: 'zěn me'
-    meaningsVi: ['thế nào', 'làm sao']
+    meaningsVi: ['bằng cách nào', 'làm sao']
     meaningsEn: ['how']
     partOfSpeech: ['pronoun']
     level: hsk1
@@ -397,7 +397,7 @@ words:
     sourceRef: 'hsk:怎么样'
     written: '怎么样'
     reading: 'zěn me yàng'
-    meaningsVi: ['như thế nào']
+    meaningsVi: ['thế nào', 'ra sao']
     meaningsEn: ['how about']
     partOfSpeech: ['pronoun']
     level: hsk1

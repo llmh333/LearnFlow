@@ -69,8 +69,7 @@ units:
           - zh.sentence.wo-meiyou-qian
           - zh.sentence.women-qu-fanguan-chi-mifan
           - zh.sentence.ni-hao-ni-xiang-mai-shenme
-          - zh.sentence.wo-xiang-mai-shuiguo
-          - zh.sentence.zhe-ge-pingguo-wu-kuai
+          - zh.sentence.wo-xiang-mai-pingguo-zhe-ge-duoshao-qian
           - zh.sentence.wo-xiang-mai-san-ge
           - zh.sentence.hao
 
@@ -82,8 +81,9 @@ grammar:
     meaningVi: S thích N ・ S thích làm V N ・ S không thích V N
     explanationVi: >-
       喜欢 (xǐhuan) = thích, đứng trước danh từ hoặc động từ: 我喜欢茶。我喜欢吃苹果。Phủ định đặt 不 trước 喜欢:
-      她不喜欢吃菜。爱 (ài) mạnh hơn, gần "yêu thích": 我爱喝茶。Hỏi: 你喜欢吃什么？ (bạn thích ăn gì?), 什么 đứng đúng chỗ
-      của cái được hỏi.
+      她不喜欢吃菜。爱 (ài) mạnh hơn, gần "yêu thích": 我爱喝茶。Phân biệt: 想 là muốn (ý định lúc này: 我想吃苹果), 喜欢
+      là thích (sở thích chung: 我喜欢吃苹果). Hỏi: 你喜欢吃什么？ (bạn thích ăn gì?), 什么 đứng đúng chỗ của cái
+      được hỏi.
     level: hsk1
     examples:
       - zh.sentence.wo-xihuan-chi-pingguo
@@ -109,9 +109,9 @@ grammar:
     pattern: 太 + Adj + 了 ・ 不太 + Adj
     meaningVi: quá … rồi ・ không … lắm
     explanationVi: >-
-      太 + tính từ + 了 diễn tả mức độ quá cao, thường là than phiền hoặc cảm thán: 太多了 (nhiều quá), 太少了
-      (ít quá). 了 ở đây là trợ từ cuối câu. Dạng phủ định nhẹ: 不太 + tính từ = không … lắm: 这个不太大. Đừng
-      đặt 很 và 太 cùng lúc.
+      太 + tính từ + 了 diễn tả mức độ quá cao, nói mức độ quá cao, có thể khen hoặc chê: 太好了 (tốt quá),
+      太多了 (nhiều quá), 太少了 (ít quá). 了 ở đây là trợ từ cuối câu. Dạng phủ định nhẹ: 不太 + tính từ =
+      không … lắm: 这个不太大. Đừng đặt 很 và 太 cùng lúc.
     level: hsk1
     examples:
       - zh.sentence.tai-duo-le
@@ -249,7 +249,7 @@ sentences:
     status: draft
     source: ai
     text: '这个不太大。'
-    reading: 'Zhè gè bú tài dà.'
+    reading: 'Zhè gè bù tài dà.'
     translationVi: 'Cái này không to lắm.'
   - key: zh.sentence.wo-meiyou-qian
     status: draft
@@ -269,18 +269,12 @@ sentences:
     text: '你好！你想买什么？'
     reading: 'Nǐ hǎo! Nǐ xiǎng mǎi shénme?'
     translationVi: 'Xin chào! Bạn muốn mua gì?'
-  - key: zh.sentence.wo-xiang-mai-shuiguo
+  - key: zh.sentence.wo-xiang-mai-pingguo-zhe-ge-duoshao-qian
     status: draft
     source: ai
-    text: '我想买水果。'
-    reading: 'Wǒ xiǎng mǎi shuǐguǒ.'
-    translationVi: 'Tôi muốn mua trái cây.'
-  - key: zh.sentence.zhe-ge-pingguo-wu-kuai
-    status: draft
-    source: ai
-    text: '这个苹果五块。'
-    reading: 'Zhè gè píngguǒ wǔ kuài.'
-    translationVi: 'Quả táo này năm đồng.'
+    text: '我想买苹果。这个多少钱？'
+    reading: 'Wǒ xiǎng mǎi píngguǒ. Zhè gè duōshao qián?'
+    translationVi: 'Tôi muốn mua táo. Cái này bao nhiêu tiền?'
   - key: zh.sentence.wo-xiang-mai-san-ge
     status: draft
     source: ai
@@ -292,7 +286,7 @@ sentences:
     source: ai
     text: '好。'
     reading: 'Hǎo.'
-    translationVi: 'Vâng.'
+    translationVi: 'Được.'
 
 passages:
   - key: zh.passage.hsk1.u04.l01
@@ -314,7 +308,7 @@ passages:
     source: ai
     lines:
       - { speaker: 'Wang', sentence: zh.sentence.ni-hao-ni-xiang-mai-shenme }
-      - { speaker: 'Lan', sentence: zh.sentence.wo-xiang-mai-shuiguo }
-      - { speaker: 'Wang', sentence: zh.sentence.zhe-ge-pingguo-wu-kuai }
+      - { speaker: 'Lan', sentence: zh.sentence.wo-xiang-mai-pingguo-zhe-ge-duoshao-qian }
+      - { speaker: 'Wang', sentence: zh.sentence.wu-kuai }
       - { speaker: 'Lan', sentence: zh.sentence.wo-xiang-mai-san-ge }
       - { speaker: 'Wang', sentence: zh.sentence.hao }

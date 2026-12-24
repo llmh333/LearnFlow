@@ -9,7 +9,7 @@ units:
       - 'Nói về thời tiết: 今天天气很好。明天下雨。'
       - 'Nói vị trí: 书在桌子上。医院在火车站前面。'
       - 'Hỏi cách đi: 你怎么去医院？我坐出租车去。'
-      - 'Nói việc đã làm và việc có thể làm: 我看了电影。我能写字。'
+      - 'Nói việc đã làm và việc có thể làm: 昨天我看了电影。我明天能来。'
     status: draft
     lessons:
       - key: zh.hsk1.u05.l01
@@ -31,7 +31,7 @@ units:
           - zh.sentence.tianqi-hen-leng
           - zh.sentence.mingtian-xia-yu
           - zh.sentence.shu-zai-zhuozi-shang
-          - zh.sentence.mao-zai-yizi-xia
+          - zh.sentence.mao-zai-zhuozi-shang
           - zh.sentence.beizi-li-you-shui
           - zh.sentence.wo-jia-qianmian-you-shangdian
           - zh.sentence.shangdian-houmian-shi-fanguan
@@ -66,17 +66,17 @@ units:
           - zh.word.zuo-2
           - zh.word.zi
           - zh.grammar.neng-le
+          - zh.sentence.ni-neng-lai-ma
+          - zh.sentence.wo-mingtian-neng-lai
           - zh.sentence.wo-neng-shuohua
-          - zh.sentence.wo-neng-xie-zi
           - zh.sentence.ni-neng-zuo-shenme
           - zh.sentence.wo-bu-neng-qu
-          - zh.sentence.wo-kan-le-dianying
+          - zh.sentence.zuotian-wo-kan-le-dianying
           - zh.sentence.ta-qu-le-yiyuan
           - zh.sentence.ni-kan-dianying-ma
           - zh.sentence.wo-xiang-kan-dianying
-          - zh.sentence.zuotian-wo-kan-le-dianying
           - zh.sentence.jintian-xia-yu-wo-bu-neng-qu-shangdian
-          - zh.sentence.wo-zai-jia-he-cha-wo-neng-xuexi-hanyu
+          - zh.sentence.wo-zai-jia-he-cha-kan-shu
 
 grammar:
   - key: zh.grammar.fangwei
@@ -86,8 +86,9 @@ grammar:
     meaningVi: N ở trên／dưới／trong／phía trước／phía sau N
     explanationVi: >-
       Từ chỉ vị trí đứng sau danh từ (ngược với tiếng Việt, nơi giới từ đứng trước): 书在桌子上 = sách ở
-      trên bàn, 杯子里有水 = trong cốc có nước. 上 (trên), 下 (dưới), 里 (trong) đọc nhẹ khi đi sau danh từ;
-      前面 và 后面 chỉ phía trước, phía sau: 医院在火车站前面。Phủ định dùng 不在.
+      trên bàn, 杯子里有水 = trong cốc có nước. 上 (trên), 下 (dưới), 里 (trong) đi sau danh từ; 前面 và 后面 chỉ
+      phía trước, phía sau: 医院在火车站前面。Phủ định dùng 不在. Cũng nói theo kiểu nơi chốn + 有／是 + N: 杯子里有水 =
+      trong cốc có nước, 商店后面是饭馆 = phía sau cửa hàng là quán ăn.
     level: hsk1
     examples:
       - zh.sentence.shu-zai-zhuozi-shang
@@ -119,8 +120,8 @@ grammar:
       đánh dấu.
     level: hsk1
     examples:
-      - zh.sentence.wo-neng-xie-zi
-      - zh.sentence.wo-kan-le-dianying
+      - zh.sentence.ni-neng-lai-ma
+      - zh.sentence.zuotian-wo-kan-le-dianying
       - zh.sentence.ta-qu-le-yiyuan
 
 sentences:
@@ -154,12 +155,12 @@ sentences:
     text: '书在桌子上。'
     reading: 'Shū zài zhuōzi shàng.'
     translationVi: 'Sách ở trên bàn.'
-  - key: zh.sentence.mao-zai-yizi-xia
+  - key: zh.sentence.mao-zai-zhuozi-shang
     status: draft
     source: ai
-    text: '猫在椅子下。'
-    reading: 'Māo zài yǐzi xià.'
-    translationVi: 'Con mèo ở dưới ghế.'
+    text: '猫在桌子上。'
+    reading: 'Māo zài zhuōzi shàng.'
+    translationVi: 'Con mèo ở trên bàn.'
   - key: zh.sentence.beizi-li-you-shui
     status: draft
     source: ai
@@ -238,18 +239,24 @@ sentences:
     text: '医院在哪？'
     reading: 'Yīyuàn zài nǎ?'
     translationVi: 'Bệnh viện ở đâu?'
+  - key: zh.sentence.ni-neng-lai-ma
+    status: draft
+    source: ai
+    text: '你能来吗？'
+    reading: 'Nǐ néng lái ma?'
+    translationVi: 'Bạn có thể đến không?'
+  - key: zh.sentence.wo-mingtian-neng-lai
+    status: draft
+    source: ai
+    text: '我明天能来。'
+    reading: 'Wǒ míngtiān néng lái.'
+    translationVi: 'Ngày mai tôi có thể đến.'
   - key: zh.sentence.wo-neng-shuohua
     status: draft
     source: ai
     text: '我能说话。'
     reading: 'Wǒ néng shuōhuà.'
-    translationVi: 'Tôi có thể nói chuyện.'
-  - key: zh.sentence.wo-neng-xie-zi
-    status: draft
-    source: ai
-    text: '我能写字。'
-    reading: 'Wǒ néng xiě zì.'
-    translationVi: 'Tôi có thể viết chữ.'
+    translationVi: 'Tôi nói chuyện được.'
   - key: zh.sentence.ni-neng-zuo-shenme
     status: draft
     source: ai
@@ -262,12 +269,12 @@ sentences:
     text: '我不能去。'
     reading: 'Wǒ bù néng qù.'
     translationVi: 'Tôi không thể đi.'
-  - key: zh.sentence.wo-kan-le-dianying
+  - key: zh.sentence.zuotian-wo-kan-le-dianying
     status: draft
     source: ai
-    text: '我看了电影。'
-    reading: 'Wǒ kàn le diànyǐng.'
-    translationVi: 'Tôi đã xem phim.'
+    text: '昨天我看了电影。'
+    reading: 'Zuótiān wǒ kàn le diànyǐng.'
+    translationVi: 'Hôm qua tôi đã xem phim.'
   - key: zh.sentence.ta-qu-le-yiyuan
     status: draft
     source: ai
@@ -286,24 +293,18 @@ sentences:
     text: '我想看电影。'
     reading: 'Wǒ xiǎng kàn diànyǐng.'
     translationVi: 'Tôi muốn xem phim.'
-  - key: zh.sentence.zuotian-wo-kan-le-dianying
-    status: draft
-    source: ai
-    text: '昨天我看了电影。'
-    reading: 'Zuótiān wǒ kàn le diànyǐng.'
-    translationVi: 'Hôm qua tôi đã xem phim.'
   - key: zh.sentence.jintian-xia-yu-wo-bu-neng-qu-shangdian
     status: draft
     source: ai
     text: '今天下雨，我不能去商店。'
     reading: 'Jīntiān xià yǔ, wǒ bù néng qù shāngdiàn.'
     translationVi: 'Hôm nay trời mưa, tôi không thể đi cửa hàng.'
-  - key: zh.sentence.wo-zai-jia-he-cha-wo-neng-xuexi-hanyu
+  - key: zh.sentence.wo-zai-jia-he-cha-kan-shu
     status: draft
     source: ai
-    text: '我在家喝茶，我能学习汉语。'
-    reading: 'Wǒ zài jiā hē chá, wǒ néng xuéxí hànyǔ.'
-    translationVi: 'Tôi ở nhà uống trà, tôi có thể học tiếng Trung.'
+    text: '我在家喝茶，看书。'
+    reading: 'Wǒ zài jiā hē chá, kàn shū.'
+    translationVi: 'Tôi ở nhà uống trà, đọc sách.'
 
 passages:
   - key: zh.passage.hsk1.u05.l01
@@ -324,17 +325,17 @@ passages:
     status: draft
     source: ai
     lines:
-      - { speaker: 'Wang', sentence: zh.sentence.ni-zenme-qu-yiyuan }
-      - { speaker: 'Lan', sentence: zh.sentence.wo-zuo-chuzuche-qu }
       - { speaker: 'Wang', sentence: zh.sentence.yiyuan-zai-na }
       - { speaker: 'Lan', sentence: zh.sentence.yiyuan-zai-huochezhan-qianmian }
+      - { speaker: 'Wang', sentence: zh.sentence.ni-zenme-qu-yiyuan }
+      - { speaker: 'Lan', sentence: zh.sentence.wo-zuo-chuzuche-qu }
   - key: zh.passage.hsk1.u05.l03
     lesson: zh.hsk1.u05.l03
     kind: reading
-    title: Cuối tuần của Lan
+    title: Ngày mưa
     status: draft
     source: ai
     lines:
       - { sentence: zh.sentence.zuotian-wo-kan-le-dianying }
       - { sentence: zh.sentence.jintian-xia-yu-wo-bu-neng-qu-shangdian }
-      - { sentence: zh.sentence.wo-zai-jia-he-cha-wo-neng-xuexi-hanyu }
+      - { sentence: zh.sentence.wo-zai-jia-he-cha-kan-shu }
