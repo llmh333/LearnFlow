@@ -1,0 +1,334 @@
+# A2 Unit 4 — Tương lai và dự đoán (R8). Words: unit-04-05.words.yaml. AI-drafted; a person must review
+# before flipping status to reviewed.
+units:
+  - key: en.a2.u04
+    course: en.course.a2
+    position: 4
+    title: Tương lai và dự đoán
+    description: Nói về điều sẽ xảy ra, dự đoán và mức chắc chắn bằng will, might và maybe, probably.
+    canDo:
+      - 'Nói được điều sẽ xảy ra: "It will rain tomorrow. I will call you tonight."'
+      - 'Hỏi và trả lời được về tương lai: "Will you come? Yes, I will."'
+      - 'Nói được mức chắc chắn: "Maybe it will rain. She will probably come. It might be cold."'
+      - 'Hứa và dặn được: "I will not forget. Do not worry."'
+    status: draft
+    lessons:
+      - key: en.a2.u04.l01
+        title: Tôi nghĩ là…
+        status: draft
+        items:
+          - en.word.future
+          - en.word.expect
+          - en.word.guess
+          - en.word.believe
+          - en.grammar.will
+          - en.sentence.it-will-rain-tomorrow
+          - en.sentence.i-will-call-you-tonight
+          - en.sentence.she-will-not-come
+          - en.sentence.i-expect-he-will-come
+          - en.sentence.i-guess-it-will-be-cold
+          - en.sentence.i-believe-she-will-come
+          - en.sentence.the-future-will-be-good
+          - en.sentence.it-will-not-be-hot-tomorrow
+          - en.sentence.i-guess-it-will-rain-tomorrow
+          - en.sentence.my-friend-will-not-come-to-the-park
+          - en.sentence.i-will-call-her-tonight
+      - key: en.a2.u04.l02
+        title: Có lẽ
+        status: draft
+        items:
+          - en.word.maybe
+          - en.word.perhaps
+          - en.word.probably
+          - en.word.certainly
+          - en.word.chance
+          - en.grammar.might
+          - en.sentence.it-might-rain
+          - en.sentence.maybe-it-will-rain
+          - en.sentence.she-will-probably-come
+          - en.sentence.he-might-not-come
+          - en.sentence.perhaps-they-will-stay-at-home
+          - en.sentence.we-will-certainly-come
+          - en.sentence.there-is-a-chance-of-rain
+          - en.sentence.maybe-it-will-rain-tomorrow
+          - en.sentence.we-will-probably-stay-at-home
+          - en.sentence.perhaps-we-can-watch-a-movie
+      - key: en.a2.u04.l03
+        title: Hứa và nhớ
+        status: draft
+        items:
+          - en.word.remember
+          - en.word.forget
+          - en.word.worry
+          - en.word.prepare
+          - en.word.succeed
+          - en.grammar.will-questions
+          - en.sentence.will-you-come-tomorrow
+          - en.sentence.yes-i-will
+          - en.sentence.no-i-will-not
+          - en.sentence.what-will-you-do-tomorrow
+          - en.sentence.where-will-they-stay
+          - en.sentence.do-not-worry
+          - en.sentence.i-will-remember-your-name
+          - en.sentence.do-not-forget-your-bag
+          - en.sentence.i-will-prepare-lunch
+          - en.sentence.you-will-succeed
+          - en.sentence.will-you-call-me-tonight
+          - en.sentence.do-not-forget
+          - en.sentence.i-will-remember
+
+grammar:
+  - key: en.grammar.will
+    status: draft
+    source: ai
+    pattern: S + will + V ・ S + will + not + V (won't)
+    meaningVi: S sẽ V ・ S sẽ không V
+    explanationVi: >-
+      Will + động từ nguyên mẫu nói điều sẽ xảy ra hoặc quyết định ngay lúc nói: It will rain
+      tomorrow. I will call you tonight. Will dùng cho mọi chủ ngữ, không thêm s: She will come. Phủ
+      định will not, viết tắt won't: He will not come. Viết tắt 'll: I'll call you. Lưu ý: trước tính
+      từ vẫn cần be (It will be cold, không nói It will cold) và không có to sau will. Khác be going
+      to (kế hoạch đã có từ trước), will hay dùng cho dự đoán (I think, I expect, I guess) và lời hứa.
+    level: a2
+    examples:
+      - en.sentence.it-will-rain-tomorrow
+      - en.sentence.i-will-call-you-tonight
+      - en.sentence.she-will-not-come
+  - key: en.grammar.might
+    status: draft
+    source: ai
+    pattern: S + might + V ・ S + might + not + V
+    meaningVi: S có thể V ・ S có thể không V
+    explanationVi: >-
+      Might nói điều có thể xảy ra nhưng chưa chắc, yếu hơn will: It might rain. He might not come.
+      Không thêm s với he／she／it và không dùng to: She might come (không phải mights, might to). Maybe
+      và perhaps đứng đầu câu cũng diễn tả khả năng: Maybe it will rain. Probably đứng giữa will và
+      động từ: She will probably come. Lưu ý: thang chắc chắn từ mạnh đến yếu: certainly > probably >
+      maybe／might.
+    level: a2
+    examples:
+      - en.sentence.it-might-rain
+      - en.sentence.maybe-it-will-rain
+      - en.sentence.she-will-probably-come
+  - key: en.grammar.will-questions
+    status: draft
+    source: ai
+    pattern: Will + S + V ・ What／Where／When + will + S + V
+    meaningVi: S sẽ V không? ・ S sẽ V cái gì／ở đâu／khi nào?
+    explanationVi: >-
+      Câu hỏi đưa will lên đầu: Will you come tomorrow? Trả lời ngắn: Yes, I will. / No, I will not.
+      Câu hỏi có từ để hỏi: What will you do? Where will they stay? Sau will động từ vẫn nguyên mẫu.
+      Trả lời ngắn chỉ cần Yes, I will. / No, I will not. (bỏ động từ chính).
+    level: a2
+    examples:
+      - en.sentence.will-you-come-tomorrow
+      - en.sentence.yes-i-will
+      - en.sentence.what-will-you-do-tomorrow
+
+sentences:
+  - key: en.sentence.it-will-rain-tomorrow
+    status: draft
+    source: ai
+    text: It will rain tomorrow.
+    translationVi: Ngày mai trời sẽ mưa.
+  - key: en.sentence.i-will-call-you-tonight
+    status: draft
+    source: ai
+    text: I will call you tonight.
+    translationVi: Tối nay tôi sẽ gọi cho bạn.
+  - key: en.sentence.she-will-not-come
+    status: draft
+    source: ai
+    text: She will not come.
+    translationVi: Cô ấy sẽ không đến.
+  - key: en.sentence.i-expect-he-will-come
+    status: draft
+    source: ai
+    text: I expect he will come.
+    translationVi: Tôi cho rằng anh ấy sẽ đến.
+  - key: en.sentence.i-guess-it-will-be-cold
+    status: draft
+    source: ai
+    text: I guess it will be cold.
+    translationVi: Tôi đoán trời sẽ lạnh.
+  - key: en.sentence.i-believe-she-will-come
+    status: draft
+    source: ai
+    text: I believe she will come.
+    translationVi: Tôi tin cô ấy sẽ đến.
+  - key: en.sentence.the-future-will-be-good
+    status: draft
+    source: ai
+    text: The future will be good.
+    translationVi: Tương lai sẽ tốt đẹp.
+  - key: en.sentence.it-will-not-be-hot-tomorrow
+    status: draft
+    source: ai
+    text: It will not be hot tomorrow.
+    translationVi: Ngày mai trời sẽ không nóng.
+  - key: en.sentence.i-guess-it-will-rain-tomorrow
+    status: draft
+    source: ai
+    text: I guess it will rain tomorrow.
+    translationVi: Tôi đoán ngày mai trời sẽ mưa.
+  - key: en.sentence.my-friend-will-not-come-to-the-park
+    status: draft
+    source: ai
+    text: My friend will not come to the park.
+    translationVi: Bạn tôi sẽ không đến công viên.
+  - key: en.sentence.i-will-call-her-tonight
+    status: draft
+    source: ai
+    text: I will call her tonight.
+    translationVi: Tối nay tôi sẽ gọi cho cô ấy.
+  - key: en.sentence.it-might-rain
+    status: draft
+    source: ai
+    text: It might rain.
+    translationVi: Có thể trời sẽ mưa.
+  - key: en.sentence.maybe-it-will-rain
+    status: draft
+    source: ai
+    text: Maybe it will rain.
+    translationVi: Có lẽ trời sẽ mưa.
+  - key: en.sentence.she-will-probably-come
+    status: draft
+    source: ai
+    text: She will probably come.
+    translationVi: Chắc là cô ấy sẽ đến.
+  - key: en.sentence.he-might-not-come
+    status: draft
+    source: ai
+    text: He might not come.
+    translationVi: Có thể anh ấy sẽ không đến.
+  - key: en.sentence.perhaps-they-will-stay-at-home
+    status: draft
+    source: ai
+    text: Perhaps they will stay at home.
+    translationVi: Có lẽ họ sẽ ở nhà.
+  - key: en.sentence.we-will-certainly-come
+    status: draft
+    source: ai
+    text: We will certainly come.
+    translationVi: Chúng tôi chắc chắn sẽ đến.
+  - key: en.sentence.there-is-a-chance-of-rain
+    status: draft
+    source: ai
+    text: There is a chance of rain.
+    translationVi: Có khả năng trời sẽ mưa.
+  - key: en.sentence.maybe-it-will-rain-tomorrow
+    status: draft
+    source: ai
+    text: Maybe it will rain tomorrow.
+    translationVi: Có lẽ ngày mai trời sẽ mưa.
+  - key: en.sentence.we-will-probably-stay-at-home
+    status: draft
+    source: ai
+    text: We will probably stay at home.
+    translationVi: Chắc là chúng ta sẽ ở nhà.
+  - key: en.sentence.perhaps-we-can-watch-a-movie
+    status: draft
+    source: ai
+    text: Perhaps we can watch a movie.
+    translationVi: Có lẽ chúng ta có thể xem phim.
+  - key: en.sentence.will-you-come-tomorrow
+    status: draft
+    source: ai
+    text: Will you come tomorrow?
+    translationVi: Ngày mai bạn có đến không?
+  - key: en.sentence.yes-i-will
+    status: draft
+    source: ai
+    text: Yes, I will.
+    translationVi: Có, tôi sẽ.
+  - key: en.sentence.no-i-will-not
+    status: draft
+    source: ai
+    text: No, I will not.
+    translationVi: Không, tôi sẽ không.
+  - key: en.sentence.what-will-you-do-tomorrow
+    status: draft
+    source: ai
+    text: What will you do tomorrow?
+    translationVi: Ngày mai bạn sẽ làm gì?
+  - key: en.sentence.where-will-they-stay
+    status: draft
+    source: ai
+    text: Where will they stay?
+    translationVi: Họ sẽ ở đâu?
+  - key: en.sentence.do-not-worry
+    status: draft
+    source: ai
+    text: Do not worry.
+    translationVi: Đừng lo.
+  - key: en.sentence.i-will-remember-your-name
+    status: draft
+    source: ai
+    text: I will remember your name.
+    translationVi: Tôi sẽ nhớ tên bạn.
+  - key: en.sentence.do-not-forget-your-bag
+    status: draft
+    source: ai
+    text: Do not forget your bag.
+    translationVi: Đừng quên túi của bạn.
+  - key: en.sentence.i-will-prepare-lunch
+    status: draft
+    source: ai
+    text: I will prepare lunch.
+    translationVi: Tôi sẽ chuẩn bị bữa trưa.
+  - key: en.sentence.you-will-succeed
+    status: draft
+    source: ai
+    text: You will succeed.
+    translationVi: Bạn sẽ thành công.
+  - key: en.sentence.will-you-call-me-tonight
+    status: draft
+    source: ai
+    text: Will you call me tonight?
+    translationVi: Tối nay bạn có gọi cho tôi không?
+  - key: en.sentence.do-not-forget
+    status: draft
+    source: ai
+    text: Do not forget.
+    translationVi: Đừng quên nhé.
+  - key: en.sentence.i-will-remember
+    status: draft
+    source: ai
+    text: I will remember.
+    translationVi: Tôi sẽ nhớ.
+
+passages:
+  - key: en.passage.a2.u04.l01
+    lesson: en.a2.u04.l01
+    kind: reading
+    title: Ngày mai
+    status: draft
+    source: ai
+    lines:
+      - { sentence: en.sentence.i-guess-it-will-rain-tomorrow }
+      - { sentence: en.sentence.my-friend-will-not-come-to-the-park }
+      - { sentence: en.sentence.i-will-call-her-tonight }
+  - key: en.passage.a2.u04.l02
+    lesson: en.a2.u04.l02
+    kind: dialogue
+    title: Đi chơi hay không?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.maybe-it-will-rain-tomorrow }
+      - { speaker: 'Lan', sentence: en.sentence.it-might-rain }
+      - { speaker: 'Mark', sentence: en.sentence.there-is-a-chance-of-rain }
+      - { speaker: 'Mark', sentence: en.sentence.we-will-probably-stay-at-home }
+      - { speaker: 'Lan', sentence: en.sentence.perhaps-we-can-watch-a-movie }
+  - key: en.passage.a2.u04.l03
+    lesson: en.a2.u04.l03
+    kind: dialogue
+    title: Lời hứa
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.will-you-call-me-tonight }
+      - { speaker: 'Lan', sentence: en.sentence.yes-i-will }
+      - { speaker: 'Lan', sentence: en.sentence.do-not-worry }
+      - { speaker: 'Mark', sentence: en.sentence.do-not-forget }
+      - { speaker: 'Lan', sentence: en.sentence.i-will-remember }

@@ -134,9 +134,11 @@ public final class EnglishRules implements LanguageRules {
                 Map.entry("are", Set.of("were")),
                 Map.entry("was", Set.of("am", "is")),
                 Map.entry("were", Set.of("are")),
-                Map.entry("do", Set.of("did")),
-                Map.entry("does", Set.of("did")),
+                Map.entry("do", Set.of("did", "will")),
+                Map.entry("does", Set.of("did", "will")),
                 Map.entry("did", Set.of("do", "does")),
+                Map.entry("will", Set.of("do", "does", "can")),
+                Map.entry("can", Set.of("will")),
                 Map.entry("from", Set.of("at", "in")),
                 Map.entry("what", Set.of("who", "where")));
     }
