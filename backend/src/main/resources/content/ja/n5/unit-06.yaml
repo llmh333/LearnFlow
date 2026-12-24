@@ -1,0 +1,613 @@
+units:
+  - key: ja.n5.u06
+    course: ja.course.n5
+    position: 7
+    title: Miêu tả sự vật
+    description: Miêu tả đồ vật, nơi chốn — tính từ い và な, dạng phủ định, が với 好き.
+    canDo:
+      - "Nói được đồ vật hay nơi chốn thế nào: 「この本は新しいです」「町は静かです」."
+      - "Nói được mình thích hay ghét gì: 「音楽が好きです」."
+    status: draft
+    lessons:
+      - key: ja.n5.u06.l01
+        title: Tính từ い
+        status: draft
+        items:
+          - ja.word.chiisai
+          - ja.word.atarashii
+          - ja.word.furui
+          - ja.word.takai
+          - ja.word.yasui
+          - ja.word.oishii
+          - ja.word.omoshiroi
+          - ja.word.muzukashii
+          - ja.word.yasashii
+          - ja.word.samui
+          - ja.word.hana
+          - ja.word.heya
+          - ja.word.kuruma
+          - ja.word.machi
+          - ja.grammar.i-adj
+          - ja.grammar.i-adj-nai
+          - ja.sentence.kono-hon-wa-atarashii
+          - ja.sentence.ano-kuruma-wa-furui
+          - ja.sentence.heya-wa-chiisai
+          - ja.sentence.machi-wa-ookii
+          - ja.sentence.kono-hon-wa-omoshiroi
+          - ja.sentence.eigo-wa-muzukashii
+          - ja.sentence.ano-kuruma-wa-yasui
+          - ja.sentence.ocha-wa-oishii
+          - ja.sentence.kyou-wa-samui
+          - ja.sentence.kono-hon-wa-takai-ka
+          - ja.sentence.kono-hon-wa-takakunai
+          - ja.sentence.eigo-wa-muzukashikunai
+          - ja.sentence.kono-kuruma-wa-atarashikunai
+          - ja.sentence.omoshiroi-desu
+          - ja.sentence.takai-desu-ka
+          - ja.sentence.takakunai-desu
+      - key: ja.n5.u06.l02
+        title: Tính từ な và thích／ghét
+        status: draft
+        items:
+          - ja.word.suki
+          - ja.word.kirai
+          - ja.word.kirei
+          - ja.word.shizuka
+          - ja.word.nigiyaka
+          - ja.word.genki
+          - ja.word.yuumei
+          - ja.word.benri
+          - ja.word.sakana
+          - ja.grammar.na-adj
+          - ja.grammar.adj-n
+          - ja.grammar.ga-suki
+          - ja.sentence.hana-wa-kirei
+          - ja.sentence.machi-wa-shizuka
+          - ja.sentence.sensei-wa-genki
+          - ja.sentence.ano-machi-wa-nigiyaka
+          - ja.sentence.kono-heya-wa-benri
+          - ja.sentence.kono-heya-wa-kirei-ja-arimasen
+          - ja.sentence.shizuka-na-machi
+          - ja.sentence.kirei-na-heya
+          - ja.sentence.atarashii-kuruma
+          - ja.sentence.watashi-wa-ongaku-ga-suki
+          - ja.sentence.watashi-wa-sakana-ga-kirai
+          - ja.sentence.eiga-ga-suki-desu-ka
+          - ja.sentence.shizuka-desu
+          - ja.sentence.machi-wa-shizuka-desu-ka
+          - ja.sentence.ongaku-ga-suki-desu
+          - ja.sentence.ongaku-ga-suki-desu-ka
+          - ja.sentence.kono-machi-wa-yuumei
+grammar:
+  - key: ja.grammar.i-adj
+    status: draft
+    source: ai
+    pattern: N は Adj-い です
+    meaningVi: N thì … (tính từ đuôi い)
+    explanationVi: >-
+      Tính từ い (đuôi い) đứng trước です và đóng vai vị ngữ: この本は新しいです。 Giống tiếng Việt, tính từ không cần "là"; です chỉ thêm sự lịch sự. Hỏi thêm か: この本は高いですか。 Chú ý 高い có hai nghĩa: cao (背が高いです) và đắt (この本は高いです).
+    level: n5
+    examples:
+      - ja.sentence.kono-hon-wa-atarashii
+      - ja.sentence.ano-kuruma-wa-furui
+      - ja.sentence.kono-hon-wa-takai-ka
+  - key: ja.grammar.i-adj-nai
+    status: draft
+    source: ai
+    pattern: Adj-い → ～くないです
+    meaningVi: không … (phủ định tính từ い)
+    explanationVi: >-
+      Phủ định tính từ い: bỏ い, thêm くないです: 高い → 高くないです, 難しい → 難しくないです. Dạng lịch sự hơn là くありません (高くありません). Không dùng じゃありません với tính từ い.
+    level: n5
+    examples:
+      - ja.sentence.kono-hon-wa-takakunai
+      - ja.sentence.eigo-wa-muzukashikunai
+      - ja.sentence.kono-kuruma-wa-atarashikunai
+  - key: ja.grammar.na-adj
+    status: draft
+    source: ai
+    pattern: N は Adj-な です ・ Adj-な じゃありません
+    meaningVi: N thì … (tính từ な) ・ không …
+    explanationVi: >-
+      Tính từ な (きれい, 静か, 元気, 便利…) đứng trước です giống tính từ い: 花はきれいです。 Phủ định: じゃありません: この部屋はきれいじゃありません。 Chú ý きれい, 嫌い tuy tận cùng い nhưng là tính từ な.
+    level: n5
+    examples:
+      - ja.sentence.hana-wa-kirei
+      - ja.sentence.machi-wa-shizuka
+      - ja.sentence.kono-heya-wa-kirei-ja-arimasen
+  - key: ja.grammar.adj-n
+    status: draft
+    source: ai
+    pattern: Adj-い N ・ Adj-な な N
+    meaningVi: N (có tính chất) …
+    explanationVi: >-
+      Tính từ đứng trước danh từ để bổ nghĩa: い giữ nguyên (新しい車), な thêm な (静かな町, きれいな部屋). Trật tự ngược tiếng Việt: tính từ đứng trước danh từ.
+    level: n5
+    examples:
+      - ja.sentence.shizuka-na-machi
+      - ja.sentence.kirei-na-heya
+      - ja.sentence.atarashii-kuruma
+  - key: ja.grammar.ga-suki
+    status: draft
+    source: ai
+    pattern: N が 好き／嫌い です
+    meaningVi: thích／ghét N
+    explanationVi: >-
+      好き (thích) và 嫌い (ghét) là tính từ な, vật được thích hay ghét đi với が chứ không phải を: 音楽が好きです。 Hỏi: 映画が好きですか。
+    level: n5
+    examples:
+      - ja.sentence.watashi-wa-ongaku-ga-suki
+      - ja.sentence.watashi-wa-sakana-ga-kirai
+      - ja.sentence.eiga-ga-suki-desu-ka
+sentences:
+  - key: ja.sentence.kono-hon-wa-atarashii
+    status: draft
+    source: learnflow
+    text: この本は新しいです。
+    reading: このほんはあたらしいです。
+    furigana: この本[ほん]は新[あたら]しいです。
+    translationVi: Quyển sách này mới.
+  - key: ja.sentence.ano-kuruma-wa-furui
+    status: draft
+    source: learnflow
+    text: あの車は古いです。
+    reading: あのくるまはふるいです。
+    furigana: あの車[くるま]は古[ふる]いです。
+    translationVi: Chiếc xe kia cũ.
+  - key: ja.sentence.heya-wa-chiisai
+    status: draft
+    source: learnflow
+    text: 部屋は小さいです。
+    reading: へやはちいさいです。
+    furigana: 部屋[へや]は小[ちい]さいです。
+    translationVi: Căn phòng nhỏ.
+  - key: ja.sentence.machi-wa-ookii
+    status: draft
+    source: learnflow
+    text: 町は大きいです。
+    reading: まちはおおきいです。
+    furigana: 町[まち]は大[おお]きいです。
+    translationVi: Thị trấn lớn.
+  - key: ja.sentence.kono-hon-wa-omoshiroi
+    status: draft
+    source: learnflow
+    text: この本は面白いです。
+    reading: このほんはおもしろいです。
+    furigana: この本[ほん]は面白[おもしろ]いです。
+    translationVi: Quyển sách này thú vị.
+  - key: ja.sentence.eigo-wa-muzukashii
+    status: draft
+    source: learnflow
+    text: 英語は難しいです。
+    reading: えいごはむずかしいです。
+    furigana: 英語[えいご]は難[むずか]しいです。
+    translationVi: Tiếng Anh khó.
+  - key: ja.sentence.ano-kuruma-wa-yasui
+    status: draft
+    source: learnflow
+    text: あの車は安いです。
+    reading: あのくるまはやすいです。
+    furigana: あの車[くるま]は安[やす]いです。
+    translationVi: Chiếc xe kia rẻ.
+  - key: ja.sentence.ocha-wa-oishii
+    status: draft
+    source: learnflow
+    text: お茶はおいしいです。
+    reading: おちゃはおいしいです。
+    furigana: お茶[ちゃ]はおいしいです。
+    translationVi: Trà ngon.
+  - key: ja.sentence.kyou-wa-samui
+    status: draft
+    source: learnflow
+    text: 今日は寒いです。
+    reading: きょうはさむいです。
+    furigana: 今日[きょう]は寒[さむ]いです。
+    translationVi: Hôm nay lạnh.
+  - key: ja.sentence.kono-hon-wa-takai-ka
+    status: draft
+    source: learnflow
+    text: この本は高いですか。
+    reading: このほんはたかいですか。
+    furigana: この本[ほん]は高[たか]いですか。
+    translationVi: Quyển sách này đắt không?
+  - key: ja.sentence.kono-hon-wa-takakunai
+    status: draft
+    source: learnflow
+    text: この本は高くないです。
+    reading: このほんはたかくないです。
+    furigana: この本[ほん]は高[たか]くないです。
+    translationVi: Quyển sách này không đắt.
+  - key: ja.sentence.eigo-wa-muzukashikunai
+    status: draft
+    source: learnflow
+    text: 英語は難しくないです。
+    reading: えいごはむずかしくないです。
+    furigana: 英語[えいご]は難[むずか]しくないです。
+    translationVi: Tiếng Anh không khó.
+  - key: ja.sentence.kono-kuruma-wa-atarashikunai
+    status: draft
+    source: learnflow
+    text: この車は新しくないです。
+    reading: このくるまはあたらしくないです。
+    furigana: この車[くるま]は新[あたら]しくないです。
+    translationVi: Chiếc xe này không mới.
+  - key: ja.sentence.omoshiroi-desu
+    status: draft
+    source: learnflow
+    text: 面白いです。
+    reading: おもしろいです。
+    furigana: 面白[おもしろ]いです。
+    translationVi: Thú vị.
+  - key: ja.sentence.takai-desu-ka
+    status: draft
+    source: learnflow
+    text: 高いですか。
+    reading: たかいですか。
+    furigana: 高[たか]いですか。
+    translationVi: Đắt không?
+  - key: ja.sentence.takakunai-desu
+    status: draft
+    source: learnflow
+    text: 高くないです。
+    reading: たかくないです。
+    furigana: 高[たか]くないです。
+    translationVi: Không đắt.
+  - key: ja.sentence.hana-wa-kirei
+    status: draft
+    source: learnflow
+    text: 花はきれいです。
+    reading: はなはきれいです。
+    furigana: 花[はな]はきれいです。
+    translationVi: Hoa đẹp.
+  - key: ja.sentence.machi-wa-shizuka
+    status: draft
+    source: learnflow
+    text: 町は静かです。
+    reading: まちはしずかです。
+    furigana: 町[まち]は静[しず]かです。
+    translationVi: Thị trấn yên tĩnh.
+  - key: ja.sentence.sensei-wa-genki
+    status: draft
+    source: learnflow
+    text: 先生は元気です。
+    reading: せんせいはげんきです。
+    furigana: 先生[せんせい]は元気[げんき]です。
+    translationVi: Thầy/cô khoẻ.
+  - key: ja.sentence.ano-machi-wa-nigiyaka
+    status: draft
+    source: learnflow
+    text: あの町はにぎやかです。
+    reading: あのまちはにぎやかです。
+    furigana: あの町[まち]はにぎやかです。
+    translationVi: Thị trấn kia náo nhiệt.
+  - key: ja.sentence.kono-heya-wa-benri
+    status: draft
+    source: learnflow
+    text: この部屋は便利です。
+    reading: このへやはべんりです。
+    furigana: この部屋[へや]は便利[べんり]です。
+    translationVi: Căn phòng này tiện lợi.
+  - key: ja.sentence.kono-heya-wa-kirei-ja-arimasen
+    status: draft
+    source: learnflow
+    text: この部屋はきれいじゃありません。
+    reading: このへやはきれいじゃありません。
+    furigana: この部屋[へや]はきれいじゃありません。
+    translationVi: Căn phòng này không sạch.
+  - key: ja.sentence.shizuka-na-machi
+    status: draft
+    source: learnflow
+    text: 静かな町です。
+    reading: しずかなまちです。
+    furigana: 静[しず]かな町[まち]です。
+    translationVi: Là một thị trấn yên tĩnh.
+  - key: ja.sentence.kirei-na-heya
+    status: draft
+    source: learnflow
+    text: きれいな部屋です。
+    reading: きれいなへやです。
+    furigana: きれいな部屋[へや]です。
+    translationVi: Là một căn phòng sạch đẹp.
+  - key: ja.sentence.atarashii-kuruma
+    status: draft
+    source: learnflow
+    text: 新しい車です。
+    reading: あたらしいくるまです。
+    furigana: 新[あたら]しい車[くるま]です。
+    translationVi: Là một chiếc xe mới.
+  - key: ja.sentence.watashi-wa-ongaku-ga-suki
+    status: draft
+    source: learnflow
+    text: 私は音楽が好きです。
+    reading: わたしはおんがくがすきです。
+    furigana: 私[わたし]は音楽[おんがく]が好[す]きです。
+    translationVi: Tôi thích âm nhạc.
+  - key: ja.sentence.watashi-wa-sakana-ga-kirai
+    status: draft
+    source: learnflow
+    text: 私は魚が嫌いです。
+    reading: わたしはさかながきらいです。
+    furigana: 私[わたし]は魚[さかな]が嫌[きら]いです。
+    translationVi: Tôi không thích cá.
+  - key: ja.sentence.eiga-ga-suki-desu-ka
+    status: draft
+    source: learnflow
+    text: 映画が好きですか。
+    reading: えいががすきですか。
+    furigana: 映画[えいが]が好[す]きですか。
+    translationVi: Bạn thích phim không?
+  - key: ja.sentence.ongaku-ga-suki-desu-ka
+    status: draft
+    source: learnflow
+    text: 音楽が好きですか。
+    reading: おんがくがすきですか。
+    furigana: 音楽[おんがく]が好[す]きですか。
+    translationVi: Bạn thích âm nhạc không?
+  - key: ja.sentence.kono-machi-wa-yuumei
+    status: draft
+    source: learnflow
+    text: この町は有名です。
+    reading: このまちはゆうめいです。
+    furigana: この町[まち]は有名[ゆうめい]です。
+    translationVi: Thị trấn này nổi tiếng.
+  - key: ja.sentence.shizuka-desu
+    status: draft
+    source: learnflow
+    text: 静かです。
+    reading: しずかです。
+    furigana: 静[しず]かです。
+    translationVi: Yên tĩnh.
+  - key: ja.sentence.machi-wa-shizuka-desu-ka
+    status: draft
+    source: learnflow
+    text: 町は静かですか。
+    reading: まちはしずかですか。
+    furigana: 町[まち]は静[しず]かですか。
+    translationVi: Thị trấn có yên tĩnh không?
+  - key: ja.sentence.ongaku-ga-suki-desu
+    status: draft
+    source: learnflow
+    text: 音楽が好きです。
+    reading: おんがくがすきです。
+    furigana: 音楽[おんがく]が好[す]きです。
+    translationVi: Tôi thích âm nhạc.
+# N5 Unit 6 (tính từ). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
+# Words come from the JLPT list (V22).
+words:
+  - key: "ja.word.chiisai"
+    status: draft
+    source: ai
+    written: "小さい"
+    reading: "ちいさい"
+    meaningsVi: ["nhỏ", "bé"]
+    meaningsEn: ["small, little"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: "ja.word.atarashii"
+    status: draft
+    source: ai
+    written: "新しい"
+    reading: "あたらしい"
+    meaningsVi: ["mới"]
+    meaningsEn: ["new"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: "ja.word.furui"
+    status: draft
+    source: ai
+    written: "古い"
+    reading: "ふるい"
+    meaningsVi: ["cũ"]
+    meaningsEn: ["old (in reference to objects, not people), aged, ancient"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: "ja.word.takai"
+    status: draft
+    source: ai
+    written: "高い"
+    reading: "たかい"
+    meaningsVi: ["cao", "đắt"]
+    meaningsEn: ["tall, high", "expensive"]
+    partOfSpeech: [i-adjective]
+    level: n5
+    note: "Hai nghĩa: cao (背が高い) và đắt; nghĩa đối lập là 安い (rẻ) hay 低い (thấp)."
+  - key: "ja.word.yasui"
+    status: draft
+    source: ai
+    written: "安い"
+    reading: "やすい"
+    meaningsVi: ["rẻ"]
+    meaningsEn: ["inexpensive", "cheap (things)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: "ja.word.oishii"
+    status: draft
+    source: ai
+    written: "美味しい"
+    reading: "おいしい"
+    meaningsVi: ["ngon"]
+    meaningsEn: ["delicious, tasty"]
+    partOfSpeech: [i-adjective]
+    level: n5
+    note: "Thường viết bằng kana (おいしい)."
+  - key: "ja.word.omoshiroi"
+    status: draft
+    source: ai
+    written: "面白い"
+    reading: "おもしろい"
+    meaningsVi: ["thú vị", "buồn cười"]
+    meaningsEn: ["interesting, amusing"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: "ja.word.muzukashii"
+    status: draft
+    source: ai
+    written: "難しい"
+    reading: "むずかしい"
+    meaningsVi: ["khó"]
+    meaningsEn: ["difficult"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: "ja.word.yasashii"
+    status: draft
+    source: ai
+    written: "易しい"
+    reading: "やさしい"
+    meaningsVi: ["dễ", "đơn giản"]
+    meaningsEn: ["easy, plain, simple"]
+    partOfSpeech: [i-adjective]
+    level: n5
+    note: "Thường viết kana; đừng nhầm với 優しい (hiền, tốt bụng) cùng cách đọc."
+  - key: "ja.word.samui"
+    status: draft
+    source: ai
+    written: "寒い"
+    reading: "さむい"
+    meaningsVi: ["lạnh (thời tiết)"]
+    meaningsEn: ["cold (in reference to weather)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: "ja.word.hana"
+    status: draft
+    source: ai
+    written: "花"
+    reading: "はな"
+    meaningsVi: ["hoa"]
+    meaningsEn: ["flower"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.heya"
+    status: draft
+    source: ai
+    written: "部屋"
+    reading: "へや"
+    meaningsVi: ["phòng", "căn phòng"]
+    meaningsEn: ["a room"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.kuruma"
+    status: draft
+    source: ai
+    written: "車"
+    reading: "くるま"
+    meaningsVi: ["xe ô tô", "xe"]
+    meaningsEn: ["car, vehicle"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.machi"
+    status: draft
+    source: ai
+    written: "町"
+    reading: "まち"
+    meaningsVi: ["thị trấn", "phố"]
+    meaningsEn: ["town", "city"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: "ja.word.suki"
+    status: draft
+    source: ai
+    written: "好き"
+    reading: "すき"
+    meaningsVi: ["thích", "yêu thích"]
+    meaningsEn: ["liking, fondness, love"]
+    partOfSpeech: [na-adjective]
+    level: n5
+    note: "Tính từ な; người／vật được thích đi với が: 音楽が好きです."
+  - key: "ja.word.kirai"
+    status: draft
+    source: ai
+    written: "嫌い"
+    reading: "きらい"
+    meaningsVi: ["ghét", "không thích"]
+    meaningsEn: ["dislike"]
+    partOfSpeech: [na-adjective]
+    level: n5
+    note: "Tính từ な (không phải い dù tận cùng い); đi với が."
+  - key: "ja.word.kirei"
+    status: draft
+    source: ai
+    written: "綺麗"
+    reading: "きれい"
+    meaningsVi: ["đẹp", "sạch sẽ"]
+    meaningsEn: ["pretty, clean, tidy"]
+    partOfSpeech: [na-adjective]
+    level: n5
+    note: "Thường viết kana (きれい). Tính từ な (không phải い dù tận cùng い): きれいな花."
+  - key: "ja.word.shizuka"
+    status: draft
+    source: ai
+    written: "静か"
+    reading: "しずか"
+    meaningsVi: ["yên tĩnh", "im lặng"]
+    meaningsEn: ["quiet, calm"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: "ja.word.nigiyaka"
+    status: draft
+    source: ai
+    reading: "にぎやか"
+    meaningsVi: ["náo nhiệt", "nhộn nhịp"]
+    meaningsEn: ["bustling, busy"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: "ja.word.genki"
+    status: draft
+    source: ai
+    written: "元気"
+    reading: "げんき"
+    meaningsVi: ["khoẻ", "khoẻ mạnh", "hăng hái"]
+    meaningsEn: ["health(y), energetic"]
+    partOfSpeech: [na-adjective]
+    level: n5
+    note: "Tính từ な; cũng dùng để hỏi thăm sức khoẻ."
+  - key: "ja.word.yuumei"
+    status: draft
+    source: ai
+    written: "有名"
+    reading: "ゆうめい"
+    meaningsVi: ["nổi tiếng"]
+    meaningsEn: ["famous"]
+    partOfSpeech: [na-adjective]
+    level: n5
+    note: "Tính từ な."
+  - key: "ja.word.benri"
+    status: draft
+    source: ai
+    written: "便利"
+    reading: "べんり"
+    meaningsVi: ["tiện lợi"]
+    meaningsEn: ["convenient, handy"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: "ja.word.sakana"
+    status: draft
+    source: ai
+    written: "魚"
+    reading: "さかな"
+    meaningsVi: ["cá", "con cá"]
+    meaningsEn: ["fish"]
+    partOfSpeech: [noun]
+    level: n5
+passages:
+  - key: ja.passage.n5.u06.l01
+    lesson: ja.n5.u06.l01
+    kind: dialogue
+    title: Quyển sách mới
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.kono-hon-wa-omoshiroi }
+      - { speaker: 'Tanaka', sentence: ja.sentence.omoshiroi-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.takai-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.takakunai-desu }
+  - key: ja.passage.n5.u06.l02
+    lesson: ja.n5.u06.l02
+    kind: dialogue
+    title: Thị trấn của bạn
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.machi-wa-shizuka-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.shizuka-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.ongaku-ga-suki-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ongaku-ga-suki-desu }
