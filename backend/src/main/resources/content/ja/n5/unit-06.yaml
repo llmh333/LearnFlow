@@ -76,6 +76,8 @@ units:
           - ja.sentence.shizuka-desu
           - ja.sentence.machi-wa-shizuka-desu-ka
           - ja.sentence.ongaku-ga-suki-desu
+          - ja.sentence.ongaku-ga-suki-desu-ka
+          - ja.sentence.kono-machi-wa-yuumei
 grammar:
   - key: ja.grammar.i-adj
     status: draft
@@ -83,7 +85,7 @@ grammar:
     pattern: N は Adj-い です
     meaningVi: N thì … (tính từ đuôi い)
     explanationVi: >-
-      Tính từ い (đuôi い) đứng trước です và đóng vai vị ngữ: この本は新しいです。 Khác tiếng Việt, tính từ không cần động từ "là" nhưng です thêm sự lịch sự. Hỏi thêm か: この本は高いですか。 Chú ý 高い có hai nghĩa: cao và đắt.
+      Tính từ い (đuôi い) đứng trước です và đóng vai vị ngữ: この本は新しいです。 Giống tiếng Việt, tính từ không cần "là"; です chỉ thêm sự lịch sự. Hỏi thêm か: この本は高いですか。 Chú ý 高い có hai nghĩa: cao (背が高いです) và đắt (この本は高いです).
     level: n5
     examples:
       - ja.sentence.kono-hon-wa-atarashii
@@ -95,7 +97,7 @@ grammar:
     pattern: Adj-い → ～くないです
     meaningVi: không … (phủ định tính từ い)
     explanationVi: >-
-      Phủ định tính từ い: bỏ い, thêm くないです: 高い → 高くないです, 難しい → 難しくないです. Không dùng じゃありません với tính từ い.
+      Phủ định tính từ い: bỏ い, thêm くないです: 高い → 高くないです, 難しい → 難しくないです. Dạng lịch sự hơn là くありません (高くありません). Không dùng じゃありません với tính từ い.
     level: n5
     examples:
       - ja.sentence.kono-hon-wa-takakunai
@@ -326,7 +328,7 @@ sentences:
     text: 私は魚が嫌いです。
     reading: わたしはさかながきらいです。
     furigana: 私[わたし]は魚[さかな]が嫌[きら]いです。
-    translationVi: Tôi ghét cá.
+    translationVi: Tôi không thích cá.
   - key: ja.sentence.eiga-ga-suki-desu-ka
     status: draft
     source: learnflow
@@ -334,6 +336,20 @@ sentences:
     reading: えいががすきですか。
     furigana: 映画[えいが]が好[す]きですか。
     translationVi: Bạn thích phim không?
+  - key: ja.sentence.ongaku-ga-suki-desu-ka
+    status: draft
+    source: learnflow
+    text: 音楽が好きですか。
+    reading: おんがくがすきですか。
+    furigana: 音楽[おんがく]が好[す]きですか。
+    translationVi: Bạn thích âm nhạc không?
+  - key: ja.sentence.kono-machi-wa-yuumei
+    status: draft
+    source: learnflow
+    text: この町は有名です。
+    reading: このまちはゆうめいです。
+    furigana: この町[まち]は有名[ゆうめい]です。
+    translationVi: Thị trấn này nổi tiếng.
   - key: ja.sentence.shizuka-desu
     status: draft
     source: learnflow
@@ -413,7 +429,7 @@ words:
     meaningsEn: ["delicious, tasty"]
     partOfSpeech: [i-adjective]
     level: n5
-    note: "Cũng viết おいしい bằng kana."
+    note: "Thường viết bằng kana (おいしい)."
   - key: "ja.word.omoshiroi"
     status: draft
     source: ai
@@ -441,6 +457,7 @@ words:
     meaningsEn: ["easy, plain, simple"]
     partOfSpeech: [i-adjective]
     level: n5
+    note: "Thường viết kana; đừng nhầm với 優しい (hiền, tốt bụng) cùng cách đọc."
   - key: "ja.word.samui"
     status: draft
     source: ai
@@ -464,7 +481,7 @@ words:
     source: ai
     written: "部屋"
     reading: "へや"
-    meaningsVi: ["căn phòng"]
+    meaningsVi: ["phòng", "căn phòng"]
     meaningsEn: ["a room"]
     partOfSpeech: [noun]
     level: n5
@@ -515,7 +532,7 @@ words:
     meaningsEn: ["pretty, clean, tidy"]
     partOfSpeech: [na-adjective]
     level: n5
-    note: "Tính từ な (không phải い dù tận cùng い): きれいな花."
+    note: "Thường viết kana (きれい). Tính từ な (không phải い dù tận cùng い): きれいな花."
   - key: "ja.word.shizuka"
     status: draft
     source: ai
@@ -575,7 +592,7 @@ passages:
   - key: ja.passage.n5.u06.l01
     lesson: ja.n5.u06.l01
     kind: dialogue
-    title: Quyển sách này?
+    title: Quyển sách mới
     status: draft
     source: ai
     lines:
@@ -592,5 +609,5 @@ passages:
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.machi-wa-shizuka-desu-ka }
       - { speaker: 'Tanaka', sentence: ja.sentence.shizuka-desu }
-      - { speaker: 'Mai', sentence: ja.sentence.eiga-ga-suki-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.ongaku-ga-suki-desu-ka }
       - { speaker: 'Tanaka', sentence: ja.sentence.ongaku-ga-suki-desu }
