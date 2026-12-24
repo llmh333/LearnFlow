@@ -71,7 +71,7 @@ grammar:
     pattern: N は Num 円 です ・ N は いくら ですか
     meaningVi: N giá … yên ・ N bao nhiêu tiền?
     explanationVi: >-
-      Hỏi giá bằng いくら (bao nhiêu tiền), trả lời bằng số + 円 (えん): これは五百円です。 Số lớn: 百 (ひゃく), 千 (せん), 一万 (いちまん, 10.000). Một số đọc biến âm: 三百 さんびゃく, 六百 ろっぴゃく, 三千 さんぜん, 八千 はっせん. Tiếng Nhật đếm theo vạn (万), nên 10.000 là 一万, 100.000 là 十万.
+      Hỏi giá bằng いくら (bao nhiêu tiền), trả lời bằng số + 円 (えん): これは五百円です。 Số lớn: 百 (ひゃく), 千 (せん), 一万 (いちまん, 10.000). Một số đọc biến âm: 三百 さんびゃく, 六百 ろっぴゃく, 三千 さんぜん, 八千 はっせん. Tiếng Nhật đếm theo vạn (万): 10.000 phải nói 一万 (không bỏ 一), 100.000 là 十万 (じゅうまん); còn 100 và 1.000 chỉ cần 百, 千. Thêm: 八百 はっぴゃく.
     level: n5
     examples:
       - ja.sentence.kore-wa-ikura-desu-ka
@@ -83,7 +83,7 @@ grammar:
     pattern: N を ください
     meaningVi: Cho tôi N
     explanationVi: >-
-      Xin hàng hay đồ vật bằng N を ください; thêm すみません để mở lời lịch sự: すみません、パンをください。 Khác 買います (mua): ください là lời xin, 買います là hành động mua.
+      Xin hàng hay đồ vật bằng N を ください; thêm すみません để mở lời lịch sự: すみません、パンをください。 Khác 買います (mua): ください là lời xin món mình muốn, lịch sự nhưng đơn giản; chưa dùng để nhờ người khác làm việc.
     level: n5
     examples:
       - ja.sentence.kore-wo-kudasai
@@ -92,10 +92,10 @@ grammar:
   - key: ja.grammar.tsu-count
     status: draft
     source: ai
-    pattern: N を Num つ ください
-    meaningVi: Cho tôi Num N
+    pattern: N を (số lượng) ください
+    meaningVi: Cho tôi (số lượng) N
     explanationVi: >-
-      Đếm đồ vật chung bằng dãy つ: 一つ ひとつ, 二つ ふたつ, 三つ みっつ, 四つ よっつ, 五つ いつつ, 六つ むっつ, 七つ ななつ, 八つ やっつ, 九つ ここのつ, 十 とお. Từ chỉ số lượng đứng trước động từ, sau trợ từ を: パンを二つください。 Hỏi số lượng bằng いくつ: いくつですか。
+      Đếm đồ vật chung bằng dãy つ: 一つ ひとつ, 二つ ふたつ, 三つ みっつ, 四つ よっつ, 五つ いつつ, 六つ むっつ, 七つ ななつ, 八つ やっつ, 九つ ここのつ, 十 とお. Từ chỉ số lượng đứng trước động từ, sau trợ từ を: パンを二つください。 Dãy つ chỉ đến 10 (十 là とお, không có つ); từ 11 trở đi dùng số thường. Hỏi số lượng bằng いくつ: いくつですか。 Nếu không nói số thì ひとつ là "một cái".
     level: n5
     examples:
       - ja.sentence.pan-wo-hitotsu-kudasai
@@ -196,10 +196,10 @@ sentences:
   - key: ja.sentence.hon-wo-kudasai
     status: draft
     source: learnflow
-    text: 本をください。
-    reading: ほんをください。
-    furigana: 本[ほん]をください。
-    translationVi: Cho tôi quyển sách.
+    text: この本をください。
+    reading: このほんをください。
+    furigana: この本[ほん]をください。
+    translationVi: Cho tôi quyển sách này.
   - key: ja.sentence.pan-wo-hitotsu-kudasai
     status: draft
     source: learnflow
@@ -213,7 +213,7 @@ sentences:
     text: お茶を二つください。
     reading: おちゃをふたつください。
     furigana: お茶[ちゃ]を二[ふた]つください。
-    translationVi: Cho tôi hai ly trà.
+    translationVi: Cho tôi hai cái trà.
   - key: ja.sentence.nooto-wo-mittsu-kudasai
     status: draft
     source: learnflow
@@ -309,13 +309,13 @@ words:
     meaningsEn: ["ten thousand"]
     partOfSpeech: [numeral]
     level: n5
-    note: "Một vạn = 10.000: 一万 (いちまん), 一万円 ≈ 10.000 yên. Tiếng Nhật đếm theo vạn, không theo nghìn."
+    note: "Một vạn = 10.000: 一万 (いちまん), 一万円 = 10.000 yên. Tiếng Nhật đếm theo vạn, không theo nghìn."
   - key: "ja.word.en"
     status: draft
     source: ai
     written: "～円"
     reading: "えん"
-    meaningsVi: ["yên (đơn vị tiền Nhật)", "円"]
+    meaningsVi: ["yên (tiền Nhật)", "đồng yên"]
     meaningsEn: ["Yen"]
     partOfSpeech: [counter]
     level: n5
@@ -343,8 +343,8 @@ words:
     source: ai
     written: "下さい"
     reading: "ください"
-    meaningsVi: ["xin hãy ...", "cho tôi ..."]
-    meaningsEn: ["(with te-form verb) please do for me"]
+    meaningsVi: ["cho tôi", "xin hãy"]
+    meaningsEn: ["please give me (N)"]
     partOfSpeech: [expression]
     level: n5
     note: "Thường viết bằng kana (ください). Đi với を: これをください."
@@ -357,7 +357,7 @@ words:
     meaningsEn: ["to buy"]
     partOfSpeech: [verb]
     level: n5
-    note: "Nhóm đuôi う (đổi う → い): 買います."
+    note: "Nhóm 1 (đổi う → い + ます): 買います."
   - key: "ja.word.hitotsu"
     status: draft
     source: ai
@@ -444,7 +444,7 @@ words:
     source: ai
     written: "十"
     reading: "とお"
-    meaningsVi: ["mười (cái) (cách đếm ひとつ … とお)"]
+    meaningsVi: ["mười cái"]
     meaningsEn: ["ten (~)"]
     partOfSpeech: [numeral]
     level: n5
@@ -462,7 +462,7 @@ passages:
   - key: ja.passage.n5.u07.l01
     lesson: ja.n5.u07.l01
     kind: dialogue
-    title: Bao nhiêu tiền?
+    title: Hỏi giá ở cửa hàng
     status: draft
     source: ai
     lines:
