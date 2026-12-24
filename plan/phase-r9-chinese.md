@@ -61,7 +61,7 @@
 - [ ] `QuestionPicker` hồ sơ `PINYIN`, `MEANING_TO_WRITTEN` + unit test — đổi thiết kế: dùng lại `WORD_TO_READING` và `MEANING_TO_KANA` (gõ Pinyin ở frontend), chưa có `MEANING_TO_WRITTEN`
 - [x] `GrammarCloze` cho tiếng Trung (lớp từ D86) + `GrammarClozeContentTest` chạy cả nội dung `zh`
 - [x] `WordMatcher` tra từ dài nhất cho `zh` + unit test — khớp theo chữ Hán, test `chinese_prefersTheLongestWrittenWord_andIgnoresPinyinReadings`
-- [ ] Integration test: người học ba ngôn ngữ chỉ thấy thẻ/lỗi/bài của ngôn ngữ đang học; streak chung
+- [x] Integration test: người học ba ngôn ngữ chỉ thấy thẻ/bài của ngôn ngữ đang học (`StudyLanguageIntegrationTest`, ja/en/zh); lỗi và streak chung chưa có test riêng
 
 ### B. Nội dung HSK 1 — `phase/r9-chinese/content-*`
 - [ ] `scripts/content/zh/` + test script
