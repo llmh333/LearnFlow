@@ -1,0 +1,458 @@
+# HSK 1 Unit 2 — Gia đình và đồ vật (R9). Words: unit-00-03.words.yaml. AI-drafted; a person must review before reviewed.
+units:
+  - key: zh.hsk1.u02
+    course: zh.course.hsk1
+    position: 3
+    title: Gia đình và đồ vật
+    description: Nói về gia đình, có hay không có, tuổi tác và gọi tên đồ vật quanh nhà.
+    canDo:
+      - 'Giới thiệu gia đình: 我家有四个人。'
+      - 'Nói có hay không có: 我有狗，我没有猫。'
+      - 'Hỏi và nói tuổi: 你几岁？我八岁。'
+      - 'Hỏi và gọi tên đồ vật: 这是什么？这是书。'
+    status: draft
+    lessons:
+      - key: zh.hsk1.u02.l01
+        title: Gia đình
+        status: draft
+        items:
+          - zh.word.wo-men
+          - zh.word.jia
+          - zh.word.you
+          - zh.word.ge
+          - zh.word.da
+          - zh.word.zhe
+          - zh.word.ba-ba
+          - zh.word.ma-ma
+          - zh.word.er-zi
+          - zh.word.nu-er
+          - zh.word.yi-sheng
+          - zh.word.gong-zuo
+          - zh.word.he
+          - zh.word.dou
+          - zh.grammar.de-possessive
+          - zh.sentence.wo-jia-you-si-ge-ren
+          - zh.sentence.zhe-shi-wo-de-baba
+          - zh.sentence.zhe-shi-wo-de-mama
+          - zh.sentence.wo-baba-shi-yisheng
+          - zh.sentence.wo-mama-shi-laoshi
+          - zh.sentence.wo-baba-he-mama-dou-gongzuo
+          - zh.sentence.women-dou-shi-xuesheng
+          - zh.sentence.wo-you-yi-ge-erzi-he-yi-ge-nu-er
+          - zh.sentence.wo-de-jia-hen-da
+          - zh.sentence.wo-baba-shi-yisheng-wo-mama-shi-laoshi
+      - key: zh.hsk1.u02.l02
+        title: Có, không có và tuổi
+        status: draft
+        items:
+          - zh.word.mei
+          - zh.word.gou
+          - zh.word.mao
+          - zh.word.sui
+          - zh.word.ji
+          - zh.word.duo
+          - zh.word.xiao
+          - zh.word.piao-liang
+          - zh.grammar.you-meiyou
+          - zh.grammar.measure-word
+          - zh.grammar.age
+          - zh.sentence.wo-you-gou
+          - zh.sentence.wo-meiyou-mao
+          - zh.sentence.ni-you-pengyou-ma
+          - zh.sentence.wo-you-san-ge-pengyou
+          - zh.sentence.ni-jia-you-ji-ge-ren
+          - zh.sentence.ni-ji-sui
+          - zh.sentence.wo-ba-sui
+          - zh.sentence.ni-baba-duo-da
+          - zh.sentence.wo-de-gou-hen-da
+          - zh.sentence.wo-de-mao-hen-xiao
+          - zh.sentence.ta-hen-piaoliang
+          - zh.sentence.zhe-ge-ren-shi-yisheng
+          - zh.sentence.ni-you-gou-ma
+          - zh.sentence.wo-you-gou-wo-meiyou-mao
+          - zh.sentence.ni-de-gou-da-ma
+          - zh.sentence.hen-da
+          - zh.sentence.wo-de-pengyou-you-mao
+      - key: zh.hsk1.u02.l03
+        title: Đồ vật quanh nhà
+        status: draft
+        items:
+          - zh.word.zhuo-zi
+          - zh.word.yi-zi
+          - zh.word.bei-zi
+          - zh.word.shu
+          - zh.word.dian-nao
+          - zh.word.dian-shi
+          - zh.word.dong-xi
+          - zh.word.na
+          - zh.word.na-2
+          - zh.word.xie
+          - zh.sentence.zhe-shi-shenme
+          - zh.sentence.zhe-shi-wo-de-shu
+          - zh.sentence.zhe-shi-shu
+          - zh.sentence.na-shi-diannao
+          - zh.sentence.zhe-shi-wo-de-zhuozi
+          - zh.sentence.na-shi-ni-de-yizi-ma
+          - zh.sentence.na-shi-ni-de-beizi-ma
+          - zh.sentence.na-ge-shi-ni-de-beizi
+          - zh.sentence.zhe-xie-shi-shenme-dongxi
+          - zh.sentence.zhe-xie-shi-shu
+          - zh.sentence.dianshi-hen-da
+          - zh.sentence.wo-meiyou-diannao
+          - zh.sentence.zhe-shi-diannao
+          - zh.sentence.shi-na-shi-wo-de-beizi
+          - zh.sentence.zhe-xie-shi-shu-ma
+          - zh.sentence.shi
+
+grammar:
+  - key: zh.grammar.you-meiyou
+    status: draft
+    source: ai
+    pattern: S + 有 + N ・ S + 没有 + N ・ S + 有 + N + 吗
+    meaningVi: S có N ・ S không có N ・ S có N không?
+    explanationVi: >-
+      有 (yǒu) là "có". Phủ định của 有 là 没有 (méiyǒu), luôn nói 没有 (hoặc 没 đứng sát trước 有), không bao
+      giờ nói 不有. 我有狗。我没有猫。Câu hỏi thêm 吗: 你有狗吗？ hoặc hỏi dạng chọn 有没有: 你有没有狗？ Trả lời ngắn: 有。/ 没有。
+    level: hsk1
+    examples:
+      - zh.sentence.wo-you-gou
+      - zh.sentence.wo-meiyou-mao
+      - zh.sentence.ni-you-pengyou-ma
+  - key: zh.grammar.de-possessive
+    status: draft
+    source: ai
+    pattern: N + 的 + N ・ Pron + 的 + N
+    meaningVi: N của N ・ N của người (đại từ)
+    explanationVi: >-
+      的 (de) nối người sở hữu với vật hoặc người bị sở hữu, người sở hữu đứng trước 的, vật đứng sau,
+      ngược với tiếng Việt: 我的书 = "của tôi sách" = sách của tôi. Với người thân hoặc nơi rất gần gũi
+      có thể bỏ 的: 我妈妈, 我家. Câu 这是我的书 có thể rút gọn còn 这是我的 (đây là của tôi).
+    level: hsk1
+    examples:
+      - zh.sentence.zhe-shi-wo-de-shu
+      - zh.sentence.na-shi-ni-de-beizi-ma
+      - zh.sentence.wo-de-mao-hen-xiao
+  - key: zh.grammar.measure-word
+    status: draft
+    source: ai
+    pattern: Num + 个 + N ・ 这／那／哪 + 个 + N
+    meaningVi: số + lượng từ + N ・ cái N này／đó／nào
+    explanationVi: >-
+      Tiếng Trung cần lượng từ giữa số (hoặc 这, 那, 哪) và danh từ: 一个朋友, 这个人. 个 (gè) là lượng từ thông
+      dụng nhất, dùng cho người và nhiều vật. Học viên Việt hay quên lượng từ: không nói 三朋友 mà phải
+      nói 三个朋友.
+    level: hsk1
+    examples:
+      - zh.sentence.wo-you-san-ge-pengyou
+      - zh.sentence.zhe-ge-ren-shi-yisheng
+      - zh.sentence.na-ge-shi-ni-de-beizi
+  - key: zh.grammar.age
+    status: draft
+    source: ai
+    pattern: S + 几 + 岁 ・ S + 多 + 大 ・ S + Num + 岁
+    meaningVi: S mấy tuổi ・ S bao nhiêu tuổi ・ S … tuổi
+    explanationVi: >-
+      Hỏi tuổi trẻ em dùng 几岁 (số nhỏ, dưới 10), hỏi người lớn dùng 多大 (bao nhiêu tuổi). Trả lời bằng
+      số + 岁: 我八岁。Tiếng Trung không dùng "là" trong câu nói tuổi: nói 我八岁 chứ không nói 我是八岁.
+    level: hsk1
+    examples:
+      - zh.sentence.ni-ji-sui
+      - zh.sentence.wo-ba-sui
+      - zh.sentence.ni-baba-duo-da
+
+sentences:
+  - key: zh.sentence.wo-jia-you-si-ge-ren
+    status: draft
+    source: ai
+    text: '我家有四个人。'
+    reading: 'Wǒ jiā yǒu sì gè rén.'
+    translationVi: 'Nhà tôi có bốn người.'
+  - key: zh.sentence.zhe-shi-wo-de-baba
+    status: draft
+    source: ai
+    text: '这是我的爸爸。'
+    reading: 'Zhè shì wǒ de bàba.'
+    translationVi: 'Đây là bố của tôi.'
+  - key: zh.sentence.zhe-shi-wo-de-mama
+    status: draft
+    source: ai
+    text: '这是我的妈妈。'
+    reading: 'Zhè shì wǒ de māma.'
+    translationVi: 'Đây là mẹ của tôi.'
+  - key: zh.sentence.wo-baba-shi-yisheng
+    status: draft
+    source: ai
+    text: '我爸爸是医生。'
+    reading: 'Wǒ bàba shì yīshēng.'
+    translationVi: 'Bố tôi là bác sĩ.'
+  - key: zh.sentence.wo-mama-shi-laoshi
+    status: draft
+    source: ai
+    text: '我妈妈是老师。'
+    reading: 'Wǒ māma shì lǎoshī.'
+    translationVi: 'Mẹ tôi là giáo viên.'
+  - key: zh.sentence.wo-baba-he-mama-dou-gongzuo
+    status: draft
+    source: ai
+    text: '我爸爸和妈妈都工作。'
+    reading: 'Wǒ bàba hé māma dōu gōngzuò.'
+    translationVi: 'Bố và mẹ tôi đều đi làm.'
+  - key: zh.sentence.women-dou-shi-xuesheng
+    status: draft
+    source: ai
+    text: '我们都是学生。'
+    reading: 'Wǒmen dōu shì xuésheng.'
+    translationVi: 'Chúng tôi đều là học sinh.'
+  - key: zh.sentence.wo-you-yi-ge-erzi-he-yi-ge-nu-er
+    status: draft
+    source: ai
+    text: '我有一个儿子和一个女儿。'
+    reading: 'Wǒ yǒu yī gè érzi hé yī gè nǚ''ér.'
+    translationVi: 'Tôi có một con trai và một con gái.'
+  - key: zh.sentence.wo-de-jia-hen-da
+    status: draft
+    source: ai
+    text: '我的家很大。'
+    reading: 'Wǒ de jiā hěn dà.'
+    translationVi: 'Nhà của tôi rất rộng.'
+  - key: zh.sentence.wo-baba-shi-yisheng-wo-mama-shi-laoshi
+    status: draft
+    source: ai
+    text: '我爸爸是医生，我妈妈是老师。'
+    reading: 'Wǒ bàba shì yīshēng, wǒ māma shì lǎoshī.'
+    translationVi: 'Bố tôi là bác sĩ, mẹ tôi là giáo viên.'
+  - key: zh.sentence.wo-you-gou
+    status: draft
+    source: ai
+    text: '我有狗。'
+    reading: 'Wǒ yǒu gǒu.'
+    translationVi: 'Tôi có chó.'
+  - key: zh.sentence.wo-meiyou-mao
+    status: draft
+    source: ai
+    text: '我没有猫。'
+    reading: 'Wǒ méiyǒu māo.'
+    translationVi: 'Tôi không có mèo.'
+  - key: zh.sentence.ni-you-pengyou-ma
+    status: draft
+    source: ai
+    text: '你有朋友吗？'
+    reading: 'Nǐ yǒu péngyou ma?'
+    translationVi: 'Bạn có người bạn nào không?'
+  - key: zh.sentence.wo-you-san-ge-pengyou
+    status: draft
+    source: ai
+    text: '我有三个朋友。'
+    reading: 'Wǒ yǒu sān gè péngyou.'
+    translationVi: 'Tôi có ba người bạn.'
+  - key: zh.sentence.ni-jia-you-ji-ge-ren
+    status: draft
+    source: ai
+    text: '你家有几个人？'
+    reading: 'Nǐ jiā yǒu jǐ gè rén?'
+    translationVi: 'Nhà bạn có mấy người?'
+  - key: zh.sentence.ni-ji-sui
+    status: draft
+    source: ai
+    text: '你几岁？'
+    reading: 'Nǐ jǐ suì?'
+    translationVi: 'Bạn mấy tuổi?'
+  - key: zh.sentence.wo-ba-sui
+    status: draft
+    source: ai
+    text: '我八岁。'
+    reading: 'Wǒ bā suì.'
+    translationVi: 'Tôi tám tuổi.'
+  - key: zh.sentence.ni-baba-duo-da
+    status: draft
+    source: ai
+    text: '你爸爸多大？'
+    reading: 'Nǐ bàba duō dà?'
+    translationVi: 'Bố bạn bao nhiêu tuổi?'
+  - key: zh.sentence.wo-de-gou-hen-da
+    status: draft
+    source: ai
+    text: '我的狗很大。'
+    reading: 'Wǒ de gǒu hěn dà.'
+    translationVi: 'Con chó của tôi rất to.'
+  - key: zh.sentence.wo-de-mao-hen-xiao
+    status: draft
+    source: ai
+    text: '我的猫很小。'
+    reading: 'Wǒ de māo hěn xiǎo.'
+    translationVi: 'Con mèo của tôi rất nhỏ.'
+  - key: zh.sentence.ta-hen-piaoliang
+    status: draft
+    source: ai
+    text: '她很漂亮。'
+    reading: 'Tā hěn piàoliang.'
+    translationVi: 'Cô ấy rất đẹp.'
+  - key: zh.sentence.zhe-ge-ren-shi-yisheng
+    status: draft
+    source: ai
+    text: '这个人是医生。'
+    reading: 'Zhè gè rén shì yīshēng.'
+    translationVi: 'Người này là bác sĩ.'
+  - key: zh.sentence.ni-you-gou-ma
+    status: draft
+    source: ai
+    text: '你有狗吗？'
+    reading: 'Nǐ yǒu gǒu ma?'
+    translationVi: 'Bạn có chó không?'
+  - key: zh.sentence.wo-you-gou-wo-meiyou-mao
+    status: draft
+    source: ai
+    text: '我有狗，我没有猫。'
+    reading: 'Wǒ yǒu gǒu, wǒ méiyǒu māo.'
+    translationVi: 'Tôi có chó, không có mèo.'
+  - key: zh.sentence.ni-de-gou-da-ma
+    status: draft
+    source: ai
+    text: '你的狗大吗？'
+    reading: 'Nǐ de gǒu dà ma?'
+    translationVi: 'Chó của bạn to không?'
+  - key: zh.sentence.hen-da
+    status: draft
+    source: ai
+    text: '很大。'
+    reading: 'Hěn dà.'
+    translationVi: 'Rất to.'
+  - key: zh.sentence.wo-de-pengyou-you-mao
+    status: draft
+    source: ai
+    text: '我的朋友有猫。'
+    reading: 'Wǒ de péngyou yǒu māo.'
+    translationVi: 'Bạn của tôi có mèo.'
+  - key: zh.sentence.zhe-shi-shenme
+    status: draft
+    source: ai
+    text: '这是什么？'
+    reading: 'Zhè shì shénme?'
+    translationVi: 'Đây là cái gì?'
+  - key: zh.sentence.zhe-shi-wo-de-shu
+    status: draft
+    source: ai
+    text: '这是我的书。'
+    reading: 'Zhè shì wǒ de shū.'
+    translationVi: 'Đây là sách của tôi.'
+  - key: zh.sentence.zhe-shi-shu
+    status: draft
+    source: ai
+    text: '这是书。'
+    reading: 'Zhè shì shū.'
+    translationVi: 'Đây là sách.'
+  - key: zh.sentence.na-shi-diannao
+    status: draft
+    source: ai
+    text: '那是电脑。'
+    reading: 'Nà shì diànnǎo.'
+    translationVi: 'Kia là máy tính.'
+  - key: zh.sentence.zhe-shi-wo-de-zhuozi
+    status: draft
+    source: ai
+    text: '这是我的桌子。'
+    reading: 'Zhè shì wǒ de zhuōzi.'
+    translationVi: 'Đây là bàn của tôi.'
+  - key: zh.sentence.na-shi-ni-de-yizi-ma
+    status: draft
+    source: ai
+    text: '那是你的椅子吗？'
+    reading: 'Nà shì nǐ de yǐzi ma?'
+    translationVi: 'Kia là ghế của bạn phải không?'
+  - key: zh.sentence.na-shi-ni-de-beizi-ma
+    status: draft
+    source: ai
+    text: '那是你的杯子吗？'
+    reading: 'Nà shì nǐ de bēizi ma?'
+    translationVi: 'Kia là cái cốc của bạn phải không?'
+  - key: zh.sentence.na-ge-shi-ni-de-beizi
+    status: draft
+    source: ai
+    text: '哪个是你的杯子？'
+    reading: 'Nǎ gè shì nǐ de bēizi?'
+    translationVi: 'Cái nào là cốc của bạn?'
+  - key: zh.sentence.zhe-xie-shi-shenme-dongxi
+    status: draft
+    source: ai
+    text: '这些是什么东西？'
+    reading: 'Zhè xiē shì shénme dōngxi?'
+    translationVi: 'Những thứ này là gì?'
+  - key: zh.sentence.zhe-xie-shi-shu
+    status: draft
+    source: ai
+    text: '这些是书。'
+    reading: 'Zhè xiē shì shū.'
+    translationVi: 'Những thứ này là sách.'
+  - key: zh.sentence.dianshi-hen-da
+    status: draft
+    source: ai
+    text: '电视很大。'
+    reading: 'Diànshì hěn dà.'
+    translationVi: 'Ti vi rất to.'
+  - key: zh.sentence.wo-meiyou-diannao
+    status: draft
+    source: ai
+    text: '我没有电脑。'
+    reading: 'Wǒ méiyǒu diànnǎo.'
+    translationVi: 'Tôi không có máy tính.'
+  - key: zh.sentence.zhe-shi-diannao
+    status: draft
+    source: ai
+    text: '这是电脑。'
+    reading: 'Zhè shì diànnǎo.'
+    translationVi: 'Đây là máy tính.'
+  - key: zh.sentence.shi-na-shi-wo-de-beizi
+    status: draft
+    source: ai
+    text: '是，那是我的杯子。'
+    reading: 'Shì, nà shì wǒ de bēizi.'
+    translationVi: 'Vâng, kia là cốc của tôi.'
+  - key: zh.sentence.zhe-xie-shi-shu-ma
+    status: draft
+    source: ai
+    text: '这些是书吗？'
+    reading: 'Zhè xiē shì shū ma?'
+    translationVi: 'Những thứ này là sách phải không?'
+  - key: zh.sentence.shi
+    status: draft
+    source: ai
+    text: '是。'
+    reading: 'Shì.'
+    translationVi: 'Vâng.'
+
+passages:
+  - key: zh.passage.hsk1.u02.l01
+    lesson: zh.hsk1.u02.l01
+    kind: reading
+    title: Nhà tôi
+    status: draft
+    source: ai
+    lines:
+      - { sentence: zh.sentence.wo-jia-you-si-ge-ren }
+      - { sentence: zh.sentence.wo-baba-shi-yisheng-wo-mama-shi-laoshi }
+      - { sentence: zh.sentence.wo-baba-he-mama-dou-gongzuo }
+  - key: zh.passage.hsk1.u02.l02
+    lesson: zh.hsk1.u02.l02
+    kind: dialogue
+    title: Bạn có thú cưng không?
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Wang', sentence: zh.sentence.ni-you-gou-ma }
+      - { speaker: 'Lan', sentence: zh.sentence.wo-you-gou-wo-meiyou-mao }
+      - { speaker: 'Wang', sentence: zh.sentence.ni-de-gou-da-ma }
+      - { speaker: 'Lan', sentence: zh.sentence.hen-da }
+      - { speaker: 'Wang', sentence: zh.sentence.wo-de-pengyou-you-mao }
+  - key: zh.passage.hsk1.u02.l03
+    lesson: zh.hsk1.u02.l03
+    kind: dialogue
+    title: Trong phòng
+    status: draft
+    source: ai
+    lines:
+      - { speaker: 'Wang', sentence: zh.sentence.zhe-shi-shenme }
+      - { speaker: 'Lan', sentence: zh.sentence.zhe-shi-diannao }
+      - { speaker: 'Wang', sentence: zh.sentence.na-shi-ni-de-beizi-ma }
+      - { speaker: 'Lan', sentence: zh.sentence.shi-na-shi-wo-de-beizi }
+      - { speaker: 'Wang', sentence: zh.sentence.zhe-xie-shi-shu-ma }
+      - { speaker: 'Lan', sentence: zh.sentence.shi }

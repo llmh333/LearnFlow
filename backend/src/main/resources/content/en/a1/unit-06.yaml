@@ -1,4 +1,4 @@
-# A1 Unit 6 — Đồ ăn và mua sắm (R8). Words: unit-04-06.words.yaml. AI-drafted; a person must review
+# A1 Unit 6 — Đồ ăn và mua sắm (R8). Words: unit-04-06.words.yaml. AI-drafted, content-reviewer checked, marked reviewed by the project owner (no native speaker pass yet)
 # before flipping status to reviewed.
 units:
   - key: en.a1.u06
@@ -11,11 +11,11 @@ units:
       - 'Nói có hay không có với some／any: "I have some bread. I do not have any sugar."'
       - 'Hỏi giá và số lượng: "How much is the bread? How many eggs do you want?"'
       - 'Gọi món lịch sự: "I would like some soup, please."'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a1.u06.l01
         title: Đồ ăn và thức uống
-        status: draft
+        status: reviewed
         items:
           - en.word.food
           - en.word.water
@@ -70,7 +70,7 @@ units:
           - en.sentence.no-sugar-thank-you
       - key: en.a1.u06.l02
         title: Đi chợ
-        status: draft
+        status: reviewed
         items:
           - en.word.shop
           - en.word.market
@@ -92,7 +92,7 @@ units:
           - en.sentence.the-potatoes-are-two-dollars
       - key: en.a1.u06.l03
         title: Hỏi giá và số lượng
-        status: draft
+        status: reviewed
         items:
           - en.word.much
           - en.word.many
@@ -118,7 +118,7 @@ units:
           - en.sentence.thank-you-goodbye
       - key: en.a1.u06.l04
         title: Gọi món
-        status: draft
+        status: reviewed
         items:
           - en.word.please
           - en.word.menu
@@ -150,7 +150,7 @@ units:
 
 grammar:
   - key: en.grammar.some-any
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + have／has + some + N ・ S + do／does + not + have + any + N ・ do／does + S + have + any + N
     meaningVi: có một ít N ・ không có N nào ・ có N nào không?
@@ -166,7 +166,7 @@ grammar:
       - en.sentence.i-do-not-have-any-sugar
       - en.sentence.do-you-have-any-rice
   - key: en.grammar.how-much-many
-    status: draft
+    status: reviewed
     source: ai
     pattern: how much + is／are + N ・ how many + N + do／does + S + V
     meaningVi: N giá bao nhiêu? ・ bao nhiêu N?
@@ -181,7 +181,7 @@ grammar:
       - en.sentence.how-much-are-the-bananas
       - en.sentence.how-many-eggs-do-you-want
   - key: en.grammar.would-like
-    status: draft
+    status: reviewed
     source: ai
     pattern: I would like + N ・ would you like + N
     meaningVi: tôi muốn N (lịch sự) ・ bạn có muốn N không?
@@ -198,312 +198,312 @@ grammar:
 
 sentences:
   - key: en.sentence.i-like-rice-and-fish
-    status: draft
+    status: reviewed
     source: ai
     text: I like rice and fish.
     translationVi: Tôi thích cơm và cá.
   - key: en.sentence.i-eat-bread-and-eggs-for-breakfast
-    status: draft
+    status: reviewed
     source: ai
     text: I eat bread and eggs for breakfast.
     translationVi: Tôi ăn bánh mì và trứng vào bữa sáng.
   - key: en.sentence.i-drink-water-every-day
-    status: draft
+    status: reviewed
     source: ai
     text: I drink water every day.
     translationVi: Tôi uống nước mỗi ngày.
   - key: en.sentence.she-drinks-milk-and-tea
-    status: draft
+    status: reviewed
     source: ai
     text: She drinks milk and tea.
     translationVi: Cô ấy uống sữa và trà.
   - key: en.sentence.he-likes-chicken-soup
-    status: draft
+    status: reviewed
     source: ai
     text: He likes chicken soup.
     translationVi: Anh ấy thích món súp gà.
   - key: en.sentence.i-want-an-orange
-    status: draft
+    status: reviewed
     source: ai
     text: I want an orange.
     translationVi: Tôi muốn một quả cam.
   - key: en.sentence.this-cake-is-sweet
-    status: draft
+    status: reviewed
     source: ai
     text: This cake is sweet.
     translationVi: Chiếc bánh này ngọt.
   - key: en.sentence.the-soup-is-hot
-    status: draft
+    status: reviewed
     source: ai
     text: The soup is hot.
     translationVi: Món súp nóng.
   - key: en.sentence.the-juice-is-cold
-    status: draft
+    status: reviewed
     source: ai
     text: The juice is cold.
     translationVi: Nước ép lạnh.
   - key: en.sentence.the-food-is-delicious
-    status: draft
+    status: reviewed
     source: ai
     text: The food is delicious.
     translationVi: Đồ ăn rất ngon.
   - key: en.sentence.i-am-hungry
-    status: draft
+    status: reviewed
     source: ai
     text: I am hungry.
     translationVi: Tôi đói.
   - key: en.sentence.are-you-thirsty
-    status: draft
+    status: reviewed
     source: ai
     text: Are you thirsty?
     translationVi: Bạn có khát không?
   - key: en.sentence.do-you-want-some-bread
-    status: draft
+    status: reviewed
     source: ai
     text: Do you want some bread?
     translationVi: Bạn có muốn một ít bánh mì không?
   - key: en.sentence.i-have-some-bread
-    status: draft
+    status: reviewed
     source: ai
     text: I have some bread.
     translationVi: Tôi có một ít bánh mì.
   - key: en.sentence.i-have-some-eggs-and-some-milk
-    status: draft
+    status: reviewed
     source: ai
     text: I have some eggs and some milk.
     translationVi: Tôi có một ít trứng và một ít sữa.
   - key: en.sentence.i-do-not-have-any-sugar
-    status: draft
+    status: reviewed
     source: ai
     text: I do not have any sugar.
     translationVi: Tôi không có đường.
   - key: en.sentence.do-you-have-any-rice
-    status: draft
+    status: reviewed
     source: ai
     text: Do you have any rice?
     translationVi: Bạn có cơm không?
   - key: en.sentence.we-do-not-have-any-tomatoes
-    status: draft
+    status: reviewed
     source: ai
     text: We do not have any tomatoes.
     translationVi: Chúng tôi không có quả cà chua nào.
   - key: en.sentence.there-is-some-salt-in-the-soup
-    status: draft
+    status: reviewed
     source: ai
     text: There is some salt in the soup.
     translationVi: Trong món súp có một ít muối.
   - key: en.sentence.i-go-to-the-market
-    status: draft
+    status: reviewed
     source: ai
     text: I go to the market.
     translationVi: Tôi đi chợ.
   - key: en.sentence.the-shop-sells-fruit-and-vegetables
-    status: draft
+    status: reviewed
     source: ai
     text: The shop sells fruit and vegetables.
     translationVi: Cửa hàng bán trái cây và rau.
   - key: en.sentence.i-buy-bananas-at-the-market
-    status: draft
+    status: reviewed
     source: ai
     text: I buy bananas at the market.
     translationVi: Tôi mua chuối ở chợ.
   - key: en.sentence.the-price-is-low
-    status: draft
+    status: reviewed
     source: ai
     text: The price is low.
     translationVi: Giá thấp.
   - key: en.sentence.bananas-are-cheap
-    status: draft
+    status: reviewed
     source: ai
     text: Bananas are cheap.
     translationVi: Chuối rẻ.
   - key: en.sentence.meat-is-expensive
-    status: draft
+    status: reviewed
     source: ai
     text: Meat is expensive.
     translationVi: Thịt đắt.
   - key: en.sentence.i-do-not-have-much-money
-    status: draft
+    status: reviewed
     source: ai
     text: I do not have much money.
     translationVi: Tôi không có nhiều tiền.
   - key: en.sentence.the-cake-is-five-dollars
-    status: draft
+    status: reviewed
     source: ai
     text: The cake is five dollars.
     translationVi: Chiếc bánh giá năm đô la.
   - key: en.sentence.the-potatoes-are-two-dollars
-    status: draft
+    status: reviewed
     source: ai
     text: The potatoes are two dollars.
     translationVi: Khoai tây giá hai đô la.
   - key: en.sentence.how-much-is-the-bread
-    status: draft
+    status: reviewed
     source: ai
     text: How much is the bread?
     translationVi: Bánh mì bao nhiêu tiền?
   - key: en.sentence.it-is-two-dollars
-    status: draft
+    status: reviewed
     source: ai
     text: It is two dollars.
     translationVi: Hai đô la.
   - key: en.sentence.how-much-are-the-bananas
-    status: draft
+    status: reviewed
     source: ai
     text: How much are the bananas?
     translationVi: Chuối bao nhiêu tiền?
   - key: en.sentence.they-are-three-dollars
-    status: draft
+    status: reviewed
     source: ai
     text: They are three dollars.
     translationVi: Ba đô la.
   - key: en.sentence.how-many-eggs-do-you-want
-    status: draft
+    status: reviewed
     source: ai
     text: How many eggs do you want?
     translationVi: Bạn muốn bao nhiêu quả trứng?
   - key: en.sentence.i-want-six-eggs-please
-    status: draft
+    status: reviewed
     source: ai
     text: I want six eggs, please.
     translationVi: Cho tôi sáu quả trứng.
   - key: en.sentence.how-many-bottles-of-water-do-you-have
-    status: draft
+    status: reviewed
     source: ai
     text: How many bottles of water do you have?
     translationVi: Bạn có bao nhiêu chai nước?
   - key: en.sentence.i-have-a-lot-of-water
-    status: draft
+    status: reviewed
     source: ai
     text: I have a lot of water.
     translationVi: Tôi có rất nhiều nước.
   - key: en.sentence.i-want-a-lot-of-fruit
-    status: draft
+    status: reviewed
     source: ai
     text: I want a lot of fruit.
     translationVi: Tôi muốn rất nhiều trái cây.
   - key: en.sentence.can-i-see-the-menu-please
-    status: draft
+    status: reviewed
     source: ai
     text: Can I see the menu, please?
     translationVi: Cho tôi xem thực đơn nhé?
   - key: en.sentence.here-is-the-menu
-    status: draft
+    status: reviewed
     source: ai
     text: Here is the menu.
     translationVi: Đây là thực đơn.
   - key: en.sentence.i-would-like-some-soup-please
-    status: draft
+    status: reviewed
     source: ai
     text: I would like some soup, please.
     translationVi: Cho tôi một ít súp.
   - key: en.sentence.i-would-like-a-glass-of-water
-    status: draft
+    status: reviewed
     source: ai
     text: I would like a glass of water.
     translationVi: Cho tôi một ly nước.
   - key: en.sentence.would-you-like-some-tea
-    status: draft
+    status: reviewed
     source: ai
     text: Would you like some tea?
     translationVi: Bạn dùng một ít trà nhé?
   - key: en.sentence.yes-please
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, please.
     translationVi: Vâng, làm ơn.
   - key: en.sentence.no-thank-you
-    status: draft
+    status: reviewed
     source: ai
     text: No, thank you.
     translationVi: Không, cảm ơn.
   - key: en.sentence.i-would-like-a-bowl-of-rice
-    status: draft
+    status: reviewed
     source: ai
     text: I would like a bowl of rice.
     translationVi: Cho tôi một bát cơm.
   - key: en.sentence.she-would-like-a-plate-of-fish
-    status: draft
+    status: reviewed
     source: ai
     text: She would like a plate of fish.
     translationVi: Cô ấy muốn một đĩa cá.
   - key: en.sentence.i-would-like-a-bottle-of-juice
-    status: draft
+    status: reviewed
     source: ai
     text: I would like a bottle of juice.
     translationVi: Cho tôi một chai nước ép.
   - key: en.sentence.what-would-you-like-to-drink
-    status: draft
+    status: reviewed
     source: ai
     text: What would you like to drink?
     translationVi: Bạn muốn uống gì?
   - key: en.sentence.i-would-like-a-coffee-please
-    status: draft
+    status: reviewed
     source: ai
     text: I would like a coffee, please.
     translationVi: Cho tôi một ly cà phê.
   - key: en.sentence.do-you-want-sugar
-    status: draft
+    status: reviewed
     source: ai
     text: Do you want sugar?
     translationVi: Bạn có muốn đường không?
   - key: en.sentence.no-sugar-thank-you
-    status: draft
+    status: reviewed
     source: ai
     text: No sugar, thank you.
     translationVi: Không đường, cảm ơn.
   - key: en.sentence.good-morning-can-i-help-you
-    status: draft
+    status: reviewed
     source: ai
     text: Good morning. Can I help you?
     translationVi: Chào buổi sáng. Tôi giúp gì được cho bạn?
   - key: en.sentence.i-would-like-some-bananas-please
-    status: draft
+    status: reviewed
     source: ai
     text: I would like some bananas, please.
     translationVi: Cho tôi một ít chuối.
   - key: en.sentence.how-many-do-you-want
-    status: draft
+    status: reviewed
     source: ai
     text: How many do you want?
     translationVi: Bạn muốn bao nhiêu?
   - key: en.sentence.six-please-how-much-are-they
-    status: draft
+    status: reviewed
     source: ai
     text: Six, please. How much are they?
     translationVi: Sáu quả. Bao nhiêu tiền vậy?
   - key: en.sentence.they-are-four-dollars
-    status: draft
+    status: reviewed
     source: ai
     text: They are four dollars.
     translationVi: Bốn đô la.
   - key: en.sentence.here-you-are
-    status: draft
+    status: reviewed
     source: ai
     text: Here you are.
     translationVi: Của bạn đây.
   - key: en.sentence.thank-you-goodbye
-    status: draft
+    status: reviewed
     source: ai
     text: Thank you. Goodbye!
     translationVi: Cảm ơn. Tạm biệt!
   - key: en.sentence.mark-is-hungry-and-thirsty
-    status: draft
+    status: reviewed
     source: ai
     text: Mark is hungry and thirsty.
     translationVi: Mark vừa đói vừa khát.
   - key: en.sentence.he-orders-a-bowl-of-soup
-    status: draft
+    status: reviewed
     source: ai
     text: He orders a bowl of soup.
     translationVi: Anh ấy gọi một bát súp.
   - key: en.sentence.he-orders-a-glass-of-juice
-    status: draft
+    status: reviewed
     source: ai
     text: He orders a glass of juice.
     translationVi: Anh ấy gọi một ly nước ép.
   - key: en.sentence.the-soup-is-delicious
-    status: draft
+    status: reviewed
     source: ai
     text: The soup is delicious.
     translationVi: Món súp rất ngon.
@@ -513,7 +513,7 @@ passages:
     lesson: en.a1.u06.l01
     kind: dialogue
     title: Trong bếp
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.i-am-hungry }
@@ -527,7 +527,7 @@ passages:
     lesson: en.a1.u06.l02
     kind: reading
     title: Ở chợ
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.i-go-to-the-market }
@@ -538,7 +538,7 @@ passages:
     lesson: en.a1.u06.l03
     kind: dialogue
     title: Ở cửa hàng
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.good-morning-can-i-help-you }
@@ -552,7 +552,7 @@ passages:
     lesson: en.a1.u06.l04
     kind: reading
     title: Mark ăn trưa
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.mark-is-hungry-and-thirsty }

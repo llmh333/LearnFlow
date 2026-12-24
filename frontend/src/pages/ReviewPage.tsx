@@ -124,7 +124,8 @@ function CardQuestion({
       return (
         <TypingAnswer
           prompt={<MeaningPrompt meaning={word!.meaningsVi.join(', ')} />}
-          instruction="Type the word in kana or romaji"
+          pinyin={study.code === 'zh'}
+          instruction={study.code === 'zh' ? 'Type the Pinyin' : 'Type the word in kana or romaji'}
           answer={card.answer}
           onAnswer={(correct, responseMs) =>
             onAnswer({ questionType: card.questionType, correct, responseMs })

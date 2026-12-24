@@ -102,6 +102,7 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D81 | Tiếng Trung phổ thông HSK 1 (2026-12-23) | Phase **R9**, HSK 2.0 cấp 1 (150 từ), chữ giản thể, Pinyin có dấu; khoá `zh.course.hsk1` 6 unit (unit 0 phát âm); seed HSK1–HSK6, chỉ làm HSK 1. Plan: `plan/phase-r9-chinese.md` | Cùng khung R8; danh sách đủ nhỏ để duyệt kỹ |
 | D82 | Nguồn dữ liệu tiếng Trung (2026-12-23) | complete-hsk-vocabulary (MIT; nghĩa/Pinyin gốc từ CC-CEDICT, CC BY-SA 4.0), Tatoeba cmn–vie (CC BY 2.0 FR); nghĩa Việt/giải thích do AI nháp + người duyệt. Rủi ro: danh sách HSK là tài liệu của Hanban | Xác minh giấy phép trước khi nhập, như R1/R8 |
 | D83–D88 | Tiếng Trung: dữ liệu, kiểu hỏi, bốn kỹ năng, cloze, frontend, AI (2026-12-23) | Xem bảng quyết định trong `plan/phase-r9-chinese.md` | |
+| D89–D93 | Tiếng Anh trả phí (2026-12-24) | Mở tiếng Anh Beta (V60), mô hình freemium, ưu tiên A2, điều kiện bán gói: `plan/product-english-paid.md` | Chủ dự án giao toàn quyền các mục chờ duyệt |
 
 ## 3. Nguồn nội dung tiếng Nhật
 

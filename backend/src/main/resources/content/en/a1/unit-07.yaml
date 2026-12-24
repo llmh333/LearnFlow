@@ -1,4 +1,4 @@
-# A1 Unit 7 — Nhà cửa và nơi chốn (R8). Words: unit-07-10.words.yaml. AI-drafted; a person must review
+# A1 Unit 7 — Nhà cửa và nơi chốn (R8). Words: unit-07-10.words.yaml. AI-drafted, content-reviewer checked, marked reviewed by the project owner (no native speaker pass yet)
 # before flipping status to reviewed.
 units:
   - key: en.a1.u07
@@ -11,11 +11,11 @@ units:
       - 'Nói có gì ở đâu: "There is a lamp on the table."'
       - 'Nói vị trí với in, on, under, behind, near, between.'
       - 'Hỏi và chỉ nơi chốn: "Where is the bank? It is near the park."'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a1.u07.l01
         title: Ngôi nhà
-        status: draft
+        status: reviewed
         items:
           - en.word.house
           - en.word.room
@@ -43,7 +43,7 @@ units:
           - en.sentence.lan-cooks-in-the-kitchen-and-sleeps-in-the-bedroom
       - key: en.a1.u07.l02
         title: Đồ vật trong nhà
-        status: draft
+        status: reviewed
         items:
           - en.word.wall
           - en.word.floor
@@ -67,7 +67,7 @@ units:
           - en.sentence.the-lamp-is-on-the-desk
       - key: en.a1.u07.l03
         title: Ở đâu?
-        status: draft
+        status: reviewed
         items:
           - en.word.under
           - en.word.behind
@@ -90,7 +90,7 @@ units:
           - en.sentence.thank-you
       - key: en.a1.u07.l04
         title: Nơi chốn trong thành phố
-        status: draft
+        status: reviewed
         items:
           - en.word.street
           - en.word.bank
@@ -120,7 +120,7 @@ units:
 
 grammar:
   - key: en.grammar.there-is-are
-    status: draft
+    status: reviewed
     source: ai
     pattern: there is + a／an + N ・ there are + N ・ there is／are + not + any + N ・ is／are + there + N
     meaningVi: có một N ・ có nhiều N ・ không có N nào ・ có N không?
@@ -135,7 +135,7 @@ grammar:
       - en.sentence.there-are-two-chairs-in-the-kitchen
       - en.sentence.is-there-a-garden
   - key: en.grammar.prepositions-of-place
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + be + in／on／under／behind／near／between + N
     meaningVi: ở trong／trên／dưới／sau／gần／giữa N
@@ -150,7 +150,7 @@ grammar:
       - en.sentence.the-bag-is-on-the-chair
       - en.sentence.the-lamp-is-between-the-bed-and-the-door
   - key: en.grammar.where-is
-    status: draft
+    status: reviewed
     source: ai
     pattern: where + is／are + N ・ N + is／are + near／next to + N
     meaningVi: N ở đâu? ・ N ở gần／cạnh N
@@ -166,272 +166,272 @@ grammar:
 
 sentences:
   - key: en.sentence.i-live-in-a-house
-    status: draft
+    status: reviewed
     source: ai
     text: I live in a house.
     translationVi: Tôi sống trong một ngôi nhà.
   - key: en.sentence.the-house-has-a-garden
-    status: draft
+    status: reviewed
     source: ai
     text: The house has a garden.
     translationVi: Ngôi nhà có một khu vườn.
   - key: en.sentence.my-house-has-four-rooms
-    status: draft
+    status: reviewed
     source: ai
     text: My house has four rooms.
     translationVi: Nhà tôi có bốn phòng.
   - key: en.sentence.i-cook-in-the-kitchen
-    status: draft
+    status: reviewed
     source: ai
     text: I cook in the kitchen.
     translationVi: Tôi nấu ăn trong bếp.
   - key: en.sentence.i-sleep-in-the-bedroom
-    status: draft
+    status: reviewed
     source: ai
     text: I sleep in the bedroom.
     translationVi: Tôi ngủ trong phòng ngủ.
   - key: en.sentence.the-bathroom-is-small
-    status: draft
+    status: reviewed
     source: ai
     text: The bathroom is small.
     translationVi: Phòng tắm nhỏ.
   - key: en.sentence.the-toilet-is-clean
-    status: draft
+    status: reviewed
     source: ai
     text: The toilet is clean.
     translationVi: Nhà vệ sinh sạch.
   - key: en.sentence.there-is-a-bed-in-the-room
-    status: draft
+    status: reviewed
     source: ai
     text: There is a bed in the room.
     translationVi: Có một chiếc giường trong phòng.
   - key: en.sentence.there-are-two-chairs-in-the-kitchen
-    status: draft
+    status: reviewed
     source: ai
     text: There are two chairs in the kitchen.
     translationVi: Có hai chiếc ghế trong bếp.
   - key: en.sentence.is-there-a-garden
-    status: draft
+    status: reviewed
     source: ai
     text: Is there a garden?
     translationVi: Có vườn không?
   - key: en.sentence.yes-there-is
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, there is.
     translationVi: Có, có một cái.
   - key: en.sentence.there-are-not-any-chairs-in-the-bedroom
-    status: draft
+    status: reviewed
     source: ai
     text: There are not any chairs in the bedroom.
     translationVi: Trong phòng ngủ không có cái ghế nào.
   - key: en.sentence.lan-lives-in-a-small-house
-    status: draft
+    status: reviewed
     source: ai
     text: Lan lives in a small house.
     translationVi: Lan sống trong một ngôi nhà nhỏ.
   - key: en.sentence.the-house-has-four-rooms
-    status: draft
+    status: reviewed
     source: ai
     text: The house has four rooms.
     translationVi: Ngôi nhà có bốn phòng.
   - key: en.sentence.there-is-a-garden
-    status: draft
+    status: reviewed
     source: ai
     text: There is a garden.
     translationVi: Có một khu vườn.
   - key: en.sentence.lan-cooks-in-the-kitchen-and-sleeps-in-the-bedroom
-    status: draft
+    status: reviewed
     source: ai
     text: Lan cooks in the kitchen and sleeps in the bedroom.
     translationVi: Lan nấu ăn trong bếp và ngủ trong phòng ngủ.
   - key: en.sentence.there-is-a-sofa-in-the-room
-    status: draft
+    status: reviewed
     source: ai
     text: There is a sofa in the room.
     translationVi: Có một chiếc ghế sofa trong phòng.
   - key: en.sentence.the-lamp-is-on-the-table
-    status: draft
+    status: reviewed
     source: ai
     text: The lamp is on the table.
     translationVi: Cái đèn ở trên bàn.
   - key: en.sentence.the-picture-is-on-the-wall
-    status: draft
+    status: reviewed
     source: ai
     text: The picture is on the wall.
     translationVi: Bức tranh ở trên tường.
   - key: en.sentence.the-floor-is-clean
-    status: draft
+    status: reviewed
     source: ai
     text: The floor is clean.
     translationVi: Sàn nhà sạch.
   - key: en.sentence.the-milk-is-in-the-fridge
-    status: draft
+    status: reviewed
     source: ai
     text: The milk is in the fridge.
     translationVi: Sữa ở trong tủ lạnh.
   - key: en.sentence.the-cat-is-under-the-table
-    status: draft
+    status: reviewed
     source: ai
     text: The cat is under the table.
     translationVi: Con mèo ở dưới bàn.
   - key: en.sentence.the-bag-is-on-the-chair
-    status: draft
+    status: reviewed
     source: ai
     text: The bag is on the chair.
     translationVi: Cái túi ở trên ghế.
   - key: en.sentence.the-lamp-is-between-the-bed-and-the-door
-    status: draft
+    status: reviewed
     source: ai
     text: The lamp is between the bed and the door.
     translationVi: Cái đèn ở giữa giường và cửa.
   - key: en.sentence.there-are-some-books-on-the-desk
-    status: draft
+    status: reviewed
     source: ai
     text: There are some books on the desk.
     translationVi: Có vài quyển sách trên bàn làm việc.
   - key: en.sentence.the-dog-is-in-the-garden
-    status: draft
+    status: reviewed
     source: ai
     text: The dog is in the garden.
     translationVi: Con chó ở trong vườn.
   - key: en.sentence.mark-has-a-small-room
-    status: draft
+    status: reviewed
     source: ai
     text: Mark has a small room.
     translationVi: Mark có một căn phòng nhỏ.
   - key: en.sentence.there-is-a-bed-and-a-desk
-    status: draft
+    status: reviewed
     source: ai
     text: There is a bed and a desk.
     translationVi: Có một chiếc giường và một cái bàn làm việc.
   - key: en.sentence.the-lamp-is-on-the-desk
-    status: draft
+    status: reviewed
     source: ai
     text: The lamp is on the desk.
     translationVi: Cái đèn ở trên bàn làm việc.
   - key: en.sentence.where-is-the-cat
-    status: draft
+    status: reviewed
     source: ai
     text: Where is the cat?
     translationVi: Con mèo ở đâu?
   - key: en.sentence.the-cat-is-behind-the-sofa
-    status: draft
+    status: reviewed
     source: ai
     text: The cat is behind the sofa.
     translationVi: Con mèo ở sau ghế sofa.
   - key: en.sentence.where-are-my-keys
-    status: draft
+    status: reviewed
     source: ai
     text: Where are my keys?
     translationVi: Chìa khoá của tôi ở đâu?
   - key: en.sentence.they-are-here
-    status: draft
+    status: reviewed
     source: ai
     text: They are here.
     translationVi: Chúng ở đây.
   - key: en.sentence.your-phone-is-there
-    status: draft
+    status: reviewed
     source: ai
     text: Your phone is there.
     translationVi: Điện thoại của bạn ở đằng kia.
   - key: en.sentence.the-key-is-on-the-table-near-the-door
-    status: draft
+    status: reviewed
     source: ai
     text: The key is on the table near the door.
     translationVi: Chìa khoá ở trên bàn gần cửa.
   - key: en.sentence.where-is-the-bag
-    status: draft
+    status: reviewed
     source: ai
     text: Where is the bag?
     translationVi: Cái túi ở đâu?
   - key: en.sentence.it-is-under-the-bed
-    status: draft
+    status: reviewed
     source: ai
     text: It is under the bed.
     translationVi: Nó ở dưới giường.
   - key: en.sentence.are-they-on-the-table
-    status: draft
+    status: reviewed
     source: ai
     text: Are they on the table?
     translationVi: Chúng ở trên bàn à?
   - key: en.sentence.no-they-are-not
-    status: draft
+    status: reviewed
     source: ai
     text: No, they are not.
     translationVi: Không, không phải.
   - key: en.sentence.look-they-are-here-near-the-phone
-    status: draft
+    status: reviewed
     source: ai
     text: Look, they are here, near the phone.
     translationVi: Nhìn kìa, chúng ở đây, gần điện thoại.
   - key: en.sentence.thank-you
-    status: draft
+    status: reviewed
     source: ai
     text: Thank you!
     translationVi: Cảm ơn!
   - key: en.sentence.i-live-in-a-village
-    status: draft
+    status: reviewed
     source: ai
     text: I live in a village.
     translationVi: Tôi sống ở một ngôi làng.
   - key: en.sentence.the-city-has-a-big-park
-    status: draft
+    status: reviewed
     source: ai
     text: The city has a big park.
     translationVi: Thành phố có một công viên lớn.
   - key: en.sentence.the-bank-is-near-the-park
-    status: draft
+    status: reviewed
     source: ai
     text: The bank is near the park.
     translationVi: Ngân hàng ở gần công viên.
   - key: en.sentence.the-hospital-is-on-this-street
-    status: draft
+    status: reviewed
     source: ai
     text: The hospital is on this street.
     translationVi: Bệnh viện ở trên con phố này.
   - key: en.sentence.the-library-is-between-the-bank-and-the-school
-    status: draft
+    status: reviewed
     source: ai
     text: The library is between the bank and the school.
     translationVi: Thư viện ở giữa ngân hàng và trường học.
   - key: en.sentence.there-is-a-good-restaurant-near-the-station
-    status: draft
+    status: reviewed
     source: ai
     text: There is a good restaurant near the station.
     translationVi: Có một nhà hàng ngon gần nhà ga.
   - key: en.sentence.the-hotel-is-behind-the-museum
-    status: draft
+    status: reviewed
     source: ai
     text: The hotel is behind the museum.
     translationVi: Khách sạn ở sau bảo tàng.
   - key: en.sentence.i-buy-fruit-at-the-supermarket
-    status: draft
+    status: reviewed
     source: ai
     text: I buy fruit at the supermarket.
     translationVi: Tôi mua trái cây ở siêu thị.
   - key: en.sentence.is-there-a-bank-near-here
-    status: draft
+    status: reviewed
     source: ai
     text: Is there a bank near here?
     translationVi: Gần đây có ngân hàng không?
   - key: en.sentence.where-is-the-bank
-    status: draft
+    status: reviewed
     source: ai
     text: Where is the bank?
     translationVi: Ngân hàng ở đâu?
   - key: en.sentence.where-is-it
-    status: draft
+    status: reviewed
     source: ai
     text: Where is it?
     translationVi: Nó ở đâu?
   - key: en.sentence.it-is-near-the-park-behind-the-library
-    status: draft
+    status: reviewed
     source: ai
     text: It is near the park, behind the library.
     translationVi: Nó ở gần công viên, sau thư viện.
   - key: en.sentence.thank-you-lan
-    status: draft
+    status: reviewed
     source: ai
     text: Thank you, Lan.
     translationVi: Cảm ơn bạn, Lan.
@@ -441,7 +441,7 @@ passages:
     lesson: en.a1.u07.l01
     kind: reading
     title: Nhà của Lan
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.lan-lives-in-a-small-house }
@@ -452,7 +452,7 @@ passages:
     lesson: en.a1.u07.l02
     kind: reading
     title: Phòng của Mark
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.mark-has-a-small-room }
@@ -463,7 +463,7 @@ passages:
     lesson: en.a1.u07.l03
     kind: dialogue
     title: Chìa khoá ở đâu?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.where-are-my-keys }
@@ -475,7 +475,7 @@ passages:
     lesson: en.a1.u07.l04
     kind: dialogue
     title: Gần đây có gì?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.is-there-a-bank-near-here }

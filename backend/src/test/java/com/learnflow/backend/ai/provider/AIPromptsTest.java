@@ -53,4 +53,11 @@ class AIPromptsTest {
         assertThat(AIPrompts.correctSentence("en", "A1")).contains("Vietnamese speaker");
         assertThat(prompt).doesNotContain("IPA").doesNotContain("Vietnamese speaker");
     }
+
+    @Test
+    void chinese_asksForTonedPinyinAndNamesVietnameseMistakes() {
+        String zh = AIPrompts.conversation("zh", "HSK 1", "Cafe", "ctx");
+        assertThat(zh).contains("tone-marked Pinyin").contains("measure word");
+        assertThat(zh).doesNotContain("IPA");
+    }
 }

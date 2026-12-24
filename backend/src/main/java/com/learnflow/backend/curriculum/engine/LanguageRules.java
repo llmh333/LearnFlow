@@ -14,7 +14,8 @@ import java.util.Set;
 public interface LanguageRules {
 
     /** Every language content can be written in, by code. */
-    Map<String, LanguageRules> ALL = Map.of("ja", new JapaneseRules(), "en", new EnglishRules());
+    Map<String, LanguageRules> ALL =
+            Map.of("ja", new JapaneseRules(), "en", new EnglishRules(), "zh", new ChineseRules());
 
     static Optional<LanguageRules> forCode(String code) {
         return Optional.ofNullable(code == null ? null : ALL.get(code));

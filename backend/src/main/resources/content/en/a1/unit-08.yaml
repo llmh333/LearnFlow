@@ -1,4 +1,4 @@
-# A1 Unit 8 — Thời tiết, quần áo và việc đang làm (R8). Words: unit-07-10.words.yaml. AI-drafted; a person must review
+# A1 Unit 8 — Thời tiết, quần áo và việc đang làm (R8). Words: unit-07-10.words.yaml. AI-drafted, content-reviewer checked, marked reviewed by the project owner (no native speaker pass yet)
 # before flipping status to reviewed.
 units:
   - key: en.a1.u08
@@ -11,11 +11,11 @@ units:
       - 'Nói tên bốn mùa và thời tiết mỗi mùa.'
       - 'Gọi tên quần áo và nói mình đang mặc gì: "I am wearing a blue shirt."'
       - 'Nói ai đang làm gì: "She is singing. They are dancing."'
-    status: draft
+    status: reviewed
     lessons:
       - key: en.a1.u08.l01
         title: Thời tiết
-        status: draft
+        status: reviewed
         items:
           - en.word.weather
           - en.word.rain
@@ -44,7 +44,7 @@ units:
           - en.sentence.good-i-want-to-go-to-the-park
       - key: en.a1.u08.l02
         title: Bốn mùa
-        status: draft
+        status: reviewed
         items:
           - en.word.warm
           - en.word.cool
@@ -64,7 +64,7 @@ units:
           - en.sentence.it-is-cold-in-winter-and-it-snows
       - key: en.a1.u08.l03
         title: Quần áo
-        status: draft
+        status: reviewed
         items:
           - en.word.shirt
           - en.word.trousers
@@ -89,7 +89,7 @@ units:
           - en.sentence.mark-wears-a-jacket-and-new-shoes
       - key: en.a1.u08.l04
         title: Đang làm gì?
-        status: draft
+        status: reviewed
         items:
           - en.word.run
           - en.word.swim
@@ -123,7 +123,7 @@ units:
 
 grammar:
   - key: en.grammar.it-weather
-    status: draft
+    status: reviewed
     source: ai
     pattern: it + is + Adj ・ it + is + not + Adj ・ how + is + the weather
     meaningVi: trời + tính từ ・ trời không + tính từ ・ thời tiết thế nào?
@@ -138,7 +138,7 @@ grammar:
       - en.sentence.it-is-not-cold
       - en.sentence.how-is-the-weather
   - key: en.grammar.present-continuous
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + am／is／are + V-ing
     meaningVi: S đang làm gì (ngay lúc nói)
@@ -154,7 +154,7 @@ grammar:
       - en.sentence.they-are-dancing
       - en.sentence.i-am-not-running
   - key: en.grammar.present-continuous-questions
-    status: draft
+    status: reviewed
     source: ai
     pattern: am／is／are + S + V-ing ・ what + am／is／are + S + V-ing
     meaningVi: S có đang … không? ・ S đang làm gì?
@@ -170,277 +170,277 @@ grammar:
 
 sentences:
   - key: en.sentence.how-is-the-weather
-    status: draft
+    status: reviewed
     source: ai
     text: How is the weather?
     translationVi: Thời tiết thế nào?
   - key: en.sentence.it-is-sunny-today
-    status: draft
+    status: reviewed
     source: ai
     text: It is sunny today.
     translationVi: Hôm nay trời nắng.
   - key: en.sentence.it-is-rainy-today
-    status: draft
+    status: reviewed
     source: ai
     text: It is rainy today.
     translationVi: Hôm nay trời mưa.
   - key: en.sentence.it-is-cloudy-and-windy
-    status: draft
+    status: reviewed
     source: ai
     text: It is cloudy and windy.
     translationVi: Trời nhiều mây và có gió.
   - key: en.sentence.it-is-not-cold
-    status: draft
+    status: reviewed
     source: ai
     text: It is not cold.
     translationVi: Trời không lạnh.
   - key: en.sentence.i-like-the-sun
-    status: draft
+    status: reviewed
     source: ai
     text: I like the sun.
     translationVi: Tôi thích mặt trời.
   - key: en.sentence.i-do-not-like-rain
-    status: draft
+    status: reviewed
     source: ai
     text: I do not like rain.
     translationVi: Tôi không thích mưa.
   - key: en.sentence.the-wind-is-cold
-    status: draft
+    status: reviewed
     source: ai
     text: The wind is cold.
     translationVi: Gió lạnh.
   - key: en.sentence.there-are-some-clouds
-    status: draft
+    status: reviewed
     source: ai
     text: There are some clouds.
     translationVi: Có vài đám mây.
   - key: en.sentence.there-is-snow-in-the-park
-    status: draft
+    status: reviewed
     source: ai
     text: There is snow in the park.
     translationVi: Có tuyết trong công viên.
   - key: en.sentence.how-is-the-weather-today
-    status: draft
+    status: reviewed
     source: ai
     text: How is the weather today?
     translationVi: Hôm nay thời tiết thế nào?
   - key: en.sentence.is-it-cold
-    status: draft
+    status: reviewed
     source: ai
     text: Is it cold?
     translationVi: Trời có lạnh không?
   - key: en.sentence.no-it-is-not-cold-it-is-warm
-    status: draft
+    status: reviewed
     source: ai
     text: No, it is not cold. It is warm.
     translationVi: Không, trời không lạnh. Trời ấm.
   - key: en.sentence.good-i-want-to-go-to-the-park
-    status: draft
+    status: reviewed
     source: ai
     text: Good. I want to go to the park.
     translationVi: Tốt. Tôi muốn đến công viên.
   - key: en.sentence.there-are-four-seasons
-    status: draft
+    status: reviewed
     source: ai
     text: There are four seasons.
     translationVi: Có bốn mùa.
   - key: en.sentence.it-is-warm-in-spring
-    status: draft
+    status: reviewed
     source: ai
     text: It is warm in spring.
     translationVi: Mùa xuân trời ấm.
   - key: en.sentence.it-is-hot-in-summer
-    status: draft
+    status: reviewed
     source: ai
     text: It is hot in summer.
     translationVi: Mùa hè trời nóng.
   - key: en.sentence.it-is-cool-in-autumn
-    status: draft
+    status: reviewed
     source: ai
     text: It is cool in autumn.
     translationVi: Mùa thu trời mát.
   - key: en.sentence.it-is-cold-in-winter
-    status: draft
+    status: reviewed
     source: ai
     text: It is cold in winter.
     translationVi: Mùa đông trời lạnh.
   - key: en.sentence.i-like-summer
-    status: draft
+    status: reviewed
     source: ai
     text: I like summer.
     translationVi: Tôi thích mùa hè.
   - key: en.sentence.my-birthday-is-in-winter
-    status: draft
+    status: reviewed
     source: ai
     text: My birthday is in winter.
     translationVi: Sinh nhật của tôi vào mùa đông.
   - key: en.sentence.it-snows-in-winter
-    status: draft
+    status: reviewed
     source: ai
     text: It snows in winter.
     translationVi: Mùa đông có tuyết rơi.
   - key: en.sentence.it-is-warm-in-spring-and-hot-in-summer
-    status: draft
+    status: reviewed
     source: ai
     text: It is warm in spring and hot in summer.
     translationVi: Mùa xuân trời ấm và mùa hè trời nóng.
   - key: en.sentence.it-is-cold-in-winter-and-it-snows
-    status: draft
+    status: reviewed
     source: ai
     text: It is cold in winter, and it snows.
     translationVi: Mùa đông trời lạnh và có tuyết rơi.
   - key: en.sentence.i-wear-a-white-shirt
-    status: draft
+    status: reviewed
     source: ai
     text: I wear a white shirt.
     translationVi: Tôi mặc một chiếc áo sơ mi trắng.
   - key: en.sentence.he-wears-black-trousers
-    status: draft
+    status: reviewed
     source: ai
     text: He wears black trousers.
     translationVi: Anh ấy mặc quần dài đen.
   - key: en.sentence.she-wears-a-red-dress
-    status: draft
+    status: reviewed
     source: ai
     text: She wears a red dress.
     translationVi: Cô ấy mặc một chiếc váy liền màu đỏ.
   - key: en.sentence.my-sister-has-a-green-skirt
-    status: draft
+    status: reviewed
     source: ai
     text: My sister has a green skirt.
     translationVi: Em gái tôi có một chiếc chân váy xanh lá.
   - key: en.sentence.my-shoes-are-new
-    status: draft
+    status: reviewed
     source: ai
     text: My shoes are new.
     translationVi: Giày của tôi mới.
   - key: en.sentence.i-wear-a-hat-in-summer
-    status: draft
+    status: reviewed
     source: ai
     text: I wear a hat in summer.
     translationVi: Tôi đội mũ vào mùa hè.
   - key: en.sentence.i-wear-a-coat-in-winter
-    status: draft
+    status: reviewed
     source: ai
     text: I wear a coat in winter.
     translationVi: Tôi mặc áo khoác dày vào mùa đông.
   - key: en.sentence.this-jacket-is-too-small
-    status: draft
+    status: reviewed
     source: ai
     text: This jacket is too small.
     translationVi: Chiếc áo khoác này quá nhỏ.
   - key: en.sentence.what-do-you-wear-to-school
-    status: draft
+    status: reviewed
     source: ai
     text: What do you wear to school?
     translationVi: Bạn mặc gì đến trường?
   - key: en.sentence.it-is-winter-and-it-is-cold
-    status: draft
+    status: reviewed
     source: ai
     text: It is winter and it is cold.
     translationVi: Là mùa đông và trời lạnh.
   - key: en.sentence.lan-wears-a-coat-and-a-hat
-    status: draft
+    status: reviewed
     source: ai
     text: Lan wears a coat and a hat.
     translationVi: Lan mặc áo khoác dày và đội mũ.
   - key: en.sentence.mark-wears-a-jacket-and-new-shoes
-    status: draft
+    status: reviewed
     source: ai
     text: Mark wears a jacket and new shoes.
     translationVi: Mark mặc áo khoác và đi giày mới.
   - key: en.sentence.i-am-sitting-on-the-sofa
-    status: draft
+    status: reviewed
     source: ai
     text: I am sitting on the sofa.
     translationVi: Tôi đang ngồi trên ghế sofa.
   - key: en.sentence.he-is-standing-near-the-door
-    status: draft
+    status: reviewed
     source: ai
     text: He is standing near the door.
     translationVi: Anh ấy đang đứng gần cửa.
   - key: en.sentence.she-is-singing
-    status: draft
+    status: reviewed
     source: ai
     text: She is singing.
     translationVi: Cô ấy đang hát.
   - key: en.sentence.they-are-dancing
-    status: draft
+    status: reviewed
     source: ai
     text: They are dancing.
     translationVi: Họ đang nhảy.
   - key: en.sentence.the-children-are-running-in-the-park
-    status: draft
+    status: reviewed
     source: ai
     text: The children are running in the park.
     translationVi: Bọn trẻ đang chạy trong công viên.
   - key: en.sentence.we-are-swimming
-    status: draft
+    status: reviewed
     source: ai
     text: We are swimming.
     translationVi: Chúng tôi đang bơi.
   - key: en.sentence.my-mother-is-talking-on-the-phone
-    status: draft
+    status: reviewed
     source: ai
     text: My mother is talking on the phone.
     translationVi: Mẹ tôi đang nói chuyện điện thoại.
   - key: en.sentence.they-are-laughing
-    status: draft
+    status: reviewed
     source: ai
     text: They are laughing.
     translationVi: Họ đang cười.
   - key: en.sentence.i-am-not-running
-    status: draft
+    status: reviewed
     source: ai
     text: I am not running.
     translationVi: Tôi đang không chạy.
   - key: en.sentence.is-she-singing
-    status: draft
+    status: reviewed
     source: ai
     text: Is she singing?
     translationVi: Cô ấy có đang hát không?
   - key: en.sentence.yes-she-is
-    status: draft
+    status: reviewed
     source: ai
     text: Yes, she is.
     translationVi: Có, cô ấy đang hát.
   - key: en.sentence.what-are-you-doing
-    status: draft
+    status: reviewed
     source: ai
     text: What are you doing?
     translationVi: Bạn đang làm gì?
   - key: en.sentence.i-am-reading-a-book
-    status: draft
+    status: reviewed
     source: ai
     text: I am reading a book.
     translationVi: Tôi đang đọc sách.
   - key: en.sentence.what-is-he-doing
-    status: draft
+    status: reviewed
     source: ai
     text: What is he doing?
     translationVi: Anh ấy đang làm gì?
   - key: en.sentence.what-is-your-sister-doing
-    status: draft
+    status: reviewed
     source: ai
     text: What is your sister doing?
     translationVi: Em gái bạn đang làm gì?
   - key: en.sentence.she-is-sitting-near-the-window
-    status: draft
+    status: reviewed
     source: ai
     text: She is sitting near the window.
     translationVi: Cô ấy đang ngồi gần cửa sổ.
   - key: en.sentence.and-the-children
-    status: draft
+    status: reviewed
     source: ai
     text: And the children?
     translationVi: Còn bọn trẻ?
   - key: en.sentence.they-are-running-and-laughing
-    status: draft
+    status: reviewed
     source: ai
     text: They are running and laughing.
     translationVi: Chúng đang chạy và cười.
   - key: en.sentence.it-is-a-good-day
-    status: draft
+    status: reviewed
     source: ai
     text: It is a good day.
     translationVi: Hôm nay là một ngày đẹp trời.
@@ -450,7 +450,7 @@ passages:
     lesson: en.a1.u08.l01
     kind: dialogue
     title: Hôm nay trời thế nào?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.how-is-the-weather-today }
@@ -462,7 +462,7 @@ passages:
     lesson: en.a1.u08.l02
     kind: reading
     title: Bốn mùa
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.there-are-four-seasons }
@@ -473,7 +473,7 @@ passages:
     lesson: en.a1.u08.l03
     kind: reading
     title: Mặc gì hôm nay?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.it-is-winter-and-it-is-cold }
@@ -483,7 +483,7 @@ passages:
     lesson: en.a1.u08.l04
     kind: dialogue
     title: Ở công viên
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mark', sentence: en.sentence.what-is-your-sister-doing }

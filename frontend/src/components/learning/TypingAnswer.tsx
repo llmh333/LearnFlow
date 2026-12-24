@@ -4,6 +4,7 @@ import { CheckCircleFilled, CloseCircleFilled } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
 import { matchesSpelling } from '@/lib/englishText'
+import { matchesPinyin, numberedToMarked } from '@/lib/pinyin'
 import { matchesReading, romajiToKana } from '@/lib/romajiToKana'
 
 /**
@@ -16,7 +17,8 @@ export function TypingAnswer({
   instruction,
   answer,
   spelling = false,
-  matches = spelling ? matchesSpelling : matchesReading,
+  pinyin = false,
+  matches = pinyin ? matchesPinyin : spelling ? matchesSpelling : matchesReading,
   shownAnswer,
   onAnswer,
 }: {
@@ -26,6 +28,8 @@ export function TypingAnswer({
   answer: string
   /** Type the spelling: no romaji to kana, case and outer spaces ignored. */
   spelling?: boolean
+  /** Type Pinyin with tone marks or tone numbers (Chinese, D84). */
+  pinyin?: boolean
   /** How a typed answer is compared with `answer`; the reading must match by default. */
   matches?: (typed: string, answer: string) => boolean
   /** What to show as the answer when it is wrong; `answer` by default. */
@@ -52,13 +56,27 @@ export function TypingAnswer({
           disabled={result !== null}
           onChange={(e) => setTyped(e.target.value)}
           onPressEnter={check}
-          placeholder={spelling ? 'Type the word' : 'Type in romaji or kana'}
+          placeholder={
+            pinyin
+              ? 'Type Pinyin: nǐ or ni3'
+              : spelling
+                ? 'Type the word'
+                : 'Type in romaji or kana'
+          }
           aria-label="Your answer"
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
         />
-        {!spelling && (
+        {pinyin && (
+          <span
+            lang="zh-Latn"
+            className="min-h-6 text-center text-xl text-slate-600 dark:text-slate-300"
+          >
+            {numberedToMarked(typed)}
+          </span>
+        )}
+        {!spelling && !pinyin && (
           <span
             lang="ja"
             className="min-h-6 text-center text-xl text-slate-600 dark:text-slate-300"
@@ -92,7 +110,7 @@ export function TypingAnswer({
         >
           <Flex align="center" gap={8} className="text-lg font-extrabold">
             {result.correct ? <CheckCircleFilled /> : <CloseCircleFilled />}
-            <span lang={spelling ? undefined : 'ja'}>
+            <span lang={spelling ? undefined : pinyin ? 'zh-Latn' : 'ja'}>
               {result.correct ? 'Correct!' : `Answer: ${shownAnswer ?? answer}`}
             </span>
           </Flex>

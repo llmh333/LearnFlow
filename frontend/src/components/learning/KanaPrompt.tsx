@@ -72,12 +72,15 @@ export function WordPrompt({ text, reading }: { text: string; reading?: string |
 
 /** A US IPA transcription (D71) between slashes, in a font with the IPA symbols. */
 export function IpaText({ ipa, className }: { ipa: string; className?: string }) {
+  const study = useStudyLanguage()
+  // Chinese readings are Pinyin (D83): shown as they are, not between the slashes of an IPA.
+  const pinyin = study.code === 'zh'
   return (
     <span
       className={`font-sans text-slate-500 dark:text-slate-400 ${className ?? ''}`}
-      aria-label={`Pronunciation ${ipa}`}
+      aria-label={`${pinyin ? 'Pinyin' : 'Pronunciation'} ${ipa}`}
     >
-      /{ipa}/
+      {pinyin ? ipa : `/${ipa}/`}
     </span>
   )
 }
@@ -98,8 +101,11 @@ export function SentencePrompt({ text, reading }: { text: string; reading?: stri
       >
         {text}
       </span>
-      {reading && study.usesKana && (
-        <span lang="ja" className="text-center text-sm text-slate-500 dark:text-slate-400">
+      {reading && (study.usesKana || study.code === 'zh') && (
+        <span
+          lang={study.usesKana ? 'ja' : 'zh-Latn'}
+          className="text-center text-sm text-slate-500 dark:text-slate-400"
+        >
           {reading}
         </span>
       )}
