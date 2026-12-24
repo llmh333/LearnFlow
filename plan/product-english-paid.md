@@ -40,3 +40,12 @@ nội dung đã được người bản ngữ/giáo viên duyệt** và **AI đ�
 1. Giá bán và đơn vị thu tiền (cá nhân hay công ty).
 2. Có người bản ngữ/giáo viên nào duyệt nội dung không, hay thuê ngoài?
 3. Có muốn thêm tính năng "kèm 1–1 với giáo viên" làm gói cao cấp không?
+
+## Tiến độ A2 (cập nhật 2026-12-24)
+
+- [x] `en.course.a2` (draft) và unit 1–3 nháp đã merge vào `dev` (#141–#143): kế hoạch/du lịch, kinh nghiệm
+  (hiện tại hoàn thành), so sánh; 48 từ, 9 điểm ngữ pháp, 12 hội thoại/bài đọc. Đều qua `content-reviewer`,
+  vẫn `draft` (prod ẩn), chưa có người bản ngữ duyệt.
+- [ ] Unit 4–10 (gợi ý: tương lai will, can/must/should, thì quá khứ tiếp diễn, trạng từ, sức khoẻ, công việc, mua sắm/dịch vụ).
+- [ ] Mức CEFR-J của từ A2 chỉ ước theo `data/cefrj.csv`; cần đối chiếu bản gốc khi có người duyệt.
+- [ ] D93 (1): người bản ngữ/giáo viên duyệt A1 + A2 — **cần chủ sản phẩm**.
