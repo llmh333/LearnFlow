@@ -171,7 +171,7 @@ sentences:
     text: 聞いてください。
     reading: きいてください。
     furigana: 聞[き]いてください。
-    translationVi: Xin hãy nghe (hoặc: hãy hỏi).
+    translationVi: Xin hãy nghe (cũng có thể hiểu là hãy hỏi).
   - key: ja.sentence.boorupen-wo-tsukatte-kudasai
     status: draft
     source: learnflow
