@@ -18,7 +18,12 @@ final class AIPrompts {
 
     /** Shared rule (D65): stay inside what the learner knows; gloss anything new. */
     private static String knownWordsRule(String languageCode) {
-        String reading = "en".equals(languageCode) ? "American IPA" : "reading";
+        String reading =
+                switch (languageCode == null ? "" : languageCode) {
+                    case "en" -> "American IPA";
+                    case "zh" -> "tone-marked Pinyin";
+                    default -> "reading";
+                };
         return """
         Use mainly the words and grammar the learner has learned (listed below). Every new
         word must come with its %s and its Vietnamese meaning in parentheses.\
@@ -32,6 +37,15 @@ final class AIPrompts {
      * dropped verb "be"); Japanese and others need none.
      */
     static String languageNote(String languageCode) {
+        if ("zh".equals(languageCode)) {
+            return """
+            The learner is a Vietnamese speaker learning Mandarin Chinese (simplified characters).
+            Always write Pinyin with tone marks next to Chinese characters. Watch for the mistakes
+            Vietnamese speakers make most: wrong tones, word order (time and place words come
+            before the verb), a missing measure word, and mixing up 不 and 没. Name such a mistake
+            plainly when you explain or correct it.\
+            """;
+        }
         if (!"en".equals(languageCode)) {
             return "";
         }
