@@ -104,7 +104,10 @@ class GrammarBookIntegrationTest extends AbstractIntegrationTest {
                 .expectStatus()
                 .isOk();
 
-        assertThat(book(token)).noneMatch(g -> g.mastery() == Mastery.NOT_STARTED);
+        // Only N5 was tested out; points of later courses (N4) stay not started.
+        assertThat(book(token))
+                .filteredOn(g -> "N5".equals(g.level()))
+                .noneMatch(g -> g.mastery() == Mastery.NOT_STARTED);
         GrammarPointResponse point =
                 get(token, "/api/v1/learning/grammar/ja.grammar.n-mo")
                         .expectStatus()
@@ -130,7 +133,8 @@ class GrammarBookIntegrationTest extends AbstractIntegrationTest {
                         .getResponseBody();
         List<ReviewCardResponse> grammar =
                 due.cards().stream().filter(c -> c.grammar() != null).toList();
-        assertThat(grammar).hasSize(book(token).size());
+        assertThat(grammar)
+                .hasSize((int) book(token).stream().filter(g -> "N5".equals(g.level())).count());
         assertThat(grammar)
                 .allSatisfy(c -> {
                     assertThat(c.questionType())
