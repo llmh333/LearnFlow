@@ -104,7 +104,10 @@ class GrammarBookIntegrationTest extends AbstractIntegrationTest {
                 .expectStatus()
                 .isOk();
 
-        assertThat(book(token)).noneMatch(g -> g.mastery() == Mastery.NOT_STARTED);
+        // Only N5 was tested out; points of later courses (N4) stay not started.
+        assertThat(book(token))
+                .filteredOn(g -> "N5".equals(g.level()))
+                .noneMatch(g -> g.mastery() == Mastery.NOT_STARTED);
         GrammarPointResponse point =
                 get(token, "/api/v1/learning/grammar/ja.grammar.n-mo")
                         .expectStatus()
