@@ -49,7 +49,8 @@
 ## Chưa làm, chờ quyết định
 
 - 17\. 🟡 Âm thanh tạo sẵn: chủ dự án chưa cần (2026-12-28); app dùng giọng tốt nhất của trình duyệt (D108).
-- 19\. 🟡 Tăng từ N5 từ 193 lên khoảng 700, và 20. 🟡 đề thi thử N5: nên làm trước khi bán: phần N5 trả phí hiện chỉ có 25 bài.
+- [ ] 19. 🟡 Tăng từ N5 từ 193 lên khoảng 800: từ điển đã có danh sách mới (D111); **chưa có bài dạy** các từ này.
+- 20\. 🟡 Đề thi thử N5: nên làm trước khi bán, vì phần N5 trả phí hiện chỉ có 25 bài.
 
 ## Xem số liệu và thử khôi phục
 
