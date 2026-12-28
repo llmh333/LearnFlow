@@ -116,14 +116,15 @@ class SrsServiceTest {
     }
 
     private static SrsCard card(Long id, CardTarget target, Long targetId, CardState state) {
-        SrsCard card = SrsCard.create(1L, "ja", target, targetId, state, 10, 2.5, NOW, NOW);
+        SrsCard card = SrsCard.create(1L, "ja", target, targetId, state, 10, 2.5, NOW, NOW, true);
         ReflectionTestUtils.setField(card, "id", id);
         return card;
     }
 
     private static SrsCard card(Long id, Long kanaId, CardState state, double interval) {
         SrsCard card =
-                SrsCard.create(1L, "ja", CardTarget.KANA, kanaId, state, interval, 2.5, NOW, NOW);
+                SrsCard.create(
+                        1L, "ja", CardTarget.KANA, kanaId, state, interval, 2.5, NOW, NOW, true);
         ReflectionTestUtils.setField(card, "id", id);
         return card;
     }
@@ -296,8 +297,9 @@ class SrsServiceTest {
     void newCardsToday_countsFromTheUsersLocalMidnight() {
         Instant midnight = Instant.parse("2026-01-01T17:00:00Z");
         when(accountService.startOfToday(1L)).thenReturn(midnight);
-        when(cardRepository.countByUserIdAndLanguageCodeAndCreatedAtGreaterThanEqual(
-                        1L, "ja", midnight))
+        when(cardRepository
+                        .countByUserIdAndLanguageCodeAndCountsAsNewTrueAndCreatedAtGreaterThanEqual(
+                                1L, "ja", midnight))
                 .thenReturn(5L);
 
         assertThat(service().newCardsToday(1L)).isEqualTo(5);
