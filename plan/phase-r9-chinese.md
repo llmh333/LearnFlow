@@ -65,8 +65,8 @@
 
 ### B. Nội dung HSK 1 — `phase/r9-chinese/content-*`
 - [ ] `scripts/content/zh/` + test script — đề nghị bỏ: nội dung HSK 1 đã có trong YAML; làm khi có HSK 2
-- [x] Unit 0–3 (từ, ngữ pháp, câu, hội thoại/bài đọc, `canDo`) + `content-reviewer` — đã merge ở trạng thái draft (#120), chưa có người duyệt
-- [x] Unit 4–5 — đã merge ở trạng thái draft (#122, #125), chưa có người duyệt
+- [x] Unit 0–3 (từ, ngữ pháp, câu, hội thoại/bài đọc, `canDo`) + `content-reviewer` — đã merge ở trạng thái draft (#120), duyệt ở #164
+- [x] Unit 4–5 — đã merge ở trạng thái draft (#122, #125), duyệt ở #164
 - [x] `content.md`, `content-reviewer.md` có mục tiếng Trung
 
 ### C. Frontend — `phase/r9-chinese/frontend`
@@ -80,9 +80,10 @@
 - [x] Prompt tiếng Trung (Pinyin, nghĩa Việt, lỗi người Việt hay mắc), cấp `HSK 1`, `UNIT` cho unit tiếng Trung + test (prompt, cấp HSK 1: #119; `UNIT` cho unit tiếng Trung: `AiContextIntegrationTest.chineseUnitConversation_*`)
 
 ### E. Mở cho người dùng
-- [ ] Unit 0–3 `reviewed` (do người duyệt xác nhận); migration bật `zh` (`enabled = true`) trong PR riêng, chỉ merge khi A–D xong
+- [x] Unit 0–5 `reviewed` và V61 bật `zh`, nhãn "Beta" (#164) — do AI duyệt theo uỷ quyền của chủ dự án (D94), chưa có người biết tiếng Trung duyệt
 - [ ] Release dev → main; trên prod: tài khoản mới chọn Chinese → học unit 1 → hôm sau Review có thẻ tiếng Trung, không có thẻ ngôn ngữ khác
 - [ ] Người học tiếng Nhật/Anh: Hôm nay, Review, luyện tập không đổi sau deploy
+- [ ] Người biết tiếng Trung duyệt HSK 1 — điều kiện bỏ nhãn "Beta"
 - [ ] Decision log cập nhật nếu có thay đổi; tick checklist sau khi PR cuối merge
 
 ## Rủi ro
@@ -96,5 +97,5 @@
 
 ## Câu hỏi còn mở
 
-1. Ai duyệt nội dung tiếng Trung (cần người biết tiếng Trung và tiếng Việt)? Quyết định tốc độ của B và của việc bật `zh`.
+1. Ai là người biết tiếng Trung và tiếng Việt duyệt lại HSK 1? AI đã duyệt để mở Beta (D94).
 2. HSK 3.0 cấp 1 (500 từ) có thay HSK 2.0 làm khoá chính không? Hiện giữ 2.0; xem lại khi có đề thi 3.0 phổ biến.
