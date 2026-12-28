@@ -95,7 +95,7 @@ export function LoginPage() {
             Welcome back!
           </h1>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-            Pick up where you left off in Japanese or English. Chinese is coming soon.
+            Pick up where you left off in Japanese, English or Chinese.
           </p>
         </Flex>
 

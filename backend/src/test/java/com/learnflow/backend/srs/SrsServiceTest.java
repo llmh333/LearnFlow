@@ -315,6 +315,7 @@ class SrsServiceTest {
                         List.of(
                                 taberu,
                                 word(2L, null, "たべもの", "ăn"),
+                                word(6L, null, "たべる", "từ đồng âm"),
                                 word(3L, "飲む", "のむ", "uống"),
                                 word(4L, "見る", "みる", "xem"),
                                 word(5L, "行く", "いく", "đi")));

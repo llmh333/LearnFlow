@@ -30,7 +30,7 @@ units:
           - ja.sentence.kinou-nani-wo-tabemashita-ka
           - ja.sentence.senshuu-hon-wo-kaimashita
           - ja.sentence.ototoi-tegami-wo-kakimashita
-          - ja.sentence.kyonen-gakkou-e-ikimashita
+          - ja.sentence.kyonen-nihon-e-ikimashita
           - ja.sentence.nanji-ni-kaerimashita-ka
           - ja.sentence.rokuji-ni-kaerimashita
       - key: ja.n5.u09.l02
@@ -56,7 +56,7 @@ grammar:
     status: draft
     source: ai
     pattern: V ました ・ V ませんでした
-    meaningVi: đã V ・ không／chưa V (trong quá khứ)
+    meaningVi: đã V ・ đã không V
     explanationVi: >-
       Quá khứ lịch sự: đổi ます thành ました (食べます → 食べました), và ません thành ませんでした (食べません → 食べませんでした). Hỏi thêm か: 何を食べましたか。 Liên hệ bài でした ở unit 4: です → でした, ます → ました. Tiếng Việt thêm "đã", tiếng Nhật đổi đuôi động từ.
     level: n5
@@ -82,7 +82,7 @@ grammar:
     pattern: N と V
     meaningVi: V cùng N
     explanationVi: >-
-      と sau danh từ chỉ người cùng làm: 友達と話しました (nói chuyện với bạn), 友達と映画を見ました (xem phim cùng bạn). Hỏi cùng ai: 誰と行きましたか。 Chú ý trật tự: と + N đứng trước động từ (友達と行きました), khác tiếng Việt đặt "với bạn" sau động từ. と nối hai danh từ (A と B) sẽ học sau.
+      と sau danh từ chỉ người cùng làm: 友達と話しました (nói chuyện với bạn), 友達と映画を見ました (xem phim cùng bạn). Hỏi cùng ai: 誰と行きましたか。 Chú ý trật tự: N + と đứng trước động từ (友達と行きました), khác tiếng Việt đặt "với bạn" sau động từ. と nối hai danh từ (A と B) sẽ học sau.
     level: n5
     examples:
       - ja.sentence.tomodachi-to-gakkou-e-ikimashita
@@ -152,13 +152,13 @@ sentences:
     reading: おととい、てがみをかきました。
     furigana: 一昨日[おととい]、手紙[てがみ]を書[か]きました。
     translationVi: Hôm kia tôi đã viết thư.
-  - key: ja.sentence.kyonen-gakkou-e-ikimashita
+  - key: ja.sentence.kyonen-nihon-e-ikimashita
     status: draft
     source: learnflow
-    text: 去年、学校へ行きました。
-    reading: きょねん、がっこうへいきました。
-    furigana: 去年[きょねん]、学校[がっこう]へ行[い]きました。
-    translationVi: Năm ngoái tôi đã đến trường.
+    text: 去年、日本へ行きました。
+    reading: きょねん、にほんへいきました。
+    furigana: 去年[きょねん]、日本[にほん]へ行[い]きました。
+    translationVi: Năm ngoái tôi đã đi Nhật Bản.
   - key: ja.sentence.nanji-ni-kaerimashita-ka
     status: draft
     source: learnflow

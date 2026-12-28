@@ -1,4 +1,4 @@
-# Chinese courses (R9, D81). HSK 1 opens to learners as "Beta" once units 0–3 are reviewed.
+# Chinese courses (R9, D81). HSK 1 is open as "Beta": reviewed by AI only (D94).
 courses:
   - key: zh.course.hsk1
     language: zh
@@ -6,4 +6,4 @@ courses:
     title: Tiếng Trung HSK 1
     description: Phát âm Pinyin, chào hỏi, gia đình, thời gian và những câu giao tiếp đầu tiên với chữ giản thể.
     position: 1
-    status: draft
+    status: reviewed

@@ -76,7 +76,7 @@ grammar:
     pattern: N を V ます
     meaningVi: làm V với N
     explanationVi: >-
-      を đánh dấu vật chịu tác động của hành động, đứng giữa danh từ và động từ: パンを食べます (ăn bánh mì), お茶を飲みます (uống trà). Trật tự: N を V; động từ luôn ở cuối câu. を đọc là お (chỉ khi làm trợ từ); 何 đứng trước を đọc là なに: 何を食べますか. Cách chia ます: động từ đuôi る như 食べる, 見る bỏ る rồi thêm ます; động từ đuôi う như 飲む, 聞く, 読む, 書く đổi âm cuối sang hàng い rồi thêm ます. Chủ ngữ hay bị bỏ: パンを食べます có thể là tôi hoặc bạn ăn, tuỳ ngữ cảnh.
+      を đánh dấu vật chịu tác động của hành động, đứng giữa danh từ và động từ: パンを食べます (ăn bánh mì), お茶を飲みます (uống trà). Trật tự: N を V; động từ luôn ở cuối câu. を đọc là お (chỉ khi làm trợ từ); 何 đứng trước を đọc là なに: 何を食べますか. Cách chia ます: động từ nhóm 2 (như 食べる, 見る) bỏ る rồi thêm ます; động từ nhóm 1 (như 飲む, 聞く, 読む, 書く) đổi âm cuối từ hàng う sang hàng い rồi thêm ます. Một số động từ đuôi る thuộc nhóm 1, sẽ gặp sau. Chủ ngữ hay bị bỏ: パンを食べます có thể là tôi hoặc bạn ăn, tuỳ ngữ cảnh.
     level: n5
     examples:
       - ja.sentence.pan-wo-tabemasu
@@ -88,7 +88,7 @@ grammar:
     pattern: V ます ・ V ません ・ V ますか
     meaningVi: V (khẳng định lịch sự) ・ không V ・ có V không?
     explanationVi: >-
-      ます là đuôi lịch sự của động từ ở hiện tại và tương lai gần: 食べます. Phủ định thay ます bằng ません: 食べません. Hỏi thêm か: 食べますか. Động từ không đổi theo ngôi (私は食べます／田中さんは食べます đều dùng 食べます), chủ ngữ thường được bỏ khi đã rõ từ ngữ cảnh. ます dùng cho hiện tại và tương lai gần (明日行きます), không phải quá khứ.
+      ます là đuôi lịch sự của động từ cho thói quen và việc sẽ làm: 食べます. Phủ định thay ます bằng ません: 食べません. Hỏi thêm か: 食べますか. Động từ không đổi theo ngôi (私は食べます／田中さんは食べます đều dùng 食べます), chủ ngữ thường được bỏ khi đã rõ từ ngữ cảnh. ます dùng cho thói quen (毎日食べます) và tương lai (明日行きます), không dùng cho quá khứ.
     level: n5
     examples:
       - ja.sentence.watashi-wa-pan-wo-tabemasen
@@ -101,6 +101,7 @@ grammar:
     meaningVi: đi／đến N
     explanationVi: >-
       へ (đọc え) chỉ hướng di chuyển: 学校へ行きます (đi đến trường), 学校へ来ます (đến trường). へ đọc là え chỉ khi là trợ từ; với 行く／来る cũng có thể dùng に chỉ đích đến (学校に行きます). Bất quy tắc: 来ます đọc きます. Phủ định: 行きません.
+      行きます là đi khỏi chỗ người nói, 来ます là đến chỗ người nói đang ở.
     level: n5
     examples:
       - ja.sentence.gakkou-e-ikimasu
@@ -230,14 +231,14 @@ sentences:
     text: 本も読みますか。
     reading: ほんもよみますか。
     furigana: 本[ほん]も読[よ]みますか。
-    translationVi: Bạn cũng đọc sách à?
+    translationVi: Bạn đọc cả sách nữa à?
   - key: ja.sentence.hon-mo-yomimasu
     status: draft
     source: learnflow
     text: 本も読みます。
     reading: ほんもよみます。
     furigana: 本[ほん]も読[よ]みます。
-    translationVi: Tôi cũng đọc sách.
+    translationVi: Tôi đọc cả sách nữa.
   - key: ja.sentence.gakkou-e-ikimasu
     status: draft
     source: learnflow
@@ -326,7 +327,7 @@ words:
     meaningsEn: ["rice (cooked)", "meal"]
     partOfSpeech: [noun]
     level: n5
-    note: "Thường viết ご飯; còn nghĩa bữa ăn (朝ごはん)."
+    note: "Viết ご飯 hoặc ごはん; còn nghĩa bữa ăn (朝ごはん)."
   - key: "ja.word.pan"
     status: draft
     source: ai
@@ -442,7 +443,7 @@ words:
     meaningsEn: ["to go"]
     partOfSpeech: [verb]
     level: n5
-    note: "Nhóm đuôi う (đổi く → き): 行きます."
+    note: "Nhóm 1 (đổi く → き + ます): 行きます."
   - key: "ja.word.kuru"
     status: draft
     source: ai
@@ -462,7 +463,7 @@ words:
     meaningsEn: ["to sleep, to go to bed"]
     partOfSpeech: [verb]
     level: n5
-    note: "Đuôi る, bỏ る + ます: 寝ます."
+    note: "Nhóm 2 (bỏ る + ます): 寝ます."
   - key: "ja.word.okiru"
     status: draft
     source: ai
@@ -472,7 +473,7 @@ words:
     meaningsEn: ["to get up (e.g., from sleeping)", "to happen"]
     partOfSpeech: [verb]
     level: n5
-    note: "Đuôi る, bỏ る + ます: 起きます; hay đi với 時 に."
+    note: "Nhóm 2 (bỏ る + ます): 起きます; hay đi với 時 に."
 passages:
   - key: ja.passage.n5.u05.l01
     lesson: ja.n5.u05.l01

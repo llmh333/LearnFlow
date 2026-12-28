@@ -16,7 +16,7 @@ import { COURSES, COURSES_BY_CODE, courseLevelLabel, type CourseDefinition } fro
 import { cn } from '@/lib/cn'
 
 /** Courses open to learners but not yet checked by a native speaker (product-english-paid.md, D89). */
-const BETA_COURSES = new Set(['en'])
+const BETA_COURSES = new Set(['en', 'zh'])
 
 interface CourseSwitcherProps {
   className?: string
