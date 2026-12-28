@@ -63,6 +63,10 @@ public class SrsCard {
     @Column(name = "language_code", nullable = false)
     private String languageCode;
 
+    /** Whether the card uses up the daily new-item limit of the day it was created. */
+    @Column(name = "counts_as_new", nullable = false)
+    private boolean countsAsNew;
+
     public static SrsCard create(
             Long userId,
             String languageCode,
@@ -72,7 +76,8 @@ public class SrsCard {
             double intervalDays,
             double easeFactor,
             Instant dueAt,
-            Instant now) {
+            Instant now,
+            boolean countsAsNew) {
         SrsCard card = new SrsCard();
         card.userId = userId;
         card.languageCode = languageCode;
@@ -87,6 +92,7 @@ public class SrsCard {
         card.easeFactor = easeFactor;
         card.dueAt = dueAt;
         card.createdAt = now;
+        card.countsAsNew = countsAsNew;
         return card;
     }
 
