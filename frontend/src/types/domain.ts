@@ -10,6 +10,8 @@ export interface AuthResponse {
   user: User
 }
 
+export type FeedbackCategory = 'BUG' | 'CONTENT' | 'IDEA' | 'OTHER'
+
 /** Mirrors Spring's RFC 7807 ProblemDetail, see plan/phases/00-overview.md §1.2. */
 export interface ProblemDetail {
   type?: string
