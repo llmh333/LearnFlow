@@ -35,7 +35,7 @@ import { useProfile } from '@/hooks/useAccount'
 import { useStudyLanguage } from '@/hooks/useLanguages'
 import { useFinishedUnits } from '@/hooks/useLearning'
 import { ApiError } from '@/api/client'
-import { streamConversationMessage, UNIT_SCENARIO } from '@/api/ai'
+import { fetchConversation, streamConversationMessage, UNIT_SCENARIO } from '@/api/ai'
 import type { ConversationMessageItem, ConversationSummaryResult } from '@/api/ai'
 import { AiQuotaNotice } from '@/components/ai-tutor/AiQuotaNotice'
 import { AiUsageMeter } from '@/components/ai-tutor/AiUsageMeter'
@@ -341,6 +341,20 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
   )
 }
 
+/** After a dropped stream: checks a few times whether the server saved a reply to `message`. */
+async function replyWasSaved(conversationId: number, message: string): Promise<boolean> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await new Promise((resolve) => setTimeout(resolve, 3000))
+    try {
+      const [asked, reply] = (await fetchConversation(conversationId)).messages.slice(-2)
+      if (asked?.content === message && reply?.role === 'ASSISTANT') return true
+    } catch {
+      // Still offline; try again.
+    }
+  }
+  return false
+}
+
 function ChatTab({
   languageCode,
   initialScenario,
@@ -466,8 +480,12 @@ function ChatTab({
         setChatError(error)
         return false
       }
-      // The AI failed (5xx) or the connection dropped mid-reply. The server already saved the learner's message, so
-      // keep it and reload the conversation to show exactly what was stored.
+      // The connection dropped, but the server still finishes and saves the reply. The refresh
+      // below then shows it.
+      if (!(error instanceof ApiError) && (await replyWasSaved(conversationId, message))) {
+        return true
+      }
+      // No reply is coming, but the learner's message is saved: keep it.
       setChatError(
         new Error('The AI reply was interrupted. Your message is saved, send again to continue.'),
       )

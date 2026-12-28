@@ -15,8 +15,12 @@ import com.learnflow.backend.ai.provider.ConversationTurn;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
 import com.learnflow.backend.common.AbstractIntegrationTest;
+import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -123,6 +127,49 @@ class AiConversationStreamIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void clientLeavesMidReply_replyIsStillSaved() throws Exception {
+        when(aiProvider.continueConversation(any())).thenReturn("Hey");
+        CountDownLatch clientGone = new CountDownLatch(1);
+        doAnswer(
+                        invocation -> {
+                            Consumer<String> onDelta = invocation.getArgument(1);
+                            onDelta.accept("start");
+                            clientGone.await(5, TimeUnit.SECONDS);
+                            for (int i = 0; i < 20; i++) {
+                                onDelta.accept(".");
+                                Thread.sleep(20);
+                            }
+                            return null;
+                        })
+                .when(aiProvider)
+                .streamConversation(any(), any(), any());
+        Long conversationId = startConversation();
+
+        try (Socket socket = new Socket("localhost", port)) {
+            socket.getOutputStream()
+                    .write(
+                            ("GET /api/v1/ai/conversation/"
+                                            + conversationId
+                                            + "/stream?message=hi HTTP/1.1\r\nHost: localhost\r\n"
+                                            + "Authorization: Bearer "
+                                            + token
+                                            + "\r\n\r\n")
+                                    .getBytes(StandardCharsets.UTF_8));
+            assertThat(socket.getInputStream().read()).isPositive();
+            socket.setSoLinger(true, 0);
+        }
+        clientGone.countDown();
+
+        for (int i = 0; i < 50 && savedMessages(conversationId).size() < 4; i++) {
+            Thread.sleep(100);
+        }
+        assertThat(savedMessages(conversationId))
+                .last()
+                .extracting(ConversationMessageItem::content)
+                .isEqualTo("start" + ".".repeat(20));
+    }
+
+    @Test
     void streamWithoutToken_returns401() {
         client.get()
                 .uri("/api/v1/ai/conversation/{id}/stream?message={m}", 1L, "hi")
@@ -139,6 +186,17 @@ class AiConversationStreamIntegrationTest extends AbstractIntegrationTest {
                 .exchange()
                 .expectStatus()
                 .isNotFound();
+    }
+
+    private List<ConversationMessageItem> savedMessages(Long conversationId) {
+        return client.get()
+                .uri("/api/v1/ai/conversations/{id}", conversationId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectBody(ConversationDetailResponse.class)
+                .returnResult()
+                .getResponseBody()
+                .messages();
     }
 
     private Long startConversation() {

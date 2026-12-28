@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AiTutorPage } from './AiTutorPage'
 import { ApiError } from '@/api/client'
 import { StudyLanguageProvider } from '@/hooks/useLanguages'
@@ -104,6 +104,10 @@ function renderAiTutorPage(entry = '/ai-tutor') {
 describe('AiTutorPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
   })
 
   it('renders chat tab and scenario chips by default', async () => {
@@ -321,7 +325,24 @@ describe('AiTutorPage', () => {
       expect(screen.getByText('Hi')).toBeInTheDocument()
     })
 
+    it('shows the saved reply when only the connection was cut off', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      const api = await startConversation()
+      vi.mocked(api.streamConversationMessage).mockImplementationOnce(async (_id, msg) => {
+        serverMessages.push(turn('USER', msg))
+        setTimeout(() => serverMessages.push(turn('ASSISTANT', 'Great, me too!')), 4000)
+        throw new TypeError('network error')
+      })
+
+      await send("I'm fine")
+      await act(() => vi.advanceTimersByTimeAsync(10_000))
+
+      expect(await screen.findByText('Great, me too!')).toBeInTheDocument()
+      expect(screen.queryByText(/reply was interrupted/i)).not.toBeInTheDocument()
+    })
+
     it('keeps the learner message when the reply stream is cut off', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
       const api = await startConversation()
       vi.mocked(api.streamConversationMessage).mockImplementationOnce(async (_id, msg, onDelta) => {
         // The server saved the message, sent part of the reply, then the connection dropped.
@@ -331,6 +352,7 @@ describe('AiTutorPage', () => {
       })
 
       await send("I'm fine")
+      await act(() => vi.advanceTimersByTimeAsync(10_000))
 
       expect(await screen.findByText(/reply was interrupted/i)).toBeInTheDocument()
       expect(screen.getByText("I'm fine")).toBeInTheDocument()
