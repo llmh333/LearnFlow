@@ -1,7 +1,7 @@
 {
   "name": "LearnFlow",
   "short_name": "LearnFlow",
-  "description": "Learn a language every day with spaced repetition and an AI tutor.",
+  "description": "Học ngoại ngữ mỗi ngày, ôn đúng lúc sắp quên, giải thích bằng tiếng Việt.",
   "start_url": "/today",
   "scope": "/",
   "display": "standalone",

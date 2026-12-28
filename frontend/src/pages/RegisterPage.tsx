@@ -8,10 +8,11 @@ import {
   RocketFilled,
   UserOutlined,
 } from '@ant-design/icons'
-import { ApiError } from '@/api/client'
+import { completeLesson } from '@/api/learning'
 import { ChinaFlagBadge, EnglishFlagBadge, Flowy, JapanFlagBadge } from '@/assets'
-import { ConfirmModal } from '@/components/common/ConfirmModal'
 import { useAuth } from '@/hooks/useAuth'
+import { authErrorMessage } from '@/lib/authErrors'
+import { TRIAL_LESSON_KEY, takeTrialScore } from '@/lib/trialLesson'
 import { MOCK_AUTH_RESPONSE, isMockAvailable, setMockMode } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
 import { useUiStore } from '@/stores/uiStore'
@@ -24,7 +25,6 @@ export function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [passwordMismatch, setPasswordMismatch] = useState(false)
   const [displayName, setDisplayName] = useState('')
-  const [confirmModalOpen, setConfirmModalOpen] = useState(false)
 
   if (isAuthenticated) {
     return <Navigate to="/" replace />
@@ -43,10 +43,6 @@ export function RegisterPage() {
       return
     }
     setPasswordMismatch(false)
-    setConfirmModalOpen(true)
-  }
-
-  function handleConfirmRegister() {
     setMockMode(false)
     register.mutate(
       {
@@ -58,12 +54,13 @@ export function RegisterPage() {
       },
       {
         onSuccess: () => {
-          setConfirmModalOpen(false)
           useUiStore.getState().setOnboarded(false)
+          const trialScore = takeTrialScore()
+          if (trialScore !== null) {
+            // A bonus: when it cannot be saved the learner simply starts from the first lesson.
+            void completeLesson(TRIAL_LESSON_KEY, trialScore).catch(() => {})
+          }
           navigate('/onboarding', { replace: true })
-        },
-        onError: () => {
-          setConfirmModalOpen(false)
         },
       },
     )
@@ -120,17 +117,14 @@ export function RegisterPage() {
               <ChinaFlagBadge size={15} />
               <JapanFlagBadge size={15} />
             </Flex>
-            <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-              Start Your Journey
-            </span>
+            <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Miễn phí</span>
           </div>
 
           <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-            Create your account
+            Tạo tài khoản
           </h1>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-            Learn Japanese from Kana to JLPT N5, English from A1 or Chinese from HSK 1, a few
-            minutes a day.
+            Học tiếng Nhật, tiếng Anh hoặc tiếng Trung từ số 0, mỗi ngày vài phút.
           </p>
         </Flex>
 
@@ -138,7 +132,7 @@ export function RegisterPage() {
           <Form.Item
             label={
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Your name
+                Tên của bạn
               </span>
             }
             required
@@ -146,7 +140,7 @@ export function RegisterPage() {
           >
             <Input
               size="large"
-              placeholder="e.g. Minh"
+              placeholder="Ví dụ: Minh"
               prefix={<UserOutlined className="text-slate-400 mr-1.5" />}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
@@ -158,7 +152,7 @@ export function RegisterPage() {
           <Form.Item
             label={
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Email address
+                Email
               </span>
             }
             required
@@ -179,7 +173,7 @@ export function RegisterPage() {
           <Form.Item
             label={
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Password
+                Mật khẩu
               </span>
             }
             required
@@ -187,7 +181,7 @@ export function RegisterPage() {
           >
             <Input.Password
               size="large"
-              placeholder="Min. 8 characters"
+              placeholder="Ít nhất 8 ký tự, có chữ và số"
               prefix={<LockOutlined className="text-slate-400 mr-1.5" />}
               value={password}
               onChange={(e) => {
@@ -203,7 +197,7 @@ export function RegisterPage() {
           <Form.Item
             label={
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Confirm password
+                Nhập lại mật khẩu
               </span>
             }
             required
@@ -211,7 +205,7 @@ export function RegisterPage() {
           >
             <Input.Password
               size="large"
-              placeholder="Re-enter your password"
+              placeholder="Nhập lại mật khẩu ở trên"
               prefix={<LockOutlined className="text-slate-400 mr-1.5" />}
               value={confirmPassword}
               onChange={(e) => {
@@ -229,7 +223,7 @@ export function RegisterPage() {
               <Alert
                 type="error"
                 showIcon
-                title="Passwords do not match. Please re-enter both passwords."
+                title="Hai mật khẩu chưa giống nhau. Bạn nhập lại giúp nhé."
                 className="!rounded-2xl !border-2 !border-[#FF4B4B]/30 !bg-rose-50 dark:!bg-rose-950/40 text-xs font-bold"
               />
             </div>
@@ -240,11 +234,10 @@ export function RegisterPage() {
               <Alert
                 type="error"
                 showIcon
-                title={
-                  register.error instanceof ApiError
-                    ? register.error.message
-                    : 'Registration failed'
-                }
+                title={authErrorMessage(
+                  register.error,
+                  'Chưa tạo được tài khoản. Hãy kiểm tra email và mật khẩu (ít nhất 8 ký tự, có chữ và số).',
+                )}
                 className="!rounded-2xl !border-2 !border-[#FF4B4B]/30 !bg-rose-50 dark:!bg-rose-950/40 text-xs font-bold"
               />
             </div>
@@ -259,15 +252,26 @@ export function RegisterPage() {
               icon={<RocketFilled />}
               className="w-full !h-12 !rounded-2xl !bg-[#58cc02] hover:!bg-[#61e002] !border-b-4 !border-[#46a302] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black !text-base !tracking-wide uppercase shadow-xs transition-all"
             >
-              {register.isPending ? 'Creating account…' : 'Start Learning 🎉'}
+              {register.isPending ? 'Đang tạo tài khoản…' : 'Bắt đầu học'}
             </Button>
           </Form.Item>
+          <p className="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            Khi tạo tài khoản, bạn đồng ý với{' '}
+            <Link to="/terms" className="font-bold text-sky-700 underline dark:text-sky-300">
+              Điều khoản sử dụng
+            </Link>{' '}
+            và{' '}
+            <Link to="/privacy" className="font-bold text-sky-700 underline dark:text-sky-300">
+              Chính sách riêng tư
+            </Link>
+            .
+          </p>
 
           {/* Playground Mock Option: dev builds only */}
           {isMockAvailable() && (
             <>
               <Divider dashed plain className="!my-3 !text-xs !font-bold !text-slate-400">
-                or test immediately
+                hoặc thử ngay
               </Divider>
 
               <Button
@@ -277,50 +281,22 @@ export function RegisterPage() {
                 icon={<PlayCircleOutlined />}
                 className="w-full !h-11 !rounded-2xl !bg-[#1cb0f6] hover:!bg-[#34bdff] !border-b-4 !border-[#1899d6] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black !text-xs !tracking-wide uppercase shadow-xs transition-all"
               >
-                Explore in Mock Mode
+                Dùng thử với dữ liệu giả
               </Button>
             </>
           )}
         </Form>
 
         <p className="mt-6 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">
-          Already have an account?{' '}
+          Đã có tài khoản?{' '}
           <Link
             to="/login"
             className="font-bold text-[#1CB0F6] hover:underline dark:text-[#1CB0F6]"
           >
-            Log in here
+            Đăng nhập
           </Link>
         </p>
       </Card>
-
-      <ConfirmModal
-        open={confirmModalOpen}
-        onClose={() => setConfirmModalOpen(false)}
-        onConfirm={handleConfirmRegister}
-        title="Xác nhận đăng ký tài khoản"
-        description="Bạn sắp bắt đầu hành trình học ngoại ngữ tuyệt vời cùng LearnFlow!"
-        confirmText="Xác nhận tạo tài khoản"
-        cancelText="Kiểm tra lại"
-        variant="primary"
-        icon="mascot"
-        isLoading={register.isPending}
-      >
-        <div className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-[#2B3940] dark:bg-[#131F24]">
-          <Flex align="center" justify="space-between" className="py-1">
-            <span className="text-slate-500 font-medium">Họ tên:</span>
-            <span className="font-bold text-slate-800 dark:text-slate-200">{displayName}</span>
-          </Flex>
-          <Flex
-            align="center"
-            justify="space-between"
-            className="py-1 border-t border-slate-200/60 dark:border-slate-800"
-          >
-            <span className="text-slate-500 font-medium">Email:</span>
-            <span className="font-bold text-slate-800 dark:text-slate-200">{email}</span>
-          </Flex>
-        </div>
-      </ConfirmModal>
     </Flex>
   )
 }
