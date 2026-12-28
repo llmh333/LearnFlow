@@ -1,15 +1,26 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import * as aiApi from '@/api/ai'
 import { mistakeKeys } from './useMistakes'
 
 export const aiTutorKeys = {
+  usage: ['ai', 'usage'] as const,
   conversations: ['ai', 'conversations'] as const,
   conversation: (id: number) => ['ai', 'conversations', id] as const,
   scenarios: (language: string) => ['ai', 'scenarios', language] as const,
 }
 
+export function useAiUsage() {
+  return useQuery({ queryKey: aiTutorKeys.usage, queryFn: aiApi.fetchAiUsage })
+}
+
+/** For `onSettled`: a call that failed at the provider still counts. */
+const refreshUsage = (queryClient: QueryClient) => () =>
+  queryClient.invalidateQueries({ queryKey: aiTutorKeys.usage })
+
 export function useExplainGrammar() {
+  const queryClient = useQueryClient()
   return useMutation({
+    onSettled: refreshUsage(queryClient),
     mutationFn: ({
       languageCode,
       question,
@@ -25,14 +36,18 @@ export function useExplainGrammar() {
 }
 
 export function useGenerateExamples() {
+  const queryClient = useQueryClient()
   return useMutation({
+    onSettled: refreshUsage(queryClient),
     mutationFn: ({ languageCode, word }: { languageCode: string; word: string }) =>
       aiApi.generateExamples(languageCode, word),
   })
 }
 
 export function useCorrectSentence() {
+  const queryClient = useQueryClient()
   return useMutation({
+    onSettled: refreshUsage(queryClient),
     mutationFn: ({ languageCode, text }: { languageCode: string; text: string }) =>
       aiApi.correctSentence(languageCode, text),
   })
@@ -61,6 +76,7 @@ export function useConversation(id: number | undefined) {
 export function useSendConversationMessage() {
   const queryClient = useQueryClient()
   return useMutation({
+    onSettled: refreshUsage(queryClient),
     mutationFn: ({
       conversationId,
       languageCode,
@@ -92,6 +108,7 @@ export function useDeleteConversation() {
 export function useEndConversation() {
   const queryClient = useQueryClient()
   return useMutation({
+    onSettled: refreshUsage(queryClient),
     mutationFn: aiApi.endConversation,
     // D67: the summary's mistakes went to the mistake book.
     onSuccess: () =>

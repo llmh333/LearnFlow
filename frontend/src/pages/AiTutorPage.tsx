@@ -38,6 +38,7 @@ import { ApiError } from '@/api/client'
 import { streamConversationMessage, UNIT_SCENARIO } from '@/api/ai'
 import type { ConversationMessageItem, ConversationSummaryResult } from '@/api/ai'
 import { AiQuotaNotice } from '@/components/ai-tutor/AiQuotaNotice'
+import { AiUsageMeter } from '@/components/ai-tutor/AiUsageMeter'
 import { cn } from '@/lib/cn'
 
 function AskTab({ languageCode }: { languageCode: string }) {
@@ -404,6 +405,7 @@ function ChatTab({
   function refreshConversation(conversationId: number) {
     void queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversation(conversationId) })
     void queryClient.invalidateQueries({ queryKey: aiTutorKeys.conversations })
+    void queryClient.invalidateQueries({ queryKey: aiTutorKeys.usage })
   }
 
   /** Resolves false when the message was not accepted, so the input can give the text back. */
@@ -758,11 +760,14 @@ export function AiTutorPage() {
             </div>
           </Flex>
 
-          {study.language && (
-            <Tag className="!m-0 !self-start !rounded-full !px-3 !py-1 !text-sm !font-bold sm:!self-center">
-              {study.language.name}
-            </Tag>
-          )}
+          <Flex vertical gap={8} className="shrink-0 sm:items-end">
+            {study.language && (
+              <Tag className="!m-0 !self-start !rounded-full !px-3 !py-1 !text-sm !font-bold sm:!self-end">
+                {study.language.name}
+              </Tag>
+            )}
+            <AiUsageMeter />
+          </Flex>
         </Flex>
       </Card>
 

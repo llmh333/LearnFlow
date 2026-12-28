@@ -2,6 +2,7 @@ package com.learnflow.backend.ai;
 
 import com.learnflow.backend.account.AccountService;
 import com.learnflow.backend.ai.domain.AiFeature;
+import com.learnflow.backend.ai.dto.response.AiUsageResponse;
 import com.learnflow.backend.common.error.TooManyRequestsException;
 import java.time.LocalDate;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,13 @@ public class AiUsageService {
         this.usageRepository = usageRepository;
         this.accountService = accountService;
         this.properties = properties;
+    }
+
+    @Transactional(readOnly = true)
+    public AiUsageResponse today(Long userId) {
+        return new AiUsageResponse(
+                usageRepository.totalCalls(userId, accountService.today(userId)),
+                properties.dailyQuota());
     }
 
     /**

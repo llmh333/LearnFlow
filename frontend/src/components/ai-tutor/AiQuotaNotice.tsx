@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { Alert, Button, Flex } from 'antd'
 import { ClockCircleOutlined, ThunderboltFilled } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
+import { useAiUsage } from '@/hooks/useAiTutor'
 
 interface AiQuotaNoticeProps {
   error: unknown
@@ -11,11 +12,12 @@ interface AiQuotaNoticeProps {
 
 /**
  * Prominently surfaces the daily AI limit error (HTTP 429) per D8 & Phase R0 checklist,
- * explaining the 50-call limit, midnight reset in the user's timezone, and offering
+ * explaining the daily limit, midnight reset in the user's timezone, and offering
  * alternative study actions (Vocabulary JLPT, Kanji review) that do not cost quota.
  */
 export function AiQuotaNotice({ error, userTimezone, onOpenProfile }: AiQuotaNoticeProps) {
   const navigate = useNavigate()
+  const { data: usage } = useAiUsage()
   if (!error) return null
 
   const isQuota429 = error instanceof ApiError && error.status === 429
@@ -57,9 +59,10 @@ export function AiQuotaNotice({ error, userTimezone, onOpenProfile }: AiQuotaNot
           </div>
 
           <p className="text-xs sm:text-sm font-medium text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
-            Bạn đã sử dụng hết hạn mức <strong>50 lượt gọi AI</strong> của ngày hôm nay. Hạn mức sẽ
-            tự động được làm mới vào lúc <strong>00:00 (nửa đêm)</strong> theo múi giờ tài khoản của
-            bạn{userTimezone ? ` (${userTimezone})` : ''}.
+            Bạn đã sử dụng hết hạn mức{' '}
+            <strong>{usage ? `${usage.limit} lượt gọi AI` : 'lượt gọi AI'}</strong> của ngày hôm
+            nay. Hạn mức sẽ tự động được làm mới vào lúc <strong>00:00 (nửa đêm)</strong> theo múi
+            giờ tài khoản của bạn{userTimezone ? ` (${userTimezone})` : ''}.
           </p>
 
           <p className="text-xs font-semibold text-amber-800/80 dark:text-amber-300/80 mt-1">

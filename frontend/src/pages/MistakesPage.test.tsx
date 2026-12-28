@@ -59,6 +59,7 @@ vi.mock('@/api/mistakes', () => ({
 vi.mock('@/api/account', () => ({ fetchProfile: () => Promise.resolve({ timezone: 'UTC' }) }))
 vi.mock('@/hooks/useLanguages', () => ({ useStudyLanguage: () => ({ code: 'ja' }) }))
 vi.mock('@/api/ai', () => ({
+  fetchAiUsage: () => Promise.resolve({ used: 0, limit: 20 }),
   explainGrammar: (...args: unknown[]) => {
     explain(...args)
     return Promise.resolve({ explanation: 'Vì が không đi với です.' })
