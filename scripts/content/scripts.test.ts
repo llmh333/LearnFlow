@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { kunyomi, select } from './ja/import-kanjidic.ts'
 import { lookup, parseWords, pos, toCandidate } from './ja/import-jmdict.ts'
+import { changes, usedItems, wordEntry } from './ja/check-dictionary-updates.ts'
 import { needle, pick } from './ja/import-tatoeba.ts'
 import { toYamlItem } from './enrich-ai.ts'
 import { holds, usable } from './en/import-tatoeba.ts'
@@ -154,4 +155,44 @@ test('English Tatoeba matching is by whole words; usable sentences are short and
   assert.ok(!usable('Tom is my friend.', 8))
   assert.ok(!usable('lowercase start.', 8))
   assert.ok(!usable('One two three four five six seven eight nine.', 8))
+})
+
+test('dictionary check reads the items taken from a dictionary, quoted or not', () => {
+  const yaml = `words:
+  - key: "ja.word.hon"
+    source: jmdict
+    sourceRef: "1522150"
+    written: "本"
+    reading: "ほん"
+    level: n5
+  - key: ja.word.ours
+    source: learnflow
+    reading: "あの"
+characters:
+  - key: "ja.kanji.本"
+    source: "kanjidic2"
+    character: "本"
+`
+  assert.deepEqual(usedItems(yaml), [
+    { key: 'ja.word.hon', source: 'jmdict', ref: '1522150', written: '本', reading: 'ほん' },
+    { key: 'ja.kanji.本', source: 'kanjidic2', ref: '本', written: null, reading: null },
+  ])
+})
+
+test('dictionary check reports changed, removed and mismatching entries only', () => {
+  const entry = (gloss: string, kana = 'ほん') =>
+    wordEntry({
+      id: '1',
+      kanji: [{ text: '本' }],
+      kana: [{ text: kana }],
+      sense: [{ partOfSpeech: ['n'], gloss: [{ text: gloss }] }],
+    })
+  const used = [{ key: 'ja.word.hon', source: 'jmdict', ref: '1', written: '本', reading: 'ほん' }]
+  const before = { '1': entry('book') }
+  assert.deepEqual(changes(used, before, { '1': entry('book') }), [])
+  assert.match(changes(used, before, { '1': entry('book, volume') })[0], /before: .*book\n.*now: .*volume/)
+  assert.match(changes(used, before, {})[0], /no longer in jmdict/)
+  assert.match(changes(used, {}, { '1': entry('book', 'もと') })[0], /reading ほん is not in the entry/)
+  // First check of a new word: nothing to compare with yet.
+  assert.deepEqual(changes(used, {}, { '1': entry('book') }), [])
 })
