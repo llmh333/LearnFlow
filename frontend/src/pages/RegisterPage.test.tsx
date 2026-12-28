@@ -30,7 +30,7 @@ describe('RegisterPage', () => {
     useAuthStore.getState().clearAuth()
     vi.mocked(authApi.register).mockResolvedValue({
       token: 't',
-      user: { id: 1, email: 'minh@example.com', displayName: 'Minh' },
+      user: { id: 1, email: 'minh@example.com', displayName: 'Minh', emailVerified: true },
     } as never)
     vi.mocked(learningApi.completeLesson).mockResolvedValue({} as never)
     render(

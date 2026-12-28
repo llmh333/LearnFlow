@@ -13,7 +13,9 @@ vi.mock('@/api/auth', async (original) => ({
 
 beforeEach(() => {
   remove.mockReset()
-  useAuthStore.getState().setAuth('token', { id: 1, email: 'a@example.com', displayName: 'A' })
+  useAuthStore
+    .getState()
+    .setAuth('token', { id: 1, email: 'a@example.com', displayName: 'A', emailVerified: true })
   render(
     <QueryClientProvider client={new QueryClient()}>
       <DeleteAccountDialog open onClose={vi.fn()} />

@@ -16,6 +16,7 @@ import {
 } from '@ant-design/icons'
 import { DeleteAccountDialog } from '@/components/account/DeleteAccountDialog'
 import { ProfileDialog } from '@/components/account/ProfileDialog'
+import { VerifyEmailCard } from '@/components/account/VerifyEmailCard'
 import { ConfirmModal } from '@/components/common/ConfirmModal'
 import { FeedbackDialog } from '@/components/feedback/FeedbackDialog'
 import { ProgressPanel } from '@/components/learning/ProgressPanel'
@@ -59,6 +60,8 @@ export function MePage() {
           <span className="truncate text-sm text-slate-500">{user?.email}</span>
         </Flex>
       </Flex>
+
+      <VerifyEmailCard />
 
       {progress.isLoading ? (
         <Flex justify="center" className="py-8">

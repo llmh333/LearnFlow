@@ -29,7 +29,9 @@ describe('LandingPage', () => {
   })
 
   it('sends a signed-in learner to Today', () => {
-    useAuthStore.getState().setAuth('token', { id: 1, email: 'a@b.c', displayName: 'A' } as never)
+    useAuthStore
+      .getState()
+      .setAuth('token', { id: 1, email: 'a@b.c', displayName: 'A', emailVerified: true } as never)
     renderPage()
     expect(screen.getByText('today page')).toBeInTheDocument()
   })

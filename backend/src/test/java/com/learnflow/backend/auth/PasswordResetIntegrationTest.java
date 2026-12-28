@@ -8,6 +8,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
+import com.learnflow.backend.auth.domain.EmailCodePurpose;
 import com.learnflow.backend.auth.dto.request.ForgotPasswordRequest;
 import com.learnflow.backend.auth.dto.request.LoginRequest;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
@@ -31,7 +32,7 @@ class PasswordResetIntegrationTest extends AbstractIntegrationTest {
 
     @LocalServerPort private int port;
 
-    @MockitoBean private PasswordResetMailer mailer;
+    @MockitoBean private EmailCodeMailer mailer;
 
     private RestTestClient client;
 
@@ -78,7 +79,8 @@ class PasswordResetIntegrationTest extends AbstractIntegrationTest {
                         new ForgotPasswordRequest("nobody-" + System.nanoTime() + "@example.com"))
                 .expectStatus()
                 .isAccepted();
-        verify(mailer, never()).sendAfterCommit(anyString(), anyString(), anyString(), any());
+        verify(mailer, never())
+                .sendAfterCommit(any(), anyString(), anyString(), anyString(), any());
     }
 
     @Test
@@ -91,7 +93,7 @@ class PasswordResetIntegrationTest extends AbstractIntegrationTest {
                 .expectStatus()
                 .isAccepted();
 
-        verify(mailer, times(1)).sendAfterCommit(eq(email), anyString(), anyString(), any());
+        verify(mailer, times(1)).sendAfterCommit(any(), eq(email), anyString(), anyString(), any());
     }
 
     @Test
@@ -101,7 +103,7 @@ class PasswordResetIntegrationTest extends AbstractIntegrationTest {
         String code = requestCode(email);
         String wrong = code.equals("000000") ? "111111" : "000000";
 
-        for (int i = 0; i < PasswordResetService.MAX_ATTEMPTS; i++) {
+        for (int i = 0; i < EmailCodes.MAX_ATTEMPTS; i++) {
             post("/api/v1/auth/password-reset/verify", new VerifyResetCodeRequest(email, wrong))
                     .expectStatus()
                     .isBadRequest()
@@ -138,7 +140,13 @@ class PasswordResetIntegrationTest extends AbstractIntegrationTest {
                 .expectStatus()
                 .isAccepted();
         ArgumentCaptor<String> code = ArgumentCaptor.forClass(String.class);
-        verify(mailer).sendAfterCommit(eq(email), anyString(), code.capture(), any(Duration.class));
+        verify(mailer)
+                .sendAfterCommit(
+                        eq(EmailCodePurpose.PASSWORD_RESET),
+                        eq(email),
+                        anyString(),
+                        code.capture(),
+                        any(Duration.class));
         assertThat(code.getValue()).matches("\\d{6}");
         return code.getValue();
     }
