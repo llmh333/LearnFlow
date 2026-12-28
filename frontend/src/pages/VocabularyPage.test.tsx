@@ -153,7 +153,7 @@ describe('VocabularyPage', () => {
     fireEvent.click(wordCard)
 
     // Modal opens and shows detail
-    expect(await screen.findByText('Phiên âm: がくせい')).toBeInTheDocument()
+    expect(await screen.findByText(/^Phiên âm:/)).toHaveTextContent('Phiên âm: がくせい')
     expect(
       screen.getByText('Thường dùng cho học sinh cấp 3 và sinh viên đại học.'),
     ).toBeInTheDocument()

@@ -106,9 +106,16 @@ export function TypingAnswer({
         >
           <Flex align="center" gap={8} className="text-lg font-extrabold">
             {result.correct ? <CheckCircleFilled /> : <CloseCircleFilled />}
-            <span lang={spelling ? undefined : pinyin ? 'zh-Latn' : 'ja'}>
-              {result.correct ? 'Đúng rồi!' : `Đáp án: ${shownAnswer ?? answer}`}
-            </span>
+            {result.correct ? (
+              <span>Đúng rồi!</span>
+            ) : (
+              <span>
+                Đáp án: {/* `shownAnswer` starts with the sentence itself, in characters. */}
+                <span lang={spelling ? undefined : !pinyin ? 'ja' : shownAnswer ? 'zh' : 'zh-Latn'}>
+                  {shownAnswer ?? answer}
+                </span>
+              </span>
+            )}
           </Flex>
           <Button
             type="button"

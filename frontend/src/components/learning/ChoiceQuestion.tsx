@@ -13,6 +13,8 @@ interface ChoiceQuestionProps {
   answer: string
   /** Bigger option text for kana characters. */
   largeOptions?: boolean
+  /** `lang` of the options, when they are not in the interface's language. */
+  optionLang?: string
   /** Called when the user moves on, with whether the first pick was right and how long it took. */
   onAnswer: (correct: boolean, responseMs: number) => void
 }
@@ -24,6 +26,7 @@ export function ChoiceQuestion({
   options,
   answer,
   largeOptions = false,
+  optionLang,
   onAnswer,
 }: ChoiceQuestionProps) {
   // Lazy initial state: read the clock once, when the question first shows.
@@ -47,6 +50,7 @@ export function ChoiceQuestion({
           return (
             <Button
               key={option}
+              lang={optionLang}
               type="button"
               variant={variant}
               disabled={picked !== null}

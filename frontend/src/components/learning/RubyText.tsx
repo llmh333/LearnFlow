@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { useStudyLanguage } from '@/hooks/useLanguages'
 import { cn } from '@/lib/cn'
+import { readingLang } from '@/lib/languages'
 import { sentenceSegments, type Segment } from '@/lib/furigana'
 
 const RT_CLASS = 'text-[0.45em] font-semibold text-slate-500 dark:text-slate-400'
@@ -58,7 +59,9 @@ export function RubyText({
         seg.reading && showFurigana ? (
           <ruby key={i}>
             {chars(seg.text)}
-            <rt className={RT_CLASS}>{seg.reading}</rt>
+            <rt lang={readingLang(study.code)} className={RT_CLASS}>
+              {seg.reading}
+            </rt>
           </ruby>
         ) : (
           <Fragment key={i}>{chars(seg.text)}</Fragment>
