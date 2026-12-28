@@ -17,7 +17,9 @@ public record TodayResponse(
         String courseKey,
         String courseTitle,
         List<StepResponse> steps,
-        boolean allDone) {
+        boolean allDone,
+        /** Days since the learner last studied (0 = today); null if they never did. */
+        Integer daysAway) {
 
     /**
      * A review step ({@code cardCount} cards and {@code mistakeCount} mistakes due, D62), a lesson

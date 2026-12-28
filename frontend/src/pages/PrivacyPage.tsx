@@ -10,6 +10,10 @@ const SECTIONS: LegalSection[] = [
         <li>Việc học: ngôn ngữ, mục tiêu, bài đã học, kết quả ôn tập, lỗi sai, thời gian học.</li>
         <li>Nội dung bạn gửi cho AI Tutor và câu trả lời, để bạn xem lại cuộc trò chuyện.</li>
         <li>Góp ý bạn gửi cho chúng tôi.</li>
+        <li>
+          Nếu bạn bật thông báo nhắc học: địa chỉ nhận thông báo của trình duyệt đó, xoá khi bạn
+          tắt.
+        </li>
       </ul>
     ),
   },
@@ -37,6 +41,10 @@ const SECTIONS: LegalSection[] = [
           <li>Amazon Web Services: máy chủ, đặt tại Singapore.</li>
           <li>Cloudflare: chuyển tiếp và bảo vệ truy cập.</li>
           <li>Resend: gửi email.</li>
+          <li>
+            Nhà sản xuất trình duyệt của bạn (Google, Apple, Mozilla hoặc Microsoft): chuyển thông
+            báo nhắc học. Nội dung được mã hoá nên họ không đọc được.
+          </li>
           <li>Google Fonts: phông chữ của trang, nhận địa chỉ IP khi trình duyệt tải phông.</li>
         </ul>
         <p>

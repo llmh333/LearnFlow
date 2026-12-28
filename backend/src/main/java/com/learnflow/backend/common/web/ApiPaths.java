@@ -124,6 +124,15 @@ public final class ApiPaths {
             private Feedback() {}
         }
 
+        /** Study reminders shown by the browser (Web Push). */
+        public static final class Push {
+            public static final String BASE = V1.ROOT + "/push";
+            public static final String SUBSCRIBE = "/subscribe";
+            public static final String UNSUBSCRIBE = "/unsubscribe";
+
+            private Push() {}
+        }
+
         public static final class Ai {
             public static final String BASE = V1.ROOT + "/ai";
             public static final String USAGE = "/usage";

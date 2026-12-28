@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Alert, Flex, Progress, Spin } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
@@ -252,7 +252,10 @@ function FixMistakes({ mistakes, onBack }: { mistakes: Mistake[]; onBack: () => 
 /** Today's review session: due cards one at a time, each answer sent as soon as it is given. */
 export function ReviewPage() {
   const navigate = useNavigate()
-  const due = useDueCards()
+  // A short review (`?limit=5`) for a learner coming back after a break.
+  const [params] = useSearchParams()
+  const limit = Number(params.get('limit'))
+  const due = useDueCards(limit >= 1 && limit <= 20 ? limit : undefined)
   const dueMistakes = useDueMistakes()
   const submit = useSubmitReview()
   const [index, setIndex] = useState(0)

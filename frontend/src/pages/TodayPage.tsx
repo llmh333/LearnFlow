@@ -8,6 +8,7 @@ import {
   ReadOutlined,
   SyncOutlined,
 } from '@ant-design/icons'
+import { PushPrompt } from '@/components/learning/PushPrompt'
 import { Button } from '@/components/ui/Button'
 import { useToday } from '@/hooks/useLearning'
 import { lessonPath } from '@/lib/learningPaths'
@@ -76,6 +77,10 @@ function StepRow({ step }: { step: TodayStep }) {
   )
 }
 
+/** From this many days away, a short review comes before the usual plan. */
+const AWAY_DAYS = 3
+const SHORT_REVIEW_CARDS = 5
+
 /** One button a day (§4.4): reviews that are due, then the next lesson of the current course. */
 export function TodayPage() {
   const navigate = useNavigate()
@@ -94,6 +99,9 @@ export function TodayPage() {
 
   const plan = today.data
   const next = plan.steps.find((s) => !s.done)
+  const review = plan.steps.find((s) => s.kind === 'REVIEW' && !s.done)
+  const comeback =
+    (plan.daysAway ?? 0) >= AWAY_DAYS && (review?.cardCount ?? 0) > SHORT_REVIEW_CARDS
   const goalPercent = Math.min(100, Math.round((plan.minutesToday / plan.goalMinutes) * 100))
 
   return (
@@ -144,6 +152,36 @@ export function TodayPage() {
         </Flex>
       </Flex>
 
+      {comeback && (
+        <Flex
+          vertical
+          gap={12}
+          role="region"
+          aria-label="Quay lại học"
+          className="rounded-2xl border-2 border-b-4 border-lime-200 bg-lime-50 px-4 py-4 dark:border-lime-900 dark:bg-lime-950/40"
+        >
+          <Flex vertical gap={2}>
+            <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">
+              Mừng bạn quay lại!
+            </h2>
+            <p className="text-base text-slate-600 dark:text-slate-300">
+              Không cần học bù. Ôn {SHORT_REVIEW_CARDS} thẻ, khoảng 2 phút, là đủ để nhớ lại.
+            </p>
+          </Flex>
+          <Button
+            type="button"
+            variant="primary"
+            size="lg"
+            className="w-full"
+            onClick={() => navigate(`/review?limit=${SHORT_REVIEW_CARDS}`)}
+          >
+            Ôn {SHORT_REVIEW_CARDS} thẻ
+          </Button>
+        </Flex>
+      )}
+
+      {plan.streak.studiedToday && <PushPrompt />}
+
       {plan.steps.length > 0 ? (
         <Flex vertical gap={8}>
           {plan.steps.map((step, i) => (
@@ -162,7 +200,7 @@ export function TodayPage() {
       {next ? (
         <Button
           type="button"
-          variant="primary"
+          variant={comeback ? 'secondary' : 'primary'}
           size="lg"
           className="w-full"
           onClick={() => navigate(stepPath(next), { state: { from: 'today' } })}

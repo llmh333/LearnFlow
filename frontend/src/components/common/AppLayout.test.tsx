@@ -32,6 +32,7 @@ const TODAY: TodayPlan = {
     },
   ],
   allDone: false,
+  daysAway: 0,
 }
 
 const PROGRESS: LearnerProgress = {

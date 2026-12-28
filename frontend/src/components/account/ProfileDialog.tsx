@@ -2,6 +2,7 @@ import { Alert, Flex, Form, InputNumber, Select, Spin, Switch } from 'antd'
 import { useNavigate } from 'react-router-dom'
 import { ApiError } from '@/api/client'
 import { fieldErrorMessage } from '@/lib/authErrors'
+import { PushReminderToggle } from '@/components/account/PushReminderToggle'
 import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { useProfile, useUpdateProfile } from '@/hooks/useAccount'
@@ -180,24 +181,18 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
         <Switch aria-label="Email nhắc học mỗi ngày" />
       </Form.Item>
 
-      <Form.Item
-        noStyle
-        shouldUpdate={(prev, next) => prev.reminderEnabled !== next.reminderEnabled}
-      >
-        {({ getFieldValue }) =>
-          getFieldValue('reminderEnabled') && (
-            <Form.Item name="reminderHour" label={<span className={labelClass}>Nhắc tôi lúc</span>}>
-              <Select
-                size="large"
-                aria-label="Giờ nhắc"
-                options={Array.from({ length: 24 }, (_, h) => ({
-                  value: h,
-                  label: `${String(h).padStart(2, '0')}:00`,
-                }))}
-              />
-            </Form.Item>
-          )
-        }
+      <PushReminderToggle />
+
+      {/* For both the email and the notifications, so it stays visible with the email off. */}
+      <Form.Item name="reminderHour" label={<span className={labelClass}>Nhắc tôi lúc</span>}>
+        <Select
+          size="large"
+          aria-label="Giờ nhắc"
+          options={Array.from({ length: 24 }, (_, h) => ({
+            value: h,
+            label: `${String(h).padStart(2, '0')}:00`,
+          }))}
+        />
       </Form.Item>
 
       {update.isError && !(update.error instanceof ApiError && update.error.errors) && (
