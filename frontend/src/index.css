@@ -46,12 +46,20 @@
     border-color: #2b3940;
   }
 
+  /* Browser-drawn parts (autofill, scrollbars, pickers) follow the app theme, not the OS theme. */
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
     margin: 0;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color-scheme: light dark;
     background-color: #f7f9fa;
     color: #374151;
   }
@@ -163,13 +171,24 @@
   background: #94a3b8;
 }
 
-@media (prefers-color-scheme: dark) {
-  ::-webkit-scrollbar-thumb {
-    background: #334155;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #475569;
-  }
+.dark ::-webkit-scrollbar-thumb,
+.dark::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+.dark::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/*
+ * Chrome paints autofilled inputs with an !important background that only covers the inner <input>
+ * of an antd field. It cannot be overridden, but a transition can postpone it indefinitely.
+ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  transition: background-color 600000s;
 }
 
 /* Stroke-order diagrams (Review page) */
