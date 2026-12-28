@@ -70,7 +70,7 @@ export function PassageReader({ passage }: { passage: Passage }) {
                   showFurigana={furigana}
                   className="text-lg leading-loose text-slate-800 dark:text-slate-100"
                 />
-                <PronounceButton word={line.sentence.text} languageCode={study.code} size={14} />
+                <PronounceButton word={line.sentence.text} languageCode={study.code} />
               </Flex>
               {translation && (
                 <span lang="vi" className="text-sm text-slate-600 dark:text-slate-300">

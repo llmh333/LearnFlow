@@ -17,7 +17,7 @@ interface PronounceButtonProps {
 export function PronounceButton({
   word,
   languageCode,
-  size = 15,
+  size = 20,
   className,
 }: PronounceButtonProps) {
   const [speaking, setSpeaking] = useState(false)
@@ -28,7 +28,7 @@ export function PronounceButton({
     <Button
       type="button"
       variant="ghost"
-      size="sm"
+      size="icon"
       onClick={(event) => {
         event.stopPropagation()
         speak(word, languageCode, {
@@ -36,7 +36,12 @@ export function PronounceButton({
           onEnd: () => setSpeaking(false),
         })
       }}
-      className={cn('h-8 w-8 !p-0 rounded-full', speaking && 'animate-pulse-subtle', className)}
+      className={cn(
+        // `!`: cn() does not merge classes, so these must win over the ghost variant's colours.
+        'shrink-0 !bg-sky-100 !text-sky-700 hover:!bg-sky-200 dark:!bg-sky-950 dark:!text-sky-300 dark:hover:!bg-sky-900',
+        speaking && 'animate-pulse-subtle',
+        className,
+      )}
       title="Listen"
       aria-label="Listen to pronunciation"
     >
