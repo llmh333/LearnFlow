@@ -111,7 +111,7 @@ Từ `dev`, mỗi branch một PR, merge theo thứ tự:
 
 ### G. Cổng kiểm tra và đóng phase
 - [x] `./mvnw verify` (CI) + `npm run format:check && npm run lint && npm run build && npm run test`
-- [ ] Chạy thật: người mới → onboarding → Today → học → streak 1
+- [x] Chạy thật: người mới → onboarding → Today → học → streak 1 (local 2026-12-28, khoá tiếng Anh A1)
 - [x] Cập nhật decision log nếu D29–D34 đổi trong lúc làm
 
 ## Rủi ro

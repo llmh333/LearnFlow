@@ -106,7 +106,7 @@
 - [x] `WordMatcher` theo từ và dạng từ + unit test (`went` → `go`, `boxes` → `box`, `a` không khớp trong `cat`)
 - [x] `QuestionPicker` theo hồ sơ từ, `MEANING_TO_SPELLING`/`AUDIO_TO_SPELLING` + unit test
 - [x] `GrammarCloze` ranh giới từ + unit test
-- [ ] ArchUnit: không lớp nào ngoài `curriculum.engine` so sánh mã ngôn ngữ dạng chuỗi (`"ja"`, `"en"`) — nếu viết được bằng ArchUnit; không thì grep trong CI
+- [x] (`ArchitectureTest.languageCodesAreNamedOnlyByTheirRules`, quét mã nguồn; chừa `ai` theo D78) ArchUnit: không lớp nào ngoài `curriculum.engine` so sánh mã ngôn ngữ dạng chuỗi (`"ja"`, `"en"`) — nếu viết được bằng ArchUnit; không thì grep trong CI
 
 ### B. Nội dung A1 unit 1–3 — `phase/r8-english/content-u01-03`
 - [x] `scripts/content/en/` (Wiktionary IPA, Tatoeba en–vi) + test script

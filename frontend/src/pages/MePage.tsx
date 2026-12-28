@@ -16,6 +16,7 @@ import { ProfileDialog } from '@/components/account/ProfileDialog'
 import { ConfirmModal } from '@/components/common/ConfirmModal'
 import { ProgressPanel } from '@/components/learning/ProgressPanel'
 import { useAuth } from '@/hooks/useAuth'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { useLearnerProgress } from '@/hooks/useLearning'
 
 const LINKS = [
@@ -32,6 +33,7 @@ const ROW =
 
 /** "Me" (D33): progress, then every other page, profile settings and log-out. */
 export function MePage() {
+  const study = useStudyLanguage()
   const { user, logout } = useAuth()
   const progress = useLearnerProgress()
   const [profileOpen, setProfileOpen] = useState(false)
@@ -66,13 +68,15 @@ export function MePage() {
         aria-label="More"
         className="overflow-hidden rounded-2xl border-2 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
       >
-        {LINKS.map(({ to, label, icon: Icon }) => (
-          <Link key={to} to={to} className={ROW}>
-            <Icon className="text-slate-500" />
-            <span className="flex-1">{label}</span>
-            <RightOutlined className="text-xs text-slate-400" />
-          </Link>
-        ))}
+        {LINKS.filter((l) => l.to !== '/kana' || study.usesKana).map(
+          ({ to, label, icon: Icon }) => (
+            <Link key={to} to={to} className={ROW}>
+              <Icon className="text-slate-500" />
+              <span className="flex-1">{label}</span>
+              <RightOutlined className="text-xs text-slate-400" />
+            </Link>
+          ),
+        )}
         <button type="button" className={ROW} onClick={() => setProfileOpen(true)}>
           <SettingOutlined className="text-slate-500" />
           <span className="flex-1">Learning settings</span>

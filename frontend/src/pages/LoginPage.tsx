@@ -7,7 +7,6 @@ import { ChinaFlagBadge, EnglishFlagBadge, Flowy, JapanFlagBadge } from '@/asset
 import { useAuth } from '@/hooks/useAuth'
 import { MOCK_AUTH_RESPONSE, isMockAvailable, setMockMode } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
-import { useUiStore } from '@/stores/uiStore'
 
 export function LoginPage() {
   const { isAuthenticated, login } = useAuth()
@@ -17,8 +16,7 @@ export function LoginPage() {
   const [password, setPassword] = useState('')
 
   if (isAuthenticated) {
-    const isOnboarded = useUiStore.getState().isOnboarded
-    return <Navigate to={isOnboarded ? '/' : '/onboarding'} replace />
+    return <Navigate to="/" replace />
   }
 
   function handleSubmit() {
@@ -27,8 +25,8 @@ export function LoginPage() {
       { email, password },
       {
         onSuccess: () => {
-          const isOnboarded = useUiStore.getState().isOnboarded
-          navigate(isOnboarded ? '/' : '/onboarding', { replace: true })
+          // AppLayout sends an account that has not onboarded to the wizard.
+          navigate('/', { replace: true })
         },
       },
     )
