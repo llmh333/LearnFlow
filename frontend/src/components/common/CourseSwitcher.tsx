@@ -93,7 +93,9 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
         value={selectedLanguageCode}
         onChange={(event) => {
           const code = event.target.value as string
-          if (code !== selectedLanguageCode) changeLanguage.mutate(code)
+          if (code !== selectedLanguageCode) {
+            changeLanguage.mutate(code, { onSuccess: () => setIsOpen(false) })
+          }
         }}
         disabled={changeLanguage.isPending}
         aria-label="Course"
