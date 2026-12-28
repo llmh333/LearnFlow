@@ -34,8 +34,9 @@ frontend/src/
   Không viết mảng key rời rạc trong component.
 - Server state **chỉ** ở react-query. Zustand chỉ giữ auth token + UI state (ví dụ ngôn ngữ đang chọn).
 - `types/domain.ts` mirror DTO backend bằng tay; đổi DTO backend thì đổi type ở cùng PR.
-- UI copy: **tiếng Anh** (quyết định hiện hành; đang cân nhắc chuyển sang tiếng Việt cho người học Việt Nam —
-  chưa đổi cho tới khi có quyết định trong decision log).
+- UI copy: **tiếng Việt** (D102): câu ngắn, xưng "bạn", nút gọi đúng việc nó làm. Giữ nguyên tên riêng và thuật ngữ
+  người học đã quen (AI Tutor, Kana, Kanji, Pinyin, JLPT, HSK, CEFR). Code, comment, log vẫn là tiếng Anh. Thông báo lỗi
+  của server là tiếng Anh nên không hiện thẳng: đổi theo mã lỗi hoặc tên trường.
 - **Access token chỉ nằm trong bộ nhớ** (`authStore`, không `persist`, không `localStorage`/`sessionStorage`).
   Refresh token là cookie HttpOnly do backend đặt; frontend không đọc được và không cần đọc. Tải lại trang →
   `ProtectedRoute` gọi `refreshSession()` để khôi phục phiên. Gặp 401 → `apiFetch` gọi `refreshSession()`

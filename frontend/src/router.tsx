@@ -14,12 +14,16 @@ import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage'
 import { GrammarPage } from '@/pages/GrammarPage'
 import { GrammarPointPage } from '@/pages/GrammarPointPage'
 import { KanaPage } from '@/pages/KanaPage'
+import { LandingPage } from '@/pages/LandingPage'
 import { LessonPage } from '@/pages/LessonPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { MePage } from '@/pages/MePage'
 import { MistakesPage } from '@/pages/MistakesPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
+import { PrivacyPage } from '@/pages/PrivacyPage'
+import { TermsPage } from '@/pages/TermsPage'
+import { TrialLessonPage } from '@/pages/TrialLessonPage'
 import { PlacementTestPage } from '@/pages/PlacementTestPage'
 import { RegisterPage } from '@/pages/RegisterPage'
 import { PracticeHubPage } from '@/pages/PracticeHubPage'
@@ -32,6 +36,11 @@ import { UnitTestPage } from '@/pages/UnitTestPage'
 import { VocabularyPage } from '@/pages/VocabularyPage'
 
 export const routes: RouteObject[] = [
+  // Open to everyone: signed-in learners are sent from the front page to Today.
+  { path: '/', element: <LandingPage />, errorElement: <RouteErrorPage /> },
+  { path: '/try', element: <TrialLessonPage />, errorElement: <RouteErrorPage /> },
+  { path: '/privacy', element: <PrivacyPage />, errorElement: <RouteErrorPage /> },
+  { path: '/terms', element: <TermsPage />, errorElement: <RouteErrorPage /> },
   { path: '/login', element: <LoginPage />, errorElement: <RouteErrorPage /> },
   { path: '/register', element: <RegisterPage />, errorElement: <RouteErrorPage /> },
   { path: '/forgot-password', element: <ForgotPasswordPage />, errorElement: <RouteErrorPage /> },
@@ -45,7 +54,6 @@ export const routes: RouteObject[] = [
     ),
   },
   {
-    path: '/',
     errorElement: <RouteErrorPage />,
     element: (
       <ProtectedRoute>
@@ -55,7 +63,6 @@ export const routes: RouteObject[] = [
       </ProtectedRoute>
     ),
     children: [
-      { index: true, element: <Navigate to="/today" replace /> },
       { path: 'today', element: <TodayPage /> },
       { path: 'me', element: <MePage /> },
       { path: 'placement', element: <PlacementTestPage /> },
