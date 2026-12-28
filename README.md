@@ -328,7 +328,9 @@ flowchart LR
   deploys over SSH. It needs the repository secrets `VPS_HOST`, `VPS_USER` and `VPS_SSH_KEY`
   (a dedicated deploy key).
 - `scripts/backup.sh` runs from cron on the server: a gzipped `pg_dump`, kept for
-  `RETENTION_DAYS` days and optionally copied off-site with rclone.
+  `RETENTION_DAYS` days and optionally copied off-site with rclone. `scripts/restore-check.sh`
+  proves the newest one restores.
+- `scripts/metrics.sql` prints sign-ups, retention, AI cost and feedback; how to run it is in the file.
 
 The full low-cost deployment guide (Cloudflare origin certificates, server sizing, backups) is in
 [`plan/2026-12-05-deploy-low-cost.md`](./plan/2026-12-05-deploy-low-cost.md).
@@ -432,7 +434,9 @@ LearnFlow/
 │   └── Dockerfile
 ├── scripts/
 │   ├── content/                     # content pipeline: import and AI enrichment scripts
-│   └── backup.sh                    # PostgreSQL backup for cron
+│   ├── backup.sh                    # PostgreSQL backup for cron
+│   ├── restore-check.sh             # Restores the newest backup into a throwaway container
+│   └── metrics.sql                  # Sign-ups, retention, AI cost, feedback (read-only)
 ├── plan/                            # product plan, decision log, per-phase checklists
 ├── .github/workflows/               # ci.yml, deploy.yml
 ├── docker-compose.yml               # dev (postgres) and prod (all services) profiles
