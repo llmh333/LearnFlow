@@ -468,7 +468,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:shirt"
     written: "shirt"
-    reading: "ʃɜɹt"
+    reading: "ʃɝt"
     meaningsVi: ["áo sơ mi"]
     meaningsEn: ["shirt"]
     partOfSpeech: ["noun"]
@@ -777,7 +777,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:turn"
     written: "turn"
-    reading: "tɜɹn"
+    reading: "tɝn"
     meaningsVi: ["rẽ", "quay"]
     meaningsEn: ["turn"]
     partOfSpeech: ["verb"]

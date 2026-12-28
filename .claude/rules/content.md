@@ -121,7 +121,7 @@ chữ/âm đã dạy tới unit đó (không vượt nội dung unit dạy).
   `-n`/`-v`/`-adj` (`en.word.book-n`, `en.word.book-v`). Câu tự viết `en.sentence.<slug câu>`, câu Tatoeba
   `en.sentence.tatoeba-<id>`.
 - `written` bắt buộc (từ đúng chính tả Mỹ); `reading` là **IPA giọng Mỹ, dạng mạnh**, không có `/`, không dấu chấm
-  âm tiết, không dấu dài `ː`, không dấu nối `͡` (`ˈwɔtɚ`, `ðæt`), âm "or" ghi `ɔɹ`; `partOfSpeech` bắt buộc; `forms` chỉ ghi dạng bất
+  âm tiết, không dấu dài `ː`, không dấu nối `͡` (`ˈwɔtɚ`, `ðæt`), âm "or" ghi `ɔɹ`, âm "er" có trọng âm ghi `ɝ`; `partOfSpeech` bắt buộc; `forms` chỉ ghi dạng bất
   quy tắc và biến thể Anh–Anh (`[went, gone]`, `[children]`, `[colour]`) — dạng có quy tắc do `EnglishRules` tính.
 - Không có `furigana`, `kana`, `characters`; câu không cần `reading`.
 - Mẫu ngữ pháp viết theo ký hiệu D75: chỗ trống viết hoa (`S`, `N`, `Adj`, `V-ing`), phần cố định viết thường

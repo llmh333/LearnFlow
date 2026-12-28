@@ -50,4 +50,4 @@ nội dung đã được người bản ngữ/giáo viên duyệt** và **AI đ�
 - [ ] Người bản ngữ/giáo viên tiếng Anh duyệt A1 + A2 trước khi bán gói Pro (D93) — cần chủ sản phẩm.
 - [x] Đối chiếu mức CEFR-J với bản 1.5 gốc (2026-12-28): 495/506 từ có trong danh sách, 479 từ khớp cấp. 14 từ A1
   (`salt`, `cheap`, `sometimes`…) được khoá xếp sớm hơn có chủ ý (`data/*.fixes.tsv`); `exercise` và `little` lệch do từ loại.
-  Từ gán `a1` trong khoá A2 là đúng theo CEFR-J. Ký âm thống nhất `ɔɹ`.
+  Từ gán `a1` trong khoá A2 là đúng theo CEFR-J. Ký âm thống nhất `ɔɹ` và `ɝ`.

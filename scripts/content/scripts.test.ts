@@ -99,6 +99,7 @@ test('usIpa prefers General American, drops slashes and optional sounds, one bro
   assert.equal(usIpa([{ ipa: '/ˈstjuː.dn̩t/' }]), 'ˈstjudn̩t')
   assert.equal(usIpa([{ ipa: '/ˈhæp(ə)n/' }]), 'ˈhæpn')
   assert.equal(usIpa([{ ipa: '/ˈmoɹnɪŋ/' }]), 'ˈmɔɹnɪŋ')
+  assert.equal(usIpa([{ ipa: '/tɜɹn/' }]), 'tɝn')
   assert.equal(usIpa([{ ipa: '[x]' }]), null)
   assert.ok(IPA.test('ˈθæŋk ju'))
   assert.ok(!IPA.test('/ˈsɪti/'))
