@@ -1,6 +1,6 @@
 # N5 Unit 0: sounds the kana course does not cover (D23): small っ/ッ, long vowels and extended
-# katakana, taught through real N5 words. Words come from the Waller N5 list (migration V22, same keys,
-# so this file overrides those rows); notes are AI-drafted. A person must review before "reviewed".
+# katakana, taught through real N5 words. Words: JMdict (same keys as migration V22,
+# so this file overrides those rows); notes are AI-drafted, reviewed by AI only (D94).
 units:
   - key: ja.n5.u00
     course: ja.course.n5
@@ -55,209 +55,231 @@ units:
 words:
   - key: ja.word.kitte
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1385070"
     written: 切手
     reading: きって
     meaningsVi: ['tem (thư)']
-    meaningsEn: ['postal (postage) stamps']
+    meaningsEn: ["postage stamp"]
     partOfSpeech: [noun]
     level: n5
     note: 'っ không có âm riêng nhưng vẫn chiếm một nhịp: きって có 3 nhịp ki-(t)-te, khác きて (đến). Romaji viết đôi phụ âm: kitte.'
   - key: ja.word.kippu
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1385170"
     written: 切符
     reading: きっぷ
     meaningsVi: ['vé']
-    meaningsEn: ['a ticket']
+    meaningsEn: ["ticket (for travel, admission, etc.)"]
     partOfSpeech: [noun]
     level: n5
     note: 'Giữ một nhịp im trước ぷ: ki-(p)-pu.'
   - key: ja.word.gakkou
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1206730"
     written: 学校
     reading: がっこう
     meaningsVi: ['trường học']
-    meaningsEn: ['a school']
+    meaningsEn: ["school"]
     partOfSpeech: [noun]
     level: n5
     note: 'Có cả âm ngắt (っ) và trường âm: こう đọc kéo dài thành "kō".'
   - key: ja.word.issho
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1163400"
     written: 一緒
     reading: いっしょ
     meaningsVi: ['cùng nhau']
-    meaningsEn: ['together']
+    meaningsEn: ["(doing) together"]
     partOfSpeech: [noun]
     level: n5
     note: 'Thường gặp trong 一緒に (cùng với). っ đứng trước しょ, romaji là "issho".'
   - key: ja.word.chotto
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1163940"
     reading: ちょっと
     meaningsVi: ['một chút', 'một lát', 'hơi']
-    meaningsEn: ['a little, somewhat']
+    meaningsEn: ["a little, a bit, slightly", "just a minute, for a moment, briefly"]
     partOfSpeech: [adverb]
     level: n5
     note: 'Âm ghép ちょ rồi một nhịp ngắt trước と. Cũng dùng để từ chối khéo: ちょっと…; ちょっと高い là "hơi đắt".'
   - key: ja.word.motto
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1012620"
     reading: もっと
     meaningsVi: ['hơn nữa', 'thêm']
-    meaningsEn: ['more']
+    meaningsEn: ["(some) more, even more, longer, further"]
     partOfSpeech: [adverb]
     level: n5
   - key: ja.word.koppu
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1050390"
     reading: コップ
     meaningsVi: ['cái cốc', 'cái ly']
-    meaningsEn: ['a tumbler', 'a glass']
+    meaningsEn: ["glass (drinking vessel), tumbler"]
     partOfSpeech: [noun]
     level: n5
     note: 'Katakana dùng ッ nhỏ giống っ: ko-(p)-pu.'
   - key: ja.word.poketto
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1124970"
     reading: ポケット
     meaningsVi: ['túi (quần, áo)']
-    meaningsEn: ['pocket']
+    meaningsEn: ["pocket"]
     partOfSpeech: [noun]
     level: n5
     note: 'ケッ ngắt một nhịp trước ト: po-ke-(t)-to.'
   - key: ja.word.okaasan
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1002650"
     written: お母さん
     reading: おかあさん
     meaningsVi: ['mẹ (cách gọi lịch sự)']
-    meaningsEn: ['mother (formal)']
+    meaningsEn: ["mother, mom, mum, ma"]
     partOfSpeech: [noun]
     level: n5
     note: 'かあ kéo dài âm "a" thành hai nhịp; đọc ngắn thành おかさん là sai. So sánh おばあさん (bà) với おばさん (cô, dì).'
   - key: ja.word.otousan
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1002590"
     written: お父さん
     reading: おとうさん
     meaningsVi: ['bố (cách gọi lịch sự)']
-    meaningsEn: ['father (formal)']
+    meaningsEn: ["father, dad, papa, pa, pop, daddy, dada"]
     partOfSpeech: [noun]
     level: n5
     note: 'Sau âm có nguyên âm o (こ, と, よ…), chữ う không đọc là "u" mà kéo dài o: とう = "tō".'
   - key: ja.word.oniisan
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1001830"
     written: お兄さん
     reading: おにいさん
     meaningsVi: ['anh trai (người khác, cách gọi lịch sự)']
-    meaningsEn: ['(someone else''s) older brother (formal)']
+    meaningsEn: ["older brother, elder brother"]
     partOfSpeech: [noun]
     level: n5
     note: 'にい kéo dài âm "i".'
   - key: ja.word.oneesan
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1001990"
     written: お姉さん
     reading: おねえさん
     meaningsVi: ['chị gái (cách gọi lịch sự)']
-    meaningsEn: ['older sister (formal)']
+    meaningsEn: ["older sister, elder sister"]
     partOfSpeech: [noun]
     level: n5
     note: 'Trường âm e viết bằng え chỉ gặp ở vài từ (ねえさん, ええ); đa số viết bằng い và đọc kéo dài e: とけい ≈ "tokē", せんせい ≈ "sensē".'
   - key: ja.word.obaasan
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1002330"
     reading: おばあさん
     meaningsVi: ['bà', 'bà cụ']
-    meaningsEn: ['grandmother, female senior-citizen']
+    meaningsEn: ["grandmother", "old woman, female senior citizen"]
     partOfSpeech: [noun]
     level: n5
     note: 'ばあ kéo dài: o-ba-a-san. Đọc ngắn thành おばさん là một từ khác (cô, dì).'
   - key: ja.word.obasan
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "2261500"
     written: 伯母さん
     reading: おばさん
     meaningsVi: ['cô, dì, bác (gái)', 'bà cô (người phụ nữ trung niên)']
-    meaningsEn: ['aunt']
+    meaningsEn: ["aunt"]
     partOfSpeech: [noun]
     level: n5
     note: 'Không có trường âm: o-ba-san. Cách viết khác: 叔母さん.'
   - key: ja.word.ookii
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1588880"
     written: 大きい
     reading: おおきい
     meaningsVi: ['to', 'lớn']
-    meaningsEn: ['big, large']
+    meaningsEn: ["big, large, great"]
     partOfSpeech: [i-adjective]
     level: n5
     note: 'おお là trường âm o viết bằng お (ít gặp hơn おう; giống おおい, とおい). Cuối từ, きい cũng kéo dài âm "i".'
   - key: ja.word.hikouki
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1485470"
     written: 飛行機
     reading: ひこうき
     meaningsVi: ['máy bay']
-    meaningsEn: ['airplane']
+    meaningsEn: ["airplane, aeroplane, plane, aircraft"]
     partOfSpeech: [noun]
     level: n5
     note: 'こう đọc kéo dài "kō".'
   - key: ja.word.yuugata
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1542790"
     written: 夕方
     reading: ゆうがた
     meaningsVi: ['chiều tối']
-    meaningsEn: ['late afternoon (typically just before dinner time), evening']
+    meaningsEn: ["early evening (usu. from 3pm to 6pm), dusk"]
     partOfSpeech: [noun]
     level: n5
     note: 'ゆう kéo dài âm "u": yū-ga-ta.'
   - key: ja.word.koohii
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1049180"
     reading: コーヒー
     meaningsVi: ['cà phê']
-    meaningsEn: ['coffee']
+    meaningsEn: ["coffee"]
     partOfSpeech: [noun]
     level: n5
     note: 'Trong Katakana, dấu ー kéo dài nguyên âm đứng trước: コー là "kō", ヒー là "hī".'
   - key: ja.word.teeburu
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1078630"
     reading: テーブル
     meaningsVi: ['cái bàn']
-    meaningsEn: ['table']
+    meaningsEn: ["table, stand"]
     partOfSpeech: [noun]
     level: n5
   - key: ja.word.supuun
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1072590"
     reading: スプーン
     meaningsVi: ['cái thìa']
-    meaningsEn: ['spoon']
+    meaningsEn: ["spoon"]
     partOfSpeech: [noun]
     level: n5
     note: 'u trong ス gần như không đọc vì đứng trước phụ âm vô thanh p, nghe như "spūn"; プー kéo dài.'
   - key: ja.word.paatii
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1100760"
     reading: パーティー
     meaningsVi: ['bữa tiệc']
-    meaningsEn: ['a party']
+    meaningsEn: ["party (social gathering)"]
     partOfSpeech: [noun]
     level: n5
     note: 'ティ (テ + ィ nhỏ) đọc là "ti", khác チ (chi); パー và ティー đều kéo dài.'
   - key: ja.word.fooku
     status: reviewed
-    source: jlpt-waller
+    source: jmdict
+    sourceRef: "1110110"
     reading: フォーク
     meaningsVi: ['cái nĩa']
-    meaningsEn: ['fork']
+    meaningsEn: ["fork"]
     partOfSpeech: [noun]
     level: n5
     note: 'フォ (フ + ォ nhỏ) đọc là "fo"; フォー kéo dài.'

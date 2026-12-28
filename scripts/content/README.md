@@ -50,6 +50,8 @@ Mặc định model `claude-opus-5-5`. Header của YAML ghi model và prompt đ
 
 - `ja/kanji/n5.yaml`: 103 kanji N5 (section `characters`, KANJIDIC2 3.6.2+20261116), nghĩa Việt `data/kanji-n5.vi.tsv`.
 - `ja/n5/unit-02-03.words.yaml`: 38 từ (JMdict), nghĩa Việt giống migration V22.
+- 2026-12-28: `data/n5-n4-remaining.words.tsv`, 148 từ của N5 unit 0, 4–10 và N4 unit 1 (JMdict 3.6.2+20261221203755): id và nghĩa
+  tiếng Anh ghi thẳng vào YAML, 18 từ thêm nghĩa thứ hai của cùng mục JMdict bằng tay; nghĩa Việt và ghi chú của LearnFlow giữ nguyên.
 - `ja/n5/unit-02-03.sentences.yaml`: 9 câu Tatoeba chọn tay (đúng cấp N5, qua content-reviewer) từ 151 ứng viên;
   id các câu giữ lại nằm trong `data/n5-units-02-03.sentences.vi.tsv`.
 
