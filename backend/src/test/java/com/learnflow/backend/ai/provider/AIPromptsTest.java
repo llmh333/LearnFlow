@@ -25,6 +25,7 @@ class AIPromptsTest {
                 .contains("First react to what the learner just said")
                 .contains("repeat a sentence you already said")
                 .contains("They are not a script")
+                .contains("Keep the same name")
                 .contains("at most one word per reply");
     }
 
