@@ -71,6 +71,52 @@ function getPosLabel(pos: string): string {
   return PART_OF_SPEECH_LABELS[pos.toLowerCase()] || pos
 }
 
+interface LevelOptionProps {
+  value: string
+  label: string
+  count: number
+  selected: boolean
+}
+
+/** One level of the filter with its number of words; a level without words yet is dimmed. */
+function LevelOption({ value, label, count, selected }: LevelOptionProps) {
+  const isEmpty = count === 0
+  return (
+    <Radio.Button
+      value={value}
+      className={cn(
+        '!flex !h-11 items-center !rounded-2xl !border-2 !border-b-4 !pl-4 !pr-2.5 transition-colors before:!hidden cursor-pointer select-none',
+        selected
+          ? '!bg-[#58cc02] !border-[#46a302] !text-white shadow-xs'
+          : '!border-slate-200 !bg-white hover:!bg-slate-50 dark:!border-[#2B3940] dark:!bg-[#131F24] dark:hover:!bg-[#202F36]',
+        !selected &&
+          (isEmpty
+            ? '!text-slate-500 dark:!text-slate-400'
+            : '!text-slate-800 dark:!text-slate-100'),
+      )}
+    >
+      {/* antd puts children in its own inline span, so the row layout has to live in here. */}
+      <span className="flex items-center gap-2.5 whitespace-nowrap leading-none">
+        <span className="text-sm font-extrabold">{label}</span>
+        <span
+          className={cn(
+            'inline-flex h-6 min-w-7 items-center justify-center rounded-lg px-2 text-xs font-extrabold tabular-nums',
+            selected
+              ? 'bg-white text-[#2f6b02]'
+              : isEmpty
+                ? 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+          )}
+        >
+          <span className="sr-only">, </span>
+          {count.toLocaleString()}
+          <span className="sr-only"> từ</span>
+        </span>
+      </span>
+    </Radio.Button>
+  )
+}
+
 export function VocabularyPage() {
   const navigate = useNavigate()
   // The dictionary of the language the learner studies (D70); changed in the course switcher.
@@ -378,61 +424,25 @@ export function VocabularyPage() {
                     buttonStyle="solid"
                     className="flex flex-wrap gap-2 items-center"
                   >
-                    {/* Tất cả */}
-                    <Radio.Button
+                    <LevelOption
                       value="ALL"
-                      className={cn(
-                        '!rounded-2xl !h-10 !px-4 !border-2 !border-b-4 font-black text-xs transition-all flex items-center gap-2 before:!hidden cursor-pointer select-none',
-                        selectedLevel === 'ALL'
-                          ? '!bg-[#58cc02] !border-[#46a302] !text-white shadow-xs'
-                          : '!border-slate-200 !bg-slate-50 hover:!bg-slate-100 !text-slate-700 dark:!border-[#2B3940] dark:!bg-[#131F24] dark:!text-slate-300',
-                      )}
-                    >
-                      <span>Tất cả</span>
-                      <span
-                        className={cn(
-                          'text-[10px] px-2 py-0.5 rounded-full font-black tracking-wide',
-                          selectedLevel === 'ALL'
-                            ? 'bg-white/25 text-white'
-                            : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400',
-                        )}
-                      >
-                        {totalWordsCount > 0 ? totalWordsCount.toLocaleString() : '0'}
-                      </span>
-                    </Radio.Button>
+                      label="Tất cả"
+                      count={totalWordsCount}
+                      selected={selectedLevel === 'ALL'}
+                    />
 
                     {/* Levels from API in order (excluding null) */}
                     {(levelCounts ?? [])
                       .filter((l): l is LevelCount & { level: string } => Boolean(l.level))
-                      .map((item) => {
-                        const isSelected = selectedLevel === item.level
-                        return (
-                          <Radio.Button
-                            key={item.level}
-                            value={item.level}
-                            className={cn(
-                              '!rounded-2xl !h-10 !px-4 !border-2 !border-b-4 font-black text-xs transition-all flex items-center gap-2 before:!hidden cursor-pointer select-none',
-                              isSelected
-                                ? '!bg-[#58cc02] !border-[#46a302] !text-white shadow-xs'
-                                : '!border-slate-200 !bg-slate-50 hover:!bg-slate-100 !text-slate-700 dark:!border-[#2B3940] dark:!bg-[#131F24] dark:!text-slate-300',
-                            )}
-                          >
-                            <span className="tracking-wide">{item.name || item.level}</span>
-                            <span
-                              className={cn(
-                                'text-[10px] min-w-[20px] text-center px-1.5 py-0.5 rounded-full font-black',
-                                isSelected
-                                  ? 'bg-white/25 text-white'
-                                  : item.wordCount > 0
-                                    ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
-                                    : 'bg-slate-200/60 dark:bg-slate-800 text-slate-400 dark:text-slate-500',
-                              )}
-                            >
-                              {item.wordCount.toLocaleString()}
-                            </span>
-                          </Radio.Button>
-                        )
-                      })}
+                      .map((item) => (
+                        <LevelOption
+                          key={item.level}
+                          value={item.level}
+                          label={item.name || item.level}
+                          count={item.wordCount}
+                          selected={selectedLevel === item.level}
+                        />
+                      ))}
                   </Radio.Group>
                 </div>
 

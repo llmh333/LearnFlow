@@ -109,6 +109,7 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D97 | Khi nào trừ lượt AI (2026-12-28) | Chỉ trừ khi AI trả lời thành công và hợp lệ. Lượt đang chạy được giữ chỗ trong bộ nhớ để không gọi song song vượt quota; lỗi nhà cung cấp, câu trả lời rỗng/thiếu, máy chủ khởi động lại đều không trừ | Lỗi phía hệ thống không được tính cho người dùng. Giữ chỗ trong bộ nhớ chỉ đúng khi chạy một instance backend |
 | D98–D99 | Gói Pro (2026-12-28, chưa triển khai) | Pro 59.000đ/tháng; hạn mức AI theo tuần: miễn phí 30, Pro 200 lượt: `plan/product-english-paid.md` | Reset theo ngày quá lỏng để có lý do mua; 59.000đ đủ bù chi phí AI tối đa |
 | D100 | Bổ sung từ vựng A2 (2026-12-28) | Thêm 188 từ thành 20 bài mới, 2 bài cuối mỗi unit A2, không thêm ngữ pháp. A2 có 329 từ, 53 bài. Bài đã học giữ nguyên trạng thái xong; người đang học A2 được đưa về bài mới đầu tiên chưa học | A2 chỉ có 141 từ, quá ít để bán gói Pro (D98). Đặt vào từng unit để từ mới dùng lại đúng ngữ pháp của unit |
+| D101 | Bỏ nhãn "Beta" (2026-12-28) | Bộ chọn khoá không còn hiện nhãn "Beta" cho tiếng Anh và tiếng Trung. **Thay** điều kiện "người bản ngữ duyệt rồi mới bỏ nhãn" ở D89 và D94; điều kiện bán gói Pro ở D93 giữ nguyên | Chủ dự án quyết định. Nội dung vẫn chưa có người bản ngữ hay giáo viên duyệt |
 
 ## 3. Nguồn nội dung tiếng Nhật
 
