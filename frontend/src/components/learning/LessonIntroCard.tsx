@@ -22,7 +22,7 @@ function Sentence({ sentence }: { sentence: SentenceItem }) {
         >
           {sentence.text}
         </span>
-        <PronounceButton word={sentence.text} languageCode={study.code} size={14} />
+        <PronounceButton word={sentence.text} languageCode={study.code} />
       </Flex>
       {sentence.reading && (
         <span lang={study.code || undefined} className="text-xs text-slate-500 dark:text-slate-400">
@@ -50,7 +50,7 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
               <span className="text-3xl font-extrabold text-slate-600 dark:text-slate-300">
                 {k.romaji}
               </span>
-              <PronounceButton word={k.character} languageCode="ja" size={20} />
+              <PronounceButton word={k.character} languageCode="ja" />
             </Flex>
           </Flex>
           <WordStrokeOrder word={k.character} languageCode="ja" />
@@ -82,7 +82,6 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
             <PronounceButton
               word={study.usesKana ? w.reading : (w.written ?? w.reading)}
               languageCode={study.code}
-              size={20}
             />
           </Flex>
           <p className="text-center text-xl font-bold text-slate-700 dark:text-slate-200">

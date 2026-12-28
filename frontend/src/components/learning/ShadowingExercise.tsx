@@ -137,7 +137,7 @@ export function ShadowingExercise({
               furigana={sentence.furigana}
               className="text-2xl font-bold leading-loose text-slate-800 dark:text-slate-100"
             />
-            <PronounceButton word={sentence.text} languageCode={study.code} size={18} />
+            <PronounceButton word={sentence.text} languageCode={study.code} />
           </Flex>
         )}
         <span

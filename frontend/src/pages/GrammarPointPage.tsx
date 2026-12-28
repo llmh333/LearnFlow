@@ -83,7 +83,7 @@ export function GrammarPointPage() {
                 showFurigana
                 className="text-lg leading-loose text-slate-800 dark:text-slate-100"
               />
-              <PronounceButton word={s.text} languageCode={language} size={14} />
+              <PronounceButton word={s.text} languageCode={language} />
             </Flex>
             <span lang="vi" className="text-sm text-slate-600 dark:text-slate-300">
               {s.translationVi}
