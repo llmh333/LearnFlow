@@ -15,7 +15,7 @@ export function AiUsageMeter() {
       <Flex align="center" justify="space-between" gap={8} className="text-xs font-bold">
         <span className="text-slate-600 dark:text-slate-300">
           <ThunderboltFilled className="mr-1 text-amber-500" />
-          AI requests today
+          Lượt AI hôm nay
         </span>
         <span className="text-sm font-black text-slate-900 dark:text-white">
           {data ? `${data.used} / ${data.limit}` : '–'}
@@ -25,10 +25,14 @@ export function AiUsageMeter() {
         percent={data ? Math.min(100, (data.used / data.limit) * 100) : 0}
         showInfo={false}
         strokeColor={left === 0 ? '#ff4b4b' : low ? '#ffc800' : '#58cc02'}
-        aria-label={data ? `${data.used} of ${data.limit} AI requests used today` : 'Loading'}
+        aria-label={data ? `Đã dùng ${data.used} trên ${data.limit} lượt AI hôm nay` : 'Đang tải'}
       />
       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-        {left === null ? 'Loading…' : left === 0 ? 'None left. Resets at midnight' : `${left} left`}
+        {left === null
+          ? 'Đang tải…'
+          : left === 0
+            ? 'Hết lượt. Có lại lúc 0 giờ'
+            : `Còn ${left} lượt`}
       </span>
     </Flex>
   )

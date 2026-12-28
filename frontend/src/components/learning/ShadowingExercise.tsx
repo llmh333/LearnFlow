@@ -20,22 +20,22 @@ import { RubyText } from './RubyText'
 import type { SentenceItem } from '@/types/domain'
 
 const BAND_TEXT: Record<ScoreBand, string> = {
-  good: 'Great!',
-  close: 'Almost there',
-  retry: 'Try again',
+  good: 'Rất tốt!',
+  close: 'Gần đúng rồi',
+  retry: 'Thử lại nhé',
 }
 
 const FAILURE_TEXT: Record<RecognitionFailure, string> = {
-  'no-speech': 'Nothing was heard. Tap the mic and say the sentence.',
-  'not-allowed': 'The microphone is blocked. Allow it in the browser, or rate yourself below.',
-  error: 'Speech recognition failed. Try again, or rate yourself below.',
+  'no-speech': 'Chưa nghe thấy gì. Bấm micro rồi nói lại câu này.',
+  'not-allowed': 'Micro đang bị chặn. Hãy cho phép trong trình duyệt, hoặc tự chấm ở dưới.',
+  error: 'Chưa nhận được giọng nói. Thử lại, hoặc tự chấm ở dưới.',
 }
 
 /** How a learner rates themself where recognition is missing (D50). */
 const SELF_RATINGS = [
-  { label: 'I said it well', score: 100 },
-  { label: 'Almost', score: 65 },
-  { label: 'Not yet', score: 30 },
+  { label: 'Tôi nói tốt', score: 100 },
+  { label: 'Gần được', score: 65 },
+  { label: 'Chưa được', score: 30 },
 ] as const
 
 /** D51: what happens to the learner's voice, shown before the mic is first used. */
@@ -49,18 +49,18 @@ export function MicNotice({
   onClose: () => void
 }) {
   return (
-    <Dialog open={open} onClose={onClose} title="Before you use the microphone">
+    <Dialog open={open} onClose={onClose} title="Trước khi dùng micro">
       <Flex vertical gap={16}>
         <p className="text-sm text-slate-700 dark:text-slate-200">
-          Your browser turns your voice into text to score your pronunciation. In Chrome this sends
-          the audio to Google for recognition. LearnFlow does not record or store your voice.
+          Trình duyệt đổi giọng nói của bạn thành chữ để chấm phát âm. Với Chrome, âm thanh được gửi
+          tới Google để nhận dạng. LearnFlow không ghi âm và không lưu giọng nói của bạn.
         </p>
         <Flex gap={8} justify="end">
           <Button type="button" variant="ghost" onClick={onClose}>
-            Not now
+            Để sau
           </Button>
           <Button type="button" variant="primary" onClick={onAccept}>
-            I understand
+            Tôi hiểu
           </Button>
         </Flex>
       </Flex>
@@ -76,7 +76,7 @@ export function ShadowingExercise({
   sentence,
   onDone,
   challenge = false,
-  instruction = 'Listen, then say it aloud',
+  instruction = 'Nghe rồi nói lại thành tiếng',
 }: {
   sentence: SentenceItem
   onDone: (score: number) => void
@@ -152,7 +152,7 @@ export function ShadowingExercise({
         </span>
         {!showText && (
           <Button type="button" variant="ghost" size="sm" onClick={() => setHint(true)}>
-            Show the sentence
+            Hiện câu
           </Button>
         )}
       </Flex>
@@ -162,14 +162,14 @@ export function ShadowingExercise({
           type="button"
           variant={listening ? 'coral' : 'sky'}
           className="h-16 w-16 rounded-full p-0 text-2xl"
-          aria-label={listening ? 'Listening' : 'Speak'}
+          aria-label={listening ? 'Đang nghe' : 'Nói'}
           disabled={listening}
           onClick={listen}
         >
           <AudioOutlined className={cn(listening && 'animate-pulse')} />
         </Button>
       )}
-      {listening && <p className="text-sm text-slate-500">Listening…</p>}
+      {listening && <p className="text-sm text-slate-500">Đang nghe…</p>}
       {failure && (
         <p role="alert" className="max-w-md text-center text-sm text-red-600">
           {FAILURE_TEXT[failure]}
@@ -182,14 +182,14 @@ export function ShadowingExercise({
             {BAND_TEXT[scoreBand(heard.score)]} · {heard.score}%
           </span>
           <span className="text-sm text-slate-500">
-            Heard: <span lang={study.code || undefined}>{heard.text}</span>
+            Nghe được: <span lang={study.code || undefined}>{heard.text}</span>
           </span>
         </Flex>
       )}
 
       {selfRate ? (
         <Flex vertical gap={8} className="w-full max-w-md">
-          <p className="text-center text-sm text-slate-500">Say it aloud, then rate yourself.</p>
+          <p className="text-center text-sm text-slate-500">Nói thành tiếng rồi tự chấm.</p>
           {SELF_RATINGS.map((r) => (
             <Button key={r.label} type="button" variant="outline" onClick={() => onDone(r.score)}>
               {r.label}
@@ -204,7 +204,7 @@ export function ShadowingExercise({
             className="w-full max-w-md"
             onClick={() => onDone(best)}
           >
-            Continue
+            Tiếp tục
           </Button>
         )
       )}

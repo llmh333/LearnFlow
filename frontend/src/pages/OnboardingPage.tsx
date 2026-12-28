@@ -1,9 +1,8 @@
-import { Alert, Card, Flex } from 'antd'
+import { Alert, Flex } from 'antd'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Flowy,
-  FlowyHappy,
   IconArrowLeft,
   IconArrowRight,
   IconCheck,
@@ -11,21 +10,20 @@ import {
   IconFlame,
   IconGraduationCap,
   IconSparkles,
-  IconTrophy,
-  IconZap,
   LanguageFlagBadge,
 } from '@/assets'
 import { Button } from '@/components/ui/Button'
 import { useProfile, useUpdateProfile } from '@/hooks/useAccount'
 import { useLanguages } from '@/hooks/useLanguages'
 import { useCourseProgress } from '@/hooks/useLearning'
-import { COURSES, COURSES_BY_CODE, DAILY_TARGET_OPTIONS, GOAL_OPTIONS } from '@/lib/courses'
+import { COURSES, COURSES_BY_CODE, DAILY_TARGET_OPTIONS } from '@/lib/courses'
 import { cn } from '@/lib/cn'
 import { languageTraits } from '@/lib/languages'
 import { useUiStore } from '@/stores/uiStore'
-import type { LearningGoal } from '@/types/domain'
 
-type OnboardingStep = 1 | 2 | 3 | 4 | 5
+type OnboardingStep = 1 | 2 | 3
+
+const LAST_STEP = 3
 
 type Start = 'NEW' | 'KNOWS_KANA' | 'KNOWS_N5'
 
@@ -112,9 +110,6 @@ export function OnboardingPage() {
   // The profile may load after the first render; default to its language once it has.
   const language = selectedLanguage || profile?.studyLanguage || languages.data?.[0]?.code || ''
   const [start, setStart] = useState<Start>('NEW')
-  const [selectedGoal, setSelectedGoal] = useState<LearningGoal>(
-    () => profile?.goal || 'CONVERSATION',
-  )
   const [selectedDailyMinutes, setSelectedDailyMinutes] = useState<number>(
     () => profile?.dailyMinutes || 10,
   )
@@ -138,7 +133,7 @@ export function OnboardingPage() {
   }
 
   function handleNextStep() {
-    if (step < 5) {
+    if (step < LAST_STEP) {
       setStep((prev) => (prev + 1) as OnboardingStep)
     }
   }
@@ -152,7 +147,7 @@ export function OnboardingPage() {
   function handleFinish() {
     // The study language is saved on the server with the rest (D70, D77).
     updateProfileMutation.mutate(
-      { goal: selectedGoal, dailyMinutes: selectedDailyMinutes, studyLanguage: language },
+      { dailyMinutes: selectedDailyMinutes, studyLanguage: language },
       {
         onSuccess: () => {
           setOnboarded(true)
@@ -169,7 +164,7 @@ export function OnboardingPage() {
     )
   }
 
-  const stepProgress = (step / 5) * 100
+  const stepProgress = (step / LAST_STEP) * 100
 
   return (
     <Flex
@@ -185,7 +180,7 @@ export function OnboardingPage() {
               <button
                 type="button"
                 onClick={handlePrevStep}
-                aria-label="Previous step"
+                aria-label="Bước trước"
                 className="flex h-9 w-9 items-center justify-center rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer transition-all"
               >
                 <IconArrowLeft size={18} />
@@ -193,9 +188,7 @@ export function OnboardingPage() {
             )}
             <Flex align="center" gap={8} className="font-black text-slate-800 dark:text-white">
               <Flowy size={26} />
-              <span className="hidden text-base tracking-tight sm:inline">
-                LearnFlow Onboarding
-              </span>
+              <span className="hidden text-base tracking-tight sm:inline">LearnFlow</span>
             </Flex>
           </Flex>
 
@@ -207,13 +200,9 @@ export function OnboardingPage() {
                 style={{ width: `${stepProgress}%` }}
               />
             </div>
-            <Flex
-              justify="space-between"
-              className="mt-1 text-[10px] font-black uppercase tracking-wider text-slate-400"
-            >
-              <span>Step {step} of 5</span>
-              <span>{Math.round(stepProgress)}% Completed</span>
-            </Flex>
+            <span className="mt-1 block text-xs font-bold text-slate-500 dark:text-slate-400">
+              Bước {step} / {LAST_STEP}
+            </span>
           </div>
 
           {/* Quick Skip button */}
@@ -222,7 +211,7 @@ export function OnboardingPage() {
             onClick={handleFinish}
             className="whitespace-nowrap text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline cursor-pointer"
           >
-            Skip to App
+            Bỏ qua
           </button>
         </Flex>
       </header>
@@ -243,13 +232,13 @@ export function OnboardingPage() {
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E5F6FD] px-3 py-0.5 text-xs font-black text-[#0284C7] dark:bg-sky-950/60 dark:text-sky-300 mb-1">
                   <IconSparkles size={13} />
-                  <span>Bước 1: Chọn Khóa Học</span>
+                  <span>Bước 1: Chọn ngôn ngữ</span>
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                  Bạn muốn chinh phục ngôn ngữ nào?
+                  Bạn muốn học tiếng gì?
                 </h1>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  LearnFlow hỗ trợ học chuyên sâu 3 ngôn ngữ với AI Tutor, từ vựng và luyện phản xạ.
+                  Bạn đổi được bất cứ lúc nào, tiến độ của từng ngôn ngữ được giữ riêng.
                 </p>
               </div>
             </Flex>
@@ -333,10 +322,10 @@ export function OnboardingPage() {
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-black text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 mb-1">
                   <IconGraduationCap size={13} />
-                  <span>Bước 2: Trình Độ Bắt Đầu</span>
+                  <span>Bước 2: Điểm bắt đầu</span>
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                  <span>Trình độ {activeCourse.name.split(' ')[0]} của bạn?</span>
+                  <span>Bạn đã biết {activeCourse.name.replace('Tiếng', 'tiếng')} đến đâu?</span>
                   <LanguageFlagBadge code={activeCourse.code} size={28} />
                 </h1>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -404,85 +393,8 @@ export function OnboardingPage() {
           </div>
         )}
 
-        {/* Step 3: Select Learning Goal */}
+        {/* Step 3: Select Daily Time Commitment */}
         {step === 3 && (
-          <div className="w-full space-y-6 animate-fade-in">
-            <Flex align="flex-start" gap={16}>
-              <Flex
-                align="center"
-                justify="center"
-                className="shrink-0 h-14 w-14 rounded-2xl bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
-              >
-                <IconTrophy size={36} />
-              </Flex>
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-0.5 text-xs font-black text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 mb-1">
-                  <IconZap size={13} />
-                  <span>Bước 3: Mục Tiêu Học Tập</span>
-                </span>
-                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                  Mục tiêu chính khi học của bạn là gì?
-                </h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  LearnFlow sẽ ưu tiên các bài luyện tập và chủ đề tương thích với động lực của bạn.
-                </p>
-              </div>
-            </Flex>
-
-            <div className="space-y-3 pt-2">
-              {GOAL_OPTIONS.map((opt) => {
-                const isSelected = selectedGoal === opt.goal
-                return (
-                  <button
-                    key={opt.goal}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setSelectedGoal(opt.goal)}
-                    className={cn(
-                      'w-full flex items-center justify-between rounded-3xl p-5 text-left transition-all border-2 border-b-4 cursor-pointer',
-                      'hover:-translate-y-0.5 active:translate-y-0 active:border-b-2',
-                      isSelected
-                        ? 'border-[#FF9600] bg-[#FFF5CC] shadow-md dark:border-[#D97706] dark:bg-amber-950/30'
-                        : 'border-slate-200 bg-white hover:border-slate-300 dark:border-[#2B3940] dark:bg-[#1A262C] dark:hover:bg-[#202F36]',
-                    )}
-                  >
-                    <Flex align="center" gap={16}>
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white dark:bg-[#162025] text-2xl border border-slate-200 dark:border-slate-700 shadow-2xs">
-                        {opt.iconEmoji}
-                      </span>
-                      <div>
-                        <h4 className="text-base font-black text-slate-800 dark:text-white">
-                          {opt.title}
-                        </h4>
-                        <p className="text-xs font-bold text-[#FF9600] mt-0.5">{opt.subtitle}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                          {opt.description}
-                        </p>
-                      </div>
-                    </Flex>
-
-                    <div className="shrink-0 ml-3">
-                      {isSelected ? (
-                        <Flex
-                          align="center"
-                          justify="center"
-                          className="h-7 w-7 rounded-full bg-[#FF9600] text-white shadow-xs"
-                        >
-                          <IconCheck size={16} />
-                        </Flex>
-                      ) : (
-                        <div className="h-7 w-7 rounded-full border-2 border-slate-200 dark:border-slate-700" />
-                      )}
-                    </div>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Step 4: Select Daily Time Commitment */}
-        {step === 4 && (
           <div className="w-full space-y-6 animate-fade-in">
             <Flex align="flex-start" gap={16}>
               <Flex
@@ -495,7 +407,7 @@ export function OnboardingPage() {
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-3 py-0.5 text-xs font-black text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 mb-1">
                   <IconClock size={13} />
-                  <span>Bước 4: Thời Gian Cam Kết Mỗi Ngày</span>
+                  <span>Bước 3: Thời gian mỗi ngày</span>
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
                   Bạn muốn dành bao nhiêu phút mỗi ngày?
@@ -549,7 +461,7 @@ export function OnboardingPage() {
                     {opt.recommended && (
                       <div className="mt-3">
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#FF9600] px-2.5 py-0.5 text-[10px] font-black uppercase text-white shadow-2xs">
-                          ⭐ Khuyên Dùng
+                          Nên chọn
                         </span>
                       </div>
                     )}
@@ -560,86 +472,6 @@ export function OnboardingPage() {
           </div>
         )}
 
-        {/* Step 5: Summary & Celebration */}
-        {step === 5 && (
-          <div className="w-full space-y-6 text-center animate-scale-in">
-            <Flex
-              align="center"
-              justify="center"
-              className="relative mx-auto h-24 w-24 rounded-3xl bg-white dark:bg-[#1A262C] border-4 border-b-8 border-slate-200 dark:border-[#2B3940] shadow-xl"
-            >
-              <FlowyHappy size={70} className="animate-bounce-playful" />
-              <span className="absolute -top-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#FFC800] text-white border-2 border-white shadow-sm">
-                ⭐
-              </span>
-            </Flex>
-
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-black text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 mb-2">
-                <IconSparkles size={14} />
-                <span>Tuyệt Vời! Hồ Sơ Của Bạn Đã Sẵn Sàng</span>
-              </span>
-              <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
-                Chào Mừng Bạn Đến Với LearnFlow!
-              </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
-                Lộ trình học tập đã được tùy biến riêng cho bạn. Cùng bắt đầu hành trình chinh phục
-                ngôn ngữ ngay hôm nay!
-              </p>
-            </div>
-
-            {/* Summary Card */}
-            <Card
-              className="mx-auto max-w-lg rounded-3xl border-2 border-b-4 border-slate-200 dark:border-[#2B3940] bg-white dark:bg-[#1A262C] text-left"
-              classNames={{ body: 'space-y-3 p-5' }}
-            >
-              <Flex
-                align="center"
-                justify="space-between"
-                className="border-b border-slate-100 dark:border-slate-800 pb-3"
-              >
-                <span className="text-xs font-bold text-slate-400 uppercase">Khóa Học:</span>
-                <Flex align="center" gap={8}>
-                  <LanguageFlagBadge code={activeCourse.code} size={20} />
-                  <span className="text-sm font-black text-slate-800 dark:text-white">
-                    {activeCourse.name}
-                  </span>
-                </Flex>
-              </Flex>
-
-              <Flex
-                align="center"
-                justify="space-between"
-                className="border-b border-slate-100 dark:border-slate-800 pb-3"
-              >
-                <span className="text-xs font-bold text-slate-400 uppercase">
-                  Trình Độ Bắt Đầu:
-                </span>
-                <span className="rounded-full bg-sky-100 dark:bg-sky-950/60 px-2.5 py-0.5 text-xs font-black text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
-                  {startOption.code} - {startOption.name}
-                </span>
-              </Flex>
-
-              <Flex
-                align="center"
-                justify="space-between"
-                className="border-b border-slate-100 dark:border-slate-800 pb-3"
-              >
-                <span className="text-xs font-bold text-slate-400 uppercase">Mục Tiêu:</span>
-                <span className="text-xs font-black text-slate-800 dark:text-white">
-                  {GOAL_OPTIONS.find((g) => g.goal === selectedGoal)?.title}
-                </span>
-              </Flex>
-
-              <Flex align="center" justify="space-between">
-                <span className="text-xs font-bold text-slate-400 uppercase">Cam Kết:</span>
-                <span className="text-xs font-black text-[#58CC02]">
-                  {selectedDailyMinutes} phút mỗi ngày
-                </span>
-              </Flex>
-            </Card>
-          </div>
-        )}
         {updateProfileMutation.isError && (
           <Alert
             type="error"
@@ -662,13 +494,13 @@ export function OnboardingPage() {
               className="gap-2"
             >
               <IconArrowLeft size={18} />
-              <span>Quay Lại</span>
+              <span>Quay lại</span>
             </Button>
           ) : (
             <div />
           )}
 
-          {step < 5 ? (
+          {step < LAST_STEP ? (
             <Button
               type="button"
               variant="primary"
@@ -676,7 +508,7 @@ export function OnboardingPage() {
               onClick={handleNextStep}
               className="gap-2 px-8 min-w-[160px]"
             >
-              <span>Tiếp Tục</span>
+              <span>Tiếp tục</span>
               <IconArrowRight size={18} />
             </Button>
           ) : (
@@ -686,9 +518,9 @@ export function OnboardingPage() {
               size="lg"
               onClick={handleFinish}
               disabled={updateProfileMutation.isPending}
-              className="gap-2 px-8 bg-[#58CC02] hover:bg-[#52be02] border-[#46A302] shadow-md animate-pulse-glow"
+              className="gap-2 px-8 bg-[#58CC02] hover:bg-[#52be02] border-[#46A302] shadow-md"
             >
-              <span>{updateProfileMutation.isPending ? 'Đang lưu…' : '🚀 Bắt Đầu Học Ngay!'}</span>
+              <span>{updateProfileMutation.isPending ? 'Đang lưu…' : 'Bắt đầu học'}</span>
             </Button>
           )}
         </Flex>

@@ -19,7 +19,7 @@ import { useDueMistakes } from '@/hooks/useMistakes'
 import { useFinishPractice } from '@/hooks/usePractice'
 import { useStudyLanguage } from '@/hooks/useLanguages'
 import { useDueCards, useSubmitReview } from '@/hooks/useReviews'
-import { mistakeParts, sentenceBuild } from '@/lib/skillExercises'
+import { mistakeParts, sentenceBuild, SKILL_LABELS } from '@/lib/skillExercises'
 import type { Mistake, ReviewAnswer, ReviewCard, Skill } from '@/types/domain'
 
 /** A grammar card that rebuilds its example sentence (D63). */
@@ -90,11 +90,11 @@ function CardQuestion({
   const { kana, word, character } = card
   switch (card.questionType) {
     case 'KANA_TO_ROMAJI':
-      return choice(<KanaPrompt character={kana!.character} />, 'Pick the romaji')
+      return choice(<KanaPrompt character={kana!.character} />, 'Chọn cách đọc')
     case 'AUDIO_TO_KANA':
       return choice(
         <ListenPrompt text={kana!.character} languageCode="ja" />,
-        'Pick the kana you hear',
+        'Chọn chữ bạn nghe được',
         true,
       )
     case 'WRITE_KANA':
@@ -110,22 +110,22 @@ function CardQuestion({
           text={word!.written ?? word!.reading}
           reading={word!.written ? word!.reading : null}
         />,
-        'Pick the meaning',
+        'Chọn nghĩa đúng',
       )
     case 'AUDIO_TO_MEANING':
       // Spoken from the spelling where the reading is a transcription (IPA, D71), not kana.
       return choice(
         <ListenPrompt text={spoken(word!, study.usesKana)} />,
-        'Pick the meaning of what you hear',
+        'Chọn nghĩa của từ bạn nghe được',
       )
     case 'WORD_TO_READING':
-      return choice(<WordPrompt text={word!.written ?? word!.reading} />, 'Pick the reading', true)
+      return choice(<WordPrompt text={word!.written ?? word!.reading} />, 'Chọn cách đọc', true)
     case 'MEANING_TO_KANA':
       return (
         <TypingAnswer
           prompt={<MeaningPrompt meaning={word!.meaningsVi.join(', ')} />}
           pinyin={study.code === 'zh'}
-          instruction={study.code === 'zh' ? 'Type the Pinyin' : 'Type the word in kana or romaji'}
+          instruction={study.code === 'zh' ? 'Gõ Pinyin' : 'Gõ từ này bằng kana hoặc romaji'}
           answer={card.answer}
           onAnswer={(correct, responseMs) =>
             onAnswer({ questionType: card.questionType, correct, responseMs })
@@ -145,7 +145,7 @@ function CardQuestion({
             )
           }
           instruction={
-            card.questionType === 'AUDIO_TO_SPELLING' ? 'Type the word you hear' : 'Type the word'
+            card.questionType === 'AUDIO_TO_SPELLING' ? 'Gõ từ bạn nghe được' : 'Gõ từ này'
           }
           answer={card.answer}
           onAnswer={(correct, responseMs) =>
@@ -154,11 +154,11 @@ function CardQuestion({
         />
       )
     case 'KANJI_TO_MEANING':
-      return choice(<KanaPrompt character={character!.character} />, 'Pick the meaning')
+      return choice(<KanaPrompt character={character!.character} />, 'Chọn nghĩa đúng')
     case 'KANJI_TO_READING':
       return choice(
         <KanaPrompt character={character!.character} />,
-        'Pick one reading of this kanji',
+        'Chọn một cách đọc của chữ này',
         true,
       )
     case 'GRAMMAR_CLOZE':
@@ -174,7 +174,7 @@ function CardQuestion({
             {card.cloze!.before}
             <span
               className="mx-1 inline-block min-w-12 border-b-4 border-sky-400"
-              aria-label="blank"
+              aria-label="chỗ trống"
             >
               {'\u00a0'}
             </span>
@@ -184,7 +184,7 @@ function CardQuestion({
             {card.sentence!.translationVi}
           </span>
         </Flex>,
-        'Pick the missing part',
+        'Chọn phần còn thiếu',
       )
     case 'GRAMMAR_BUILD':
       return <GrammarBuild card={card} onAnswer={onAnswer} />
@@ -208,12 +208,12 @@ function FixMistakes({ mistakes, onBack }: { mistakes: Mistake[]; onBack: () => 
   if (!part) {
     return (
       <PracticeResults
-        title="Mistakes practised!"
+        title="Đã luyện lại các lỗi!"
         results={done.results}
         seconds={done.seconds}
         saving={finish.isPending}
         saveFailed={finish.isError}
-        backLabel="Back to Today"
+        backLabel="Về trang Hôm nay"
         onBack={onBack}
       />
     )
@@ -223,7 +223,7 @@ function FixMistakes({ mistakes, onBack }: { mistakes: Mistake[]; onBack: () => 
     <SkillPartRunner
       key={part.skill}
       skill={part.skill}
-      heading={`Fix your mistakes · ${part.skill.toLowerCase()}`}
+      heading={`Sửa lỗi · ${SKILL_LABELS[part.skill]}`}
       exercises={part.exercises}
       onFinish={(results) => {
         const all: FixRound = {
@@ -260,7 +260,7 @@ export function ReviewPage() {
 
   const back = (
     <Link to="/courses" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
-      <ArrowLeftOutlined /> Back to courses
+      <ArrowLeftOutlined /> Về khoá học
     </Link>
   )
 
@@ -275,7 +275,7 @@ export function ReviewPage() {
     return (
       <Flex vertical gap={16} className="mx-auto w-full max-w-xl px-4 py-6">
         {back}
-        <Alert type="error" showIcon message="Could not load your reviews." />
+        <Alert type="error" showIcon message="Chưa tải được phần ôn tập." />
       </Flex>
     )
   }
@@ -303,7 +303,7 @@ export function ReviewPage() {
             percent={Math.round((index / cards.length) * 100)}
             showInfo={false}
             strokeColor="#1cb0f6"
-            aria-label={`Card ${index + 1} of ${cards.length}`}
+            aria-label={`Thẻ ${index + 1} trên ${cards.length}`}
           />
           <CardQuestion
             key={card.cardId}
@@ -321,10 +321,10 @@ export function ReviewPage() {
           </span>
           <p className="text-center text-lg font-bold text-slate-700 dark:text-slate-200">
             {cards.length > 0
-              ? `Done: ${cards.length} cards reviewed.`
+              ? `Xong! Bạn đã ôn ${cards.length} thẻ.`
               : fixable
-                ? 'No cards due. Some mistakes are waiting.'
-                : 'Nothing to review right now.'}
+                ? 'Không có thẻ nào tới hạn. Còn vài lỗi đang chờ bạn sửa.'
+                : 'Hiện chưa có gì để ôn.'}
           </p>
           {fixable && (
             <Button
@@ -333,16 +333,16 @@ export function ReviewPage() {
               className="w-full"
               onClick={() => setFixing(mistakesDue)}
             >
-              Fix your mistakes ({dueMistakes.data!.totalDue})
+              Sửa lỗi ({dueMistakes.data!.totalDue})
             </Button>
           )}
           <Link to="/today" className="w-full">
             <Button type="button" variant={fixable ? 'secondary' : 'primary'} className="w-full">
-              Back to Today
+              Về trang Hôm nay
             </Button>
           </Link>
           <Link to="/mistakes" className="text-sm font-semibold text-slate-500">
-            Open my mistake book
+            Mở sổ lỗi
           </Link>
           {totalDue > cards.length && (
             <Button
@@ -354,7 +354,7 @@ export function ReviewPage() {
                 void due.refetch()
               }}
             >
-              Review more ({totalDue - cards.length} left)
+              Ôn tiếp (còn {totalDue - cards.length})
             </Button>
           )}
         </Flex>
@@ -363,7 +363,7 @@ export function ReviewPage() {
         <Alert
           type="warning"
           showIcon
-          message="An answer could not be saved; it will come back later."
+          message="Một câu trả lời chưa lưu được, thẻ đó sẽ quay lại sau."
         />
       )}
     </Flex>

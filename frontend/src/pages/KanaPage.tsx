@@ -30,7 +30,7 @@ export function KanaPage() {
     )
   }
   if (course.isError || !course.data) {
-    return <Alert type="error" showIcon message="Could not load the Kana course." />
+    return <Alert type="error" showIcon message="Chưa tải được khoá Kana." />
   }
 
   const { nextLessonKey } = course.data
@@ -55,7 +55,7 @@ export function KanaPage() {
             className="w-full"
             onClick={() => navigate(lessonPath(nextLessonKey))}
           >
-            Continue learning
+            Học tiếp
           </Button>
         )}
         <Button
@@ -65,7 +65,7 @@ export function KanaPage() {
           disabled={totalDue === 0}
           onClick={() => navigate('/review')}
         >
-          {totalDue > 0 ? `Review (${totalDue})` : 'Nothing to review'}
+          {totalDue > 0 ? `Ôn tập (${totalDue})` : 'Chưa có gì để ôn'}
         </Button>
       </Flex>
 

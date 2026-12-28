@@ -44,15 +44,15 @@ describe('router', () => {
 
   it('shows a not-found page for an unknown address', async () => {
     renderAt('/no/such/page')
-    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
-    screen.getByRole('button', { name: 'Go to today' }).click()
+    expect(await screen.findByRole('heading', { name: 'Không tìm thấy trang' })).toBeInTheDocument()
+    screen.getByRole('button', { name: 'Về trang Hôm nay' }).click()
     expect(await screen.findByText('today page')).toBeInTheDocument()
   })
 
   it('shows a friendly error when a page throws', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     renderAt('/kana')
-    expect(await screen.findByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Đã có lỗi xảy ra' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Tải lại' })).toBeInTheDocument()
   })
 })

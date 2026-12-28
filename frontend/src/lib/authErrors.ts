@@ -11,3 +11,21 @@ const BY_STATUS: Record<number, string> = {
 export function authErrorMessage(error: unknown, fallback: string): string {
   return (error instanceof ApiError && BY_STATUS[error.status]) || fallback
 }
+
+/** The server's `errors.<field>` messages, which are in English, as a learner should read them. */
+const FIELD_MESSAGES: [RegExp, string][] = [
+  [/current password is incorrect/i, 'Mật khẩu hiện tại chưa đúng.'],
+  [/must differ/i, 'Mật khẩu mới phải khác mật khẩu cũ.'],
+  [/do not match/i, 'Hai mật khẩu chưa giống nhau.'],
+  [/at least 8/i, 'Mật khẩu cần ít nhất 8 ký tự.'],
+  [/at most/i, 'Mật khẩu quá dài.'],
+  [/letter and one digit|letters and digits/i, 'Mật khẩu cần có cả chữ và số.'],
+  [/invalid or expired code/i, 'Mã chưa đúng hoặc đã hết hạn.'],
+  [/time ?zone/i, 'Múi giờ này không dùng được.'],
+]
+
+export function fieldErrorMessage(message: string): string {
+  return (
+    FIELD_MESSAGES.find(([pattern]) => pattern.test(message))?.[1] ?? 'Giá trị này chưa hợp lệ.'
+  )
+}

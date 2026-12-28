@@ -12,30 +12,30 @@ const TABS: {
 }[] = [
   {
     mode: 'chat',
-    label: 'AI Conversation',
+    label: 'Trò chuyện',
     emoji: '💬',
-    desc: 'Interactive live dialogue',
+    desc: 'Nói chuyện với AI',
     activeClass: 'bg-[#58cc02] border-[#46a302] text-white hover:text-white shadow-xs',
   },
   {
     mode: 'correct',
-    label: 'Sentence Doctor',
+    label: 'Sửa câu',
     emoji: '🩺',
-    desc: 'Check grammar & nuance',
+    desc: 'Tìm lỗi và cách sửa',
     activeClass: 'bg-[#1cb0f6] border-[#1899d6] text-white hover:text-white shadow-xs',
   },
   {
     mode: 'ask',
-    label: 'Grammar Clinic',
+    label: 'Hỏi ngữ pháp',
     emoji: '📖',
-    desc: 'Clear rules & patterns',
+    desc: 'Giải thích quy tắc, mẫu câu',
     activeClass: 'bg-[#ffc800] border-[#e5a500] text-amber-950 hover:text-amber-950 shadow-xs',
   },
   {
     mode: 'examples',
-    label: 'Example Generator',
+    label: 'Tạo ví dụ',
     emoji: '✨',
-    desc: 'Sentences for any word',
+    desc: 'Câu ví dụ cho từ bất kỳ',
     activeClass: 'bg-[#a855f7] border-[#9333ea] text-white hover:text-white shadow-xs',
   },
 ]
@@ -55,7 +55,7 @@ export function ModeTabs({ active, onChange }: ModeTabsProps) {
     <Radio.Group
       value={active}
       onChange={(event) => onChange(event.target.value as AiTutorMode)}
-      aria-label="AI tool"
+      aria-label="Công cụ AI"
       className="grid w-full grid-cols-2 gap-2.5 lg:grid-cols-4"
     >
       {TABS.map((tab) => {

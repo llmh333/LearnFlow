@@ -2,10 +2,10 @@ import type { GrammarBookItem, Mastery } from '@/types/domain'
 
 /** How mastery reads in the grammar book (D64). */
 export const GRAMMAR_MASTERY: Record<Mastery, { label: string; color: string }> = {
-  NOT_STARTED: { label: 'Not learned yet', color: 'default' },
-  LEARNING: { label: 'Learning', color: 'processing' },
-  FAMILIAR: { label: 'Familiar', color: 'warning' },
-  MASTERED: { label: 'Mastered', color: 'success' },
+  NOT_STARTED: { label: 'Chưa học', color: 'default' },
+  LEARNING: { label: 'Đang học', color: 'processing' },
+  FAMILIAR: { label: 'Khá quen', color: 'warning' },
+  MASTERED: { label: 'Đã thuộc', color: 'success' },
 }
 
 export interface GrammarUnitGroup {

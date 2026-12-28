@@ -25,7 +25,7 @@ function MistakeCard({ mistake, onAsk }: { mistake: Mistake; onAsk: () => void }
       <Flex align="center" gap={6} wrap>
         {fromAi ? (
           <Tag color="purple" className="!m-0">
-            🤖 AI conversation
+            🤖 Trò chuyện với AI
           </Tag>
         ) : (
           mistake.skill && (
@@ -76,16 +76,18 @@ function MistakeCard({ mistake, onAsk }: { mistake: Mistake; onAsk: () => void }
             </span>
           )}
           <span className="text-xs font-semibold text-slate-500">
-            Wrong {mistake.timesWrong} {mistake.timesWrong === 1 ? 'time' : 'times'}
-            {open && mistake.dueOn && ` · next review ${mistake.dueOn}`}
+            Sai {mistake.timesWrong} lần
+            {open &&
+              mistake.dueOn &&
+              ` · ôn lại ngày ${mistake.dueOn.split('-').reverse().join('/')}`}
           </span>
           {open && (
             <Progress
               percent={mistake.fixes * 50}
               steps={2}
               size="small"
-              format={() => `${mistake.fixes}/2 fixed`}
-              aria-label={`${mistake.fixes} of 2 fixes`}
+              format={() => `Đã sửa ${mistake.fixes}/2`}
+              aria-label={`Đã sửa ${mistake.fixes} trên 2 lần`}
             />
           )}
         </Flex>
@@ -98,11 +100,11 @@ function MistakeCard({ mistake, onAsk }: { mistake: Mistake; onAsk: () => void }
             size="sm"
             onClick={() => navigate(`/practice/${mistake.skill!.toLowerCase()}?source=mistakes`)}
           >
-            Practise now
+            Luyện ngay
           </Button>
         )}
         <Button type="button" variant="sky" size="sm" onClick={onAsk}>
-          ✨ Ask AI
+          ✨ Hỏi AI
         </Button>
       </Flex>
     </Flex>
@@ -122,7 +124,7 @@ export function MistakesPage() {
 
   return (
     <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
-      <h1 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">📕 My mistakes</h1>
+      <h1 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">📕 Lỗi của tôi</h1>
       <Segmented<MistakeStatus>
         block
         value={status}
@@ -131,8 +133,8 @@ export function MistakesPage() {
           setPage(0)
         }}
         options={[
-          { label: 'Open', value: 'open' },
-          { label: 'Fixed', value: 'resolved' },
+          { label: 'Chưa sửa', value: 'open' },
+          { label: 'Đã sửa', value: 'resolved' },
         ]}
       />
       {mistakes.isLoading ? (
@@ -140,16 +142,16 @@ export function MistakesPage() {
           <Spin />
         </Flex>
       ) : mistakes.isError || !mistakes.data ? (
-        <Alert type="error" showIcon title="Could not load your mistakes." />
+        <Alert type="error" showIcon title="Chưa tải được danh sách lỗi." />
       ) : mistakes.data.content.length === 0 ? (
         <Alert
           type="info"
           showIcon
-          title={status === 'open' ? 'No open mistakes 🎉' : 'Nothing fixed yet'}
+          title={status === 'open' ? 'Không còn lỗi nào 🎉' : 'Chưa sửa lỗi nào'}
           description={
             status === 'open'
-              ? 'Answers under 50% in lessons and practice show up here, then come back in Review.'
-              : 'A mistake is fixed after two good answers on two different review days.'
+              ? 'Câu dưới 50% trong bài học và phần luyện tập hiện ở đây, rồi quay lại khi bạn ôn tập.'
+              : 'Một lỗi được tính là đã sửa khi bạn làm đúng hai lần ở hai ngày ôn khác nhau.'
           }
         />
       ) : (

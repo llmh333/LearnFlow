@@ -27,7 +27,7 @@ export function ConversationList({
     <ul className="flex flex-col gap-2 max-h-[32rem] overflow-y-auto pr-1">
       {conversations.map((conversation) => {
         const isActive = activeId === conversation.conversationId
-        const title = conversation.scenario ?? 'General Practice'
+        const title = conversation.scenario ?? 'Trò chuyện tự do'
         return (
           <li key={conversation.conversationId} className="relative">
             <button
@@ -97,7 +97,7 @@ export function ConversationList({
       {conversations.length === 0 && (
         <li className="flex flex-col items-center justify-center p-6 text-center text-xs text-slate-400">
           <IconBot size={24} className="text-slate-300 dark:text-slate-600 mb-1" />
-          <span>No previous chats yet.</span>
+          <span>Chưa có cuộc trò chuyện nào.</span>
         </li>
       )}
     </ul>

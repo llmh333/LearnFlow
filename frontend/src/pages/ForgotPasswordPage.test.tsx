@@ -35,24 +35,28 @@ function renderPage() {
 }
 
 async function goToPasswordStep() {
-  fireEvent.change(screen.getByLabelText(/email address/i), {
+  fireEvent.change(screen.getByLabelText(/Email/i), {
     target: { value: 'user@example.com' },
   })
-  fireEvent.click(screen.getByRole('button', { name: 'Send code' }))
-  expect(await screen.findByText(/we have sent a code/i)).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Gửi mã' }))
+  expect(
+    await screen.findByText(
+      /Nếu email này có tài khoản, mã đã được gửi\. Bạn xem hộp thư, cả mục thư rác\./i,
+    ),
+  ).toBeInTheDocument()
 
   const digits = screen.getAllByRole('textbox')
   '123456'.split('').forEach((digit, i) => fireEvent.input(digits[i], { target: { value: digit } }))
-  fireEvent.click(screen.getByRole('button', { name: 'Verify code' }))
-  expect(await screen.findByLabelText('New password')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Xác nhận mã' }))
+  expect(await screen.findByLabelText('Mật khẩu mới')).toBeInTheDocument()
 }
 
 function submitNewPassword() {
-  fireEvent.change(screen.getByLabelText('New password'), { target: { value: 'newpassword1' } })
-  fireEvent.change(screen.getByLabelText('Confirm new password'), {
+  fireEvent.change(screen.getByLabelText('Mật khẩu mới'), { target: { value: 'newpassword1' } })
+  fireEvent.change(screen.getByLabelText('Nhập lại mật khẩu mới'), {
     target: { value: 'newpassword1' },
   })
-  fireEvent.click(screen.getByRole('button', { name: 'Set new password' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Đặt mật khẩu mới' }))
 }
 
 describe('ForgotPasswordPage', () => {
@@ -82,12 +86,12 @@ describe('ForgotPasswordPage', () => {
 
   it('locks "Resend code" for 60 seconds after sending', async () => {
     renderPage()
-    fireEvent.change(screen.getByLabelText(/email address/i), {
+    fireEvent.change(screen.getByLabelText(/Email/i), {
       target: { value: 'user@example.com' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Send code' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Gửi mã' }))
 
-    expect(await screen.findByRole('button', { name: /resend code in 60s/i })).toBeDisabled()
+    expect(await screen.findByRole('button', { name: /gửi lại mã sau 60 giây/i })).toBeDisabled()
   })
 
   it('goes back to the code step when the code expired while typing the password', async () => {
@@ -99,7 +103,7 @@ describe('ForgotPasswordPage', () => {
     await goToPasswordStep()
     submitNewPassword()
 
-    expect(await screen.findByText(/invalid or expired code/i)).toBeInTheDocument()
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Verify code' })).toBeVisible())
+    expect(await screen.findByText(/mã đã hết hạn/i)).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Xác nhận mã' })).toBeVisible())
   })
 })

@@ -62,14 +62,14 @@ export function SkillPartRunner({
           {heading ?? SKILL_LABELS[skill]}
         </span>
         <Button type="button" variant="ghost" size="sm" onClick={skip}>
-          Skip
+          Bỏ qua
         </Button>
       </Flex>
       <Progress
         percent={Math.round((index / exercises.length) * 100)}
         showInfo={false}
         strokeColor="#1cb0f6"
-        aria-label={`${SKILL_LABELS[skill]} ${index + 1} of ${exercises.length}`}
+        aria-label={`${SKILL_LABELS[skill]} ${index + 1} trên ${exercises.length}`}
       />
       <SkillExerciseView
         // A new key per exercise resets its state.

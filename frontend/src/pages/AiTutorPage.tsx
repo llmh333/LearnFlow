@@ -40,6 +40,7 @@ import type { ConversationMessageItem, ConversationSummaryResult } from '@/api/a
 import { AiQuotaNotice } from '@/components/ai-tutor/AiQuotaNotice'
 import { AiUsageMeter } from '@/components/ai-tutor/AiUsageMeter'
 import { Markdown } from '@/components/ui/Markdown'
+import { COURSES_BY_CODE } from '@/lib/courses'
 import { cn } from '@/lib/cn'
 
 function AskTab({ languageCode }: { languageCode: string }) {
@@ -54,10 +55,10 @@ function AskTab({ languageCode }: { languageCode: string }) {
 
   const askPlaceholder =
     languageCode === 'zh'
-      ? "例如：怎么正确区分 '的', '得' 和 '地'? 能举例说明吗？"
+      ? 'Ví dụ: Phân biệt 的, 得 và 地 thế nào? Cho tôi vài câu dễ hiểu.'
       : languageCode === 'ja'
-        ? 'e.g. When should I use は (wa) versus が (ga)? Can you give me easy examples?'
-        : "e.g. When should I use 'since' versus 'for'? Can you explain with everyday examples?"
+        ? 'Ví dụ: Khi nào dùng は, khi nào dùng が? Cho tôi vài câu dễ hiểu.'
+        : 'Ví dụ: Khi nào dùng since, khi nào dùng for? Cho tôi vài câu dễ hiểu.'
 
   return (
     <Flex vertical gap={20} className="max-w-4xl animate-fade-in">
@@ -74,11 +75,9 @@ function AskTab({ languageCode }: { languageCode: string }) {
             <BookOutlined className="text-amber-800" />
           </Flex>
           <div>
-            <h2 className="text-base font-black text-slate-900 dark:text-white">
-              Grammar Clinic &amp; Guide
-            </h2>
+            <h2 className="text-base font-black text-slate-900 dark:text-white">Hỏi ngữ pháp</h2>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Clear, friendly explanations with authentic example sentences in your target language.
+              Hỏi bằng tiếng Việt, nhận lời giải thích ngắn kèm câu ví dụ.
             </p>
           </div>
         </Flex>
@@ -100,7 +99,7 @@ function AskTab({ languageCode }: { languageCode: string }) {
               icon={<BookOutlined />}
               className="!rounded-2xl !bg-[#ffc800] hover:!bg-[#ffd226] !border-b-4 !border-[#e5a500] active:!border-b-2 active:!translate-y-[2px] !text-amber-950 !font-extrabold shadow-xs"
             >
-              {explainGrammar.isPending ? 'Consulting Coach...' : 'Ask Question 📖'}
+              {explainGrammar.isPending ? 'Đang trả lời…' : 'Hỏi'}
             </Button>
           </Flex>
         </Form>
@@ -115,9 +114,7 @@ function AskTab({ languageCode }: { languageCode: string }) {
         >
           <Flex align="center" gap={8} className="mb-3 text-[#58CC02]">
             <BulbOutlined className="text-xl" />
-            <span className="text-sm font-black uppercase tracking-wider">
-              AI Coach Explanation
-            </span>
+            <span className="text-sm font-black uppercase tracking-wider">Giải thích</span>
           </Flex>
           <Markdown className="text-sm leading-relaxed text-slate-800 dark:text-slate-200 font-medium">
             {explainGrammar.data.explanation}
@@ -140,10 +137,10 @@ function ExamplesTab({ languageCode }: { languageCode: string }) {
 
   const placeholder =
     languageCode === 'zh'
-      ? '例如：咖啡, 学习, 朋友...'
+      ? 'Ví dụ: 咖啡, 学习, 朋友…'
       : languageCode === 'ja'
-        ? '例：食べる, 友達, 楽しい...'
-        : 'e.g. wanderlust, serendipity, negotiate...'
+        ? 'Ví dụ: 食べる, 友達, 楽しい…'
+        : 'Ví dụ: book, travel, tired…'
 
   return (
     <Flex vertical gap={20} className="max-w-4xl animate-fade-in">
@@ -160,12 +157,9 @@ function ExamplesTab({ languageCode }: { languageCode: string }) {
             <ThunderboltOutlined className="text-purple-700" />
           </Flex>
           <div>
-            <h2 className="text-base font-black text-slate-900 dark:text-white">
-              Vocabulary Example Generator
-            </h2>
+            <h2 className="text-base font-black text-slate-900 dark:text-white">Tạo câu ví dụ</h2>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Generate real-world authentic sentences for any word or phrase in your target
-              language.
+              Nhập một từ hoặc cụm từ để xem nó được dùng trong câu thế nào.
             </p>
           </div>
         </Flex>
@@ -187,7 +181,7 @@ function ExamplesTab({ languageCode }: { languageCode: string }) {
             icon={<ThunderboltOutlined />}
             className="!rounded-2xl !bg-[#a855f7] hover:!bg-[#9333ea] !border-b-4 !border-[#7e22ce] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black shadow-xs shrink-0"
           >
-            {generateExamples.isPending ? 'Generating…' : 'Generate Examples ✨'}
+            {generateExamples.isPending ? 'Đang tạo…' : 'Tạo ví dụ'}
           </Button>
         </Form>
       </Card>
@@ -202,7 +196,7 @@ function ExamplesTab({ languageCode }: { languageCode: string }) {
           <Flex align="center" gap={8} className="mb-3 text-purple-600 dark:text-purple-400">
             <ThunderboltOutlined className="text-lg" />
             <span className="text-sm font-black uppercase tracking-wider">
-              Example Sentences for &quot;{word}&quot;
+              Câu ví dụ với &quot;{word}&quot;
             </span>
           </Flex>
           <Flex vertical gap={10}>
@@ -233,10 +227,10 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
 
   const correctPlaceholder =
     languageCode === 'zh'
-      ? '输入你想检查的中文句子，例如：昨天我和朋友去吃中国菜...'
+      ? 'Nhập câu của bạn, ví dụ: 昨天我和朋友去吃中国菜'
       : languageCode === 'ja'
-        ? 'Type your sentence here, e.g. 私は寿司を食べます...'
-        : 'Type your sentence here, e.g. Yesterday I go to cinema with my friend...'
+        ? 'Nhập câu của bạn, ví dụ: 私は寿司を食べます'
+        : 'Nhập câu của bạn, ví dụ: Yesterday I go to cinema with my friend'
 
   return (
     <Flex vertical gap={20} className="max-w-4xl animate-fade-in">
@@ -253,10 +247,9 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
             <MedicineBoxOutlined className="text-[#0284c7]" />
           </Flex>
           <div>
-            <h2 className="text-base font-black text-slate-900 dark:text-white">Sentence Doctor</h2>
+            <h2 className="text-base font-black text-slate-900 dark:text-white">Sửa câu</h2>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Type any sentence in your target language to polish grammar, word choice, and native
-              flow.
+              Nhập một câu bạn tự viết. AI sửa lỗi và nói vì sao.
             </p>
           </div>
         </Flex>
@@ -278,7 +271,7 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
               icon={<CheckCircleOutlined />}
               className="!rounded-2xl !bg-[#1cb0f6] hover:!bg-[#34bdff] !border-b-4 !border-[#1899d6] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black shadow-xs"
             >
-              {correctSentence.isPending ? 'Diagnosing...' : 'Check Sentence 🩺'}
+              {correctSentence.isPending ? 'Đang kiểm tra…' : 'Kiểm tra câu'}
             </Button>
           </Flex>
         </Form>
@@ -293,7 +286,7 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
         >
           {/* Original sentence box */}
           <div className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131F24]">
-            <p className="text-xs font-bold text-slate-400 mb-1">Original Sentence</p>
+            <p className="text-xs font-bold text-slate-400 mb-1">Câu của bạn</p>
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 line-through">
               {text.trim()}
             </p>
@@ -303,7 +296,7 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
           <div className="rounded-2xl border-2 border-b-4 border-emerald-300 bg-[#D7FFB8]/50 p-4 dark:border-emerald-700 dark:bg-emerald-950/40">
             <Flex align="center" gap={8} className="text-[#347800] dark:text-[#79e32a] mb-1.5">
               <CheckOutlined />
-              <p className="text-xs font-black uppercase tracking-wide">Natural Native Phrasing</p>
+              <p className="text-xs font-black uppercase tracking-wide">Câu đã sửa</p>
             </Flex>
             <Markdown className="text-base font-black text-[#265900] dark:text-emerald-100">
               {correctSentence.data.corrected}
@@ -313,7 +306,7 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
           {/* Explanation */}
           <div>
             <p className="text-xs font-black text-slate-500 uppercase tracking-wide mb-1.5">
-              Why this was corrected
+              Vì sao sửa
             </p>
             <Markdown className="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
               {correctSentence.data.explanation}
@@ -326,7 +319,7 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
               gap={8}
               className="pt-3 border-t-2 border-slate-100 dark:border-slate-800"
             >
-              <span className="text-xs font-bold text-slate-400">Category:</span>
+              <span className="text-xs font-bold text-slate-400">Loại lỗi:</span>
               <Tag color="purple" className="!rounded-md !font-bold">
                 {correctSentence.data.suggestedCategory}
               </Tag>
@@ -387,7 +380,7 @@ function ChatTab({
   const scenario = scenarios?.find((s) => s.code === scenarioCode)?.label ?? ''
   const scenarioName = (stored: string | null) =>
     stored === UNIT_SCENARIO
-      ? (scenarios?.find((s) => s.code === UNIT_SCENARIO)?.label ?? 'A unit I learned')
+      ? (scenarios?.find((s) => s.code === UNIT_SCENARIO)?.label ?? 'Một chương đã học')
       : stored
   const conversationList = useConversationList()
   const conversationDetail = useConversation(activeConversationId ?? undefined)
@@ -427,7 +420,7 @@ function ChatTab({
   async function handleSend(message: string): Promise<boolean> {
     setChatError(null)
     if (activeConversationId === null && isUnit && !unitKey) {
-      setChatError(new Error('Choose the unit to talk about first.'))
+      setChatError(new Error('Bạn chọn chương muốn nói trước nhé.'))
       return false
     }
     setMessages((prev) => [
@@ -487,7 +480,9 @@ function ChatTab({
       }
       // No reply is coming, but the learner's message is saved: keep it.
       setChatError(
-        new Error('The AI reply was interrupted. Your message is saved, send again to continue.'),
+        new Error(
+          'Câu trả lời của AI bị ngắt giữa chừng. Tin nhắn của bạn đã được lưu, gửi lại để tiếp tục.',
+        ),
       )
       return true
     } finally {
@@ -620,8 +615,8 @@ function ChatTab({
             {isUnit &&
               (finished.units.length > 0 ? (
                 <Select
-                  aria-label="Unit to talk about"
-                  placeholder="Choose a unit you finished"
+                  aria-label="Chương muốn nói"
+                  placeholder="Chọn chương đã học xong"
                   value={unitKey ?? undefined}
                   onChange={setUnitKey}
                   loading={finished.isLoading}
@@ -634,8 +629,8 @@ function ChatTab({
               ) : (
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   {finished.isLoading
-                    ? 'Loading your units…'
-                    : 'Finish every lesson of a unit to talk about it with the AI.'}
+                    ? 'Đang tải các chương…'
+                    : 'Học xong mọi bài của một chương để nói về chương đó với AI.'}
                 </p>
               ))}
           </div>
@@ -659,14 +654,13 @@ function ChatTab({
         {ended && summary && <ConversationSummaryCard summary={summary} />}
         {ended && summary && summary.mistakes.length > 0 && (
           <p className="text-sm font-bold text-slate-600 dark:text-slate-300">
-            {summary.mistakes.length} {summary.mistakes.length === 1 ? 'mistake' : 'mistakes'} saved
-            to your <Link to="/mistakes">mistake book</Link>.
+            Đã lưu {summary.mistakes.length} lỗi vào <Link to="/mistakes">sổ lỗi</Link>.
           </p>
         )}
         {ended && !summary && conversationDetail.data?.summary && (
           // Reopened from history: only the stored text summary is kept.
           <Card
-            title="Session review"
+            title="Nhận xét cuộc trò chuyện"
             className="!rounded-3xl !border-2 !border-b-4 !border-slate-200 dark:!border-[#2B3940] dark:!bg-[#1B272C]"
           >
             <Markdown className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -767,14 +761,10 @@ export function AiTutorPage() {
             </Flex>
             <div>
               <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-                <span>AI Language Practice Studio</span>
-                <Tag color="success" className="!rounded-full !font-black !text-xs !px-2.5 !py-0.5">
-                  EN • 中文 • 日本語
-                </Tag>
+                <span>Luyện với AI</span>
               </h1>
               <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
-                Practice everyday conversations, diagnose grammar nuances, and level up your
-                fluency.
+                Trò chuyện, sửa câu và hỏi ngữ pháp với AI.
               </p>
             </div>
           </Flex>
@@ -782,7 +772,7 @@ export function AiTutorPage() {
           <Flex vertical gap={8} className="shrink-0 sm:items-end">
             {study.language && (
               <Tag className="!m-0 !self-start !rounded-full !px-3 !py-1 !text-sm !font-bold sm:!self-end">
-                {study.language.name}
+                {COURSES_BY_CODE[study.language.code]?.name ?? study.language.name}
               </Tag>
             )}
             <AiUsageMeter />

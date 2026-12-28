@@ -113,9 +113,9 @@ describe('AiTutorPage', () => {
   it('renders chat tab and scenario chips by default', async () => {
     renderAiTutorPage()
 
-    expect(screen.getByText('AI Conversation')).toBeInTheDocument()
+    expect(screen.getByText('Trò chuyện')).toBeInTheDocument()
     expect(await screen.findByText(/☕ Trò chuyện tự do/i)).toBeInTheDocument()
-    expect(screen.getByPlaceholderText(/Type your message/i)).toBeInTheDocument()
+    expect(screen.getByPlaceholderText(/^Nhập câu tiếng/i)).toBeInTheDocument()
   })
 
   it('shows the used / allowed AI requests and refreshes them after a call', async () => {
@@ -124,14 +124,14 @@ describe('AiTutorPage', () => {
     renderAiTutorPage()
     expect(await screen.findByText('3 / 20')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByText('Grammar Clinic'))
-    const input = await screen.findByPlaceholderText(/When should I use/i)
+    fireEvent.click(screen.getByText('Hỏi ngữ pháp'))
+    const input = await screen.findByPlaceholderText(/^Ví dụ: Khi nào dùng/i)
     vi.mocked(fetchAiUsage).mockResolvedValueOnce({ used: 4, limit: 20 })
     fireEvent.change(input, { target: { value: 'Explain wa vs ga' } })
     fireEvent.submit(input.closest('form')!)
 
     expect(await screen.findByText('4 / 20')).toBeInTheDocument()
-    expect(screen.getByText('16 left')).toBeInTheDocument()
+    expect(screen.getByText('Còn 16 lượt')).toBeInTheDocument()
   })
 
   describe('unit conversation (D67)', () => {
@@ -143,8 +143,8 @@ describe('AiTutorPage', () => {
       })
       renderAiTutorPage('/ai-tutor?scenario=UNIT&unit=ja.n5.u01')
 
-      expect(await screen.findByLabelText('Unit to talk about')).toBeInTheDocument()
-      const input = screen.getByPlaceholderText(/Type your message/i)
+      expect(await screen.findByLabelText('Chương muốn nói')).toBeInTheDocument()
+      const input = screen.getByPlaceholderText(/^Nhập câu tiếng/i)
       fireEvent.change(input, { target: { value: 'はじめまして' } })
       fireEvent.submit(input.closest('form')!)
 
@@ -167,7 +167,7 @@ describe('AiTutorPage', () => {
         overview: 'Good job',
         mistakes: [
           {
-            category: 'Grammar',
+            category: 'Ngữ pháp',
             topic: 'も',
             original: 'わたしは',
             corrected: 'わたしも',
@@ -182,17 +182,14 @@ describe('AiTutorPage', () => {
       })
       renderAiTutorPage('/ai-tutor?scenario=UNIT&unit=ja.n5.u01')
 
-      const input = await screen.findByPlaceholderText(/Type your message/i)
+      const input = await screen.findByPlaceholderText(/^Nhập câu tiếng/i)
       fireEvent.change(input, { target: { value: 'はじめまして' } })
       fireEvent.submit(input.closest('form')!)
-      fireEvent.click(await screen.findByText('✨ End & review session'))
+      fireEvent.click(await screen.findByText('✨ Kết thúc và xem nhận xét'))
       fireEvent.click(await screen.findByText('Kết thúc & Nhận đánh giá'))
 
-      expect(await screen.findByText(/1 mistake saved/)).toBeInTheDocument()
-      expect(screen.getByRole('link', { name: 'mistake book' })).toHaveAttribute(
-        'href',
-        '/mistakes',
-      )
+      expect(await screen.findByText(/Đã lưu 1 lỗi/)).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'sổ lỗi' })).toHaveAttribute('href', '/mistakes')
     })
 
     it('asks for a unit before sending, and offers only finished units', async () => {
@@ -200,16 +197,16 @@ describe('AiTutorPage', () => {
       renderAiTutorPage()
 
       fireEvent.click(await screen.findByText('📘 A unit I learned'))
-      const select = await screen.findByLabelText('Unit to talk about')
+      const select = await screen.findByLabelText('Chương muốn nói')
       fireEvent.mouseDown(select)
       expect(await screen.findByText('N5 · Greetings')).toBeInTheDocument()
       expect(screen.queryByText('N5 · Family')).not.toBeInTheDocument()
 
-      const input = screen.getByPlaceholderText(/Type your message/i)
+      const input = screen.getByPlaceholderText(/^Nhập câu tiếng/i)
       fireEvent.change(input, { target: { value: 'hi' } })
       fireEvent.submit(input.closest('form')!)
 
-      expect(await screen.findByText('Choose the unit to talk about first.')).toBeInTheDocument()
+      expect(await screen.findByText('Bạn chọn chương muốn nói trước nhé.')).toBeInTheDocument()
       expect(sendConversationMessage).not.toHaveBeenCalled()
     })
   })
@@ -225,7 +222,7 @@ describe('AiTutorPage', () => {
 
     renderAiTutorPage()
 
-    const input = await screen.findByPlaceholderText(/Type your message/i)
+    const input = await screen.findByPlaceholderText(/^Nhập câu tiếng/i)
     fireEvent.change(input, { target: { value: 'Hello AI' } })
 
     const form = input.closest('form')
@@ -254,13 +251,13 @@ describe('AiTutorPage', () => {
 
     renderAiTutorPage()
 
-    // Switch to Grammar tab
-    const grammarTab = screen.getByText('Grammar Clinic')
+    // Switch to the grammar tab
+    const grammarTab = screen.getByText('Hỏi ngữ pháp')
     fireEvent.click(grammarTab)
 
-    expect(await screen.findByText('Grammar Clinic & Guide')).toBeInTheDocument()
+    expect(await screen.findByText('Hỏi ngữ pháp')).toBeInTheDocument()
 
-    const askInput = screen.getByPlaceholderText(/When should I use/i)
+    const askInput = await screen.findByPlaceholderText(/^Ví dụ: Khi nào dùng/i)
     fireEvent.change(askInput, { target: { value: 'Explain wa vs ga' } })
 
     const form = askInput.closest('form')
@@ -304,7 +301,7 @@ describe('AiTutorPage', () => {
     }
 
     async function send(text: string) {
-      const input = await screen.findByPlaceholderText(/Type your message/i)
+      const input = await screen.findByPlaceholderText(/^Nhập câu tiếng/i)
       await waitFor(() => expect(input).toBeEnabled())
       fireEvent.change(input, { target: { value: text } })
       fireEvent.submit(input.closest('form')!)
@@ -338,7 +335,11 @@ describe('AiTutorPage', () => {
       await act(() => vi.advanceTimersByTimeAsync(10_000))
 
       expect(await screen.findByText('Great, me too!')).toBeInTheDocument()
-      expect(screen.queryByText(/reply was interrupted/i)).not.toBeInTheDocument()
+      expect(
+        screen.queryByText(
+          /Câu trả lời của AI bị ngắt giữa chừng\. Tin nhắn của bạn đã được lưu, gửi lại để tiếp tục\./i,
+        ),
+      ).not.toBeInTheDocument()
     })
 
     it('keeps the learner message when the reply stream is cut off', async () => {
@@ -354,7 +355,11 @@ describe('AiTutorPage', () => {
       await send("I'm fine")
       await act(() => vi.advanceTimersByTimeAsync(10_000))
 
-      expect(await screen.findByText(/reply was interrupted/i)).toBeInTheDocument()
+      expect(
+        await screen.findByText(
+          /Câu trả lời của AI bị ngắt giữa chừng\. Tin nhắn của bạn đã được lưu, gửi lại để tiếp tục\./i,
+        ),
+      ).toBeInTheDocument()
       expect(screen.getByText("I'm fine")).toBeInTheDocument()
     })
 
@@ -367,7 +372,11 @@ describe('AiTutorPage', () => {
 
       await send("I'm fine")
 
-      expect(await screen.findByText(/reply was interrupted/i)).toBeInTheDocument()
+      expect(
+        await screen.findByText(
+          /Câu trả lời của AI bị ngắt giữa chừng\. Tin nhắn của bạn đã được lưu, gửi lại để tiếp tục\./i,
+        ),
+      ).toBeInTheDocument()
       expect(screen.getByText("I'm fine")).toBeInTheDocument()
     })
 
@@ -418,7 +427,7 @@ describe('AiTutorPage', () => {
       fireEvent.click(await screen.findByRole('button', { name: /^xoá$/i }))
 
       await waitFor(() => expect(api.deleteConversation).toHaveBeenCalledWith(42))
-      expect(await within(drawer).findByText(/no previous chats yet/i)).toBeInTheDocument()
+      expect(await within(drawer).findByText(/Chưa có cuộc trò chuyện nào\./i)).toBeInTheDocument()
     })
   })
 
@@ -430,7 +439,7 @@ describe('AiTutorPage', () => {
     })
     renderAiTutorPage()
 
-    const input = await screen.findByPlaceholderText(/Type your message/i)
+    const input = await screen.findByPlaceholderText(/^Nhập câu tiếng/i)
     await waitFor(() => expect(input).toBeEnabled())
     fireEvent.change(input, { target: { value: 'Excuse me, where is the station?' } })
     fireEvent.submit(input.closest('form')!)

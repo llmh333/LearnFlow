@@ -124,16 +124,16 @@ describe('ReviewPage', () => {
 
     // 1. See あ, pick its romaji (wrong on purpose).
     fireEvent.click(await screen.findByRole('button', { name: 'i' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     // 2. Hear い, pick the kana.
-    expect(screen.getByText('Pick the kana you hear')).toBeInTheDocument()
+    expect(screen.getByText('Chọn chữ bạn nghe được')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'い' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     // 3. Write う, reveal the strokes and grade yourself.
-    fireEvent.click(screen.getByRole('button', { name: 'Show stroke order' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Hard' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Xem thứ tự nét' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Khó' }))
 
-    expect(await screen.findByText('Done: 3 cards reviewed.')).toBeInTheDocument()
+    expect(await screen.findByText('Xong! Bạn đã ôn 3 thẻ.')).toBeInTheDocument()
     expect(submitReview).toHaveBeenNthCalledWith(
       1,
       10,
@@ -195,12 +195,12 @@ describe('ReviewPage', () => {
     )
 
     fireEvent.click(await screen.findByRole('button', { name: 'tem (thư)' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
-    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'kitte' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
+    fireEvent.change(screen.getByLabelText('Câu trả lời của bạn'), { target: { value: 'kitte' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
 
-    expect(await screen.findByText('Done: 2 cards reviewed.')).toBeInTheDocument()
+    expect(await screen.findByText('Xong! Bạn đã ôn 2 thẻ.')).toBeInTheDocument()
     expect(submitReview).toHaveBeenNthCalledWith(
       1,
       20,
@@ -240,12 +240,12 @@ describe('ReviewPage', () => {
     DUE.totalDue = 1
     renderPage()
 
-    expect(await screen.findByText('Pick the missing part')).toBeInTheDocument()
+    expect(await screen.findByText('Chọn phần còn thiếu')).toBeInTheDocument()
     expect(screen.getByText('N1 は N2 です')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'は' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
 
-    expect(await screen.findByText('Done: 1 cards reviewed.')).toBeInTheDocument()
+    expect(await screen.findByText('Xong! Bạn đã ôn 1 thẻ.')).toBeInTheDocument()
     expect(submitReview).toHaveBeenCalledWith(
       30,
       expect.objectContaining({ questionType: 'GRAMMAR_CLOZE', correct: true }),
@@ -276,14 +276,14 @@ describe('ReviewPage', () => {
     ]
     renderPage()
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Fix your mistakes (1)' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Sửa lỗi (1)' }))
     for (const piece of sentencePieces(SENTENCE.text)) {
       fireEvent.click(screen.getByRole('button', { name: piece }))
     }
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
 
-    expect(await screen.findByText('Mistakes practised!')).toBeInTheDocument()
+    expect(await screen.findByText('Đã luyện lại các lỗi!')).toBeInTheDocument()
     expect(finishPractice).toHaveBeenCalledWith(
       expect.objectContaining({
         attempts: [{ skill: 'WRITING', sentenceId: 601, kanaId: undefined, score: 100 }],
@@ -328,12 +328,12 @@ describe('ReviewPage', () => {
     )
 
     expect(await screen.findByText('quả táo')).toBeInTheDocument()
-    expect(screen.getByPlaceholderText('Type the word')).toBeInTheDocument()
-    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: ' Apple ' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    expect(screen.getByPlaceholderText('Gõ từ này')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Câu trả lời của bạn'), { target: { value: ' Apple ' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
 
-    expect(await screen.findByText('Done: 1 cards reviewed.')).toBeInTheDocument()
+    expect(await screen.findByText('Xong! Bạn đã ôn 1 thẻ.')).toBeInTheDocument()
     expect(submitReview).toHaveBeenCalledWith(
       40,
       expect.objectContaining({ questionType: 'MEANING_TO_SPELLING', correct: true }),

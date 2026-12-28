@@ -92,10 +92,10 @@ describe('AppLayout', () => {
     renderLayout()
 
     for (const [name, href] of [
-      [/today/i, '/today'],
-      [/learning path/i, '/courses'],
-      [/review/i, '/review'],
-      [/me & progress/i, '/me'],
+      [/Hôm nay/i, '/today'],
+      [/Lộ trình/i, '/courses'],
+      [/Ôn tập/i, '/review'],
+      [/Tôi và tiến độ/i, '/me'],
     ] as const) {
       expect(screen.getAllByRole('link', { name })[0]).toHaveAttribute('href', href)
     }
@@ -110,18 +110,18 @@ describe('AppLayout', () => {
   it('shows the real streak, today’s plan and course progress instead of sample numbers', () => {
     renderLayout('/review')
 
-    expect(screen.getByLabelText('3 day streak')).toHaveTextContent('3 Days')
-    expect(screen.getByText('1 / 2 Done')).toBeInTheDocument()
+    expect(screen.getByLabelText('Chuỗi 3 ngày')).toHaveTextContent('3 ngày')
+    expect(screen.getByText('1 / 2 xong')).toBeInTheDocument()
     expect(screen.getByText('Hiragana: か row')).toBeInTheDocument()
-    expect(screen.getByText('3 of 12 lessons done')).toBeInTheDocument()
-    expect(screen.getByText('25% done')).toBeInTheDocument()
-    expect(screen.queryByText('7 Days')).not.toBeInTheDocument()
+    expect(screen.getByText('Xong 3 trên 12 bài')).toBeInTheDocument()
+    expect(screen.getByText('25%')).toBeInTheDocument()
+    expect(screen.queryByText('7 ngày')).not.toBeInTheDocument()
   })
 
   it('leaves the streak to the Today page instead of showing it twice', () => {
     renderLayout('/today')
 
-    expect(screen.queryByLabelText('3 day streak')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Chuỗi 3 ngày')).not.toBeInTheDocument()
   })
 
   it('renders the page inside the layout', () => {

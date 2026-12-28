@@ -25,21 +25,21 @@ function renderBuilder(onDone = vi.fn()) {
 }
 
 function tap(piece: string) {
-  fireEvent.click(within(screen.getByLabelText('Pieces')).getByRole('button', { name: piece }))
+  fireEvent.click(within(screen.getByLabelText('Các mảnh')).getByRole('button', { name: piece }))
 }
 
 describe('SentenceBuilder', () => {
   it('checks the pieces in the order they were placed', () => {
     const onDone = renderBuilder()
-    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Kiểm tra' })).toBeDisabled()
 
     tap('私は')
     tap('学生')
     tap('です')
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Correct!')
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Đúng rồi!')
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     expect(onDone).toHaveBeenCalledWith(true)
   })
 
@@ -47,15 +47,15 @@ describe('SentenceBuilder', () => {
     const onDone = renderBuilder()
     tap('学生')
     fireEvent.click(
-      within(screen.getByLabelText('Your sentence')).getByRole('button', { name: '学生' }),
+      within(screen.getByLabelText('Câu của bạn')).getByRole('button', { name: '学生' }),
     )
     tap('です')
     tap('私は')
     tap('学生')
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
 
     expect(screen.getByRole('status')).toHaveTextContent('私は学生です。')
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     expect(onDone).toHaveBeenCalledWith(false)
   })
 })

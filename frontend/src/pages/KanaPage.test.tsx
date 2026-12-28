@@ -55,14 +55,16 @@ describe('KanaPage', () => {
     )
     expect(screen.getByRole('link', { name: 'Hàng あ' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Hàng さ/ })).not.toBeInTheDocument()
-    expect(screen.getByLabelText('Hàng さ (locked)')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Continue learning' })).toBeEnabled()
-    expect(screen.getByRole('button', { name: /Take the test/ })).toBeInTheDocument()
+    expect(screen.getByLabelText('Hàng さ (chưa mở)')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Học tiếp' })).toBeEnabled()
+    expect(
+      screen.getByRole('button', { name: /Biết rồi\? Làm bài kiểm tra để bỏ qua/ }),
+    ).toBeInTheDocument()
   })
 
   it('shows how many reviews are due', async () => {
     renderPage()
 
-    expect(await screen.findByRole('button', { name: 'Review (4)' })).toBeEnabled()
+    expect(await screen.findByRole('button', { name: 'Ôn tập (4)' })).toBeEnabled()
   })
 })

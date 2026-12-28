@@ -25,9 +25,9 @@ export function AiQuotaNotice({ error, userTimezone, onOpenProfile }: AiQuotaNot
   // Non-429 errors render as regular alerts
   if (!isQuota429) {
     const message =
-      error instanceof Error && error.message
+      error instanceof Error && error.message && !(error instanceof ApiError)
         ? error.message
-        : 'Something went wrong. Please try again.'
+        : 'AI chưa trả lời được. Lượt này không bị tính, bạn thử lại nhé.'
     return (
       <Alert
         type="error"

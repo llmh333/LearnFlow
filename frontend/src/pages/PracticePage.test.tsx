@@ -75,7 +75,7 @@ function kana(id: number, character: string, romaji: string): Kana {
   }
 }
 
-const start = () => fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+const start = () => fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu' }))
 
 describe('PracticePage', () => {
   beforeEach(() => {
@@ -91,11 +91,11 @@ describe('PracticePage', () => {
       kana: [],
     })
 
-    expect(screen.getByText('🗣️ Practise speaking')).toBeInTheDocument()
+    expect(screen.getByText('🗣️ Luyện nói')).toBeInTheDocument()
     fireEvent.click(screen.getByText('20'))
     start()
 
-    await screen.findByRole('button', { name: 'I said it well' })
+    await screen.findByRole('button', { name: 'Tôi nói tốt' })
     expect(requested).toEqual([{ size: 20, source: 'MIXED', unit: undefined }])
   })
 
@@ -107,8 +107,8 @@ describe('PracticePage', () => {
       kana: [],
     })
 
-    fireEvent.click(screen.getByLabelText('One unit'))
-    expect(screen.getByRole('button', { name: 'Start' })).toBeDisabled()
+    fireEvent.click(screen.getByLabelText('Một chương'))
+    expect(screen.getByRole('button', { name: 'Bắt đầu' })).toBeDisabled()
   })
 
   it('starts from mistakes when the link says so, with their count', async () => {
@@ -119,9 +119,9 @@ describe('PracticePage', () => {
       kana: [],
     })
 
-    expect(await screen.findByLabelText('My mistakes (2)')).toBeChecked()
+    expect(await screen.findByLabelText('Lỗi của tôi (2)')).toBeChecked()
     start()
-    expect(await screen.findByText('No mistakes to practise again')).toBeInTheDocument()
+    expect(await screen.findByText('Không còn lỗi nào cần luyện lại')).toBeInTheDocument()
   })
 
   it('saves the session with its time and shows each score (D58, D59)', async () => {
@@ -133,11 +133,11 @@ describe('PracticePage', () => {
     })
     start()
 
-    fireEvent.click(await screen.findByRole('button', { name: 'I said it well' }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Not yet' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Tôi nói tốt' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Chưa được' }))
 
-    expect(await screen.findByText('Practice done!')).toBeInTheDocument()
-    const results = screen.getByRole('list', { name: 'Results' })
+    expect(await screen.findByText('Luyện xong!')).toBeInTheDocument()
+    const results = screen.getByRole('list', { name: 'Kết quả' })
     expect(within(results).getByText('100%')).toBeInTheDocument()
     expect(within(results).getByText('30%')).toBeInTheDocument()
     await waitFor(() => expect(saved).toHaveLength(1))
@@ -156,10 +156,10 @@ describe('PracticePage', () => {
       kana: [],
     })
     start()
-    fireEvent.click(await screen.findByRole('button', { name: 'I said it well' }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Not yet' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Tôi nói tốt' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Chưa được' }))
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Practise the 1 weak one again' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Luyện lại 1 câu còn yếu' }))
 
     expect(await screen.findByText('Đây là quyển sách.')).toBeInTheDocument()
     expect(screen.queryByText('Tôi là sinh viên.')).not.toBeInTheDocument()
@@ -174,11 +174,11 @@ describe('PracticePage', () => {
     })
     start()
 
-    expect(await screen.findByText('Pick how it is read')).toBeInTheDocument()
+    expect(await screen.findByText('Chọn cách đọc')).toBeInTheDocument()
     const shown = screen.getByText(/^[あい]$/).textContent
     fireEvent.click(screen.getByRole('button', { name: shown === 'あ' ? 'a' : 'i' }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Tiếp tục' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bỏ qua' }))
 
     await waitFor(() => expect(saved).toHaveLength(1))
     expect(saved[0].attempts.map((a) => a.kanaId).sort()).toEqual([1, 2])
@@ -193,8 +193,8 @@ describe('PracticePage', () => {
       kana: [],
     })
     start()
-    fireEvent.click(await screen.findByRole('button', { name: 'I said it well' }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Back to practice' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Tôi nói tốt' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Về phần luyện tập' }))
     expect(screen.getByText('practice hub')).toBeInTheDocument()
   })
 
@@ -205,6 +205,6 @@ describe('PracticePage', () => {
       sentences: [],
       kana: [],
     })
-    expect(screen.getByText('Unknown skill.')).toBeInTheDocument()
+    expect(screen.getByText('Không có kỹ năng này.')).toBeInTheDocument()
   })
 })

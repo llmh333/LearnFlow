@@ -17,7 +17,7 @@ function scoreClass(score: number | null): string {
 function duration(seconds: number): string {
   const m = Math.floor(seconds / 60)
   const s = seconds % 60
-  return m > 0 ? `${m} min ${s} s` : `${s} s`
+  return m > 0 ? `${m} phút ${s} giây` : `${s} s`
 }
 
 /**
@@ -63,11 +63,11 @@ export function PracticeResults({
         </span>
         <h2 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">{title}</h2>
         <p className="text-slate-500 dark:text-slate-400">
-          {average === null ? 'Nothing scored' : `Average ${average}%`} · {duration(seconds)}
+          {average === null ? 'Chưa có điểm' : `Trung bình ${average}%`} · {duration(seconds)}
         </p>
       </Flex>
 
-      <Flex component="ul" vertical gap={8} aria-label="Results" className="m-0 list-none p-0">
+      <Flex component="ul" vertical gap={8} aria-label="Kết quả" className="m-0 list-none p-0">
         {results.map((r) => (
           <Flex
             component="li"
@@ -86,19 +86,19 @@ export function PracticeResults({
                 scoreClass(r.score),
               )}
             >
-              {r.score === null ? 'Skipped' : `${r.score}%`}
+              {r.score === null ? 'Đã bỏ qua' : `${r.score}%`}
             </span>
           </Flex>
         ))}
       </Flex>
 
       {saveFailed && (
-        <Alert type="error" showIcon title="Could not save your practice. Please try again." />
+        <Alert type="error" showIcon title="Chưa lưu được kết quả. Bạn thử lại nhé." />
       )}
       <Flex vertical gap={8}>
         {onRetry && weak.length > 0 && (
           <Button type="button" variant="primary" disabled={saving} onClick={() => onRetry(weak)}>
-            Practise the {weak.length} weak {weak.length === 1 ? 'one' : 'ones'} again
+            Luyện lại {weak.length} câu còn yếu
           </Button>
         )}
         {children}
@@ -108,7 +108,7 @@ export function PracticeResults({
           disabled={saving}
           onClick={onBack}
         >
-          {saving ? 'Saving…' : backLabel}
+          {saving ? 'Đang lưu…' : backLabel}
         </Button>
       </Flex>
     </Flex>

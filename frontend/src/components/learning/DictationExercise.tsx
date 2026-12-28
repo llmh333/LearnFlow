@@ -24,7 +24,7 @@ export function PlayPrompt({ text }: { text: string }) {
         type="button"
         variant="sky"
         className="h-20 w-20 rounded-full p-0 text-3xl"
-        aria-label="Play the sentence"
+        aria-label="Nghe câu"
         onClick={() => speak(text, study.code, { rate })}
       >
         <SoundOutlined />
@@ -34,7 +34,7 @@ export function PlayPrompt({ text }: { text: string }) {
         options={RATES}
         value={rate}
         onChange={(v) => setRate(Number(v))}
-        aria-label="Playback speed"
+        aria-label="Tốc độ đọc"
       />
     </Flex>
   )
@@ -58,7 +58,7 @@ export function DictationExercise({
       <TypingAnswer
         spelling
         prompt={<PlayPrompt text={sentence.text} />}
-        instruction="Type what you hear"
+        instruction="Gõ lại câu bạn nghe được"
         answer={sentence.text}
         matches={sameWords}
         onAnswer={(correct) => onDone(correct)}
@@ -70,7 +70,7 @@ export function DictationExercise({
     <TypingAnswer
       pinyin={pinyin}
       prompt={<PlayPrompt text={sentence.text} />}
-      instruction="Type what you hear"
+      instruction="Gõ lại câu bạn nghe được"
       answer={reading}
       matches={pinyin ? undefined : soundsTheSame}
       shownAnswer={`${sentence.text} (${reading})`}

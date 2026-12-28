@@ -21,7 +21,7 @@ export function GrammarPointPage() {
 
   const back = (
     <Link to="/grammar" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
-      <ArrowLeftOutlined /> Grammar book
+      <ArrowLeftOutlined /> Sổ ngữ pháp
     </Link>
   )
 
@@ -40,7 +40,7 @@ export function GrammarPointPage() {
         <Alert
           type="error"
           showIcon
-          title={notFound ? 'This grammar point does not exist.' : 'Could not load it.'}
+          title={notFound ? 'Không có mẫu ngữ pháp này.' : 'Chưa tải được.'}
         />
       </Flex>
     )
@@ -69,7 +69,7 @@ export function GrammarPointPage() {
         {grammar.explanationVi}
       </p>
       <Flex vertical gap={8}>
-        <h2 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">Examples</h2>
+        <h2 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">Ví dụ</h2>
         {grammar.examples.map((s) => (
           <Flex
             key={s.key}
@@ -94,7 +94,7 @@ export function GrammarPointPage() {
       {lessons.length > 0 && (
         <Flex vertical gap={8}>
           <h2 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
-            Taught in
+            Dạy trong bài
           </h2>
           {lessons.map((l) => (
             <Link
@@ -109,11 +109,11 @@ export function GrammarPointPage() {
       )}
       {openMistakes > 0 && (
         <Link to="/mistakes" className="text-sm font-bold text-red-500">
-          {openMistakes} open {openMistakes === 1 ? 'mistake' : 'mistakes'} about this point
+          {openMistakes} lỗi chưa sửa về mẫu này
         </Link>
       )}
       <Button type="button" variant="sky" onClick={() => setAskOpen(true)}>
-        ✨ Ask AI
+        ✨ Hỏi AI
       </Button>
       <AskAiDrawer
         open={askOpen}

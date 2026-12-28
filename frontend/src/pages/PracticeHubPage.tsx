@@ -21,20 +21,20 @@ function RoleplayCard({ dialogues }: { dialogues: number }) {
         </span>
         <Flex vertical>
           <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">
-            Role-play a conversation
+            Đóng vai hội thoại
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            Take a part in a dialogue: hear the other person, then say your line.
+            Nhận một vai: nghe người kia nói, rồi nói câu của bạn.
           </p>
         </Flex>
       </Flex>
       {open ? (
         <Button type="button" variant="sky" onClick={() => navigate('/practice/roleplay')}>
-          Choose a dialogue ({dialogues})
+          Chọn hội thoại ({dialogues})
         </Button>
       ) : (
         <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-          Unlocks with the first N5 lesson that has a dialogue.
+          Mở khi bạn học tới bài đầu tiên có hội thoại.
         </p>
       )}
     </Flex>
@@ -55,16 +55,16 @@ function TalkUnitCard({ open }: { open: boolean }) {
           🤖
         </span>
         <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">
-          Talk with AI about a unit
+          Nói với AI về một chương
         </h2>
       </Flex>
       {open ? (
         <Button type="button" variant="sky" onClick={() => navigate('/ai-tutor?scenario=UNIT')}>
-          Choose a unit
+          Chọn chương
         </Button>
       ) : (
         <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-          Unlocks after your first lesson.
+          Mở sau bài học đầu tiên.
         </p>
       )}
     </Flex>
@@ -81,14 +81,14 @@ function MistakesCard({ skills }: { skills: PracticeSkillCard[] }) {
       vertical
       gap={12}
       role="region"
-      aria-label="To practise again"
+      aria-label="Cần luyện lại"
       className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-5 dark:border-amber-800 dark:bg-amber-950/40"
     >
       <h2 className="text-lg font-extrabold text-amber-900 dark:text-amber-200">
-        {total} to practise again
+        {total} câu cần luyện lại
       </h2>
       <p className="text-sm text-amber-800 dark:text-amber-300">
-        These scored under 50%. They come back in Review; a quick round now helps too.
+        Các câu này dưới 50%. Chúng sẽ quay lại khi bạn ôn tập, luyện ngay bây giờ cũng tốt.
       </p>
       <Flex wrap gap={8}>
         {withMistakes.map((s) => (
@@ -107,7 +107,7 @@ function MistakesCard({ skills }: { skills: PracticeSkillCard[] }) {
         to="/mistakes"
         className="text-sm font-bold text-amber-900 underline dark:text-amber-200"
       >
-        Open my mistake book
+        Mở sổ lỗi
       </Link>
     </Flex>
   )
@@ -135,21 +135,19 @@ function SkillCard({ card }: { card: PracticeSkillCard }) {
           </span>
           <h3 className="text-base font-extrabold text-slate-800 dark:text-slate-100">{label}</h3>
         </Flex>
-        {card.suggested && <Tag color="green">Suggested</Tag>}
+        {card.suggested && <Tag color="green">Nên luyện</Tag>}
       </Flex>
       {card.score === null ? (
-        <p className="text-sm text-slate-500 dark:text-slate-400">Not practised yet</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Chưa luyện</p>
       ) : (
         <Flex vertical gap={2}>
           <Progress
             percent={card.score}
             size="small"
             strokeColor="#58cc02"
-            aria-label={`${label} score`}
+            aria-label={`Điểm ${label}`}
           />
-          <span className="text-xs text-slate-500">
-            {card.count} {card.count === 1 ? 'exercise' : 'exercises'} in 30 days
-          </span>
+          <span className="text-xs text-slate-500">{card.count} bài trong 30 ngày</span>
         </Flex>
       )}
       {card.open ? (
@@ -158,11 +156,11 @@ function SkillCard({ card }: { card: PracticeSkillCard }) {
           variant={card.suggested ? 'primary' : 'secondary'}
           onClick={() => navigate(`/practice/${card.skill.toLowerCase()}`)}
         >
-          Practise {label.toLowerCase()}
+          Luyện {label.toLowerCase()}
         </Button>
       ) : (
         <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-          Unlocks after your first N5 lesson.
+          Mở sau bài học đầu tiên.
         </p>
       )}
     </Flex>
@@ -177,8 +175,8 @@ function Hub({ overview }: { overview: PracticeOverview }) {
         <Alert
           type="info"
           showIcon
-          title="Nothing to practise yet"
-          description="Finish your first lesson: everything it teaches shows up here."
+          title="Chưa có gì để luyện"
+          description="Bạn học xong bài đầu tiên thì nội dung của bài hiện ở đây."
         />
       )}
       <RoleplayCard dialogues={overview.dialogues} />
@@ -199,9 +197,9 @@ export function PracticeHubPage() {
   return (
     <Flex vertical gap={20} className="mx-auto w-full max-w-2xl px-4 py-6">
       <Flex vertical gap={4}>
-        <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">Practice</h1>
+        <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">Luyện tập</h1>
         <p className="text-slate-500 dark:text-slate-400">
-          Train listening, speaking, reading and writing with what you have learned.
+          Luyện nghe, nói, đọc, viết bằng những gì bạn đã học.
         </p>
       </Flex>
       {overview.isLoading ? (
@@ -209,7 +207,7 @@ export function PracticeHubPage() {
           <Spin />
         </Flex>
       ) : overview.isError || !overview.data ? (
-        <Alert type="error" showIcon title="Could not load your practice." />
+        <Alert type="error" showIcon title="Chưa tải được phần luyện tập." />
       ) : (
         <Hub overview={overview.data} />
       )}

@@ -49,9 +49,9 @@ describe('ProfileDialog', () => {
 
     // antd Select shows the chosen option as text; pick new ones from the opened dropdown.
     expect(await screen.findByText('Asia/Ho_Chi_Minh')).toBeInTheDocument()
-    await choose('Goal', 'Pass the JLPT')
-    await choose('Minutes per day', '15 minutes')
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await choose('Mục tiêu', 'Thi chứng chỉ')
+    await choose('Số phút mỗi ngày', '15 phút')
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu' }))
 
     await waitFor(() => expect(onClose).toHaveBeenCalled())
     expect(updateProfile.mock.calls[0][0]).toEqual({
