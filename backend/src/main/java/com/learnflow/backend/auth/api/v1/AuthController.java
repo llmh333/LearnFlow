@@ -4,6 +4,7 @@ import com.learnflow.backend.auth.AuthService;
 import com.learnflow.backend.auth.AuthSession;
 import com.learnflow.backend.auth.PasswordResetService;
 import com.learnflow.backend.auth.dto.request.ChangePasswordRequest;
+import com.learnflow.backend.auth.dto.request.DeleteAccountRequest;
 import com.learnflow.backend.auth.dto.request.ForgotPasswordRequest;
 import com.learnflow.backend.auth.dto.request.LoginRequest;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
@@ -74,9 +75,15 @@ public class AuthController {
         if (refreshToken != null && !refreshToken.isBlank()) {
             authService.logout(refreshToken);
         }
-        return ResponseEntity.noContent()
-                .header(HttpHeaders.SET_COOKIE, refreshCookie("", Duration.ZERO).toString())
-                .build();
+        return withoutRefreshCookie();
+    }
+
+    @PostMapping(ApiPaths.V1.Auth.DELETE_ACCOUNT)
+    public ResponseEntity<Void> deleteAccount(
+            @AuthenticationPrincipal Long userId,
+            @Valid @RequestBody DeleteAccountRequest request) {
+        authService.deleteAccount(userId, request);
+        return withoutRefreshCookie();
     }
 
     @PostMapping(ApiPaths.V1.Auth.CHANGE_PASSWORD)
@@ -119,6 +126,12 @@ public class AuthController {
                         HttpHeaders.SET_COOKIE,
                         refreshCookie(session.refreshToken(), maxAge).toString())
                 .body(session.response());
+    }
+
+    private static ResponseEntity<Void> withoutRefreshCookie() {
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, refreshCookie("", Duration.ZERO).toString())
+                .build();
     }
 
     private static ResponseCookie refreshCookie(String value, Duration maxAge) {

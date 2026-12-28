@@ -1,6 +1,8 @@
 package com.learnflow.backend.ai.provider;
 
 import com.learnflow.backend.ai.AIProperties;
+import com.learnflow.backend.ai.AiTokenUsageService;
+import com.learnflow.backend.ai.domain.AiOperation;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -45,9 +47,12 @@ public class ClaudeAIProvider implements AIProvider {
     private final RestClient restClient;
     private final AIProperties properties;
     private final ObjectMapper objectMapper;
+    private final AiTokenUsageService tokenUsage;
     private final String model;
 
-    public ClaudeAIProvider(AIProperties properties, ObjectMapper objectMapper) {
+    public ClaudeAIProvider(
+            AIProperties properties, ObjectMapper objectMapper, AiTokenUsageService tokenUsage) {
+        this.tokenUsage = tokenUsage;
         this.properties = properties;
         this.objectMapper = objectMapper;
         this.model =
@@ -73,7 +78,10 @@ public class ClaudeAIProvider implements AIProvider {
         String system =
                 AIPrompts.grammarExplain(
                         request.languageCode(), request.currentLevel(), request.context());
-        return extractText(post(baseBody(system, List.of(userMessage(request.question())))));
+        return extractText(
+                post(
+                        AiOperation.GRAMMAR_EXPLAIN,
+                        baseBody(system, List.of(userMessage(request.question())))));
     }
 
     @Override
@@ -91,6 +99,7 @@ public class ClaudeAIProvider implements AIProvider {
                         "required", List.of("examples"));
         Map<String, Object> input =
                 callTool(
+                        AiOperation.EXAMPLES,
                         system,
                         "Generate examples for: " + request.word(),
                         toolSpec("generate_examples", "Return example sentences", schema));
@@ -113,6 +122,7 @@ public class ClaudeAIProvider implements AIProvider {
                         "required", List.of("corrected", "explanation"));
         Map<String, Object> input =
                 callTool(
+                        AiOperation.SENTENCE_CORRECTION,
                         system,
                         request.text(),
                         toolSpec(
@@ -157,6 +167,7 @@ public class ClaudeAIProvider implements AIProvider {
                         "required", List.of("category", "topic"));
         Map<String, Object> input =
                 callTool(
+                        AiOperation.MISTAKE_ANALYSIS,
                         system,
                         userMessage,
                         toolSpec(
@@ -170,7 +181,7 @@ public class ClaudeAIProvider implements AIProvider {
     @Override
     public String continueConversation(ConversationRequest request) {
         Map<String, Object> body = conversationBody(request);
-        return extractText(post(body));
+        return extractText(post(AiOperation.CONVERSATION, body));
     }
 
     @Override
@@ -178,7 +189,7 @@ public class ClaudeAIProvider implements AIProvider {
             ConversationRequest request, Consumer<String> onDelta, Runnable onComplete) {
         Map<String, Object> body = conversationBody(request);
         body.put("stream", true);
-        streamPost(body, onDelta);
+        streamPost(AiOperation.CONVERSATION, body, onDelta);
         onComplete.run();
     }
 
@@ -291,7 +302,9 @@ public class ClaudeAIProvider implements AIProvider {
                                 schema)));
         body.put("tool_choice", Map.of("type", "tool", "name", "summarize_conversation"));
 
-        Map<String, Object> input = extractToolInput(post(body), "summarize_conversation");
+        Map<String, Object> input =
+                extractToolInput(
+                        post(AiOperation.CONVERSATION_SUMMARY, body), "summarize_conversation");
         return toConversationSummary(input);
     }
 
@@ -350,11 +363,11 @@ public class ClaudeAIProvider implements AIProvider {
     }
 
     private Map<String, Object> callTool(
-            String system, String userMessage, Map<String, Object> tool) {
+            AiOperation operation, String system, String userMessage, Map<String, Object> tool) {
         Map<String, Object> body = baseBody(system, List.of(userMessage(userMessage)));
         body.put("tools", List.of(tool));
         body.put("tool_choice", Map.of("type", "tool", "name", tool.get("name")));
-        return extractToolInput(post(body), (String) tool.get("name"));
+        return extractToolInput(post(operation, body), (String) tool.get("name"));
     }
 
     private Map<String, Object> baseBody(String system, List<Map<String, Object>> messages) {
@@ -405,7 +418,7 @@ public class ClaudeAIProvider implements AIProvider {
     }
 
     @SuppressWarnings("unchecked")
-    private Map<String, Object> post(Map<String, Object> body) {
+    private Map<String, Object> post(AiOperation operation, Map<String, Object> body) {
         RuntimeException lastError = null;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             try {
@@ -414,7 +427,7 @@ public class ClaudeAIProvider implements AIProvider {
                 if (response == null) {
                     throw new AIProviderException("AI response body was empty");
                 }
-                logUsage(response);
+                recordUsage(operation, objectMapper.valueToTree(response));
                 return response;
             } catch (RestClientException e) {
                 lastError = e;
@@ -432,7 +445,8 @@ public class ClaudeAIProvider implements AIProvider {
      * Streams the response body as Anthropic's SSE format, calling {@code onDelta} for each {@code
      * content_block_delta} text fragment. Retries once on failure, same as {@link #post}.
      */
-    private void streamPost(Map<String, Object> body, Consumer<String> onDelta) {
+    private void streamPost(
+            AiOperation operation, Map<String, Object> body, Consumer<String> onDelta) {
         RuntimeException lastError = null;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             try {
@@ -445,7 +459,7 @@ public class ClaudeAIProvider implements AIProvider {
                             if (response.getStatusCode().isError()) {
                                 throw response.createException();
                             }
-                            readSseStream(response.getBody(), onDelta);
+                            readSseStream(operation, response.getBody(), onDelta);
                             return null;
                         });
                 return;
@@ -461,9 +475,12 @@ public class ClaudeAIProvider implements AIProvider {
         throw new AIProviderException("Failed to stream from Claude API", lastError);
     }
 
-    private void readSseStream(java.io.InputStream body, Consumer<String> onDelta) {
+    private void readSseStream(
+            AiOperation operation, java.io.InputStream body, Consumer<String> onDelta) {
         try (BufferedReader reader =
                 new BufferedReader(new InputStreamReader(body, StandardCharsets.UTF_8))) {
+            int inputTokens = 0;
+            int outputTokens = 0;
             String line;
             while ((line = reader.readLine()) != null) {
                 if (!line.startsWith("data:")) {
@@ -483,22 +500,26 @@ public class ClaudeAIProvider implements AIProvider {
                     if ("text_delta".equals(delta.path("type").asString(""))) {
                         onDelta.accept(delta.path("text").asString(""));
                     }
+                } else if ("message_start".equals(type)) {
+                    inputTokens = event.path("message").path("usage").path("input_tokens").asInt(0);
+                } else if ("message_delta".equals(type)) {
+                    outputTokens = event.path("usage").path("output_tokens").asInt(0);
                 } else if ("message_stop".equals(type)) {
-                    return;
+                    break;
                 }
             }
+            tokenUsage.record(model, operation, inputTokens, outputTokens);
         } catch (IOException e) {
             throw new AIProviderException("Failed to read Claude streaming response", e);
         }
     }
 
-    private void logUsage(Map<String, Object> response) {
-        Object usage = response.get("usage");
-        if (usage instanceof Map<?, ?> usageMap) {
-            log.info(
-                    "Claude usage - input_tokens={}, output_tokens={}",
-                    usageMap.get("input_tokens"),
-                    usageMap.get("output_tokens"));
-        }
+    private void recordUsage(AiOperation operation, JsonNode response) {
+        JsonNode usage = response.path("usage");
+        tokenUsage.record(
+                model,
+                operation,
+                usage.path("input_tokens").asInt(0),
+                usage.path("output_tokens").asInt(0));
     }
 }

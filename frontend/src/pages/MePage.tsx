@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { Alert, Avatar, Flex, Spin } from 'antd'
 import {
   BookOutlined,
+  CommentOutlined,
+  DeleteOutlined,
   ExclamationCircleOutlined,
   KeyOutlined,
   LogoutOutlined,
@@ -12,8 +14,10 @@ import {
   SettingOutlined,
   TableOutlined,
 } from '@ant-design/icons'
+import { DeleteAccountDialog } from '@/components/account/DeleteAccountDialog'
 import { ProfileDialog } from '@/components/account/ProfileDialog'
 import { ConfirmModal } from '@/components/common/ConfirmModal'
+import { FeedbackDialog } from '@/components/feedback/FeedbackDialog'
 import { ProgressPanel } from '@/components/learning/ProgressPanel'
 import { useAuth } from '@/hooks/useAuth'
 import { useStudyLanguage } from '@/hooks/useLanguages'
@@ -38,6 +42,8 @@ export function MePage() {
   const progress = useLearnerProgress()
   const [profileOpen, setProfileOpen] = useState(false)
   const [logoutOpen, setLogoutOpen] = useState(false)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const initial = (user?.displayName || user?.email || 'U').charAt(0).toUpperCase()
 
   return (
@@ -82,13 +88,24 @@ export function MePage() {
           <span className="flex-1">Learning settings</span>
           <RightOutlined className="text-xs text-slate-400" />
         </button>
+        <button type="button" className={ROW} onClick={() => setFeedbackOpen(true)}>
+          <CommentOutlined className="text-slate-500" />
+          <span className="flex-1">Gửi góp ý</span>
+          <RightOutlined className="text-xs text-slate-400" />
+        </button>
         <button type="button" className={`${ROW} text-red-600`} onClick={() => setLogoutOpen(true)}>
           <LogoutOutlined />
           <span className="flex-1">Log out</span>
         </button>
+        <button type="button" className={`${ROW} text-red-600`} onClick={() => setDeleteOpen(true)}>
+          <DeleteOutlined />
+          <span className="flex-1">Xoá tài khoản</span>
+        </button>
       </nav>
 
       <ProfileDialog open={profileOpen} onClose={() => setProfileOpen(false)} />
+      <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+      <DeleteAccountDialog open={deleteOpen} onClose={() => setDeleteOpen(false)} />
       <ConfirmModal
         open={logoutOpen}
         onClose={() => setLogoutOpen(false)}
