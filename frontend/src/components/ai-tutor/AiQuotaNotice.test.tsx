@@ -66,6 +66,7 @@ describe('AiQuotaNotice', () => {
     const notice = screen.getByTestId('ai-quota-exceeded-notice')
     expect(notice).toBeInTheDocument()
     expect(screen.getByText(/Đã dùng hết lượt AI hôm nay/i)).toBeInTheDocument()
+    expect(screen.queryByText(/429/)).not.toBeInTheDocument()
     expect(await screen.findByText('20 lượt gọi AI')).toBeInTheDocument()
     expect(screen.getByText(/00:00 \(nửa đêm\)/i)).toBeInTheDocument()
     expect(screen.getByText(/Asia\/Ho_Chi_Minh/i)).toBeInTheDocument()
