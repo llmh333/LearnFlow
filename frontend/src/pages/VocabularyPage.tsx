@@ -28,6 +28,7 @@ import {
 } from '@ant-design/icons'
 import { Flowy } from '@/assets'
 import { ApiError } from '@/api/client'
+import { spokenText } from '@/lib/speech'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { WordStrokeOrder } from '@/components/review/WordStrokeOrder'
 import { useLevelCounts, useWordDetail, useWords } from '@/hooks/useDictionary'
@@ -200,7 +201,10 @@ export function VocabularyPage() {
       key: 'written_reading',
       render: (_, record) => (
         <div className="flex items-center gap-3">
-          <PronounceButton word={record.reading} languageCode={selectedLanguageCode} />
+          <PronounceButton
+            word={spokenText(record, selectedLanguageCode)}
+            languageCode={selectedLanguageCode}
+          />
           <div>
             <div className="flex items-baseline gap-2">
               <span className="text-base font-black text-slate-900 dark:text-white">
@@ -546,7 +550,7 @@ export function VocabularyPage() {
                           )}
 
                           <PronounceButton
-                            word={word.reading}
+                            word={spokenText(word, selectedLanguageCode)}
                             languageCode={selectedLanguageCode}
                           />
                         </div>
@@ -698,7 +702,10 @@ export function VocabularyPage() {
                   <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
                     {wordDetail.written || wordDetail.reading}
                   </h2>
-                  <PronounceButton word={wordDetail.reading} languageCode={selectedLanguageCode} />
+                  <PronounceButton
+                    word={spokenText(wordDetail, selectedLanguageCode)}
+                    languageCode={selectedLanguageCode}
+                  />
                 </div>
 
                 {wordDetail.written && (

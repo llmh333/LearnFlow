@@ -52,6 +52,10 @@ const SECTIONS: LegalSection[] = [
           sản xuất của nó (ví dụ Chrome gửi tới Google). LearnFlow không nhận và không lưu bản ghi
           âm.
         </p>
+        <p>
+          Khi bạn bấm nghe, giọng đọc là của trình duyệt. Có giọng cần mạng: trình duyệt gửi từ hoặc
+          câu đó tới nhà sản xuất của nó để tạo tiếng.
+        </p>
       </>
     ),
   },

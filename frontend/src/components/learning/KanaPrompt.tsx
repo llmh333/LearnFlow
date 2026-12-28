@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Flex } from 'antd'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { useStudyLanguage } from '@/hooks/useLanguages'
+import { speechProblem } from '@/hooks/usePronunciation'
 import { speak } from '@/lib/speech'
 import { RubyText } from './RubyText'
 
@@ -26,20 +27,39 @@ export function KanaPrompt({ character }: { character: string }) {
 export function ListenPrompt({ text, languageCode }: { text: string; languageCode?: string }) {
   const study = useStudyLanguage()
   const lang = languageCode ?? study.code
+  const [problem, setProblem] = useState<string | null>(null)
   useEffect(() => {
-    speak(text, lang)
+    let shown = true
+    void speak(text, lang).then((result) => {
+      if (shown) setProblem(speechProblem(result, lang))
+    })
+    return () => {
+      shown = false
+    }
   }, [text, lang])
 
   return (
-    <Flex
-      vertical
-      align="center"
-      justify="center"
-      gap={8}
-      className="h-36 w-36 rounded-3xl border-2 border-b-4 border-sky-200 bg-sky-50 dark:border-sky-900 dark:bg-sky-950"
-    >
-      <PronounceButton word={text} languageCode={lang} size={36} className="h-16 w-16" />
-      <span className="text-xs font-semibold text-sky-700 dark:text-sky-300">Chạm để nghe lại</span>
+    <Flex vertical align="center" gap={8}>
+      <Flex
+        vertical
+        align="center"
+        justify="center"
+        gap={8}
+        className="h-36 w-36 rounded-3xl border-2 border-b-4 border-sky-200 bg-sky-50 dark:border-sky-900 dark:bg-sky-950"
+      >
+        <PronounceButton word={text} languageCode={lang} size={36} className="h-16 w-16" />
+        <span className="text-xs font-semibold text-sky-700 dark:text-sky-300">
+          Chạm để nghe lại
+        </span>
+      </Flex>
+      {problem && (
+        <p
+          role="status"
+          className="max-w-xs text-center text-sm text-amber-700 dark:text-amber-300"
+        >
+          {problem}
+        </p>
+      )}
     </Flex>
   )
 }

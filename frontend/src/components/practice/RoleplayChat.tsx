@@ -7,7 +7,7 @@ import { RubyText } from '@/components/learning/RubyText'
 import { ShadowingExercise } from '@/components/learning/ShadowingExercise'
 import type { ExerciseResult } from '@/components/learning/SkillPartRunner'
 import { cn } from '@/lib/cn'
-import { isSpeechSupported, speak } from '@/lib/speech'
+import { speak, stopSpeaking } from '@/lib/speech'
 import type { Passage, SentenceItem } from '@/types/domain'
 
 function Bubble({
@@ -69,14 +69,12 @@ function PartnerTurn({
     // Move on by itself once the line is spoken; "Continue" covers browsers without a voice.
     // An end that arrives after this turn is gone (cancelled, or "Continue" pressed) is ignored.
     let active = true
-    speak(sentence.text, study.code, {
-      onEnd: () => {
-        if (active) next.current()
-      },
+    void speak(sentence.text, study.code).then((result) => {
+      if (active && result === 'ended') next.current()
     })
     return () => {
       active = false
-      if (isSpeechSupported()) window.speechSynthesis.cancel()
+      stopSpeaking()
     }
   }, [sentence.text, study.code])
 
@@ -90,7 +88,7 @@ function PartnerTurn({
           size="icon"
           className="text-xl"
           aria-label="Nghe lại"
-          onClick={() => speak(sentence.text, study.code)}
+          onClick={() => void speak(sentence.text, study.code)}
         >
           <SoundOutlined />
         </Button>

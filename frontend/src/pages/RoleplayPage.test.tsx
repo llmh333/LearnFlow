@@ -38,10 +38,11 @@ vi.mock('@/api/practice', () => ({
 vi.mock('@/lib/speech', () => ({
   isSpeechSupported: () => false,
   // The partner's line is "spoken" at once.
-  speak: (text: string, _lang: string, handlers?: { onEnd?: () => void }) => {
+  speak: (text: string) => {
     spoken.push(text)
-    handlers?.onEnd?.()
+    return Promise.resolve('ended')
   },
+  stopSpeaking: () => {},
   speakAll: () => () => {},
 }))
 vi.mock('@/lib/speechRecognition', async (importOriginal) => ({
