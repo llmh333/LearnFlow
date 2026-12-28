@@ -661,7 +661,7 @@ export function VocabularyPage() {
         {!isDetailLoading && wordDetail && (
           <div className="space-y-6 animate-fade-in">
             {/* Header: Written, Reading, Pronunciation & Level */}
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-start justify-between gap-4 pb-4 pr-8 border-b border-slate-100 dark:border-slate-800">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   {wordDetail.level && (
