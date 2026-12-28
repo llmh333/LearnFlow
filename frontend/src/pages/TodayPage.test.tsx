@@ -42,9 +42,33 @@ const BASE: TodayPlan = {
   courseTitle: 'Sơ cấp N5',
   steps: [],
   allDone: false,
+  daysAway: 0,
 }
 
 describe('TodayPage', () => {
+  const review = {
+    kind: 'REVIEW' as const,
+    title: 'Ôn tập',
+    lessonKey: null,
+    cardCount: 40,
+    done: false,
+    skill: null,
+  }
+
+  it('offers a short review to a learner who was away', async () => {
+    renderToday({ ...BASE, steps: [review], daysAway: 3 })
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Ôn 5 thẻ' }))
+    expect(screen.getByText(/at \/review/)).toBeInTheDocument()
+  })
+
+  it('does not welcome back a learner who studied two days ago', async () => {
+    renderToday({ ...BASE, steps: [review], daysAway: 2 })
+
+    expect(await screen.findByRole('button', { name: 'Bắt đầu' })).toBeInTheDocument()
+    expect(screen.queryByText('Mừng bạn quay lại!')).not.toBeInTheDocument()
+  })
+
   it('shows the steps and opens the first unfinished one', async () => {
     renderToday({
       ...BASE,

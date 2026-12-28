@@ -390,6 +390,13 @@ export interface TodayPlan {
   courseTitle: string | null
   steps: TodayStep[]
   allDone: boolean
+  /** Days since the learner last studied (0 = today); null if they never did. */
+  daysAway: number | null
+}
+
+/** GET /api/v1/push: the key browsers subscribe with; null while push is off on the server. */
+export interface PushConfig {
+  publicKey: string | null
 }
 
 export type CardTarget = 'KANA' | 'WORD' | 'HAN_CHARACTER' | 'GRAMMAR_POINT'

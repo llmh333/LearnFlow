@@ -16,6 +16,7 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -186,10 +187,10 @@ class AccountServiceTest {
         UserProfile otherHour = new UserProfile(4L, "UTC", (short) 10, (short) 10, JA, NOW);
         otherHour.setReminderEnabled(true);
         otherHour.setReminderHour((short) 20);
-        when(profileRepository.findByReminderEnabledTrue())
+        when(profileRepository.findForReminders(Set.of(9L)))
                 .thenReturn(List.of(vn, utc, sent, otherHour));
 
-        assertThat(service().remindersDue()).containsExactly(1L, 2L);
+        assertThat(service().remindersDue(Set.of(9L))).containsExactly(1L, 2L);
     }
 
     @Test

@@ -36,7 +36,9 @@ import com.learnflow.backend.srs.domain.CardTarget;
 import com.learnflow.backend.srs.dto.response.AnswerCountResponse;
 import com.learnflow.backend.srs.dto.response.CardSummaryResponse;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
@@ -158,7 +160,11 @@ public class ProgressService {
                                         s.skill(),
                                         s.mistakeCount()))
                         .toList(),
-                steps.stream().allMatch(Step::done));
+                steps.stream().allMatch(Step::done),
+                seconds.keySet().stream()
+                        .max(Comparator.naturalOrder())
+                        .map(last -> (int) ChronoUnit.DAYS.between(last, today))
+                        .orElse(null));
     }
 
     public ProgressResponse progress(Long userId) {

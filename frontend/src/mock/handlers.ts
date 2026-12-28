@@ -207,6 +207,11 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     return undefined as T
   }
 
+  // No server, so no push: the app then offers no reminders.
+  if (path === '/push' && method === 'GET') {
+    return { publicKey: null } as T
+  }
+
   if (path === '/feedback' && method === 'POST') {
     return undefined as T
   }
