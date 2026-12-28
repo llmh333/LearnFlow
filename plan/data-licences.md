@@ -11,12 +11,22 @@ Các nguồn đọc được trang giấy phép đều **cho phép dùng để k
 
 | # | Việc | Vì sao | Ai làm |
 |---|---|---|---|
-| L1 | Ghi nguồn đầy đủ, có liên kết tới từng nguồn và giấy phép, ở trang giới thiệu dữ liệu, và một dòng ở chân trang từ điển | EDRDG đòi ghi nguồn trên từng màn hình tra từ (ví dụ chân trang); app điện thoại phải có một màn hình riêng. PR #205 mới có một đoạn trong trang Điều khoản, chưa có liên kết. **Trái với D43**, nên cần chủ dự án đồng ý | Chủ dự án quyết, Claude làm |
-| L2 | Ghi tên tác giả câu Tatoeba | CC BY 2.0 FR yêu cầu nêu tác giả. Dữ liệu `sourceAuthor` đã có, giao diện không hiện vì D43 | Cùng L1 |
-| L3 | Thêm bản sao Arphic Public License cạnh `LGPL.txt` trong `frontend/public/stroke-order/` | Hình nét chữ Hán của AnimCJK theo Arphic Public License, không phải LGPL. Thư mục hiện chỉ có `LGPL.txt` | Claude, khi chủ dự án cho tải tệp |
-| L4 | Cập nhật JMdict, KANJIDIC2 định kỳ | EDRDG yêu cầu app có quy trình cập nhật thường xuyên, từ điển web ít nhất mỗi tháng. Hiện chỉ nhập một lần bằng tay | Claude viết script; chủ dự án chốt nhịp |
-| L5 | Không dùng danh sách Waller cho nội dung thu tiền, hoặc hỏi thẳng tác giả | Trang gốc không truy cập được; kho trung gian chỉ cấp phép MIT cho mã nguồn, không nói gì về dữ liệu từ | Chủ dự án |
+| L1 | **Không làm** theo quyết định của chủ dự án (D110). Ghi nguồn đầy đủ, có liên kết tới từng nguồn và giấy phép, ở trang giới thiệu dữ liệu, và một dòng ở chân trang từ điển | EDRDG đòi ghi nguồn trên từng màn hình tra từ (ví dụ chân trang); app điện thoại phải có một màn hình riêng. PR #205 mới có một đoạn trong trang Điều khoản, chưa có liên kết. **Trái với D43**, nên cần chủ dự án đồng ý | Chủ dự án quyết, Claude làm |
+| L2 | **Không làm** (D110). Ghi tên tác giả câu Tatoeba | CC BY 2.0 FR yêu cầu nêu tác giả. Dữ liệu `sourceAuthor` đã có, giao diện không hiện vì D43 | Cùng L1 |
+| L3 | **Xong** 2026-12-28: `ARPHICPL.TXT`. Thêm bản sao Arphic Public License cạnh `LGPL.txt` trong `frontend/public/stroke-order/` | Hình nét chữ Hán của AnimCJK theo Arphic Public License, không phải LGPL. Thư mục hiện chỉ có `LGPL.txt` | Claude, khi chủ dự án cho tải tệp |
+| L4 | **Xong** 2026-12-28: `.github/workflows/dictionary-update.yml`, mỗi tháng một lần. Cập nhật JMdict, KANJIDIC2 định kỳ | EDRDG yêu cầu app có quy trình cập nhật thường xuyên, từ điển web ít nhất mỗi tháng. Hiện chỉ nhập một lần bằng tay | Claude viết script; chủ dự án chốt nhịp |
+| L5 | **Đề xuất:** tự lập danh sách theo chủ đề, lấy dữ liệu từ JMdict, xem mục dưới. Không dùng danh sách Waller cho nội dung thu tiền, hoặc hỏi thẳng tác giả | Trang gốc không truy cập được; kho trung gian chỉ cấp phép MIT cho mã nguồn, không nói gì về dữ liệu từ | Chủ dự án |
 | L6 | Sửa câu "reviewed by a person" ở nguồn `ai` trong `sources.yaml` | Các lần duyệt gần đây do AI làm, nên câu này chưa đúng | Sau khi có người duyệt (việc 15) |
+
+## Thay danh sách JLPT của Waller
+
+- **Trên trang thật không còn từ nào lấy từ danh sách này.** Các từ của V22, V23 đều là `DRAFT` nên bị ẩn. Từ N5 và N4 đang
+  dạy đã lấy lại từ JMdict (D94).
+- **Không có danh sách chính thức để thay.** Đơn vị tổ chức JLPT đã ngừng công bố danh sách từ, chữ Hán và ngữ pháp từ
+  2010 ([FAQ của JLPT](https://www.jlpt.jp/e/faq/)). Danh sách trên mạng đều do cá nhân lập.
+- **Đề xuất:** LearnFlow tự chọn từ N5 theo chủ đề bài học và độ thông dụng, tra từng từ trong JMdict bằng
+  `import-jmdict.ts`, ghi là "cấp độ do LearnFlow ước lượng". Không chép và không đối chiếu ngược theo danh sách Waller.
+  Làm xong thì thêm migration gỡ các từ `DRAFT` còn lại của V22, V23.
 
 ## Từng nguồn
 
