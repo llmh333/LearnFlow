@@ -26,6 +26,22 @@ describe('StrokeOrderDiagram', () => {
     expect(fetchMock).toHaveBeenCalledWith('/stroke-order/24037.svg')
   })
 
+  it.each([
+    ['ja', '雨', '/stroke-order/ja/38632.svg'],
+    ['zh', '雨', '/stroke-order/38632.svg'],
+    ['ja', 'あ', '/stroke-order/12354.svg'],
+  ])('looks up the %s form of %s', async (languageCode, character, path) => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      text: () => Promise.resolve('<svg id="stub" />'),
+    })
+
+    render(<StrokeOrderDiagram character={character} languageCode={languageCode} />)
+
+    await waitFor(() => expect(document.getElementById('stub')).toBeInTheDocument())
+    expect(fetchMock).toHaveBeenCalledWith(path)
+  })
+
   it('falls back to the remote CDN when the character is not vendored locally', async () => {
     fetchMock
       .mockResolvedValueOnce({ ok: false }) // local miss
