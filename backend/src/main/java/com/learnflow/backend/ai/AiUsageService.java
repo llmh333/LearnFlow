@@ -4,17 +4,24 @@ import com.learnflow.backend.account.AccountService;
 import com.learnflow.backend.ai.domain.AiFeature;
 import com.learnflow.backend.ai.dto.response.AiUsageResponse;
 import com.learnflow.backend.common.error.TooManyRequestsException;
-import java.time.LocalDate;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Daily AI quota per user, counted on the user's local day (D7, D8). */
+/**
+ * Daily AI quota per user, counted on the user's local day (D7, D8). Only calls that gave a valid
+ * answer count (D97), so a failure on our side never costs the learner a request.
+ */
 @Service
 public class AiUsageService {
 
     private final AiUsageRepository usageRepository;
     private final AccountService accountService;
     private final AIProperties properties;
+
+    // shortcut: calls in progress are known to this instance only; move them to the DB to run two.
+    private final Map<Long, Integer> runningCalls = new ConcurrentHashMap<>();
 
     public AiUsageService(
             AiUsageRepository usageRepository,
@@ -33,20 +40,34 @@ public class AiUsageService {
     }
 
     /**
-     * Records one AI call, or throws 429 when today's quota is used up. Joins the caller's
-     * transaction if there is one, so a rejected call also rolls back whatever the caller wrote.
+     * Holds one of today's requests for a call about to start, or throws 429 when none is left.
+     * Always pair it with {@link #release}; only {@link #charge} counts the request.
      */
-    // shortcut: a call that then fails at the provider still counts; refund it if 502s get common.
-    @Transactional
-    public void consume(Long userId, AiFeature feature) {
-        LocalDate today = accountService.today(userId);
-        usageRepository.lockUser(userId);
-        if (usageRepository.totalCalls(userId, today) >= properties.dailyQuota()) {
+    public void reserve(Long userId) {
+        int running = runningCalls.merge(userId, 1, Integer::sum);
+        boolean allowed = false;
+        try {
+            allowed = today(userId).used() + running <= properties.dailyQuota();
+        } finally {
+            if (!allowed) {
+                release(userId);
+            }
+        }
+        if (!allowed) {
             throw new TooManyRequestsException(
                     "Daily AI limit of "
                             + properties.dailyQuota()
                             + " requests reached. It resets at midnight in your time zone.");
         }
-        usageRepository.increment(userId, today, feature.name());
+    }
+
+    /** Counts one request; call it only once the learner has a valid AI answer. */
+    @Transactional
+    public void charge(Long userId, AiFeature feature) {
+        usageRepository.increment(userId, accountService.today(userId), feature.name());
+    }
+
+    public void release(Long userId) {
+        runningCalls.computeIfPresent(userId, (id, running) -> running == 1 ? null : running - 1);
     }
 }

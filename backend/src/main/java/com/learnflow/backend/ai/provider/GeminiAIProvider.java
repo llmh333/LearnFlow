@@ -436,6 +436,9 @@ public class GeminiAIProvider implements AIProvider {
                     continue;
                 }
                 JsonNode event = objectMapper.readTree(json);
+                if (event.has("error")) {
+                    throw new AIProviderException("Gemini stream failed: " + event.path("error"));
+                }
                 String text =
                         event.path("candidates")
                                 .path(0)

@@ -9,10 +9,6 @@ import org.springframework.data.repository.query.Param;
 
 public interface AiUsageRepository extends JpaRepository<AiUsage, AiUsage.Key> {
 
-    /** Serialises quota checks per user until the transaction ends. */
-    @Query(value = "SELECT 1 FROM (SELECT pg_advisory_xact_lock(:userId)) AS l", nativeQuery = true)
-    Integer lockUser(@Param("userId") long userId);
-
     @Query(
             value =
                     "SELECT COALESCE(SUM(call_count), 0) FROM ai_usage"
