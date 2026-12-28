@@ -145,8 +145,9 @@ public class AiTutorController {
                 prepared.stream(delta -> {
                     try {
                         emitter.send(SseEmitter.event().data(delta));
-                    } catch (IOException e) {
-                        // Client went away; stop sending but let the reply finish and be saved.
+                    } catch (IOException | IllegalStateException e) {
+                        // Client went away (later sends hit a completed emitter); let the reply
+                        // finish and be saved.
                         log.debug("SSE client disconnected: {}", e.getMessage());
                     }
                 });
