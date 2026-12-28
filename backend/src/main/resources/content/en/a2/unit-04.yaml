@@ -76,6 +76,55 @@ units:
           - en.sentence.will-you-call-me-tonight
           - en.sentence.do-not-forget
           - en.sentence.i-will-remember
+      - key: en.a2.u04.l04
+        title: Ước mơ và việc học
+        status: reviewed
+        items:
+          - en.word.become
+          - en.word.learn
+          - en.word.university
+          - en.word.exam
+          - en.word.pass
+          - en.word.fail
+          - en.word.subject
+          - en.word.hope
+          - en.word.scientist
+          - en.word.science
+          - en.sentence.we-are-learning-english
+          - en.sentence.she-will-study-at-a-university
+          - en.sentence.i-have-an-exam-tomorrow
+          - en.sentence.he-might-fail-the-exam
+          - en.sentence.science-is-an-interesting-subject
+          - en.sentence.i-think-she-will-pass
+          - en.sentence.what-do-you-want-to-become
+          - en.sentence.i-want-to-become-a-scientist
+          - en.sentence.which-subject-do-you-like
+          - en.sentence.i-like-science
+          - en.sentence.i-hope-you-will-pass-your-exam
+      - key: en.a2.u04.l05
+        title: Thế giới ngày mai
+        status: reviewed
+        items:
+          - en.word.world
+          - en.word.life
+          - en.word.technology
+          - en.word.robot
+          - en.word.machine
+          - en.word.internet
+          - en.word.space
+          - en.word.build
+          - en.word.soon
+          - en.word.everyone
+          - en.sentence.the-bus-will-come-soon
+          - en.sentence.they-will-build-a-new-hospital
+          - en.sentence.this-machine-makes-coffee
+          - en.sentence.we-can-buy-tickets-on-the-internet
+          - en.sentence.technology-is-very-important-today
+          - en.sentence.in-the-future-the-world-will-be-different
+          - en.sentence.robots-will-cook-and-clean
+          - en.sentence.everyone-will-learn-on-the-internet
+          - en.sentence.we-might-travel-to-space
+          - en.sentence.i-believe-life-will-be-easier
 
 grammar:
   - key: en.grammar.will
@@ -296,6 +345,111 @@ sentences:
     source: ai
     text: I will remember.
     translationVi: Tôi sẽ nhớ.
+  - key: en.sentence.we-are-learning-english
+    status: reviewed
+    source: ai
+    text: We are learning English.
+    translationVi: Chúng tôi đang học tiếng Anh.
+  - key: en.sentence.she-will-study-at-a-university
+    status: reviewed
+    source: ai
+    text: She will study at a university.
+    translationVi: Cô ấy sẽ học ở một trường đại học.
+  - key: en.sentence.i-have-an-exam-tomorrow
+    status: reviewed
+    source: ai
+    text: I have an exam tomorrow.
+    translationVi: Ngày mai tôi có bài thi.
+  - key: en.sentence.he-might-fail-the-exam
+    status: reviewed
+    source: ai
+    text: He might fail the exam.
+    translationVi: Anh ấy có thể sẽ trượt kỳ thi.
+  - key: en.sentence.science-is-an-interesting-subject
+    status: reviewed
+    source: ai
+    text: Science is an interesting subject.
+    translationVi: Khoa học là một môn học thú vị.
+  - key: en.sentence.i-think-she-will-pass
+    status: reviewed
+    source: ai
+    text: I think she will pass.
+    translationVi: Tôi nghĩ cô ấy sẽ đỗ.
+  - key: en.sentence.what-do-you-want-to-become
+    status: reviewed
+    source: ai
+    text: What do you want to become?
+    translationVi: Sau này bạn muốn làm nghề gì?
+  - key: en.sentence.i-want-to-become-a-scientist
+    status: reviewed
+    source: ai
+    text: I want to become a scientist.
+    translationVi: Tôi muốn trở thành nhà khoa học.
+  - key: en.sentence.which-subject-do-you-like
+    status: reviewed
+    source: ai
+    text: Which subject do you like?
+    translationVi: Bạn thích môn học nào?
+  - key: en.sentence.i-like-science
+    status: reviewed
+    source: ai
+    text: I like science.
+    translationVi: Tôi thích môn khoa học.
+  - key: en.sentence.i-hope-you-will-pass-your-exam
+    status: reviewed
+    source: ai
+    text: I hope you will pass your exam.
+    translationVi: Tôi hy vọng bạn sẽ thi đỗ.
+  - key: en.sentence.the-bus-will-come-soon
+    status: reviewed
+    source: ai
+    text: The bus will come soon.
+    translationVi: Xe buýt sắp đến rồi.
+  - key: en.sentence.they-will-build-a-new-hospital
+    status: reviewed
+    source: ai
+    text: They will build a new hospital.
+    translationVi: Họ sẽ xây một bệnh viện mới.
+  - key: en.sentence.this-machine-makes-coffee
+    status: reviewed
+    source: ai
+    text: This machine makes coffee.
+    translationVi: Cái máy này pha cà phê.
+  - key: en.sentence.we-can-buy-tickets-on-the-internet
+    status: reviewed
+    source: ai
+    text: We can buy tickets on the internet.
+    translationVi: Chúng ta có thể mua vé trên mạng.
+  - key: en.sentence.technology-is-very-important-today
+    status: reviewed
+    source: ai
+    text: Technology is very important today.
+    translationVi: Ngày nay công nghệ rất quan trọng.
+  - key: en.sentence.in-the-future-the-world-will-be-different
+    status: reviewed
+    source: ai
+    text: In the future, the world will be different.
+    translationVi: Trong tương lai, thế giới sẽ khác.
+  - key: en.sentence.robots-will-cook-and-clean
+    status: reviewed
+    source: ai
+    text: Robots will cook and clean.
+    translationVi: Rô-bốt sẽ nấu ăn và dọn dẹp.
+  - key: en.sentence.everyone-will-learn-on-the-internet
+    status: reviewed
+    source: ai
+    text: Everyone will learn on the internet.
+    translationVi: Mọi người sẽ học trên mạng.
+  - key: en.sentence.we-might-travel-to-space
+    status: reviewed
+    source: ai
+    text: We might travel to space.
+    translationVi: Chúng ta có thể sẽ du hành vào vũ trụ.
+  - key: en.sentence.i-believe-life-will-be-easier
+    status: reviewed
+    source: ai
+    text: I believe life will be easier.
+    translationVi: Tôi tin cuộc sống sẽ dễ dàng hơn.
 
 passages:
   - key: en.passage.a2.u04.l01
@@ -332,3 +486,27 @@ passages:
       - { speaker: 'Lan', sentence: en.sentence.do-not-worry }
       - { speaker: 'Mark', sentence: en.sentence.do-not-forget }
       - { speaker: 'Lan', sentence: en.sentence.i-will-remember }
+  - key: en.passage.a2.u04.l04
+    lesson: en.a2.u04.l04
+    kind: dialogue
+    title: Bạn muốn làm gì sau này?
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-do-you-want-to-become }
+      - { speaker: 'Lan', sentence: en.sentence.i-want-to-become-a-scientist }
+      - { speaker: 'Mark', sentence: en.sentence.which-subject-do-you-like }
+      - { speaker: 'Lan', sentence: en.sentence.i-like-science }
+      - { speaker: 'Mark', sentence: en.sentence.i-hope-you-will-pass-your-exam }
+  - key: en.passage.a2.u04.l05
+    lesson: en.a2.u04.l05
+    kind: reading
+    title: Tương lai
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.in-the-future-the-world-will-be-different }
+      - { sentence: en.sentence.robots-will-cook-and-clean }
+      - { sentence: en.sentence.everyone-will-learn-on-the-internet }
+      - { sentence: en.sentence.we-might-travel-to-space }
+      - { sentence: en.sentence.i-believe-life-will-be-easier }

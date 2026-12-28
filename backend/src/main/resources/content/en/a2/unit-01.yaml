@@ -91,6 +91,57 @@ units:
           - en.sentence.lan-is-going-to-arrive-on-friday
           - en.sentence.she-is-going-to-stay-for-three-days
           - en.sentence.she-wants-to-relax-at-the-beach
+      - key: en.a2.u01.l05
+        title: Chuẩn bị đi xa
+        status: reviewed
+        items:
+          - en.word.passport
+          - en.word.suitcase
+          - en.word.camera
+          - en.word.flight
+          - en.word.book-v
+          - en.word.guide
+          - en.word.gift
+          - en.word.foreign
+          - en.word.leave
+          - en.sentence.i-want-to-book-a-hotel
+          - en.sentence.where-is-your-passport
+          - en.sentence.my-suitcase-is-big
+          - en.sentence.this-is-my-new-camera
+          - en.sentence.our-guide-can-speak-english
+          - en.sentence.i-bought-a-gift-for-my-mother
+          - en.sentence.she-wants-to-visit-a-foreign-country
+          - en.sentence.we-are-going-to-leave-tomorrow-morning
+          - en.sentence.when-is-your-flight
+          - en.sentence.it-is-at-nine
+          - en.sentence.is-your-passport-in-your-bag
+          - en.sentence.yes-it-is-in-my-bag
+          - en.sentence.are-you-going-to-take-your-camera
+          - en.sentence.yes-i-am
+      - key: en.a2.u01.l06
+        title: Ngắm cảnh
+        status: reviewed
+        items:
+          - en.word.sea
+          - en.word.boat
+          - en.word.ship
+          - en.word.view
+          - en.word.tour
+          - en.word.castle
+          - en.word.pool
+          - en.word.postcard
+          - en.word.hill
+          - en.sentence.the-sea-is-blue-today
+          - en.sentence.we-went-to-the-island-by-boat
+          - en.sentence.the-ship-is-very-big
+          - en.sentence.we-can-see-the-sea-from-our-room
+          - en.sentence.the-hotel-has-a-pool
+          - en.sentence.we-enjoyed-the-tour
+          - en.sentence.i-am-going-to-write-a-postcard
+          - en.sentence.today-we-visited-an-old-castle
+          - en.sentence.it-is-on-a-hill-near-the-sea
+          - en.sentence.the-view-was-beautiful
+          - en.sentence.tomorrow-we-are-going-to-take-a-boat-to-an-island
 
 grammar:
   - key: en.grammar.going-to
@@ -356,6 +407,126 @@ sentences:
     source: ai
     text: She wants to relax at the beach.
     translationVi: Cô ấy muốn thư giãn ở bãi biển.
+  - key: en.sentence.i-want-to-book-a-hotel
+    status: reviewed
+    source: ai
+    text: I want to book a hotel.
+    translationVi: Tôi muốn đặt một khách sạn.
+  - key: en.sentence.where-is-your-passport
+    status: reviewed
+    source: ai
+    text: Where is your passport?
+    translationVi: Hộ chiếu của bạn ở đâu?
+  - key: en.sentence.my-suitcase-is-big
+    status: reviewed
+    source: ai
+    text: My suitcase is big.
+    translationVi: Va li của tôi to.
+  - key: en.sentence.this-is-my-new-camera
+    status: reviewed
+    source: ai
+    text: This is my new camera.
+    translationVi: Đây là máy ảnh mới của tôi.
+  - key: en.sentence.our-guide-can-speak-english
+    status: reviewed
+    source: ai
+    text: Our guide can speak English.
+    translationVi: Hướng dẫn viên của chúng tôi nói được tiếng Anh.
+  - key: en.sentence.i-bought-a-gift-for-my-mother
+    status: reviewed
+    source: ai
+    text: I bought a gift for my mother.
+    translationVi: Tôi đã mua một món quà cho mẹ tôi.
+  - key: en.sentence.she-wants-to-visit-a-foreign-country
+    status: reviewed
+    source: ai
+    text: She wants to visit a foreign country.
+    translationVi: Cô ấy muốn đi thăm một đất nước khác.
+  - key: en.sentence.we-are-going-to-leave-tomorrow-morning
+    status: reviewed
+    source: ai
+    text: We are going to leave tomorrow morning.
+    translationVi: Sáng mai chúng tôi sẽ rời đi.
+  - key: en.sentence.when-is-your-flight
+    status: reviewed
+    source: ai
+    text: When is your flight?
+    translationVi: Chuyến bay của bạn lúc nào?
+  - key: en.sentence.it-is-at-nine
+    status: reviewed
+    source: ai
+    text: It is at nine.
+    translationVi: Lúc chín giờ.
+  - key: en.sentence.is-your-passport-in-your-bag
+    status: reviewed
+    source: ai
+    text: Is your passport in your bag?
+    translationVi: Hộ chiếu của bạn có ở trong túi không?
+  - key: en.sentence.yes-it-is-in-my-bag
+    status: reviewed
+    source: ai
+    text: Yes, it is in my bag.
+    translationVi: Có, nó ở trong túi của tôi.
+  - key: en.sentence.are-you-going-to-take-your-camera
+    status: reviewed
+    source: ai
+    text: Are you going to take your camera?
+    translationVi: Bạn có định mang máy ảnh theo không?
+  - key: en.sentence.the-sea-is-blue-today
+    status: reviewed
+    source: ai
+    text: The sea is blue today.
+    translationVi: Hôm nay biển xanh.
+  - key: en.sentence.we-went-to-the-island-by-boat
+    status: reviewed
+    source: ai
+    text: We went to the island by boat.
+    translationVi: Chúng tôi đã đến hòn đảo bằng thuyền.
+  - key: en.sentence.the-ship-is-very-big
+    status: reviewed
+    source: ai
+    text: The ship is very big.
+    translationVi: Con tàu rất lớn.
+  - key: en.sentence.we-can-see-the-sea-from-our-room
+    status: reviewed
+    source: ai
+    text: We can see the sea from our room.
+    translationVi: Chúng tôi có thể nhìn thấy biển từ phòng mình.
+  - key: en.sentence.the-hotel-has-a-pool
+    status: reviewed
+    source: ai
+    text: The hotel has a pool.
+    translationVi: Khách sạn có một hồ bơi.
+  - key: en.sentence.we-enjoyed-the-tour
+    status: reviewed
+    source: ai
+    text: We enjoyed the tour.
+    translationVi: Chúng tôi rất thích chuyến tham quan.
+  - key: en.sentence.i-am-going-to-write-a-postcard
+    status: reviewed
+    source: ai
+    text: I am going to write a postcard.
+    translationVi: Tôi sẽ viết một tấm bưu thiếp.
+  - key: en.sentence.today-we-visited-an-old-castle
+    status: reviewed
+    source: ai
+    text: Today we visited an old castle.
+    translationVi: Hôm nay chúng tôi đã đi thăm một lâu đài cổ.
+  - key: en.sentence.it-is-on-a-hill-near-the-sea
+    status: reviewed
+    source: ai
+    text: It is on a hill near the sea.
+    translationVi: Nó nằm trên một ngọn đồi gần biển.
+  - key: en.sentence.the-view-was-beautiful
+    status: reviewed
+    source: ai
+    text: The view was beautiful.
+    translationVi: Cảnh rất đẹp.
+  - key: en.sentence.tomorrow-we-are-going-to-take-a-boat-to-an-island
+    status: reviewed
+    source: ai
+    text: Tomorrow we are going to take a boat to an island.
+    translationVi: Ngày mai chúng tôi sẽ đi thuyền ra một hòn đảo.
 
 passages:
   - key: en.passage.a2.u01.l01
@@ -402,3 +573,27 @@ passages:
       - { sentence: en.sentence.lan-is-going-to-arrive-on-friday }
       - { sentence: en.sentence.she-is-going-to-stay-for-three-days }
       - { sentence: en.sentence.she-wants-to-relax-at-the-beach }
+  - key: en.passage.a2.u01.l05
+    lesson: en.a2.u01.l05
+    kind: dialogue
+    title: Trước chuyến bay
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.when-is-your-flight }
+      - { speaker: 'Lan', sentence: en.sentence.it-is-at-nine }
+      - { speaker: 'Mark', sentence: en.sentence.is-your-passport-in-your-bag }
+      - { speaker: 'Lan', sentence: en.sentence.yes-it-is-in-my-bag }
+      - { speaker: 'Mark', sentence: en.sentence.are-you-going-to-take-your-camera }
+      - { speaker: 'Lan', sentence: en.sentence.yes-i-am }
+  - key: en.passage.a2.u01.l06
+    lesson: en.a2.u01.l06
+    kind: reading
+    title: Lâu đài bên biển
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.today-we-visited-an-old-castle }
+      - { sentence: en.sentence.it-is-on-a-hill-near-the-sea }
+      - { sentence: en.sentence.the-view-was-beautiful }
+      - { sentence: en.sentence.tomorrow-we-are-going-to-take-a-boat-to-an-island }
