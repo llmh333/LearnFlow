@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CourseSwitcher } from './CourseSwitcher'
@@ -57,14 +57,18 @@ describe('CourseSwitcher', () => {
     expect(screen.getByRole('radio', { name: /english/i })).toBeDisabled()
   })
 
-  it('switches the study language on the server once English is enabled', () => {
+  it('switches the study language on the server and closes once that succeeded', () => {
     enabled = [...enabled, { id: 4, code: 'en', name: 'English', speechLocale: 'en-US' }]
     renderComponent()
     open()
 
     fireEvent.click(screen.getByRole('radio', { name: /english/i }))
 
-    expect(changeLanguage).toHaveBeenCalledWith('en')
+    expect(changeLanguage).toHaveBeenCalledWith('en', expect.anything())
+    const trigger = screen.getByRole('button', { name: /current course: japanese/i })
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    act(() => changeLanguage.mock.calls[0][1].onSuccess())
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
   })
 
   it('shows the current course and opens the learning path', () => {

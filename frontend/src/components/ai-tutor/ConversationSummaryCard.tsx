@@ -1,4 +1,5 @@
 import { Flex, Tag } from 'antd'
+import { Markdown } from '@/components/ui/Markdown'
 import type { ConversationSummaryResult } from '@/api/ai'
 
 interface ConversationSummaryCardProps {
@@ -20,7 +21,9 @@ export function ConversationSummaryCard({ summary }: ConversationSummaryCardProp
       </Flex>
 
       <div className="rounded-2xl border-2 border-amber-200 bg-[#FFF5CC] p-4 text-[#A16800] dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
-        <p className="text-xs sm:text-sm font-bold leading-relaxed">{summary.overview}</p>
+        <Markdown className="text-xs sm:text-sm font-bold leading-relaxed">
+          {summary.overview}
+        </Markdown>
       </div>
 
       {summary.mistakes.length > 0 && (
@@ -76,7 +79,7 @@ export function ConversationSummaryCard({ summary }: ConversationSummaryCardProp
             {summary.betterExpressions.map((expression) => (
               <li key={expression} className="flex items-start gap-2">
                 <span className="text-[#1CB0F6] font-black text-sm">✓</span>
-                <span className="font-bold">{expression}</span>
+                <Markdown className="font-bold">{expression}</Markdown>
               </li>
             ))}
           </ul>
@@ -92,7 +95,7 @@ export function ConversationSummaryCard({ summary }: ConversationSummaryCardProp
             {summary.grammarProblems.map((problem) => (
               <li key={problem} className="flex items-start gap-2">
                 <span className="font-black text-sm">💡</span>
-                <span className="font-bold">{problem}</span>
+                <Markdown className="font-bold">{problem}</Markdown>
               </li>
             ))}
           </ul>
