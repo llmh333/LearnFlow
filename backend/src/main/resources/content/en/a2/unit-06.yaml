@@ -72,6 +72,57 @@ units:
           - en.sentence.i-was-sleeping-i-had-a-dream
           - en.sentence.were-you-there
           - en.sentence.yes-i-was-there
+      - key: en.a2.u06.l04
+        title: Cảm xúc
+        status: reviewed
+        items:
+          - en.word.feel
+          - en.word.sad
+          - en.word.angry
+          - en.word.afraid
+          - en.word.surprised
+          - en.word.excited
+          - en.word.worried
+          - en.word.lonely
+          - en.word.smile
+          - en.word.suddenly
+          - en.sentence.she-was-feeling-sad
+          - en.sentence.my-father-was-angry
+          - en.sentence.my-cat-is-afraid-of-dogs
+          - en.sentence.we-were-surprised-when-he-arrived
+          - en.sentence.they-were-very-excited
+          - en.sentence.my-mother-was-worried
+          - en.sentence.he-was-smiling
+          - en.sentence.i-was-at-home-last-night
+          - en.sentence.it-was-raining-and-i-felt-lonely
+          - en.sentence.suddenly-there-was-a-noise
+          - en.sentence.i-was-afraid
+          - en.sentence.it-was-my-cat-and-i-smiled
+      - key: en.a2.u06.l05
+        title: Vụ trộm
+        status: reviewed
+        items:
+          - en.word.happen
+          - en.word.police
+          - en.word.thief
+          - en.word.steal
+          - en.word.wallet
+          - en.word.find
+          - en.word.fire
+          - en.word.catch
+          - en.word.hear
+          - en.word.shout
+          - en.sentence.i-was-sleeping-when-i-heard-a-noise
+          - en.sentence.there-was-a-fire-in-the-kitchen
+          - en.sentence.she-was-shouting-when-we-arrived
+          - en.sentence.i-found-my-key-under-the-bed
+          - en.sentence.the-police-caught-the-thief
+          - en.sentence.what-happened
+          - en.sentence.a-thief-stole-my-wallet
+          - en.sentence.what-were-you-doing
+          - en.sentence.i-was-buying-a-ticket
+          - en.sentence.did-you-call-the-police
+          - en.sentence.yes-they-caught-him
 
 grammar:
   - key: en.grammar.past-continuous
@@ -277,6 +328,121 @@ sentences:
     source: ai
     text: Yes, I was there.
     translationVi: Ừ, lúc đó tôi ở đó.
+  - key: en.sentence.she-was-feeling-sad
+    status: reviewed
+    source: ai
+    text: She was feeling sad.
+    translationVi: Lúc đó cô ấy đang thấy buồn.
+  - key: en.sentence.my-father-was-angry
+    status: reviewed
+    source: ai
+    text: My father was angry.
+    translationVi: Lúc đó bố tôi tức giận.
+  - key: en.sentence.my-cat-is-afraid-of-dogs
+    status: reviewed
+    source: ai
+    text: My cat is afraid of dogs.
+    translationVi: Con mèo của tôi sợ chó.
+  - key: en.sentence.we-were-surprised-when-he-arrived
+    status: reviewed
+    source: ai
+    text: We were surprised when he arrived.
+    translationVi: Chúng tôi ngạc nhiên khi anh ấy đến.
+  - key: en.sentence.they-were-very-excited
+    status: reviewed
+    source: ai
+    text: They were very excited.
+    translationVi: Lúc đó họ rất háo hức.
+  - key: en.sentence.my-mother-was-worried
+    status: reviewed
+    source: ai
+    text: My mother was worried.
+    translationVi: Lúc đó mẹ tôi lo lắng.
+  - key: en.sentence.he-was-smiling
+    status: reviewed
+    source: ai
+    text: He was smiling.
+    translationVi: Lúc đó anh ấy đang mỉm cười.
+  - key: en.sentence.i-was-at-home-last-night
+    status: reviewed
+    source: ai
+    text: I was at home last night.
+    translationVi: Tối qua tôi ở nhà.
+  - key: en.sentence.it-was-raining-and-i-felt-lonely
+    status: reviewed
+    source: ai
+    text: It was raining and I felt lonely.
+    translationVi: Trời đang mưa và tôi thấy cô đơn.
+  - key: en.sentence.suddenly-there-was-a-noise
+    status: reviewed
+    source: ai
+    text: Suddenly, there was a noise.
+    translationVi: Đột nhiên có một tiếng động.
+  - key: en.sentence.i-was-afraid
+    status: reviewed
+    source: ai
+    text: I was afraid.
+    translationVi: Lúc đó tôi thấy sợ.
+  - key: en.sentence.it-was-my-cat-and-i-smiled
+    status: reviewed
+    source: ai
+    text: It was my cat, and I smiled.
+    translationVi: Đó là con mèo của tôi, và tôi mỉm cười.
+  - key: en.sentence.i-was-sleeping-when-i-heard-a-noise
+    status: reviewed
+    source: ai
+    text: I was sleeping when I heard a noise.
+    translationVi: Tôi đang ngủ thì nghe thấy một tiếng động.
+  - key: en.sentence.there-was-a-fire-in-the-kitchen
+    status: reviewed
+    source: ai
+    text: There was a fire in the kitchen.
+    translationVi: Đã có một đám cháy trong bếp.
+  - key: en.sentence.she-was-shouting-when-we-arrived
+    status: reviewed
+    source: ai
+    text: She was shouting when we arrived.
+    translationVi: Khi chúng tôi đến, cô ấy đang hét.
+  - key: en.sentence.i-found-my-key-under-the-bed
+    status: reviewed
+    source: ai
+    text: I found my key under the bed.
+    translationVi: Tôi đã tìm thấy chìa khóa dưới gầm giường.
+  - key: en.sentence.the-police-caught-the-thief
+    status: reviewed
+    source: ai
+    text: The police caught the thief.
+    translationVi: Cảnh sát đã bắt được tên trộm.
+  - key: en.sentence.what-happened
+    status: reviewed
+    source: ai
+    text: What happened?
+    translationVi: Chuyện gì đã xảy ra?
+  - key: en.sentence.a-thief-stole-my-wallet
+    status: reviewed
+    source: ai
+    text: A thief stole my wallet.
+    translationVi: Một tên trộm đã lấy cắp ví của tôi.
+  - key: en.sentence.what-were-you-doing
+    status: reviewed
+    source: ai
+    text: What were you doing?
+    translationVi: Lúc đó bạn đang làm gì?
+  - key: en.sentence.i-was-buying-a-ticket
+    status: reviewed
+    source: ai
+    text: I was buying a ticket.
+    translationVi: Tôi đang mua vé.
+  - key: en.sentence.did-you-call-the-police
+    status: reviewed
+    source: ai
+    text: Did you call the police?
+    translationVi: Bạn đã gọi cảnh sát chưa?
+  - key: en.sentence.yes-they-caught-him
+    status: reviewed
+    source: ai
+    text: Yes. They caught him.
+    translationVi: Rồi. Họ đã bắt được hắn.
 
 passages:
   - key: en.passage.a2.u06.l01
@@ -311,3 +477,28 @@ passages:
       - { speaker: 'Mark', sentence: en.sentence.there-was-an-accident-on-the-street }
       - { speaker: 'Lan', sentence: en.sentence.were-you-there }
       - { speaker: 'Mark', sentence: en.sentence.yes-i-was-there }
+  - key: en.passage.a2.u06.l04
+    lesson: en.a2.u06.l04
+    kind: reading
+    title: Tiếng động trong đêm
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.i-was-at-home-last-night }
+      - { sentence: en.sentence.it-was-raining-and-i-felt-lonely }
+      - { sentence: en.sentence.suddenly-there-was-a-noise }
+      - { sentence: en.sentence.i-was-afraid }
+      - { sentence: en.sentence.it-was-my-cat-and-i-smiled }
+  - key: en.passage.a2.u06.l05
+    lesson: en.a2.u06.l05
+    kind: dialogue
+    title: Chuyện gì đã xảy ra?
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-happened }
+      - { speaker: 'Lan', sentence: en.sentence.a-thief-stole-my-wallet }
+      - { speaker: 'Mark', sentence: en.sentence.what-were-you-doing }
+      - { speaker: 'Lan', sentence: en.sentence.i-was-buying-a-ticket }
+      - { speaker: 'Mark', sentence: en.sentence.did-you-call-the-police }
+      - { speaker: 'Lan', sentence: en.sentence.yes-they-caught-him }

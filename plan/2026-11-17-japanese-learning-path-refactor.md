@@ -108,6 +108,7 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D96 | Hội thoại AI tự nhiên hơn (2026-12-28) | Trong hội thoại, từ và ngữ pháp đã học (D65) chỉ là thước đo độ khó, không phải danh sách bắt buộc; AI phải phản hồi điều người học vừa nói trước rồi mới hỏi tiếp; mỗi câu trả lời chú thích tối đa một từ mới. Tiếng Nhật dưới N3: từ chưa học viết bằng hiragana, không dùng kanji. Giải thích ngữ pháp giữ nguyên luật D65 | AI bám danh sách từ đã học và mẫu câu trong lời dặn nên lặp câu, không trả lời đúng điều người học nói |
 | D97 | Khi nào trừ lượt AI (2026-12-28) | Chỉ trừ khi AI trả lời thành công và hợp lệ. Lượt đang chạy được giữ chỗ trong bộ nhớ để không gọi song song vượt quota; lỗi nhà cung cấp, câu trả lời rỗng/thiếu, máy chủ khởi động lại đều không trừ | Lỗi phía hệ thống không được tính cho người dùng. Giữ chỗ trong bộ nhớ chỉ đúng khi chạy một instance backend |
 | D98–D99 | Gói Pro (2026-12-28, chưa triển khai) | Pro 59.000đ/tháng; hạn mức AI theo tuần: miễn phí 30, Pro 200 lượt: `plan/product-english-paid.md` | Reset theo ngày quá lỏng để có lý do mua; 59.000đ đủ bù chi phí AI tối đa |
+| D100 | Bổ sung từ vựng A2 (2026-12-28) | Thêm 188 từ thành 20 bài mới, 2 bài cuối mỗi unit A2, không thêm ngữ pháp. A2 có 329 từ, 53 bài. Bài đã học giữ nguyên trạng thái xong; người đang học A2 được đưa về bài mới đầu tiên chưa học | A2 chỉ có 141 từ, quá ít để bán gói Pro (D98). Đặt vào từng unit để từ mới dùng lại đúng ngữ pháp của unit |
 
 ## 3. Nguồn nội dung tiếng Nhật
 

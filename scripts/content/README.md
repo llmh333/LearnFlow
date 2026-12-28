@@ -62,3 +62,10 @@ Mặc định model `claude-opus-5-5`. Header của YAML ghi model và prompt đ
   `data/en-a1-units-01-03.words.vi.tsv`.
 - Câu Tatoeba của `en/a1/unit-01.yaml`…`unit-03.yaml`: chọn tay từ 387 ứng viên (`--per-word 4 --max-words 7`),
   bản dịch Việt giữ của Tatoeba (sửa nếu sai), ghi cả hai tác giả.
+
+## Đã chạy (2026-12-28, bổ sung từ tiếng Anh A2)
+
+- `en/a2/unit-01-10-extra.words.yaml`: 188 từ cho 20 bài mới (2 bài cuối mỗi unit A2). Wiktionary qua kaikki.org, tải 2026-12-28;
+  CEFR-J 1.5. Danh sách, sửa tay và nghĩa Việt: `data/en-a2-units-01-10-extra.{words,fixes,words.vi}.tsv`. Từ B2 của CEFR-J bị loại;
+  một số từ B1 thông dụng (passport, foot, pain…) giữ nguyên cấp `b1`.
+- Tải tuần tự một tiến trình: tải song song làm kaikki.org ngừng nhận kết nối.
