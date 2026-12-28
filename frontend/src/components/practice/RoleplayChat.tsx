@@ -86,8 +86,9 @@ function PartnerTurn({
       <Flex gap={8} justify="center">
         <Button
           type="button"
-          variant="ghost"
-          size="sm"
+          variant="sky"
+          size="icon"
+          className="text-xl"
           aria-label="Hear it again"
           onClick={() => speak(sentence.text, study.code)}
         >

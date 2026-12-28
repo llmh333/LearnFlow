@@ -32,7 +32,6 @@ function WordCard({ word }: { word: WordSummary }) {
         <PronounceButton
           word={study.usesKana ? word.reading : (word.written ?? word.reading)}
           languageCode={study.code}
-          size={16}
         />
         {word.level && <Tag className="m-0">{word.level}</Tag>}
       </Flex>

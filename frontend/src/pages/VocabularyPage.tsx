@@ -150,7 +150,7 @@ export function VocabularyPage() {
       key: 'written_reading',
       render: (_, record) => (
         <div className="flex items-center gap-3">
-          <PronounceButton word={record.reading} languageCode={selectedLanguageCode} size={16} />
+          <PronounceButton word={record.reading} languageCode={selectedLanguageCode} />
           <div>
             <div className="flex items-baseline gap-2">
               <span className="text-base font-black text-slate-900 dark:text-white">
@@ -536,7 +536,6 @@ export function VocabularyPage() {
                           <PronounceButton
                             word={word.reading}
                             languageCode={selectedLanguageCode}
-                            size={15}
                           />
                         </div>
 
@@ -662,7 +661,7 @@ export function VocabularyPage() {
         {!isDetailLoading && wordDetail && (
           <div className="space-y-6 animate-fade-in">
             {/* Header: Written, Reading, Pronunciation & Level */}
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-start justify-between gap-4 pb-4 pr-8 border-b border-slate-100 dark:border-slate-800">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   {wordDetail.level && (
@@ -687,11 +686,7 @@ export function VocabularyPage() {
                   <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
                     {wordDetail.written || wordDetail.reading}
                   </h2>
-                  <PronounceButton
-                    word={wordDetail.reading}
-                    languageCode={selectedLanguageCode}
-                    size={20}
-                  />
+                  <PronounceButton word={wordDetail.reading} languageCode={selectedLanguageCode} />
                 </div>
 
                 {wordDetail.written && (
@@ -808,11 +803,7 @@ export function VocabularyPage() {
                             </p>
                           )}
                         </div>
-                        <PronounceButton
-                          word={ex.text}
-                          languageCode={selectedLanguageCode}
-                          size={14}
-                        />
+                        <PronounceButton word={ex.text} languageCode={selectedLanguageCode} />
                       </div>
                       <p className="text-xs font-bold text-[#58CC02] dark:text-[#79e32a] pt-1">
                         <span className="mr-1">👉</span>

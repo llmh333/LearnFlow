@@ -51,7 +51,7 @@ export function Button({ variant = 'primary', size = 'md', className, ...props }
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center transition-all duration-75 cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-50 disabled:border-b-2 disabled:translate-y-0',
+        'inline-flex items-center justify-center [&_svg]:shrink-0 transition-all duration-75 cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-50 disabled:border-b-2 disabled:translate-y-0',
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className,
