@@ -70,7 +70,7 @@ function Setup({
         />
         <span className="text-xs text-slate-500">
           {level === 'TEXT'
-            ? 'Your lines are shown in Japanese.'
+            ? 'Your lines are shown as text.'
             : 'Only the meaning is shown: say your lines from memory.'}
         </span>
       </Flex>

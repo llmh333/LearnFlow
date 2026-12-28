@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { matchesPinyin, numberedToMarked } from './pinyin'
+import { chinesePieces, matchesPinyin, numberedToMarked } from './pinyin'
 
 describe('numberedToMarked', () => {
   it('puts the mark on the right vowel', () => {
@@ -22,5 +22,15 @@ describe('matchesPinyin', () => {
     expect(matchesPinyin('ni hao', 'nǐ hǎo')).toBe(false)
     expect(matchesPinyin('ni2 hao3', 'nǐ hǎo')).toBe(false)
     expect(matchesPinyin('', 'nǐ hǎo')).toBe(false)
+  })
+})
+
+describe('whole sentences', () => {
+  it('ignores the punctuation of a sentence', () => {
+    expect(matchesPinyin('ni3 hao3 ni3 ne', 'Nǐ hǎo, nǐ ne?')).toBe(true)
+  })
+  it('cuts Chinese into words, punctuation on the word before, final stop dropped', () => {
+    expect(chinesePieces('书在桌子上。')).toEqual(['书', '在', '桌子', '上'])
+    expect(chinesePieces('我叫小明，你呢？')).toEqual(['我', '叫', '小明，', '你', '呢'])
   })
 })

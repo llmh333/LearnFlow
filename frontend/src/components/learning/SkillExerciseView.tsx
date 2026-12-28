@@ -127,6 +127,7 @@ export function SkillExerciseView({
       }
       return (
         <TypingAnswer
+          pinyin={study.code === 'zh'}
           prompt={
             <Flex vertical gap={4} align="center">
               <span
@@ -142,7 +143,7 @@ export function SkillExerciseView({
           }
           instruction="Type how it is read"
           answer={exercise.sentence.reading ?? exercise.sentence.text}
-          matches={soundsTheSame}
+          matches={study.code === 'zh' ? undefined : soundsTheSame}
           onAnswer={scored}
         />
       )

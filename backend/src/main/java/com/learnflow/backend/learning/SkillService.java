@@ -177,18 +177,21 @@ public class SkillService {
     @Transactional(readOnly = true)
     public Skill practisedOn(Long userId, LocalDate day) {
         return attemptRepository
-                .findFirstByUserIdAndLocalDateAndLessonIdIsNullOrderByIdDesc(userId, day)
+                .latestPractice(userId, accountService.studyLanguage(userId), day)
                 .map(SkillAttempt::getSkill)
                 .orElse(null);
     }
 
     /**
-     * Scored (not skipped) attempts per skill since {@code from}; skills without any are absent.
+     * Scored (not skipped) attempts per skill in the study language (D70) since {@code from};
+     * skills without any are absent.
      */
     @Transactional(readOnly = true)
     public Map<Skill, Total> totalsSince(Long userId, LocalDate from) {
         Map<Skill, Total> totals = new EnumMap<>(Skill.class);
-        for (Object[] row : attemptRepository.averageBySkillSince(userId, from)) {
+        for (Object[] row :
+                attemptRepository.averageBySkillSince(
+                        userId, accountService.studyLanguage(userId), from)) {
             long count = ((Number) row[2]).longValue();
             totals.put((Skill) row[0], new Total(((Number) row[1]).doubleValue() * count, count));
         }

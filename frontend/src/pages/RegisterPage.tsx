@@ -129,8 +129,8 @@ export function RegisterPage() {
             Create your account
           </h1>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-            Learn Japanese step by step: Kana first, then JLPT N5, a few minutes a day. English and
-            Chinese are coming soon.
+            Learn Japanese from Kana to JLPT N5, or English from A1, a few minutes a day. Chinese is
+            coming soon.
           </p>
         </Flex>
 

@@ -49,8 +49,8 @@ three principles:
 | **AI assists, it does not decide** | The AI tutor explains, corrects and chats. It never writes your review schedule or changes your path; that boundary is enforced by architecture tests. |
 
 The architecture is multilingual from the ground up: languages and levels are data, not code.
-Japanese is the first language with full content. English and Chinese are shown as *coming soon*
-and switch on with a single `language.enabled` flag once their content is ready.
+Japanese and English are open. Chinese is shown as *coming soon* and switches on with a single
+`language.enabled` flag once its content is reviewed.
 
 ---
 
