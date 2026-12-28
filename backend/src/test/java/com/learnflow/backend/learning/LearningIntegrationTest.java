@@ -220,6 +220,15 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
         assertThat(result.passed()).isTrue();
         assertThat(result.testedOutLessonKeys()).hasSize(10);
         assertThat(result.nextLessonKey()).isEqualTo("ja.kana.u02.l01");
+
+        // 46 tested-out kana must not use up the daily limit of 10 new items.
+        client().post()
+                .uri("/api/v1/learning/lessons/ja.kana.u02.l01/complete")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("score", 90))
+                .exchange()
+                .expectStatus()
+                .isOk();
     }
 
     @Test

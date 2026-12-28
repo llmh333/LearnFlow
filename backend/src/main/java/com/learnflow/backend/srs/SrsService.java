@@ -94,6 +94,16 @@ public class SrsService {
             CardTarget target,
             Collection<Long> ids,
             boolean alreadyKnown) {
+        return createCards(userId, language, target, ids, alreadyKnown, !alreadyKnown);
+    }
+
+    private int createCards(
+            Long userId,
+            String language,
+            CardTarget target,
+            Collection<Long> ids,
+            boolean alreadyKnown,
+            boolean countsAsNew) {
         if (ids.isEmpty()) {
             return 0;
         }
@@ -106,7 +116,15 @@ public class SrsService {
                 new LinkedHashSet<>(ids)
                         .stream()
                                 .filter(id -> !existing.contains(id))
-                                .map(id -> newCard(userId, language, target, id, alreadyKnown, now))
+                                .map(id ->
+                                        newCard(
+                                                userId,
+                                                language,
+                                                target,
+                                                id,
+                                                alreadyKnown,
+                                                countsAsNew,
+                                                now))
                                 .toList();
         cardRepository.saveAll(cards);
         return cards.size();
@@ -123,14 +141,18 @@ public class SrsService {
                 curriculumService.getWords(List.of(wordId)).stream()
                         .findFirst()
                         .orElseThrow(() -> new NotFoundException("Word not found: " + wordId));
-        return createCards(userId, word.language(), CardTarget.WORD, List.of(wordId), false) == 1;
+        return createCards(userId, word.language(), CardTarget.WORD, List.of(wordId), false, false)
+                == 1;
     }
 
-    /** Cards of the studied language created since the start of the user's local day (D7, D70). */
+    /** New items of the studied language since the start of the user's local day (D7, D70). */
     @Transactional(readOnly = true)
     public long newCardsToday(Long userId) {
-        return cardRepository.countByUserIdAndLanguageCodeAndCreatedAtGreaterThanEqual(
-                userId, accountService.studyLanguage(userId), accountService.startOfToday(userId));
+        return cardRepository
+                .countByUserIdAndLanguageCodeAndCountsAsNewTrueAndCreatedAtGreaterThanEqual(
+                        userId,
+                        accountService.studyLanguage(userId),
+                        accountService.startOfToday(userId));
     }
 
     @Transactional(readOnly = true)
@@ -536,6 +558,7 @@ public class SrsService {
             CardTarget target,
             Long id,
             boolean alreadyKnown,
+            boolean countsAsNew,
             Instant now) {
         return alreadyKnown
                 ? SrsCard.create(
@@ -547,7 +570,8 @@ public class SrsService {
                         KNOWN_INTERVAL_DAYS,
                         Schedule.INITIAL_EASE_FACTOR,
                         plusDays(now, KNOWN_INTERVAL_DAYS),
-                        now)
+                        now,
+                        countsAsNew)
                 : SrsCard.create(
                         userId,
                         language,
@@ -557,7 +581,8 @@ public class SrsService {
                         0,
                         Schedule.INITIAL_EASE_FACTOR,
                         now,
-                        now);
+                        now,
+                        countsAsNew);
     }
 
     private static List<Long> idsOf(List<SrsCard> cards, CardTarget target) {

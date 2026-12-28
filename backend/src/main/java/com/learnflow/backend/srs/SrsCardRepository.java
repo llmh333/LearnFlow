@@ -34,7 +34,7 @@ public interface SrsCardRepository extends JpaRepository<SrsCard, Long> {
     List<SrsCard> findByUserIdAndLanguageCodeAndGrammarPointIdIsNotNullOrderByCreatedAtDescIdDesc(
             Long userId, String languageCode, Pageable page);
 
-    /** Cards created since the start of the user's local day: the "new items today" count. */
-    long countByUserIdAndLanguageCodeAndCreatedAtGreaterThanEqual(
+    /** New items since the start of the user's local day, without tested-out or added cards. */
+    long countByUserIdAndLanguageCodeAndCountsAsNewTrueAndCreatedAtGreaterThanEqual(
             Long userId, String languageCode, Instant since);
 }
