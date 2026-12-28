@@ -2,7 +2,7 @@ import { Flex, Spin } from 'antd'
 import { useEffect, useState } from 'react'
 import { IconRotate } from '@/assets'
 
-// Bundled locally by scripts/vendor-stroke-order-svgs.mjs for the current seed vocabulary. Any
+// Bundled locally by scripts/vendor-stroke-order-svgs.mjs for the current content. Any
 // character not found there (e.g. a word the user added later) falls back to fetching live from
 // AnimCJK's jsdelivr-hosted CDN mirror — same source, just not pre-vendored.
 const CDN_BASE = 'https://cdn.jsdelivr.net/gh/parsimonhi/animCJK@master'
@@ -25,7 +25,9 @@ async function loadSvg(character: string, languageCode: string): Promise<string 
   const codepoint = character.codePointAt(0)
   if (codepoint === undefined) return null
 
-  const local = await svgOrNull(await fetch(`/stroke-order/${codepoint}.svg`))
+  // Kanji have their own folder: a shared code point can be drawn differently in Chinese.
+  const folder = languageCode === 'ja' && codepoint >= 0x3400 ? 'ja/' : ''
+  const local = await svgOrNull(await fetch(`/stroke-order/${folder}${codepoint}.svg`))
   if (local) return local
 
   for (const dir of REMOTE_DIRS_BY_LANGUAGE[languageCode] ?? []) {
