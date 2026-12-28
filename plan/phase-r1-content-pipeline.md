@@ -70,9 +70,10 @@ Vì vậy chia thành hai branch:
 - [x] `enrich-ai.ts` (nghĩa tiếng Việt, ví dụ; ghi lại model + prompt)
 - [ ] Xác minh giấy phép danh sách JLPT của Waller; nếu không rõ thì gán cấp bằng AI + đối chiếu
   (thử lại 2026-12-28: tanos.co.uk không còn phân giải DNS, bản lưu archive.org chưa đọc được; vẫn chỉ có
-  lời ghi CC BY của repo bên thứ ba. Còn lại: người mở bản lưu của `tanos.co.uk/jlpt/sharing/` để xem)
+  lời ghi CC BY của repo bên thứ ba. Còn lại: người mở bản lưu của `tanos.co.uk/jlpt/sharing/` để xem;
+  từ trong khoá N5/N4 đã lấy từ JMdict ở #167, danh sách Waller chỉ còn ở các dòng `DRAFT` của V22–V23)
 
 ### G. Đóng phase (người làm)
 - [x] Biến âm, âm ghép Kana
 - [x] Unit 2–3 N5
-- [ ] Người duyệt chuyển Unit 1–3 + Kana sang `reviewed`
+- [ ] Người biết tiếng Nhật duyệt Unit 1–3 + Kana (đã `reviewed`, căn cứ là AI duyệt)
