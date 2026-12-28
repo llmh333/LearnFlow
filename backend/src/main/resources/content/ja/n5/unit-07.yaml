@@ -95,7 +95,7 @@ grammar:
     pattern: N を (số lượng) ください
     meaningVi: Cho tôi (số lượng) N
     explanationVi: >-
-      Đếm đồ vật chung bằng dãy つ: 一つ ひとつ, 二つ ふたつ, 三つ みっつ, 四つ よっつ, 五つ いつつ, 六つ むっつ, 七つ ななつ, 八つ やっつ, 九つ ここのつ, 十 とお. Từ chỉ số lượng đứng trước động từ, sau trợ từ を: パンを二つください。 Dãy つ chỉ đến 10 (十 là とお, không có つ); từ 11 trở đi dùng số thường. Hỏi số lượng bằng いくつ: いくつですか。 Nếu không nói số thì ひとつ là "một cái".
+      Đếm đồ vật chung bằng dãy つ: 一つ ひとつ, 二つ ふたつ, 三つ みっつ, 四つ よっつ, 五つ いつつ, 六つ むっつ, 七つ ななつ, 八つ やっつ, 九つ ここのつ, 十 とお. Từ chỉ số lượng đứng trước động từ, sau trợ từ を: パンを二つください。 Dãy つ chỉ đến 10 (十 là とお, không có つ); từ 11 trở đi dùng số thường. Hỏi số lượng bằng いくつ: いくつですか。 Không nói số lượng thì người bán thường hiểu là một cái.
     level: n5
     examples:
       - ja.sentence.pan-wo-hitotsu-kudasai
@@ -213,7 +213,7 @@ sentences:
     text: お茶を二つください。
     reading: おちゃをふたつください。
     furigana: お茶[ちゃ]を二[ふた]つください。
-    translationVi: Cho tôi hai cái trà.
+    translationVi: Cho tôi hai tách trà.
   - key: ja.sentence.nooto-wo-mittsu-kudasai
     status: draft
     source: learnflow
@@ -457,7 +457,7 @@ words:
     meaningsEn: ["how many, how old"]
     partOfSpeech: [pronoun]
     level: n5
-    note: "Hỏi số lượng đồ vật nhỏ hoặc tuổi (いくつですか)."
+    note: "Hỏi số lượng đồ vật (đếm bằng つ) hoặc hỏi tuổi (いくつですか)."
 passages:
   - key: ja.passage.n5.u07.l01
     lesson: ja.n5.u07.l01
@@ -467,9 +467,9 @@ passages:
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.kore-wa-ikura-desu-ka }
-      - { speaker: 'Tanaka', sentence: ja.sentence.gohyaku-en-desu }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.gohyaku-en-desu }
       - { speaker: 'Mai', sentence: ja.sentence.are-wa-ikura-desu-ka }
-      - { speaker: 'Tanaka', sentence: ja.sentence.are-wa-sen-en-desu }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.are-wa-sen-en-desu }
   - key: ja.passage.n5.u07.l02
     lesson: ja.n5.u07.l02
     kind: dialogue
@@ -478,6 +478,6 @@ passages:
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.sumimasen-pan-wo-kudasai }
-      - { speaker: 'Tanaka', sentence: ja.sentence.ikutsu-desu-ka }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.ikutsu-desu-ka }
       - { speaker: 'Mai', sentence: ja.sentence.futatsu-kudasai }
-      - { speaker: 'Tanaka', sentence: ja.sentence.nihyaku-en-desu }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.nihyaku-en-desu }

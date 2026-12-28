@@ -34,6 +34,7 @@ units:
           - ja.sentence.heya-wa-chiisai
           - ja.sentence.machi-wa-ookii
           - ja.sentence.kono-hon-wa-omoshiroi
+          - ja.sentence.kono-hon-wa-omoshiroi-ka
           - ja.sentence.eigo-wa-muzukashii
           - ja.sentence.ano-kuruma-wa-yasui
           - ja.sentence.ocha-wa-oishii
@@ -110,6 +111,7 @@ grammar:
     meaningVi: N thì … (tính từ な) ・ không …
     explanationVi: >-
       Tính từ な (きれい, 静か, 元気, 便利…) đứng trước です giống tính từ い: 花はきれいです。 Phủ định: じゃありません: この部屋はきれいじゃありません。 Chú ý きれい, 嫌い tuy tận cùng い nhưng là tính từ な.
+      Trước です không thêm な: きれいです, không nói きれいなです.
     level: n5
     examples:
       - ja.sentence.hana-wa-kirei
@@ -175,6 +177,13 @@ sentences:
     reading: このほんはおもしろいです。
     furigana: この本[ほん]は面白[おもしろ]いです。
     translationVi: Quyển sách này thú vị.
+  - key: ja.sentence.kono-hon-wa-omoshiroi-ka
+    status: draft
+    source: learnflow
+    text: この本は面白いですか。
+    reading: このほんはおもしろいですか。
+    furigana: この本[ほん]は面白[おもしろ]いですか。
+    translationVi: Quyển sách này có thú vị không?
   - key: ja.sentence.eigo-wa-muzukashii
     status: draft
     source: learnflow
@@ -596,7 +605,7 @@ passages:
     status: draft
     source: ai
     lines:
-      - { speaker: 'Mai', sentence: ja.sentence.kono-hon-wa-omoshiroi }
+      - { speaker: 'Mai', sentence: ja.sentence.kono-hon-wa-omoshiroi-ka }
       - { speaker: 'Tanaka', sentence: ja.sentence.omoshiroi-desu }
       - { speaker: 'Mai', sentence: ja.sentence.takai-desu-ka }
       - { speaker: 'Tanaka', sentence: ja.sentence.takakunai-desu }

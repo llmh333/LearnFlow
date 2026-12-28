@@ -103,6 +103,7 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D82 | Nguồn dữ liệu tiếng Trung (2026-12-23) | complete-hsk-vocabulary (MIT; nghĩa/Pinyin gốc từ CC-CEDICT, CC BY-SA 4.0), Tatoeba cmn–vie (CC BY 2.0 FR); nghĩa Việt/giải thích do AI nháp + người duyệt. Rủi ro: danh sách HSK là tài liệu của Hanban | Xác minh giấy phép trước khi nhập, như R1/R8 |
 | D83–D88 | Tiếng Trung: dữ liệu, kiểu hỏi, bốn kỹ năng, cloze, frontend, AI (2026-12-23) | Xem bảng quyết định trong `plan/phase-r9-chinese.md` | |
 | D89–D93 | Tiếng Anh trả phí (2026-12-24) | Mở tiếng Anh Beta (V60), mô hình freemium, ưu tiên A2, điều kiện bán gói: `plan/product-english-paid.md` | Chủ dự án giao toàn quyền các mục chờ duyệt |
+| D94 | Duyệt tiếng Trung HSK 1, tiếng Nhật N5 unit 4–10 và N4 unit 1 (2026-12-28) | Chủ dự án không có người biết ngoại ngữ nên giao Claude duyệt: đọc từng mục, `content-reviewer` đọc độc lập lần hai, sửa lỗi. **Không phải người bản ngữ hay giáo viên duyệt.** Tiếng Trung chuyển `reviewed`, mở bằng V61, nhãn "Beta". Tiếng Nhật đã sửa nhưng còn `draft`: từ của unit 4–10 và N4 lấy từ danh sách Waller (V22) chưa rõ giấy phép, phải lấy lại từ JMdict như unit 2–3 | Có người dùng thật sớm; người bản ngữ duyệt là điều kiện để bỏ nhãn Beta |
 
 ## 3. Nguồn nội dung tiếng Nhật
 
@@ -275,10 +276,10 @@ Sau R7–R9 (cập nhật 2026-12-28; A2 và HSK 1 đã có nội dung):
 
 | Mục | Quyết định còn thiếu của chủ dự án | Điều kiện trước khi bắt đầu |
 |---|---|---|
-| N3 | Có làm không; nguồn xếp cấp từ/kanji (JLPT không có danh sách chính thức); thuộc gói miễn phí hay Pro | N5 đủ 11 unit `reviewed`, N4 xong; chốt giấy phép danh sách Waller |
-| HSK 2+ | Có làm không; giữ HSK 2.0 hay chuyển sang 3.0 | HSK 1 được người biết tiếng Trung duyệt và `zh` đã bật |
+| N3 | Có làm không; nguồn xếp cấp từ/kanji (JLPT không có danh sách chính thức); thuộc gói miễn phí hay Pro | N4 xong; chốt giấy phép danh sách Waller |
+| HSK 2+ | Có làm không; giữ HSK 2.0 hay chuyển sang 3.0 | Có phản hồi của người học HSK 1; HSK 1 được người biết tiếng Trung duyệt |
 | Thanh toán | Giá, đơn vị thu tiền, cổng thanh toán (D91) | Điều kiện bán gói ở D93 |
-| Người duyệt | Ai duyệt tiếng Nhật, tiếng Trung, tiếng Anh | Không có; đây là việc chặn ba mục trên |
+| Người duyệt | Ai là người bản ngữ/giáo viên duyệt tiếng Nhật, Trung, Anh (hiện là AI duyệt: D89, D94) | Không có; cần trước khi bán gói và bỏ nhãn Beta |
 
 ## 8. Rủi ro
 

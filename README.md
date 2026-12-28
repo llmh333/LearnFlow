@@ -49,8 +49,8 @@ three principles:
 | **AI assists, it does not decide** | The AI tutor explains, corrects and chats. It never writes your review schedule or changes your path; that boundary is enforced by architecture tests. |
 
 The architecture is multilingual from the ground up: languages and levels are data, not code.
-Japanese and English are open. Chinese is shown as *coming soon* and switches on with a single
-`language.enabled` flag once its content is reviewed.
+Japanese, English and Chinese are open; English and Chinese are marked *Beta* until a native speaker or
+teacher has checked them.
 
 ---
 
@@ -513,8 +513,8 @@ product decision is recorded in the
 | **R6** Grammar + mistake log | A closed learning loop | Grammar pages, automatic mistake log, lesson-aware AI | 📋 Planned |
 | **R7** N5 → N4 | Complete content | Full N5 review, start N4, installable PWA, email reminders | 📋 Planned |
 
-**Beyond Japanese:** English and Chinese courses reuse the same multilingual engine and will be
-enabled once their content is reviewed.
+**Beyond Japanese:** English (A1–A2) and Chinese (HSK 1) reuse the same multilingual engine and are open as
+*Beta*.
 
 Have an idea or found a bug? [Open an issue](https://github.com/llmh333/LearnFlow/issues).
 

@@ -44,7 +44,7 @@ units:
           - ja.sentence.issho-ni-eiga-wo-mimasen-ka
           - ja.sentence.ocha-wo-nomimasen-ka
           - ja.sentence.ashita-aimashou
-          - ja.sentence.shichiji-ni-kimashou
+          - ja.sentence.shichiji-ni-kaerimashou
           - ja.sentence.issho-ni-tsukurimashou
           - ja.sentence.pan-wo-tsukurimasen-ka
           - ja.sentence.ashita-issho-ni-eiga-wo-mimasen-ka
@@ -219,13 +219,13 @@ sentences:
     reading: あした、あいましょう。
     furigana: 明日[あした]、会[あ]いましょう。
     translationVi: Ngày mai gặp nhau nhé.
-  - key: ja.sentence.shichiji-ni-kimashou
+  - key: ja.sentence.shichiji-ni-kaerimashou
     status: draft
     source: learnflow
-    text: 七時に来ましょう。
-    reading: しちじにきましょう。
-    furigana: 七時[しちじ]に来[き]ましょう。
-    translationVi: Bảy giờ đến nhé.
+    text: 七時に帰りましょう。
+    reading: しちじにかえりましょう。
+    furigana: 七時[しちじ]に帰[かえ]りましょう。
+    translationVi: Bảy giờ mình về nhé.
   - key: ja.sentence.issho-ni-tsukurimashou
     status: draft
     source: learnflow
@@ -239,7 +239,7 @@ sentences:
     text: パンを作りませんか。
     reading: パンをつくりませんか。
     furigana: パンを作[つく]りませんか。
-    translationVi: Bạn có muốn làm bánh mì không?
+    translationVi: Mình cùng làm bánh mì nhé?
   - key: ja.sentence.ashita-issho-ni-eiga-wo-mimasen-ka
     status: draft
     source: learnflow

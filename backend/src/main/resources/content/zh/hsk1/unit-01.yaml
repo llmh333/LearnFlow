@@ -1,4 +1,4 @@
-# HSK 1 Unit 1 — Chào hỏi và giới thiệu (R9). Words: unit-00-03.words.yaml. AI-drafted; a person must review before reviewed.
+# HSK 1 Unit 1 — Chào hỏi và giới thiệu (R9). Words: unit-00-03.words.yaml. AI-drafted, reviewed by AI only (D94).
 units:
   - key: zh.hsk1.u01
     course: zh.course.hsk1
@@ -6,15 +6,15 @@ units:
     title: Chào hỏi và giới thiệu
     description: Chào hỏi, cảm ơn, xin lỗi, nói tên mình và hỏi tên người khác.
     canDo:
-      - 'Chào hỏi và chia tay: 你好！再见！'
-      - 'Cảm ơn và xin lỗi: 谢谢！对不起！没关系。'
-      - 'Giới thiệu bản thân: 我叫…，我是学生。'
-      - 'Hỏi tên và quốc tịch: 你叫什么名字？你是中国人吗？'
-    status: draft
+      - 'Chào hỏi và chia tay được: 你好！再见！'
+      - 'Cảm ơn và xin lỗi được: 谢谢！对不起！没关系。'
+      - 'Giới thiệu được bản thân: 我叫…，我是学生。'
+      - 'Hỏi được tên và quốc tịch: 你叫什么名字？你是中国人吗？'
+    status: reviewed
     lessons:
       - key: zh.hsk1.u01.l01
         title: Chào hỏi
-        status: draft
+        status: reviewed
         items:
           - zh.word.ni
           - zh.word.hen
@@ -42,7 +42,7 @@ units:
           - zh.sentence.ni-hao-ni-hao-ma
       - key: zh.hsk1.u01.l02
         title: Tôi là…
-        status: draft
+        status: reviewed
         items:
           - zh.word.ta
           - zh.word.ta-2
@@ -76,7 +76,7 @@ units:
           - zh.sentence.shi-wo-shi-beijing-ren
       - key: zh.hsk1.u01.l03
         title: Tên và bạn bè
-        status: draft
+        status: reviewed
         items:
           - zh.word.shen-me
           - zh.word.ming-zi
@@ -100,22 +100,23 @@ units:
 
 grammar:
   - key: zh.grammar.shi
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + 是 + N ・ S + 不是 + N
     meaningVi: S là N ・ S không phải là N
     explanationVi: >-
       是 (shì) nối chủ ngữ với một danh từ, giống "là" trong tiếng Việt: 我是学生。Phủ định đặt 不 ngay trước
       是: 他不是老师。Lưu ý: 是 không đứng trước tính từ (không nói 我是高兴), nói 我很高兴 (dùng 很 + tính từ). 不 đọc
-      thanh 4 (bù) nhưng đổi thành thanh 2 (bú) trước một âm tiết thanh 4, như 不是 (bù shì); sách vẫn
-      ghi bù.
+      thanh 4 (bù) nhưng đổi thành thanh 2 (bú) trước một âm tiết thanh 4, như 不是 đọc là
+      bú shì; trong khoá này Pinyin vẫn ghi thanh gốc bù.
+      Tương tự, hai thanh 3 đứng liền nhau thì âm trước đọc thanh 2: 你好 đọc là ní hǎo.
     level: hsk1
     examples:
       - zh.sentence.wo-shi-xuesheng
       - zh.sentence.ta-bu-shi-laoshi
       - zh.sentence.ta-shi-wo-de-pengyou-2
   - key: zh.grammar.ma
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + V + 吗 ・ S + 是 + N + 吗
     meaningVi: S có V không? ・ S có phải là N không?
@@ -129,7 +130,7 @@ grammar:
       - zh.sentence.ni-shi-zhongguo-ren-ma
       - zh.sentence.wo-shi-xuesheng-ni-ne
   - key: zh.grammar.jiao-shenme
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + 叫 + 什么 + 名字 ・ S + 叫 + N
     meaningVi: S tên là gì? ・ S tên là N
@@ -144,222 +145,222 @@ grammar:
 
 sentences:
   - key: zh.sentence.ni-hao
-    status: draft
+    status: reviewed
     source: ai
     text: '你好！'
     reading: 'Nǐ hǎo!'
     translationVi: 'Xin chào!'
   - key: zh.sentence.ni-hao-ma
-    status: draft
+    status: reviewed
     source: ai
     text: '你好吗？'
     reading: 'Nǐ hǎo ma?'
     translationVi: 'Bạn khoẻ không?'
   - key: zh.sentence.wo-hen-hao-xiexie
-    status: draft
+    status: reviewed
     source: ai
     text: '我很好，谢谢。'
     reading: 'Wǒ hěn hǎo, xièxie.'
     translationVi: 'Tôi khoẻ, cảm ơn.'
   - key: zh.sentence.zaijian
-    status: draft
+    status: reviewed
     source: ai
     text: '再见！'
     reading: 'Zàijiàn!'
     translationVi: 'Tạm biệt!'
   - key: zh.sentence.xiexie
-    status: draft
+    status: reviewed
     source: ai
     text: '谢谢！'
     reading: 'Xièxie!'
     translationVi: 'Cảm ơn!'
   - key: zh.sentence.bu-keqi
-    status: draft
+    status: reviewed
     source: ai
     text: '不客气。'
     reading: 'Bù kèqi.'
     translationVi: 'Đừng khách sáo.'
   - key: zh.sentence.duibuqi
-    status: draft
+    status: reviewed
     source: ai
     text: '对不起。'
     reading: 'Duìbuqǐ.'
     translationVi: 'Xin lỗi.'
   - key: zh.sentence.mei-guanxi
-    status: draft
+    status: reviewed
     source: ai
     text: '没关系。'
     reading: 'Méi guānxi.'
     translationVi: 'Không sao.'
   - key: zh.sentence.qing-zuo
-    status: draft
+    status: reviewed
     source: ai
     text: '请坐。'
     reading: 'Qǐng zuò.'
     translationVi: 'Mời ngồi.'
   - key: zh.sentence.wei-ni-hao
-    status: draft
+    status: reviewed
     source: ai
     text: '喂，你好！'
     reading: 'Wéi, nǐ hǎo!'
     translationVi: 'Alô, xin chào!'
   - key: zh.sentence.ni-hao-ni-hao-ma
-    status: draft
+    status: reviewed
     source: ai
     text: '你好！你好吗？'
     reading: 'Nǐ hǎo! Nǐ hǎo ma?'
     translationVi: 'Xin chào! Bạn khoẻ không?'
   - key: zh.sentence.wo-shi-xuesheng
-    status: draft
+    status: reviewed
     source: ai
     text: '我是学生。'
     reading: 'Wǒ shì xuésheng.'
     translationVi: 'Tôi là học sinh.'
   - key: zh.sentence.ta-bu-shi-laoshi
-    status: draft
+    status: reviewed
     source: ai
     text: '他不是老师。'
     reading: 'Tā bù shì lǎoshī.'
     translationVi: 'Anh ấy không phải là giáo viên.'
   - key: zh.sentence.ta-shi-laoshi
-    status: draft
+    status: reviewed
     source: ai
     text: '她是老师。'
     reading: 'Tā shì lǎoshī.'
     translationVi: 'Cô ấy là giáo viên.'
   - key: zh.sentence.ni-shi-xuesheng-ma
-    status: draft
+    status: reviewed
     source: ai
     text: '你是学生吗？'
     reading: 'Nǐ shì xuésheng ma?'
     translationVi: 'Bạn là học sinh phải không?'
   - key: zh.sentence.ni-shi-zhongguo-ren-ma
-    status: draft
+    status: reviewed
     source: ai
     text: '你是中国人吗？'
     reading: 'Nǐ shì Zhōngguó rén ma?'
     translationVi: 'Bạn là người Trung Quốc phải không?'
   - key: zh.sentence.wo-bu-shi-zhongguo-ren
-    status: draft
+    status: reviewed
     source: ai
     text: '我不是中国人。'
     reading: 'Wǒ bù shì Zhōngguó rén.'
     translationVi: 'Tôi không phải là người Trung Quốc.'
   - key: zh.sentence.wo-shi-xuesheng-ni-ne
-    status: draft
+    status: reviewed
     source: ai
     text: '我是学生，你呢？'
     reading: 'Wǒ shì xuésheng, nǐ ne?'
     translationVi: 'Tôi là học sinh, còn bạn?'
   - key: zh.sentence.ta-shi-wo-de-tongxue
-    status: draft
+    status: reviewed
     source: ai
     text: '他是我的同学。'
     reading: 'Tā shì wǒ de tóngxué.'
     translationVi: 'Anh ấy là bạn học của tôi.'
   - key: zh.sentence.wang-xiansheng-shi-beijing-ren
-    status: draft
+    status: reviewed
     source: ai
     text: '王先生是北京人。'
     reading: 'Wáng xiānsheng shì Běijīng rén.'
     translationVi: 'Ông Vương là người Bắc Kinh.'
   - key: zh.sentence.li-xiaojie-shi-laoshi
-    status: draft
+    status: reviewed
     source: ai
     text: '李小姐是老师。'
     reading: 'Lǐ xiǎojie shì lǎoshī.'
     translationVi: 'Cô Lý là giáo viên.'
   - key: zh.sentence.shi-wo-shi-xuesheng-ni-ne
-    status: draft
+    status: reviewed
     source: ai
     text: '是，我是学生，你呢？'
     reading: 'Shì, wǒ shì xuésheng, nǐ ne?'
     translationVi: 'Vâng, tôi là học sinh, còn bạn?'
   - key: zh.sentence.wo-shi-laoshi
-    status: draft
+    status: reviewed
     source: ai
     text: '我是老师。'
     reading: 'Wǒ shì lǎoshī.'
     translationVi: 'Tôi là giáo viên.'
   - key: zh.sentence.shi-wo-shi-beijing-ren
-    status: draft
+    status: reviewed
     source: ai
     text: '是，我是北京人。'
     reading: 'Shì, wǒ shì Běijīng rén.'
     translationVi: 'Vâng, tôi là người Bắc Kinh.'
   - key: zh.sentence.ni-jiao-shenme-mingzi
-    status: draft
+    status: reviewed
     source: ai
     text: '你叫什么名字？'
     reading: 'Nǐ jiào shénme míngzi?'
     translationVi: 'Bạn tên là gì?'
   - key: zh.sentence.wo-jiao-xiao-ming
-    status: draft
+    status: reviewed
     source: ai
     text: '我叫小明。'
     reading: 'Wǒ jiào Xiǎo Míng.'
     translationVi: 'Tôi tên là Tiểu Minh.'
   - key: zh.sentence.ta-shi-shei
-    status: draft
+    status: reviewed
     source: ai
     text: '他是谁？'
     reading: 'Tā shì shéi?'
     translationVi: 'Anh ấy là ai?'
   - key: zh.sentence.ta-shi-wo-de-pengyou
-    status: draft
+    status: reviewed
     source: ai
     text: '他是我的朋友。'
     reading: 'Tā shì wǒ de péngyou.'
     translationVi: 'Anh ấy là bạn của tôi.'
   - key: zh.sentence.ta-shi-wo-de-pengyou-2
-    status: draft
+    status: reviewed
     source: ai
     text: '她是我的朋友。'
     reading: 'Tā shì wǒ de péngyou.'
     translationVi: 'Cô ấy là bạn của tôi.'
   - key: zh.sentence.renshi-ni-wo-hen-gaoxing
-    status: draft
+    status: reviewed
     source: ai
     text: '认识你，我很高兴。'
     reading: 'Rènshi nǐ, wǒ hěn gāoxìng.'
-    translationVi: 'Quen biết bạn, tôi rất vui.'
+    translationVi: 'Rất vui được quen bạn.'
   - key: zh.sentence.wo-hen-gaoxing
-    status: draft
+    status: reviewed
     source: ai
     text: '我很高兴。'
     reading: 'Wǒ hěn gāoxìng.'
     translationVi: 'Tôi rất vui.'
   - key: zh.sentence.ni-renshi-ta-ma
-    status: draft
+    status: reviewed
     source: ai
     text: '你认识他吗？'
     reading: 'Nǐ rènshi tā ma?'
     translationVi: 'Bạn có quen anh ấy không?'
   - key: zh.sentence.ni-hao-ni-jiao-shenme-mingzi
-    status: draft
+    status: reviewed
     source: ai
     text: '你好！你叫什么名字？'
     reading: 'Nǐ hǎo! Nǐ jiào shénme míngzi?'
     translationVi: 'Xin chào! Bạn tên là gì?'
   - key: zh.sentence.wo-jiao-xiao-ming-ni-ne
-    status: draft
+    status: reviewed
     source: ai
     text: '我叫小明。你呢？'
     reading: 'Wǒ jiào Xiǎo Míng. Nǐ ne?'
     translationVi: 'Tôi tên là Tiểu Minh. Còn bạn?'
   - key: zh.sentence.wo-jiao-wang-ming-renshi-ni-wo-hen-gaoxing
-    status: draft
+    status: reviewed
     source: ai
     text: '我叫王明。认识你，我很高兴。'
     reading: 'Wǒ jiào Wáng Míng. Rènshi nǐ, wǒ hěn gāoxìng.'
-    translationVi: 'Tôi tên là Vương Minh. Quen biết bạn, tôi rất vui.'
+    translationVi: 'Tôi tên là Vương Minh. Rất vui được quen bạn.'
 
 passages:
   - key: zh.passage.hsk1.u01.l01
     lesson: zh.hsk1.u01.l01
     kind: dialogue
     title: Gặp nhau
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Lan', sentence: zh.sentence.ni-hao }
@@ -371,7 +372,7 @@ passages:
     lesson: zh.hsk1.u01.l02
     kind: dialogue
     title: Bạn là ai?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Wang', sentence: zh.sentence.ni-shi-xuesheng-ma }
@@ -383,10 +384,10 @@ passages:
     lesson: zh.hsk1.u01.l03
     kind: dialogue
     title: Làm quen
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Wang', sentence: zh.sentence.ni-hao-ni-jiao-shenme-mingzi }
-      - { speaker: 'Lan', sentence: zh.sentence.wo-jiao-xiao-ming-ni-ne }
+      - { speaker: 'Xiao Ming', sentence: zh.sentence.wo-jiao-xiao-ming-ni-ne }
       - { speaker: 'Wang', sentence: zh.sentence.wo-jiao-wang-ming-renshi-ni-wo-hen-gaoxing }
-      - { speaker: 'Lan', sentence: zh.sentence.renshi-ni-wo-hen-gaoxing }
+      - { speaker: 'Xiao Ming', sentence: zh.sentence.renshi-ni-wo-hen-gaoxing }

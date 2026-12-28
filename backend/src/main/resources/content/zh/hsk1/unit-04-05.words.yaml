@@ -1,18 +1,18 @@
 # HSK 1 words (R9, D81–D83). Headwords from complete-hsk-vocabulary (old-1 = HSK 2.0 level 1, MIT);
-# Pinyin and Vietnamese meanings written by LearnFlow with AI assistance — a person must review before "reviewed".
+# Pinyin and Vietnamese meanings written by LearnFlow with AI assistance; reviewed by AI only (D94).
 words:
   - key: 'zh.word.ai'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:爱'
     written: '爱'
     reading: 'ài'
-    meaningsVi: ['yêu', 'thích']
+    meaningsVi: ['yêu', 'rất thích']
     meaningsEn: ['to love']
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.xi-huan'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:喜欢'
     written: '喜欢'
@@ -22,7 +22,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.chi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:吃'
     written: '吃'
@@ -32,7 +32,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.he-2'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:喝'
     written: '喝'
@@ -42,7 +42,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.cai'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:菜'
     written: '菜'
@@ -52,7 +52,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.cha'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:茶'
     written: '茶'
@@ -62,7 +62,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.mi-fan'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:米饭'
     written: '米饭'
@@ -72,7 +72,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.ping-guo'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:苹果'
     written: '苹果'
@@ -82,7 +82,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.shui'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:水'
     written: '水'
@@ -92,7 +92,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.shui-guo'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:水果'
     written: '水果'
@@ -102,7 +102,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.mai'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:买'
     written: '买'
@@ -112,7 +112,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.qian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:钱'
     written: '钱'
@@ -122,7 +122,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.kuai'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:块'
     written: '块'
@@ -132,7 +132,7 @@ words:
     partOfSpeech: ['measure word']
     level: hsk1
   - key: 'zh.word.duo-shao'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:多少'
     written: '多少'
@@ -142,7 +142,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.shao'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:少'
     written: '少'
@@ -152,7 +152,7 @@ words:
     partOfSpeech: ['adjective']
     level: hsk1
   - key: 'zh.word.tai'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:太'
     written: '太'
@@ -162,7 +162,7 @@ words:
     partOfSpeech: ['adverb']
     level: hsk1
   - key: 'zh.word.le'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:了'
     written: '了'
@@ -172,7 +172,7 @@ words:
     partOfSpeech: ['particle']
     level: hsk1
   - key: 'zh.word.ben'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:本'
     written: '本'
@@ -182,7 +182,7 @@ words:
     partOfSpeech: ['measure word']
     level: hsk1
   - key: 'zh.word.yi-fu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:衣服'
     written: '衣服'
@@ -192,7 +192,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.shang-dian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:商店'
     written: '商店'
@@ -202,7 +202,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.fan-guan'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:饭馆'
     written: '饭馆'
@@ -212,7 +212,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.tian-qi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:天气'
     written: '天气'
@@ -222,7 +222,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.xia-yu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:下雨'
     written: '下雨'
@@ -232,7 +232,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.re'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:热'
     written: '热'
@@ -242,7 +242,7 @@ words:
     partOfSpeech: ['adjective']
     level: hsk1
   - key: 'zh.word.leng'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:冷'
     written: '冷'
@@ -252,7 +252,7 @@ words:
     partOfSpeech: ['adjective']
     level: hsk1
   - key: 'zh.word.qian-mian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:前面'
     written: '前面'
@@ -262,7 +262,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.hou-mian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:后面'
     written: '后面'
@@ -272,7 +272,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.li'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:里'
     written: '里'
@@ -282,7 +282,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.shang'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:上'
     written: '上'
@@ -292,7 +292,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.xia'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:下'
     written: '下'
@@ -302,7 +302,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.yi-yuan'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:医院'
     written: '医院'
@@ -312,7 +312,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.huo-che-zhan'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:火车站'
     written: '火车站'
@@ -322,7 +322,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.chu-zu-che'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:出租车'
     written: '出租车'
@@ -332,7 +332,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.fei-ji'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:飞机'
     written: '飞机'
@@ -342,7 +342,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.dian-ying'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:电影'
     written: '电影'
@@ -352,7 +352,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.neng'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:能'
     written: '能'
@@ -362,7 +362,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.zuo-2'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:做'
     written: '做'
@@ -372,7 +372,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.zi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:字'
     written: '字'
@@ -382,7 +382,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.zen-me'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:怎么'
     written: '怎么'
@@ -392,7 +392,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.zen-me-yang'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:怎么样'
     written: '怎么样'
