@@ -103,6 +103,14 @@ final class AIPrompts {
                 .formatted(languageCode);
     }
 
+    /** Conversation only: explanations and corrections must keep the real spelling. */
+    private static final String JAPANESE_KANJI_RULE =
+            """
+            Kanji: when the learner's level is below N3, write a word in kanji only if that word is
+            listed below in kanji or the learner wrote it in kanji. Write every other word in
+            hiragana (katakana for loanwords), without adding its reading.\
+            """;
+
     static String conversation(
             String languageCode, String currentLevel, String scenario, String context) {
         return """
@@ -149,7 +157,9 @@ final class AIPrompts {
                         currentLevel,
                         scenario,
                         readingName(languageCode),
-                        languageNote(languageCode),
+                        "ja".equals(languageCode)
+                                ? JAPANESE_KANJI_RULE
+                                : languageNote(languageCode),
                         context);
     }
 
