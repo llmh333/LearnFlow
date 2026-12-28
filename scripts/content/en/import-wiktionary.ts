@@ -109,7 +109,12 @@ export function usIpa(sounds: Sound[]): string | null {
  * Wiktionary mostly are.
  */
 export function normalizeIpa(ipa: string): string {
-  return ipa.replace(/[.ː\u032F\u0361]/gu, '').trim()
+  return ipa
+    .replace(/[.ː\u032F\u0361]/gu, '')
+    // Wiktionary writes the vowels of "for" and "turn" both ways.
+    .replace(/oɹ/g, 'ɔɹ')
+    .replace(/ɜɹ/g, 'ɝ')
+    .trim()
 }
 
 export interface Fix {
