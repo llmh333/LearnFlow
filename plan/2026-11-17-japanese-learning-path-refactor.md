@@ -271,7 +271,14 @@ Mỗi phase: chạy được, qua cổng kiểm tra `mvnw verify` + `lint/build/
 | **R9** Tiếng Trung HSK 1 | Ngôn ngữ thứ ba trên cùng khung | `ChineseRules`, Pinyin, kiểu hỏi Pinyin, khoá HSK 1 6 unit (`plan/phase-r9-chinese.md`) | Học trọn unit 1 HSK 1 từ đầu tới cuối |
 | **R8** Tiếng Anh A1 (song song R7) | Ngôn ngữ thứ hai trên cùng khung | Ngôn ngữ đang học ở server, `EnglishRules`, khoá CEFR A1, kiểu hỏi chính tả, frontend theo ngôn ngữ (`plan/phase-r8-english.md`) | Người mới chọn English học trọn unit 1 A1 |
 
-Sau R7/R8: N3, A2, thanh toán mở quota AI, rồi tới tiếng Trung theo cùng khung.
+Sau R7–R9 (cập nhật 2026-12-28; A2 và HSK 1 đã có nội dung):
+
+| Mục | Quyết định còn thiếu của chủ dự án | Điều kiện trước khi bắt đầu |
+|---|---|---|
+| N3 | Có làm không; nguồn xếp cấp từ/kanji (JLPT không có danh sách chính thức); thuộc gói miễn phí hay Pro | N5 đủ 11 unit `reviewed`, N4 xong; chốt giấy phép danh sách Waller |
+| HSK 2+ | Có làm không; giữ HSK 2.0 hay chuyển sang 3.0 | HSK 1 được người biết tiếng Trung duyệt và `zh` đã bật |
+| Thanh toán | Giá, đơn vị thu tiền, cổng thanh toán (D91) | Điều kiện bán gói ở D93 |
+| Người duyệt | Ai duyệt tiếng Nhật, tiếng Trung, tiếng Anh | Không có; đây là việc chặn ba mục trên |
 
 ## 8. Rủi ro
 
