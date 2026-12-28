@@ -53,6 +53,19 @@ describe('sentencePieces', () => {
     ])
   })
 
+  it('keeps the kana ending of a word on the word', () => {
+    expect(sentencePieces('友達と学校へ行きました。')).toEqual(['友達と', '学校へ', '行きました'])
+    expect(sentencePieces('学校の後ろに駅があります。')).toEqual([
+      '学校の',
+      '後ろに',
+      '駅が',
+      'あります',
+    ])
+    expect(sentencePieces('毎朝お茶を飲みます。')).toEqual(['毎朝', 'お茶を', '飲みます'])
+    expect(sentencePieces('ここに書いてください。')).toEqual(['ここに', '書いて', 'ください'])
+    expect(sentencePieces('静かな町でした。')).toEqual(['静かな', '町', 'でした'])
+  })
+
   it('treats katakana as a word and keeps commas on the piece before', () => {
     expect(sentencePieces('すみません、トイレはどこですか。')).toEqual([
       'すみません、',

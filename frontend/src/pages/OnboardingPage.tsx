@@ -193,12 +193,14 @@ export function OnboardingPage() {
             )}
             <Flex align="center" gap={8} className="font-black text-slate-800 dark:text-white">
               <Flowy size={26} />
-              <span className="text-base tracking-tight">LearnFlow Onboarding</span>
+              <span className="hidden text-base tracking-tight sm:inline">
+                LearnFlow Onboarding
+              </span>
             </Flex>
           </Flex>
 
           {/* Step Progress Bar */}
-          <div className="flex-1 max-w-xs sm:max-w-md mx-4">
+          <div className="flex-1 max-w-xs sm:max-w-md sm:mx-4">
             <div className="h-3 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
               <div
                 className="h-full bg-gradient-to-r from-[#58CC02] to-[#1CB0F6] rounded-full transition-all duration-300 ease-out"
@@ -218,7 +220,7 @@ export function OnboardingPage() {
           <button
             type="button"
             onClick={handleFinish}
-            className="text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline cursor-pointer"
+            className="whitespace-nowrap text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline cursor-pointer"
           >
             Skip to App
           </button>
@@ -304,11 +306,7 @@ export function OnboardingPage() {
                       className="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800 text-[11px] font-black text-slate-400"
                     >
                       <span>{course.tagline}</span>
-                      {available ? (
-                        <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-slate-700 dark:text-slate-300">
-                          {course.levels.length} Cấp độ
-                        </span>
-                      ) : (
+                      {!available && (
                         <span className="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2 py-0.5 text-amber-800 dark:text-amber-300">
                           Sắp ra mắt
                         </span>
