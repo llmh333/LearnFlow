@@ -64,6 +64,13 @@ class AIPromptsTest {
     }
 
     @Test
+    void japaneseConversation_limitsKanji_correctionsDoNot() {
+        assertThat(prompt).contains("write a word in kanji only if");
+        assertThat(AIPrompts.correctSentence("ja", "N5")).doesNotContain("Kanji:");
+        assertThat(AIPrompts.conversation("zh", "HSK 1", "Cafe", "ctx")).doesNotContain("Kanji:");
+    }
+
+    @Test
     void chinese_asksForTonedPinyinAndNamesVietnameseMistakes() {
         String zh = AIPrompts.conversation("zh", "HSK 1", "Cafe", "ctx");
         assertThat(zh).contains("tone-marked Pinyin").contains("measure word");
