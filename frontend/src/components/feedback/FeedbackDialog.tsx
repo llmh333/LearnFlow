@@ -63,7 +63,7 @@ export function FeedbackDialog({ open, onClose }: { open: boolean; onClose: () =
             extra="Trang bạn đang xem được gửi kèm để chúng tôi tìm đúng chỗ."
             rules={[{ required: true, whitespace: true, message: 'Bạn viết vài chữ nhé.' }]}
           >
-            <Input.TextArea rows={5} maxLength={2000} showCount />
+            <Input.TextArea rows={5} maxLength={2000} />
           </Form.Item>
           {send.isError && (
             <Alert
