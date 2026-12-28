@@ -57,6 +57,20 @@ units:
           - ja.sentence.eki-no-tonari-ni-arimasu
           - ja.sentence.yuubinkyoku-wa-doko-ni-arimasu-ka
           - ja.sentence.eki-no-mae-ni-arimasu
+      - key: ja.n5.u08.l03
+        title: 'Chữ Hán: vị trí và phương hướng'
+        status: reviewed
+        items:
+          - ja.kanji.上
+          - ja.kanji.中
+          - ja.kanji.外
+          - ja.kanji.右
+          - ja.kanji.左
+          - ja.kanji.東
+          - ja.kanji.西
+          - ja.kanji.南
+          - ja.kanji.北
+          - ja.kanji.間
 grammar:
   - key: ja.grammar.aru-iru
     status: reviewed

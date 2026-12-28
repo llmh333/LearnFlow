@@ -51,6 +51,20 @@ units:
           - ja.sentence.kinou-dare-to-hanashimashita-ka
           - ja.sentence.senshuu-tomodachi-to-asobimashita-ka
           - ja.sentence.senshuu-tomodachi-to-eiga-wo-mimashita
+      - key: ja.n5.u09.l03
+        title: 'Chữ Hán: con người, cơ thể và thời gian'
+        status: reviewed
+        items:
+          - ja.kanji.友
+          - ja.kanji.男
+          - ja.kanji.女
+          - ja.kanji.話
+          - ja.kanji.目
+          - ja.kanji.口
+          - ja.kanji.耳
+          - ja.kanji.足
+          - ja.kanji.年
+          - ja.kanji.週
 grammar:
   - key: ja.grammar.mashita
     status: reviewed

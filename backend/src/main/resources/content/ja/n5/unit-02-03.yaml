@@ -56,6 +56,16 @@ units:
           - ja.sentence.tatoeba-164225
           - ja.sentence.tatoeba-229642
           - ja.sentence.tatoeba-8389362
+      - key: ja.n5.u02.l03
+        title: 'Chữ Hán: đồ vật và ngôn ngữ'
+        status: reviewed
+        items:
+          - ja.kanji.書
+          - ja.kanji.新
+          - ja.kanji.聞
+          - ja.kanji.語
+          - ja.kanji.子
+          - ja.kanji.時
   - key: ja.n5.u03
     course: ja.course.n5
     position: 4
@@ -106,6 +116,16 @@ units:
           - ja.sentence.tatoeba-143866
           - ja.sentence.tatoeba-79171
           - ja.sentence.tatoeba-145180
+      - key: ja.n5.u03.l03
+        title: 'Chữ Hán: nơi chốn'
+        status: reviewed
+        items:
+          - ja.kanji.食
+          - ja.kanji.駅
+          - ja.kanji.会
+          - ja.kanji.社
+          - ja.kanji.行
+          - ja.kanji.国
 
 grammar:
   - key: ja.grammar.kore-wa-n-desu

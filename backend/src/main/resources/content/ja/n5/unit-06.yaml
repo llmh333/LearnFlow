@@ -79,6 +79,20 @@ units:
           - ja.sentence.ongaku-ga-suki-desu
           - ja.sentence.ongaku-ga-suki-desu-ka
           - ja.sentence.kono-machi-wa-yuumei
+      - key: ja.n5.u06.l03
+        title: 'Chữ Hán: nhỏ, cũ, cao, rẻ'
+        status: reviewed
+        items:
+          - ja.kanji.小
+          - ja.kanji.古
+          - ja.kanji.高
+          - ja.kanji.安
+          - ja.kanji.白
+          - ja.kanji.長
+          - ja.kanji.多
+          - ja.kanji.少
+          - ja.kanji.気
+          - ja.kanji.名
 grammar:
   - key: ja.grammar.i-adj
     status: reviewed

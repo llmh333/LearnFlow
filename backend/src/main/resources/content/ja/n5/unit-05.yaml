@@ -69,6 +69,19 @@ units:
           - ja.sentence.mainichi-nanji-ni-okimasu-ka
           - ja.sentence.mainichi-shichiji-ni-okimasu
           - ja.sentence.nanji-ni-nemasu-ka
+      - key: ja.n5.u05.l04
+        title: 'Chữ Hán: việc hằng ngày'
+        status: reviewed
+        items:
+          - ja.kanji.飲
+          - ja.kanji.見
+          - ja.kanji.読
+          - ja.kanji.来
+          - ja.kanji.毎
+          - ja.kanji.出
+          - ja.kanji.入
+          - ja.kanji.立
+          - ja.kanji.言
 grammar:
   - key: ja.grammar.wo-masu
     status: reviewed

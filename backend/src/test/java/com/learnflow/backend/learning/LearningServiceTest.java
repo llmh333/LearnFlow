@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 
 import com.learnflow.backend.account.AccountService;
 import com.learnflow.backend.account.dto.response.ProfileResponse;
+import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.ConflictException;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.domain.ContentStatus;
@@ -348,6 +349,46 @@ class LearningServiceTest {
                 .thenReturn(1);
 
         assertThat(service().completeLesson(1L, "l11", 80, 60).newCards()).isEqualTo(2);
+    }
+
+    @Test
+    void doneUnit_doesNotWaitForALessonOfCharactersOnly() {
+        CourseResponse course = curriculumService.getCourse(COURSE);
+        when(curriculumService.listCourses()).thenReturn(List.of(course));
+        assertThatThrownBy(() -> service().doneUnit(1L, "ja.kana.u01"))
+                .isInstanceOf(BadRequestException.class);
+
+        service().completeLesson(1L, "l11", 90, 60);
+        assertThatThrownBy(() -> service().doneUnit(1L, "ja.kana.u01"))
+                .isInstanceOf(BadRequestException.class);
+
+        when(curriculumService.getLessonContent("l12"))
+                .thenReturn(
+                        new LessonContentResponse(
+                                12L,
+                                "l12",
+                                "l12",
+                                "ja.kana.u01",
+                                COURSE,
+                                List.of(),
+                                List.of(),
+                                List.of(
+                                        new HanCharacterItemResponse(
+                                                8L,
+                                                "ja.kanji.本",
+                                                "ja",
+                                                "本",
+                                                List.of("sách"),
+                                                List.of("BẢN"),
+                                                List.of("ホン"),
+                                                List.of("もと"),
+                                                (short) 5,
+                                                "n5")),
+                                List.of(),
+                                List.of(),
+                                null));
+
+        assertThat(service().doneUnit(1L, "ja.kana.u01").key()).isEqualTo("ja.kana.u01");
     }
 
     @Test
