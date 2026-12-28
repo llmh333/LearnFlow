@@ -16,6 +16,51 @@
       "reading": "あれ、アレ",
       "senses": "1. (pn) that, that thing 2. (pn) that person 3. (pn) then, that time 4. (pn) that place (over there) 5. (n) down there (i.e. one's genitals) 6. (n) period, menses"
     },
+    "1000930": {
+      "written": "",
+      "reading": "いらっしゃいませ、いらしゃいませ",
+      "senses": "1. (exp) welcome"
+    },
+    "1001090": {
+      "written": "",
+      "reading": "うん、ウン、うむ、ううむ、う～ん、うんっ、ウ〜ン",
+      "senses": "1. (int) yes, yeah, uh huh 2. (int) hum, hmmm, well, erm, huh? 3. (int) oof"
+    },
+    "1001140": {
+      "written": "",
+      "reading": "ええ、えー、え〜、えーー、えーっ",
+      "senses": "1. (int) yes, that is correct, right 2. (int) um, errr, well 3. (int) huh? 4. (int) grrr, gah, must I? 5. (adj-f) good"
+    },
+    "1001540": {
+      "written": "おめでとう御座います、御目出度う御座います、お目出度うございます",
+      "reading": "おめでとうございます",
+      "senses": "1. (exp) congratulations"
+    },
+    "1001710": {
+      "written": "お菓子、御菓子",
+      "reading": "おかし",
+      "senses": "1. (n) confections, sweets, candy, cake"
+    },
+    "1001720": {
+      "written": "お願いします、御願いします、お願いしまあす",
+      "reading": "おねがいします",
+      "senses": "1. (exp) please"
+    },
+    "1001740": {
+      "written": "お帰りなさい、御帰りなさい",
+      "reading": "おかえりなさい",
+      "senses": "1. (int) welcome home"
+    },
+    "1001780": {
+      "written": "お休みなさい、御休みなさい",
+      "reading": "おやすみなさい",
+      "senses": "1. (exp) good night"
+    },
+    "1001820": {
+      "written": "お金、御金",
+      "reading": "おかね",
+      "senses": "1. (n) money"
+    },
     "1001830": {
       "written": "お兄さん、御兄さん",
       "reading": "おにいさん",
@@ -25,6 +70,16 @@
       "written": "お姉さん、お姐さん、御姉さん、御姐さん",
       "reading": "おねえさん、おねいさん",
       "senses": "1. (n) older sister, elder sister 2. (n) young lady 3. (n) miss 4. (n) ma'am 5. (n) older girl"
+    },
+    "1002120": {
+      "written": "お巡りさん、御巡りさん",
+      "reading": "おまわりさん",
+      "senses": "1. (n) police officer"
+    },
+    "1002320": {
+      "written": "お祖父さん、お爺さん、御爺さん、御祖父さん",
+      "reading": "おじいさん",
+      "senses": "1. (n) grandfather 2. (n) male senior-citizen, old man"
     },
     "1002330": {
       "written": "お祖母さん、お婆さん、御祖母さん、御婆さん",
@@ -36,20 +91,55 @@
       "reading": "おちゃ",
       "senses": "1. (n) tea (esp. green or barley) 2. (n, vs, vi) tea break, teatime 3. (n) tea ceremony 4. (n, vs, vi) having tea or coffee (esp. at a café)"
     },
+    "1002500": {
+      "written": "お土産、御土産",
+      "reading": "おみやげ、おみあげ",
+      "senses": "1. (n) local specialty or souvenir bought as a gift while traveling (travelling) 2. (n) present brought by a visitor 3. (n) something unpleasant that one is given (e.g. an illness while on vacation), unwelcome gift, disservice"
+    },
     "1002590": {
       "written": "お父さん、御父さん",
       "reading": "おとうさん、おとっさん",
       "senses": "1. (n) father, dad, papa, pa, pop, daddy, dada 2. (n) husband 3. (pn) you (of an elderly person older than the speaker), he, him"
+    },
+    "1002610": {
+      "written": "お腹、お中、御腹、御中",
+      "reading": "おなか",
+      "senses": "1. (n) belly, abdomen, stomach"
     },
     "1002650": {
       "written": "お母さん、御母さん",
       "reading": "おかあさん、おかーさん",
       "senses": "1. (n) mother, mom, mum, ma 2. (n) wife 3. (pn) you (of an elderly person older than the speaker), she, her"
     },
+    "1004500": {
+      "written": "此方",
+      "reading": "こちら、こっち、こち",
+      "senses": "1. (pn) this way, this direction 2. (pn) here 3. (pn) this (one) 4. (pn) I, me, we, us 5. (pn) this person"
+    },
+    "1005080": {
+      "written": "ご馳走様でした、ご馳走さまでした、御馳走様でした",
+      "reading": "ごちそうさまでした",
+      "senses": "1. (exp) thank you for the meal, that was a delicious meal, what a wonderful meal"
+    },
+    "1005900": {
+      "written": "",
+      "reading": "じゃ、じゃあ",
+      "senses": "1. (conj) then, well, so, well then 2. (int) bye then, see you"
+    },
     "1006670": {
       "written": "其処、其所",
       "reading": "そこ",
       "senses": "1. (pn) there (place relatively near listener) 2. (pn) there (place just mentioned), that place 3. (pn) then (of some incident just spoken of), that (of point just raised) 4. (pn) you"
+    },
+    "1006730": {
+      "written": "而して、然して",
+      "reading": "そして、しかして",
+      "senses": "1. (conj) and, and then, thus, and now, and finally"
+    },
+    "1006780": {
+      "written": "其方",
+      "reading": "そちら、そっち",
+      "senses": "1. (pn) that way, that direction 2. (pn) there 3. (pn) that (one) 4. (pn) you, your family, your company 5. (pn) that person"
     },
     "1006830": {
       "written": "其の",
@@ -61,15 +151,160 @@
       "reading": "それ",
       "senses": "1. (pn) that, it 2. (pn) then, that point (in time), that time 3. (pn) there 4. (pn) you"
     },
+    "1006980": {
+      "written": "其れから",
+      "reading": "それから",
+      "senses": "1. (exp) and then, after that"
+    },
+    "1007310": {
+      "written": "",
+      "reading": "だから",
+      "senses": "1. (conj) so, therefore, accordingly, consequently, on those grounds, that is why, for that reason 2. (exp) like I said, I told you already"
+    },
+    "1008190": {
+      "written": "詰らない、詰まらない",
+      "reading": "つまらない、つまらねー",
+      "senses": "1. (adj-i) dull, uninteresting, boring, tedious 2. (adj-i) insignificant, unimportant, trifling, trivial, worthless 3. (adj-i) absurd, foolish, silly, stupid 4. (adj-i) useless, pointless, disappointing"
+    },
+    "1008460": {
+      "written": "",
+      "reading": "でも",
+      "senses": "1. (conj) but, however, though, nevertheless, still, yet, even so, also, as well 2. (prt) even 3. (prt) however, no matter how, even if, even though 4. (prt) ... or something 5. (prt) either ... or ..., neither ... nor ... 6. (pref) pseudo-, quack, in-name-only 7. (pref) for lack of anything better to do"
+    },
+    "1008630": {
+      "written": "迚も",
+      "reading": "とても、とっても",
+      "senses": "1. (adv) very, awfully, exceedingly 2. (adv) (not) at all, by no means, simply (cannot)"
+    },
+    "1008910": {
+      "written": "如何、何う",
+      "reading": "どう",
+      "senses": "1. (adv) how, in what way, how about"
+    },
+    "1009000": {
+      "written": "",
+      "reading": "どうも",
+      "senses": "1. (int) thank you, thanks 2. (adv) much (thanks), very (sorry), quite (regret) 3. (adv) quite, really, mostly 4. (adv) somehow 5. (adv) in spite of oneself, try as one might, no matter how hard one may try (to, not to) 6. (int) greetings, hello, goodbye 7. (adv) apparently, it seems (that)"
+    },
+    "1009030": {
+      "written": "どう致しまして、如何致しまして",
+      "reading": "どういたしまして",
+      "senses": "1. (int) you're welcome, don't mention it, not at all, my pleasure"
+    },
+    "1009290": {
+      "written": "何れ",
+      "reading": "どれ",
+      "senses": "1. (pn) which (of three or more) 2. (int) well, now, c'mon"
+    },
+    "1009330": {
+      "written": "",
+      "reading": "どんな",
+      "senses": "1. (adj-pn) what kind of, what sort of, what 2. (adj-pn) no matter what (kind of), whatever, any, all"
+    },
+    "1010080": {
+      "written": "",
+      "reading": "はい、へい、はーい、はーーい",
+      "senses": "1. (int) yes, that is correct 2. (int) understood, I see, OK, okay 3. (int) present, here 4. (int) pardon?, what's that?, come again? 5. (int) now, here, here you go 6. (int) giddy-up, giddap"
+    },
+    "1012480": {
+      "written": "",
+      "reading": "もう、もー、もぉ",
+      "senses": "1. (adv) already, yet, by now, now, (not) any more, (not) any longer 2. (adv) soon, shortly, before long, presently 3. (adv) further, more, again, another, the other 4. (int) jeez, geez, gee, boy, come on, damn, seriously 5. (int) truly, really, extremely"
+    },
+    "1012550": {
+      "written": "",
+      "reading": "もしもし",
+      "senses": "1. (int) hello (e.g. on phone) 2. (int) excuse me! (when calling out to someone)"
+    },
     "1012620": {
       "written": "",
       "reading": "もっと",
       "senses": "1. (adv) (some) more, even more, longer, further"
     },
+    "1013050": {
+      "written": "",
+      "reading": "ゆっくり",
+      "senses": "1. (adv, adv-to, vs) slowly, unhurriedly, without haste, leisurely, at one's leisure 2. (adv) easily (e.g. in time), well, sufficiently, amply, with time to spare 3. (adv, vs) well (e.g. sleep), comfortably"
+    },
+    "1013980": {
+      "written": "",
+      "reading": "アイスクリーム、アイス・クリーム",
+      "senses": "1. (n) ice cream"
+    },
+    "1017590": {
+      "written": "",
+      "reading": "アニメ",
+      "senses": "1. (n) animation, animated film, animated cartoon, anime"
+    },
+    "1017760": {
+      "written": "",
+      "reading": "アパート",
+      "senses": "1. (n) apartment building, apartment block, apartment house 2. (n) apartment"
+    },
+    "1019420": {
+      "written": "",
+      "reading": "アルバイト",
+      "senses": "1. (n, vs, vi) part-time job, side job 2. (n) part-time worker"
+    },
+    "1021160": {
+      "written": "英吉利",
+      "reading": "イギリス",
+      "senses": "1. (n) United Kingdom, UK, Britain, Great Britain 2. (n) England"
+    },
+    "1027180": {
+      "written": "",
+      "reading": "エアコン、エヤコン",
+      "senses": "1. (n) air conditioner, air conditioning, aircon"
+    },
     "1030630": {
       "written": "",
       "reading": "エレベーター、エレベータ",
       "senses": "1. (n) elevator, lift 2. (n) elevator"
+    },
+    "1037670": {
+      "written": "",
+      "reading": "カップ",
+      "senses": "1. (n) cup (drinking vessel, measure, brassiere, prize, etc.)"
+    },
+    "1038350": {
+      "written": "",
+      "reading": "カメラ、キャメラ",
+      "senses": "1. (n) camera"
+    },
+    "1039140": {
+      "written": "咖哩、咖喱",
+      "reading": "カレー、カリー",
+      "senses": "1. (n) curry (esp. Japanese curry) 2. (n) rice and curry"
+    },
+    "1042610": {
+      "written": "",
+      "reading": "キロ",
+      "senses": "1. (pref) kilo-, 1000 2. (n) kilogram, kilogramme 3. (n) kilometre, kilometer 4. (pref) kilo-, 1024, 2^10"
+    },
+    "1042820": {
+      "written": "",
+      "reading": "ギター",
+      "senses": "1. (n) guitar"
+    },
+    "1044070": {
+      "written": "",
+      "reading": "クラス",
+      "senses": "1. (n) class (group of students) 2. (n) class, category, type 3. (n) rank, grade, level 4. (n) class (in object-oriented programming) 5. (n) class (in set theory) 6. (n) class (taxonomic rank)"
+    },
+    "1047860": {
+      "written": "",
+      "reading": "ケーキ",
+      "senses": "1. (n) cake"
+    },
+    "1048400": {
+      "written": "",
+      "reading": "ゲーム",
+      "senses": "1. (n) game"
+    },
+    "1049000": {
+      "written": "",
+      "reading": "コート",
+      "senses": "1. (n) coat 2. (n) coating"
     },
     "1049180": {
       "written": "珈琲",
@@ -81,45 +316,245 @@
       "reading": "コップ、コツフ",
       "senses": "1. (n) glass (drinking vessel), tumbler 2. (n) cups (suit)"
     },
+    "1050590": {
+      "written": "",
+      "reading": "コピー",
+      "senses": "1. (n, vs, vt) copy, reproduction, photocopy, cover (of a song) 2. (n) imitation, counterfeit 3. (n) book jacket blurb 4. (n) (advertising) slogan"
+    },
+    "1051970": {
+      "written": "",
+      "reading": "コンサート",
+      "senses": "1. (n) concert"
+    },
+    "1053280": {
+      "written": "",
+      "reading": "コンビニ",
+      "senses": "1. (n) convenience store"
+    },
+    "1056700": {
+      "written": "",
+      "reading": "サッカー",
+      "senses": "1. (n) soccer, (association) football"
+    },
+    "1057850": {
+      "written": "",
+      "reading": "サラダ、サラド",
+      "senses": "1. (n) salad"
+    },
+    "1058580": {
+      "written": "",
+      "reading": "サンドイッチ、サンドウィッチ",
+      "senses": "1. (n) sandwich 2. (n) being sandwiched between two things"
+    },
+    "1061520": {
+      "written": "",
+      "reading": "シャツ",
+      "senses": "1. (n) shirt (undergarment), undershirt, singlet 2. (n) shirt (outerwear; usu. with collar and buttons)"
+    },
+    "1061820": {
+      "written": "",
+      "reading": "シャワー",
+      "senses": "1. (n) shower"
+    },
+    "1065950": {
+      "written": "",
+      "reading": "ジュース",
+      "senses": "1. (n) juice 2. (n) soft drink (usu. fruit-based), sweetened drink"
+    },
+    "1066710": {
+      "written": "",
+      "reading": "スーパー、スーパ",
+      "senses": "1. (n) supermarket 2. (n) subtitles, telop 3. (n) superheterodyne 4. (adj-f) super"
+    },
+    "1067040": {
+      "written": "",
+      "reading": "スープ",
+      "senses": "1. (n) (Western) soup"
+    },
+    "1067470": {
+      "written": "",
+      "reading": "スカート",
+      "senses": "1. (n) skirt 2. (n) skirt (protective or decorative covering below a vehicle)"
+    },
     "1072590": {
       "written": "",
       "reading": "スプーン、スプン",
       "senses": "1. (n) spoon 2. (n) spoon lure"
+    },
+    "1073210": {
+      "written": "",
+      "reading": "スポーツ",
+      "senses": "1. (n) sport, sports"
+    },
+    "1074260": {
+      "written": "洋袴、段袋",
+      "reading": "ズボン",
+      "senses": "1. (n) trousers, pants"
+    },
+    "1074270": {
+      "written": "",
+      "reading": "セーター、スエーター、スウェーター",
+      "senses": "1. (n) sweater, jumper"
+    },
+    "1076170": {
+      "written": "",
+      "reading": "タオル",
+      "senses": "1. (n) towel"
+    },
+    "1076190": {
+      "written": "",
+      "reading": "タクシー、タクシ、タキシ、タキシー、タクシィ、タクシイ、タキシイ",
+      "senses": "1. (n) taxi"
+    },
+    "1078270": {
+      "written": "",
+      "reading": "チョコレート",
+      "senses": "1. (n) chocolate"
     },
     "1078630": {
       "written": "",
       "reading": "テーブル",
       "senses": "1. (n) table, stand 2. (n) table (of figures, data, etc.), chart 3. (n) negotiating table"
     },
+    "1079760": {
+      "written": "",
+      "reading": "テスト",
+      "senses": "1. (n, vs, vt) test (of ability, knowledge, etc.), exam, examination, quiz 2. (n, vs, vt) test (of performance, quality, etc.), trial 3. (n) rehearsal"
+    },
+    "1080000": {
+      "written": "",
+      "reading": "テニス",
+      "senses": "1. (n) tennis"
+    },
     "1080510": {
       "written": "",
       "reading": "テレビ",
       "senses": "1. (n) television, TV 2. (n) TV program, TV programme, TV broadcast"
+    },
+    "1083590": {
+      "written": "",
+      "reading": "デパート",
+      "senses": "1. (n) department store 2. (n) department"
     },
     "1084810": {
       "written": "",
       "reading": "トイレ",
       "senses": "1. (n) toilet, restroom, bathroom, lavatory 2. (n) going to the toilet, relieving oneself"
     },
+    "1087820": {
+      "written": "",
+      "reading": "ドア、ドアー",
+      "senses": "1. (n) door"
+    },
+    "1089890": {
+      "written": "",
+      "reading": "ナイフ",
+      "senses": "1. (n) knife"
+    },
+    "1091500": {
+      "written": "",
+      "reading": "ニュース、ニューズ",
+      "senses": "1. (n) news"
+    },
+    "1092820": {
+      "written": "",
+      "reading": "ネクタイ",
+      "senses": "1. (n) tie, necktie"
+    },
     "1093450": {
       "written": "",
       "reading": "ノート",
       "senses": "1. (n) notebook, copy-book, exercise book 2. (n, vs, vt) note, noting down 3. (n) (musical) note 4. (n) laptop (computer), notebook (computer)"
+    },
+    "1096420": {
+      "written": "",
+      "reading": "ハンカチ、ハンケチ",
+      "senses": "1. (n) handkerchief"
+    },
+    "1097810": {
+      "written": "",
+      "reading": "バイク",
+      "senses": "1. (n) motorcycle, motorbike, bike 2. (n) bicycle"
+    },
+    "1098390": {
+      "written": "",
+      "reading": "バス",
+      "senses": "1. (n) bus 2. (n) bus"
+    },
+    "1098580": {
+      "written": "バス停",
+      "reading": "バスてい",
+      "senses": "1. (n) bus stop"
+    },
+    "1098620": {
+      "written": "",
+      "reading": "バター、バタ",
+      "senses": "1. (n) butter"
+    },
+    "1099420": {
+      "written": "",
+      "reading": "バナナ",
+      "senses": "1. (n) banana"
     },
     "1100760": {
       "written": "",
       "reading": "パーティー、パーティ、パーリー",
       "senses": "1. (n) party (social gathering) 2. (n) party (group of people participating in an activity, esp. mountain climbing) 3. (n) (political) party"
     },
+    "1101570": {
+      "written": "",
+      "reading": "パソコン",
+      "senses": "1. (n) personal computer, PC"
+    },
     "1103090": {
       "written": "",
       "reading": "パン",
       "senses": "1. (n) bread, (sweet) pastry 2. (n) staff of life, one's bread"
     },
+    "1106010": {
+      "written": "",
+      "reading": "ビル",
+      "senses": "1. (n) multi-floor building, multi-storey building"
+    },
+    "1106400": {
+      "written": "",
+      "reading": "ピアノ、ピヤノ",
+      "senses": "1. (n) piano (instrument) 2. (n) piano (dynamic)"
+    },
     "1110110": {
       "written": "",
       "reading": "フォーク、ホーク",
       "senses": "1. (n) fork 2. (n) forkball"
+    },
+    "1115150": {
+      "written": "",
+      "reading": "プール",
+      "senses": "1. (n) (swimming) pool 2. (n) pool (cue sport) 3. (n, vs, vt) pooling (money, resources, etc.) 4. (n) pool (price ring)"
+    },
+    "1116840": {
+      "written": "",
+      "reading": "プレゼント",
+      "senses": "1. (n, vs, vt) present, gift"
+    },
+    "1119650": {
+      "written": "",
+      "reading": "ベッド",
+      "senses": "1. (n) bed"
+    },
+    "1120410": {
+      "written": "頁",
+      "reading": "ページ",
+      "senses": "1. (n, ctr) page 2. (n-suf) nth page, page ..."
+    },
+    "1121380": {
+      "written": "",
+      "reading": "ペン",
+      "senses": "1. (n) pen"
+    },
+    "1122650": {
+      "written": "",
+      "reading": "ホテル",
+      "senses": "1. (n) hotel"
     },
     "1123590": {
       "written": "",
@@ -131,10 +566,65 @@
       "reading": "ポケット",
       "senses": "1. (n) pocket"
     },
+    "1132570": {
+      "written": "米、米突",
+      "reading": "メートル",
+      "senses": "1. (n) metre (unit of length), meter 2. (n) meter, gauge"
+    },
+    "1132620": {
+      "written": "",
+      "reading": "メール、メイル、メェル",
+      "senses": "1. (n, vs, vi) email 2. (n) mail, post 3. (n, vs, vi) message (in an instant messaging application), instant message, IM, (SMS) text"
+    },
+    "1133790": {
+      "written": "",
+      "reading": "メニュー",
+      "senses": "1. (n) menu 2. (n) schedule, program, programme, course, services 3. (n) menu"
+    },
+    "1137720": {
+      "written": "拉麺、老麺、ラー麺",
+      "reading": "ラーメン、らーめん、らあめん",
+      "senses": "1. (n) ramen, Chinese-style noodles"
+    },
+    "1138860": {
+      "written": "",
+      "reading": "ラジオ、ラヂオ",
+      "senses": "1. (n) radio"
+    },
+    "1145310": {
+      "written": "",
+      "reading": "レストラン",
+      "senses": "1. (n) restaurant (esp. Western-style)"
+    },
+    "1148850": {
+      "written": "",
+      "reading": "ワイン",
+      "senses": "1. (n) wine"
+    },
+    "1149830": {
+      "written": "亜米利加、亜墨利加、阿米利加、亜美利加",
+      "reading": "アメリカ",
+      "senses": "1. (n) (United States of) America, United States, US, USA 2. (n) America (land mass), the Americas"
+    },
+    "1151260": {
+      "written": "悪い、惡い",
+      "reading": "わるい",
+      "senses": "1. (adj-i) bad, poor, undesirable 2. (adj-i) poor (quality), inferior, insufficient 3. (adj-i) evil, sinful 4. (adj-i) ugly, not beautiful 5. (adj-i) at fault, to blame, in the wrong 6. (adj-i) bad (at doing something) 7. (adj-i) unprofitable, unbeneficial 8. (int, adj-i) sorry, (my) bad, unforgivable 9. (adj-i) unwell, ailing, out of order, faulty 10. (adj-i) spoiled (e.g. food), rotten, gone bad 11. (adj-i) harmful (to), bad (for)"
+    },
     "1153670": {
       "written": "安い、廉い",
       "reading": "やすい",
       "senses": "1. (adj-i) cheap, inexpensive 2. (adj-i) calm, peaceful, quiet"
+    },
+    "1154330": {
+      "written": "暗い、昏い、冥い、闇い",
+      "reading": "くらい",
+      "senses": "1. (adj-i) dark, gloomy, murky 2. (adj-i) depressed, dispirited, down in the dumps, dark (mood) 3. (adj-i) dark (in colour), dull 4. (adj-i) ill-boding, dark (e.g. past), suspicious 5. (adj-i) unlikely (to succeed), hopeless, unpromising 6. (adj-i) unfamiliar (with), ignorant (of)"
+    },
+    "1156800": {
+      "written": "意味",
+      "reading": "いみ",
+      "senses": "1. (n, vs, vt) meaning, significance, sense 2. (n) point, purpose, value 3. (vs, vt) to amount to, to be tantamount to"
     },
     "1157000": {
       "written": "易しい",
@@ -146,6 +636,21 @@
       "reading": "いす、イス",
       "senses": "1. (n) chair, seat, stool, bench 2. (n) post, position, seat, office"
     },
+    "1157170": {
+      "written": "為る",
+      "reading": "する",
+      "senses": "1. (vs-i) to do, to carry out, to perform 2. (vs-i) to cause to become, to make (into), to turn (into) 3. (vs-i) to serve as, to act as, to work as 4. (vs-i) to wear (clothes, a facial expression, etc.) 5. (vs-i) to judge as being, to view as being, to think of as, to treat as, to use as 6. (vs-i) to decide on, to choose 7. (vs-i, vi) to be sensed (of a smell, noise, etc.) 8. (vs-i, vi) to be (in a state, condition, etc.) 9. (vs-i, vi) to be worth, to cost 10. (vs-i, vi) to pass (of time), to elapse 11. (vs-i, vt) to place, or raise, person A to a post or status B 12. (vs-i, vt) to transform A to B, to make A into B, to exchange A for B 13. (vs-i, vt) to make use of A for B, to view A as B, to handle A as if it were B 14. (vs-i, vt) to feel A about B 15. (suf, vs-i) verbalizing suffix (applies to nouns noted in this dictionary with the part of speech \"vs\") 16. (aux-v, vs-i) creates a humble verb (after a noun prefixed with \"o\" or \"go\") 17. (aux-v, vs-i) to be just about to, to be just starting to, to try to, to attempt to"
+    },
+    "1158880": {
+      "written": "違う",
+      "reading": "ちがう",
+      "senses": "1. (v5u, vi) to differ (from), to be different, to be distinct, to be unlike, to vary, to disagree (with) 2. (v5u, vi) to be wrong, to be incorrect, to be mistaken 3. (v5u, vi) to become abnormal, to go wrong 4. (exp) isn't it?, wasn't it?"
+    },
+    "1159980": {
+      "written": "医者、醫者",
+      "reading": "いしゃ",
+      "senses": "1. (n) doctor, physician"
+    },
     "1160790": {
       "written": "一、１、壱、弌、壹",
       "reading": "いち",
@@ -156,25 +661,80 @@
       "reading": "ひとつ",
       "senses": "1. (num) one 2. (n) for one thing 3. (n) only 4. (n) (not) even 5. (n, adv) just (e.g. \"just try it\") 6. (adj-no) some kind of, one type of"
     },
+    "1162120": {
+      "written": "１月、一月",
+      "reading": "いちがつ",
+      "senses": "1. (n) January 2. (n) first month of the lunar calendar"
+    },
+    "1163270": {
+      "written": "一週間、１週間",
+      "reading": "いっしゅうかん",
+      "senses": "1. (n) one week"
+    },
     "1163400": {
       "written": "一緒、一しょ",
       "reading": "いっしょ",
       "senses": "1. (n) (doing) together 2. (n) one lump, one mixture, the same category 3. (adj-no, n) the same, identical 4. (n) (at) the same time"
+    },
+    "1163420": {
+      "written": "一緒に",
+      "reading": "いっしょに",
+      "senses": "1. (adv) together (with) 2. (adv) at the same time 3. (adv) in one lump, in the same category"
     },
     "1163940": {
       "written": "一寸、鳥渡",
       "reading": "ちょっと、ちょと、チョット、ちょいと、チョッと",
       "senses": "1. (adv) a little, a bit, slightly 2. (adv) just a minute, for a moment, briefly 3. (adv) somewhat, rather, fairly, pretty, quite 4. (adv) (not) easily, (not) readily 5. (int) hey!, come on, excuse me 6. (exp) thanks, but no, not feasible, not possible 7. (suf) a little more than (a week, month, etc.), slightly more than"
     },
+    "1165970": {
+      "written": "一番、１番",
+      "reading": "いちばん",
+      "senses": "1. (n, adj-no) number one, first, first place 2. (adv) best, most 3. (n) game, round, bout 4. (adv) as a test, as an experiment, by way of experiment, by way of trial, tentatively 5. (n) song (e.g. in noh), piece"
+    },
+    "1169250": {
+      "written": "引く、曳く、牽く",
+      "reading": "ひく",
+      "senses": "1. (v5k, vt) to pull, to tug, to lead (e.g. a horse) 2. (v5k, vt) to draw (attention, sympathy, etc.), to attract (e.g. interest) 3. (v5k, vt) to draw back (e.g. one's hand), to draw in (one's chin, stomach, etc.), to pull in 4. (v5k, vt) to draw (a card, mahjong tile, etc.) 5. (v5k, vt) to draw (a line, plan, etc.) 6. (v5k, vt) to catch (a cold) 7. (v5k, vt) to play (a stringed or keyboard instrument) 8. (v5k, vt) to look up (in a dictionary, phone book, etc.), to consult, to check 9. (v5k, vt) to haul, to pull (vehicles) 10. (v5k, vt) to subtract, to deduct 11. (v5k, vt) to recede, to ebb, to fade 12. (v5k, vt) to be descend from, to inherit (a characteristic) 13. (v5k, vt) to quote, to cite, to raise (as evidence) 14. (v5k, vt) to lay on (electricity, gas, etc.), to install (e.g. a telephone), to supply (e.g. water) 15. (v5k, vt) to hold (e.g. a note) 16. (v5k, vt) to apply (e.g. lipstick), to oil (e.g. a pan), to wax (e.g. a floor) 17. (v5k, vi) to move back, to draw back, to recede, to fall back, to retreat 18. (v5k, vi) to lessen, to subside, to ebb, to go down (e.g. of swelling) 19. (v5k, vi) to resign, to retire, to quit 20. (v5k, vi) to be put off (by someone's words or behaviour), to be turned off, to recoil (in disgust, etc.), to cringe 21. (v5k, vi) to draw back, to pull back, to retreat"
+    },
     "1169870": {
       "written": "飲む、呑む、飮む、吞む",
       "reading": "のむ",
       "senses": "1. (v5m, vt) to drink, to swallow, to take (medicine) 2. (v5m, vt) to smoke (tobacco) 3. (v5m, vt) to swallow up, to engulf 4. (v5m, vt) to suppress (one's anger, bitter feelings, etc.), to keep down, to hold back, to swallow (one's tears), to catch (one's breath) 5. (v5m, vt) to accept (a demand, conditions, etc.), to agree to 6. (v5m, vt) to make light of (someone), to think nothing of, to overwhelm, to overawe 7. (v5m, vt) to carry (a concealed dagger, etc.), to conceal (up one's sleeve, etc.)"
     },
+    "1171010": {
+      "written": "右",
+      "reading": "みぎ",
+      "senses": "1. (n, adj-no) right, right-hand side 2. (n) right hand 3. (n, adj-no) the above (in a piece of vertical writing), above-mentioned 4. (n) the right (wing), rightist 5. (n) the better (of two)"
+    },
+    "1171900": {
+      "written": "雨",
+      "reading": "あめ",
+      "senses": "1. (n) rain 2. (n) rainy day, rainy weather 3. (n) the November suit (in hanafuda)"
+    },
+    "1172870": {
+      "written": "運転手",
+      "reading": "うんてんしゅ",
+      "senses": "1. (n) driver, chauffeur"
+    },
+    "1173100": {
+      "written": "雲",
+      "reading": "くも",
+      "senses": "1. (n) cloud"
+    },
     "1173720": {
       "written": "映画、映畫、映畵",
       "reading": "えいが",
       "senses": "1. (n) movie, film, motion picture"
+    },
+    "1173750": {
+      "written": "映画館",
+      "reading": "えいがかん",
+      "senses": "1. (n) movie theatre, movie theater, cinema"
+    },
+    "1174340": {
+      "written": "泳ぐ、游ぐ",
+      "reading": "およぐ",
+      "senses": "1. (v5g, vi) to swim 2. (v5g, vi) to struggle through (a crowd) 3. (v5g, vi) to make one's way through the world, to get along (in life) 4. (v5g, vi) to totter, to lose one's balance"
     },
     "1174420": {
       "written": "英語",
@@ -191,10 +751,40 @@
       "reading": "えん",
       "senses": "1. (n) yen (currency of Japan) 2. (n) circle"
     },
+    "1177800": {
+      "written": "遠い",
+      "reading": "とおい",
+      "senses": "1. (adj-i) far, distant, far away, a long way off, in the distance 2. (adj-i) distant (past), remote (in time), remote, far-removed (in time) 3. (adj-i) distant (relationship or kinship), having little to do (with someone) 4. (adj-i) far (from something else in quality, degree, etc.), not similar, way off 5. (adj-i) hard (of hearing) 6. (adj-i) nearsighted"
+    },
     "1178590": {
       "written": "鉛筆",
       "reading": "えんぴつ、エンピツ",
       "senses": "1. (n) (wooden) pencil"
+    },
+    "1178940": {
+      "written": "汚い、穢い、汚ない",
+      "reading": "きたない",
+      "senses": "1. (adj-i) dirty, filthy, foul, unclean 2. (adj-i) disordered, messy, untidy, poor (e.g. handwriting) 3. (adj-i) indecent (language, etc.), dirty, vulgar, coarse 4. (adj-i) dastardly, mean, base, underhanded 5. (adj-i) stingy, greedy"
+    },
+    "1179330": {
+      "written": "奥さん",
+      "reading": "おくさん",
+      "senses": "1. (n) wife, your wife, his wife, married lady, madam"
+    },
+    "1180470": {
+      "written": "押す、圧す、捺す",
+      "reading": "おす",
+      "senses": "1. (v5s, vt) to push, to thrust, to shove 2. (v5s, vt) to press (down), to push (e.g. a button), to exert pressure on 3. (v5s, vt) to stamp (e.g. one's name), to affix (a seal) 4. (v5s, vt) to affix (e.g. gold leaf) 5. (v5s, vt) to push (someone for something), to press, to put pressure on (someone) 6. (v5s, vt) to overwhelm, to overpower, to put (someone) under pressure, to be superior to 7. (v5s, vi) to push ahead (with a policy, plan, etc.), to proceed, to stick to 8. (v5s, vt) to do ... in spite of ..., to defy, to brave, to push aside 9. (v5s, vt) to make sure 10. (v5s, vi) to fall behind schedule 11. (v5s, vi) to push, to extend one's stones forward by pushing against opponent's stones"
+    },
+    "1180570": {
+      "written": "横",
+      "reading": "よこ、ヨコ",
+      "senses": "1. (n) horizontal (as opposed to vertical) 2. (n) side-to-side (as opposed to front-to-back), width, breadth 3. (n) side (of a box, etc.) 4. (n) beside, aside, next to 5. (n) unconnected"
+    },
+    "1182030": {
+      "written": "黄色い、黄いろい",
+      "reading": "きいろい",
+      "senses": "1. (adj-i) yellow 2. (adj-i) high-pitched (voice), shrill"
     },
     "1183720": {
       "written": "音楽、音樂",
@@ -211,35 +801,180 @@
       "reading": "ください",
       "senses": "1. (exp) please (give me) 2. (exp) please (do for me)"
     },
+    "1185200": {
+      "written": "下手",
+      "reading": "へた、ヘタ",
+      "senses": "1. (adj-na, n) unskillful, poor, awkward 2. (adj-na, n) imprudent, untactful"
+    },
+    "1188270": {
+      "written": "何か",
+      "reading": "なにか、なんか",
+      "senses": "1. (pn) something, some, any 2. (adv) somehow, for some reason 3. (int) (so) what (are you trying to say)?, what (do you mean)? 4. (int) like, um, err, you know 5. (adv) well, look"
+    },
+    "1188700": {
+      "written": "何月",
+      "reading": "なんがつ",
+      "senses": "1. (n) what month"
+    },
+    "1188760": {
+      "written": "何時",
+      "reading": "いつ",
+      "senses": "1. (pn) when, at what time, how soon 2. (pn) normal times, ordinary days"
+    },
+    "1188770": {
+      "written": "何時",
+      "reading": "なんじ",
+      "senses": "1. (n) what time, which hour"
+    },
+    "1188890": {
+      "written": "何時も",
+      "reading": "いつも",
+      "senses": "1. (adv) always, all the time, at all times 2. (adv) never 3. (adj-no, n) usual, regular, habitual, customary"
+    },
+    "1189130": {
+      "written": "",
+      "reading": "どうぞ",
+      "senses": "1. (adv) please, kindly, pray, I beg (of you) 2. (adv) by all means, certainly, of course, (go) ahead, (feel) free (to), (you are) welcome (to), please (help yourself to) 3. (adv) here you are 4. (vs) to give 5. (int) over"
+    },
+    "1189240": {
+      "written": "何日",
+      "reading": "なんにち",
+      "senses": "1. (n) what day 2. (n) how many days"
+    },
+    "1189360": {
+      "written": "何方",
+      "reading": "どちら、どっち",
+      "senses": "1. (pn) which way, which direction, where 2. (pn) which one (esp. of two alternatives) 3. (pn) who"
+    },
+    "1189400": {
+      "written": "何曜日",
+      "reading": "なんようび",
+      "senses": "1. (n) what day?, what day of the week?"
+    },
+    "1191320": {
+      "written": "夏",
+      "reading": "なつ",
+      "senses": "1. (n, adv) summer"
+    },
     "1191420": {
       "written": "夏休み",
       "reading": "なつやすみ",
       "senses": "1. (n) summer vacation, summer holiday"
+    },
+    "1191730": {
+      "written": "家",
+      "reading": "いえ",
+      "senses": "1. (n) house, residence, dwelling, home 2. (n) family, household 3. (n) lineage, family name"
     },
     "1191740": {
       "written": "家",
       "reading": "うち",
       "senses": "1. (n) one's house, one's home, one's family, one's household 2. (n) house"
     },
+    "1192150": {
+      "written": "家族",
+      "reading": "かぞく",
+      "senses": "1. (n) family"
+    },
+    "1193060": {
+      "written": "果物、菓物",
+      "reading": "くだもの、かぶつ",
+      "senses": "1. (n) fruit"
+    },
+    "1193180": {
+      "written": "歌、唄、詩",
+      "reading": "うた",
+      "senses": "1. (n) song, singing 2. (n) classical Japanese poem (esp. tanka) 3. (n) modern poetry"
+    },
+    "1193290": {
+      "written": "歌手",
+      "reading": "かしゅ",
+      "senses": "1. (n) singer"
+    },
     "1194290": {
       "written": "火曜日",
       "reading": "かようび",
       "senses": "1. (n, adv) Tuesday"
+    },
+    "1194480": {
+      "written": "ヶ月、ヵ月、カ月、か月、ケ月、箇月、個月",
+      "reading": "かげつ",
+      "senses": "1. (ctr) counter for months"
     },
     "1194500": {
       "written": "花、華",
       "reading": "はな",
       "senses": "1. (n) flower, blossom, bloom, petal 2. (n) cherry blossom 3. (n) beauty 4. (n) blooming (esp. of cherry blossoms) 5. (n) ikebana 6. (n) hanafuda 7. (n) (the) best 8. (adj-no) glorious, lovely"
     },
+    "1194560": {
+      "written": "花屋",
+      "reading": "はなや",
+      "senses": "1. (n) florist, flower shop"
+    },
+    "1195430": {
+      "written": "荷物",
+      "reading": "にもつ",
+      "senses": "1. (n) luggage, baggage, package 2. (n) burden 3. (n) payload (of a packet, cell, etc.)"
+    },
     "1198180": {
       "written": "会う、逢う、遭う、遇う",
       "reading": "あう",
       "senses": "1. (v5u, vi) to meet, to encounter, to see, to come across, to run into 2. (v5u, vi) to have (e.g. an accident), to suffer (e.g. an unpleasant fate), to encounter, to face, to go through (e.g. a tough time), to get caught up (in)"
     },
+    "1198360": {
+      "written": "会議",
+      "reading": "かいぎ",
+      "senses": "1. (n, vs, vi, vt) meeting, conference, session, assembly, council, convention, congress"
+    },
     "1198550": {
       "written": "会社、會社",
       "reading": "かいしゃ",
       "senses": "1. (n) company, corporation, firm 2. (n) one's workplace"
+    },
+    "1198560": {
+      "written": "会社員",
+      "reading": "かいしゃいん",
+      "senses": "1. (n) company employee, office worker, white-collar worker"
+    },
+    "1198880": {
+      "written": "会話",
+      "reading": "かいわ",
+      "senses": "1. (n, vs, vi) conversation, talk, chat"
+    },
+    "1199330": {
+      "written": "回",
+      "reading": "かい",
+      "senses": "1. (ctr) counter for occurrences 2. (n) a time, an instance 3. (n) inning (baseball), round, game 4. (n, n-suf) episode, chapter, instalment 5. (n) Hui (people) 6. (n) Islam"
+    },
+    "1201190": {
+      "written": "海",
+      "reading": "うみ",
+      "senses": "1. (n) sea, ocean, waters 2. (n) large lake 3. (n) wide expanse (e.g. of flames, blood), sea (of) 4. (n) inkstone water reservoir"
+    },
+    "1202150": {
+      "written": "皆、皆んな",
+      "reading": "みな、みんな",
+      "senses": "1. (n, pn, adv) everyone, everybody, all 2. (n, adv) everything, all"
+    },
+    "1202170": {
+      "written": "皆さん",
+      "reading": "みなさん",
+      "senses": "1. (n) all, everyone, everybody"
+    },
+    "1202270": {
+      "written": "絵、画",
+      "reading": "え、が",
+      "senses": "1. (n) picture, drawing, painting, sketch 2. (n) image (TV, film, etc.), picture, footage"
+    },
+    "1202450": {
+      "written": "開ける、空ける、明ける",
+      "reading": "あける",
+      "senses": "1. (v1, vt) to open (a door, etc.), to unwrap (e.g. parcel, package), to unlock 2. (v1, vt) to open (for business, etc.) 3. (v1, vt) to empty, to remove, to make space, to make room 4. (v1, vt) to move out, to clear out 5. (v1, vt) to be away from (e.g. one's house), to leave (temporarily) 6. (v1, vi) to dawn, to grow light 7. (v1, vi) to end (of a period, season) 8. (v1, vi) to begin (of the New Year) 9. (v1, vi) to leave (one's schedule) open, to make time (for) 10. (v1, vi) to make (a hole), to open up (a hole) 11. (v1, vt) to leave a gap (between), to space apart (things or events)"
+    },
+    "1203020": {
+      "written": "階",
+      "reading": "かい",
+      "senses": "1. (n, n-suf) storey, story, floor 2. (n) stairs 3. (n, n-suf) stage (in chronostratigraphy) 4. (ctr) counter for storeys and floors of a building"
     },
     "1203090": {
       "written": "階段",
@@ -251,10 +986,50 @@
       "reading": "そと、と",
       "senses": "1. (n) outside, exterior 2. (n) the open (air) 3. (n) other place, somewhere else, outside one's group (family, company, etc.)"
     },
+    "1203260": {
+      "written": "他、外",
+      "reading": "ほか",
+      "senses": "1. (n) another place, some other place, somewhere else, outside 2. (n, adj-no) another (person or thing), other, different, something else, someone else, the rest, et al. 3. (n, adj-no) beyond (one's expectations, imagination, etc.), outside 4. (n) except, but, other than, apart from 5. (n, adv) besides, in addition to, as well as, on top of"
+    },
+    "1203620": {
+      "written": "外国",
+      "reading": "がいこく、そとぐに",
+      "senses": "1. (n, adj-no) foreign country"
+    },
+    "1203650": {
+      "written": "外国人",
+      "reading": "がいこくじん",
+      "senses": "1. (n) foreigner, foreign citizen, foreign national, alien, non-Japanese"
+    },
+    "1206050": {
+      "written": "覚える、憶える",
+      "reading": "おぼえる",
+      "senses": "1. (v1, vt) to memorize, to memorise, to commit to memory, to learn by heart, to bear in mind, to remember 2. (v1, vt) to learn, to pick up, to acquire 3. (v1, vt) to feel 4. (v1, vt) to think, to regard"
+    },
+    "1206110": {
+      "written": "角",
+      "reading": "かど",
+      "senses": "1. (n) corner, edge 2. (n) (street) corner, turning 3. (n) rough edges (of one's character, words, etc.), abrasiveness, harshness, sharpness"
+    },
     "1206730": {
       "written": "学校、學校",
       "reading": "がっこう",
       "senses": "1. (n) school"
+    },
+    "1207240": {
+      "written": "楽しい、愉しい、樂しい、娯しい",
+      "reading": "たのしい",
+      "senses": "1. (adj-i) enjoyable, fun, pleasant, happy, delightful"
+    },
+    "1207590": {
+      "written": "掛かる、掛る、懸かる、懸る",
+      "reading": "かかる",
+      "senses": "1. (v5r, vi) to take (a resource, e.g. time or money) 2. (v5r, vi) to hang 3. (v5r, vi) to come into view, to arrive 4. (v5r, vi) to come under (a contract, a tax) 5. (v5r, vi) to start (engines, motors) 6. (v5r, vi) to attend, to deal with, to handle 7. (v5r, aux-v) to have started to, to be on the verge of 8. (v5r, vi) to overlap (e.g. information in a manual), to cover 9. (v5r, aux-v) to (come) at 10. (v5r, vi) to be fastened 11. (v5r, vi) to be covered (e.g. with dust, a table-cloth, etc.) 12. (v5r, vi) to be caught in 13. (v5r, vi) to get a call 14. (v5r, vi) to depend on 15. (v5r, vi) to begin (a task), to set about (doing), to get down to 16. (v5r, vi) to befall someone (inconvenience, trouble, etc.), to be burdened with, to be imposed on"
+    },
+    "1207610": {
+      "written": "掛ける、懸ける",
+      "reading": "かける",
+      "senses": "1. (v1, vt) to hang up (e.g. a coat, a picture on the wall), to let hang, to suspend (from), to hoist (e.g. sail), to raise (e.g. flag) 2. (v1, vt) to put on (e.g. a blanket), to put on top of, to cover, to lay, to spread 3. (v1, vt) to put on (glasses, etc.), to wear (a necklace, etc.) 4. (v1, vt) to make (a call) 5. (v1, vt) to spend (time, money), to expend, to use 6. (v1, vt) to pour (liquid) onto, to sprinkle (powder or spices) onto, to splash, to throw (e.g. water) onto 7. (v1, vt) to turn on (an engine, radio, etc.), to set (a dial, alarm clock, etc.), to put on (a DVD, song, etc.), to use (a device, implement, etc.) 8. (v1, vt) to cause (someone inconvenience, trouble, etc.), to burden (someone), to impose 9. (v1, vt) to multiply (arithmetic operation) 10. (v1, vt) to secure (e.g. lock) 11. (v1, vt) to take a seat, to sit, to rest (something on something else), to support (something on something else) 12. (v1, vt) to bind 13. (v1, vt) to wager, to bet, to risk, to stake, to gamble 14. (v1, vt) to put an effect (spell, anaesthetic, etc.) on 15. (v1, vt) to hold (a play, festival, etc.) 16. (v1, vt) to hold an emotion for (pity, hope, etc.) 17. (v1, vt) to argue (in court), to deliberate (in a meeting), to present (e.g. idea to a conference, etc.) 18. (v1, vt) to increase further 19. (v1, vt) to catch (in a trap, etc.) 20. (v1, vt) to set atop 21. (v1, vt) to erect (a makeshift building) 22. (v1, vt) to apply (insurance) 23. (v1, vt) to pun (on a word), to use (a word) as a pivot word, to play on words 24. (suf, v1) to be partway doing ..., to begin (but not complete) ..., to be about to ... 25. (suf, v1) to address (someone), to direct (something, to someone), to do (something, to someone)"
     },
     "1208910": {
       "written": "鞄、革包",
@@ -265,6 +1040,56 @@
       "written": "寒い",
       "reading": "さむい、さぶい",
       "senses": "1. (adj-i) cold (e.g. weather) 2. (adj-i) uninteresting (esp. joke), lame, dull, weak, corny"
+    },
+    "1213170": {
+      "written": "漢字",
+      "reading": "かんじ",
+      "senses": "1. (n) kanji, Chinese character"
+    },
+    "1213400": {
+      "written": "甘い",
+      "reading": "あまい",
+      "senses": "1. (adj-i) sweet-tasting, sweet, sugary, sugared 2. (adj-i) fragrant (smelling), sweet (music) 3. (adj-i) lightly salted, light in salt, not spicy 4. (adj-i) indulgent, lenient, soft (on), easy-going, generous 5. (adj-i) naive, overly optimistic, simplistic 6. (adj-i) half-hearted, not finished properly 7. (adj-i) insufficient, not satisfactory, inadequate, loose 8. (adj-i) mild 9. (adj-i) tempting, enticing, luring"
+    },
+    "1214330": {
+      "written": "簡単、簡短、簡端",
+      "reading": "かんたん",
+      "senses": "1. (adj-na, n) simple, easy, uncomplicated 2. (adj-na, n) brief, quick, light"
+    },
+    "1215230": {
+      "written": "間",
+      "reading": "あいだ、あわい",
+      "senses": "1. (n) space (between), gap, interval, distance, stretch 2. (n, adv) period of time (during, while), duration, interval 3. (n) between (two parties or things) 4. (n) among (a group) 5. (n) relations (between), relationship 6. (n) midpoint, average, halfway, middle ground 7. (conj) due to, because of"
+    },
+    "1216170": {
+      "written": "韓国、韓國",
+      "reading": "かんこく",
+      "senses": "1. (n) South Korea, Republic of Korea 2. (n) Korean Empire (1897-1910)"
+    },
+    "1216180": {
+      "written": "韓国語",
+      "reading": "かんこくご",
+      "senses": "1. (n) Korean (language; esp. as spoken in South Korea)"
+    },
+    "1217070": {
+      "written": "玩具",
+      "reading": "おもちゃ、オモチャ",
+      "senses": "1. (n) toy 2. (n) (person or thing treated as a) plaything"
+    },
+    "1217730": {
+      "written": "顔、貌、顏",
+      "reading": "かお",
+      "senses": "1. (n) face, visage, looks, (facial) features 2. (n) look, (facial) expression, countenance 3. (n) honor, honour, face, dignity 4. (n) influence, notoriety, trust, pull, clout 5. (n) representative, (the) face (of something), trademark, example 6. (n) members, attendees, lineup, participants, everyone involved 7. (n) makeup, cosmetics 8. (n) side, aspect, face, facet"
+    },
+    "1218380": {
+      "written": "危ない、危い",
+      "reading": "あぶない、アブない、アブナい、あぶねー、あっぶねー",
+      "senses": "1. (adj-i) dangerous, risky, hazardous, perilous, precarious 2. (adj-i) in danger, in jeopardy, critical, grave, at risk 3. (adj-i) uncertain, unreliable, insecure, unsteady, doubtful 4. (adj-i) close (call), narrow (escape) 5. (adj-i) sketchy, shady, dodgy 6. (int) look out!, watch out!, be careful!"
+    },
+    "1219510": {
+      "written": "嬉しい、欣しい",
+      "reading": "うれしい",
+      "senses": "1. (adj-i) happy, glad, pleased, delighted, overjoyed 2. (adj-i) joyful, delightful, gratifying, pleasant"
     },
     "1219960": {
       "written": "幾つ",
@@ -286,30 +1111,125 @@
       "reading": "かえる",
       "senses": "1. (v5r, vi) to return, to come home, to go home, to go back 2. (v5r, vi) to leave (of a guest, customer, etc.) 3. (v5r, vi) to get home, to get to home plate"
     },
+    "1222840": {
+      "written": "季節",
+      "reading": "きせつ",
+      "senses": "1. (n, adj-no) season, time of year"
+    },
+    "1223615": {
+      "written": "貴方、貴女、貴男",
+      "reading": "あなた",
+      "senses": "1. (pn) you 2. (pn) dear, honey"
+    },
     "1223640": {
       "written": "起きる",
       "reading": "おきる",
       "senses": "1. (v1, vi) to get up, to rise, to blaze up (fire) 2. (v1, vi) to wake up, to be awake, to stay awake 3. (v1, vi) to occur (usu. of unfavourable incidents), to happen, to take place"
+    },
+    "1226440": {
+      "written": "喫茶店",
+      "reading": "きっさてん、きっちゃてん",
+      "senses": "1. (n) coffee shop, tearoom, coffee lounge, coffeehouse, cafe 2. (n) kissaten, traditional type of coffee shop with a retro atmosphere"
     },
     "1227500": {
       "written": "休み",
       "reading": "やすみ",
       "senses": "1. (n) rest, recess, respite 2. (n) vacation, holiday, absence, suspension 3. (n) dormancy (of a silkworm prior to moulting)"
     },
+    "1227560": {
+      "written": "休む",
+      "reading": "やすむ",
+      "senses": "1. (v5m, vi) to be absent, to take a day off 2. (v5m, vi) to rest, to have a break 3. (v5m, vi) to go to bed, to (lie down to) sleep, to turn in, to retire 4. (v5m, vi) to stop doing some ongoing activity for a time, to suspend business"
+    },
+    "1228260": {
+      "written": "吸う、喫う",
+      "reading": "すう",
+      "senses": "1. (v5u, vt) to breathe in, to inhale, to smoke (a cigarette, etc.) 2. (v5u, vt) to suck, to sip, to slurp 3. (v5u, vt) to absorb, to soak up 4. (v5u, vt) to kiss"
+    },
+    "1228650": {
+      "written": "急ぐ",
+      "reading": "いそぐ",
+      "senses": "1. (v5g, vi, vt) to hurry, to rush, to hasten, to make something happen sooner"
+    },
+    "1229840": {
+      "written": "泣く",
+      "reading": "なく",
+      "senses": "1. (v5k, vi) to cry, to shed tears, to weep, to sob 2. (v5k, vi) to suffer (from), to be troubled (by), to face hardship 3. (v5k, vi) to accept (an unreasonable request, loss, etc.), to do reluctantly, to make sacrifices 4. (v5k, vi) to be not worth the name, to suffer (of a reputation), to be spoiled, to be put to shame 5. (v5k, vt) to lament, to bemoan, to bewail"
+    },
+    "1231490": {
+      "written": "牛",
+      "reading": "うし、ぎゅう、ウシ",
+      "senses": "1. (n) cattle (Bos taurus), cow, bull, ox, calf 2. (n) beef 3. (n) Chinese \"Ox\" constellation (one of the 28 mansions)"
+    },
+    "1231580": {
+      "written": "牛肉",
+      "reading": "ぎゅうにく",
+      "senses": "1. (n) beef"
+    },
+    "1231590": {
+      "written": "牛乳",
+      "reading": "ぎゅうにゅう",
+      "senses": "1. (n) (cow's) milk"
+    },
     "1231690": {
       "written": "去年",
       "reading": "きょねん、こぞ",
       "senses": "1. (n, adv) last year"
+    },
+    "1236070": {
+      "written": "強い、勁い、剛い、毅い",
+      "reading": "つよい",
+      "senses": "1. (adj-i) strong, potent, competent, domineering, tough 2. (adj-i) strong, brawny, powerful, healthy, rugged 3. (adj-i) good (at), skilled, knowledgeable 4. (adj-i) being able to handle, know how to deal (with), durable (against), resistant (to), resilient 5. (adj-i) firm, rigid, solid 6. (adj-i) intense, strong, fierce, high 7. (adj-i) dependable, trustworthy 8. (adj-i) strong-willed, mentally tough, resolute"
     },
     "1236900": {
       "written": "教える、訓える",
       "reading": "おしえる",
       "senses": "1. (v1, vt) to teach, to instruct 2. (v1, vt) to tell, to inform, to show 3. (v1, vt) to preach"
     },
+    "1237020": {
+      "written": "教科書、教料書",
+      "reading": "きょうかしょ",
+      "senses": "1. (n) textbook, coursebook, schoolbook"
+    },
     "1237150": {
       "written": "教室",
       "reading": "きょうしつ",
       "senses": "1. (n) classroom, lecture room 2. (n) department (in a university) 3. (n) class, lessons, course 4. (n) school (for a particular discipline), teaching establishment"
+    },
+    "1237410": {
+      "written": "橋",
+      "reading": "はし",
+      "senses": "1. (n) bridge"
+    },
+    "1237680": {
+      "written": "狭い",
+      "reading": "せまい",
+      "senses": "1. (adj-i) narrow, confined, small, cramped 2. (adj-i) limited, narrow-minded, confining"
+    },
+    "1238460": {
+      "written": "蕎麦",
+      "reading": "そば、そばむぎ、そまむぎ、ソバ",
+      "senses": "1. (n) buckwheat (Fagopyrum esculentum) 2. (n) soba, Japanese buckwheat noodles 3. (n) Chinese-style wheat noodles"
+    },
+    "1238550": {
+      "written": "鏡",
+      "reading": "かがみ",
+      "senses": "1. (n) mirror, looking-glass 2. (n) barrel head 3. (n) page added at the beginning of a document mentioning its purpose, date, author, etc. 4. (n) mirror-shaped mochi"
+    },
+    "1239730": {
+      "written": "曲がる、曲る",
+      "reading": "まがる",
+      "senses": "1. (v5r, vi) to bend, to curve, to warp, to wind, to twist 2. (v5r, vi) to turn 3. (v5r, vi) to be awry, to be askew, to be crooked"
+    },
+    "1242130": {
+      "written": "近い",
+      "reading": "ちかい",
+      "senses": "1. (adj-i) near, close, short (distance) 2. (adj-i) close (in time), soon 3. (adj-i) close (relationship), friendly, intimate 4. (adj-i) closely related 5. (adj-i) similar, almost the same, close to, nearly"
+    },
+    "1242160": {
+      "written": "近く",
+      "reading": "ちかく",
+      "senses": "1. (n, adj-no, adv) near, neighbourhood, neighborhood, vicinity 2. (n-suf) nearly (e.g. \"it took nearly one year\"), close to 3. (adv) shortly, soon"
     },
     "1243320": {
       "written": "金曜日",
@@ -326,6 +1246,81 @@
       "reading": "ここのつ",
       "senses": "1. (num) nine 2. (n) nine years of age 3. (n) twelve o'clock (old time system)"
     },
+    "1243660": {
+      "written": "９月、九月",
+      "reading": "くがつ",
+      "senses": "1. (n) September 2. (n) ninth month of the lunar calendar"
+    },
+    "1243850": {
+      "written": "９日、九日",
+      "reading": "ここのか、ここぬか",
+      "senses": "1. (n) 9th day of the month 2. (n) nine days"
+    },
+    "1244310": {
+      "written": "苦い",
+      "reading": "にがい",
+      "senses": "1. (adj-i) bitter (taste) 2. (adj-i) sour (expression, look), bitter, displeased, unpleasant 3. (adj-i) bitter (e.g. experience), painful, distressing, hard, trying"
+    },
+    "1245290": {
+      "written": "空、虚",
+      "reading": "そら",
+      "senses": "1. (n) sky, the air, the heavens 2. (n) weather 3. (n) far-off place, distant place 4. (n) state of mind, feeling 5. (n) (from) memory, (by) heart 6. (n) falsehood, lie 7. (n-pref) somehow, vaguely 8. (n-pref) fake"
+    },
+    "1245570": {
+      "written": "空港",
+      "reading": "くうこう",
+      "senses": "1. (n) airport"
+    },
+    "1246700": {
+      "written": "靴、沓、履、鞋",
+      "reading": "くつ",
+      "senses": "1. (n) shoe, shoes, boots, footwear, footgear"
+    },
+    "1246740": {
+      "written": "靴下、沓下、くつ下",
+      "reading": "くつした",
+      "senses": "1. (n) socks, sock, stockings, stocking"
+    },
+    "1249900": {
+      "written": "兄",
+      "reading": "あに",
+      "senses": "1. (n) older brother, elder brother 2. (n) brother-in-law (spouse's older brother or older sister's husband)"
+    },
+    "1249960": {
+      "written": "兄弟",
+      "reading": "きょうだい",
+      "senses": "1. (n) brothers and sisters, siblings 2. (n) half-siblings, step-siblings, siblings by marriage or adoption 3. (n) mate, friend"
+    },
+    "1250690": {
+      "written": "携帯電話",
+      "reading": "けいたいでんわ",
+      "senses": "1. (n) mobile phone, cell phone"
+    },
+    "1252330": {
+      "written": "警官",
+      "reading": "けいかん",
+      "senses": "1. (n) police officer, policeman, constable"
+    },
+    "1252390": {
+      "written": "警察",
+      "reading": "けいさつ、ケーサツ、ケイサツ",
+      "senses": "1. (n) police 2. (n) police officer 3. (n) police station 4. (n-suf) self-appointed enforcer (of a rule, standard, etc.), busybody, vigilante, gatekeeper"
+    },
+    "1252560": {
+      "written": "軽い",
+      "reading": "かるい、かろい",
+      "senses": "1. (adj-i) light (i.e. not heavy), feeling light (i.e. offering little resistance, moving easily) 2. (adj-i) light (i.e. of foot), effortless, nimble, agile 3. (adj-i) non-serious, minor, unimportant, trivial 4. (adj-i) slight, small, gentle, soft, easy, lighthearted (e.g. joke) 5. (adj-i) easy, simple 6. (adj-i) indiscriminate 7. (adj-i) light (shape or stones), stones that are not solid but can be used to sacrifice to gain something elsewhere 8. (adj-i) fast, responsive (of a computer, software, etc.)"
+    },
+    "1253020": {
+      "written": "鶏肉、鳥肉、とり肉",
+      "reading": "とりにく、けいにく、ちょうにく",
+      "senses": "1. (n) chicken meat 2. (n) fowl, poultry, bird meat"
+    },
+    "1254790": {
+      "written": "結婚",
+      "reading": "けっこん",
+      "senses": "1. (n, vs, vi) marriage"
+    },
     "1255890": {
       "written": "月曜日",
       "reading": "げつようび",
@@ -336,10 +1331,20 @@
       "reading": "きらい",
       "senses": "1. (adj-na, n) disliking, hating, detesting 2. (n) tendency, smack (of), touch (of) 3. (n) distinction, discrimination"
     },
+    "1257540": {
+      "written": "建物、建もの、建て物、建てもの",
+      "reading": "たてもの",
+      "senses": "1. (n) building"
+    },
     "1258330": {
       "written": "犬、狗",
       "reading": "いぬ、イヌ",
       "senses": "1. (n) dog (Canis (lupus) familiaris), canine 2. (n) squealer, rat, snitch, informer, informant, spy 3. (n) loser, asshole 4. (n-pref) counterfeit, inferior, useless, wasteful"
+    },
+    "1259210": {
+      "written": "見せる、観せる",
+      "reading": "みせる",
+      "senses": "1. (v1, vt) to show, to display 2. (v1, vt) to make (something or someone) look ..., to present an appearance of ... 3. (v1, vt) to make (something) worth watching, to be entertaining 4. (v1, vt) to have (something) looked at (by a specialist), to have (an antique, etc.) appraised 5. (v1, vt) to have (an injury, person, etc.) looked at (by a doctor), to take (someone) to a doctor 6. (aux-v, v1) to make a show of (doing), to do in a conspicuous manner, to do in view of others 7. (aux-v, v1) to resolve to do, to do at any cost, to show others that one will ..."
     },
     "1259290": {
       "written": "見る、観る、視る、覧る",
@@ -356,10 +1361,30 @@
       "reading": "げんき",
       "senses": "1. (adj-na, n) lively, full of spirit, energetic, vigorous, vital, spirited 2. (adj-na, n) healthy, well, fit, in good health"
     },
+    "1263400": {
+      "written": "玄関、玄關",
+      "reading": "げんかん",
+      "senses": "1. (n) entrance, front door, entryway, entranceway, entry hall, vestibule, porch, foyer, mud room"
+    },
+    "1264540": {
+      "written": "言葉、詞、辞",
+      "reading": "ことば、けとば",
+      "senses": "1. (n) language, dialect 2. (n) word, phrase, expression, term 3. (n) speech, (manner of) speaking, (use of) language 4. (n) words, remark, statement, comment 5. (n) learning to speak, language acquisition"
+    },
+    "1264740": {
+      "written": "個、箇",
+      "reading": "こ、コ、ヶ、ケ",
+      "senses": "1. (ctr) counter for (small) things or pieces 2. (ctr) counter for military units 3. (n) (an) individual, one person 4. (ctr) counter for years (of age difference), counter for school-years"
+    },
     "1265070": {
       "written": "古い、旧い、故い",
       "reading": "ふるい",
       "senses": "1. (adj-i) old, aged, ancient, antiquated, antique, timeworn 2. (adj-i) long, since long ago, time-honored 3. (adj-i) of the distant past, long-ago 4. (adj-i) stale, threadbare, hackneyed, corny 5. (adj-i) old-fashioned, outmoded, out-of-date"
+    },
+    "1266440": {
+      "written": "呼ぶ、喚ぶ",
+      "reading": "よぶ",
+      "senses": "1. (v5b, vt) to call out (to), to call, to invoke 2. (v5b, vt) to summon (a doctor, etc.) 3. (v5b, vt) to invite 4. (v5b, vt) to designate, to name, to brand 5. (v5b, vt) to garner (support, popularity, etc.), to gather 6. (v5b, vt) to cause, to provoke, to give rise to 7. (v5b, vt) to take as one's wife"
     },
     "1268060": {
       "written": "五、５、伍",
@@ -371,6 +1396,16 @@
       "reading": "いつつ",
       "senses": "1. (num) five 2. (n) five years of age 3. (n) eight o'clock (old time system)"
     },
+    "1268170": {
+      "written": "５月、五月",
+      "reading": "ごがつ",
+      "senses": "1. (n) May 2. (n) fifth month of the lunar calendar"
+    },
+    "1268570": {
+      "written": "５日、五日",
+      "reading": "いつか、ごにち",
+      "senses": "1. (n) 5th day of the month 2. (n) five days"
+    },
     "1268990": {
       "written": "午後、午后",
       "reading": "ごご",
@@ -381,25 +1416,115 @@
       "reading": "ごぜん",
       "senses": "1. (n, adv) morning, a.m."
     },
+    "1269130": {
+      "written": "呉れる",
+      "reading": "くれる",
+      "senses": "1. (v1-s, vt) to give, to let (one) have 2. (v1-s, vt) to give 3. (aux-v, v1-s) to do for one, to take the trouble to do 4. (aux-v, v1-s) to do to someone's disadvantage"
+    },
+    "1269320": {
+      "written": "後",
+      "reading": "あと",
+      "senses": "1. (n, adj-no) behind, rear 2. (n, adj-no) after, later 3. (n, adj-no) remainder, the rest 4. (n, adv) more (e.g. five more minutes), left 5. (n, adv) also, in addition 6. (n, adj-no) descendant, successor, heir 7. (n, adj-no) after one's death 8. (n, adj-no) past, previous"
+    },
+    "1269350": {
+      "written": "後で",
+      "reading": "あとで",
+      "senses": "1. (exp, adv) later (on), afterwards"
+    },
     "1269410": {
       "written": "後ろ、後",
       "reading": "うしろ",
       "senses": "1. (n, adj-no) back, behind, rear"
+    },
+    "1270390": {
+      "written": "ご主人、御主人",
+      "reading": "ごしゅじん",
+      "senses": "1. (n) your husband, her husband"
     },
     "1270590": {
       "written": "ご飯、御飯",
       "reading": "ごはん",
       "senses": "1. (n) cooked rice 2. (n) meal"
     },
+    "1270680": {
+      "written": "御免なさい、ご免なさい",
+      "reading": "ごめんなさい",
+      "senses": "1. (exp) I'm sorry, my apologies, excuse me, pardon me"
+    },
+    "1272500": {
+      "written": "交番",
+      "reading": "こうばん",
+      "senses": "1. (n) police box, koban, small neighborhood police station 2. (n) alternation 3. (adj-f) alternating (current, stress, etc.)"
+    },
+    "1273270": {
+      "written": "公園、公苑",
+      "reading": "こうえん",
+      "senses": "1. (n) (public) park"
+    },
+    "1275320": {
+      "written": "厚い、篤い",
+      "reading": "あつい",
+      "senses": "1. (adj-i) thick, deep, heavy 2. (adj-i) kind, cordial, hospitable, warm, faithful 3. (adj-i) serious (of an illness) 4. (adj-i) abundant"
+    },
+    "1275640": {
+      "written": "口",
+      "reading": "くち",
+      "senses": "1. (n) mouth 2. (n) opening, hole, gap, orifice 3. (n) mouth (of a bottle), spout, nozzle, mouthpiece 4. (n) gate, door, entrance, exit 5. (n) speaking, speech, talk (i.e. gossip) 6. (n) taste, palate 7. (n) mouth (to feed) 8. (n) opening (i.e. vacancy), available position 9. (n) invitation, summons 10. (n) kind, sort, type 11. (n) opening (i.e. beginning) 12. (suf, ctr) counter for mouthfuls, shares (of money) and stove burners 13. (suf, ctr) counter for swords, blades, etc."
+    },
+    "1277140": {
+      "written": "向こう、向う",
+      "reading": "むこう",
+      "senses": "1. (n) opposite side, other side 2. (n) over there, ahead, beyond, (in the) distance, far away, far off 3. (n) destination, there (somewhere distant, esp. abroad) 4. (n) the other party, the other side 5. (n) from now, next (e.g. two weeks), coming ..., from ... onwards"
+    },
     "1277450": {
       "written": "好き",
       "reading": "すき",
       "senses": "1. (adj-na, n) liking, being fond of, to one's liking, to one's taste, preferred, favourite 2. (adj-na, n) liking (romantically), being in love with, beloved 3. (n, adj-na) faddism, eccentricity 4. (adj-na, n) as one likes, as it suits one 5. (adj-na, n) lecherous, lustful, salacious"
     },
+    "1278410": {
+      "written": "広い、廣い、宏い、弘い",
+      "reading": "ひろい",
+      "senses": "1. (adj-i) spacious, vast, wide 2. (adj-i) extensive, wide-ranging (e.g. knowledge) 3. (adj-i) broad-minded, tolerant, generous, magnanimous"
+    },
+    "1280770": {
+      "written": "紅茶",
+      "reading": "こうちゃ",
+      "senses": "1. (n) black tea"
+    },
+    "1282790": {
+      "written": "降る",
+      "reading": "ふる",
+      "senses": "1. (v5r, vi) to fall (of rain, snow, ash, etc.), to come down 2. (v5r, vi) to form (of frost) 3. (v5r, vi) to beam down (of sunlight or moonlight), to pour in 4. (v5r, vi) to visit (of luck, misfortune, etc.), to come, to arrive"
+    },
     "1283190": {
       "written": "高い、高価い、高ーい",
       "reading": "たかい、たかーい、たっけー、たっかーい",
       "senses": "1. (adj-i) high, tall 2. (adj-i) expensive, high-priced 3. (adj-i) high (level), above average (in degree, quality, etc.) 4. (adj-i) loud 5. (adj-i) high-pitched, shrill"
+    },
+    "1283500": {
+      "written": "高校",
+      "reading": "こうこう",
+      "senses": "1. (n) senior high school, high school"
+    },
+    "1283510": {
+      "written": "高校生",
+      "reading": "こうこうせい",
+      "senses": "1. (n) senior high school student"
+    },
+    "1287410": {
+      "written": "黒",
+      "reading": "くろ",
+      "senses": "1. (n, adj-no) black 2. (n) black stone 3. (n) guilt, guilty person"
+    },
+    "1287420": {
+      "written": "黒い",
+      "reading": "くろい",
+      "senses": "1. (adj-i) black 2. (adj-i) dark, blackish, sun-tanned (skin) 3. (adj-i) suspicious, criminal, illicit 4. (adj-i) darkened and dirty, sooty, covered in dirt 5. (adj-i) evil, wicked, black-hearted 6. (adj-i) inauspicious, ill-boding, unlucky"
+    },
+    "1288080": {
+      "written": "黒板",
+      "reading": "こくばん",
+      "senses": "1. (n) blackboard"
     },
     "1288810": {
       "written": "此処、此所、是、茲、爰",
@@ -411,30 +1536,130 @@
       "reading": "いま",
       "senses": "1. (n, adj-no, adv) now, the present time, just now, soon, immediately 2. (adv) another, more"
     },
+    "1289100": {
+      "written": "今月",
+      "reading": "こんげつ",
+      "senses": "1. (n, adv) this month"
+    },
+    "1289220": {
+      "written": "今週",
+      "reading": "こんしゅう",
+      "senses": "1. (n, adv) this week"
+    },
+    "1289470": {
+      "written": "今晩",
+      "reading": "こんばん",
+      "senses": "1. (n, adv) tonight, this evening"
+    },
+    "1289590": {
+      "written": "困る",
+      "reading": "こまる",
+      "senses": "1. (v5r, vi) to be troubled, to have difficulty, to be in a fix, to be at a loss, to be stumped, to be embarrassed 2. (v5r, vi) to be bothered, to be inconvenienced, to be annoyed 3. (v5r, vi) to be badly off, to be hard up, to be in straitened circumstances"
+    },
+    "1290800": {
+      "written": "左",
+      "reading": "ひだり",
+      "senses": "1. (n, adj-no) left, left-hand side 2. (n) left hand 3. (n) the left (wing), leftist 4. (n) fondness for alcohol, drinker"
+    },
+    "1291600": {
+      "written": "砂糖",
+      "reading": "さとう",
+      "senses": "1. (n) sugar"
+    },
     "1291800": {
       "written": "座る、坐る、座わる、坐わる",
       "reading": "すわる",
       "senses": "1. (v5r, vi) to sit (down), to have a seat, to be seated, to kneel (on the floor) 2. (v5r, vi) to assume (a position), to take on (a duty), to occupy (a post)"
+    },
+    "1294330": {
+      "written": "妻、具",
+      "reading": "つま",
+      "senses": "1. (n) wife 2. (n) garnish (esp. one served with sashimi), trimmings 3. (n) accompaniment, side (remark)"
+    },
+    "1294940": {
+      "written": "歳、才",
+      "reading": "さい",
+      "senses": "1. (ctr) ... years old, age (of) ..."
+    },
+    "1295510": {
+      "written": "細い",
+      "reading": "ほそい",
+      "senses": "1. (adj-i) thin, slender, fine 2. (adj-i) unlucky"
     },
     "1296400": {
       "written": "有る、在る",
       "reading": "ある",
       "senses": "1. (v5r-i, vi) to be, to exist, to live 2. (v5r-i, vi) to have 3. (v5r-i, vi) to be located 4. (v5r-i, vi) to be equipped with 5. (v5r-i, vi) to happen, to come about 6. (aux-v, v5r-i) to exist (in a completed state), to be (something unchanged in its current state)"
     },
+    "1296970": {
+      "written": "財布",
+      "reading": "さいふ",
+      "senses": "1. (n) wallet, purse, coin purse, billfold, pocketbook"
+    },
+    "1297210": {
+      "written": "咲く",
+      "reading": "さく",
+      "senses": "1. (v5k, vi) to bloom, to flower, to blossom, to open 2. (v5k, vi) to rise up (of breaking waves)"
+    },
+    "1297960": {
+      "written": "作文",
+      "reading": "さくぶん",
+      "senses": "1. (n, vs, vi) writing (an essay, prose, etc.), composition 2. (n, vs, vi) formal writing with little real meaning"
+    },
+    "1298520": {
+      "written": "冊",
+      "reading": "さつ",
+      "senses": "1. (ctr) counter for books 2. (n) volume"
+    },
+    "1298790": {
+      "written": "撮る、録る",
+      "reading": "とる",
+      "senses": "1. (v5r, vt) to take (a photograph) 2. (v5r, vt) to record (audio or video), to film, to shoot"
+    },
     "1299400": {
       "written": "雑誌",
       "reading": "ざっし",
       "senses": "1. (n) magazine, journal, periodical"
+    },
+    "1299685": {
+      "written": "お皿",
+      "reading": "おさら",
+      "senses": "1. (n) plate, dish"
     },
     "1299740": {
       "written": "三つ、３つ",
       "reading": "みっつ、みつ",
       "senses": "1. (num) three 2. (n) three years of age"
     },
+    "1300250": {
+      "written": "３月、三月",
+      "reading": "さんがつ",
+      "senses": "1. (n) March 2. (n) third month of the lunar calendar"
+    },
+    "1301330": {
+      "written": "３日、三日",
+      "reading": "みっか",
+      "senses": "1. (n) 3rd day of the month 2. (n) three days"
+    },
     "1301940": {
       "written": "傘",
       "reading": "かさ",
       "senses": "1. (n) umbrella, parasol 2. (n) something shaped like an umbrella or a conical hat, shade (of a lamp), mushroom cap, pileus"
+    },
+    "1302680": {
+      "written": "山",
+      "reading": "やま、ヤマ",
+      "senses": "1. (n, ctr) mountain, hill 2. (n, ctr) mine 3. (n, ctr) (mountain) forest 4. (n, ctr) heap, pile, stack, mountain 5. (n) protruding or high part of an object, crown (of a hat), thread (of a screw), tread (of a tire) 6. (n) climax, peak, critical point 7. (n) guess, speculation, gamble 8. (n) (criminal) case, crime 9. (n) mountain climbing, mountaineering 10. (n) festival float (esp. one mounted with a decorative halberd) 11. (n) deck (from which players draw cards), draw pile, stock 12. (n) wall, wall tile 13. (n-pref) wild"
+    },
+    "1303620": {
+      "written": "散歩、散步",
+      "reading": "さんぽ",
+      "senses": "1. (n, vs, vi) walk, stroll"
+    },
+    "1304970": {
+      "written": "仕事",
+      "reading": "しごと",
+      "senses": "1. (n, vs, vi) work, job, labor, labour, business, task, assignment, occupation, employment 2. (n) work"
     },
     "1305990": {
       "written": "使う、遣う",
@@ -446,10 +1671,115 @@
       "reading": "よっつ、よつ",
       "senses": "1. (num) four, 4 2. (n) four years of age 3. (n) ten o'clock (in the old time system) 4. (n) burakumin 5. (n) cross grips"
     },
+    "1307180": {
+      "written": "４月、四月",
+      "reading": "しがつ",
+      "senses": "1. (n) April 2. (n) fourth month in the lunar calendar"
+    },
+    "1307320": {
+      "written": "４日、四日",
+      "reading": "よっか",
+      "senses": "1. (n) 4th day of the month 2. (n) four days"
+    },
+    "1307500": {
+      "written": "始まる、創まる",
+      "reading": "はじまる",
+      "senses": "1. (v5r, vi) to begin, to start, to commence 2. (v5r, vi) to happen (again), to begin (anew) 3. (v5r, vi) to date (from), to originate (in)"
+    },
+    "1307550": {
+      "written": "始める、創める",
+      "reading": "はじめる",
+      "senses": "1. (v1, vt) to start, to begin, to commence, to initiate, to originate 2. (v1, vt) to start up (a business, society, etc.), to open (e.g. a store), to establish 3. (aux-v, v1) to start ..., to begin to ..."
+    },
+    "1307630": {
+      "written": "姉、姐",
+      "reading": "あね",
+      "senses": "1. (n) older sister, elder sister"
+    },
+    "1307850": {
+      "written": "子供、子ども、小供、子共",
+      "reading": "こども",
+      "senses": "1. (n) child, children"
+    },
+    "1310620": {
+      "written": "止まる、留まる、停まる、駐まる、止る、留る",
+      "reading": "とまる",
+      "senses": "1. (v5r, vi) to stop (moving), to come to a stop 2. (v5r, vi) to stop (doing, working, being supplied), to come to a halt, to cease, to be stopped, to be suspended 3. (v5r, vi) to alight, to perch on"
+    },
+    "1310670": {
+      "written": "止める、留める、停める",
+      "reading": "とめる",
+      "senses": "1. (v1, vt) to stop, to turn off 2. (v1, vt) to park 3. (v1, vt) to prevent, to suppress (a cough), to hold back (tears), to hold (one's breath), to relieve (pain) 4. (v1, vt) to stop (someone from doing something), to dissuade, to forbid, to prohibit 5. (v1, vt) to notice, to be aware of, to concentrate on, to pay attention to, to remember, to bear in mind 6. (v1, vt) to fix (in place), to fasten, to tack, to pin, to nail, to button, to staple 7. (v1, vt) to detain, to keep in custody"
+    },
+    "1310730": {
+      "written": "死ぬ",
+      "reading": "しぬ、ﾀﾋぬ",
+      "senses": "1. (v5n, vi) to die, to pass away 2. (v5n, vi) to lose spirit, to lose vigor, to look dead 3. (v5n, vi) to cease, to stop 4. (v5n, vi) to die (of stones that are captured or cannot avoid capture) 5. (v5n, vi) to be put out, to be out"
+    },
+    "1311300": {
+      "written": "私たち、私達、わたし達、ワタシ達、わたくし達",
+      "reading": "わたしたち、わたくしたち",
+      "senses": "1. (pn) we, us"
+    },
+    "1311530": {
+      "written": "紙",
+      "reading": "かみ",
+      "senses": "1. (n) paper"
+    },
+    "1312350": {
+      "written": "試験",
+      "reading": "しけん",
+      "senses": "1. (n, vs, vt) examination, exam, test 2. (n, vs, vt) trial, experiment, test"
+    },
+    "1313000": {
+      "written": "歯、齒",
+      "reading": "は",
+      "senses": "1. (n) tooth, teeth 2. (n) tooth (of a comb, saw, etc.), cog 3. (n) support (of a geta)"
+    },
+    "1315130": {
+      "written": "字",
+      "reading": "じ",
+      "senses": "1. (n) character (esp. kanji), letter, written text 2. (n) handwriting, penmanship 3. (n) the ... word (e.g. \"the L word\" = \"love\")"
+    },
+    "1315720": {
+      "written": "持つ",
+      "reading": "もつ",
+      "senses": "1. (v5t, vt) to hold (in one's hand), to take, to carry 2. (v5t, vt) to possess, to have, to own 3. (v5t, vt) to maintain, to keep, to retain 4. (v5t, vi) to last, to be durable, to keep, to survive 5. (v5t, vt) to be in charge of, to take charge of, to hold (a responsibility, role, etc.) 6. (v5t, vt) to hold (a meeting, ceremony, etc.), to have (e.g. an opportunity) 7. (v5t, vt) to bear (expenses), to pay, to cover (costs) 8. (v5t, vt, vi) to have \"it\", to have that special something, to be blessed with good luck"
+    },
+    "1315840": {
+      "written": "時、刻、秋",
+      "reading": "とき",
+      "senses": "1. (n) time, hour, moment 2. (n, adv) occasion, case, when ..., if ..., in the event of ... 3. (n) chance, opportunity, season 4. (n) the times, the age, the day 5. (n) tense"
+    },
+    "1315920": {
+      "written": "時間",
+      "reading": "じかん",
+      "senses": "1. (n) time 2. (n) hour 3. (n) period, class, lesson"
+    },
     "1316140": {
       "written": "時計、土圭、自鳴鐘",
       "reading": "とけい",
       "senses": "1. (n) clock, watch, timepiece"
+    },
+    "1316380": {
+      "written": "次",
+      "reading": "つぎ",
+      "senses": "1. (n, adj-no) next, following, subsequent 2. (n, adj-no) stage, station"
+    },
+    "1317170": {
+      "written": "耳",
+      "reading": "みみ",
+      "senses": "1. (n) ear 2. (n) hearing 3. (n) ear (for music, etc.) 4. (n) edge, crust, heel (of bread or cheese), selvedge (of woven fabric), selvage 5. (n) ear (of a pot, jug, etc.), handle"
+    },
+    "1318290": {
+      "written": "自転車",
+      "reading": "じてんしゃ、じでんしゃ",
+      "senses": "1. (n) bicycle, bike"
+    },
+    "1318610": {
+      "written": "自分",
+      "reading": "じぶん",
+      "senses": "1. (pn) myself, yourself, oneself, himself, herself 2. (pn) I, me 3. (pn) you"
     },
     "1318970": {
       "written": "辞書、辭書",
@@ -466,40 +1796,295 @@
       "reading": "ななつ",
       "senses": "1. (num) seven 2. (n) seven years of age 3. (n) four o'clock (old time system)"
     },
+    "1319280": {
+      "written": "７月、七月",
+      "reading": "しちがつ、なながつ",
+      "senses": "1. (n) July 2. (n) seventh month of the lunar calendar"
+    },
+    "1320760": {
+      "written": "質問",
+      "reading": "しつもん",
+      "senses": "1. (n, vs, vt, vi, adj-no) question, inquiry, enquiry"
+    },
+    "1321900": {
+      "written": "写真、寫眞、寫真、冩眞",
+      "reading": "しゃしん",
+      "senses": "1. (n) photograph, photo, picture, photography 2. (n) moving picture, movie"
+    },
     "1323080": {
       "written": "車",
       "reading": "くるま、クルマ",
       "senses": "1. (n) car, automobile, vehicle 2. (n) wheel, castor, caster"
+    },
+    "1323560": {
+      "written": "借りる、貸りる",
+      "reading": "かりる",
+      "senses": "1. (v1, vt) to borrow 2. (v1, vt) to rent, to hire 3. (v1, vt) to make use of (another's help, wisdom, etc.), to obtain, to receive 4. (v1, vt) to use (for another purpose), to put to a different use"
+    },
+    "1324300": {
+      "written": "若い",
+      "reading": "わかい",
+      "senses": "1. (adj-i) young, youthful 2. (adj-i) immature, green 3. (adj-i) low (number), small"
+    },
+    "1324520": {
+      "written": "弱い",
+      "reading": "よわい",
+      "senses": "1. (adj-i) weak, frail, delicate, tender 2. (adj-i) weak (at), unskilled 3. (adj-i) faint, feeble, weak (wine), mild (of a stimulus, effect or sound) 4. (adj-i) weak-willed, timid, easily discouraged 5. (adj-i) susceptible (to), vulnerable (to), unable to tolerate 6. (adj-i) having a weakness (for), unable to resist"
+    },
+    "1326980": {
+      "written": "取る",
+      "reading": "とる",
+      "senses": "1. (v5r, vt) to take, to pick up, to grab, to catch, to hold 2. (v5r, vt) to pass, to hand, to give 3. (v5r, vt) to get, to obtain, to acquire, to win, to receive, to earn, to take (e.g. a vacation) 4. (v5r, vt) to adopt (a method, proposal, etc.), to take (a measure, attitude, etc.), to choose 5. (v5r, vt) to remove, to get rid of, to take off 6. (v5r, vt) to take away, to steal, to rob 7. (v5r, vt) to eat, to have (e.g. lunch), to take (e.g. vitamins) 8. (v5r, vt) to pick (e.g. flowers), to gather, to extract (e.g. juice), to catch (e.g. fish), to harvest (a crop) 9. (v5r, vt) to take up (time, space), to occupy, to spare, to set aside 10. (v5r, vt) to secure, to reserve, to save, to put aside, to keep 11. (v5r, vt) to take (e.g. a joke), to interpret, to understand, to make out, to grasp 12. (v5r, vt) to record, to take down 13. (v5r, vt) to subscribe to (e.g. a newspaper), to take, to buy, to get 14. (v5r, vt) to order, to have delivered 15. (v5r, vt) to charge, to fine, to take (tax) 16. (v5r, vt) to take (e.g. a wife), to take on (e.g. an apprentice), to adopt, to accept 17. (v5r, vt) to take control of, to take (the rudder) 18. (v5r, vt) to compete (in sumo, cards, etc.), to play"
+    },
+    "1327190": {
+      "written": "手",
+      "reading": "て",
+      "senses": "1. (n) hand, arm 2. (n) forepaw, foreleg 3. (n) handle 4. (n) hand, worker, help 5. (n) trouble, care, effort 6. (n) means, way, trick, move, technique, workmanship 7. (n) hand, handwriting 8. (n) kind, type, sort 9. (n) one's hands, one's possession 10. (n) ability to cope 11. (n) hand (of cards) 12. (n) direction 13. (n, n-suf, ctr) move (in go, shogi, etc.)"
     },
     "1327720": {
       "written": "手紙",
       "reading": "てがみ",
       "senses": "1. (n) letter, note"
     },
+    "1328090": {
+      "written": "手袋、手ぶくろ",
+      "reading": "てぶくろ",
+      "senses": "1. (n) glove, mitten, mitt"
+    },
+    "1328190": {
+      "written": "手伝う、手つだう",
+      "reading": "てつだう",
+      "senses": "1. (v5u, vt) to help, to assist, to aid 2. (v5u, vt) to contribute to, to be a factor in"
+    },
+    "1329000": {
+      "written": "趣味",
+      "reading": "しゅみ",
+      "senses": "1. (n) hobby, pastime 2. (n) tastes, preference, liking"
+    },
+    "1329015": {
+      "written": "お酒、御酒",
+      "reading": "おさけ",
+      "senses": "1. (n) alcohol, sake"
+    },
+    "1330290": {
+      "written": "授業",
+      "reading": "じゅぎょう",
+      "senses": "1. (n, vs, vi) lesson, class, teaching, instruction, classwork, schoolwork"
+    },
+    "1332650": {
+      "written": "秋",
+      "reading": "あき",
+      "senses": "1. (n, adv) autumn, fall"
+    },
+    "1333070": {
+      "written": "習う",
+      "reading": "ならう",
+      "senses": "1. (v5u, vt) to take lessons in, to be taught, to learn (from a teacher), to study (under a teacher), to get training in"
+    },
+    "1333520": {
+      "written": "週末",
+      "reading": "しゅうまつ",
+      "senses": "1. (adv, n) weekend"
+    },
+    "1334040": {
+      "written": "住む",
+      "reading": "すむ",
+      "senses": "1. (v5m, vi) to live (of humans), to reside, to inhabit, to dwell, to abide"
+    },
+    "1334080": {
+      "written": "住所、住処",
+      "reading": "じゅうしょ",
+      "senses": "1. (n) address (of a home, business, etc.), residence, domicile"
+    },
+    "1334480": {
+      "written": "１１月、十一月、一一月",
+      "reading": "じゅういちがつ",
+      "senses": "1. (n) November 2. (n) eleventh month of the lunar calendar"
+    },
+    "1334570": {
+      "written": "１０月、十月、一〇月",
+      "reading": "じゅうがつ",
+      "senses": "1. (n) October 2. (n) tenth month of the lunar calendar"
+    },
+    "1334910": {
+      "written": "１２月、十二月、一二月",
+      "reading": "じゅうにがつ",
+      "senses": "1. (n) December 2. (n) twelfth month of the lunar calendar"
+    },
+    "1335000": {
+      "written": "１０日、十日、一〇日",
+      "reading": "とおか",
+      "senses": "1. (n) 10th day of the month 2. (n) ten days"
+    },
+    "1335750": {
+      "written": "重い",
+      "reading": "おもい",
+      "senses": "1. (adj-i) heavy, weighty 2. (adj-i) heavy (feeling), depressed, gloomy, blue, uneasy 3. (adj-i) slow, sluggish, lumbering, ponderous, clumsy 4. (adj-i) important (position, responsibility, etc.), serious, grave 5. (adj-i) serious (punishment, illness, etc.), severe, critical 6. (adj-i) solid, established, dignified, sensible 7. (adj-i) heavy (shape or stones), solid stones that must be defended rather than sacrificed, despite the high cost of doing so 8. (adj-i) rich (of food or drink), heavy 9. (adj-i) slow, sluggish, slow to respond"
+    },
+    "1337270": {
+      "written": "宿題",
+      "reading": "しゅくだい",
+      "senses": "1. (n) homework, assignment 2. (n) pending issue, unresolved problem, open question"
+    },
+    "1338180": {
+      "written": "出す",
+      "reading": "だす",
+      "senses": "1. (v5s, vt) to take out, to get out 2. (v5s, vt) to put out, to reveal, to show 3. (v5s, vt) to submit (e.g. a thesis), to turn in 4. (v5s, vt) to publish, to make public 5. (v5s, vt) to send (e.g. a letter) 6. (v5s, vt) to produce (a sound, result, etc.), to start (e.g. a fire) 7. (v5s, vt) to serve (food) 8. (v5s, vt) to pay (an amount, wage, etc.), to put up (money), to provide (funds) 9. (v5s, vt) to put (someone) through school 10. (v5s, vt) to open (a shop or office), to establish (e.g. a branch) 11. (suf, v5s) ... out (e.g. to jump out, to carry out) 12. (suf, v5s) to begin ..., to start to ..., to burst into ..."
+    },
+    "1338240": {
+      "written": "出る",
+      "reading": "でる",
+      "senses": "1. (v1, vi) to leave, to exit, to go out, to come out, to get out 2. (v1, vi) to leave (on a journey), to depart, to start out, to set out 3. (v1, vi) to move forward 4. (v1, vi) to come to, to get to, to lead to, to reach 5. (v1, vi) to appear, to come out, to emerge, to surface, to come forth, to turn up, to be found, to be detected, to be discovered, to be exposed, to show, to be exhibited, to be on display 6. (v1, vi) to appear (in print), to be published, to be announced, to be issued, to be listed, to come out 7. (v1, vi) to attend, to participate, to take part, to enter (an event), to play in, to perform 8. (v1, vi) to be stated, to be expressed, to come up, to be brought up, to be raised 9. (v1, vi) to sell 10. (v1, vi) to exceed, to go over 11. (v1, vi) to stick out, to protrude 12. (v1, vi) to break out, to occur, to start, to originate 13. (v1, vi) to be produced 14. (v1, vi) to come from, to be derived from 15. (v1, vi) to be given, to get, to receive, to be offered, to be provided, to be presented, to be submitted, to be handed in, to be turned in, to be paid 16. (v1, vi) to answer (phone, door, etc.), to get 17. (v1, vi) to assume (an attitude), to act, to behave 18. (v1, vi) to pick up (speed, etc.), to gain 19. (v1, vi) to flow (e.g. tears), to run, to bleed 20. (v1, vi) to graduate 21. (v1, vi) to ejaculate, to cum"
+    },
+    "1338850": {
+      "written": "出口",
+      "reading": "でぐち",
+      "senses": "1. (n) exit, way out 2. (n) outlet, vent"
+    },
+    "1340450": {
+      "written": "出来る、出きる、出來る",
+      "reading": "できる",
+      "senses": "1. (v1, vi) to be able to do, to be possible, to be permitted (to do) 2. (v1, vi) to be good at, to do well, to be proficient (in), to be capable 3. (v1, vi) to come into existence, to form, to appear, to come up (of a matter), to be born, to make (a friend), to get (a girlfriend, free time, etc.) 4. (v1, vi) to be made, to be built, to be constructed, to be formed, to be established, to be set up 5. (v1, vi) to be finished, to be completed, to be done, to be ready 6. (v1, vi) to grow (of a crop), to be produced 7. (v1, vi) to be mature and well-balanced, to be of fine character 8. (v1, vi) to be by nature, to be born ... 9. (v1, vi) to become (sexually) involved (with), to become intimate (with), to take up (with someone) 10. (v1, vi) to get pregnant"
+    },
+    "1341000": {
+      "written": "春",
+      "reading": "はる",
+      "senses": "1. (n, adv) spring, springtime 2. (n) New Year 3. (n) prime (of life), height (of one's prosperity), heyday 4. (n) adolescence, puberty 5. (n) sexuality, sexual desire"
+    },
+    "1342540": {
+      "written": "始め、初め",
+      "reading": "はじめ",
+      "senses": "1. (n, adv) beginning, start, outset, opening 2. (n) first (in line, etc.) 3. (n) origin 4. (n) such as ..., not to mention ..."
+    },
+    "1342550": {
+      "written": "初めて、始めて、甫めて",
+      "reading": "はじめて",
+      "senses": "1. (adv, adj-no) for the first time 2. (adv) only after ... is it ..., only when ... do you ..., not until ... do you ... 3. (n) first time, (one's) first"
+    },
+    "1343100": {
+      "written": "所、処、處",
+      "reading": "ところ、とこ",
+      "senses": "1. (n) place, spot, scene, site 2. (n) address 3. (n) district, area, locality 4. (n) one's house, one's place (home, company, etc.) 5. (n) point, aspect, side, facet 6. (n) passage (in a text), part 7. (n) space, room 8. (n) thing, matter, what (one knows, thinks, etc.) 9. (prt, conj) when, upon (doing), whereupon, as a result 10. (n) about to (do), on the verge of (doing) 11. (n) in the middle of (doing), currently (doing), was just (doing) 12. (n) have just (done), just finished (doing) 13. (n) approximately, around, about 14. (n) time, moment, occasion, situation, circumstances 15. (n) position, standing, place (where one belongs), side 16. (ctr) counter for places 17. (ctr) counter for people of high rank"
+    },
+    "1343460": {
+      "written": "暑い",
+      "reading": "あつい、あづい、あぢぃ、あぢー、あぢい、あっつい、アツイ、アツい",
+      "senses": "1. (adj-i) hot, warm, sultry, heated 2. (adj-i) passionate, impassioned, burning (desire, etc.) 3. (adj-i) on everybody's mind, on the radar, du jour, interested (gaze, etc.)"
+    },
     "1343950": {
       "written": "書く",
       "reading": "かく",
       "senses": "1. (v5k, vt) to write, to compose, to pen 2. (v5k, vt) to draw, to paint"
+    },
+    "1344930": {
+      "written": "女",
+      "reading": "おんな",
+      "senses": "1. (n, n-pref) woman, female 2. (n) female lover, girlfriend, mistress, (someone's) woman"
+    },
+    "1344970": {
+      "written": "女の子、女のコ、オンナの子、女のこ",
+      "reading": "おんなのこ",
+      "senses": "1. (exp, n) girl, daughter, baby girl 2. (exp, n) young woman"
+    },
+    "1344980": {
+      "written": "女の人",
+      "reading": "おんなのひと",
+      "senses": "1. (exp, n) woman"
     },
     "1347750": {
       "written": "小さい",
       "reading": "ちいさい",
       "senses": "1. (adj-i) small, little, tiny 2. (adj-i) slight, below average (in degree, amount, etc.), minor, small 3. (adj-i) low (e.g. sound), soft (e.g. voice) 4. (adj-i) unimportant, petty, insignificant, trifling, trivial 5. (adj-i) young, juvenile"
     },
+    "1347870": {
+      "written": "小学校",
+      "reading": "しょうがっこう",
+      "senses": "1. (n) primary school, elementary school, grade school"
+    },
+    "1348870": {
+      "written": "少し、寡し、些し",
+      "reading": "すこし",
+      "senses": "1. (adv) a little, a bit, a small amount, a few, some, slightly, somewhat 2. (adv) a little while, a short time, a moment, a minute 3. (adv) a little way, a short distance"
+    },
+    "1348910": {
+      "written": "少ない、尠い、寡い、少い、尠ない、寡ない",
+      "reading": "すくない",
+      "senses": "1. (adj-i) few, little, small (amount), low, scarce, insufficient, seldom, rare"
+    },
+    "1350040": {
+      "written": "消える",
+      "reading": "きえる",
+      "senses": "1. (v1, vi) to disappear, to vanish, to go out of sight, to go away, to become lost 2. (v1, vi) to go out (of a fire, light, etc.), to die, to turn off (e.g. of a TV screen) 3. (v1, vi) to fade (of a feeling, impression, etc.), to vanish (e.g. of hope) 4. (v1, vi) to go away (e.g. of a smell, itchiness, sleepiness), to disappear, to fade away (e.g. of footsteps) 5. (v1, vi) to wear away (e.g. of an inscription), to rub out (of writing), to fade (e.g. of ink) 6. (v1, vi) to be lost (e.g. of a tradition), to die out, to disappear"
+    },
+    "1350080": {
+      "written": "消しゴム、消ゴム、消しごむ",
+      "reading": "けしゴム、けしごむ、ケシゴム",
+      "senses": "1. (n) eraser, rubber"
+    },
+    "1350110": {
+      "written": "消す",
+      "reading": "けす",
+      "senses": "1. (v5s, vt) to erase, to rub out, to rub off, to cross out, to delete 2. (v5s, vt) to turn off (a light, TV, heater, etc.), to switch off 3. (v5s, vt) to extinguish (a fire, candle, etc.), to put out 4. (v5s, vt) to remove (a smell, pain, etc.), to eliminate, to get rid of, to relieve (pain, anxiety, etc.), to neutralize (poison) 5. (v5s, vt) to drown out (a sound), to deaden, to absorb, to muffle 6. (v5s, vt) to kill, to murder, to bump off, to rub out"
+    },
+    "1351360": {
+      "written": "笑う、嗤う、哂う、咲う",
+      "reading": "わらう",
+      "senses": "1. (v5u, vi) to laugh 2. (v5u, vi) to smile 3. (v5u, vt) to sneer, to ridicule 4. (v5u, vi) to be dumbfounded, to be flabbergasted 5. (v5u, vi) to buckle, to go weak (of the knees) 6. (v5u, vi) to come apart (at a seam)"
+    },
     "1352130": {
       "written": "上",
       "reading": "うえ",
       "senses": "1. (n, adj-no) above, over, up 2. (n) top, summit, upper part, head (e.g. of a staircase) 3. (n) surface, on (top of) 4. (n, adj-no) the above (in a piece of writing), earlier part 5. (adj-no, n) superior, better, higher (position, rank, etc.), upper (class) 6. (adj-no, n) elder, older, senior 7. (n) with respect to ..., in terms of, as far as ... is concerned, when (e.g. drunk) 8. (n) besides ..., in addition to ..., on top of ..., as well as ... 9. (n) after ..., upon ..., on ..., with (e.g. full awareness), as a result of ... 10. (n) since ..., now that ..., because ... 11. (suf) honorable, venerable, dear 12. (n) emperor, sovereign, shogun, daimyo"
+    },
+    "1352320": {
+      "written": "上げる、騰げる",
+      "reading": "あげる、アゲる",
+      "senses": "1. (v1, vt) to raise, to elevate 2. (v1, vt) to move something (to a higher place), to put onto (e.g. a shelf) 3. (v1, vt) to increase (price, quality, status, etc.), to raise (a wage) 4. (v1, vt) to show someone (into a room), to let in (e.g. a guest) 5. (v1, vt) to give 6. (v1, vt) to enrol (one's child in school), to enroll, to send (one's child; e.g. to college) 7. (v1, vt) to develop (talent, skill, etc.), to improve 8. (v1, vt) to earn (something desirable), to achieve (e.g. a good result), to obtain 9. (v1, vt) to promote (someone) 10. (v1, vt) to complete, to finish 11. (v1, vt) to make (a loud sound), to raise (one's voice) 12. (v1, vt) to raise (one's gaze), to lift up (one's face), to look up 13. (v1, vt) to do up (one's hair) 14. (v1, vt) to offer up (incense, a prayer, etc.) to the gods (or Buddha, etc.) 15. (v1, vt) to praise, to commend, to flatter 16. (v1, vt) to make do (with less expenses than expected), to cover expenses (with a given amount), to set costs 17. (v1, vt) to finish (one's studies), to complete (a lesson), to pass (e.g. a class) 18. (v1, vt) to upload (e.g. an image), to publish (on the internet), to post 19. (v1, vt) to raise someone's spirits, to cheer someone up, to enhance a mood 20. (v1, vi) (of the tide) to come in, to rise 21. (v1, vi) to increase (of market price), to rise (of stock prices) 22. (v1, vi, vt) to vomit, to throw up 23. (aux-v, v1) to do for (the sake of someone else) 24. (suf, v1) to complete ... 25. (suf, v1) to humbly do ..."
+    },
+    "1352570": {
+      "written": "上る、登る、昇る",
+      "reading": "のぼる",
+      "senses": "1. (v5r, vi) to ascend, to go up, to climb 2. (v5r, vi) to ascend (as a natural process, e.g. the Sun), to rise 3. (v5r, vi) to go to (the capital) 4. (v5r, vi) to be promoted 5. (v5r, vi) to add up to 6. (v5r, vi) to advance (in price) 7. (v5r, vi) to swim up (a river), to sail up 8. (v5r, vi) to come up (on the agenda)"
+    },
+    "1353320": {
+      "written": "上手",
+      "reading": "じょうず、じょうて、じょうしゅ",
+      "senses": "1. (adj-na, n) skillful, skilled, proficient, good (at), adept, clever 2. (n) flattery"
+    },
+    "1355120": {
+      "written": "乗る、乘る",
+      "reading": "のる、ノる",
+      "senses": "1. (v5r, vi) to get on (train, plane, bus, ship, etc.), to get in, to board, to take, to embark 2. (v5r, vi) to get on (e.g. a footstool), to step on, to jump on, to sit on, to mount 3. (v5r, vi) to reach, to go over, to pass 4. (v5r, vi) to follow, to stay (on track), to go with (the times, etc.) 5. (v5r, vi) to take part, to participate, to join 6. (v5r, vi) to get into the swing (and sing, dance, etc.) 7. (v5r, vi) to be deceived, to be taken in 8. (v5r, vi) to be carried, to be spread, to be scattered 9. (v5r, vi) to stick, to attach, to take, to go on 10. (v5r, vi) to take up (an offer), to go along with (a proposal)"
+    },
+    "1357600": {
+      "written": "色",
+      "reading": "いろ",
+      "senses": "1. (n) colour, color, hue, tint, tinge, shade 2. (n) complexion, skin colour, skin color 3. (n) look (on one's face), expression 4. (n) appearance, air, feeling 5. (n) personality, character 6. (n) tone (of one's voice, etc.), tune, sound, ring 7. (n) love, lust, sensuality, love affair 8. (n) lover, paramour 9. (n) beauty, sexiness, physical appeal 10. (n) kind, type, variety"
     },
     "1358280": {
       "written": "食べる、喰べる",
       "reading": "たべる",
       "senses": "1. (v1, vt) to eat 2. (v1, vt) to live on (e.g. a salary), to live off, to subsist on"
     },
+    "1358340": {
+      "written": "食べ物、食べもの",
+      "reading": "たべもの",
+      "senses": "1. (n) food"
+    },
+    "1358490": {
+      "written": "食事",
+      "reading": "しょくじ",
+      "senses": "1. (n, vs, vi) meal (e.g. lunch, dinner) 2. (n) diet"
+    },
     "1358550": {
       "written": "食堂",
       "reading": "しょくどう",
       "senses": "1. (n) dining room, dining hall, cafeteria, canteen, messroom 2. (n) restaurant, eatery, snack bar, diner"
+    },
+    "1359240": {
+      "written": "信号",
+      "reading": "しんごう",
+      "senses": "1. (n, vs, vi) signal, signalling, signaling 2. (n) traffic light, traffic signal"
     },
     "1360010": {
       "written": "寝る、寐る",
@@ -511,15 +2096,40 @@
       "reading": "あたらしい",
       "senses": "1. (adj-i) new, novel, fresh, recent, latest, up-to-date, modern"
     },
+    "1361590": {
+      "written": "新幹線",
+      "reading": "しんかんせん",
+      "senses": "1. (n) Shinkansen, bullet train"
+    },
     "1362360": {
       "written": "新聞",
       "reading": "しんぶん",
       "senses": "1. (n) newspaper"
     },
+    "1365250": {
+      "written": "親切、深切",
+      "reading": "しんせつ",
+      "senses": "1. (adj-na, n) kind, gentle, considerate, generous, friendly, nice"
+    },
+    "1365850": {
+      "written": "辛い",
+      "reading": "からい",
+      "senses": "1. (adj-i) spicy, hot 2. (adj-i) salty 3. (adj-i) harsh (criticism), severe (punishment), strict 4. (adj-i) painful, bitter, difficult, tough"
+    },
+    "1369900": {
+      "written": "塵、芥",
+      "reading": "ゴミ、ごみ",
+      "senses": "1. (n) rubbish, trash, garbage, refuse, litter"
+    },
     "1370420": {
       "written": "図書館",
       "reading": "としょかん、ずしょかん",
       "senses": "1. (n) library"
+    },
+    "1370760": {
+      "written": "吹く",
+      "reading": "ふく",
+      "senses": "1. (v5k, vi) to blow (of the wind) 2. (v5k, vt) to blow (one's breath), to breathe out, to blow on (hot tea, candles, etc.), to puff 3. (v5k, vt) to play (a wind instrument), to blow (a whistle, trumpet, etc.), to whistle (a tune) 4. (v5k, vt, vi) to emit (smoke, fire, etc.), to spout, to spew, to puff out 5. (v5k, vt, vi) to sprout, to put forth (buds) 6. (v5k, vt, vi) to appear (on the surface), to form, to be coated with (powder, rust, etc.) 7. (v5k, vi) to burst out laughing, to burst into laughter 8. (v5k, vt) to brag, to talk big 9. (v5k, vt) to smelt, to mint"
     },
     "1371260": {
       "written": "水",
@@ -531,10 +2141,85 @@
       "reading": "すいようび",
       "senses": "1. (n, adv) Wednesday"
     },
+    "1372980": {
+      "written": "数学",
+      "reading": "すうがく",
+      "senses": "1. (n) mathematics"
+    },
+    "1375610": {
+      "written": "成る、為る",
+      "reading": "なる",
+      "senses": "1. (v5r, vi) to become, to get, to grow, to turn, to reach, to attain 2. (v5r, vi) to result in, to turn out, to end up, to prove (to be) 3. (v5r, vi) to consist of, to be composed of, to be made up of 4. (v5r, vi) to be completed, to be realized, to succeed, to be attained, to be accomplished 5. (v5r, vi) to change (into), to turn (into), to transform 6. (v5r, vi) to come (to do), to begin (to do), to grow (to do) 7. (v5r, vi) to come to, to amount to, to add up to, to make 8. (v5r, vi) to play (the part of), to act as 9. (v5r, vi) to be used for, to be useful for, to serve as 10. (v5r, vi) to be promoted 11. (aux-v, v5r) to do ..."
+    },
+    "1376310": {
+      "written": "星",
+      "reading": "ほし、ホシ",
+      "senses": "1. (n) star (usu. excluding the Sun), planet (usu. excluding Earth), heavenly body 2. (n) star (glyph, symbol, shape), asterisk 3. (n) star (actor, player, etc.) 4. (n) dot, spot, fleck 5. (n) bullseye 6. (n) perp, perpetrator, culprit, offender, suspect 7. (n) one's star (that determines one's fate), one's fortune 8. (n) point, score 9. (n) star point (intersection marked with a dot), hoshi 10. (n) (pyrotechnic) star"
+    },
+    "1376460": {
+      "written": "晴れ、晴、霽れ",
+      "reading": "はれ",
+      "senses": "1. (n, adj-no) clear weather, fine weather 2. (adj-no, n) formal, ceremonial, public 3. (adj-no, n) cleared of suspicion"
+    },
+    "1376470": {
+      "written": "晴れる、霽れる",
+      "reading": "はれる",
+      "senses": "1. (v1, vi) to clear up, to clear away, to be sunny, to stop raining 2. (v1, vi) to refresh (e.g. spirits) 3. (v1, vi) to be cleared (e.g. of a suspicion) 4. (v1, vi) to be dispelled, to be banished"
+    },
+    "1378690": {
+      "written": "生まれる、産まれる、生れる、産れる",
+      "reading": "うまれる",
+      "senses": "1. (v1, vi) to be born 2. (v1, vi) to arise, to come into being, to be created, to originate"
+    },
+    "1379380": {
+      "written": "生徒",
+      "reading": "せいと",
+      "senses": "1. (n) pupil, student, schoolchild"
+    },
+    "1380440": {
+      "written": "声、聲",
+      "reading": "こえ",
+      "senses": "1. (n) voice 2. (n) singing (of a bird), chirping (of an insect), hoot 3. (n) voice, opinion (as expressed in words), view, wish, attitude, will 4. (n) sound 5. (n) sense (of something's arrival), feeling 6. (n) voice, voiced sound"
+    },
+    "1380840": {
+      "written": "西",
+      "reading": "にし",
+      "senses": "1. (n) west 2. (n) west side of the ring 3. (n) west side of the rankings"
+    },
+    "1381380": {
+      "written": "青、蒼、碧",
+      "reading": "あお",
+      "senses": "1. (n, adj-no) blue, azure 2. (n, adj-no) green 3. (n) green light (traffic) 4. (n) black (horse coat color) 5. (n) blue 5-point card 6. (pref) immature, unripe, young"
+    },
+    "1381390": {
+      "written": "青い、蒼い、碧い",
+      "reading": "あおい",
+      "senses": "1. (adj-i) blue, azure 2. (adj-i) green 3. (adj-i) pale (facial color), gray, grey 4. (adj-i) unripe, inexperienced"
+    },
     "1381820": {
       "written": "静か、閑か、徐か",
       "reading": "しずか",
       "senses": "1. (adj-na) quiet, silent 2. (adj-na) slow, unhurried 3. (adj-na) calm, peaceful"
+    },
+    "1382590": {
+      "written": "石鹸、石けん、石鹼",
+      "reading": "せっけん",
+      "senses": "1. (n) soap"
+    },
+    "1383240": {
+      "written": "赤い、紅い、朱い、緋い、赭い、丹い",
+      "reading": "あかい",
+      "senses": "1. (adj-i) red, crimson, scarlet, vermilion 2. (adj-i) Red, communist"
+    },
+    "1383260": {
+      "written": "赤ちゃん",
+      "reading": "あかちゃん",
+      "senses": "1. (n) baby, infant"
+    },
+    "1384830": {
+      "written": "切る",
+      "reading": "きる、キる",
+      "senses": "1. (v5r, vt) to cut, to cut through, to perform (surgery) 2. (v5r, vt) to sever (connections, ties) 3. (v5r, vt) to turn off (e.g. the light) 4. (v5r, vt) to terminate (e.g. a conversation), to hang up (the phone), to disconnect 5. (v5r, vt) to punch (a ticket), to tear off (a stub) 6. (v5r, vt) to open (something sealed) 7. (v5r, vt) to start 8. (v5r, vt) to set (a limit), to do (something) in less or within a certain time, to issue (cheques, vouchers, etc.) 9. (v5r, vt) to reduce, to decrease, to discount 10. (v5r, vt) to shake off (water, etc.), to let drip-dry, to let drain 11. (v5r, vt) to cross, to traverse 12. (v5r, vt) to criticize sharply 13. (v5r, vt) to act decisively, to do (something noticeable), to go first, to make (certain facial expressions, in kabuki) 14. (v5r, vt) to turn (vehicle, steering wheel, etc.) 15. (v5r, vt) to curl (a ball), to bend, to cut 16. (v5r, vt) to shuffle (cards) 17. (v5r, vt) to discard a tile 18. (v5r, vt) to dismiss, to sack, to let go, to expel, to excommunicate 19. (v5r, vt) to dig (a groove), to cut (a stencil, on a mimeograph) 20. (v5r, vt) to trump 21. (v5r, vt) to cut (the connection between two groups) 22. (v5r, vt) to start a fire (with wood-wood friction or by striking a metal against stone) 23. (v5r, vt) to draw (a shape) in the air (with a sword, etc.) 24. (suf, v5r) to do completely, to finish doing 25. (suf, v5r) to be completely ..., to be totally ..., to be terribly ... 26. (suf, v5r) to do clearly, to do decisively, to do firmly"
     },
     "1385070": {
       "written": "切手",
@@ -546,6 +2231,16 @@
       "reading": "きっぷ",
       "senses": "1. (n) ticket (for travel, admission, etc.) 2. (n) voucher, coupon (e.g. for a ration) 3. (n) right to compete (in a final, tournament, etc.), qualification 4. (n) traffic ticket, ticket (e.g. for speeding)"
     },
+    "1386500": {
+      "written": "雪",
+      "reading": "ゆき",
+      "senses": "1. (n) snow, snowfall"
+    },
+    "1387500": {
+      "written": "先月",
+      "reading": "せんげつ",
+      "senses": "1. (n, adv) last month"
+    },
     "1387870": {
       "written": "先週",
       "reading": "せんしゅう",
@@ -556,55 +2251,475 @@
       "reading": "せん、ち",
       "senses": "1. (num) thousand, 1,000"
     },
+    "1390020": {
+      "written": "川、河",
+      "reading": "かわ、がわ",
+      "senses": "1. (n) river, stream 2. (suf) River, the ... river"
+    },
+    "1390930": {
+      "written": "洗う",
+      "reading": "あらう",
+      "senses": "1. (v5u, vt) to wash, to cleanse, to rinse 2. (v5u, vt) to inquire into, to investigate 3. (v5u, vt) to purify (one's heart) 4. (v5u, vt) to lave (e.g. shore), to wash over (e.g. deck), to sweep"
+    },
+    "1390980": {
+      "written": "洗濯、洗たく",
+      "reading": "せんたく、せんだく",
+      "senses": "1. (n, vs, vt) washing, laundry 2. (n) relaxation, rejuvenation, melting away (of worries, fatigue, etc.)"
+    },
+    "1390990": {
+      "written": "洗濯機、洗たく機",
+      "reading": "せんたくき、せんたっき",
+      "senses": "1. (n) washing machine, (clothes) washer"
+    },
     "1392580": {
       "written": "前",
       "reading": "まえ",
       "senses": "1. (n) in front (of), before (e.g. a building) 2. (n, adj-no, adv) before, earlier, previously, prior, ago, (minutes) to (the hour) 3. (n, adj-no) (the) front, frontal part, fore, head (e.g. of a line) 4. (n) forward, ahead 5. (n) (in the) presence (of), in front (of someone) 6. (adj-no) previous (e.g. page), prior (e.g. engagement), first (e.g. half), former (e.g. example) 7. (suf) portion, helping 8. (n) front (of one's body or clothing), breast (of a coat, kimono, etc.) 9. (n) privates, private parts 10. (n) criminal record, previous conviction, (a) prior"
+    },
+    "1395620": {
+      "written": "全然、全っ然",
+      "reading": "ぜんぜん、ぜんっぜん",
+      "senses": "1. (adv) (not) at all, (not) in the slightest 2. (adv) wholly, entirely, completely, totally 3. (adv) extremely, very"
+    },
+    "1396130": {
+      "written": "全部",
+      "reading": "ぜんぶ",
+      "senses": "1. (n, adj-no, adv) all, entire, whole, altogether"
+    },
+    "1396840": {
+      "written": "祖父",
+      "reading": "そふ、じじ、じい、おおじ、おじ、そぶ",
+      "senses": "1. (n) grandfather 2. (n) old man 3. (n) kyogen mask used for the role of an old man"
+    },
+    "1396860": {
+      "written": "祖母",
+      "reading": "そぼ、ばば、おおば、おば、うば",
+      "senses": "1. (n) grandmother"
+    },
+    "1399790": {
+      "written": "掃除",
+      "reading": "そうじ",
+      "senses": "1. (n, vs, vt) cleaning, sweeping, dusting, scrubbing"
+    },
+    "1401400": {
+      "written": "窓、窗、牖、牕",
+      "reading": "まど",
+      "senses": "1. (n) window"
+    },
+    "1402540": {
+      "written": "走る、奔る、疾る、趨る",
+      "reading": "はしる",
+      "senses": "1. (v5r, vi) to run 2. (v5r, vi) to run (of a vehicle), to drive, to travel, to move, to sail 3. (v5r, vi) to rush (to), to dash, to race 4. (v5r, vi) to retreat, to flee, to defect (to) 5. (v5r, vi) to run away, to abscond, to elope 6. (v5r, vi) to flash (of lightning), to streak, to shoot (through; e.g. of pain), to run (through), to flare, to flit (e.g. across one's face), to spread quickly (of news, shock, etc.) 7. (v5r, vi) to go (e.g. bad, to extremes), to become, to turn, to take to (e.g. crime), to get carried away by (e.g. one's emotions), to get involved in, to get wrapped up in 8. (v5r, vi) to run (through; of a road, street, etc.), to extend (e.g. of a mountain range), to stretch, to lie"
+    },
+    "1402730": {
+      "written": "送る",
+      "reading": "おくる",
+      "senses": "1. (v5r, vt) to send, to dispatch, to forward, to transmit, to ship, to remit 2. (v5r, vt) to see (someone) off, to escort, to accompany, to take 3. (v5r, vt) to bid farewell to (the departed), to say goodbye to, to bury 4. (v5r, vt) to spend (time), to pass, to lead (a life), to live 5. (v5r, vt) to pass (on, along), to advance (a runner) 6. (v5r, vt) to affix (okurigana)"
+    },
+    "1404630": {
+      "written": "足、脚、肢",
+      "reading": "あし",
+      "senses": "1. (n) foot, paw, arm (of an octopus, squid, etc.) 2. (n) leg 3. (n) gait 4. (n) pace 5. (n) lower radical of a kanji 6. (n) means of transportation, (one's) ride 7. (n) money, coin"
+    },
+    "1404975": {
+      "written": "早い、速い、疾い、捷い、迅い",
+      "reading": "はやい、はえー、はっやい、はっやーい、はやーい",
+      "senses": "1. (adj-i) fast, quick, rapid, swift, speedy, brisk, prompt 2. (adj-i) early, soon, earlier than usual 3. (adj-i) premature, too soon, too early 4. (adj-i) easy, simple, quick, fast 5. (adj-i) as soon as ..., the moment ..., the instant ..."
+    },
+    "1406820": {
+      "written": "村",
+      "reading": "むら、そん",
+      "senses": "1. (n) village"
+    },
+    "1407460": {
+      "written": "多い",
+      "reading": "おおい",
+      "senses": "1. (adj-i) many, numerous, a lot 2. (adj-i) large amount of, large quantity of, a lot, much 3. (adj-i) frequent, common"
+    },
+    "1407980": {
+      "written": "多分",
+      "reading": "たぶん",
+      "senses": "1. (adv) probably, likely, perhaps, maybe 2. (adj-no, adj-na) a lot of, much, many, considerable, large (amount), generous"
+    },
+    "1408180": {
+      "written": "太い",
+      "reading": "ふとい",
+      "senses": "1. (adj-i) fat, thick 2. (adj-i) deep (of a voice), thick, sonorous 3. (adj-i) daring, shameless, brazen, audacious"
+    },
+    "1409140": {
+      "written": "体、身体、躯、躰、體、軀",
+      "reading": "からだ",
+      "senses": "1. (n) body 2. (n) torso, trunk 3. (n) build, physique, frame, figure 4. (n) health, constitution"
     },
     "1410590": {
       "written": "待つ、俟つ",
       "reading": "まつ",
       "senses": "1. (v5t, vt, vi) to wait 2. (v5t, vt, vi) to await, to look forward to, to anticipate 3. (v5t, vt, vi) to depend on, to need 4. (v5t, vi) to hold on, to stop for a moment"
     },
+    "1410800": {
+      "written": "頂きます、戴きます",
+      "reading": "いただきます",
+      "senses": "1. (exp) thank you (for the meal just served), I receive (this meal)"
+    },
+    "1411160": {
+      "written": "貸す、藉す",
+      "reading": "かす",
+      "senses": "1. (v5s, vt) to lend, to loan 2. (v5s, vt) to rent out, to hire out 3. (v5s, vt) to hand (over), to give"
+    },
+    "1412560": {
+      "written": "台",
+      "reading": "だい",
+      "senses": "1. (n, n-suf) stand, rest, base, pedestal, platform, table, holder, support, rack 2. (n) setting (of a gem), mounting 3. (n) stock (in grafting) 4. (ctr) counter for machines and vehicles 5. (suf) level (e.g. price level), mark, range, decade (of one's life) 6. (n-suf) tall building (with a fine view), (observation) platform 7. (n-suf) plateau, heights"
+    },
+    "1412640": {
+      "written": "台所、臺處",
+      "reading": "だいどころ、だいどこ",
+      "senses": "1. (n) kitchen 2. (n) financial situation, finances"
+    },
+    "1413240": {
+      "written": "大学、大學",
+      "reading": "だいがく",
+      "senses": "1. (n) university, college 2. (n) former imperial university of Japan (established under the ritsuryō system for the training of government administrators) 3. (n) the Great Learning (one of the Four Books)"
+    },
+    "1413260": {
+      "written": "大学生",
+      "reading": "だいがくせい",
+      "senses": "1. (n) university student, college student"
+    },
+    "1413660": {
+      "written": "大好き、大ちゅき",
+      "reading": "だいすき",
+      "senses": "1. (adj-na) liking very much, loving (something or someone), adoring, being very fond of"
+    },
+    "1413890": {
+      "written": "大使館",
+      "reading": "たいしかん",
+      "senses": "1. (n) embassy"
+    },
+    "1414150": {
+      "written": "大丈夫",
+      "reading": "だいじょうぶ、だいじょぶ、だいじょーぶ",
+      "senses": "1. (adj-na) safe, secure, sound, problem-free, without fear, all right, alright, OK, okay 2. (adv) certainly, surely, undoubtedly 3. (int, adj-na) no thanks, I'm good, that's alright 4. (n) great man, fine figure of a man"
+    },
+    "1414170": {
+      "written": "大人",
+      "reading": "おとな",
+      "senses": "1. (n, adj-no, adj-na) adult, grown-up"
+    },
+    "1414340": {
+      "written": "大切",
+      "reading": "たいせつ、たいせち",
+      "senses": "1. (adj-na) important, significant, serious, crucial 2. (adj-na) precious, valuable, dear, cherished, beloved 3. (adj-na) careful"
+    },
+    "1415000": {
+      "written": "大変、大へん",
+      "reading": "たいへん",
+      "senses": "1. (adv) very, greatly, terribly, awfully 2. (adj-na, n) immense, enormous, great 3. (adj-na, n) serious, grave, dreadful, terrible 4. (adj-na, n) difficult, hard, challenging 5. (n) major incident, disaster"
+    },
+    "1415870": {
+      "written": "沢山",
+      "reading": "たくさん",
+      "senses": "1. (adj-no, adj-na, n, adv) a lot, lots, plenty, many, a large number, much, a great deal, a good deal 2. (adj-no, adj-na, n, adv) enough, sufficient 3. (n-suf) enough, too many, too much"
+    },
+    "1416400": {
+      "written": "脱ぐ",
+      "reading": "ぬぐ",
+      "senses": "1. (v5g, vt) to take off (clothes, shoes, etc.), to undress"
+    },
     "1416830": {
       "written": "誰",
       "reading": "だれ、だあれ、だーれ",
       "senses": "1. (pn) who"
+    },
+    "1416840": {
+      "written": "誰か",
+      "reading": "だれか",
+      "senses": "1. (pn) someone, somebody"
+    },
+    "1417330": {
+      "written": "単語",
+      "reading": "たんご",
+      "senses": "1. (n) word, vocabulary"
+    },
+    "1418620": {
+      "written": "短い、短かい",
+      "reading": "みじかい、みじけー",
+      "senses": "1. (adj-i) short 2. (adj-i) brief"
+    },
+    "1419110": {
+      "written": "誕生日",
+      "reading": "たんじょうび",
+      "senses": "1. (n) birthday"
+    },
+    "1419370": {
+      "written": "弾く",
+      "reading": "ひく",
+      "senses": "1. (v5k, vt) to play (a stringed or keyboard instrument)"
+    },
+    "1419990": {
+      "written": "男",
+      "reading": "おとこ、おっこ",
+      "senses": "1. (n, n-pref) man, male 2. (n) fellow, guy, chap, bloke 3. (n) male lover, boyfriend, man 4. (n) manliness, manly honor, manly honour, manly reputation"
+    },
+    "1420010": {
+      "written": "男の子、男のコ",
+      "reading": "おとこのこ",
+      "senses": "1. (exp, n) boy, son, baby boy 2. (exp, n) young man"
+    },
+    "1420020": {
+      "written": "男の人",
+      "reading": "おとこのひと",
+      "senses": "1. (exp, n) man"
+    },
+    "1420470": {
+      "written": "知る、識る",
+      "reading": "しる",
+      "senses": "1. (v5r, vt) to know, to be aware (of), to be conscious (of), to learn (of), to find out, to discover 2. (v5r, vt) to sense, to feel, to notice, to realize 3. (v5r, vt) to understand, to comprehend, to grasp, to appreciate 4. (v5r, vt) to remember, to be familiar with, to be acquainted with 5. (v5r, vt) to experience, to go through, to know (e.g. hardship) 6. (v5r, vt) to get acquainted with (a person), to get to know 7. (v5r, vt) to have to do with, to be concerned with, to be one's concern, to be one's responsibility"
+    },
+    "1420900": {
+      "written": "地下鉄",
+      "reading": "ちかてつ",
+      "senses": "1. (n) subway, metro, underground (railway)"
+    },
+    "1421290": {
+      "written": "地図",
+      "reading": "ちず",
+      "senses": "1. (n) map, atlas, chart, plan"
+    },
+    "1421700": {
+      "written": "池",
+      "reading": "いけ",
+      "senses": "1. (n) pond"
+    },
+    "1421850": {
+      "written": "置く",
+      "reading": "おく",
+      "senses": "1. (v5k, vt) to put, to place 2. (v5k, vt) to leave (behind) 3. (v5k, vt) to establish (an organization, a facility, a position, etc.), to set up 4. (v5k, vt) to appoint (someone to a certain position), to hire, to employ 5. (v5k, vt) to place (one's trust, one's faith, etc.), to bear (in mind, etc.) 6. (v5k, vt) to put down a tool (e.g. a pen) hence stopping what one is doing with that tool 7. (v5k, vt) to take in (boarders, etc.), to provide lodging in one's house 8. (v5k, vt) to separate spatially or temporally 9. (v5k, aux-v) to do something in advance 10. (v5k, aux-v) to leave something in a certain state, to keep something in a certain state"
+    },
+    "1421970": {
+      "written": "遅い、鈍い、晩い、遲い",
+      "reading": "おそい、おっそい、おそーい、おっそーい、おせー、おっせー、おっせぇ、おっせえ",
+      "senses": "1. (adj-i) slow 2. (adj-i) late 3. (adj-i) too late"
+    },
+    "1422720": {
+      "written": "茶色、ちゃ色、茶いろ",
+      "reading": "ちゃいろ",
+      "senses": "1. (n, adj-no) brown, light brown, tawny"
+    },
+    "1422970": {
+      "written": "着く",
+      "reading": "つく",
+      "senses": "1. (v5k, vi) to arrive at, to reach 2. (v5k, vi) to sit on, to sit at (e.g. the table)"
+    },
+    "1423000": {
+      "written": "着る、著る",
+      "reading": "きる",
+      "senses": "1. (v1, vt) to wear (from the shoulders down), to put on 2. (v1, vt) to take (the blame, responsibility), to bear"
+    },
+    "1423240": {
+      "written": "着物、著物",
+      "reading": "きもの",
+      "senses": "1. (n) kimono, Japanese traditional clothing (esp. full-length) 2. (n) clothing, clothes"
     },
     "1423310": {
       "written": "中",
       "reading": "なか",
       "senses": "1. (n) inside, interior 2. (n, adv) among, within 3. (n) middle, center, centre 4. (n, adv) during, while, middle, midst, amid 5. (n) interval, gap 6. (n) mean, average 7. (adj-no, n) second (of three, e.g. sons, volumes), middle 8. (n, adj-no) medium grade, medium quality 9. (n) red-light district"
     },
+    "1423650": {
+      "written": "中学校",
+      "reading": "ちゅうがっこう",
+      "senses": "1. (n) junior high school, middle school, lower secondary school"
+    },
+    "1424270": {
+      "written": "中国、中國",
+      "reading": "ちゅうごく、ちゅうこく",
+      "senses": "1. (n) China 2. (n) Chūgoku region (western part of Honshu comprising the prefectures of Okayama, Hiroshima, Yamaguchi, Tottori and Shimane) 3. (n) central part of a country, main region 4. (n) province of the second lowest rank (under the ritsuryō system)"
+    },
+    "1424290": {
+      "written": "中国語",
+      "reading": "ちゅうごくご",
+      "senses": "1. (n) Chinese (language)"
+    },
     "1426250": {
       "written": "昼、午、晝",
       "reading": "ひる",
       "senses": "1. (n) noon, midday 2. (n, adv) daytime 3. (n) lunch"
+    },
+    "1426920": {
+      "written": "駐車場",
+      "reading": "ちゅうしゃじょう",
+      "senses": "1. (n) parking lot, car park, carpark, parking garage"
+    },
+    "1427340": {
+      "written": "丁度、恰度",
+      "reading": "ちょうど",
+      "senses": "1. (adv) exactly, precisely, just, right, opportunely, fortunately 2. (adv) just (like), as if, as though"
     },
     "1428280": {
       "written": "朝",
       "reading": "あさ",
       "senses": "1. (n, adv) morning 2. (n) breakfast"
     },
+    "1429700": {
+      "written": "飛ぶ、跳ぶ、翔ぶ",
+      "reading": "とぶ",
+      "senses": "1. (v5b, vi) to fly, to soar 2. (v5b, vi) to jump, to leap, to spring, to bound, to hop 3. (v5b, vi) to spatter, to scatter, to splash, to fly (e.g. of sparks) 4. (v5b, vi) to hurry, to rush 5. (v5b, vi) to flee, to run off, to escape 6. (v5b, vi) to disappear, to vanish, to fade, to thin out 7. (v5b, vi) to break off, to come off, to fall off, to blow (of a fuse) 8. (v5b, vi) to be sent out (of an order), to fly (of false rumours, catcalls, etc.) 9. (v5b, vi) to come flying (of a punch, kick, etc.) 10. (v5b, vi) to be missing (of a page, stitch, etc.), to skip, to jump (e.g. of a conversation) 11. (v5b, vi) to be blown out (of highlights)"
+    },
+    "1429750": {
+      "written": "長い、永い",
+      "reading": "ながい、ながーい、なっがい、なげー",
+      "senses": "1. (adj-i) long (distance, length) 2. (adj-i) long (time), protracted, prolonged"
+    },
     "1430250": {
       "written": "鳥、鶏、禽",
       "reading": "とり、トリ",
       "senses": "1. (n) bird 2. (n) bird meat (esp. chicken meat), fowl, poultry"
+    },
+    "1430610": {
+      "written": "直ぐ",
+      "reading": "すぐ",
+      "senses": "1. (adv, n) immediately, at once, right away, directly 2. (adv, n) soon, before long, shortly 3. (adv, n) easily, readily, without difficulty 4. (adv, n) right (near), nearby, just (handy) 5. (adj-na) honest, upright, frank, straightforward"
+    },
+    "1432680": {
+      "written": "痛い、甚い",
+      "reading": "いたい、イタイ、イタい",
+      "senses": "1. (adj-i) painful, sore 2. (adj-i) cringy, embarrassing 3. (adj-i) damaging, costly (of a loss, mistake, etc.)"
+    },
+    "1434180": {
+      "written": "低い",
+      "reading": "ひくい、ひっくい",
+      "senses": "1. (adj-i) low (rank, degree, value, content, quality, etc.) 2. (adj-i) low (position), close to the ground 3. (adj-i) short (height) 4. (adj-i) deep (voice), in a low key, low (volume)"
+    },
+    "1436130": {
+      "written": "庭",
+      "reading": "にわ",
+      "senses": "1. (n) garden, yard, courtyard 2. (n) field (of action), area"
+    },
+    "1436560": {
+      "written": "閉まる、締まる、緊まる",
+      "reading": "しまる",
+      "senses": "1. (v5r, vi) to be shut, to close, to be closed 2. (v5r, vi) to be firm (of a body, face, etc.), to be well-knit 3. (v5r, vi) to be locked 4. (v5r, vi) to tighten, to be tightened 5. (v5r, vi) to become sober, to become tense"
+    },
+    "1438690": {
+      "written": "天気",
+      "reading": "てんき",
+      "senses": "1. (n) weather 2. (n) fair weather, fine weather"
+    },
+    "1440590": {
+      "written": "天ぷら、天麩羅、天婦羅、天プラ、天麸羅",
+      "reading": "てんぷら、テンプラ",
+      "senses": "1. (n) tempura, deep-fried fish and vegetables in a light batter 2. (n) deep-fried fish cake (in parts of western Japan) 3. (n) gilding (esp. in imitation), silver plating 4. (n) fake, sham 5. (n) skyed tee shot, pop-up"
+    },
+    "1440670": {
+      "written": "店員",
+      "reading": "てんいん、ていいん",
+      "senses": "1. (n) employee (of a store), shop assistant, clerk, salesperson"
+    },
+    "1441400": {
+      "written": "点く",
+      "reading": "つく",
+      "senses": "1. (v5k, vi) to be lit (of a lamp, burner, etc.), to catch fire, to ignite, to start burning 2. (v5k, vi) to be turned on (of a light, appliance, etc.), to come on"
+    },
+    "1443000": {
+      "written": "電気、電氣",
+      "reading": "でんき",
+      "senses": "1. (n) electricity 2. (n) (electric) light"
+    },
+    "1443530": {
+      "written": "電車",
+      "reading": "でんしゃ",
+      "senses": "1. (n) train, electric train"
+    },
+    "1443840": {
+      "written": "電話",
+      "reading": "でんわ",
+      "senses": "1. (n, vs, vt, vi) telephone call, phone call 2. (n) telephone (device), phone"
+    },
+    "1443940": {
+      "written": "電話番号",
+      "reading": "でんわばんごう",
+      "senses": "1. (n) telephone number, phone number"
+    },
+    "1444680": {
+      "written": "渡る、亘る、渉る、亙る、弥る",
+      "reading": "わたる",
+      "senses": "1. (v5r, vi) to cross over, to go across 2. (v5r, vi) to extend, to cover, to range, to span 3. (v5r, vi) to pass (into; someone's possession), to change hands, to be transferred 4. (v5r, vi) to be distributed (among), to reach (each recipient), to go around"
+    },
+    "1445160": {
+      "written": "度",
+      "reading": "ど",
+      "senses": "1. (n, n-suf) degree (angle, temperature, scale, etc.) 2. (ctr) counter for occurrences 3. (n, n-suf) strength (of glasses), glasses prescription 4. (n, n-suf) alcohol content (percentage), alcohol by volume 5. (n) extent, degree, limit 6. (n) presence of mind, composure"
     },
     "1445590": {
       "written": "土曜日",
       "reading": "どようび",
       "senses": "1. (n, adv) Saturday"
     },
+    "1446070": {
+      "written": "冬",
+      "reading": "ふゆ",
+      "senses": "1. (n, adv) winter"
+    },
+    "1446090": {
+      "written": "冬休み",
+      "reading": "ふゆやすみ",
+      "senses": "1. (n) winter vacation, winter holidays"
+    },
+    "1447440": {
+      "written": "東",
+      "reading": "ひがし、ひむかし、ひんがし",
+      "senses": "1. (n) east"
+    },
+    "1449530": {
+      "written": "答え、答、応え、報え",
+      "reading": "こたえ",
+      "senses": "1. (n) answer, reply, response 2. (n) answer, solution, result"
+    },
+    "1449540": {
+      "written": "答える",
+      "reading": "こたえる",
+      "senses": "1. (v1, vi) to answer, to reply"
+    },
     "1451150": {
       "written": "働く",
       "reading": "はたらく",
       "senses": "1. (v5k, vi) to work, to labor, to labour 2. (v5k, vi) to function, to operate, to be effective, to work (i.e. ... works), to come into play 3. (v5k, vt) to commit (a crime or other wrongdoing), to perpetrate 4. (v5k, vi) to be conjugated"
     },
+    "1451470": {
+      "written": "動物",
+      "reading": "どうぶつ",
+      "senses": "1. (n) animal, living creature, beast, fauna 2. (n) animal other than humans (esp. mammals)"
+    },
+    "1451490": {
+      "written": "動物園",
+      "reading": "どうぶつえん",
+      "senses": "1. (n) zoo, zoological gardens"
+    },
+    "1451750": {
+      "written": "同じ",
+      "reading": "おなじ、おんなじ、おんなし",
+      "senses": "1. (adj-f, adj-na) same, identical, equal, alike, equivalent 2. (adv) anyway, in any case, if one must ..., if one has to ..., as long as ..."
+    },
+    "1454080": {
+      "written": "道、途、路、径",
+      "reading": "みち",
+      "senses": "1. (n) road, path, street, lane, passage 2. (n) route, way 3. (n) distance, journey 4. (n) road (e.g. to victory), course 5. (n) way (of living, proper conduct, etc.), moral principles 6. (n) teachings (esp. Confucian or Buddhist), dogma 7. (n) field (e.g. of medicine), subject, speciality 8. (n) means, way, method"
+    },
     "1456360": {
       "written": "読む、讀む、訓む",
       "reading": "よむ",
       "senses": "1. (v5m, vt) to read 2. (v5m, vt) to recite (e.g. a sutra), to chant 3. (v5m, vt) to predict, to guess, to forecast, to read (someone's thoughts), to see (e.g. into someone's heart), to divine 4. (v5m, vt) to pronounce, to read (e.g. a kanji) 5. (v5m, vt) to decipher, to read (a meter, graph, music, etc.), to tell (the time) 6. (v5m, vt) to count, to estimate 7. (v5m, vt) to read (a kanji) with its native Japanese reading"
+    },
+    "1457440": {
+      "written": "豚肉、ブタ肉、ぶた肉",
+      "reading": "ぶたにく、とんにく",
+      "senses": "1. (n) pork"
+    },
+    "1459870": {
+      "written": "南",
+      "reading": "みなみ",
+      "senses": "1. (n) south"
     },
     "1460850": {
       "written": "難しい、六借しい、六ヶ敷い、六かしい",
@@ -621,10 +2736,35 @@
       "reading": "ふたつ",
       "senses": "1. (num) two 2. (n) two years old 3. (n) second (in order)"
     },
+    "1461560": {
+      "written": "２月、二月",
+      "reading": "にがつ",
+      "senses": "1. (n) February 2. (n) second month of the lunar calendar"
+    },
+    "1462900": {
+      "written": "２日、二日",
+      "reading": "ふつか",
+      "senses": "1. (n) 2nd day of the month 2. (n) two days"
+    },
     "1463480": {
       "written": "賑やか",
       "reading": "にぎやか",
       "senses": "1. (adj-na) bustling, busy, crowded, lively, prosperous, thriving 2. (adj-na) lively (party, voices, etc.), loud, noisy, merry, cheerful"
+    },
+    "1463520": {
+      "written": "肉",
+      "reading": "にく",
+      "senses": "1. (n) flesh 2. (n) meat 3. (n) flesh (of a fruit), pulp 4. (n) the physical body (as opposed to the spirit), flesh 5. (n) thickness 6. (n) content, substance, flesh 7. (n) ink pad"
+    },
+    "1463770": {
+      "written": "日",
+      "reading": "ひ",
+      "senses": "1. (n) day, days 2. (n) sun, sunshine, sunlight 3. (n) (the) day, daytime, daylight 4. (n) date, deadline 5. (n) (past) days, time (e.g. of one's childhood) 6. (n) case (esp. unfortunate), event"
+    },
+    "1464530": {
+      "written": "日本語",
+      "reading": "にほんご、にっぽんご",
+      "senses": "1. (n) Japanese (language)"
     },
     "1464900": {
       "written": "日曜日",
@@ -636,30 +2776,170 @@
       "reading": "はいる",
       "senses": "1. (v5r, vi) to enter, to come in, to go in, to get in, to arrive 2. (v5r, vi) to join (a club, company, etc.), to enter (a university, the army, etc.), to enroll (in), to go into (e.g. politics), to get into 3. (v5r, vi) to be contained (in), to be included (in), to be inside (e.g. a box), to come under (a heading), to belong (in a category) 4. (v5r, vi) to (be able to) fit (in a container, building, etc.), to be (able to be) held, to be (able to be) accommodated 5. (v5r, vi) to be introduced, to be brought in, to be installed 6. (v5r, vi) to be received, to be obtained 7. (v5r, vi) to be scored (of points), to be won (of votes) 8. (v5r, vi) to turn on, to start functioning, to start working 9. (v5r, vi) to enter (a month, season, etc.), to reach (e.g. a climax), to get to (e.g. the main topic), to enter into (e.g. negotiations), to start (doing), to begin 10. (v5r, vi) to form (of a crack, fissure, etc.), to develop 11. (v5r, vi) to be put in (of effort, spirit, feeling, etc.), to be applied (e.g. of strength) 12. (v5r, vi) to be ready (of tea, coffee, etc.), to be made 13. (v5r, vi) to enter the body (of alcohol), to become drunk"
     },
+    "1465610": {
+      "written": "入れる、容れる、函れる",
+      "reading": "いれる",
+      "senses": "1. (v1, vt) to put in, to let in, to take in, to bring in, to insert, to install (e.g. software), to set (a jewel, etc.), to ink in (e.g. tattoo) 2. (v1, vt) to admit, to accept, to employ, to hire 3. (v1, vt) to accept, to comply, to grant, to adopt (a policy, etc.), to take (advice, etc.), to listen to, to pay attention to 4. (v1, vt) to include 5. (v1, vt) to pay (one's rent, etc.) 6. (v1, vt) to cast (a vote) 7. (v1, vt) to make (tea, coffee, etc.) 8. (v1, vt) to turn on (a switch, etc.) 9. (v1, vt) to send (a fax), to call"
+    },
+    "1466940": {
+      "written": "如何して",
+      "reading": "どうして、どーして",
+      "senses": "1. (adv) how, in what way, by what means 2. (adv) why, for what reason, for what purpose, what for 3. (adv) cannot possibly 4. (int) no way 5. (adv) on the contrary, far from it, unexpectedly, surprisingly"
+    },
     "1467640": {
       "written": "猫",
       "reading": "ねこ、ネコ",
       "senses": "1. (n) cat (esp. the domestic cat, Felis catus), feline 2. (n) shamisen 3. (n) geisha 4. (n) wheelbarrow 5. (n) clay bed-warmer 6. (n) bottom (submissive partner of a homosexual relationship)"
+    },
+    "1467710": {
+      "written": "熱",
+      "reading": "ねつ",
+      "senses": "1. (n) heat 2. (n) fever, temperature 3. (n, suf) zeal, passion, enthusiasm, mania, craze, rage"
+    },
+    "1467720": {
+      "written": "熱い",
+      "reading": "あつい、あっつい",
+      "senses": "1. (adj-i) hot (to the touch) 2. (adj-i) passionate (feelings, etc.), ardent, hot (e.g. gaze) 3. (adj-i) hot (e.g. temper) 4. (adj-i) zealous, enthusiastic, fired up 5. (adj-i) intense, severe, extreme 6. (adj-i) hot (topic), of interest"
+    },
+    "1468060": {
+      "written": "年、歳",
+      "reading": "とし",
+      "senses": "1. (n) year 2. (n) age, years 3. (n) past one's prime, old age"
+    },
+    "1471560": {
+      "written": "馬",
+      "reading": "うま、ウマ",
+      "senses": "1. (n) horse 2. (n) horse racing 3. (n) promoted bishop 4. (n) knight (court card in mekuri karuta and unsun karuta)"
     },
     "1473740": {
       "written": "買う",
       "reading": "かう",
       "senses": "1. (v5u, vt) to buy, to purchase 2. (v5u, vt) to value (highly), to think highly of, to have a high opinion of, to appreciate, to recognize 3. (v5u, vt) to incur (someone's anger, displeasure, etc.), to elicit (e.g. sneers), to invite (e.g. scorn), to evoke, to arouse, to win (someone's favour) 4. (v5u, vt) to accept, to take on, to take up 5. (v5u, vt) to pay for (a prostitute, geisha, etc.)"
     },
+    "1473950": {
+      "written": "売る",
+      "reading": "うる",
+      "senses": "1. (v5r, vt) to sell 2. (v5r, vt) to betray, to sell out (one's friend, country, etc.) 3. (v5r, vt) to make (oneself) known, to establish (a reputation) for oneself 4. (v5r, vt) to pick (a fight, quarrel, etc.), to provoke, to force on someone"
+    },
+    "1474850": {
+      "written": "泊まる、泊る",
+      "reading": "とまる",
+      "senses": "1. (v5r, vi) to stay at (e.g. hotel) 2. (v5r, vi) to be docked, to be berthed, to be moored"
+    },
+    "1474900": {
+      "written": "白",
+      "reading": "しろ",
+      "senses": "1. (n, adj-no) white 2. (n) innocence, innocent person 3. (n) blank space 4. (n) white stone 5. (n) white dragon tile 6. (n) skewered grilled pig intestine"
+    },
+    "1474910": {
+      "written": "白い",
+      "reading": "しろい",
+      "senses": "1. (adj-i) white 2. (adj-i) blank (e.g. paper), uncolored, unmarked, spotless, immaculate 3. (adj-i) innocent, not guilty, pure 4. (adj-i) bright, vivid 5. (adj-i) inexperienced, naive, unrefined"
+    },
+    "1475480": {
+      "written": "薄い",
+      "reading": "うすい",
+      "senses": "1. (adj-i) thin (of an object) 2. (adj-i) pale, light, faint 3. (adj-i) watery, thin, diluted 4. (adj-i) weak (taste, etc.), little (affection, etc.), not much (of a presence) 5. (adj-i) slim (probability, etc.), small 6. (adj-i) sparse, patchy, scattered"
+    },
+    "1476410": {
+      "written": "箸",
+      "reading": "はし",
+      "senses": "1. (n) chopsticks"
+    },
+    "1476730": {
+      "written": "８月、八月",
+      "reading": "はちがつ",
+      "senses": "1. (n) August 2. (n) eighth month of the lunar calendar"
+    },
+    "1476920": {
+      "written": "８日、八日",
+      "reading": "ようか",
+      "senses": "1. (n) 8th day of the month 2. (n) eight days"
+    },
+    "1476960": {
+      "written": "八百屋",
+      "reading": "やおや",
+      "senses": "1. (n) greengrocer, fruit and vegetable shop 2. (n) jack of all trades"
+    },
+    "1477950": {
+      "written": "髪、髮",
+      "reading": "かみ",
+      "senses": "1. (n) hair (on the head)"
+    },
     "1478750": {
       "written": "半",
       "reading": "はん",
       "senses": "1. (n-pref, n) half, semi-, partial 2. (n-suf) half-past 3. (n) odd number 4. (n) han (unit of land area, approx. 595.8 m^2)"
+    },
+    "1479890": {
+      "written": "半分",
+      "reading": "はんぶん",
+      "senses": "1. (adv, n) half"
+    },
+    "1481920": {
+      "written": "煩い、五月蝿い、五月蠅い、煩さい",
+      "reading": "うるさい、ウルサイ",
+      "senses": "1. (adj-i) noisy, loud 2. (adj-i) annoying, troublesome, tiresome, persistent, importunate 3. (adj-i) fussy, finicky, picky, particular, nagging, fastidious, bossy 4. (int) shut up, be quiet"
+    },
+    "1482110": {
+      "written": "晩",
+      "reading": "ばん",
+      "senses": "1. (n, adv) evening, night 2. (n) dinner, evening meal 3. (ctr) counter for nights"
+    },
+    "1482290": {
+      "written": "番号",
+      "reading": "ばんごう",
+      "senses": "1. (n) number, series of digits"
+    },
+    "1483070": {
+      "written": "彼",
+      "reading": "かれ",
+      "senses": "1. (pn) he, him 2. (n) boyfriend 3. (pn) you"
+    },
+    "1483150": {
+      "written": "彼女",
+      "reading": "かのじょ",
+      "senses": "1. (pn) she, her 2. (n) girlfriend 3. (pn) you"
+    },
+    "1483185": {
+      "written": "彼方",
+      "reading": "あちら、あっち、あち",
+      "senses": "1. (pn) that way, that direction, over there, yonder 2. (pn) that (one) 3. (pn) that person 4. (pn) there, over there, foreign country (esp. a Western nation)"
+    },
+    "1483190": {
+      "written": "悲しい、哀しい、愛しい",
+      "reading": "かなしい",
+      "senses": "1. (adj-i) sad, miserable, unhappy, sorrowful 2. (adj-i) sad, lamentable, deplorable, grievous"
+    },
+    "1483740": {
+      "written": "疲れる",
+      "reading": "つかれる",
+      "senses": "1. (v1, vi) to get tired, to tire, to get fatigued, to become exhausted, to grow weary 2. (v1, vi) to become worn out (of a well-used object) 3. (v1, vi) to starve"
+    },
+    "1484330": {
+      "written": "被る、冠る",
+      "reading": "かぶる、かむる",
+      "senses": "1. (v5r, vt) to put on (one's head), to wear, to have on, to pull over (one's head), to crown (oneself) 2. (v5r, vt) to be covered with (dust, snow, etc.), to pour (water, etc.) on oneself, to dash on oneself, to ship water 3. (v5r, vt) to bear (e.g. someone's debts, faults, etc.), to take (blame), to assume (responsibility), to shoulder (burden) 4. (v5r, vt) to overlap (e.g. sound or color) 5. (v5r, vt) to be similar, to be redundant 6. (v5r, vi) to be fogged (due to overexposure, etc.) 7. (v5r, vi) to close, to come to an end 8. (v5r, vi) to get a full house, to sell out 9. (v5r, vi) to blunder, to bungle, to fail 10. (v5r, vi) to be deceived"
     },
     "1485470": {
       "written": "飛行機",
       "reading": "ひこうき",
       "senses": "1. (n) airplane, aeroplane, plane, aircraft"
     },
+    "1486460": {
+      "written": "美術館",
+      "reading": "びじゅつかん",
+      "senses": "1. (n) art museum, art gallery"
+    },
     "1486650": {
       "written": "美味しい、旨味しい",
       "reading": "おいしい、オイシイ",
       "senses": "1. (adj-i) good(-tasting), nice, delicious, tasty 2. (adj-i) attractive (offer, opportunity, etc.), appealing, convenient, favorable, desirable, profitable"
+    },
+    "1486720": {
+      "written": "鼻",
+      "reading": "はな",
+      "senses": "1. (n) nose"
     },
     "1488000": {
       "written": "百、１００、陌、佰、一〇〇",
@@ -671,25 +2951,245 @@
       "reading": "びょういん",
       "senses": "1. (n) hospital, clinic, doctor's office, doctor's surgery, infirmary"
     },
+    "1490230": {
+      "written": "病気、病氣",
+      "reading": "びょうき、ビョーキ",
+      "senses": "1. (n) illness (usu. excluding minor ailments, e.g. common cold), disease, sickness 2. (n) bad habit, bad behaviour, weakness, failing 3. (adj-no) crazy, insane, disturbed, sick in the head"
+    },
+    "1491120": {
+      "written": "瓶、壜、罎",
+      "reading": "びん、ビン",
+      "senses": "1. (n) bottle, jar, decanter, flagon, phial, vial"
+    },
+    "1495000": {
+      "written": "不味い",
+      "reading": "まずい、マズイ、マズい",
+      "senses": "1. (adj-i) bad(-tasting), unpalatable, unsavoury, unsavory, awful, terrible, unpleasant 2. (adj-i) poor, unskillful, unskilful, bungling, clumsy 3. (adj-i) ugly, unattractive, homely, plain 4. (adj-i) awkward, problematic, troublesome, unfavorable, unfavourable, unwise 5. (int) oh no, uh-oh, this is bad"
+    },
+    "1496480": {
+      "written": "夫、良人",
+      "reading": "おっと",
+      "senses": "1. (n) husband"
+    },
+    "1496890": {
+      "written": "布団、蒲団",
+      "reading": "ふとん",
+      "senses": "1. (n) futon, Japanese bedding consisting of a mattress and a duvet 2. (n) round cushion used for Zen meditation (traditionally made of woven bulrush leaves)"
+    },
+    "1497610": {
+      "written": "父",
+      "reading": "ちち",
+      "senses": "1. (n) father 2. (n) father (e.g. of a discipline), pioneer (e.g. of field of research), founder 3. (n) God, Father"
+    },
     "1499320": {
       "written": "部屋",
       "reading": "へや",
       "senses": "1. (n) room, chamber 2. (n) apartment, flat, pad 3. (n) stable"
+    },
+    "1499690": {
+      "written": "封筒",
+      "reading": "ふうとう",
+      "senses": "1. (n) envelope"
+    },
+    "1499720": {
+      "written": "風",
+      "reading": "かぜ",
+      "senses": "1. (n) wind, breeze, draught, draft 2. (n, n-pref) manner, behaviour, behavior 3. (n) cold, influenza"
+    },
+    "1500940": {
+      "written": "服",
+      "reading": "ふく",
+      "senses": "1. (n, n-suf) clothes (esp. Western clothes), clothing, dress, costume, suit, outfit 2. (ctr) counter for doses of medicine, gulps of tea, puffs of a cigarette, etc."
+    },
+    "1501620": {
+      "written": "払う、掃う",
+      "reading": "はらう",
+      "senses": "1. (v5u, vt) to pay (e.g. money, bill) 2. (v5u, vt) to brush off, to wipe away, to clear away, to dust off, to cut off (e.g. branches) 3. (v5u, vt) to drive away (e.g. one's competitors) 4. (v5u, vt) to sell off (something unneeded), to dispose of 5. (v5u, vt) to pay (e.g. attention), to show (e.g. respect, concern) 6. (v5u, vt) to make (e.g. effort, sacrifice), to expend, to exert 7. (v5u, vt) to move out (of one's own place), to vacate 8. (v5u, vt) to sweep (e.g. one's legs), to knock aside 9. (v5u, vt) to make a sweeping stroke (in Japanese calligraphy) 10. (v5u, vt) to reset (an abacus)"
+    },
+    "1502390": {
+      "written": "物",
+      "reading": "もの、もん、モノ",
+      "senses": "1. (n) thing, object, article, stuff, substance 2. (n) one's things, possessions, property, belongings 3. (n) things, something, anything, everything, nothing 4. (n) quality 5. (n) reason, the way of things 6. (n) used to emphasize emotion, judgment, etc., used to indicate a common occurrence in the past (after a verb in past tense), used to indicate a general tendency, used to indicate something that should happen 7. (n-suf) item classified as ..., item related to ..., work in the genre of ... 8. (n-suf) cause of ..., cause for ... 9. (pref) somehow, somewhat, for some reason 10. (pref) really, truly"
+    },
+    "1502840": {
+      "written": "分",
+      "reading": "ふん",
+      "senses": "1. (n) minute (unit of time) 2. (n) fun (one tenth of a monme, 5.787 grains)"
+    },
+    "1505090": {
+      "written": "文",
+      "reading": "ぶん",
+      "senses": "1. (n) sentence 2. (n) composition, text, writings 3. (n) the literary arts (as opposed to the military arts), academia, literature 4. (n) statement"
+    },
+    "1507090": {
+      "written": "平仮名、ひら仮名",
+      "reading": "ひらがな",
+      "senses": "1. (n) hiragana, cursive Japanese syllabary used primarily for native Japanese words (esp. function words, inflections, etc.)"
+    },
+    "1508380": {
+      "written": "並ぶ、列ぶ、双ぶ",
+      "reading": "ならぶ",
+      "senses": "1. (v5b, vi) to line up, to stand in a line 2. (v5b, vi) to rival, to match, to equal"
+    },
+    "1508590": {
+      "written": "閉める",
+      "reading": "しめる",
+      "senses": "1. (v1, vt) to close, to shut"
+    },
+    "1511600": {
+      "written": "片仮名、片かな",
+      "reading": "カタカナ、かたかな",
+      "senses": "1. (n) katakana, angular Japanese syllabary used primarily for loanwords"
+    },
+    "1512130": {
+      "written": "返す、反す",
+      "reading": "かえす",
+      "senses": "1. (v5s, vt) to return (something), to restore, to put back 2. (v5s, vt) to turn over, to turn upside down, to overturn 3. (v5s, vt) to pay back, to retaliate, to reciprocate 4. (v5s, vt) to respond (with), to retort, to reply, to say back 5. (suf, v5s) to do ... back (e.g. speak back, throw back) 6. (suf, v5s) to do ... again, to do ... repeatedly"
     },
     "1512610": {
       "written": "便利",
       "reading": "べんり",
       "senses": "1. (adj-na) convenient, handy, useful"
     },
+    "1512670": {
+      "written": "勉強",
+      "reading": "べんきょう",
+      "senses": "1. (n, vs, vt) study 2. (n, vs, vi) diligence, working hard 3. (n) experience, knowledge, lesson (for the future) 4. (n, vs, vt, vi) discount, price reduction"
+    },
+    "1513065": {
+      "written": "お弁当、御弁当",
+      "reading": "おべんとう",
+      "senses": "1. (n) bento, Japanese box lunch"
+    },
+    "1514320": {
+      "written": "歩く、步く",
+      "reading": "あるく",
+      "senses": "1. (v5k, vi) to walk 2. (v5k, vi) to go around, to travel around, to visit various places"
+    },
+    "1514990": {
+      "written": "母",
+      "reading": "はは",
+      "senses": "1. (n) mother 2. (n) mother (of an animal), dam 3. (n) source, origin"
+    },
+    "1519170": {
+      "written": "帽子",
+      "reading": "ぼうし、ボウシ",
+      "senses": "1. (n) hat, cap 2. (n, vs, vi) cap (move)"
+    },
+    "1519210": {
+      "written": "忘れる",
+      "reading": "わすれる",
+      "senses": "1. (v1, vt) to forget, to forget about, to fail to remember 2. (v1, vt) to leave behind (an umbrella, wallet, etc.) 3. (v1, vt) to ignore, to fail to think of 4. (v1, vt) to be unconscious (of), to be distracted"
+    },
+    "1519290": {
+      "written": "忙しい、忙がしい",
+      "reading": "いそがしい",
+      "senses": "1. (adj-i) busy, occupied, hectic 2. (adj-i) restless, hurried, fidgety"
+    },
+    "1520670": {
+      "written": "北",
+      "reading": "きた",
+      "senses": "1. (n) north 2. (n) the North, northern territories 3. (n) North Korea 4. (n) north wind"
+    },
     "1522150": {
       "written": "本",
       "reading": "ほん",
       "senses": "1. (n) book, volume, script 2. (pref) this, present, current, ... in question, ... at issue 3. (pref) main, head, principal 4. (pref) real, genuine, regular, proper 5. (ctr) counter for long, thin objects (sticks, tubes, strings, bottles, pillars, rivers, rail lines, etc.) 6. (ctr) counter for films, TV shows, etc. 7. (ctr) counter for telephone calls, letters, and emails 8. (ctr) counter for goals, home runs, etc. 9. (ctr) counter for rounds or points (in judo, kendo, etc.)"
     },
+    "1522240": {
+      "written": "本屋",
+      "reading": "ほんや",
+      "senses": "1. (n) bookstore, bookshop 2. (n) publisher 3. (n) main building"
+    },
+    "1522980": {
+      "written": "本棚",
+      "reading": "ほんだな",
+      "senses": "1. (n) bookshelves, bookshelf, bookcase"
+    },
+    "1523060": {
+      "written": "本当、本當",
+      "reading": "ほんとう、ほんと、ホントー、ホント、ホントウ",
+      "senses": "1. (n, adj-no, adj-na) truth, reality, actuality, fact 2. (adj-no, adj-na) proper, right, correct, official 3. (adj-no, adj-na) genuine, authentic, real, natural, veritable 4. (int) really?, is that so? 5. (adv) really, truly"
+    },
+    "1523940": {
+      "written": "磨く、研く、琢く",
+      "reading": "みがく",
+      "senses": "1. (v5k, vt) to polish, to shine, to burnish, to scour, to scrub, to brush (teeth), to grind (e.g. a lens) 2. (v5k, vt) to refine (a skill, etc.), to improve, to hone, to polish (up), to cultivate (one's character)"
+    },
+    "1524590": {
+      "written": "妹",
+      "reading": "いもうと",
+      "senses": "1. (n) younger sister"
+    },
+    "1524610": {
+      "written": "枚",
+      "reading": "まい",
+      "senses": "1. (ctr) counter for thin, flat objects (e.g. sheets of paper, plates, coins) 2. (ctr) counter for portions of gyōza or soba 3. (ctr) counter for ranks 4. (ctr) counter for wrestlers of a particular rank 5. (ctr) counter for fields or rice paddies 6. (ctr) counter for palanquin bearers"
+    },
+    "1524690": {
+      "written": "毎週",
+      "reading": "まいしゅう",
+      "senses": "1. (n, adv) every week"
+    },
+    "1524700": {
+      "written": "毎朝",
+      "reading": "まいあさ、まいちょう",
+      "senses": "1. (n, adv) every morning"
+    },
     "1524720": {
       "written": "毎日",
       "reading": "まいにち",
       "senses": "1. (n, adv) every day, daily"
+    },
+    "1524730": {
+      "written": "毎晩",
+      "reading": "まいばん",
+      "senses": "1. (n, adv) every night"
+    },
+    "1524930": {
+      "written": "又、亦、復",
+      "reading": "また",
+      "senses": "1. (adv) again, once more, once again, another time, some other time 2. (adv) also, too, as well, likewise 3. (adv) on the other hand, while 4. (conj) and, in addition, besides, moreover, furthermore 5. (conj) or, otherwise 6. (adv) really, how, (what, why) on earth 7. (adv) some time (in the future) 8. (pref) indirect"
+    },
+    "1526920": {
+      "written": "漫画",
+      "reading": "まんが、マンガ",
+      "senses": "1. (n) cartoon, comic, comic strip, manga"
+    },
+    "1527110": {
+      "written": "未だ",
+      "reading": "まだ、いまだ",
+      "senses": "1. (adv) still, as yet, only 2. (adv) (not) yet 3. (adv) more, (more) still 4. (adv) at least, comparatively, relatively 5. (adj-na) unfinished, incomplete, not yet done"
+    },
+    "1528410": {
+      "written": "蜜柑",
+      "reading": "みかん、ミカン",
+      "senses": "1. (n) mandarin (esp. the satsuma mandarin (Citrus unshiu)), mandarin orange, tangerine, clementine, satsuma 2. (n) citrus (Citrus spp.)"
+    },
+    "1529330": {
+      "written": "眠い、睡い",
+      "reading": "ねむい",
+      "senses": "1. (adj-i) sleepy, drowsy, somnolent"
+    },
+    "1529520": {
+      "written": "無い",
+      "reading": "ない",
+      "senses": "1. (adj-i) nonexistent, not being (there) 2. (adj-i) unowned, not had, unpossessed 3. (adj-i) unique 4. (adj-i) not, impossible, won't happen 5. (adj-i, aux-adj) not 6. (adj-i, aux-adj) to not be, to have not"
+    },
+    "1529530": {
+      "written": "無くす、失くす",
+      "reading": "なくす",
+      "senses": "1. (v5s, vt) to lose (something) 2. (v5s, vt) to get rid of, to eliminate, to remove, to eradicate, to abolish"
+    },
+    "1531710": {
+      "written": "名前、名まえ",
+      "reading": "なまえ",
+      "senses": "1. (n) name 2. (n) given name, first name"
+    },
+    "1532350": {
+      "written": "明るい、明い",
+      "reading": "あかるい",
+      "senses": "1. (adj-i) light, bright, well-lit, well-lighted 2. (adj-i) bright (colour) 3. (adj-i) cheerful, bright, spirited, sunny (e.g. disposition) 4. (adj-i) bright (future, prospects, etc.), rosy, encouraging, promising 5. (adj-i) knowledgeable (about), familiar (with), well versed (in), well acquainted (with) 6. (adj-i) fair (e.g. politics), clean, impartial"
     },
     "1533580": {
       "written": "面白い",
@@ -706,10 +3206,55 @@
       "reading": "もくようび",
       "senses": "1. (n, adv) Thursday"
     },
+    "1535910": {
+      "written": "貰う",
+      "reading": "もらう",
+      "senses": "1. (v5u, vt) to receive, to take, to accept 2. (aux-v, v5u) to get someone to do something 3. (v5u, vt) to have in one's pocket (a fight, match) 4. (v5u, vt) to contract (a disease), to catch, to be affected"
+    },
+    "1536010": {
+      "written": "問題",
+      "reading": "もんだい",
+      "senses": "1. (n) question (e.g. on a test), problem 2. (n) problem (e.g. societal, political), question, issue, subject (e.g. of research), case, matter 3. (n) question (i.e. doubt) 4. (n) public discussion, controversy 5. (n) trouble, problem, inconvenience, difficulty"
+    },
     "1536350": {
       "written": "夜",
       "reading": "よる、よ",
       "senses": "1. (n, adv) night, evening 2. (n) dinner"
+    },
+    "1537300": {
+      "written": "野球",
+      "reading": "やきゅう",
+      "senses": "1. (n) baseball"
+    },
+    "1537370": {
+      "written": "野菜",
+      "reading": "やさい",
+      "senses": "1. (n) vegetable 2. (n) marijuana, cannabis"
+    },
+    "1538130": {
+      "written": "約束",
+      "reading": "やくそく",
+      "senses": "1. (n, vs, vt) promise, agreement, arrangement, one's word, contract, pact 2. (n) appointment, engagement, date 3. (n) convention, rule 4. (n, vs, vt) destiny, fate"
+    },
+    "1538160": {
+      "written": "薬",
+      "reading": "くすり、クスリ",
+      "senses": "1. (n) medicine, pharmaceuticals, (legal) drugs, pill, ointment, salve 2. (n) efficacious chemical (gunpowder, pesticide, etc.) 3. (n) (pottery) glaze 4. (n) (illegal) drug, narcotic 5. (n) small bribe"
+    },
+    "1538200": {
+      "written": "薬局",
+      "reading": "やっきょく",
+      "senses": "1. (n) pharmacy, drugstore, chemist's (shop) 2. (n) hospital pharmacy, dispensary"
+    },
+    "1538960": {
+      "written": "只今、ただ今、唯今",
+      "reading": "ただいま",
+      "senses": "1. (int) I'm home!, I'm back!, it's me! 2. (adv, n) now, at present, at the moment 3. (adv) just now, a moment ago 4. (adv) at once, right away, in a minute, shortly, soon"
+    },
+    "1539040": {
+      "written": "優しい",
+      "reading": "やさしい",
+      "senses": "1. (adj-i) tender, kind, gentle, graceful, affectionate, amiable 2. (adj-i) not harmful, supportive"
     },
     "1540170": {
       "written": "友達、友だち",
@@ -741,40 +3286,195 @@
       "reading": "ゆうがた",
       "senses": "1. (n, adv) early evening (usu. from 3pm to 6pm), dusk"
     },
+    "1546300": {
+      "written": "用事",
+      "reading": "ようじ",
+      "senses": "1. (n) business, things to do, engagement, errand, affairs"
+    },
+    "1546590": {
+      "written": "葉書、葉書き、端書、端書き、羽書",
+      "reading": "はがき、ハガキ",
+      "senses": "1. (n) postcard 2. (n) memo, note, card"
+    },
+    "1546640": {
+      "written": "要る",
+      "reading": "いる",
+      "senses": "1. (v5r, vi) to be needed, to be necessary, to be required, to be wanted, to need, to want"
+    },
     "1547330": {
       "written": "欲しい",
       "reading": "ほしい",
       "senses": "1. (adj-i) wanting (to have), desiring, wishing for 2. (adj-i, aux-adj) I want (you, them, etc.) to (do)"
+    },
+    "1547450": {
+      "written": "浴びる",
+      "reading": "あびる",
+      "senses": "1. (v1, vt) to dash over oneself (e.g. water), to take (e.g. shower), to bask in (e.g. the sun), to bathe in, to be flooded with (e.g. light), to be covered in 2. (v1, vt) to suffer (e.g. an attack), to draw (e.g. criticism, attention, praise), to have heaped upon, to be showered with"
     },
     "1547720": {
       "written": "来る、來る",
       "reading": "くる、クる",
       "senses": "1. (vk, vi) to come (spatially or temporally), to approach, to arrive 2. (aux-v, vk) to come back, to do ... and come back 3. (aux-v, vk) to come to be, to become, to get, to grow, to continue 4. (vk, vi) to come from, to be caused by, to derive from 5. (vk, vi) to come to (e.g. \"when it comes to spinach ...\") 6. (vk, vi) to affect (the body or mind), to hit, to get to one"
     },
+    "1547900": {
+      "written": "来月、來月",
+      "reading": "らいげつ",
+      "senses": "1. (n, adv) next month"
+    },
+    "1548010": {
+      "written": "来週",
+      "reading": "らいしゅう",
+      "senses": "1. (n, adv) next week"
+    },
+    "1548220": {
+      "written": "来年、來年",
+      "reading": "らいねん",
+      "senses": "1. (n, adv) next year"
+    },
+    "1548370": {
+      "written": "頼む、恃む、憑む",
+      "reading": "たのむ",
+      "senses": "1. (v5m, vt) to request, to beg, to ask 2. (v5m, vt) to call, to order, to reserve 3. (v5m, vt) to entrust to 4. (v5m, vt) to rely on 5. (int) please, please do, help me out here"
+    },
+    "1549140": {
+      "written": "卵、玉子",
+      "reading": "たまご",
+      "senses": "1. (n) eggs, egg, spawn, roe 2. (n) (hen's) egg 3. (n) a ... in the making, future (lawyer, doctor, etc.), budding ... 4. (n) beginning, origin, infancy"
+    },
+    "1552750": {
+      "written": "留学生",
+      "reading": "りゅうがくせい",
+      "senses": "1. (n) overseas student, exchange student"
+    },
     "1553170": {
       "written": "旅行",
       "reading": "りょこう",
       "senses": "1. (n, vs, vi) travel, trip, journey, excursion, tour"
+    },
+    "1554310": {
+      "written": "料理",
+      "reading": "りょうり",
+      "senses": "1. (n, vs, vt) cooking, cookery, cuisine, food, dish 2. (n, vs, vt) dealing with (skillfully), handling (well), managing"
+    },
+    "1554370": {
+      "written": "涼しい、凉しい",
+      "reading": "すずしい",
+      "senses": "1. (adj-i) cool, refreshing 2. (adj-i) clear (e.g. eyes), bright 3. (adj-i) clear, distinct 4. (adj-i) composed (facial expression), unruffled, unconcerned 5. (adj-i) pure, upright, innocent"
+    },
+    "1555300": {
+      "written": "緑、翠、綠",
+      "reading": "みどり",
+      "senses": "1. (n, adj-no) green 2. (n) greenery, verdure"
+    },
+    "1555480": {
+      "written": "林檎",
+      "reading": "りんご、リンゴ",
+      "senses": "1. (n) apple (fruit) 2. (n) apple tree (Malus pumila)"
     },
     "1555830": {
       "written": "隣、隣り、鄰",
       "reading": "となり",
       "senses": "1. (adj-no, n) next (to), adjoining, adjacent 2. (n, adj-no) house next door, neighbouring house, next-door neighbour, next-door neighbor"
     },
+    "1556730": {
+      "written": "冷たい",
+      "reading": "つめたい、つべたい",
+      "senses": "1. (adj-i) cold (to the touch), chilly, icy, freezing 2. (adj-i) (emotionally) cold, coldhearted, unfeeling, indifferent, unfriendly, distant"
+    },
+    "1557110": {
+      "written": "冷蔵庫、冷ぞう庫",
+      "reading": "れいぞうこ",
+      "senses": "1. (n) refrigerator, fridge"
+    },
+    "1558050": {
+      "written": "歴史、歷史",
+      "reading": "れきし",
+      "senses": "1. (n) history"
+    },
+    "1559160": {
+      "written": "練習",
+      "reading": "れんしゅう",
+      "senses": "1. (n, vs, vt) practice, training, drill, (an) exercise, workout"
+    },
+    "1561330": {
+      "written": "６月、六月",
+      "reading": "ろくがつ",
+      "senses": "1. (n) June 2. (n) sixth month of the lunar calendar"
+    },
+    "1561470": {
+      "written": "６日、六日",
+      "reading": "むいか、むゆか、むよか",
+      "senses": "1. (n) 6th day of the month 2. (n) six days"
+    },
     "1562350": {
       "written": "話す、咄す",
       "reading": "はなす",
       "senses": "1. (v5s, vt) to talk, to speak, to converse, to chat 2. (v5s, vt) to tell, to explain, to narrate, to mention, to describe, to discuss 3. (v5s, vt) to speak (a language)"
+    },
+    "1571460": {
+      "written": "苺、莓",
+      "reading": "いちご、イチゴ",
+      "senses": "1. (n) strawberry (esp. the garden strawberry, Fragaria x ananassa) 2. (n) 15,000 yen"
+    },
+    "1574470": {
+      "written": "饂飩",
+      "reading": "うどん、うんどん",
+      "senses": "1. (n) udon, thick Japanese wheat noodles"
     },
     "1576050": {
       "written": "一昨日",
       "reading": "おととい、おとつい、いっさくじつ",
       "senses": "1. (n, adv) day before yesterday"
     },
+    "1576060": {
+      "written": "一昨年、おと年",
+      "reading": "おととし、いっさくねん",
+      "senses": "1. (n, adv) year before last"
+    },
+    "1576150": {
+      "written": "一人、１人、独り",
+      "reading": "ひとり、いちにん",
+      "senses": "1. (n) one person 2. (n) being alone, being by oneself 3. (n) being single, being unmarried 4. (adv) by oneself, alone 5. (adv) just, only, simply"
+    },
+    "1576260": {
+      "written": "一日、１日",
+      "reading": "いちにち、いちじつ",
+      "senses": "1. (n, adv) one day 2. (adv, n) all day (long), the whole day, from morning till night 3. (n) first day of the month"
+    },
+    "1576630": {
+      "written": "塩",
+      "reading": "しお",
+      "senses": "1. (n) salt, common salt, table salt, sodium chloride 2. (n) hardship, toil, trouble 3. (n) saltiness 4. (n-pref) cold, unwelcoming, indifferent"
+    },
+    "1576760": {
+      "written": "黄色",
+      "reading": "きいろ、こうしょく、おうしょく",
+      "senses": "1. (n, adj-no, adj-na) yellow, amber"
+    },
+    "1577120": {
+      "written": "何故",
+      "reading": "なぜ",
+      "senses": "1. (adv) why, how, for what reason"
+    },
     "1577140": {
       "written": "何処、何所、何處",
       "reading": "どこ、いずこ、いずく、いづこ、いどこ",
       "senses": "1. (pn) where, what place 2. (pn) how much (long, far), what extent"
+    },
+    "1577200": {
+      "written": "可愛い",
+      "reading": "かわいい、カワイイ、カワイい、かわいーい、かわーい、かわえー、カワいい",
+      "senses": "1. (adj-i) cute, adorable, charming, lovely, pretty 2. (adj-i) dear, precious, darling, pet 3. (adj-i) innocent, childlike, childish, lovable 4. (adj-i) dainty, little, tiny 5. (adj-i) precious to oneself, dear (to one)"
+    },
+    "1577280": {
+      "written": "暇、閑",
+      "reading": "ひま、ヒマ",
+      "senses": "1. (n) spare time, free time, leisure 2. (n) time (it takes to do something), time required 3. (n) time off, leave, vacation, holiday 4. (n) dismissal, firing, severance, divorce 5. (adj-na) free, not busy, unoccupied, idle 6. (adj-na) slow (business), slack, dull 7. (vs, vi) to be free, to be not busy, to be available, to be doing nothing"
+    },
+    "1577670": {
+      "written": "眼鏡",
+      "reading": "メガネ、めがね",
+      "senses": "1. (n) glasses, eyeglasses, spectacles 2. (n) judgment, judgement, discrimination, discernment, insight 3. (n) four-eyes"
     },
     "1577980": {
       "written": "居る",
@@ -791,6 +3491,11 @@
       "reading": "きゅう、く、ここの、この、ここ",
       "senses": "1. (num) nine, 9"
     },
+    "1578700": {
+      "written": "工場",
+      "reading": "こうじょう、こうば",
+      "senses": "1. (n) factory, plant, mill, workshop"
+    },
     "1578850": {
       "written": "行く、往く",
       "reading": "いく、ゆく、イク",
@@ -805,6 +3510,11 @@
       "written": "今日",
       "reading": "きょう、こんにち、こんち、こんじつ",
       "senses": "1. (n, adv) today, this day 2. (n, adv) these days, recently, nowadays"
+    },
+    "1579130": {
+      "written": "今年",
+      "reading": "ことし、こんねん",
+      "senses": "1. (n, adv) this year"
     },
     "1579260": {
       "written": "昨日",
@@ -821,20 +3531,65 @@
       "reading": "し、よん、よ",
       "senses": "1. (num) four, 4"
     },
+    "1579630": {
+      "written": "７日、七日",
+      "reading": "なのか、なぬか",
+      "senses": "1. (n) 7th day of the month 2. (n) seven days"
+    },
     "1579840": {
       "written": "十、１０、拾、什、一〇",
       "reading": "じゅう、とお、と",
       "senses": "1. (num) ten, 10 2. (n) ten years of age 3. (n) book containing a collection of poems"
+    },
+    "1580340": {
+      "written": "上着、上衣、表着",
+      "reading": "うわぎ、じょうい",
+      "senses": "1. (n) coat, jacket, outerwear 2. (n) top, upper-body garment"
+    },
+    "1580480": {
+      "written": "丈夫",
+      "reading": "じょうぶ",
+      "senses": "1. (adj-na) healthy, robust, strong, solid, durable"
+    },
+    "1580600": {
+      "written": "真っ直ぐ、真っすぐ、真っ直、真直ぐ、真すぐ",
+      "reading": "まっすぐ",
+      "senses": "1. (adj-na, adv, n) straight (ahead), direct, upright, erect 2. (adj-na, n) straightforward, honest, frank"
     },
     "1580640": {
       "written": "人",
       "reading": "ひと、ヒト",
       "senses": "1. (n) person, someone, somebody 2. (n) human beings, mankind, man, people, humans 3. (n) human (Homo sapiens) 4. (n) (other) people, others 5. (n) character, personality, nature 6. (n) capable person, competent person, suitable person, right person 7. (n) adult, grown-up 8. (n) I, me, one"
     },
+    "1581930": {
+      "written": "弟",
+      "reading": "おとうと、てい",
+      "senses": "1. (n) younger brother, little brother, kid brother 2. (n) brother-in-law (spouse's younger brother or younger sister's husband) 3. (n) pupil, apprentice"
+    },
     "1582120": {
       "written": "店、見世",
       "reading": "みせ",
       "senses": "1. (n) store, shop, establishment, restaurant"
+    },
+    "1582310": {
+      "written": "頭",
+      "reading": "あたま、かしら",
+      "senses": "1. (n) head 2. (n) hair (on one's head) 3. (n) mind, brains, intellect 4. (n) leader, chief, boss, captain 5. (n) top, tip 6. (n) beginning, start 7. (n) head, person 8. (n) down payment, deposit 9. (n) top structural component of a kanji 10. (n) pair"
+    },
+    "1582670": {
+      "written": "二人、２人",
+      "reading": "ふたり、ににん",
+      "senses": "1. (n) two persons, two people, pair, couple"
+    },
+    "1582710": {
+      "written": "日本",
+      "reading": "にほん、にっぽん",
+      "senses": "1. (n) Japan"
+    },
+    "1582820": {
+      "written": "入り口、入口、這入口",
+      "reading": "いりぐち、いりくち、はいりぐち、はいりくち",
+      "senses": "1. (n) entrance, entry, gate, approach, mouth"
     },
     "1582920": {
       "written": "此の、斯の",
@@ -851,15 +3606,55 @@
       "reading": "やっつ、やつ",
       "senses": "1. (num) eight 2. (n) eight years of age 3. (n) two o'clock (old time system)"
     },
+    "1583250": {
+      "written": "",
+      "reading": "いいえ、いえ",
+      "senses": "1. (int) no 2. (int) you're welcome, not at all, don't mention it"
+    },
+    "1583370": {
+      "written": "匹、疋",
+      "reading": "ひき、き",
+      "senses": "1. (ctr) counter for small animals 2. (ctr) counter for rolls of cloth (two han in size) 3. (ctr) counter for horses 4. (n) roll of cloth"
+    },
+    "1583720": {
+      "written": "風邪",
+      "reading": "かぜ、ふうじゃ",
+      "senses": "1. (n) (common) cold, influenza, flu, ague, inflammatory respiratory system illness (in general)"
+    },
+    "1584350": {
+      "written": "毎月",
+      "reading": "まいつき、まいげつ",
+      "senses": "1. (adv, n) every month, each month, monthly"
+    },
+    "1584360": {
+      "written": "毎年",
+      "reading": "まいとし、まいねん",
+      "senses": "1. (adv, n) every year, yearly, annually"
+    },
     "1584460": {
       "written": "万、萬",
       "reading": "まん、よろず",
       "senses": "1. (num) 10,000, ten thousand 2. (n, adj-no) myriad 3. (n, adv) everything, all 4. (n, adj-no) various"
     },
+    "1584640": {
+      "written": "明後日",
+      "reading": "あさって、みょうごにち",
+      "senses": "1. (n, adv) day after tomorrow 2. (adj-no) wrong (e.g. direction)"
+    },
     "1584660": {
       "written": "明日",
       "reading": "あした、あす、みょうにち",
       "senses": "1. (n, adv) tomorrow 2. (n, adv) near future"
+    },
+    "1584800": {
+      "written": "門",
+      "reading": "もん",
+      "senses": "1. (n) gate 2. (n, n-suf) branch of learning based on the teachings of a single master, school 3. (n, n-suf) phylum, division 4. (ctr) counter for cannons"
+    },
+    "1584930": {
+      "written": "余り、餘り、剰り",
+      "reading": "あまり、あんまり",
+      "senses": "1. (n, adj-no) remainder, remnant, rest, balance, surplus, remains (of a meal), leftovers 2. (adv) (not) very, (not) much 3. (adv) too much, excessively, overly 4. (adj-na, adj-no) extreme, great, severe, tremendous, terrible 5. (adj-na) not very good, so-so, mediocre 6. (n-suf) more than, over"
     },
     "1585310": {
       "written": "六、６、陸",
@@ -876,10 +3671,75 @@
       "reading": "はこ、ハコ",
       "senses": "1. (n) box, case, chest, package, pack, crate 2. (n) car (of a train, etc.) 3. (n) shamisen case, shamisen 4. (n) public building, community building 5. (n) man who carries a geisha's shamisen 6. (n) receptacle for human waste, feces (faeces) 7. (suf, ctr) counter for boxes (or boxed objects)"
     },
+    "1586270": {
+      "written": "開く、空く、明く",
+      "reading": "あく",
+      "senses": "1. (v5k, vi) to open (e.g. doors) 2. (v5k, vi) to open (e.g. business, etc.) 3. (v5k, vi) to be empty 4. (v5k, vi) to be vacant, to be available, to be free 5. (v5k, vi) to be open (e.g. neckline, etc.) 6. (v5k, vi) to have been opened (of one's eyes, mouth, etc.) 7. (v5k, vi) to come to an end 8. (v5k, vt) to open (one's eyes, mouth, etc.) 9. (v5k, vi) to have a hole, to form a gap, to have an interval (between events)"
+    },
+    "1586330": {
+      "written": "朝ごはん、朝ご飯、朝御飯",
+      "reading": "あさごはん",
+      "senses": "1. (n) breakfast"
+    },
+    "1586420": {
+      "written": "暖かい、温かい、暖い",
+      "reading": "あたたかい、あったかい、あったけー",
+      "senses": "1. (adj-i) warm, mild, (pleasantly) hot 2. (adj-i) considerate, kind, genial 3. (adj-i) warm (of a colour), mellow 4. (adj-i) having enough money"
+    },
+    "1586820": {
+      "written": "有難う、有り難う、有りがとう",
+      "reading": "ありがとう",
+      "senses": "1. (int) thank you, thanks"
+    },
+    "1587040": {
+      "written": "言う、云う、謂う",
+      "reading": "いう、ゆう",
+      "senses": "1. (v5u, vt) to say, to utter, to declare 2. (v5u, vt) to name, to call 3. (v5u, vi) to go (e.g. \"the alarm went ping\"), to make a noise"
+    },
+    "1587610": {
+      "written": "嫌、厭",
+      "reading": "いや、や、イヤ",
+      "senses": "1. (adj-na) disliking, not wanting, unwilling (to do), reluctant 2. (adj-na) unpleasant, disagreeable, nasty, horrible, disgusting, undesirable, unwelcome 3. (int) no!, quit it!, stop!"
+    },
+    "1587850": {
+      "written": "色々、色色、色いろ",
+      "reading": "いろいろ",
+      "senses": "1. (adj-na, adj-no) various, a variety of, all sorts of, many (different) 2. (adv, adv-to) variously, in various ways, in many ways 3. (n) various things, this and that"
+    },
+    "1588060": {
+      "written": "受付、受け付け、受付け、受けつけ、受け付、受附",
+      "reading": "うけつけ",
+      "senses": "1. (n) reception (desk), information desk, receptionist, information clerk 2. (n, vs, vt, vi) receipt, acceptance"
+    },
+    "1588120": {
+      "written": "歌う、唄う、詠う、唱う",
+      "reading": "うたう",
+      "senses": "1. (v5u, vt, vi) to sing 2. (v5u, vt) to sing of (love, beauty, etc.) in a poem, to express in the form of a poem, to recite (a poem)"
+    },
     "1588880": {
       "written": "大きい、巨きい",
       "reading": "おおきい",
       "senses": "1. (adj-i) big, large, great 2. (adj-i) loud 3. (adj-i) extensive, spacious 4. (adj-i) important, decisive, valuable 5. (adj-i) older, grown-up"
+    },
+    "1589500": {
+      "written": "降りる、下りる",
+      "reading": "おりる",
+      "senses": "1. (v1, vi) to descend (e.g. a mountain), to go down, to come down 2. (v1, vi) to alight (e.g. from bus), to get off, to disembark, to dismount 3. (v1, vi) to step down, to retire, to give up, to quit, to fold 4. (v1, vi) to be granted, to be issued, to be given 5. (v1, vi) to form (of frost, dew, mist, etc.) 6. (v1, vi) to be passed (from the body; e.g. of a roundworm)"
+    },
+    "1589590": {
+      "written": "終わり、終り、終",
+      "reading": "おわり",
+      "senses": "1. (n) end, ending, close, conclusion 2. (n) end of (one's) life, death 3. (n-suf) time just after ..., after finishing ..."
+    },
+    "1589600": {
+      "written": "終わる、終る、了る、卒る、畢る、竟る",
+      "reading": "おわる",
+      "senses": "1. (v5r, vi) to end, to come to an end, to finish, to close, to be over 2. (v5r, vt) to finish, to complete, to conclude 3. (suf, v5r) to finish doing 4. (v5r, vi) to be past its (one's) prime 5. (v5r, vi) to be awful, to be terrible, to suck, to be hopeless"
+    },
+    "1589730": {
+      "written": "買い物、買物、買いもの、買いもん",
+      "reading": "かいもの、かいもん",
+      "senses": "1. (n, vs, vi) shopping, purchased goods"
     },
     "1591110": {
       "written": "聞く、聴く",
@@ -891,35 +3751,300 @@
       "reading": "きれい、キレイ、きれーい",
       "senses": "1. (adj-na) pretty, lovely, beautiful, fair 2. (adj-na) clean, clear, pure, tidy, neat 3. (adj-na) completely, entirely"
     },
+    "1592250": {
+      "written": "国、邦、國、故郷、郷里",
+      "reading": "くに",
+      "senses": "1. (n) country, state 2. (n) region 3. (n) national government, central government 4. (n) home (i.e. hometown, home country) 5. (n) province (of Japan) 6. (n) land, earth"
+    },
+    "1592270": {
+      "written": "首、頸、頚、馘",
+      "reading": "くび、クビ",
+      "senses": "1. (n) neck 2. (n) head 3. (n) dismissal (from a job), firing, sacking"
+    },
+    "1592340": {
+      "written": "曇り、曇",
+      "reading": "くもり",
+      "senses": "1. (n) cloudiness, cloudy weather 2. (n) fog (on a mirror, glasses, etc.), cloud (e.g. in marble), blur, mist, shadow, dimness 3. (n) gloom, dejection"
+    },
+    "1592970": {
+      "written": "交差点、交叉点",
+      "reading": "こうさてん",
+      "senses": "1. (n) crossing, intersection"
+    },
+    "1595020": {
+      "written": "醤油、醬油、正油、しょう油",
+      "reading": "しょうゆ、しょうゆう",
+      "senses": "1. (n) soy sauce, soya sauce, shoyu"
+    },
+    "1595650": {
+      "written": "寿司、鮨、鮓、寿し、壽司、壽し",
+      "reading": "すし",
+      "senses": "1. (n) sushi, range of dishes made with vinegared rice combined with fish, vegetables, egg, etc."
+    },
     "1597040": {
       "written": "立つ",
       "reading": "たつ",
       "senses": "1. (v5t, vi) to stand (up), to rise, to get to one's feet, to stand on end (e.g. of hairs), to stick up 2. (v5t, vi) to stand (in a position; of a person, tree, building, etc.), to be situated (in, on) 3. (v5t, vi) to be (in difficulties, the lead, etc.), to put oneself (in a position or situation), to take up (a position, post, etc.), to position oneself 4. (v5t, vi) to leave (to do something) 5. (v5t, vi) to depart (on a journey, trip, etc.), to leave, to set off, to start 6. (v5t, vi) to get stuck (into; of an arrow, thorn etc.), to pierce 7. (v5t, vi) to develop (of a haze, waves, etc.), to form (of steam, bubbles, etc.), to appear (of a rainbow, clouds, etc.), to rise (of smoke, waves, etc.), to begin to blow (of a wind, breeze, etc.) 8. (v5t, vi) to spread (of a rumour, reputation, etc.), to be become widely known 9. (v5t, vi) to stand (for election), to run 10. (v5t, vi) to take action, to act, to rise (up), to rouse oneself 11. (v5t, vi) to have an erection, to become erect (e.g. of nipples) 12. (v5t, vi) to be established (of a policy, plan, objective, etc.), to be formed 13. (v5t, vi) to be valid (of an argument, logic, etc.), to hold up, to hold water, to stand up (e.g. of evidence), to be logical, to be reasonable 14. (v5t, vi) to be sustained (of a living, business, etc.), to be maintained, to survive, to be preserved (of one's reputation, honour, etc.), to be saved 15. (v5t, vi) to start (of a season), to begin 16. (v5t, vi) to be held (of a market) 17. (v5t, vi) to shut (of a door, shoji, etc.), to be shut, to be closed 18. (v5t, vi) to be (the result of a division)"
+    },
+    "1597150": {
+      "written": "煙草、莨、烟草",
+      "reading": "タバコ、たばこ",
+      "senses": "1. (n) tobacco, cigarette, cigar 2. (n) tobacco plant (Nicotiana tabacum)"
+    },
+    "1597350": {
+      "written": "段々、段段",
+      "reading": "だんだん",
+      "senses": "1. (adv, adv-to) gradually, by degrees, little by little, more and more, increasingly 2. (n) steps, stairs, staircase, terrace"
+    },
+    "1597530": {
+      "written": "茶碗、茶わん",
+      "reading": "ちゃわん",
+      "senses": "1. (n) rice bowl, tea cup, teacup"
     },
     "1597890": {
       "written": "作る、創る、造る",
       "reading": "つくる",
       "senses": "1. (v5r, vt) to make, to produce, to manufacture, to build, to construct 2. (v5r, vt) to prepare (food), to brew (alcohol) 3. (v5r, vt) to raise, to grow, to cultivate, to train 4. (v5r, vt) to till 5. (v5r, vt) to draw up (a document), to make out, to prepare, to write 6. (v5r, vt) to create (an artistic work, etc.), to compose 7. (v5r, vt) to coin (a phrase), to organize, to organise, to establish, to found 8. (v5r, vt) to have (a child) 9. (v5r, vt) to make up (one's face, etc.) 10. (v5r, vt) to fabricate (an excuse, etc.) 11. (v5r, vt) to give a (false) appearance, to feign (a smile, etc.), to put on a show of emotion 12. (v5r, vt) to form (a line, etc.) 13. (v5r, vt) to set (a record) 14. (v5r, vt) to commit (e.g. a sin) 15. (v5r, vt) to raise (funds), to amass (money) 16. (v5r, vt) to make (friends, enemies, etc.), to gain (supporters), to find (a partner) 17. (v5r, vt) to make (time), to create (an opportunity)"
     },
+    "1598550": {
+      "written": "出かける、出掛ける",
+      "reading": "でかける",
+      "senses": "1. (v1, vi) to go out (e.g. on an excursion or outing), to leave, to depart, to start, to set out 2. (v1, vi) to be about to leave, to be just going out"
+    },
+    "1598680": {
+      "written": "時々、時時、時どき",
+      "reading": "ときどき",
+      "senses": "1. (adv, adj-no) sometimes, occasionally, at times, from time to time, now and then, once in a while, at intervals 2. (adj-no, n) seasonal, of the season, appropriate (for the season or occasion)"
+    },
+    "1600280": {
+      "written": "喉、咽、吭、咽喉",
+      "reading": "のど、のんど、ノド",
+      "senses": "1. (n) throat 2. (n) singing voice 3. (n) gutter (inner margins of a book)"
+    },
+    "1600430": {
+      "written": "飲み物、飲物、飲みもの",
+      "reading": "のみもの",
+      "senses": "1. (n) drink, beverage"
+    },
+    "1600790": {
+      "written": "２０歳、２０才、二十歳、二十、廿",
+      "reading": "はたち、にじゅっさい、にじっさい",
+      "senses": "1. (n) 20 years old 2. (n) twenty"
+    },
+    "1600850": {
+      "written": "２０日、二十日、二〇日、廿日",
+      "reading": "はつか、にじゅうにち",
+      "senses": "1. (n) 20th day of the month 2. (n) 20 days"
+    },
+    "1600900": {
+      "written": "話、噺、咄、話し",
+      "reading": "はなし",
+      "senses": "1. (n) talk, speech, chat, conversation 2. (n) topic, subject 3. (n) discussions, negotiation, argument 4. (n) rumor, talk, hearsay 5. (n) tale, story, fable 6. (n) circumstances, particulars 7. (n) mere talk, talk without action 8. (n) comic story, rakugo"
+    },
+    "1601340": {
+      "written": "晩御飯、晩ご飯、晩ごはん",
+      "reading": "ばんごはん",
+      "senses": "1. (n) dinner, evening meal"
+    },
+    "1602340": {
+      "written": "昼ご飯、昼ごはん、昼御飯",
+      "reading": "ひるごはん",
+      "senses": "1. (n) lunch, midday meal"
+    },
+    "1602710": {
+      "written": "両親",
+      "reading": "りょうしん、ふたおや",
+      "senses": "1. (n) parents, both parents"
+    },
+    "1602800": {
+      "written": "船、舟、槽",
+      "reading": "ふね",
+      "senses": "1. (n) ship, boat, watercraft, vessel, seaplane 2. (n) tank, tub, vat, trough 3. (n-suf, ctr) counter for boat-shaped containers (e.g. of sashimi)"
+    },
     "1603990": {
       "written": "町、街",
       "reading": "まち",
       "senses": "1. (n) town, block, neighbourhood, neighborhood 2. (n) downtown, main street 3. (n) street, road"
+    },
+    "1604130": {
+      "written": "祭り、祭",
+      "reading": "まつり",
+      "senses": "1. (n) festival, feast, matsuri 2. (n) harassment by an Internet pitchfork mob, online shaming, flaming 3. (n-suf) galore (as in \"goals galore\"), frenzy, mania"
+    },
+    "1604230": {
+      "written": "丸い、円い",
+      "reading": "まるい、まろい",
+      "senses": "1. (adj-i) round, circular, spherical 2. (adj-i) curved, smooth 3. (adj-i) harmonious, calm, peaceful, amiable, amicable"
+    },
+    "1604890": {
+      "written": "目、眼",
+      "reading": "め",
+      "senses": "1. (n) eye, eyeball 2. (n) eyesight, sight, vision 3. (n) look, stare, gaze, glance 4. (n) notice, attention, observation, eyes (of the world, public, etc.) 5. (n) an experience 6. (n) viewpoint 7. (n) discrimination, discernment, judgement, eye (e.g. for quality) 8. (n) (an) appearance 9. (n) chance (of success), possibility (of a good result) 10. (n) spacing (between crossed strands of a net, mesh, etc.), opening, stitch, texture, weave 11. (n) grain (of wood, paper) 12. (n) eye (of a storm, needle, etc.) 13. (n) intersection (on a go board), square (on a chessboard) 14. (n) dot (on a dice), pip, rolled number 15. (n) graduation, division (of a scale) 16. (n) tooth (of a saw, comb, etc.) 17. (suf) ordinal number suffix 18. (suf) somewhat, -ish 19. (suf) point (e.g. of change) 20. (n) eye (empty space inside a group of stones)"
+    },
+    "1605870": {
+      "written": "良く、善く、能く、好く、克く",
+      "reading": "よく",
+      "senses": "1. (adv) nicely, properly, well, sufficiently, skillfully, skilfully 2. (adv) frequently, often 3. (adv) I'm glad that you ..., thank you for ... 4. (adv) (you have) quite the nerve to, I don't know how you can ..., how dare you ... 5. (adv) fully, thoroughly, carefully 6. (adv) very much, greatly"
+    },
+    "1606560": {
+      "written": "分かる、解る、判る、分る、理解る",
+      "reading": "わかる",
+      "senses": "1. (v5r, vi) to understand, to comprehend, to grasp, to see, to get, to follow 2. (v5r, vi) to become clear, to be known, to be discovered, to be realized (realised), to be found out, to make sense 3. (int) I know!, I think so too!"
+    },
+    "1607260": {
+      "written": "履く、穿く、佩く、着く、帯く",
+      "reading": "はく",
+      "senses": "1. (v5k, vt) to put on (lower-body clothing, e.g. pants, skirt, footwear), to wear 2. (v5k, vt) to affix (a sword to one's hip) 3. (v5k, vt) to affix (a bowstring to a bow)"
+    },
+    "1610400": {
+      "written": "点ける",
+      "reading": "つける",
+      "senses": "1. (v1, vt) to turn on, to switch on, to light up"
+    },
+    "1612820": {
+      "written": "お早う、御早う",
+      "reading": "おはよう、おはよー",
+      "senses": "1. (int) good morning"
     },
     "1628530": {
       "written": "此れ、是、之、維、惟、此、是れ、之れ",
       "reading": "これ",
       "senses": "1. (pn) this, this one 2. (pn) this person 3. (pn) now, this point (in time) 4. (pn) here 5. (adv) used to stress the subject of a sentence 6. (pn) I, me"
     },
+    "1652680": {
+      "written": "仏蘭西、佛蘭西",
+      "reading": "フランス",
+      "senses": "1. (n) France"
+    },
+    "1920240": {
+      "written": "何の",
+      "reading": "どの",
+      "senses": "1. (adj-pn) which, what (way)"
+    },
+    "1928100": {
+      "written": "看護師",
+      "reading": "かんごし",
+      "senses": "1. (n) (hospital) nurse, registered nurse, RN"
+    },
+    "2005860": {
+      "written": "もう一度、もう１度",
+      "reading": "もういちど、もいちど",
+      "senses": "1. (exp, adv) once more, again"
+    },
+    "2013900": {
+      "written": "赤、紅、朱、緋",
+      "reading": "あか",
+      "senses": "1. (n, adj-no) red, crimson, scarlet 2. (n) red-containing colour (e.g. brown, pink, orange) 3. (n) Red (i.e. communist) 4. (n) red light (traffic) 5. (n) red ink (i.e. in finance or proof-reading), (in) the red 6. (adj-no) complete, total, perfect, obvious 7. (n) copper 8. (n) red 5-point card"
+    },
+    "2019640": {
+      "written": "杯、盃",
+      "reading": "はい",
+      "senses": "1. (n) sake cup, cup for alcoholic beverages 2. (ctr) counter for cupfuls, bowlfuls, spoonfuls, etc. 3. (ctr) counter for boats 4. (ctr) counter for octopuses and squid 5. (n-suf) cup, championship"
+    },
+    "2020140": {
+      "written": "行ってきます、行って来ます、いって来ます",
+      "reading": "いってきます",
+      "senses": "1. (exp) I'm off (and will be back later), see you later"
+    },
     "2020680": {
       "written": "時",
       "reading": "じ",
       "senses": "1. (suf) hour, o'clock 2. (suf, adj-no) (specified) time, when ..., during ..."
     },
+    "2022640": {
+      "written": "番",
+      "reading": "ばん",
+      "senses": "1. (n, n-suf) number (in a series) 2. (n) (one's) turn 3. (n) watch, guard, lookout 4. (n-suf) rank, standing, position 5. (n, n-suf) bout, match 6. (n-suf) pieces (in a collection)"
+    },
+    "2083100": {
+      "written": "日",
+      "reading": "にち",
+      "senses": "1. (n) Sunday 2. (suf) nth day (of the month) 3. (ctr) counter for days 4. (n) Japan"
+    },
+    "2084840": {
+      "written": "年",
+      "reading": "ねん",
+      "senses": "1. (n) year 2. (ctr) counter for years (e.g. of an era), grades (e.g. school) 3. (n) period of an apprentice's contract (usu. ten years)"
+    },
+    "2088750": {
+      "written": "行ってらっしゃい",
+      "reading": "いってらっしゃい",
+      "senses": "1. (int) have a good day, take care, see you"
+    },
+    "2147990": {
+      "written": "背、脊",
+      "reading": "せ",
+      "senses": "1. (n) back 2. (n) reverse, rear side, back (e.g. of a chair), spine (of a book) 3. (n) height, stature 4. (n) ridge (of a mountain)"
+    },
+    "2148110": {
+      "written": "ベトナム語",
+      "reading": "ベトナムご",
+      "senses": "1. (n) Vietnamese (language)"
+    },
+    "2149890": {
+      "written": "人",
+      "reading": "にん",
+      "senses": "1. (ctr) counter for people"
+    },
+    "2220600": {
+      "written": "お風呂、御風呂",
+      "reading": "おふろ",
+      "senses": "1. (n) bath"
+    },
+    "2225040": {
+      "written": "１日、一日、朔日、朔",
+      "reading": "ついたち",
+      "senses": "1. (n) first day of the month, the first of the month"
+    },
+    "2261490": {
+      "written": "伯父さん、叔父さん、小父さん",
+      "reading": "おじさん、オジサン、オジさん",
+      "senses": "1. (n) uncle 2. (n) old man, mister 3. (n) manybar goatfish (Parupeneus multifasciatus)"
+    },
     "2261500": {
       "written": "伯母さん、叔母さん",
       "reading": "おばさん",
       "senses": "1. (n) aunt"
+    },
+    "2276200": {
+      "written": "失礼します",
+      "reading": "しつれいします",
+      "senses": "1. (exp) excuse me, pardon me, I beg your pardon"
+    },
+    "2423250": {
+      "written": "お米、御米",
+      "reading": "おこめ",
+      "senses": "1. (n) (husked grains of) rice"
+    },
+    "2641300": {
+      "written": "",
+      "reading": "スマホ、スマフォ",
+      "senses": "1. (n) smartphone, smart phone"
+    },
+    "2796520": {
+      "written": "",
+      "reading": "ビール",
+      "senses": "1. (n) beer"
+    },
+    "2820690": {
+      "written": "",
+      "reading": "いい",
+      "senses": "1. (adj-ix) good, excellent, fine, nice, pleasant, agreeable 2. (adj-ix) sufficient, enough, ready, prepared 3. (adj-ix) profitable (deal, business offer, etc.), beneficial 4. (adj-ix) OK, all right, fine, no problem 5. (adj-ix) no thank you, I don't need it, there's no need 6. (suf, adj-i) easy to ..."
+    },
+    "2826498": {
+      "written": "お正月、御正月",
+      "reading": "おしょうがつ",
+      "senses": "1. (n) New Year (esp. first three days) 2. (n) first month of the year, January"
+    },
+    "2829945": {
+      "written": "",
+      "reading": "ベトナム、ヴェトナム",
+      "senses": "1. (n) Vietnam"
+    },
+    "2839962": {
+      "written": "０、〇、零",
+      "reading": "ゼロ",
+      "senses": "1. (n) zero, 0, nought, nil 2. (n) nothing, zilch"
     },
     "2846738": {
       "written": "何",

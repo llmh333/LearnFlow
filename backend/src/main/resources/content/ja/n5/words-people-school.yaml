@@ -1,0 +1,1039 @@
+# N5 words chosen by LearnFlow by topic and everyday use, looked up in JMdict (D111). No exam list was
+# used, so the level is an estimate. They are for the dictionary and tap-to-look-up; no lesson teaches
+# them yet.
+words:
+  # people and family
+  - key: ja.word.watashitachi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1311300"
+    written: 私たち
+    reading: わたしたち
+    meaningsVi: ["chúng tôi", "chúng ta"]
+    meaningsEn: ["we", "us"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.anata
+    status: reviewed
+    source: jmdict
+    sourceRef: "1223615"
+    reading: あなた
+    meaningsVi: ["bạn", "anh, chị"]
+    meaningsEn: ["you"]
+    partOfSpeech: [pronoun]
+    level: n5
+    note: "Người Nhật thường gọi bằng tên + さん thay vì あなた."
+  - key: ja.word.kare
+    status: reviewed
+    source: jmdict
+    sourceRef: "1483070"
+    written: 彼
+    reading: かれ
+    meaningsVi: ["anh ấy", "bạn trai"]
+    meaningsEn: ["he", "him", "boyfriend"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.kanojo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1483150"
+    written: 彼女
+    reading: かのじょ
+    meaningsVi: ["cô ấy", "bạn gái"]
+    meaningsEn: ["she", "her", "girlfriend"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.minasan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1202170"
+    written: 皆さん
+    reading: みなさん
+    meaningsVi: ["mọi người", "các bạn"]
+    meaningsEn: ["all", "everyone", "everybody"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.otoko
+    status: reviewed
+    source: jmdict
+    sourceRef: "1419990"
+    written: 男
+    reading: おとこ
+    meaningsVi: ["đàn ông", "nam giới"]
+    meaningsEn: ["man", "male"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.onna
+    status: reviewed
+    source: jmdict
+    sourceRef: "1344930"
+    written: 女
+    reading: おんな
+    meaningsVi: ["phụ nữ", "nữ giới"]
+    meaningsEn: ["woman", "female"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.otokonohito
+    status: reviewed
+    source: jmdict
+    sourceRef: "1420020"
+    written: 男の人
+    reading: おとこのひと
+    meaningsVi: ["người đàn ông"]
+    meaningsEn: ["man"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.onnanohito
+    status: reviewed
+    source: jmdict
+    sourceRef: "1344980"
+    written: 女の人
+    reading: おんなのひと
+    meaningsVi: ["người phụ nữ"]
+    meaningsEn: ["woman"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.otokonoko
+    status: reviewed
+    source: jmdict
+    sourceRef: "1420010"
+    written: 男の子
+    reading: おとこのこ
+    meaningsVi: ["bé trai", "con trai"]
+    meaningsEn: ["boy", "son", "baby boy"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.onnanoko
+    status: reviewed
+    source: jmdict
+    sourceRef: "1344970"
+    written: 女の子
+    reading: おんなのこ
+    meaningsVi: ["bé gái", "con gái"]
+    meaningsEn: ["girl", "daughter", "baby girl"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kodomo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1307850"
+    written: 子供
+    reading: こども
+    meaningsVi: ["trẻ con", "con (của mình)"]
+    meaningsEn: ["child", "children"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.otona
+    status: reviewed
+    source: jmdict
+    sourceRef: "1414170"
+    written: 大人
+    reading: おとな
+    meaningsVi: ["người lớn"]
+    meaningsEn: ["adult", "grown-up"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.akachan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1383260"
+    written: 赤ちゃん
+    reading: あかちゃん
+    meaningsVi: ["em bé"]
+    meaningsEn: ["baby", "infant"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kazoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1192150"
+    written: 家族
+    reading: かぞく
+    meaningsVi: ["gia đình"]
+    meaningsEn: ["family"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ryoushin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1602710"
+    written: 両親
+    reading: りょうしん
+    meaningsVi: ["bố mẹ"]
+    meaningsEn: ["parents", "both parents"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chichi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1497610"
+    written: 父
+    reading: ちち
+    meaningsVi: ["bố (của mình)"]
+    meaningsEn: ["father"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Nói về bố mình với người khác; gọi trực tiếp hoặc nói về bố người khác thì dùng お父さん."
+  - key: ja.word.haha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1514990"
+    written: 母
+    reading: はは
+    meaningsVi: ["mẹ (của mình)"]
+    meaningsEn: ["mother"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Nói về mẹ mình với người khác; gọi trực tiếp hoặc nói về mẹ người khác thì dùng お母さん."
+  - key: ja.word.ani
+    status: reviewed
+    source: jmdict
+    sourceRef: "1249900"
+    written: 兄
+    reading: あに
+    meaningsVi: ["anh trai (của mình)"]
+    meaningsEn: ["older brother", "elder brother"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ane
+    status: reviewed
+    source: jmdict
+    sourceRef: "1307630"
+    written: 姉
+    reading: あね
+    meaningsVi: ["chị gái (của mình)"]
+    meaningsEn: ["older sister", "elder sister"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.otouto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1581930"
+    written: 弟
+    reading: おとうと
+    meaningsVi: ["em trai"]
+    meaningsEn: ["younger brother", "little brother", "kid brother"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.imouto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1524590"
+    written: 妹
+    reading: いもうと
+    meaningsVi: ["em gái"]
+    meaningsEn: ["younger sister"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kyoudai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1249960"
+    written: 兄弟
+    reading: きょうだい
+    meaningsVi: ["anh chị em"]
+    meaningsEn: ["brothers and sisters", "siblings"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ojiisan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1002320"
+    reading: おじいさん
+    meaningsVi: ["ông", "ông cụ"]
+    meaningsEn: ["grandfather", "male senior-citizen", "old man"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ojisan
+    status: reviewed
+    source: jmdict
+    sourceRef: "2261490"
+    reading: おじさん
+    meaningsVi: ["bác trai, chú, cậu", "chú (gọi người đàn ông trung niên)"]
+    meaningsEn: ["uncle", "old man", "mister"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sofu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1396840"
+    written: 祖父
+    reading: そふ
+    meaningsVi: ["ông (của mình)"]
+    meaningsEn: ["grandfather"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sobo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1396860"
+    written: 祖母
+    reading: そぼ
+    meaningsVi: ["bà (của mình)"]
+    meaningsEn: ["grandmother"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.otto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1496480"
+    written: 夫
+    reading: おっと
+    meaningsVi: ["chồng (của mình)"]
+    meaningsEn: ["husband"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tsuma
+    status: reviewed
+    source: jmdict
+    sourceRef: "1294330"
+    written: 妻
+    reading: つま
+    meaningsVi: ["vợ (của mình)"]
+    meaningsEn: ["wife"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.goshujin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1270390"
+    written: ご主人
+    reading: ごしゅじん
+    meaningsVi: ["chồng (của người khác)"]
+    meaningsEn: ["your husband", "her husband"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.okusan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1179330"
+    written: 奥さん
+    reading: おくさん
+    meaningsVi: ["vợ (của người khác)"]
+    meaningsEn: ["wife", "your wife", "his wife"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.gaikokujin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1203650"
+    written: 外国人
+    reading: がいこくじん
+    meaningsVi: ["người nước ngoài"]
+    meaningsEn: ["foreigner", "foreign citizen", "foreign national"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ryuugakusei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1552750"
+    written: 留学生
+    reading: りゅうがくせい
+    meaningsVi: ["du học sinh"]
+    meaningsEn: ["overseas student", "exchange student"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.daigakusei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1413260"
+    written: 大学生
+    reading: だいがくせい
+    meaningsVi: ["sinh viên đại học"]
+    meaningsEn: ["university student", "college student"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.koukousei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1283510"
+    written: 高校生
+    reading: こうこうせい
+    meaningsVi: ["học sinh cấp ba"]
+    meaningsEn: ["senior high school student"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.seito
+    status: reviewed
+    source: jmdict
+    sourceRef: "1379380"
+    written: 生徒
+    reading: せいと
+    meaningsVi: ["học sinh"]
+    meaningsEn: ["pupil", "student", "schoolchild"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kaishain
+    status: reviewed
+    source: jmdict
+    sourceRef: "1198560"
+    written: 会社員
+    reading: かいしゃいん
+    meaningsVi: ["nhân viên công ty"]
+    meaningsEn: ["company employee", "office worker", "white-collar worker"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.isha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1159980"
+    written: 医者
+    reading: いしゃ
+    meaningsVi: ["bác sĩ"]
+    meaningsEn: ["doctor", "physician"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kangoshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1928100"
+    written: 看護師
+    reading: かんごし
+    meaningsVi: ["y tá", "điều dưỡng"]
+    meaningsEn: ["(hospital) nurse", "registered nurse", "RN"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tenin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1440670"
+    written: 店員
+    reading: てんいん
+    meaningsVi: ["nhân viên cửa hàng"]
+    meaningsEn: ["employee (of a store)", "shop assistant", "clerk"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.keikan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1252330"
+    written: 警官
+    reading: けいかん
+    meaningsVi: ["cảnh sát (người)"]
+    meaningsEn: ["police officer", "policeman", "constable"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.omawarisan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1002120"
+    reading: おまわりさん
+    meaningsVi: ["chú cảnh sát"]
+    meaningsEn: ["police officer"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Cách gọi thân mật; 警官 trang trọng hơn."
+  - key: ja.word.untenshu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1172870"
+    written: 運転手
+    reading: うんてんしゅ
+    meaningsVi: ["tài xế"]
+    meaningsEn: ["driver", "chauffeur"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kashu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1193290"
+    written: 歌手
+    reading: かしゅ
+    meaningsVi: ["ca sĩ"]
+    meaningsEn: ["singer"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.namae
+    status: reviewed
+    source: jmdict
+    sourceRef: "1531710"
+    written: 名前
+    reading: なまえ
+    meaningsVi: ["tên"]
+    meaningsEn: ["name"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tanjoubi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1419110"
+    written: 誕生日
+    reading: たんじょうび
+    meaningsVi: ["sinh nhật", "ngày sinh"]
+    meaningsEn: ["birthday"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.toshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1468060"
+    written: 年
+    reading: とし
+    meaningsVi: ["tuổi", "năm"]
+    meaningsEn: ["age", "years", "year"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hitori
+    status: reviewed
+    source: jmdict
+    sourceRef: "1576150"
+    written: 一人
+    reading: ひとり
+    meaningsVi: ["một người", "một mình"]
+    meaningsEn: ["one person", "by oneself", "alone"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.futari
+    status: reviewed
+    source: jmdict
+    sourceRef: "1582670"
+    written: 二人
+    reading: ふたり
+    meaningsVi: ["hai người"]
+    meaningsEn: ["two persons", "two people", "pair"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nin
+    status: reviewed
+    source: jmdict
+    sourceRef: "2149890"
+    written: ～人
+    reading: にん
+    meaningsVi: ["… người (đếm số người)"]
+    meaningsEn: ["counter for people"]
+    partOfSpeech: [counter]
+    level: n5
+    note: "1 người là ひとり, 2 người là ふたり, từ 3 người trở lên dùng にん."
+  - key: ja.word.sai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1294940"
+    written: ～歳
+    reading: さい
+    meaningsVi: ["… tuổi"]
+    meaningsEn: ["... years old", "age (of) ..."]
+    partOfSpeech: [counter]
+    level: n5
+    note: "20 tuổi đọc là はたち."
+  - key: ja.word.hatachi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1600790"
+    written: 二十歳
+    reading: はたち
+    meaningsVi: ["hai mươi tuổi"]
+    meaningsEn: ["20 years old"]
+    partOfSpeech: [noun]
+    level: n5
+  # countries and languages
+  - key: ja.word.kuni
+    status: reviewed
+    source: jmdict
+    sourceRef: "1592250"
+    written: 国
+    reading: くに
+    meaningsVi: ["đất nước", "quê hương"]
+    meaningsEn: ["country", "state", "home (i.e. hometown, home country)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.gaikoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1203620"
+    written: 外国
+    reading: がいこく
+    meaningsVi: ["nước ngoài"]
+    meaningsEn: ["foreign country"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nihon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1582710"
+    written: 日本
+    reading: にほん
+    meaningsVi: ["Nhật Bản"]
+    meaningsEn: ["Japan"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.betonamu
+    status: reviewed
+    source: jmdict
+    sourceRef: "2829945"
+    reading: ベトナム
+    meaningsVi: ["Việt Nam"]
+    meaningsEn: ["Vietnam"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chuugoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1424270"
+    written: 中国
+    reading: ちゅうごく
+    meaningsVi: ["Trung Quốc"]
+    meaningsEn: ["China"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kankoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1216170"
+    written: 韓国
+    reading: かんこく
+    meaningsVi: ["Hàn Quốc"]
+    meaningsEn: ["South Korea", "Republic of Korea"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.amerika
+    status: reviewed
+    source: jmdict
+    sourceRef: "1149830"
+    reading: アメリカ
+    meaningsVi: ["Mỹ"]
+    meaningsEn: ["(United States of) America", "United States", "US"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.igirisu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1021160"
+    reading: イギリス
+    meaningsVi: ["nước Anh"]
+    meaningsEn: ["United Kingdom", "UK", "Britain"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.furansu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1652680"
+    reading: フランス
+    meaningsVi: ["Pháp"]
+    meaningsEn: ["France"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nihongo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1464530"
+    written: 日本語
+    reading: にほんご
+    meaningsVi: ["tiếng Nhật"]
+    meaningsEn: ["Japanese (language)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.betonamugo
+    status: reviewed
+    source: jmdict
+    sourceRef: "2148110"
+    written: ベトナム語
+    reading: ベトナムご
+    meaningsVi: ["tiếng Việt"]
+    meaningsEn: ["Vietnamese (language)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chuugokugo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1424290"
+    written: 中国語
+    reading: ちゅうごくご
+    meaningsVi: ["tiếng Trung"]
+    meaningsEn: ["Chinese (language)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kankokugo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1216180"
+    written: 韓国語
+    reading: かんこくご
+    meaningsVi: ["tiếng Hàn"]
+    meaningsEn: ["Korean (language; esp. as spoken in South Korea)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kotoba
+    status: reviewed
+    source: jmdict
+    sourceRef: "1264540"
+    written: 言葉
+    reading: ことば
+    meaningsVi: ["từ", "lời nói", "ngôn ngữ"]
+    meaningsEn: ["word", "phrase", "speech", "(manner of) speaking", "language", "dialect"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tango
+    status: reviewed
+    source: jmdict
+    sourceRef: "1417330"
+    written: 単語
+    reading: たんご
+    meaningsVi: ["từ", "từ vựng"]
+    meaningsEn: ["word", "vocabulary"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kaiwa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1198880"
+    written: 会話
+    reading: かいわ
+    meaningsVi: ["hội thoại"]
+    meaningsEn: ["conversation", "talk", "chat"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kanji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1213170"
+    written: 漢字
+    reading: かんじ
+    meaningsVi: ["chữ Hán", "Kanji"]
+    meaningsEn: ["kanji", "Chinese character"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hiragana
+    status: reviewed
+    source: jmdict
+    sourceRef: "1507090"
+    reading: ひらがな
+    meaningsVi: ["chữ Hiragana"]
+    meaningsEn: ["hiragana", "cursive Japanese syllabary used primarily for native Japanese words (esp. function words, inflections, etc.)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.katakana
+    status: reviewed
+    source: jmdict
+    sourceRef: "1511600"
+    reading: カタカナ
+    meaningsVi: ["chữ Katakana"]
+    meaningsEn: ["katakana", "angular Japanese syllabary used primarily for loanwords"]
+    partOfSpeech: [noun]
+    level: n5
+  # school
+  - key: ja.word.daigaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1413240"
+    written: 大学
+    reading: だいがく
+    meaningsVi: ["trường đại học"]
+    meaningsEn: ["university", "college"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.koukou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1283500"
+    written: 高校
+    reading: こうこう
+    meaningsVi: ["trường cấp ba"]
+    meaningsEn: ["senior high school", "high school"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chuugakkou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1423650"
+    written: 中学校
+    reading: ちゅうがっこう
+    meaningsVi: ["trường cấp hai"]
+    meaningsEn: ["junior high school", "middle school", "lower secondary school"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shougakkou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1347870"
+    written: 小学校
+    reading: しょうがっこう
+    meaningsVi: ["trường tiểu học"]
+    meaningsEn: ["primary school", "elementary school", "grade school"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.jugyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1330290"
+    written: 授業
+    reading: じゅぎょう
+    meaningsVi: ["giờ học", "tiết học"]
+    meaningsEn: ["lesson", "class", "teaching"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kurasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1044070"
+    reading: クラス
+    meaningsVi: ["lớp học"]
+    meaningsEn: ["class (group of students)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shukudai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1337270"
+    written: 宿題
+    reading: しゅくだい
+    meaningsVi: ["bài tập về nhà"]
+    meaningsEn: ["homework", "assignment"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shiken
+    status: reviewed
+    source: jmdict
+    sourceRef: "1312350"
+    written: 試験
+    reading: しけん
+    meaningsVi: ["kỳ thi", "bài thi"]
+    meaningsEn: ["examination", "exam", "test"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tesuto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1079760"
+    reading: テスト
+    meaningsVi: ["bài kiểm tra"]
+    meaningsEn: ["test (of ability, knowledge, etc.)", "exam", "examination"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shitsumon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1320760"
+    written: 質問
+    reading: しつもん
+    meaningsVi: ["câu hỏi"]
+    meaningsEn: ["question", "inquiry", "enquiry"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kotae
+    status: reviewed
+    source: jmdict
+    sourceRef: "1449530"
+    written: 答え
+    reading: こたえ
+    meaningsVi: ["câu trả lời", "đáp án"]
+    meaningsEn: ["answer", "reply", "response"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.mondai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1536010"
+    written: 問題
+    reading: もんだい
+    meaningsVi: ["câu hỏi (trong đề)", "vấn đề"]
+    meaningsEn: ["question (e.g. on a test)", "problem", "problem (e.g. societal, political)", "question"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.renshuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1559160"
+    written: 練習
+    reading: れんしゅう
+    meaningsVi: ["luyện tập"]
+    meaningsEn: ["practice", "training", "drill"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.benkyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1512670"
+    written: 勉強
+    reading: べんきょう
+    meaningsVi: ["việc học", "học"]
+    meaningsEn: ["study"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sakubun
+    status: reviewed
+    source: jmdict
+    sourceRef: "1297960"
+    written: 作文
+    reading: さくぶん
+    meaningsVi: ["bài văn", "bài viết"]
+    meaningsEn: ["writing (an essay, prose, etc.)", "composition"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.imi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1156800"
+    written: 意味
+    reading: いみ
+    meaningsVi: ["nghĩa", "ý nghĩa"]
+    meaningsEn: ["meaning", "significance", "sense"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.bun
+    status: reviewed
+    source: jmdict
+    sourceRef: "1505090"
+    written: 文
+    reading: ぶん
+    meaningsVi: ["câu"]
+    meaningsEn: ["sentence"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ji-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1315130"
+    written: 字
+    reading: じ
+    meaningsVi: ["chữ"]
+    meaningsEn: ["character (esp. kanji)", "letter", "written text"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.e
+    status: reviewed
+    source: jmdict
+    sourceRef: "1202270"
+    written: 絵
+    reading: え
+    meaningsVi: ["tranh", "bức vẽ"]
+    meaningsEn: ["picture", "drawing", "painting"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hanashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1600900"
+    written: 話
+    reading: はなし
+    meaningsVi: ["câu chuyện", "cuộc nói chuyện"]
+    meaningsEn: ["talk", "speech", "chat"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kami
+    status: reviewed
+    source: jmdict
+    sourceRef: "1311530"
+    written: 紙
+    reading: かみ
+    meaningsVi: ["giấy"]
+    meaningsEn: ["paper"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.pen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1121380"
+    reading: ペン
+    meaningsVi: ["bút", "bút mực, bút bi"]
+    meaningsEn: ["pen"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.keshigomu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1350080"
+    written: 消しゴム
+    reading: けしゴム
+    meaningsVi: ["cục tẩy"]
+    meaningsEn: ["eraser", "rubber"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kyoukasho
+    status: reviewed
+    source: jmdict
+    sourceRef: "1237020"
+    written: 教科書
+    reading: きょうかしょ
+    meaningsVi: ["sách giáo khoa"]
+    meaningsEn: ["textbook", "coursebook", "schoolbook"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hondana
+    status: reviewed
+    source: jmdict
+    sourceRef: "1522980"
+    written: 本棚
+    reading: ほんだな
+    meaningsVi: ["giá sách"]
+    meaningsEn: ["bookshelves", "bookshelf", "bookcase"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chizu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1421290"
+    written: 地図
+    reading: ちず
+    meaningsVi: ["bản đồ"]
+    meaningsEn: ["map", "atlas", "chart"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.bangou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1482290"
+    written: 番号
+    reading: ばんごう
+    meaningsVi: ["số (số hiệu)"]
+    meaningsEn: ["number", "series of digits"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.denwabangou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1443940"
+    written: 電話番号
+    reading: でんわばんごう
+    meaningsVi: ["số điện thoại"]
+    meaningsEn: ["telephone number", "phone number"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.juusho
+    status: reviewed
+    source: jmdict
+    sourceRef: "1334080"
+    written: 住所
+    reading: じゅうしょ
+    meaningsVi: ["địa chỉ"]
+    meaningsEn: ["address (of a home, business, etc.)", "residence", "domicile"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.peeji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1120410"
+    reading: ページ
+    meaningsVi: ["trang (sách)"]
+    meaningsEn: ["page"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kokuban
+    status: reviewed
+    source: jmdict
+    sourceRef: "1288080"
+    written: 黒板
+    reading: こくばん
+    meaningsVi: ["bảng đen"]
+    meaningsEn: ["blackboard"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.rekishi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1558050"
+    written: 歴史
+    reading: れきし
+    meaningsVi: ["lịch sử"]
+    meaningsEn: ["history"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.suugaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1372980"
+    written: 数学
+    reading: すうがく
+    meaningsVi: ["toán học"]
+    meaningsEn: ["mathematics"]
+    partOfSpeech: [noun]
+    level: n5
