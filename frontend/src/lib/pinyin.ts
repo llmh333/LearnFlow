@@ -1,6 +1,6 @@
 /**
  * Typing Pinyin (D84): tone marks (nǐ) or tone numbers (ni3) are both accepted, and spaces, case
- * and apostrophes do not matter. A syllable without its tone is wrong: the tone is the point.
+ * and punctuation do not matter. A syllable without its tone is wrong: the tone is the point.
  */
 const MARKED: Record<string, string[]> = {
   a: ['ā', 'á', 'ǎ', 'à'],
@@ -37,10 +37,21 @@ export function numberedToMarked(text: string): string {
 }
 
 function squash(text: string): string {
-  return numberedToMarked(text.normalize('NFC')).replace(/[\s'’]+/g, '')
+  return numberedToMarked(text.normalize('NFC')).replace(/[\s\p{P}]+/gu, '')
 }
 
 export function matchesPinyin(typed: string, answer: string): boolean {
   const t = squash(typed)
   return t !== '' && t === squash(answer)
+}
+
+/** Words of a Chinese sentence for building it back; punctuation stays on the word before. */
+export function chinesePieces(text: string): string[] {
+  const pieces: string[] = []
+  const words = new Intl.Segmenter('zh', { granularity: 'word' })
+  for (const { segment, isWordLike } of words.segment(text.replace(/[。！？]+$/u, ''))) {
+    if (isWordLike || pieces.length === 0) pieces.push(segment)
+    else pieces[pieces.length - 1] += segment
+  }
+  return pieces
 }

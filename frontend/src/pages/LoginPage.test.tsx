@@ -18,17 +18,15 @@ describe('Sign-in page copy', () => {
     renderPage(<LoginPage />)
 
     expect(screen.getByText('English • 中文 • 日本語')).toBeInTheDocument()
-    expect(screen.getByText(/japanese is open now/i)).toHaveTextContent(
-      'English and Chinese are coming soon',
-    )
+    expect(screen.getByText(/japanese or english/i)).toHaveTextContent('Chinese is coming soon')
     expect(screen.queryByText(/streak/i)).not.toBeInTheDocument()
   })
 
-  it('says English and Chinese are coming soon on register', () => {
+  it('says only Chinese is coming soon on register', () => {
     renderPage(<RegisterPage />)
 
-    expect(screen.getByText(/learn japanese step by step/i)).toHaveTextContent(
-      'English and Chinese are coming soon',
+    expect(screen.getByText(/learn japanese from kana/i)).toHaveTextContent(
+      'Chinese is coming soon',
     )
   })
 })

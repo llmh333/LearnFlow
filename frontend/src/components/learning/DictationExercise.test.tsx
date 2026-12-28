@@ -77,4 +77,25 @@ describe('DictationExercise', () => {
 
     expect(onDone).toHaveBeenCalledWith(true)
   })
+
+  it('in Chinese, takes the Pinyin with tone numbers', () => {
+    const onDone = vi.fn()
+    const chinese: SentenceItem = {
+      id: 3,
+      key: 'zh.s3',
+      text: '你好！',
+      reading: 'Nǐ hǎo!',
+      furigana: null,
+      translationVi: 'Xin chào!',
+    }
+    renderIn('zh', <DictationExercise sentence={chinese} onDone={onDone} />)
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Your answer' }), {
+      target: { value: 'ni3 hao3' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+
+    expect(onDone).toHaveBeenCalledWith(true)
+  })
 })

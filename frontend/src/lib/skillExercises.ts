@@ -2,6 +2,7 @@ import { isSpacedText, spacedPieces, wordsOf } from './englishText'
 import { sentencePieces } from './furigana'
 import { normalizeJapanese } from './japaneseText'
 import { OPTION_COUNT, shuffle } from './kanaQuiz'
+import { chinesePieces } from './pinyin'
 import type { Kana, LessonDetail, Mistake, Passage, SentenceItem, Skill } from '@/types/domain'
 
 /**
@@ -128,7 +129,13 @@ function canDictate(s: SentenceItem): boolean {
 }
 
 function buildable(s: SentenceItem): string[] | null {
-  const pieces = isSpacedText(s.text) ? spacedPieces(s.text) : sentencePieces(s.text)
+  // Only a Chinese sentence has a latin reading (its Pinyin).
+  const chinese = /\p{sc=Latin}/u.test(s.reading ?? '')
+  const pieces = isSpacedText(s.text)
+    ? spacedPieces(s.text)
+    : chinese
+      ? chinesePieces(s.text)
+      : sentencePieces(s.text)
   return pieces.length >= 3 ? pieces : null
 }
 

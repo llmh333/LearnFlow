@@ -58,23 +58,23 @@
 - [x] Xác minh giấy phép nguồn (D82); ghi bảng nguồn tiếng Trung ở §3 plan chính
 - [x] V58–V60 + test DB: cấp HSK khớp `ChineseRules` (`languageRuleLevels_matchTheSeededLevels`) — V58–V59 (không cần V60: không thêm kiểu hỏi mới, #119)
 - [x] `ChineseRules` + `ContentBundle` (Pinyin, cấm kana/furigana) + unit test (#119; ContentBundle không cần đổi)
-- [ ] `QuestionPicker` hồ sơ `PINYIN`, `MEANING_TO_WRITTEN` + unit test — đổi thiết kế: dùng lại `WORD_TO_READING` và `MEANING_TO_KANA` (gõ Pinyin ở frontend), chưa có `MEANING_TO_WRITTEN`
+- [x] `QuestionPicker` cho tiếng Trung — đổi thiết kế: dùng lại `WORD_TO_READING` và `MEANING_TO_KANA` (gõ Pinyin ở frontend), bỏ `MEANING_TO_WRITTEN`
 - [x] `GrammarCloze` cho tiếng Trung (lớp từ D86) + `GrammarClozeContentTest` chạy cả nội dung `zh`
 - [x] `WordMatcher` tra từ dài nhất cho `zh` + unit test — khớp theo chữ Hán, test `chinese_prefersTheLongestWrittenWord_andIgnoresPinyinReadings`
 - [x] Integration test: người học ba ngôn ngữ chỉ thấy thẻ/bài của ngôn ngữ đang học (`StudyLanguageIntegrationTest`, ja/en/zh); lỗi và streak chung chưa có test riêng
 
 ### B. Nội dung HSK 1 — `phase/r9-chinese/content-*`
-- [ ] `scripts/content/zh/` + test script
+- [ ] `scripts/content/zh/` + test script — đề nghị bỏ: nội dung HSK 1 đã có trong YAML; làm khi có HSK 2
 - [x] Unit 0–3 (từ, ngữ pháp, câu, hội thoại/bài đọc, `canDo`) + `content-reviewer` — đã merge ở trạng thái draft (#120), chưa có người duyệt
 - [x] Unit 4–5 — đã merge ở trạng thái draft (#122, #125), chưa có người duyệt
 - [x] `content.md`, `content-reviewer.md` có mục tiếng Trung
 
 ### C. Frontend — `phase/r9-chinese/frontend`
 - [x] `useStudyLanguage` cho `zh`; TTS/nhận giọng `zh-CN` (`lib/speech.ts`, `speech.test.ts`); font chưa kiểm
-- [ ] Gõ và chấm Pinyin (dấu/số thanh), kiểu hỏi `WORD_TO_READING`, `MEANING_TO_WRITTEN` + test — phần gõ Pinyin đã làm (#121)
+- [x] Gõ và chấm Pinyin (dấu/số thanh), kiểu hỏi `WORD_TO_READING` + test (#121); nghe chép, gõ cách đọc cả câu và ghép câu chữ Hán. Bỏ `MEANING_TO_WRITTEN`: `MEANING_TO_KANA` gõ Pinyin đã kiểm cùng kiến thức
 - [x] Dòng Pinyin bật/tắt ở bài đọc/hội thoại (`PassageReader`: công tắc đổi nhãn thành Pinyin cho `zh`) + test; tra từ dài nhất (xem WordMatcher)
 - [x] Onboarding nhánh tiếng Trung + bài xếp lớp + test
-- [ ] Mock mode unit 0–1
+- [ ] Mock mode unit 0–1 — đề nghị bỏ: mock mode chỉ có bài tiếng Nhật, tiếng Anh cũng không có
 
 ### D. AI — `phase/r9-chinese/ai`
 - [x] Prompt tiếng Trung (Pinyin, nghĩa Việt, lỗi người Việt hay mắc), cấp `HSK 1`, `UNIT` cho unit tiếng Trung + test (prompt, cấp HSK 1: #119; `UNIT` cho unit tiếng Trung: `AiContextIntegrationTest.chineseUnitConversation_*`)

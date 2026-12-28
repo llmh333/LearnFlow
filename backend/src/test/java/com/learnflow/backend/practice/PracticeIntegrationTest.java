@@ -379,4 +379,46 @@ class PracticeIntegrationTest extends AbstractIntegrationTest {
             jdbc.update("update language set enabled = false where code = 'zh'");
         }
     }
+
+    @Test
+    void skillScores_areThoseOfTheStudyLanguage() {
+        String token = register();
+        testOut(token, "ja.course.n5");
+        Long sentence = session(token, "reading").sentences().getFirst().id();
+        finish(
+                        token,
+                        Map.of(
+                                "durationSeconds",
+                                60,
+                                "attempts",
+                                List.of(
+                                        Map.of(
+                                                "skill",
+                                                "READING",
+                                                "sentenceId",
+                                                sentence,
+                                                "score",
+                                                90))))
+                .expectStatus()
+                .isNoContent();
+        assertThat(readingScore(token)).isEqualTo(90);
+
+        client().patch()
+                .uri("/api/v1/account/profile")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("studyLanguage", "en"))
+                .exchange()
+                .expectStatus()
+                .isOk();
+
+        assertThat(readingScore(token)).isNull();
+    }
+
+    private Integer readingScore(String token) {
+        return get(token, "/api/v1/practice", PracticeOverviewResponse.class).skills().stream()
+                .filter(c -> c.skill() == Skill.READING)
+                .findFirst()
+                .orElseThrow()
+                .score();
+    }
 }
