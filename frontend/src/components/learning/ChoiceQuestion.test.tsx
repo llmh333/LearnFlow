@@ -6,7 +6,7 @@ function renderQuestion(onAnswer = vi.fn()) {
   render(
     <ChoiceQuestion
       prompt={<span>か</span>}
-      instruction="Pick the romaji"
+      instruction="Chọn cách đọc"
       options={['ka', 'ki', 'sa', 'ta']}
       answer="ka"
       onAnswer={onAnswer}
@@ -21,8 +21,8 @@ describe('ChoiceQuestion', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'ka' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Correct!')
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Đúng rồi!')
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     expect(onAnswer).toHaveBeenCalledWith(true, expect.any(Number))
   })
 
@@ -31,9 +31,9 @@ describe('ChoiceQuestion', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'sa' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Answer: ka')
+    expect(screen.getByRole('status')).toHaveTextContent('Đáp án: ka')
     expect(screen.getByRole('button', { name: 'ka' })).toBeDisabled()
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     expect(onAnswer).toHaveBeenCalledWith(false, expect.any(Number))
   })
 })

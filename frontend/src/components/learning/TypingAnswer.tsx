@@ -57,13 +57,9 @@ export function TypingAnswer({
           onChange={(e) => setTyped(e.target.value)}
           onPressEnter={check}
           placeholder={
-            pinyin
-              ? 'Type Pinyin: nǐ or ni3'
-              : spelling
-                ? 'Type the word'
-                : 'Type in romaji or kana'
+            pinyin ? 'Gõ Pinyin: nǐ hoặc ni3' : spelling ? 'Gõ từ này' : 'Gõ romaji hoặc kana'
           }
-          aria-label="Your answer"
+          aria-label="Câu trả lời của bạn"
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
@@ -93,7 +89,7 @@ export function TypingAnswer({
           disabled={typed.trim() === ''}
           onClick={check}
         >
-          Check
+          Kiểm tra
         </Button>
       ) : (
         <Flex
@@ -111,7 +107,7 @@ export function TypingAnswer({
           <Flex align="center" gap={8} className="text-lg font-extrabold">
             {result.correct ? <CheckCircleFilled /> : <CloseCircleFilled />}
             <span lang={spelling ? undefined : pinyin ? 'zh-Latn' : 'ja'}>
-              {result.correct ? 'Correct!' : `Answer: ${shownAnswer ?? answer}`}
+              {result.correct ? 'Đúng rồi!' : `Đáp án: ${shownAnswer ?? answer}`}
             </span>
           </Flex>
           <Button
@@ -120,7 +116,7 @@ export function TypingAnswer({
             className="w-full"
             onClick={() => onAnswer(result.correct, result.ms)}
           >
-            Continue
+            Tiếp tục
           </Button>
         </Flex>
       )}

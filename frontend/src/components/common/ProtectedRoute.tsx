@@ -20,7 +20,7 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
   if (status === 'unknown') {
     return (
       <Flex role="status" align="center" justify="center" className="min-h-screen">
-        <Spin size="large" aria-label="Loading" />
+        <Spin size="large" aria-label="Đang tải" />
       </Flex>
     )
   }

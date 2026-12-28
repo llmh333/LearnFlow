@@ -26,15 +26,15 @@ const SIZES: PracticeSize[] = [5, 10, 20]
 const SOURCES: PracticeSource[] = ['MIXED', 'UNIT', 'MISTAKES']
 
 const SOURCE_LABELS: Record<PracticeSource, string> = {
-  MIXED: 'What I need most',
-  UNIT: 'One unit',
-  MISTAKES: 'My mistakes',
+  MIXED: 'Phần tôi yếu nhất',
+  UNIT: 'Một chương',
+  MISTAKES: 'Lỗi của tôi',
 }
 
 function BackLink() {
   return (
     <Link to="/practice" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
-      <ArrowLeftOutlined /> Back to practice
+      <ArrowLeftOutlined /> Về phần luyện tập
     </Link>
   )
 }
@@ -65,10 +65,10 @@ function SessionSetup({
     <Flex vertical gap={20} className="w-full">
       <Flex vertical gap={8}>
         <span id="practice-size" className="text-sm font-bold text-slate-600 dark:text-slate-300">
-          How many
+          Số câu
         </span>
         <Segmented
-          aria-label="How many"
+          aria-label="Số câu"
           block
           value={options.size}
           options={SIZES.map((size) => ({ label: `${size}`, value: size }))}
@@ -77,7 +77,7 @@ function SessionSetup({
       </Flex>
       <Flex vertical gap={8}>
         <span id="practice-source" className="text-sm font-bold text-slate-600 dark:text-slate-300">
-          What to practise
+          Luyện phần nào
         </span>
         <Radio.Group
           aria-labelledby="practice-source"
@@ -95,8 +95,8 @@ function SessionSetup({
         </Radio.Group>
         {options.source === 'UNIT' && (
           <Select
-            aria-label="Unit"
-            placeholder="Choose a unit"
+            aria-label="Chương"
+            placeholder="Chọn chương"
             value={options.unit}
             onChange={(unit) => setOptions({ ...options, unit })}
             options={units.map((u) => ({ value: u.key, label: `${u.courseTitle} · ${u.title}` }))}
@@ -104,7 +104,7 @@ function SessionSetup({
         )}
       </Flex>
       <Button type="button" variant="primary" disabled={!ready} onClick={() => onStart(options)}>
-        Start
+        Bắt đầu
       </Button>
     </Flex>
   )
@@ -126,14 +126,12 @@ function Session({ session }: { session: PracticeSession }) {
         type="info"
         showIcon
         title={
-          session.source === 'MISTAKES'
-            ? 'No mistakes to practise again'
-            : 'Nothing to practise yet'
+          session.source === 'MISTAKES' ? 'Không còn lỗi nào cần luyện lại' : 'Chưa có gì để luyện'
         }
         description={
           session.source === 'MISTAKES'
-            ? 'Everything you practised lately scored 50% or more.'
-            : 'Finish a lesson first, then come back.'
+            ? 'Gần đây câu nào bạn cũng đạt từ 50%.'
+            : 'Bạn học xong một bài rồi quay lại nhé.'
         }
       />
     )
@@ -142,7 +140,7 @@ function Session({ session }: { session: PracticeSession }) {
   if (done) {
     return (
       <PracticeResults
-        title="Practice done!"
+        title="Luyện xong!"
         results={done.results}
         seconds={done.seconds}
         saving={finish.isPending}
@@ -154,7 +152,7 @@ function Session({ session }: { session: PracticeSession }) {
             startedAt: Date.now(),
           })
         }}
-        backLabel="Back to practice"
+        backLabel="Về phần luyện tập"
         onBack={() => navigate('/practice')}
       />
     )
@@ -194,7 +192,7 @@ function LoadedSession({ skill, options }: { skill: Skill; options: PracticeOpti
     )
   }
   if (session.isError || !session.data) {
-    return <Alert type="error" showIcon title="Could not load the practice." />
+    return <Alert type="error" showIcon title="Chưa tải được bài luyện." />
   }
   return <Session session={session.data} />
 }
@@ -216,10 +214,10 @@ export function PracticePage() {
     <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
       <BackLink />
       <h1 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">
-        {known ? `${SKILL_EMOJI[param]} Practise ${SKILL_LABELS[param].toLowerCase()}` : 'Practice'}
+        {known ? `${SKILL_EMOJI[param]} Luyện ${SKILL_LABELS[param].toLowerCase()}` : 'Luyện tập'}
       </h1>
       {!known ? (
-        <Alert type="error" showIcon title="Unknown skill." />
+        <Alert type="error" showIcon title="Không có kỹ năng này." />
       ) : options === null ? (
         <SessionSetup skill={param} initial={initial} onStart={setOptions} />
       ) : (

@@ -13,6 +13,7 @@ import { Flowy } from '@/assets'
 import { changePassword } from '@/api/auth'
 import { ApiError } from '@/api/client'
 import { Button } from '@/components/ui/Button'
+import { fieldErrorMessage } from '@/lib/authErrors'
 import { cn } from '@/lib/cn'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -62,11 +63,11 @@ export function ChangePasswordPage() {
           form.setFields(
             Object.entries(err.errors).map(([field, msg]) => ({
               name: field as keyof ChangePasswordFormValues,
-              errors: [msg],
+              errors: [fieldErrorMessage(msg)],
             })),
           )
         } else {
-          setGeneralError(err.message)
+          setGeneralError('Chưa đổi được mật khẩu. Bạn thử lại nhé.')
         }
       } else {
         setGeneralError('Đã có lỗi xảy ra trong quá trình đổi mật khẩu. Vui lòng thử lại.')

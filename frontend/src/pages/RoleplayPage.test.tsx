@@ -71,54 +71,50 @@ describe('RoleplayPage', () => {
   it('reads the other part aloud and scores the learner lines (D57)', async () => {
     renderRoleplay(DIALOGUE.passage.key)
 
-    expect(
-      await screen.findByText('You say 2 lines; the app reads the others.'),
-    ).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Start the conversation' }))
+    expect(await screen.findByText('Bạn nói 2 câu, ứng dụng đọc phần còn lại.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu hội thoại' }))
 
-    let turn = await screen.findByRole('group', { name: 'Your turn' })
-    fireEvent.click(within(turn).getByRole('button', { name: 'I said it well' }))
+    let turn = await screen.findByRole('group', { name: 'Lượt của bạn' })
+    fireEvent.click(within(turn).getByRole('button', { name: 'Tôi nói tốt' }))
     await waitFor(() => expect(spoken).toContain('それは本です。'))
-    turn = await screen.findByRole('group', { name: 'Your turn' })
+    turn = await screen.findByRole('group', { name: 'Lượt của bạn' })
     expect(within(turn).getByText('Cảm ơn.')).toBeInTheDocument()
-    fireEvent.click(within(turn).getByRole('button', { name: 'Almost' }))
+    fireEvent.click(within(turn).getByRole('button', { name: 'Gần được' }))
 
-    expect(await screen.findByText('Conversation done!')).toBeInTheDocument()
+    expect(await screen.findByText('Xong hội thoại!')).toBeInTheDocument()
     await waitFor(() => expect(saved).toHaveLength(1))
     expect(saved[0].attempts).toEqual([
       { skill: 'SPEAKING', sentenceId: 1, score: 100 },
       { skill: 'SPEAKING', sentenceId: 3, score: 65 },
     ])
-    expect(screen.getByRole('button', { name: 'Switch to Tanaka' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Đổi sang vai Tanaka' })).toBeInTheDocument()
   })
 
   it('hides the learner lines in challenge until a hint is asked', async () => {
     renderRoleplay(DIALOGUE.passage.key)
-    fireEvent.click(await screen.findByText('Challenge'))
-    fireEvent.click(screen.getByRole('button', { name: 'Start the conversation' }))
+    fireEvent.click(await screen.findByText('Thử thách'))
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu hội thoại' }))
 
-    const turn = await screen.findByRole('group', { name: 'Your turn' })
+    const turn = await screen.findByRole('group', { name: 'Lượt của bạn' })
     expect(within(turn).getByText('Đây là cái gì?')).toBeInTheDocument()
     expect(within(turn).queryByText('これは何ですか。')).not.toBeInTheDocument()
-    fireEvent.click(within(turn).getByRole('button', { name: 'Show the sentence' }))
-    expect(
-      within(turn).queryByRole('button', { name: 'Show the sentence' }),
-    ).not.toBeInTheDocument()
+    fireEvent.click(within(turn).getByRole('button', { name: 'Hiện câu' }))
+    expect(within(turn).queryByRole('button', { name: 'Hiện câu' })).not.toBeInTheDocument()
   })
 
   it('lets a line be skipped', async () => {
     renderRoleplay(DIALOGUE.passage.key)
-    fireEvent.click(await screen.findByRole('button', { name: 'Start the conversation' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Bắt đầu hội thoại' }))
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Skip this line' }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Skip this line' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Bỏ qua câu này' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Bỏ qua câu này' }))
 
-    expect(await screen.findByText('Conversation done!')).toBeInTheDocument()
-    expect(screen.getAllByText('Skipped')).toHaveLength(2)
+    expect(await screen.findByText('Xong hội thoại!')).toBeInTheDocument()
+    expect(screen.getAllByText('Đã bỏ qua')).toHaveLength(2)
   })
 
   it('says when the dialogue is not open', async () => {
     renderRoleplay('ja.passage.unknown')
-    expect(await screen.findByText('This dialogue is not open yet')).toBeInTheDocument()
+    expect(await screen.findByText('Hội thoại này chưa mở')).toBeInTheDocument()
   })
 })

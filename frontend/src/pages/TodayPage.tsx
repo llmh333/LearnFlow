@@ -16,9 +16,9 @@ import { SKILL_LABELS } from '@/lib/skillExercises'
 import type { TodayStep } from '@/types/domain'
 
 function greeting(hour: number): string {
-  if (hour < 11) return 'Good morning'
-  if (hour < 18) return 'Good afternoon'
-  return 'Good evening'
+  if (hour < 11) return 'Chào buổi sáng'
+  if (hour < 18) return 'Chào buổi chiều'
+  return 'Chào buổi tối'
 }
 
 /** Where a step opens; lessons, reviews and practice come back to Today when they finish. */
@@ -31,20 +31,20 @@ function stepPath(step: TodayStep): string {
 const STEP_ICONS = { REVIEW: SyncOutlined, LESSON: ReadOutlined, PRACTICE: AimOutlined }
 
 function stepTitle(step: TodayStep): string {
-  if (step.kind === 'REVIEW') return 'Review'
+  if (step.kind === 'REVIEW') return 'Ôn tập'
   if (step.kind === 'PRACTICE')
-    return `Practice ${SKILL_LABELS[step.skill ?? 'SPEAKING'].toLowerCase()}`
+    return `Luyện ${SKILL_LABELS[step.skill ?? 'SPEAKING'].toLowerCase()}`
   return step.title
 }
 
 function stepDetail(step: TodayStep): string {
   if (step.kind === 'REVIEW') {
-    const cards = `${step.cardCount} card${step.cardCount === 1 ? '' : 's'}`
+    const cards = `${step.cardCount} thẻ`
     const mistakes = step.mistakeCount ?? 0
-    return mistakes > 0 ? `${cards} · ${mistakes} mistake${mistakes === 1 ? '' : 's'}` : cards
+    return mistakes > 0 ? `${cards} · ${mistakes} lỗi` : cards
   }
-  if (step.kind === 'PRACTICE') return 'Your weakest skill · 5 sentences'
-  return 'New lesson'
+  if (step.kind === 'PRACTICE') return 'Kỹ năng yếu nhất · 5 câu'
+  return 'Bài mới'
 }
 
 function StepRow({ step }: { step: TodayStep }) {
@@ -71,7 +71,7 @@ function StepRow({ step }: { step: TodayStep }) {
         </span>
         <span className="text-xs text-slate-500 dark:text-slate-400">{stepDetail(step)}</span>
       </Flex>
-      {step.done && <span className="text-xs font-bold">Done</span>}
+      {step.done && <span className="text-xs font-bold">Xong</span>}
     </Flex>
   )
 }
@@ -89,7 +89,7 @@ export function TodayPage() {
     )
   }
   if (today.isError || !today.data) {
-    return <Alert type="error" showIcon message="Could not load today's plan." className="m-4" />
+    return <Alert type="error" showIcon message="Chưa tải được kế hoạch hôm nay." className="m-4" />
   }
 
   const plan = today.data
@@ -103,7 +103,7 @@ export function TodayPage() {
           {greeting(new Date().getHours())}!
         </h1>
         {plan.courseTitle && (
-          <p className="text-sm text-slate-500 dark:text-slate-400">Learning: {plan.courseTitle}</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Đang học: {plan.courseTitle}</p>
         )}
       </Flex>
 
@@ -120,9 +120,9 @@ export function TodayPage() {
             percent={goalPercent}
             strokeColor="#58cc02"
             format={() => `${plan.minutesToday}/${plan.goalMinutes}`}
-            aria-label={`${plan.minutesToday} of ${plan.goalMinutes} minutes today`}
+            aria-label={`Hôm nay học ${plan.minutesToday} trên ${plan.goalMinutes} phút`}
           />
-          <span className="text-xs font-semibold text-slate-500">minutes today</span>
+          <span className="text-xs font-semibold text-slate-500">phút hôm nay</span>
         </Flex>
         <Flex vertical align="center" gap={6}>
           <Flex
@@ -139,7 +139,7 @@ export function TodayPage() {
             {plan.streak.current}
           </Flex>
           <span className="text-xs font-semibold text-slate-500">
-            day streak{plan.streak.freezeUsedThisWeek ? ' · freeze used' : ''}
+            ngày liên tiếp{plan.streak.freezeUsedThisWeek ? ' · đã dùng ngày nghỉ' : ''}
           </span>
         </Flex>
       </Flex>
@@ -154,8 +154,8 @@ export function TodayPage() {
         <Alert
           type="info"
           showIcon
-          message="Nothing planned for today."
-          description="No reviews are due and there is no open lesson. Browse the path for more."
+          message="Hôm nay chưa có việc nào."
+          description="Không có thẻ tới hạn và không có bài đang mở. Bạn xem lộ trình để chọn bài nhé."
         />
       )}
 
@@ -167,15 +167,15 @@ export function TodayPage() {
           className="w-full"
           onClick={() => navigate(stepPath(next), { state: { from: 'today' } })}
         >
-          {plan.steps.some((s) => s.done) ? 'Continue' : 'Start'}
+          {plan.steps.some((s) => s.done) ? 'Học tiếp' : 'Bắt đầu'}
         </Button>
       ) : (
         plan.steps.length > 0 && (
           <Alert
             type="success"
             showIcon
-            message="All done for today!"
-            description="Come back tomorrow to keep your streak."
+            message="Xong việc hôm nay!"
+            description="Mai quay lại để giữ chuỗi ngày học nhé."
           />
         )
       )}

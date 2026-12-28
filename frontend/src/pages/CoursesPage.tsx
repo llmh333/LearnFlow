@@ -16,12 +16,12 @@ export function CoursesPage() {
     )
   }
   if (courses.isError || !courses.data) {
-    return <Alert type="error" showIcon message="Could not load the courses." />
+    return <Alert type="error" showIcon message="Chưa tải được danh sách khoá học." />
   }
 
   return (
     <Flex vertical gap={16} className="mx-auto w-full max-w-2xl px-4 py-6">
-      <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">Courses</h1>
+      <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">Khoá học</h1>
       {courses.data.map((course) => {
         const lessons = course.units.reduce((n, u) => n + u.lessons.length, 0)
         return (
@@ -45,7 +45,7 @@ export function CoursesPage() {
                   </span>
                 )}
                 <span className="text-xs font-semibold text-slate-400">
-                  {course.units.length} units · {lessons} lessons
+                  {course.units.length} chương · {lessons} bài
                 </span>
               </Flex>
               <RightOutlined className="text-slate-400" />

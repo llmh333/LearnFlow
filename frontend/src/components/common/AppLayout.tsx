@@ -26,17 +26,17 @@ import { isMockAvailable, isMockMode, setMockMode } from '@/mock'
 import { useUiStore } from '@/stores/uiStore'
 
 const NAV_ITEMS = [
-  { to: '/today', label: 'Today', emoji: '🏠' },
-  { to: '/courses', label: 'Learning Path', emoji: '🗺️' },
-  { to: '/review', label: 'Review', emoji: '🔁' },
-  { to: '/practice', label: 'Practice', emoji: '🎯', badge: 'New' },
-  { to: '/vocabulary', label: 'Vocabulary', emoji: '📖' },
-  { to: '/grammar', label: 'Grammar', emoji: '📘' },
-  { to: '/ai-tutor', label: 'AI Tutor', emoji: '💬', badge: 'Live' },
-  { to: '/me', label: 'Me & Progress', emoji: '🏆' },
+  { to: '/today', label: 'Hôm nay', emoji: '🏠' },
+  { to: '/courses', label: 'Lộ trình', emoji: '🗺️' },
+  { to: '/review', label: 'Ôn tập', emoji: '🔁' },
+  { to: '/practice', label: 'Luyện tập', emoji: '🎯' },
+  { to: '/vocabulary', label: 'Từ vựng', emoji: '📖' },
+  { to: '/grammar', label: 'Ngữ pháp', emoji: '📘' },
+  { to: '/ai-tutor', label: 'AI Tutor', emoji: '💬' },
+  { to: '/me', label: 'Tôi và tiến độ', emoji: '🏆' },
 ]
 
-const WEEKDAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
+const WEEKDAY_LETTERS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
 
 /** Day letter of an ISO date (`2026-12-09`), read as a calendar date with no time zone shift. */
 function weekdayLetter(isoDate: string) {
@@ -120,12 +120,16 @@ export function AppLayout() {
           {/* Streak Flame Pill with Ant Design Tooltip */}
           {streak && showStreakPill && (
             <Tooltip
-              title={streak.studiedToday ? 'Streak kept today!' : 'Study today to keep your streak'}
+              title={
+                streak.studiedToday
+                  ? 'Hôm nay bạn đã giữ được chuỗi ngày học!'
+                  : 'Học hôm nay để giữ chuỗi ngày học'
+              }
             >
               <Flex
                 align="center"
                 gap={6}
-                aria-label={`${streak.current} day streak`}
+                aria-label={`Chuỗi ${streak.current} ngày`}
                 className={cn(
                   'rounded-2xl border-2 px-3 py-1.5 text-xs font-black',
                   streak.studiedToday
@@ -139,9 +143,7 @@ export function AppLayout() {
                     streak.studiedToday ? 'text-amber-500' : 'text-slate-300',
                   )}
                 />
-                <span>
-                  {streak.current} {streak.current === 1 ? 'Day' : 'Days'}
-                </span>
+                <span>{streak.current} ngày</span>
               </Flex>
             </Tooltip>
           )}
@@ -154,14 +156,14 @@ export function AppLayout() {
               className="rounded-2xl border-2 border-emerald-200 bg-[#D7FFB8] px-3 py-1 text-xs font-bold text-[#347800] dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
             >
               <span className="h-2 w-2 rounded-full bg-[#58CC02] animate-pulse" />
-              <span>Mock Data</span>
+              <span>Dữ liệu giả</span>
               <button
                 type="button"
                 onClick={toggleMockMode}
                 className="ml-1 text-[10px] font-extrabold underline opacity-80 hover:opacity-100 cursor-pointer"
-                title="Switch to Real Backend"
+                title="Chuyển sang máy chủ thật"
               >
-                Off
+                Tắt
               </button>
             </Flex>
           ) : (
@@ -191,13 +193,13 @@ export function AppLayout() {
             type="button"
             onClick={() => setProfileOpen(true)}
             className="flex items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-all dark:border-[#2B3940] dark:bg-[#1B272C] dark:text-slate-200 cursor-pointer select-none"
-            title="Learning profile settings"
+            title="Cài đặt học tập"
           >
             <Avatar size={26} style={{ backgroundColor: '#1CB0F6', fontWeight: 800, fontSize: 12 }}>
               {userInitial}
             </Avatar>
             <span className="hidden md:inline font-bold max-w-[110px] truncate">
-              {user?.displayName || 'Learner'}
+              {user?.displayName || 'Người học'}
             </span>
             <SettingOutlined className="!hidden text-slate-400 sm:!inline-flex" />
           </button>
@@ -209,14 +211,14 @@ export function AppLayout() {
             onClick={() => setLogoutConfirmOpen(true)}
             icon={<LogoutOutlined />}
             className="hidden sm:inline-flex !rounded-xl !border-2 !border-slate-200 !h-9 text-xs font-bold dark:!border-[#2B3940]"
-            title="Log out"
+            title="Đăng xuất"
           />
 
           {/* Mobile Menu Hamburger */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
+            aria-label="Mở hoặc đóng menu"
             className="rounded-2xl border-2 border-slate-200 p-2 text-slate-600 hover:bg-slate-100 sm:hidden dark:border-[#2B3940] dark:text-slate-300 dark:hover:bg-[#1B272C]"
           >
             {mobileMenuOpen ? <CloseOutlined /> : <MenuOutlined />}
@@ -242,17 +244,12 @@ export function AppLayout() {
                   )
                 }
               >
-                {({ isActive }) => (
+                {() => (
                   <Flex align="center" gap={12}>
                     <span className="text-lg transition-transform group-hover:scale-110">
                       {item.emoji}
                     </span>
                     <span>{item.label}</span>
-                    {item.badge && !isActive && (
-                      <span className="rounded-full bg-[#1CB0F6] px-1.5 py-0.5 text-[10px] font-black text-white">
-                        {item.badge}
-                      </span>
-                    )}
                   </Flex>
                 )}
               </NavLink>
@@ -263,11 +260,10 @@ export function AppLayout() {
           <div className="rounded-3xl border-2 border-b-4 border-amber-200 bg-[#FFF5CC] p-4 text-[#A16800] dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200 shadow-xs">
             <Flex align="center" gap={8} className="mb-2">
               <Flowy size={32} className="animate-bounce-playful" />
-              <span className="text-xs font-black uppercase tracking-wider">Flowy Companion</span>
+              <span className="text-xs font-black uppercase tracking-wider">Flowy nhắn bạn</span>
             </Flex>
             <p className="text-xs leading-relaxed font-bold">
-              &quot;Languages bring people together! Practice 10 minutes a day with learners around
-              the world.&quot;
+              Học ít mà đều tốt hơn học dồn. Hôm nay bạn dành 10 phút nhé.
             </p>
           </div>
         </aside>
@@ -284,10 +280,10 @@ export function AppLayout() {
             <Flex align="center" justify="space-between" className="mb-3">
               <Flex align="center" gap={8}>
                 <QuestTargetBadge size={22} />
-                <h3 className="font-black text-slate-800 dark:text-white text-sm">Daily Quests</h3>
+                <h3 className="font-black text-slate-800 dark:text-white text-sm">Việc hôm nay</h3>
               </Flex>
               <span className="text-xs font-bold text-[#58CC02]">
-                {stepsDone} / {steps.length} Done
+                {stepsDone} / {steps.length} xong
               </span>
             </Flex>
 
@@ -301,7 +297,7 @@ export function AppLayout() {
             <div className="space-y-3">
               {steps.length === 0 && (
                 <p className="text-xs text-slate-400">
-                  {today.isLoading ? 'Loading your plan…' : 'Nothing planned for today yet.'}
+                  {today.isLoading ? 'Đang tải kế hoạch…' : 'Hôm nay chưa có việc nào.'}
                 </p>
               )}
               {steps.map((step, index) => (
@@ -326,10 +322,10 @@ export function AppLayout() {
                     </p>
                     <p className="text-[11px] text-slate-400">
                       {step.done
-                        ? 'Completed today'
+                        ? 'Đã xong hôm nay'
                         : step.kind === 'REVIEW'
-                          ? `${step.cardCount} cards to review`
-                          : 'Next lesson'}
+                          ? `${step.cardCount} thẻ cần ôn`
+                          : 'Bài tiếp theo'}
                     </p>
                   </div>
                 </NavLink>
@@ -341,7 +337,7 @@ export function AppLayout() {
           <div className="rounded-3xl border-2 border-b-4 border-slate-200 bg-white p-5 dark:border-[#2B3940] dark:bg-[#1B272C] shadow-xs">
             <Flex align="center" gap={8} className="mb-3">
               <StreakFlameBadge size={22} />
-              <h3 className="font-black text-slate-800 dark:text-white text-sm">Weekly Streak</h3>
+              <h3 className="font-black text-slate-800 dark:text-white text-sm">Tuần này</h3>
             </Flex>
             <div className="grid grid-cols-7 gap-1.5 text-center">
               {lastWeek.map((day, index) => {
@@ -377,20 +373,20 @@ export function AppLayout() {
               <Flex align="center" gap={8}>
                 <TrophyFilled className="text-amber-500 text-base" />
                 <h3 className="font-black text-slate-800 dark:text-white text-sm truncate">
-                  {currentCourse ? currentCourse.title : 'Your learning path'}
+                  {currentCourse ? currentCourse.title : 'Lộ trình của bạn'}
                 </h3>
               </Flex>
               <NavLink
                 to="/courses"
                 className="shrink-0 text-[11px] font-bold text-[#1CB0F6] hover:underline"
               >
-                Open Path
+                Mở lộ trình
               </NavLink>
             </Flex>
             <p className="text-xs text-slate-500 mb-3">
               {currentCourse
-                ? `${currentCourse.lessonsDone} of ${currentCourse.lessonsTotal} lessons done`
-                : 'Finish a lesson to see your progress here.'}
+                ? `Xong ${currentCourse.lessonsDone} trên ${currentCourse.lessonsTotal} bài`
+                : 'Học xong một bài là tiến độ hiện ở đây.'}
             </p>
             <Progress
               percent={coursePercent}
@@ -399,8 +395,8 @@ export function AppLayout() {
               className="!mb-1"
             />
             <Flex justify="space-between" className="text-[11px] font-bold text-slate-400 mt-1.5">
-              <span>Foundation</span>
-              <span className="text-[#58CC02]">{coursePercent}% done</span>
+              <span>Đã học</span>
+              <span className="text-[#58CC02]">{coursePercent}%</span>
             </Flex>
           </div>
         </aside>
@@ -456,7 +452,7 @@ export function AppLayout() {
             }}
             className="w-full !rounded-2xl font-bold"
           >
-            Log out
+            Đăng xuất
           </Button>
         </Flex>
       </Drawer>

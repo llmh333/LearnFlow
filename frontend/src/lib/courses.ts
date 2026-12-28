@@ -1,5 +1,3 @@
-import type { LearningGoal } from '@/types/domain'
-
 export interface CourseDefinition {
   code: string
   name: string
@@ -13,29 +11,30 @@ export interface CourseDefinition {
 export const COURSES: CourseDefinition[] = [
   {
     code: 'en',
-    name: 'English (Tiếng Anh)',
+    name: 'Tiếng Anh',
     nativeName: 'English',
     flag: '🇬🇧',
-    tagline: 'Toàn cầu • Công việc • Du học',
-    description: 'Phát triển phản xạ tự nhiên, ngữ pháp chuẩn xác và từ vựng phong phú.',
+    tagline: 'A1 • A2',
+    description:
+      'Từ chào hỏi tới hội thoại hằng ngày, có phiên âm và ngữ pháp giải thích bằng tiếng Việt.',
     defaultLevel: 'A1',
   },
   {
     code: 'zh',
-    name: 'Chinese (Tiếng Trung)',
+    name: 'Tiếng Trung',
     nativeName: '中文 (普通话)',
     flag: '🇨🇳',
-    tagline: 'Pinyin • Hán tự • HSK Chuẩn',
-    description: 'Nắm vững 4 thanh điệu, quy tắc viết Hán tự và phản xạ giao tiếp đời sống.',
+    tagline: 'Pinyin • Chữ Hán • HSK 1',
+    description: 'Bắt đầu từ Pinyin và thanh điệu, rồi tới chào hỏi và gia đình.',
     defaultLevel: 'HSK 1',
   },
   {
     code: 'ja',
-    name: 'Japanese (Tiếng Nhật)',
+    name: 'Tiếng Nhật',
     nativeName: '日本語',
     flag: '🇯🇵',
-    tagline: 'Kana • Kanji • JLPT',
-    description: 'Học chắc Hiragana, Katakana, Hán tự Kanji và phản xạ ngữ pháp chuẩn Nhật.',
+    tagline: 'Kana • N5',
+    description: 'Học Hiragana và Katakana trước, rồi tới từ, ngữ pháp và hội thoại N5.',
     defaultLevel: 'N5',
   },
 ]
@@ -45,39 +44,6 @@ export const COURSES_BY_CODE: Record<string, CourseDefinition> = COURSES.reduce(
   {},
 )
 
-export interface GoalOption {
-  goal: LearningGoal
-  title: string
-  subtitle: string
-  iconEmoji: string
-  description: string
-}
-
-export const GOAL_OPTIONS: GoalOption[] = [
-  {
-    goal: 'CONVERSATION',
-    title: 'Giao tiếp hàng ngày',
-    subtitle: 'Nói tự tin • Tự nhiên • Không sợ sai',
-    iconEmoji: '💬',
-    description: 'Rèn luyện phản xạ hội thoại, phát âm chuẩn và các mẫu câu thông dụng nhất.',
-  },
-  {
-    goal: 'TRAVEL',
-    title: 'Du lịch & Trải nghiệm',
-    subtitle: 'Khám phá văn hóa • Đi lại tự tin',
-    iconEmoji: '✈️',
-    description: 'Hỏi đường, gọi món ăn, đi tàu xe, check-in khách sạn và mua sắm dễ dàng.',
-  },
-  {
-    goal: 'JLPT',
-    title: 'Thi chứng chỉ & Sự nghiệp',
-    subtitle: 'IELTS / HSK / JLPT • Đi làm & Du học',
-    iconEmoji: '🎓',
-    description:
-      'Chinh phục các cấp bậc chứng chỉ quốc tế và mở rộng cơ hội phát triển nghề nghiệp.',
-  },
-]
-
 export interface DailyTargetOption {
   minutes: number
   label: string
@@ -86,10 +52,15 @@ export interface DailyTargetOption {
 }
 
 export const DAILY_TARGET_OPTIONS: DailyTargetOption[] = [
-  { minutes: 5, label: '5 phút / ngày', tagline: 'Nhẹ nhàng • Dễ duy trì' },
-  { minutes: 10, label: '10 phút / ngày', tagline: 'Đều đặn • Rất hiệu quả', recommended: true },
-  { minutes: 15, label: '15 phút / ngày', tagline: 'Tăng tốc • Tiến bộ nhanh' },
-  { minutes: 20, label: '20 phút / ngày', tagline: 'Bứt phá • Chuyên sâu' },
+  { minutes: 5, label: '5 phút / ngày', tagline: 'Nhẹ nhàng, dễ giữ thói quen' },
+  {
+    minutes: 10,
+    label: '10 phút / ngày',
+    tagline: 'Vừa đủ cho một bài mới và phần ôn',
+    recommended: true,
+  },
+  { minutes: 15, label: '15 phút / ngày', tagline: 'Thêm thời gian luyện nghe và nói' },
+  { minutes: 20, label: '20 phút / ngày', tagline: 'Dành cho ngày rảnh' },
 ]
 
 /**

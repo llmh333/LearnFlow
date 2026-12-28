@@ -25,7 +25,7 @@ describe('ChangePasswordPage', () => {
     vi.clearAllMocks()
     useAuthStore.setState({
       token: 'old-access-token',
-      user: { id: 1, email: 'user@example.com', displayName: 'Learner' },
+      user: { id: 1, email: 'user@example.com', displayName: 'Người học' },
       status: 'authenticated',
     })
   })
@@ -66,7 +66,7 @@ describe('ChangePasswordPage', () => {
     vi.mocked(changePassword).mockResolvedValueOnce({
       token: 'new-refreshed-token',
       expiresAt: '2026-11-21T00:00:00Z',
-      user: { id: 1, email: 'user@example.com', displayName: 'Learner' },
+      user: { id: 1, email: 'user@example.com', displayName: 'Người học' },
     })
 
     renderChangePasswordPage()
@@ -98,7 +98,7 @@ describe('ChangePasswordPage', () => {
     const { changePassword } = await import('@/api/auth')
     vi.mocked(changePassword).mockRejectedValueOnce(
       new ApiError(400, 'Validation failed', {
-        currentPassword: 'Mật khẩu hiện tại không chính xác',
+        currentPassword: 'Current password is incorrect',
       }),
     )
 
@@ -115,6 +115,6 @@ describe('ChangePasswordPage', () => {
 
     fireEvent.click(submitBtn)
 
-    expect(await screen.findByText('Mật khẩu hiện tại không chính xác')).toBeInTheDocument()
+    expect(await screen.findByText('Mật khẩu hiện tại chưa đúng.')).toBeInTheDocument()
   })
 })

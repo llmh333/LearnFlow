@@ -10,12 +10,14 @@ export function NotFoundPage() {
       <span className="text-6xl" aria-hidden>
         🧭
       </span>
-      <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">Page not found</h1>
+      <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">
+        Không tìm thấy trang
+      </h1>
       <p className="text-slate-500 dark:text-slate-400">
-        This page does not exist. It may have moved, or the link is incomplete.
+        Trang này không tồn tại. Có thể địa chỉ đã đổi hoặc bị thiếu.
       </p>
       <Button type="button" variant="primary" className="w-full" onClick={() => navigate('/today')}>
-        Go to today
+        Về trang Hôm nay
       </Button>
     </Flex>
   )

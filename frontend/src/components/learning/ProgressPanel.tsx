@@ -7,12 +7,12 @@ import type { CardTarget, LearnerProgress } from '@/types/domain'
 
 const TARGET_LABELS: Record<CardTarget, string> = {
   KANA: 'Kana',
-  WORD: 'Words',
-  HAN_CHARACTER: 'Characters',
-  GRAMMAR_POINT: 'Grammar',
+  WORD: 'Từ',
+  HAN_CHARACTER: 'Chữ Hán',
+  GRAMMAR_POINT: 'Ngữ pháp',
 }
 
-const WEEKDAY = new Intl.DateTimeFormat('en', { weekday: 'narrow' })
+const WEEKDAY = new Intl.DateTimeFormat('vi', { weekday: 'narrow' })
 
 /** The progress screen (§4.9): streak and week, courses, what is known, and can-do statements. */
 export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
@@ -26,12 +26,12 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
   const maxMinutes = Math.max(progress.goalMinutes, ...progress.lastWeek.map((d) => d.minutes))
   return (
     <Flex vertical gap={20}>
-      <section aria-label="This week">
+      <section aria-label="Tuần này">
         <Flex align="center" justify="space-between" className="mb-3">
-          <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">This week</h2>
+          <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">Tuần này</h2>
           <Flex align="center" gap={4} className="font-black text-[#A16800] dark:text-amber-300">
             <FireFilled />
-            <span>{progress.streak.current} day streak</span>
+            <span>{progress.streak.current} ngày liên tiếp</span>
           </Flex>
         </Flex>
         <div className="grid grid-cols-7 items-end gap-2">
@@ -44,7 +44,7 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
                     day.studied ? 'bg-[#58cc02]' : 'bg-slate-200 dark:bg-slate-700',
                   )}
                   style={{ height: `${Math.max(6, (day.minutes / maxMinutes) * 100)}%` }}
-                  title={`${day.minutes} min`}
+                  title={`${day.minutes} phút`}
                 />
               </div>
               <span className="text-[11px] font-semibold text-slate-500">
@@ -55,15 +55,15 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
         </div>
       </section>
 
-      <section aria-label="Courses">
-        <h2 className="mb-3 text-lg font-extrabold text-slate-800 dark:text-slate-100">Courses</h2>
+      <section aria-label="Khoá học">
+        <h2 className="mb-3 text-lg font-extrabold text-slate-800 dark:text-slate-100">Khoá học</h2>
         <Flex vertical gap={10}>
           {progress.courses.map((c) => (
             <Flex key={c.key} vertical gap={2}>
               <Flex justify="space-between" className="text-sm font-semibold">
                 <span>{c.title}</span>
                 <span className="text-slate-500">
-                  {c.lessonsDone}/{c.lessonsTotal} lessons
+                  {c.lessonsDone}/{c.lessonsTotal} bài
                 </span>
               </Flex>
               <Progress
@@ -78,9 +78,9 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
         </Flex>
       </section>
 
-      <section aria-label="What you know">
+      <section aria-label="Bạn đã biết">
         <h2 className="mb-3 text-lg font-extrabold text-slate-800 dark:text-slate-100">
-          What you know
+          Bạn đã biết
         </h2>
         <div className="grid grid-flow-col auto-cols-fr gap-2">
           {items.map((item) => (
@@ -94,28 +94,26 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
                 {(item.byMastery.FAMILIAR ?? 0) + (item.byMastery.MASTERED ?? 0)}
               </span>
               <span className="text-xs font-semibold text-slate-500">
-                {TARGET_LABELS[item.target]} known
+                {TARGET_LABELS[item.target]} đã nhớ
               </span>
               <span className="text-[11px] text-slate-400">
-                {item.byMastery.LEARNING ?? 0} learning
+                {item.byMastery.LEARNING ?? 0} đang học
               </span>
             </Flex>
           ))}
         </div>
       </section>
 
-      <section aria-label="Skills">
-        <h2 className="mb-1 text-lg font-extrabold text-slate-800 dark:text-slate-100">Skills</h2>
-        <p className="mb-3 text-xs text-slate-500">
-          Average of your lesson and practice exercises over the last 30 days.
-        </p>
+      <section aria-label="Kỹ năng">
+        <h2 className="mb-1 text-lg font-extrabold text-slate-800 dark:text-slate-100">Kỹ năng</h2>
+        <p className="mb-3 text-xs text-slate-500">Điểm trung bình các bài trong 30 ngày qua.</p>
         <Flex vertical gap={10}>
           {progress.skills.map((s) => (
             <Flex key={s.skill} vertical gap={2}>
               <Flex justify="space-between" className="text-sm font-semibold">
                 <span>{SKILL_LABELS[s.skill]}</span>
                 <span className="text-slate-500">
-                  {s.score === null ? 'Not practised yet' : `${s.score}%`}
+                  {s.score === null ? 'Chưa luyện' : `${s.score}%`}
                 </span>
               </Flex>
               <Progress
@@ -123,25 +121,23 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
                 showInfo={false}
                 strokeColor="#ce82ff"
                 size="small"
-                aria-label={`${SKILL_LABELS[s.skill]} score`}
+                aria-label={`Điểm ${SKILL_LABELS[s.skill]}`}
               />
             </Flex>
           ))}
         </Flex>
       </section>
 
-      <section aria-label="Memory">
-        <h2 className="mb-1 text-lg font-extrabold text-slate-800 dark:text-slate-100">Memory</h2>
-        <p className="mb-3 text-xs text-slate-500">
-          How often you remembered in review, last 30 days.
-        </p>
+      <section aria-label="Trí nhớ">
+        <h2 className="mb-1 text-lg font-extrabold text-slate-800 dark:text-slate-100">Trí nhớ</h2>
+        <p className="mb-3 text-xs text-slate-500">Tỉ lệ bạn nhớ đúng khi ôn, trong 30 ngày qua.</p>
         {progress.memory.rate === null ? (
-          <p className="text-sm text-slate-500">No reviews yet.</p>
+          <p className="text-sm text-slate-500">Bạn chưa ôn lần nào.</p>
         ) : (
           <Flex vertical gap={2}>
             <Flex justify="space-between" className="text-sm font-semibold">
               <span>
-                {progress.memory.correct} of {progress.memory.answers} remembered
+                Nhớ {progress.memory.correct} / {progress.memory.answers} lần
               </span>
               <span className="text-slate-500">{progress.memory.rate}%</span>
             </Flex>
@@ -150,18 +146,18 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
               showInfo={false}
               strokeColor="#1cb0f6"
               size="small"
-              aria-label="Memory rate"
+              aria-label="Tỉ lệ nhớ"
             />
           </Flex>
         )}
       </section>
 
-      <section aria-label="You can now">
+      <section aria-label="Bạn đã làm được">
         <h2 className="mb-3 text-lg font-extrabold text-slate-800 dark:text-slate-100">
-          You can now…
+          Bạn đã làm được…
         </h2>
         {progress.canDo.length === 0 ? (
-          <p className="text-sm text-slate-500">Finish a unit to see what you can do with it.</p>
+          <p className="text-sm text-slate-500">Học xong một chương để xem bạn làm được gì.</p>
         ) : (
           <Flex vertical gap={10}>
             {progress.canDo.map((c) => (

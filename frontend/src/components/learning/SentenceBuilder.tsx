@@ -32,7 +32,7 @@ export function SentenceBuilder({
   return (
     <Flex vertical gap={20} align="center" className="w-full">
       <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-        Put the pieces in order
+        Xếp các mảnh thành câu
       </p>
       <span
         lang="vi"
@@ -43,7 +43,7 @@ export function SentenceBuilder({
       <Flex
         wrap
         gap={8}
-        aria-label="Your sentence"
+        aria-label="Câu của bạn"
         className="min-h-14 w-full max-w-md rounded-2xl border-2 border-dashed border-slate-300 p-2 dark:border-slate-600"
       >
         {placed.map((i) => (
@@ -60,7 +60,7 @@ export function SentenceBuilder({
           </Button>
         ))}
       </Flex>
-      <Flex wrap gap={8} justify="center" className="w-full max-w-md" aria-label="Pieces">
+      <Flex wrap gap={8} justify="center" className="w-full max-w-md" aria-label="Các mảnh">
         {pieces.map((piece, i) => (
           <Button
             key={i}
@@ -84,7 +84,7 @@ export function SentenceBuilder({
           disabled={!complete}
           onClick={check}
         >
-          Check
+          Kiểm tra
         </Button>
       ) : (
         <Flex
@@ -101,7 +101,7 @@ export function SentenceBuilder({
         >
           <Flex align="center" gap={8} className="text-lg font-extrabold">
             {result ? <CheckCircleFilled /> : <CloseCircleFilled />}
-            <span lang={study.code || undefined}>{result ? 'Correct!' : sentence.text}</span>
+            <span lang={study.code || undefined}>{result ? 'Đúng rồi!' : sentence.text}</span>
           </Flex>
           <Button
             type="button"
@@ -109,7 +109,7 @@ export function SentenceBuilder({
             className="w-full"
             onClick={() => onDone(result)}
           >
-            Continue
+            Tiếp tục
           </Button>
         </Flex>
       )}

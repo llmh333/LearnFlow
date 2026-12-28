@@ -106,6 +106,34 @@ class AccountServiceTest {
     }
 
     @Test
+    void updateProfile_choosingALanguageEndsTheOnboarding() {
+        givenProfile("Asia/Ho_Chi_Minh");
+        when(languageService.findEnabled("en")).thenReturn(Optional.of(EN));
+
+        var response =
+                service()
+                        .updateProfile(
+                                1L,
+                                new UpdateProfileRequest(null, null, 10, null, "en", null, null));
+
+        assertThat(response.goal()).isNull();
+        assertThat(response.onboardedAt()).isEqualTo(NOW);
+    }
+
+    @Test
+    void updateProfile_otherChangesDoNotEndTheOnboarding() {
+        givenProfile("Asia/Ho_Chi_Minh");
+
+        var response =
+                service()
+                        .updateProfile(
+                                1L,
+                                new UpdateProfileRequest(null, null, 15, null, null, null, null));
+
+        assertThat(response.onboardedAt()).isNull();
+    }
+
+    @Test
     void updateProfile_switchesToAnEnabledStudyLanguage() {
         givenProfile("Asia/Ho_Chi_Minh");
         when(languageService.findEnabled("en")).thenReturn(Optional.of(EN));

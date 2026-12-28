@@ -50,10 +50,10 @@ export interface SkillPart {
 
 /** How each skill is named in the app. */
 export const SKILL_LABELS: Record<Skill, string> = {
-  LISTENING: 'Listening',
-  READING: 'Reading',
-  SPEAKING: 'Speaking',
-  WRITING: 'Writing',
+  LISTENING: 'Nghe',
+  READING: 'Đọc',
+  SPEAKING: 'Nói',
+  WRITING: 'Viết',
 }
 
 /** A picture for each skill on the practice page. */

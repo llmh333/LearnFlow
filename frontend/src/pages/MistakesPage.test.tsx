@@ -82,20 +82,20 @@ describe('MistakesPage', () => {
     renderPage()
 
     expect(await screen.findByText('これは本です。')).toBeInTheDocument()
-    expect(screen.getByText('1/2 fixed')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Practise now' })).toBeInTheDocument()
+    expect(screen.getByText('Đã sửa 1/2')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Luyện ngay' })).toBeInTheDocument()
     expect(screen.getByText('私は学生がです')).toBeInTheDocument()
     expect(screen.getByText('私は学生です')).toBeInTheDocument()
     expect(screen.getByText('Không dùng が trước です ở đây.')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByText('Fixed'))
-    expect(await screen.findByText('Nothing fixed yet')).toBeInTheDocument()
+    fireEvent.click(screen.getByText('Đã sửa'))
+    expect(await screen.findByText('Chưa sửa lỗi nào')).toBeInTheDocument()
   })
 
   it('asks AI about one mistake', async () => {
     renderPage()
 
-    const askButtons = await screen.findAllByRole('button', { name: /Ask AI/ })
+    const askButtons = await screen.findAllByRole('button', { name: /✨ Hỏi AI/ })
     fireEvent.click(askButtons[1])
     fireEvent.click(await screen.findByRole('button', { name: 'Vì sao câu này sai?' }))
 

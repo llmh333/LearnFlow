@@ -80,7 +80,7 @@ export function ChoiceQuestion({
         >
           <Flex align="center" gap={8} className="text-lg font-extrabold">
             {correct ? <CheckCircleFilled /> : <CloseCircleFilled />}
-            <span>{correct ? 'Correct!' : `Answer: ${answer}`}</span>
+            <span>{correct ? 'Đúng rồi!' : `Đáp án: ${answer}`}</span>
           </Flex>
           <Button
             type="button"
@@ -88,7 +88,7 @@ export function ChoiceQuestion({
             className="w-full"
             onClick={() => onAnswer(correct, responseMs)}
           >
-            Continue
+            Tiếp tục
           </Button>
         </Flex>
       )}

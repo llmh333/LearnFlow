@@ -63,9 +63,6 @@ public class AccountService {
         }
         if (request.goal() != null) {
             profile.setGoal(request.goal());
-            if (profile.getOnboardedAt() == null) {
-                profile.setOnboardedAt(Instant.now(clock));
-            }
         }
         if (request.dailyMinutes() != null) {
             if (!DAILY_MINUTES.contains(request.dailyMinutes())) {
@@ -84,6 +81,11 @@ public class AccountService {
                                     new BadRequestException(
                                             "studyLanguage",
                                             "must be a language the app teaches")));
+        }
+        // Onboarding ends by saving the language to study; it no longer asks for a goal.
+        if (profile.getOnboardedAt() == null
+                && (request.studyLanguage() != null || request.goal() != null)) {
+            profile.setOnboardedAt(Instant.now(clock));
         }
         if (request.reminderEnabled() != null) {
             profile.setReminderEnabled(request.reminderEnabled());

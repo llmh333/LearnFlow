@@ -27,7 +27,7 @@ export function UnitTestPage() {
       to={coursePath(courseKey)}
       className="flex items-center gap-2 text-sm font-semibold text-slate-500"
     >
-      <ArrowLeftOutlined /> Back to the course
+      <ArrowLeftOutlined /> Về khoá học
     </Link>
   )
 
@@ -42,7 +42,7 @@ export function UnitTestPage() {
     return (
       <Flex vertical gap={16} className="mx-auto w-full max-w-xl px-4 py-6">
         {back}
-        <Alert type="info" showIcon message="This test is not available right now." />
+        <Alert type="info" showIcon message="Bài kiểm tra này hiện chưa mở được." />
       </Flex>
     )
   }
@@ -52,7 +52,7 @@ export function UnitTestPage() {
     <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
       {back}
       <h1 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">
-        Test: {test.data.title}
+        Kiểm tra: {test.data.title}
       </h1>
       {result ? (
         <Flex vertical gap={16} align="center" role="status">
@@ -61,8 +61,8 @@ export function UnitTestPage() {
           </span>
           <p className="text-center text-lg font-bold text-slate-700 dark:text-slate-200">
             {result.passed
-              ? `Passed! ${result.testedOutLessonKeys.length} lessons skipped.`
-              : `Not yet: you need ${result.passScore}% to skip this unit.`}
+              ? `Đạt rồi! Bạn bỏ qua được ${result.testedOutLessonKeys.length} bài.`
+              : `Chưa đạt: cần ${result.passScore}% để bỏ qua chương này.`}
           </p>
           <Button
             type="button"
@@ -70,7 +70,7 @@ export function UnitTestPage() {
             className="w-full"
             onClick={() => navigate(coursePath(courseKey))}
           >
-            Back to the course
+            Về khoá học
           </Button>
         </Flex>
       ) : started ? (
@@ -94,9 +94,8 @@ export function UnitTestPage() {
       ) : (
         <Flex vertical gap={16}>
           <p className="text-slate-600 dark:text-slate-300">
-            Answer {Math.min(MAX_QUESTIONS, questions.length)} questions. Score{' '}
-            {test.data.passScore}% or more to skip every lesson of this unit; what it teaches still
-            comes back in your reviews.
+            Trả lời {Math.min(MAX_QUESTIONS, questions.length)} câu. Đạt từ {test.data.passScore}%
+            là bạn bỏ qua được cả chương này; những gì chương dạy vẫn quay lại trong phần ôn tập.
           </p>
           <Button
             type="button"
@@ -106,12 +105,12 @@ export function UnitTestPage() {
               setStarted(true)
             }}
           >
-            Start the test
+            Bắt đầu kiểm tra
           </Button>
         </Flex>
       )}
       {testOut.isError && (
-        <Alert type="error" showIcon message="Could not save the test result. Please try again." />
+        <Alert type="error" showIcon message="Chưa lưu được kết quả. Bạn thử lại nhé." />
       )}
     </Flex>
   )

@@ -62,7 +62,7 @@ export function AskAiDrawer({
     <Drawer
       open={open}
       onClose={onClose}
-      title={`Ask AI · ${title}`}
+      title={`Hỏi AI · ${title}`}
       placement="right"
       size="min(420px, 100vw)"
     >
@@ -102,7 +102,7 @@ export function AskAiDrawer({
           ))}
         </Flex>
         <Input.TextArea
-          aria-label="Your question"
+          aria-label="Câu hỏi của bạn"
           placeholder="Hỏi điều bạn chưa hiểu…"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
@@ -115,7 +115,7 @@ export function AskAiDrawer({
           disabled={!question.trim() || explain.isPending}
           onClick={() => ask(question)}
         >
-          Ask
+          Hỏi
         </Button>
       </Flex>
     </Drawer>

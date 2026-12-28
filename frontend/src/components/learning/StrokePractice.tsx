@@ -9,10 +9,10 @@ const RATINGS: {
   label: string
   variant: 'danger' | 'yellow' | 'primary' | 'sky'
 }[] = [
-  { rating: 'AGAIN', label: 'Again', variant: 'danger' },
-  { rating: 'HARD', label: 'Hard', variant: 'yellow' },
-  { rating: 'GOOD', label: 'Good', variant: 'primary' },
-  { rating: 'EASY', label: 'Easy', variant: 'sky' },
+  { rating: 'AGAIN', label: 'Quên', variant: 'danger' },
+  { rating: 'HARD', label: 'Khó', variant: 'yellow' },
+  { rating: 'GOOD', label: 'Được', variant: 'primary' },
+  { rating: 'EASY', label: 'Dễ', variant: 'sky' },
 ]
 
 /**
@@ -38,13 +38,13 @@ export function StrokePractice({ kana, onRate }: { kana: Kana; onRate: (rating: 
         </span>
       </Flex>
       <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400">
-        Write this kana on paper, then check the strokes.
+        Viết chữ này ra giấy, rồi so lại thứ tự nét.
       </p>
       {revealed ? (
         <Flex vertical gap={16} align="center" className="w-full">
           <WordStrokeOrder word={kana.character} languageCode="ja" />
           <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
-            How did you do?
+            Bạn viết thế nào?
           </p>
           <div className="grid w-full max-w-md grid-cols-2 gap-3 sm:grid-cols-4">
             {RATINGS.map(({ rating, label, variant }) => (
@@ -61,7 +61,7 @@ export function StrokePractice({ kana, onRate }: { kana: Kana; onRate: (rating: 
           className="w-full max-w-md"
           onClick={() => setRevealed(true)}
         >
-          Show stroke order
+          Xem thứ tự nét
         </Button>
       )}
     </Flex>

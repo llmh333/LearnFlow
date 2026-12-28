@@ -38,12 +38,12 @@ export function PassageReader({ passage }: { passage: Passage }) {
             size="small"
             checked={translation}
             onChange={setTranslation}
-            aria-label="Translation"
+            aria-label="Bản dịch"
           />
-          Translation
+          Bản dịch
         </label>
       </Flex>
-      <p className="text-xs text-slate-500">Tap a word to look it up.</p>
+      <p className="text-xs text-slate-500">Chạm vào từ để tra nghĩa.</p>
       <Flex vertical gap={10}>
         {passage.lines.map((line, i) => {
           const right = line.speaker !== null && speakers.indexOf(line.speaker) % 2 === 1

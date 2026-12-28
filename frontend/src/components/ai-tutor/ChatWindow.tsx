@@ -51,11 +51,13 @@ export function ChatWindow({
   const [form] = Form.useForm<{ draft: string }>()
   const draft: string = Form.useWatch('draft', form) ?? ''
   const [confirmEndOpen, setConfirmEndOpen] = useState(false)
-  const bottomRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<InputRef>(null)
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' })
+    // Only the message list scrolls: scrollIntoView would also pull the page down on opening it.
+    const list = listRef.current
+    list?.scrollTo?.({ top: list.scrollHeight, behavior: 'smooth' })
   }, [messages.length, streamingReply])
 
   // The input is disabled while a reply is on its way; give focus back once it is usable again.
@@ -85,20 +87,20 @@ export function ChatWindow({
   const langGreeting =
     languageCode === 'zh'
       ? {
-          title: '你好！准备好开始练习了吗？',
-          desc: '我是你的AI多语言助教。随时用中文、英文或日文畅所欲言，或者点击下方开场白：',
-          placeholder: '用中文输入你想说的话...',
+          title: '你好! Mình trò chuyện một chút nhé?',
+          desc: 'Bạn cứ nói tiếng Trung thoải mái, sai cũng không sao. Hoặc chọn một câu mở đầu:',
+          placeholder: 'Nhập câu tiếng Trung…',
         }
       : languageCode === 'ja'
         ? {
-            title: 'Konnichiwa! Ready to practice?',
-            desc: 'I am your AI language companion. Speak naturally in Japanese or tap an icebreaker below:',
-            placeholder: 'Type your message in Japanese...',
+            title: 'Konnichiwa! Bắt đầu luyện nhé?',
+            desc: 'Bạn cứ nói tiếng Nhật thoải mái, sai cũng không sao. Hoặc chọn một câu mở đầu:',
+            placeholder: 'Nhập câu tiếng Nhật…',
           }
         : {
-            title: 'Hello! Ready for a quick chat?',
-            desc: 'I am your AI language coach. Speak naturally in English, Chinese, or Japanese, or tap an icebreaker below:',
-            placeholder: 'Type your message in English...',
+            title: 'Hello! Mình trò chuyện một chút nhé?',
+            desc: 'Bạn cứ nói tiếng Anh thoải mái, sai cũng không sao. Hoặc chọn một câu mở đầu:',
+            placeholder: 'Nhập câu tiếng Anh…',
           }
 
   return (
@@ -108,7 +110,7 @@ export function ChatWindow({
       className="h-[38rem] rounded-3xl border-2 border-b-4 border-slate-200 bg-white p-4 sm:p-5 dark:border-[#2B3940] dark:bg-[#1B272C] shadow-xs"
     >
       {/* Messages Scroll Area */}
-      <div className="flex-1 space-y-1 overflow-y-auto overflow-x-hidden pr-1.5">
+      <div ref={listRef} className="flex-1 space-y-1 overflow-y-auto overflow-x-hidden pr-1.5">
         {messages.length === 0 && !streamingReply && (
           <Flex
             vertical
@@ -165,10 +167,9 @@ export function ChatWindow({
             className="text-xs font-bold text-[#58CC02] p-2 italic animate-pulse"
           >
             <Flowy size={18} />
-            <span>AI Coach is formulating a thoughtful reply...</span>
+            <span>AI đang trả lời…</span>
           </Flex>
         )}
-        <div ref={bottomRef} />
       </div>
 
       {/* Quota Exceeded Inline Warning */}
@@ -192,7 +193,7 @@ export function ChatWindow({
             autoComplete="off"
             placeholder={
               ended
-                ? 'This session has concluded.'
+                ? 'Cuộc trò chuyện đã kết thúc.'
                 : isQuotaExceeded
                   ? 'Đã hết lượt AI hôm nay (tự động làm mới lúc 00:00)...'
                   : langGreeting.placeholder
@@ -210,7 +211,7 @@ export function ChatWindow({
           disabled={ended || isSending || isQuotaExceeded || !draft.trim()}
           className="shrink-0 px-5 !rounded-2xl !bg-[#58cc02] hover:!bg-[#61e002] !border-b-4 !border-[#46a302] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black"
         >
-          {isSending ? 'Sending...' : 'Send'}
+          {isSending ? 'Đang gửi…' : 'Gửi'}
         </Button>
       </Form>
 
@@ -223,7 +224,7 @@ export function ChatWindow({
             disabled={isEnding || isSending}
             className="!rounded-xl !border-2 !border-slate-200 text-xs font-bold text-slate-600 dark:!border-slate-700 dark:text-slate-300"
           >
-            {isEnding ? 'Analyzing session...' : '✨ End & review session'}
+            {isEnding ? 'Đang nhận xét…' : '✨ Kết thúc và xem nhận xét'}
           </Button>
         </Flex>
       )}

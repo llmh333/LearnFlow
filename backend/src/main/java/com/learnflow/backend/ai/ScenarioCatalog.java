@@ -12,29 +12,29 @@ final class ScenarioCatalog {
 
     private static final List<ScenarioResponse> EN =
             List.of(
-                    new ScenarioResponse("MEETING", "Business meeting"),
-                    new ScenarioResponse("INTERVIEW", "Job interview"),
-                    new ScenarioResponse("RESTAURANT", "At a restaurant"),
-                    new ScenarioResponse("TRAVEL", "Traveling"),
-                    new ScenarioResponse("DAILY", "Daily conversation"));
+                    new ScenarioResponse("MEETING", "Họp công việc"),
+                    new ScenarioResponse("INTERVIEW", "Phỏng vấn xin việc"),
+                    new ScenarioResponse("RESTAURANT", "Ở nhà hàng"),
+                    new ScenarioResponse("TRAVEL", "Du lịch"),
+                    new ScenarioResponse("DAILY", "Chuyện hằng ngày"));
 
     private static final List<ScenarioResponse> ZH =
             List.of(
-                    new ScenarioResponse("RESTAURANT", "At a restaurant"),
-                    new ScenarioResponse("SHOPPING", "Shopping"),
-                    new ScenarioResponse("WORK", "At work"),
-                    new ScenarioResponse("TRAVEL", "Traveling"),
-                    new ScenarioResponse("DAILY", "Daily conversation"));
+                    new ScenarioResponse("RESTAURANT", "Ở nhà hàng"),
+                    new ScenarioResponse("SHOPPING", "Mua sắm"),
+                    new ScenarioResponse("WORK", "Ở chỗ làm"),
+                    new ScenarioResponse("TRAVEL", "Du lịch"),
+                    new ScenarioResponse("DAILY", "Chuyện hằng ngày"));
 
     // D67: scenes an N5 learner meets first, plus a conversation about a finished unit.
     private static final List<ScenarioResponse> JA =
             List.of(
-                    new ScenarioResponse("SELF_INTRO", "Introducing yourself"),
-                    new ScenarioResponse("CONVENIENCE_STORE", "At a convenience store"),
-                    new ScenarioResponse("RESTAURANT", "At a restaurant"),
-                    new ScenarioResponse("STATION", "At the train station"),
-                    new ScenarioResponse("DAILY", "Daily conversation"),
-                    new ScenarioResponse(AiTutorService.UNIT_SCENARIO, "A unit I learned"));
+                    new ScenarioResponse("SELF_INTRO", "Tự giới thiệu"),
+                    new ScenarioResponse("CONVENIENCE_STORE", "Ở cửa hàng tiện lợi"),
+                    new ScenarioResponse("RESTAURANT", "Ở nhà hàng"),
+                    new ScenarioResponse("STATION", "Ở ga tàu"),
+                    new ScenarioResponse("DAILY", "Chuyện hằng ngày"),
+                    new ScenarioResponse(AiTutorService.UNIT_SCENARIO, "Một chương đã học"));
 
     private static final Map<String, List<ScenarioResponse>> BY_LANGUAGE =
             Map.of("en", EN, "zh", ZH, "ja", JA);

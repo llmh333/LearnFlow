@@ -42,8 +42,8 @@ export function PronounceButton({
         speaking && 'animate-pulse-subtle',
         className,
       )}
-      title="Listen"
-      aria-label="Listen to pronunciation"
+      title="Nghe"
+      aria-label="Nghe phát âm"
     >
       <IconVolume2 size={size} />
     </Button>

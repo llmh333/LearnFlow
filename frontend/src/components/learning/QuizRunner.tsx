@@ -5,10 +5,10 @@ import { KanaPrompt, SentencePrompt, WordPrompt } from './KanaPrompt'
 import type { QuizItem, QuizKind } from '@/lib/lessonQuiz'
 
 const INSTRUCTIONS: Record<QuizKind, string> = {
-  kana: 'Pick the romaji',
-  word: 'Pick the meaning',
-  kanji: 'Pick the meaning',
-  sentence: 'Pick the translation',
+  kana: 'Chọn cách đọc',
+  word: 'Chọn nghĩa đúng',
+  kanji: 'Chọn nghĩa đúng',
+  sentence: 'Chọn bản dịch đúng',
 }
 
 function Prompt({ item }: { item: QuizItem }) {
@@ -42,7 +42,7 @@ export function QuizRunner({
         percent={Math.round((index / items.length) * 100)}
         showInfo={false}
         strokeColor="#58cc02"
-        aria-label={`Question ${index + 1} of ${items.length}`}
+        aria-label={`Câu ${index + 1} trên ${items.length}`}
       />
       <ChoiceQuestion
         // A new key per question resets the picked option and the timer.

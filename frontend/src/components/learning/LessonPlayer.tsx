@@ -16,12 +16,15 @@ type Phase =
   | { kind: 'skills'; part: number; score: number }
   | { kind: 'done'; score: number }
 
+/** Below this the lesson has not stuck: suggest a second go before celebrating. */
+const REDO_BELOW = 60
+
 const INTRO_LABELS: Record<IntroItem['kind'], string> = {
-  kana: 'New kana',
-  word: 'New word',
-  kanji: 'New kanji',
-  grammar: 'Grammar',
-  sentence: 'Example',
+  kana: 'Chữ mới',
+  word: 'Từ mới',
+  kanji: 'Chữ Hán mới',
+  grammar: 'Ngữ pháp',
+  sentence: 'Ví dụ',
 }
 
 /**
@@ -77,7 +80,7 @@ export function LessonPlayer({
             last ? finishIntro() : setPhase({ kind: 'intro', index: phase.index + 1 })
           }
         >
-          {last ? 'Start practice' : 'Next'}
+          {last ? 'Bắt đầu luyện' : 'Tiếp theo'}
         </Button>
       </Flex>
     )
@@ -123,21 +126,42 @@ export function LessonPlayer({
   }
 
   const score = phase.kind === 'done' ? phase.score : 100
+  const low = score < REDO_BELOW
   return (
     <Flex vertical gap={16} align="center" className="w-full" role="status">
       <span className="text-6xl" aria-hidden>
-        🎉
+        {low ? '💪' : '🎉'}
       </span>
-      <h2 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">Lesson done!</h2>
-      <p className="text-lg font-semibold text-slate-600 dark:text-slate-300">Score: {score}%</p>
+      <h2 className="text-center text-2xl font-extrabold text-slate-800 dark:text-slate-100">
+        {low ? 'Bài này còn khó với bạn' : 'Xong bài học!'}
+      </h2>
+      <p className="text-lg font-semibold text-slate-600 dark:text-slate-300">Điểm: {score}%</p>
+      {low && (
+        <>
+          <p className="text-center text-base text-slate-600 dark:text-slate-300">
+            Học lại một lượt ngay bây giờ thì bài sau sẽ dễ hơn.
+          </p>
+          <Button
+            type="button"
+            variant="primary"
+            className="w-full max-w-md"
+            disabled={saving}
+            onClick={() =>
+              setPhase(intro.length > 0 ? { kind: 'intro', index: 0 } : { kind: 'quiz' })
+            }
+          >
+            Học lại bài này
+          </Button>
+        </>
+      )}
       <Button
         type="button"
-        variant="primary"
+        variant={low ? 'secondary' : 'primary'}
         className="w-full max-w-md"
         disabled={saving}
         onClick={() => onComplete(score)}
       >
-        {saving ? 'Saving…' : 'Save and continue'}
+        {saving ? 'Đang lưu…' : 'Lưu và học tiếp'}
       </Button>
     </Flex>
   )

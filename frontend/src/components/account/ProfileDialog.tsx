@@ -1,6 +1,7 @@
 import { Alert, Flex, Form, InputNumber, Select, Spin, Switch } from 'antd'
 import { useNavigate } from 'react-router-dom'
 import { ApiError } from '@/api/client'
+import { fieldErrorMessage } from '@/lib/authErrors'
 import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { useProfile, useUpdateProfile } from '@/hooks/useAccount'
@@ -8,10 +9,10 @@ import type { LearningGoal, Profile } from '@/types/domain'
 
 const DAILY_MINUTES = [5, 10, 15, 20]
 const GOALS: { value: LearningGoal | ''; label: string }[] = [
-  { value: '', label: 'Not set' },
-  { value: 'JLPT', label: 'Pass the JLPT' },
-  { value: 'CONVERSATION', label: 'Everyday conversation' },
-  { value: 'TRAVEL', label: 'Travel' },
+  { value: '', label: 'Chưa chọn' },
+  { value: 'JLPT', label: 'Thi chứng chỉ' },
+  { value: 'CONVERSATION', label: 'Giao tiếp hằng ngày' },
+  { value: 'TRAVEL', label: 'Du lịch' },
 ]
 const labelClass = 'text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300'
 
@@ -33,9 +34,9 @@ export function ProfileDialog({ open, onClose }: ProfileDialogProps) {
   const profile = useProfile(open)
 
   return (
-    <Dialog open={open} onClose={onClose} title="Learning profile">
+    <Dialog open={open} onClose={onClose} title="Cài đặt học tập">
       {profile.isLoading && <Spin className="block py-6" />}
-      {profile.isError && <Alert type="error" showIcon title="Could not load your profile." />}
+      {profile.isError && <Alert type="error" showIcon title="Chưa tải được cài đặt của bạn." />}
       {/* Keyed so the form starts from the latest saved values each time it opens. */}
       {profile.data && open && (
         <ProfileForm key={JSON.stringify(profile.data)} profile={profile.data} onSaved={onClose} />
@@ -65,7 +66,7 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
             form.setFields(
               Object.entries(error.errors).map(([name, message]) => ({
                 name: name as keyof ProfileFormValues,
-                errors: [message],
+                errors: [fieldErrorMessage(message)],
               })),
             )
           }
@@ -97,8 +98,10 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
           className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/50"
         >
           <div>
-            <p className="text-xs font-black text-slate-800 dark:text-white">Onboarding Wizard</p>
-            <p className="text-[11px] text-slate-400">Select language course, level &amp; goals</p>
+            <p className="text-xs font-black text-slate-800 dark:text-white">Thiết lập ban đầu</p>
+            <p className="text-[11px] text-slate-400">
+              Chọn lại ngôn ngữ, điểm bắt đầu và thời gian học
+            </p>
           </div>
           <Button
             type="button"
@@ -110,7 +113,7 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
             }}
             className="text-xs font-bold"
           >
-            Open Wizard
+            Mở
           </Button>
         </Flex>
 
@@ -142,27 +145,29 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
 
       <Form.Item
         name="timezone"
-        label={<span className={labelClass}>Time zone (your day starts at midnight here)</span>}
-        rules={[{ required: true, message: 'Choose a time zone' }]}
+        label={<span className={labelClass}>Múi giờ (ngày mới bắt đầu lúc 0 giờ)</span>}
+        rules={[{ required: true, message: 'Bạn chọn múi giờ nhé' }]}
       >
         <Select showSearch size="large" options={timezoneOptions} />
       </Form.Item>
 
-      <Form.Item name="goal" label={<span className={labelClass}>Goal</span>}>
+      <Form.Item name="goal" label={<span className={labelClass}>Mục tiêu</span>}>
         <Select size="large" options={GOALS} />
       </Form.Item>
 
-      <Form.Item name="dailyMinutes" label={<span className={labelClass}>Minutes per day</span>}>
+      <Form.Item name="dailyMinutes" label={<span className={labelClass}>Số phút mỗi ngày</span>}>
         <Select
           size="large"
-          options={DAILY_MINUTES.map((m) => ({ value: m, label: `${m} minutes` }))}
+          options={DAILY_MINUTES.map((m) => ({ value: m, label: `${m} phút` }))}
         />
       </Form.Item>
 
       <Form.Item
         name="dailyNewItems"
-        label={<span className={labelClass}>New items per day</span>}
-        rules={[{ required: true, type: 'integer', min: 0, max: 50, message: 'Enter 0–50' }]}
+        label={<span className={labelClass}>Số mục mới mỗi ngày</span>}
+        rules={[
+          { required: true, type: 'integer', min: 0, max: 50, message: 'Nhập số từ 0 đến 50' },
+        ]}
       >
         <InputNumber size="large" min={0} max={50} precision={0} className="w-full" />
       </Form.Item>
@@ -170,9 +175,9 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
       <Form.Item
         name="reminderEnabled"
         valuePropName="checked"
-        label={<span className={labelClass}>Daily reminder email</span>}
+        label={<span className={labelClass}>Email nhắc học mỗi ngày</span>}
       >
-        <Switch aria-label="Daily reminder email" />
+        <Switch aria-label="Email nhắc học mỗi ngày" />
       </Form.Item>
 
       <Form.Item
@@ -181,10 +186,10 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
       >
         {({ getFieldValue }) =>
           getFieldValue('reminderEnabled') && (
-            <Form.Item name="reminderHour" label={<span className={labelClass}>Remind me at</span>}>
+            <Form.Item name="reminderHour" label={<span className={labelClass}>Nhắc tôi lúc</span>}>
               <Select
                 size="large"
-                aria-label="Reminder hour"
+                aria-label="Giờ nhắc"
                 options={Array.from({ length: 24 }, (_, h) => ({
                   value: h,
                   label: `${String(h).padStart(2, '0')}:00`,
@@ -196,12 +201,7 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
       </Form.Item>
 
       {update.isError && !(update.error instanceof ApiError && update.error.errors) && (
-        <Alert
-          type="error"
-          showIcon
-          className="mb-4"
-          title={update.error instanceof ApiError ? update.error.message : 'Could not save'}
-        />
+        <Alert type="error" showIcon className="mb-4" title={'Chưa lưu được. Bạn thử lại nhé.'} />
       )}
 
       <Button
@@ -210,7 +210,7 @@ function ProfileForm({ profile, onSaved }: { profile: Profile; onSaved: () => vo
         className="w-full py-2.5 font-extrabold uppercase tracking-wide"
         disabled={update.isPending}
       >
-        {update.isPending ? 'Saving…' : 'Save'}
+        {update.isPending ? 'Đang lưu…' : 'Lưu'}
       </Button>
     </Form>
   )

@@ -36,7 +36,7 @@ function Bubble({
       >
         <span className="text-xs font-bold text-slate-500">
           {speaker ?? ''}
-          {mine && ' (you)'}
+          {mine && '(bạn)'}
         </span>
         <RubyText
           text={sentence.text}
@@ -89,13 +89,13 @@ function PartnerTurn({
           variant="sky"
           size="icon"
           className="text-xl"
-          aria-label="Hear it again"
+          aria-label="Nghe lại"
           onClick={() => speak(sentence.text, study.code)}
         >
           <SoundOutlined />
         </Button>
         <Button type="button" variant="secondary" size="sm" onClick={onNext}>
-          Continue
+          Tiếp tục
         </Button>
       </Flex>
     </Flex>
@@ -153,14 +153,16 @@ export function RoleplayChat({
           <Flex
             vertical
             className="rounded-2xl border-2 border-dashed border-[#58cc02] p-4"
-            aria-label="Your turn"
+            aria-label="Lượt của bạn"
             role="group"
           >
             <ShadowingExercise
               key={index}
               sentence={line.sentence}
               challenge={challenge}
-              instruction={challenge ? 'Your turn: say this line' : 'Your turn: say it'}
+              instruction={
+                challenge ? 'Lượt của bạn: nói câu này' : 'Lượt của bạn: nói câu này theo trí nhớ'
+              }
               onDone={(score) => say(score)}
             />
             <Button
@@ -170,7 +172,7 @@ export function RoleplayChat({
               className="mt-2 self-center"
               onClick={() => say(null)}
             >
-              Skip this line
+              Bỏ qua câu này
             </Button>
           </Flex>
         ) : (

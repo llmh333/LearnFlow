@@ -26,9 +26,9 @@ describe('KanaGrid', () => {
   it('shows every kana with how well it is known', () => {
     render(<KanaGrid cells={CELLS} />)
 
-    expect(screen.getByRole('button', { name: 'あ a, Mastered' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'い i, Learning' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'う u, Not started' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'あ a, Đã thuộc' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'い i, Đang học' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'う u, Chưa học' })).toBeInTheDocument()
   })
 
   it('reports the tapped kana', () => {

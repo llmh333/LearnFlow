@@ -19,7 +19,7 @@ describe('Sign-in page copy', () => {
 
     expect(screen.getByText('English • 中文 • 日本語')).toBeInTheDocument()
     expect(screen.getByText(/tiếng nhật, tiếng anh hoặc tiếng trung/i)).toBeInTheDocument()
-    expect(screen.queryByText(/streak/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/ngày liên tiếp/i)).not.toBeInTheDocument()
   })
 
   it('names the three courses on register', () => {

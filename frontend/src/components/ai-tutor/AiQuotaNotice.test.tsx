@@ -42,7 +42,7 @@ describe('AiQuotaNotice', () => {
       </Providers>,
     )
 
-    expect(screen.getByText('Internal Server Error')).toBeInTheDocument()
+    expect(screen.getByText(/AI chưa trả lời được/)).toBeInTheDocument()
     expect(screen.queryByTestId('ai-quota-exceeded-notice')).not.toBeInTheDocument()
   })
 

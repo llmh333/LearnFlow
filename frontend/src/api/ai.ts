@@ -131,7 +131,7 @@ export async function streamConversationMessage(
     }
     throw new ApiError(
       response.status,
-      detail.detail ?? detail.title ?? 'The AI could not start a reply. Please try again.',
+      detail.detail ?? detail.title ?? 'AI chưa trả lời được. Bạn thử lại nhé.',
     )
   }
 

@@ -44,15 +44,15 @@ describe('GrammarPage', () => {
     )
 
     expect(await screen.findByText('N5 · Chào hỏi')).toBeInTheDocument()
-    expect(screen.getByText('Familiar')).toBeInTheDocument()
-    expect(screen.getByText('Not learned yet')).toBeInTheDocument()
-    expect(screen.getByText('2 open mistakes')).toBeInTheDocument()
+    expect(screen.getByText('Khá quen')).toBeInTheDocument()
+    expect(screen.getByText('Chưa học')).toBeInTheDocument()
+    expect(screen.getByText('2 lỗi chưa sửa')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /N1 は N2 です/ })).toHaveAttribute(
       'href',
       '/grammar/ja.grammar.wa-desu',
     )
 
-    fireEvent.change(screen.getByLabelText('Search grammar'), { target: { value: 'cũng' } })
+    fireEvent.change(screen.getByLabelText('Tìm ngữ pháp'), { target: { value: 'cũng' } })
     expect(screen.queryByText('N1 は N2 です')).not.toBeInTheDocument()
     expect(screen.getByText('N も')).toBeInTheDocument()
   })
