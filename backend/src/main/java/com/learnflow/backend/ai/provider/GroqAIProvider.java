@@ -447,6 +447,9 @@ public class GroqAIProvider implements AIProvider {
                     continue;
                 }
                 JsonNode event = objectMapper.readTree(json);
+                if (event.has("error")) {
+                    throw new AIProviderException("Groq stream failed: " + event.path("error"));
+                }
                 String text =
                         event.path("choices").path(0).path("delta").path("content").asString("");
                 if (!text.isEmpty()) {

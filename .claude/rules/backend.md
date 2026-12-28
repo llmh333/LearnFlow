@@ -94,5 +94,6 @@ Tránh phụ thuộc vòng giữa các Service; nếu cần, lấy dữ liệu �
 
 - Không giữ transaction DB mở trong lúc chờ phản hồi `AIProvider` (pool kết nối nhỏ).
 - Không tin đầu ra AI: kiểm tra độ dài, enum, cấu trúc JSON trước khi lưu.
-- Mọi lượt gọi AI được đếm vào quota theo người dùng (quyết định D8).
+- Quota AI theo người dùng (D8, D97): giữ chỗ trước khi gọi (429 nếu hết), **chỉ trừ** khi AI trả lời thành công và
+  hợp lệ; lỗi phía hệ thống hay câu trả lời rỗng/thiếu không trừ. Tính năng AI mới dùng `countedCall`.
 - Nội dung học (từ, ngữ pháp, bài đọc) là dữ liệu cố định đã duyệt, **không** sinh lúc người dùng học.
