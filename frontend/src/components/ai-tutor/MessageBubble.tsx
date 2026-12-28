@@ -1,5 +1,6 @@
 import { Flex } from 'antd'
 import { Flowy, StudentAvatar } from '@/assets'
+import { Markdown } from '@/components/ui/Markdown'
 import { cn } from '@/lib/cn'
 
 interface MessageBubbleProps {
@@ -28,13 +29,13 @@ export function MessageBubble({ role, content }: MessageBubbleProps) {
       )}
       <div
         className={cn(
-          'max-w-[85%] sm:max-w-[75%] whitespace-pre-wrap break-words [overflow-wrap:anywhere] px-4 py-3 text-sm leading-relaxed transition-all select-text font-medium',
+          'max-w-[85%] sm:max-w-[75%] break-words [overflow-wrap:anywhere] px-4 py-3 text-sm leading-relaxed transition-all select-text font-medium',
           isUser
-            ? 'rounded-3xl rounded-br-xs bg-[#58CC02] border-2 border-b-4 border-[#46A302] text-white font-bold shadow-xs'
+            ? 'whitespace-pre-wrap rounded-3xl rounded-br-xs bg-[#58CC02] border-2 border-b-4 border-[#46A302] text-white font-bold shadow-xs'
             : 'rounded-3xl rounded-bl-xs bg-white text-slate-800 border-2 border-b-4 border-slate-200 dark:bg-[#1B272C] dark:text-slate-100 dark:border-[#2B3940] shadow-xs',
         )}
       >
-        {content}
+        {isUser ? content : <Markdown>{content}</Markdown>}
       </div>
       {isUser && (
         <Flex
