@@ -1,6 +1,8 @@
 package com.learnflow.backend.ai.provider;
 
 import com.learnflow.backend.ai.AIProperties;
+import com.learnflow.backend.ai.AiTokenUsageService;
+import com.learnflow.backend.ai.domain.AiOperation;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -40,9 +42,12 @@ public class GroqAIProvider implements AIProvider {
 
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
+    private final AiTokenUsageService tokenUsage;
     private final String model;
 
-    public GroqAIProvider(AIProperties properties, ObjectMapper objectMapper) {
+    public GroqAIProvider(
+            AIProperties properties, ObjectMapper objectMapper, AiTokenUsageService tokenUsage) {
+        this.tokenUsage = tokenUsage;
         this.objectMapper = objectMapper;
         this.model =
                 properties.model() == null || properties.model().isBlank()
@@ -67,7 +72,10 @@ public class GroqAIProvider implements AIProvider {
         String system =
                 AIPrompts.grammarExplain(
                         request.languageCode(), request.currentLevel(), request.context());
-        return extractText(post(baseBody(system, List.of(userMessage(request.question())))));
+        return extractText(
+                post(
+                        AiOperation.GRAMMAR_EXPLAIN,
+                        baseBody(system, List.of(userMessage(request.question())))));
     }
 
     @Override
@@ -89,6 +97,7 @@ public class GroqAIProvider implements AIProvider {
                         false);
         Map<String, Object> result =
                 callStructured(
+                        AiOperation.EXAMPLES,
                         system,
                         "Generate examples for: " + request.word(),
                         "generate_examples",
@@ -115,7 +124,12 @@ public class GroqAIProvider implements AIProvider {
                         "additionalProperties",
                         false);
         Map<String, Object> result =
-                callStructured(system, request.text(), "correct_sentence", schema);
+                callStructured(
+                        AiOperation.SENTENCE_CORRECTION,
+                        system,
+                        request.text(),
+                        "correct_sentence",
+                        schema);
         return new SentenceCorrection(
                 String.valueOf(result.get("corrected")), String.valueOf(result.get("explanation")));
     }
@@ -152,14 +166,20 @@ public class GroqAIProvider implements AIProvider {
                         List.of("category", "topic"),
                         "additionalProperties",
                         false);
-        Map<String, Object> result = callStructured(system, userMessage, "analyze_mistake", schema);
+        Map<String, Object> result =
+                callStructured(
+                        AiOperation.MISTAKE_ANALYSIS,
+                        system,
+                        userMessage,
+                        "analyze_mistake",
+                        schema);
         return new MistakeAnalysis(
                 String.valueOf(result.get("category")), String.valueOf(result.get("topic")));
     }
 
     @Override
     public String continueConversation(ConversationRequest request) {
-        return extractText(post(conversationBody(request)));
+        return extractText(post(AiOperation.CONVERSATION, conversationBody(request)));
     }
 
     @Override
@@ -167,7 +187,8 @@ public class GroqAIProvider implements AIProvider {
             ConversationRequest request, Consumer<String> onDelta, Runnable onComplete) {
         Map<String, Object> body = conversationBody(request);
         body.put("stream", true);
-        streamPost(body, onDelta);
+        body.put("stream_options", Map.of("include_usage", true));
+        streamPost(AiOperation.CONVERSATION, body, onDelta);
         onComplete.run();
     }
 
@@ -271,7 +292,12 @@ public class GroqAIProvider implements AIProvider {
         List<Map<String, Object>> messages = toMessages(request.history());
         messages.add(userMessage("Please summarize this conversation for me."));
         Map<String, Object> result =
-                callStructured(system, messages, "summarize_conversation", schema);
+                callStructured(
+                        AiOperation.CONVERSATION_SUMMARY,
+                        system,
+                        messages,
+                        "summarize_conversation",
+                        schema);
         return toConversationSummary(result);
     }
 
@@ -330,12 +356,18 @@ public class GroqAIProvider implements AIProvider {
     }
 
     private Map<String, Object> callStructured(
-            String system, String userMessage, String schemaName, Map<String, Object> schema) {
-        return callStructured(system, List.of(userMessage(userMessage)), schemaName, schema);
+            AiOperation operation,
+            String system,
+            String userMessage,
+            String schemaName,
+            Map<String, Object> schema) {
+        return callStructured(
+                operation, system, List.of(userMessage(userMessage)), schemaName, schema);
     }
 
     @SuppressWarnings("unchecked")
     private Map<String, Object> callStructured(
+            AiOperation operation,
             String system,
             List<Map<String, Object>> messages,
             String schemaName,
@@ -348,7 +380,7 @@ public class GroqAIProvider implements AIProvider {
                         "json_schema",
                         "json_schema",
                         Map.of("name", schemaName, "strict", true, "schema", schema)));
-        String json = extractText(post(body));
+        String json = extractText(post(operation, body));
         return objectMapper.readValue(json, Map.class);
     }
 
@@ -378,7 +410,7 @@ public class GroqAIProvider implements AIProvider {
     }
 
     @SuppressWarnings("unchecked")
-    private Map<String, Object> post(Map<String, Object> body) {
+    private Map<String, Object> post(AiOperation operation, Map<String, Object> body) {
         RuntimeException lastError = null;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             try {
@@ -387,7 +419,7 @@ public class GroqAIProvider implements AIProvider {
                 if (response == null) {
                     throw new AIProviderException("AI response body was empty");
                 }
-                logUsage(response);
+                recordUsage(operation, objectMapper.valueToTree(response));
                 return response;
             } catch (RestClientException e) {
                 lastError = e;
@@ -405,7 +437,8 @@ public class GroqAIProvider implements AIProvider {
      * Streams the response body as OpenAI-compatible SSE, calling {@code onDelta} for each text
      * fragment. Retries once on failure, same as {@link #post}.
      */
-    private void streamPost(Map<String, Object> body, Consumer<String> onDelta) {
+    private void streamPost(
+            AiOperation operation, Map<String, Object> body, Consumer<String> onDelta) {
         RuntimeException lastError = null;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             try {
@@ -418,7 +451,7 @@ public class GroqAIProvider implements AIProvider {
                             if (response.getStatusCode().isError()) {
                                 throw response.createException();
                             }
-                            readSseStream(response.getBody(), onDelta);
+                            readSseStream(operation, response.getBody(), onDelta);
                             return null;
                         });
                 return;
@@ -434,9 +467,11 @@ public class GroqAIProvider implements AIProvider {
         throw new AIProviderException("Failed to stream from Groq API", lastError);
     }
 
-    private void readSseStream(java.io.InputStream body, Consumer<String> onDelta) {
+    private void readSseStream(
+            AiOperation operation, java.io.InputStream body, Consumer<String> onDelta) {
         try (BufferedReader reader =
                 new BufferedReader(new InputStreamReader(body, StandardCharsets.UTF_8))) {
+            JsonNode last = objectMapper.nullNode();
             String line;
             while ((line = reader.readLine()) != null) {
                 if (!line.startsWith("data:")) {
@@ -450,24 +485,31 @@ public class GroqAIProvider implements AIProvider {
                 if (event.has("error")) {
                     throw new AIProviderException("Groq stream failed: " + event.path("error"));
                 }
+                if (event.path("usage").isObject() || event.path("x_groq").has("usage")) {
+                    last = event;
+                }
                 String text =
                         event.path("choices").path(0).path("delta").path("content").asString("");
                 if (!text.isEmpty()) {
                     onDelta.accept(text);
                 }
             }
+            recordUsage(operation, last);
         } catch (IOException e) {
             throw new AIProviderException("Failed to read Groq streaming response", e);
         }
     }
 
-    private void logUsage(Map<String, Object> response) {
-        Object usage = response.get("usage");
-        if (usage instanceof Map<?, ?> usageMap) {
-            log.info(
-                    "Groq usage - prompt_tokens={}, completion_tokens={}",
-                    usageMap.get("prompt_tokens"),
-                    usageMap.get("completion_tokens"));
-        }
+    /** A stream reports usage once, in its last chunk, where Groq may nest it in x_groq. */
+    private void recordUsage(AiOperation operation, JsonNode response) {
+        JsonNode usage =
+                response.path("usage").isObject()
+                        ? response.path("usage")
+                        : response.path("x_groq").path("usage");
+        tokenUsage.record(
+                model,
+                operation,
+                usage.path("prompt_tokens").asInt(0),
+                usage.path("completion_tokens").asInt(0));
     }
 }

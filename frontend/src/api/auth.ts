@@ -81,3 +81,11 @@ export function confirmPasswordReset(payload: ConfirmPasswordResetPayload): Prom
     body: JSON.stringify(payload),
   })
 }
+
+/** Erases the account and everything it owns; there is no way back. */
+export function deleteAccount(password: string): Promise<void> {
+  return apiFetch<void>('/auth/delete-account', {
+    method: 'POST',
+    body: JSON.stringify({ password }),
+  })
+}

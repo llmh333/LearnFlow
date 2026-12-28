@@ -201,6 +201,16 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     } as T
   }
 
+  // Any password deletes the "account": leaving mock mode is all there is to erase.
+  if (path === '/auth/delete-account' && method === 'POST') {
+    setMockMode(false)
+    return undefined as T
+  }
+
+  if (path === '/feedback' && method === 'POST') {
+    return undefined as T
+  }
+
   // Password reset: any email gets a "code", any 6 digits pass (real codes live in the backend log).
   if (path.startsWith('/auth/password-reset/') && method === 'POST') {
     return undefined as T

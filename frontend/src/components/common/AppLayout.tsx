@@ -16,6 +16,7 @@ import { ProfileDialog } from '@/components/account/ProfileDialog'
 import { ConfirmModal } from '@/components/common/ConfirmModal'
 import { CourseSwitcher } from '@/components/common/CourseSwitcher'
 import { ThemeToggle } from '@/components/common/ThemeToggle'
+import { FeedbackButton } from '@/components/feedback/FeedbackButton'
 import { cn } from '@/lib/cn'
 import { useProfile } from '@/hooks/useAccount'
 import { useAuth } from '@/hooks/useAuth'
@@ -182,6 +183,7 @@ export function AppLayout() {
 
         {/* Right: Actions, Theme & Profile */}
         <Flex align="center" gap={8}>
+          <FeedbackButton />
           <ThemeToggle />
 
           {/* Profile Trigger Button with Ant Design Avatar */}
@@ -197,7 +199,7 @@ export function AppLayout() {
             <span className="hidden md:inline font-bold max-w-[110px] truncate">
               {user?.displayName || 'Learner'}
             </span>
-            <SettingOutlined className="text-slate-400" />
+            <SettingOutlined className="!hidden text-slate-400 sm:!inline-flex" />
           </button>
 
           {/* Logout Button */}

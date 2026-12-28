@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 import com.learnflow.backend.account.AccountService;
 import com.learnflow.backend.auth.domain.User;
 import com.learnflow.backend.auth.dto.request.ChangePasswordRequest;
+import com.learnflow.backend.auth.dto.request.DeleteAccountRequest;
 import com.learnflow.backend.auth.dto.request.LoginRequest;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.common.error.BadRequestException;
@@ -80,6 +81,27 @@ class AuthServiceTest {
                     setId(saved, 1L);
                     return saved;
                 });
+    }
+
+    @Test
+    void deleteAccount_withTheRightPassword_deletesTheUser() {
+        User user = new User("a@example.com", "hash", "A", Instant.now(FIXED_CLOCK));
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        when(passwordEncoder.matches("password123", "hash")).thenReturn(true);
+
+        authService.deleteAccount(1L, new DeleteAccountRequest("password123"));
+
+        verify(userRepository).delete(user);
+    }
+
+    @Test
+    void deleteAccount_withAWrongPassword_keepsTheUser() {
+        User user = new User("a@example.com", "hash", "A", Instant.now(FIXED_CLOCK));
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+
+        assertFieldError(
+                () -> authService.deleteAccount(1L, new DeleteAccountRequest("wrong")), "password");
+        verify(userRepository, never()).delete(any(User.class));
     }
 
     @Test

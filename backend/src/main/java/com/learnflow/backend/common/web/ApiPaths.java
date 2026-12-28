@@ -38,6 +38,7 @@ public final class ApiPaths {
             public static final String PASSWORD_RESET_VERIFY = "/password-reset/verify";
             public static final String PASSWORD_RESET_CONFIRM = "/password-reset/confirm";
             public static final String ME = "/me";
+            public static final String DELETE_ACCOUNT = "/delete-account";
 
             private Auth() {}
         }
@@ -115,6 +116,12 @@ public final class ApiPaths {
             public static final String DUE = "/due";
 
             private Mistakes() {}
+        }
+
+        public static final class Feedback {
+            public static final String BASE = V1.ROOT + "/feedback";
+
+            private Feedback() {}
         }
 
         public static final class Ai {

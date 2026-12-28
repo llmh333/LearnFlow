@@ -28,6 +28,14 @@ export function useAuth() {
     onSuccess: (data) => setAuth(data.token, data.user),
   })
 
+  const deleteAccountMutation = useMutation({
+    mutationFn: authApi.deleteAccount,
+    onSuccess: () => {
+      clearAuth()
+      queryClient.clear()
+    },
+  })
+
   async function logout() {
     try {
       await authApi.logout()
@@ -44,6 +52,7 @@ export function useAuth() {
     register: registerMutation,
     login: loginMutation,
     changePassword: changePasswordMutation,
+    deleteAccount: deleteAccountMutation,
     logout,
   }
 }
