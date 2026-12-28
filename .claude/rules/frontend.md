@@ -52,6 +52,8 @@ frontend/src/
   loading `Spin`, popover `Popover`, nhóm lựa chọn `Radio.Group` (có sẵn phím mũi tên). Hộp thoại dùng
   `components/ui/Dialog` (bọc antd `Modal`) hoặc `ConfirmModal`/`useConfirm`. Chỉ giữ component tự viết khi nó mang
   kiểu dáng riêng của app mà antd không có (`ui/Button` 3D).
+- Phát âm chỉ đi qua `lib/speech.ts` (chọn giọng, tốc độ, D108). Đọc một từ thì dùng `spokenText(word, languageCode)`:
+  `reading` của tiếng Anh là IPA, của tiếng Trung là Pinyin, máy đọc sẽ sai.
 - Không thêm dependency ngoài danh sách đã chốt nếu không ghi lý do vào decision log.
 - Thiết kế **mobile-first**: dùng được ở chiều rộng 375px, vùng chạm đủ lớn, không cuộn ngang.
 - Component và hàm thuần trong `lib/` dễ test; tách logic khỏi JSX khi logic phức tạp.

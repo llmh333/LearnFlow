@@ -1,39 +1,47 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PronounceButton } from './PronounceButton'
+import type { SpeechResult } from '@/lib/speech'
+
+const speak = vi.fn<(...args: unknown[]) => Promise<SpeechResult>>()
+const supported = vi.fn(() => true)
+vi.mock('@/lib/speech', () => ({
+  speak: (...args: unknown[]) => speak(...args),
+  isSpeechSupported: () => supported(),
+}))
 
 describe('PronounceButton', () => {
-  const speakMock = vi.fn()
-
   beforeEach(() => {
-    vi.stubGlobal('speechSynthesis', { speak: speakMock, cancel: vi.fn() })
-    vi.stubGlobal(
-      'SpeechSynthesisUtterance',
-      vi.fn().mockImplementation(function (this: { text: string; lang: string }, text: string) {
-        this.text = text
-        this.lang = ''
-      }),
-    )
+    speak.mockReset().mockResolvedValue('ended')
+    supported.mockReturnValue(true)
   })
 
-  afterEach(() => {
-    speakMock.mockReset()
-    vi.unstubAllGlobals()
-  })
-
-  it('speaks the word in its language when clicked', () => {
+  it('speaks at the normal pace, slower on the next tap, then normal again', async () => {
     render(<PronounceButton word="achieve" languageCode="en" />)
 
-    fireEvent.click(screen.getByRole('button', { name: /Nghe/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Nghe phát âm' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Nghe phát âm chậm' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Nghe phát âm' }))
 
-    expect(speakMock).toHaveBeenCalledTimes(1)
-    expect(speakMock.mock.calls[0][0]).toMatchObject({ text: 'achieve', lang: 'en-US' })
+    await waitFor(() => expect(speak).toHaveBeenCalledTimes(3))
+    expect(speak.mock.calls.map((c) => (c[2] as { pace: string }).pace)).toEqual([
+      'normal',
+      'slow',
+      'normal',
+    ])
+    expect(speak.mock.calls[0].slice(0, 2)).toEqual(['achieve', 'en'])
+  })
+
+  it('says when the browser has no voice for the language', async () => {
+    speak.mockResolvedValue('no-voice')
+    render(<PronounceButton word="你好" languageCode="zh" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Nghe phát âm' }))
+    expect(await screen.findByText(/chưa có giọng đọc tiếng Trung/)).toBeInTheDocument()
   })
 
   it('renders nothing when speech synthesis is unsupported', () => {
-    vi.unstubAllGlobals()
+    supported.mockReturnValue(false)
     render(<PronounceButton word="achieve" languageCode="en" />)
-
-    expect(screen.queryByRole('button', { name: /Nghe/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 })
