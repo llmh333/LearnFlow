@@ -48,6 +48,22 @@ class GroqAIProviderTest {
     }
 
     @Test
+    void streamConversation_errorEventMidReply_fails() {
+        server.expect(anything())
+                .andRespond(
+                        withSuccess(
+                                """
+                                data: {"choices":[{"delta":{"content":"Hi"}}]}
+
+                                data: {"error":{"message":"over capacity"}}
+                                """,
+                                MediaType.TEXT_EVENT_STREAM));
+
+        assertThatThrownBy(() -> provider.streamConversation(REQUEST, reply::append, () -> {}))
+                .isInstanceOf(AIProviderException.class);
+    }
+
+    @Test
     void streamConversation_deliversOnlyTheAnswerNotTheReasoning() {
         server.expect(jsonPath("$.max_tokens").value(AIPrompts.CONVERSATION_MAX_TOKENS))
                 .andRespond(

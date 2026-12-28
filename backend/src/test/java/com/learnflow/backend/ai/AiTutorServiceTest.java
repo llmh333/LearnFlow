@@ -232,12 +232,9 @@ class AiTutorServiceTest {
 
     @Test
     void prepareStream_rejectsOverQuotaBeforeAnyReplyIsStreamed() {
-        AIConversation conversation = newConversation(newLanguage("en", "English"), 1L);
-        when(conversationRepository.findByIdAndUser_Id(1L, USER_ID))
-                .thenReturn(Optional.of(conversation));
         org.mockito.Mockito.doThrow(new TooManyRequestsException("Daily AI limit reached"))
                 .when(usageService)
-                .consume(USER_ID, com.learnflow.backend.ai.domain.AiFeature.CONVERSATION);
+                .reserve(USER_ID);
 
         // Thrown while preparing, i.e. on the request thread, so the client gets a real 429
         // instead of an SSE response that was already committed as 200.
@@ -391,7 +388,7 @@ class AiTutorServiceTest {
     void sendMessage_unitScenarioWithoutUnitKey_isRejectedBeforeAnything() {
         assertThatThrownBy(() -> service.sendMessage(USER_ID, null, "ja", "UNIT", null, "hi"))
                 .isInstanceOf(BadRequestException.class);
-        verify(usageService, never()).consume(any(), any());
+        verify(usageService, never()).reserve(any());
         verify(aiProvider, never()).continueConversation(any());
     }
 
@@ -403,7 +400,7 @@ class AiTutorServiceTest {
         assertThatThrownBy(
                         () -> service.sendMessage(USER_ID, null, "ja", "UNIT", "ja.n5.u02", "hi"))
                 .isInstanceOf(BadRequestException.class);
-        verify(usageService, never()).consume(any(), any());
+        verify(usageService, never()).reserve(any());
     }
 
     @Test
@@ -412,7 +409,7 @@ class AiTutorServiceTest {
 
         assertThatThrownBy(() -> service.explainGrammar(USER_ID, "ja", "why?", null, 5L))
                 .isInstanceOf(NotFoundException.class);
-        verify(usageService, never()).consume(any(), any());
+        verify(usageService, never()).reserve(any());
         verify(aiProvider, never()).explainGrammar(any());
     }
 

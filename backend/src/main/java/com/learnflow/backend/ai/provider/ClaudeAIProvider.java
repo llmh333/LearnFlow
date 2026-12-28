@@ -474,6 +474,9 @@ public class ClaudeAIProvider implements AIProvider {
                     continue;
                 }
                 JsonNode event = objectMapper.readTree(json);
+                if (event.has("error")) {
+                    throw new AIProviderException("Claude stream failed: " + event.path("error"));
+                }
                 String type = event.path("type").asString("");
                 if ("content_block_delta".equals(type)) {
                     JsonNode delta = event.path("delta");

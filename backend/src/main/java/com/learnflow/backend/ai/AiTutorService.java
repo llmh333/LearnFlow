@@ -139,14 +139,41 @@ public class AiTutorService {
                     .append(describe(mistakeService.get(userId, mistakeId)))
                     .append('\n');
         }
-        usageService.consume(userId, AiFeature.GRAMMAR_EXPLAIN);
-        LearnerContext context = contextBuilder.build(userId, languageCode);
-        return aiProvider.explainGrammar(
-                new GrammarExplainRequest(
-                        languageCode,
-                        question,
-                        context.currentLevel(),
-                        (focus + "\n" + context.render()).strip()));
+        return countedCall(
+                userId,
+                AiFeature.GRAMMAR_EXPLAIN,
+                () -> {
+                    LearnerContext context = contextBuilder.build(userId, languageCode);
+                    GrammarExplainRequest request =
+                            new GrammarExplainRequest(
+                                    languageCode,
+                                    question,
+                                    context.currentLevel(),
+                                    (focus + "\n" + context.render()).strip());
+                    return nonBlankReply(() -> aiProvider.explainGrammar(request));
+                });
+    }
+
+    /**
+     * Runs one learner request against the quota (D97): 429 before anything happens when none is
+     * left, and counted only when {@code call} returns, so any failure is free for the learner.
+     */
+    private <T> T countedCall(Long userId, AiFeature feature, Supplier<T> call) {
+        usageService.reserve(userId);
+        try {
+            T result = call.get();
+            usageService.charge(userId, feature);
+            return result;
+        } finally {
+            usageService.release(userId);
+        }
+    }
+
+    /** The providers turn a missing JSON field into the text "null". */
+    private static void requireText(String value) {
+        if (value == null || value.isBlank() || "null".equals(value)) {
+            throw new AIProviderException("AI answer is missing required text");
+        }
     }
 
     private static String sentence(SentenceItemResponse s) {
@@ -166,20 +193,40 @@ public class AiTutorService {
     }
 
     public List<String> generateExamples(Long userId, String languageCode, String word) {
-        usageService.consume(userId, AiFeature.EXAMPLES);
-        LearnerContext context = contextBuilder.build(userId, languageCode);
-        return aiProvider.generateExamples(
-                new ExampleGenerationRequest(languageCode, word, context.currentLevel()));
+        return countedCall(
+                userId,
+                AiFeature.EXAMPLES,
+                () -> {
+                    LearnerContext context = contextBuilder.build(userId, languageCode);
+                    List<String> examples =
+                            aiProvider.generateExamples(
+                                    new ExampleGenerationRequest(
+                                            languageCode, word, context.currentLevel()));
+                    if (examples.isEmpty()) {
+                        throw new AIProviderException("AI returned no examples");
+                    }
+                    examples.forEach(AiTutorService::requireText);
+                    return examples;
+                });
     }
 
     /** One user action, so one quota unit, even though it may take two AI calls. */
     public SentenceCorrectionApiResponse correctSentence(
             Long userId, String languageCode, String text) {
-        usageService.consume(userId, AiFeature.SENTENCE_CORRECTION);
+        return countedCall(
+                userId,
+                AiFeature.SENTENCE_CORRECTION,
+                () -> correctSentenceUncounted(userId, languageCode, text));
+    }
+
+    private SentenceCorrectionApiResponse correctSentenceUncounted(
+            Long userId, String languageCode, String text) {
         LearnerContext context = contextBuilder.build(userId, languageCode);
         SentenceCorrection correction =
                 aiProvider.correctSentence(
                         new SentenceCorrectionRequest(languageCode, text, context.currentLevel()));
+
+        requireText(correction.corrected());
 
         String suggestedCategory = null;
         String suggestedTopic = null;
@@ -219,6 +266,21 @@ public class AiTutorService {
             }
             learningService.doneUnit(userId, unitKey);
         }
+        return countedCall(
+                userId,
+                AiFeature.CONVERSATION,
+                () ->
+                        sendMessageUncounted(
+                                userId, conversationId, languageCode, scenario, unitKey, message));
+    }
+
+    private ConversationMessageResponse sendMessageUncounted(
+            Long userId,
+            Long conversationId,
+            String languageCode,
+            String scenario,
+            String unitKey,
+            String message) {
         Turn turn =
                 tx.execute(status -> {
                     AIConversation conversation =
@@ -236,7 +298,9 @@ public class AiTutorService {
         return new ConversationMessageResponse(turn.conversationId(), reply);
     }
 
-    /** A conversation turn that is charged and saved, waiting for its reply to be streamed. */
+    /**
+     * A saved conversation turn holding one quota request, waiting for its reply to be streamed.
+     */
     @FunctionalInterface
     public interface PreparedStream {
         /** Calls the AI and passes each reply fragment to {@code onDelta}; saves the full reply. */
@@ -244,42 +308,59 @@ public class AiTutorService {
     }
 
     /**
-     * Checks ownership, charges the quota and saves the user's message, then returns the AI call
-     * still to run. Call this on the request thread so 404 / 429 reach the client as real HTTP
-     * errors before the SSE response is committed. Requires an existing conversation — the first
-     * message still goes through {@link #sendMessage} to establish the conversation id.
+     * Reserves one quota request, checks ownership and saves the user's message, then returns the
+     * AI call still to run, which must be run once: it counts or frees the request (D97). Call this
+     * on the request thread so 404 / 429 reach the client as real HTTP errors before the SSE
+     * response is committed. Requires an existing conversation — the first message still goes
+     * through {@link #sendMessage} to establish the conversation id.
      */
     public PreparedStream prepareStream(Long userId, Long conversationId, String message) {
-        Turn turn =
-                tx.execute(status ->
-                        beginTurn(
-                                userId, findConversationOrThrow(userId, conversationId), message));
+        usageService.reserve(userId);
+        Turn turn;
+        try {
+            turn =
+                    tx.execute(status ->
+                            beginTurn(
+                                    userId,
+                                    findConversationOrThrow(userId, conversationId),
+                                    message));
+        } catch (RuntimeException e) {
+            usageService.release(userId);
+            throw e;
+        }
         return onDelta -> {
-            String reply =
-                    nonBlankReply(() -> {
-                        StringBuilder fullReply = new StringBuilder();
-                        aiProvider.streamConversation(
-                                turn.request(message),
-                                delta -> {
-                                    fullReply.append(delta);
-                                    onDelta.accept(delta);
-                                },
-                                () -> {});
-                        return fullReply.toString();
-                    });
-            saveAssistantMessage(turn.conversationId(), reply);
+            try {
+                String reply =
+                        nonBlankReply(() -> {
+                            StringBuilder fullReply = new StringBuilder();
+                            aiProvider.streamConversation(
+                                    turn.request(message),
+                                    delta -> {
+                                        fullReply.append(delta);
+                                        onDelta.accept(delta);
+                                    },
+                                    () -> {});
+                            return fullReply.toString();
+                        });
+                saveAssistantMessage(turn.conversationId(), reply);
+                usageService.charge(userId, AiFeature.CONVERSATION);
+            } finally {
+                usageService.release(userId);
+            }
         };
     }
 
-    /** Asks once more when the model answers with nothing; an empty reply is never saved. */
+    /**
+     * Asks once more when the model answers with nothing; an empty reply is never saved or counted.
+     */
     private static String nonBlankReply(Supplier<String> call) {
         String reply = call.get();
         if (reply.isBlank()) {
-            log.warn("AI returned an empty conversation reply, asking once more");
+            log.warn("AI returned an empty reply, asking once more");
             reply = call.get();
         }
         if (reply.isBlank()) {
-            throw new AIProviderException("AI returned an empty conversation reply twice");
+            throw new AIProviderException("AI returned an empty reply twice");
         }
         return reply;
     }
@@ -306,7 +387,6 @@ public class AiTutorService {
                                 null,
                                 null);
                     }
-                    usageService.consume(userId, AiFeature.CONVERSATION_SUMMARY);
                     String language = languageOf(conversation);
                     return new Pending(
                             null,
@@ -323,12 +403,30 @@ public class AiTutorService {
             return pending.ended();
         }
 
+        return countedCall(
+                userId,
+                AiFeature.CONVERSATION_SUMMARY,
+                () ->
+                        summarize(
+                                userId,
+                                conversationId,
+                                pending.language(),
+                                pending.history(),
+                                pending.grammarIds()));
+    }
+
+    private ConversationSummaryResponse summarize(
+            Long userId,
+            Long conversationId,
+            String language,
+            List<ConversationTurn> history,
+            Map<String, Long> grammarIds) {
         ConversationSummary summary =
                 aiProvider.summarizeConversation(
                         new ConversationSummaryRequest(
-                                pending.language(),
-                                pending.history(),
-                                List.copyOf(pending.grammarIds().keySet())));
+                                language, history, List.copyOf(grammarIds.keySet())));
+
+        requireText(summary.overview());
 
         Instant endedAt =
                 tx.execute(status -> {
@@ -338,14 +436,13 @@ public class AiTutorService {
                     // D67: a key outside the list sent to the AI is dropped, not trusted.
                     mistakeService.recordAiMistakes(
                             userId,
-                            pending.language(),
+                            language,
                             summary.mistakes().stream()
                                     .map(m ->
                                             new AiFound(
                                                     m.grammarKey() == null
                                                             ? null
-                                                            : pending.grammarIds()
-                                                                    .get(m.grammarKey()),
+                                                            : grammarIds.get(m.grammarKey()),
                                                     m.original(),
                                                     m.corrected(),
                                                     m.explanation()))
@@ -385,9 +482,7 @@ public class AiTutorService {
         }
     }
 
-    /** Charges the quota first, so a rejected turn (429) rolls back the user's message too. */
     private Turn beginTurn(Long userId, AIConversation conversation, String message) {
-        usageService.consume(userId, AiFeature.CONVERSATION);
         // Read before saving: the providers add the new message themselves.
         List<ConversationTurn> history = historyOf(conversation);
         appendUserMessage(conversation, message);
