@@ -56,7 +56,7 @@ export function ChoiceQuestion({
                 setResponseMs(Date.now() - startedAt)
               }}
               className={cn(
-                'h-16 w-full disabled:opacity-100',
+                'min-h-16 w-full disabled:opacity-100',
                 largeOptions ? 'text-3xl' : 'text-xl',
               )}
             >

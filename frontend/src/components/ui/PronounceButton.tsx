@@ -36,7 +36,7 @@ export function PronounceButton({
           onEnd: () => setSpeaking(false),
         })
       }}
-      className={cn('h-8 w-8 p-0 rounded-full', speaking && 'animate-pulse-subtle', className)}
+      className={cn('h-8 w-8 !p-0 rounded-full', speaking && 'animate-pulse-subtle', className)}
       title="Listen"
       aria-label="Listen to pronunciation"
     >
