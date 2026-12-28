@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAuthStore } from '@/stores/authStore'
 import { apiFetch, refreshSession } from './client'
 
-const USER = { id: 1, email: 'user@example.com', displayName: 'User' }
+const USER = { id: 1, email: 'user@example.com', displayName: 'User', emailVerified: true }
 
 function json(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {

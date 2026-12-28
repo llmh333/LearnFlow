@@ -8,6 +8,7 @@ import {
   ReadOutlined,
   SyncOutlined,
 } from '@ant-design/icons'
+import { VerifyEmailCard } from '@/components/account/VerifyEmailCard'
 import { PushPrompt } from '@/components/learning/PushPrompt'
 import { Button } from '@/components/ui/Button'
 import { useToday } from '@/hooks/useLearning'
@@ -181,6 +182,8 @@ export function TodayPage() {
       )}
 
       {plan.streak.studiedToday && <PushPrompt />}
+      {/* Not on the first day: by the second the account holds something worth keeping. */}
+      {plan.streak.current >= 2 && <VerifyEmailCard />}
 
       {plan.steps.length > 0 ? (
         <Flex vertical gap={8}>

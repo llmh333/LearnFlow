@@ -25,7 +25,7 @@ describe('ChangePasswordPage', () => {
     vi.clearAllMocks()
     useAuthStore.setState({
       token: 'old-access-token',
-      user: { id: 1, email: 'user@example.com', displayName: 'Người học' },
+      user: { id: 1, email: 'user@example.com', displayName: 'Người học', emailVerified: true },
       status: 'authenticated',
     })
   })
@@ -66,7 +66,7 @@ describe('ChangePasswordPage', () => {
     vi.mocked(changePassword).mockResolvedValueOnce({
       token: 'new-refreshed-token',
       expiresAt: '2026-11-21T00:00:00Z',
-      user: { id: 1, email: 'user@example.com', displayName: 'Người học' },
+      user: { id: 1, email: 'user@example.com', displayName: 'Người học', emailVerified: true },
     })
 
     renderChangePasswordPage()

@@ -89,3 +89,15 @@ export function deleteAccount(password: string): Promise<void> {
     body: JSON.stringify({ password }),
   })
 }
+
+/** Emails a 6-digit code to the signed-in learner; at most one a minute. */
+export function requestEmailVerification(): Promise<void> {
+  return apiFetch<void>('/auth/email-verification/request', { method: 'POST' })
+}
+
+export function confirmEmailVerification(code: string): Promise<User> {
+  return apiFetch<User>('/auth/email-verification/confirm', {
+    method: 'POST',
+    body: JSON.stringify({ code }),
+  })
+}

@@ -2,6 +2,8 @@ export interface User {
   id: number
   email: string
   displayName: string
+  /** Whether the learner proved the address is theirs; studying does not need it. */
+  emailVerified: boolean
 }
 
 export interface AuthResponse {

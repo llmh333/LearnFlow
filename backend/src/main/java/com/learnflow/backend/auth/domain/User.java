@@ -33,6 +33,10 @@ public class User {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    /** When the learner proved the address is theirs; null until then. */
+    @Column(name = "email_verified_at")
+    private Instant emailVerifiedAt;
+
     public User(String email, String passwordHash, String displayName, Instant createdAt) {
         this.email = email;
         this.passwordHash = passwordHash;
@@ -42,5 +46,11 @@ public class User {
 
     public void changePasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
+    }
+
+    public void verifyEmail(Instant now) {
+        if (emailVerifiedAt == null) {
+            emailVerifiedAt = now;
+        }
     }
 }
