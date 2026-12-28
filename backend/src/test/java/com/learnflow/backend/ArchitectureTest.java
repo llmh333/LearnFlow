@@ -4,6 +4,7 @@ import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPac
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.simpleNameEndingWith;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import com.tngtech.archunit.core.domain.Dependency;
 import com.tngtech.archunit.core.domain.JavaClass;
@@ -14,6 +15,13 @@ import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.Test;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -146,4 +154,28 @@ class ArchitectureTest {
                     .should()
                     .haveSimpleNameEndingWith("Request")
                     .because("dto/request holds XxxRequest records only");
+
+    /**
+     * What a language does lives in its LanguageRules (D18), so a new one needs no branch
+     * elsewhere. Read from the source because ArchUnit does not see string constants. The AI
+     * prompts and scenarios are written per language (D78); AccountService names the default one
+     * (D70).
+     */
+    @Test
+    void languageCodesAreNamedOnlyByTheirRules() throws IOException {
+        Path root = Path.of("src/main/java/com/learnflow/backend");
+        List<Path> offenders = new ArrayList<>();
+        try (Stream<Path> files = Files.walk(root)) {
+            for (Path file : files.filter(f -> f.toString().endsWith(".java")).toList()) {
+                String source = Files.readString(file);
+                if (!file.startsWith(root.resolve("curriculum/engine"))
+                        && !file.startsWith(root.resolve("ai"))
+                        && !file.endsWith("AccountService.java")
+                        && Stream.of("\"ja\"", "\"en\"", "\"zh\"").anyMatch(source::contains)) {
+                    offenders.add(file);
+                }
+            }
+        }
+        assertThat(offenders).isEmpty();
+    }
 }

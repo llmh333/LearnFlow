@@ -108,6 +108,20 @@ class StudyLanguageIntegrationTest extends AbstractIntegrationTest {
                 .exists();
     }
 
+    /** The frontend compares with null, e.g. to send a new learner to the onboarding. */
+    @Test
+    void emptyFields_areSentAsNull_notLeftOut() {
+        client().get()
+                .uri("/api/v1/account/profile")
+                .header(
+                        HttpHeaders.AUTHORIZATION,
+                        "Bearer " + register("lang-n-" + System.nanoTime() + "@example.com"))
+                .exchange()
+                .expectBody()
+                .jsonPath("$.onboardedAt")
+                .hasJsonPath();
+    }
+
     @Test
     void cardsAndCourses_ofAnotherLanguage_areNotShown() {
         String email = "lang-b-" + System.nanoTime() + "@example.com";

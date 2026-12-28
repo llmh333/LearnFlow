@@ -1,5 +1,6 @@
 import { Flex, Progress, Tag } from 'antd'
 import { FireFilled } from '@ant-design/icons'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { cn } from '@/lib/cn'
 import { SKILL_LABELS } from '@/lib/skillExercises'
 import type { CardTarget, LearnerProgress } from '@/types/domain'
@@ -7,13 +8,21 @@ import type { CardTarget, LearnerProgress } from '@/types/domain'
 const TARGET_LABELS: Record<CardTarget, string> = {
   KANA: 'Kana',
   WORD: 'Words',
-  HAN_CHARACTER: 'Kanji',
+  HAN_CHARACTER: 'Characters',
+  GRAMMAR_POINT: 'Grammar',
 }
 
 const WEEKDAY = new Intl.DateTimeFormat('en', { weekday: 'narrow' })
 
 /** The progress screen (§4.9): streak and week, courses, what is known, and can-do statements. */
 export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
+  const study = useStudyLanguage()
+  // Kana only in Japanese, characters in Japanese and Chinese (D76).
+  const items = progress.items.filter(
+    (i) =>
+      (i.target !== 'KANA' || study.usesKana) &&
+      (i.target !== 'HAN_CHARACTER' || !study.separatesWords),
+  )
   const maxMinutes = Math.max(progress.goalMinutes, ...progress.lastWeek.map((d) => d.minutes))
   return (
     <Flex vertical gap={20}>
@@ -73,8 +82,8 @@ export function ProgressPanel({ progress }: { progress: LearnerProgress }) {
         <h2 className="mb-3 text-lg font-extrabold text-slate-800 dark:text-slate-100">
           What you know
         </h2>
-        <div className="grid grid-cols-3 gap-2">
-          {progress.items.map((item) => (
+        <div className="grid grid-flow-col auto-cols-fr gap-2">
+          {items.map((item) => (
             <Flex
               key={item.target}
               vertical

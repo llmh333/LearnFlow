@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { ProgressPanel } from './ProgressPanel'
+import { StudyLanguageContext, studyLanguageOf } from '@/hooks/useLanguages'
 import type { LearnerProgress } from '@/types/domain'
 
 const PROGRESS: LearnerProgress = {
@@ -72,5 +73,16 @@ describe('ProgressPanel', () => {
     render(<ProgressPanel progress={{ ...PROGRESS, canDo: [] }} />)
 
     expect(screen.getByText(/Finish a unit/)).toBeInTheDocument()
+  })
+
+  it('counts only words in English: it has no kana or characters', () => {
+    render(
+      <StudyLanguageContext.Provider value={studyLanguageOf('en')}>
+        <ProgressPanel progress={PROGRESS} />
+      </StudyLanguageContext.Provider>,
+    )
+    expect(screen.getByText('Words known')).toBeInTheDocument()
+    expect(screen.queryByText('Kana known')).not.toBeInTheDocument()
+    expect(screen.queryByText('Characters known')).not.toBeInTheDocument()
   })
 })
