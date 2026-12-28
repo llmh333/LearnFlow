@@ -7,8 +7,8 @@
 
 - [ ] 1. 🔴 Chọn khoá quảng bá trước. Một gói mở tất cả các khoá (D109). Đề xuất quảng bá: tiếng Nhật N5.
 - [x] 2. 🔴 Chọn gói theo tháng hay theo kỳ thi: **theo tháng** (D109).
-- [ ] 3. 🔴 Chọn phần miễn phí và phần trả phí: đã chọn nửa đầu A1, HSK 1, N5 miễn phí (D109); còn chốt ranh giới unit.
-- [ ] 4. 🔴 Người đang học A2 miễn phí có giữ quyền không.
+- [x] 3. 🔴 Chọn phần miễn phí và phần trả phí: nửa đầu A1, HSK 1, N5 và toàn bộ Kana miễn phí (D109).
+- [x] 4. 🔴 Người đã học quá nửa một khoá có giữ quyền không: **có**, với khoá đó (D109). Người đang học A2 chưa quá nửa: chưa chốt.
 - [ ] 5. 🔴 Ai đứng tên bán: cá nhân, hộ kinh doanh hay công ty.
 - [ ] 12b. 🔴 Lập nhóm Zalo hoặc Facebook, rồi điền `COMMUNITY_URL` trong `frontend/src/lib/site.ts`.
 - [ ] 15. 🟡 Thuê giáo viên hoặc người bản ngữ duyệt nội dung. Mọi lần duyệt tới nay đều do AI làm.
