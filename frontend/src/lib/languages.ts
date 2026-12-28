@@ -16,6 +16,11 @@ const TRAITS: Record<string, LanguageTraits> = {
 
 const SPACED: LanguageTraits = { separatesWords: true, usesKana: false }
 
+/** The `lang` of a reading: Pinyin is Chinese in latin letters, kana is Japanese as it is. */
+export function readingLang(code: string | undefined): string | undefined {
+  return code === 'zh' ? 'zh-Latn' : code || undefined
+}
+
 export function languageTraits(code: string | undefined): LanguageTraits {
   return (code && TRAITS[code]) || SPACED
 }

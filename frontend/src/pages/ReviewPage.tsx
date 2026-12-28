@@ -19,6 +19,7 @@ import { useDueMistakes } from '@/hooks/useMistakes'
 import { useFinishPractice } from '@/hooks/usePractice'
 import { useStudyLanguage } from '@/hooks/useLanguages'
 import { useDueCards, useSubmitReview } from '@/hooks/useReviews'
+import { readingLang } from '@/lib/languages'
 import { spokenText } from '@/lib/speech'
 import { mistakeParts, sentenceBuild, SKILL_LABELS } from '@/lib/skillExercises'
 import type { Mistake, ReviewAnswer, ReviewCard, Skill } from '@/types/domain'
@@ -71,13 +72,19 @@ function CardQuestion({
 }) {
   const study = useStudyLanguage()
   const lang = study.code || undefined
-  const choice = (prompt: ReactNode, instruction: string, largeOptions = false) => (
+  const choice = (
+    prompt: ReactNode,
+    instruction: string,
+    largeOptions = false,
+    optionLang?: string,
+  ) => (
     <ChoiceQuestion
       prompt={prompt}
       instruction={instruction}
       options={card.options}
       answer={card.answer}
       largeOptions={largeOptions}
+      optionLang={optionLang}
       onAnswer={(correct, responseMs) =>
         onAnswer({ questionType: card.questionType, correct, responseMs })
       }
@@ -115,7 +122,12 @@ function CardQuestion({
         'Chọn nghĩa của từ bạn nghe được',
       )
     case 'WORD_TO_READING':
-      return choice(<WordPrompt text={word!.written ?? word!.reading} />, 'Chọn cách đọc', true)
+      return choice(
+        <WordPrompt text={word!.written ?? word!.reading} />,
+        'Chọn cách đọc',
+        true,
+        readingLang(study.code),
+      )
     case 'MEANING_TO_KANA':
       return (
         <TypingAnswer

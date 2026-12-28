@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { createContext, createElement, useContext, type ReactNode } from 'react'
+import { createContext, createElement, useContext, useEffect, type ReactNode } from 'react'
 import * as languagesApi from '@/api/languages'
 import { useProfile } from '@/hooks/useAccount'
 import { languageTraits, type LanguageTraits } from '@/lib/languages'
@@ -62,6 +62,13 @@ export function StudyLanguageProvider({ children }: { children: ReactNode }) {
     languages.data?.find((l) => l.code === code),
     profile.isLoading,
   )
+  // On <html>, so that dialogs and popovers drawn outside the app's root get the right font too.
+  useEffect(() => {
+    if (code) document.documentElement.dataset.studyLanguage = code
+    return () => {
+      delete document.documentElement.dataset.studyLanguage
+    }
+  }, [code])
   return createElement(StudyLanguageContext.Provider, { value }, children)
 }
 

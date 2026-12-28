@@ -9,6 +9,13 @@
   --font-sans:
     'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  /* Japanese fonts lack simplified characters (师, 饭), so a Chinese word drawn with
+     --font-sans mixes two fonts and two weights. Chinese gets a font that has them all. */
+  --font-zh:
+    'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC',
+    sans-serif;
+  /* 'Plus Jakarta Sans' has no ǎ ǐ ǒ ǔ ǜ: Pinyin is drawn whole in the system's font. */
+  --font-pinyin: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
 
   /* Playful Language Learning Design Tokens (Duolingo & Busuu inspired) */
   --color-play-green: #58cc02;
@@ -62,6 +69,19 @@
     -moz-osx-font-smoothing: grayscale;
     background-color: #f7f9fa;
     color: #374151;
+  }
+
+  /* Text without a `lang` of its own (options, AI answers, dialogs) while Chinese is studied. */
+  html[data-study-language='zh'] {
+    --font-sans: var(--font-zh);
+  }
+
+  :lang(zh) {
+    font-family: var(--font-zh);
+  }
+
+  :lang(zh-Latn) {
+    font-family: var(--font-pinyin);
   }
 
   .dark body,
