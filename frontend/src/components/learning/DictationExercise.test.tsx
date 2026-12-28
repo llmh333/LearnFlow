@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { DictationExercise } from './DictationExercise'
 import { StudyLanguageContext, studyLanguageOf } from '@/hooks/useLanguages'
@@ -13,7 +13,7 @@ function renderIn(code: string, ui: ReactElement) {
   )
 }
 
-const speak = vi.fn()
+const speak = vi.fn().mockResolvedValue('ended')
 vi.mock('@/lib/speech', () => ({
   speak: (...args: unknown[]) => speak(...args),
   isSpeechSupported: () => true,
@@ -29,11 +29,17 @@ const SENTENCE: SentenceItem = {
 }
 
 describe('DictationExercise', () => {
-  it('plays the sentence at the chosen speed', () => {
+  it('plays the sentence at the chosen speed', async () => {
     renderIn('ja', <DictationExercise sentence={SENTENCE} onDone={vi.fn()} />)
-    fireEvent.click(screen.getByText('0.7×'))
-    fireEvent.click(screen.getByRole('button', { name: 'Nghe câu' }))
-    expect(speak).toHaveBeenCalledWith('これは何ですか。', 'ja', { rate: 0.7 })
+    fireEvent.click(screen.getByText('Chậm'))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Nghe câu' }))
+    })
+    expect(speak).toHaveBeenCalledWith(
+      'これは何ですか。',
+      'ja',
+      expect.objectContaining({ pace: 'slow' }),
+    )
   })
 
   it('accepts romaji typed by ear', () => {
@@ -55,7 +61,7 @@ describe('DictationExercise', () => {
     expect(screen.getByRole('status')).toHaveTextContent('これは何ですか。 (これはなんですか。)')
   })
 
-  it('in English, takes the words typed by ear whatever the case or punctuation', () => {
+  it('in English, takes the words typed by ear whatever the case or punctuation', async () => {
     const onDone = vi.fn()
     const english: SentenceItem = {
       id: 2,
@@ -67,8 +73,14 @@ describe('DictationExercise', () => {
     }
     renderIn('en', <DictationExercise sentence={english} onDone={onDone} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Nghe câu' }))
-    expect(speak).toHaveBeenLastCalledWith("I don't know.", 'en', { rate: 1 })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Nghe câu' }))
+    })
+    expect(speak).toHaveBeenLastCalledWith(
+      "I don't know.",
+      'en',
+      expect.objectContaining({ pace: 'normal' }),
+    )
     fireEvent.change(screen.getByRole('textbox', { name: 'Câu trả lời của bạn' }), {
       target: { value: 'i do not know' },
     })

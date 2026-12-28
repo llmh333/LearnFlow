@@ -5,6 +5,7 @@ import { PronounceButton } from '@/components/ui/PronounceButton'
 import { useLookup } from '@/hooks/useDictionary'
 import { useAddWordToReview } from '@/hooks/useReviews'
 import { useStudyLanguage } from '@/hooks/useLanguages'
+import { spokenText } from '@/lib/speech'
 import { IpaText } from './KanaPrompt'
 import { RubyText } from './RubyText'
 import type { SentenceItem, WordSummary } from '@/types/domain'
@@ -29,10 +30,7 @@ function WordCard({ word }: { word: WordSummary }) {
             <IpaText ipa={word.reading} className="text-sm" />
           </Flex>
         )}
-        <PronounceButton
-          word={study.usesKana ? word.reading : (word.written ?? word.reading)}
-          languageCode={study.code}
-        />
+        <PronounceButton word={spokenText(word, study.code)} languageCode={study.code} />
         {word.level && <Tag className="m-0">{word.level}</Tag>}
       </Flex>
       <span lang="vi" className="text-sm text-slate-700 dark:text-slate-200">

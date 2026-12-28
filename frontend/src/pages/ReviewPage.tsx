@@ -19,6 +19,7 @@ import { useDueMistakes } from '@/hooks/useMistakes'
 import { useFinishPractice } from '@/hooks/usePractice'
 import { useStudyLanguage } from '@/hooks/useLanguages'
 import { useDueCards, useSubmitReview } from '@/hooks/useReviews'
+import { spokenText } from '@/lib/speech'
 import { mistakeParts, sentenceBuild, SKILL_LABELS } from '@/lib/skillExercises'
 import type { Mistake, ReviewAnswer, ReviewCard, Skill } from '@/types/domain'
 
@@ -58,11 +59,6 @@ function GrammarBuild({
       />
     </Flex>
   )
-}
-
-/** What to speak for a word: its kana reading, or its spelling when the reading is IPA. */
-function spoken(word: { written: string | null; reading: string }, usesKana = true): string {
-  return usesKana ? word.reading : (word.written ?? word.reading)
 }
 
 /** Asks one due card in the way its question type says (D25). */
@@ -115,7 +111,7 @@ function CardQuestion({
     case 'AUDIO_TO_MEANING':
       // Spoken from the spelling where the reading is a transcription (IPA, D71), not kana.
       return choice(
-        <ListenPrompt text={spoken(word!, study.usesKana)} />,
+        <ListenPrompt text={spokenText(word!, study.code)} />,
         'Chọn nghĩa của từ bạn nghe được',
       )
     case 'WORD_TO_READING':

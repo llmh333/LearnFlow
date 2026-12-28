@@ -1,23 +1,25 @@
 import { useState } from 'react'
-import { Flex, Segmented } from 'antd'
+import { Flex, message, Segmented } from 'antd'
 import { SoundOutlined } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
 import { useStudyLanguage } from '@/hooks/useLanguages'
 import { sameWords } from '@/lib/englishText'
 import { soundsTheSame } from '@/lib/japaneseText'
-import { speak } from '@/lib/speech'
+import { usePronunciation } from '@/hooks/usePronunciation'
+import type { SpeechPace } from '@/lib/speech'
 import { TypingAnswer } from './TypingAnswer'
 import type { SentenceItem } from '@/types/domain'
 
 /** Normal and slow playback for dictation (D48). */
-const RATES = [
-  { label: '1×', value: 1 },
-  { label: '0.7×', value: 0.7 },
+const PACES: { label: string; value: SpeechPace }[] = [
+  { label: 'Bình thường', value: 'normal' },
+  { label: 'Chậm', value: 'slow' },
 ]
 
 export function PlayPrompt({ text }: { text: string }) {
   const study = useStudyLanguage()
-  const [rate, setRate] = useState(1)
+  const [pace, setPace] = useState<SpeechPace>('normal')
+  const { play } = usePronunciation(text, study.code)
   return (
     <Flex vertical gap={12} align="center">
       <Button
@@ -25,15 +27,19 @@ export function PlayPrompt({ text }: { text: string }) {
         variant="sky"
         className="h-20 w-20 rounded-full p-0 text-3xl"
         aria-label="Nghe câu"
-        onClick={() => speak(text, study.code, { rate })}
+        onClick={() =>
+          void play(pace).then((problem) => {
+            if (problem) message.warning({ key: 'pronunciation', content: problem })
+          })
+        }
       >
         <SoundOutlined />
       </Button>
       <Segmented
         size="small"
-        options={RATES}
-        value={rate}
-        onChange={(v) => setRate(Number(v))}
+        options={PACES}
+        value={pace}
+        onChange={setPace}
         aria-label="Tốc độ đọc"
       />
     </Flex>

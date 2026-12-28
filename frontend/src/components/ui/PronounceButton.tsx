@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { message } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { IconVolume2 } from '@/assets'
-import { isSpeechSupported, speak } from '@/lib/speech'
+import { usePronunciation } from '@/hooks/usePronunciation'
+import { isSpeechSupported } from '@/lib/speech'
 import { cn } from '@/lib/cn'
 
 interface PronounceButtonProps {
@@ -12,15 +13,15 @@ interface PronounceButtonProps {
 }
 
 /** Plays `word` aloud via the browser's built-in text-to-speech (see lib/speech.ts) — a "listen"
- * button for the word/meaning views on the Review and Vocabulary pages. Renders nothing if the
- * browser has no speech synthesis support. */
+ * button for words and sentences. Tapping again plays it slower. Renders nothing if the browser has
+ * no speech synthesis support. */
 export function PronounceButton({
   word,
   languageCode,
   size = 20,
   className,
 }: PronounceButtonProps) {
-  const [speaking, setSpeaking] = useState(false)
+  const { play, speaking, nextPace } = usePronunciation(word, languageCode)
 
   if (!isSpeechSupported()) return null
 
@@ -31,9 +32,8 @@ export function PronounceButton({
       size="icon"
       onClick={(event) => {
         event.stopPropagation()
-        speak(word, languageCode, {
-          onStart: () => setSpeaking(true),
-          onEnd: () => setSpeaking(false),
+        void play().then((problem) => {
+          if (problem) message.warning({ key: 'pronunciation', content: problem })
         })
       }}
       className={cn(
@@ -42,8 +42,8 @@ export function PronounceButton({
         speaking && 'animate-pulse-subtle',
         className,
       )}
-      title="Nghe"
-      aria-label="Nghe phát âm"
+      title={nextPace === 'slow' ? 'Nghe chậm' : 'Nghe'}
+      aria-label={nextPace === 'slow' ? 'Nghe phát âm chậm' : 'Nghe phát âm'}
     >
       <IconVolume2 size={size} />
     </Button>

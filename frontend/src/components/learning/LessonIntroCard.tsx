@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { WordStrokeOrder } from '@/components/review/WordStrokeOrder'
 import { RubyText } from './RubyText'
+import { spokenText } from '@/lib/speech'
 import type { IntroItem } from '@/lib/lessonItems'
 import type { GrammarItem, SentenceItem } from '@/types/domain'
 
@@ -79,10 +80,7 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
                 <IpaText ipa={w.reading} className="text-lg" />
               </Flex>
             )}
-            <PronounceButton
-              word={study.usesKana ? w.reading : (w.written ?? w.reading)}
-              languageCode={study.code}
-            />
+            <PronounceButton word={spokenText(w, study.code)} languageCode={study.code} />
           </Flex>
           <p className="text-center text-xl font-bold text-slate-700 dark:text-slate-200">
             {w.meaningsVi.join(', ')}

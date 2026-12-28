@@ -116,6 +116,7 @@ Người học tiếng Nhật từ con số 0 tới khoảng N3 mở app và:
 | D105 | Thông báo đẩy (2026-12-28) | Web Push viết trên thư viện mã hoá có sẵn của JDK, không thêm dependency. Hỏi quyền sau bài học đầu tiên. Nhắc bằng thông báo đẩy trước, email là dự phòng. Người nghỉ học được nhắc vào ngày 3, 7, 14, 30 rồi thôi | Hỏi quyền quá sớm dễ bị từ chối vĩnh viễn; Resend chỉ miễn phí 100 email/ngày |
 | D106 | Xác minh email (2026-12-28) | Mời xác minh, không chặn việc học. Dùng chung luật mã 6 số với quên mật khẩu (`EmailCodes`), mỗi mục đích có mã riêng. Đặt lại mật khẩu bằng mã cũng tính là đã xác minh | Chặn sẽ làm mất người học mới và khoá người dùng cũ. Khi có gói trả phí thì yêu cầu xác minh trước khi mua |
 | D107 | Dạy chữ Hán N5 (2026-12-28) | 12 bài chữ Hán riêng, 5–10 chữ mỗi bài, ở cuối unit 1–10; cộng 本 và 何 là đủ 103 chữ | Thêm chữ vào bài cũ thì người đã học xong bài đó không bao giờ thấy. 29 chữ chưa có từ đi kèm, chờ mở rộng từ N5 |
+| D108 | Giọng đọc (2026-12-28) | Vẫn dùng giọng miễn phí của trình duyệt nhưng app tự chọn giọng: đúng giọng vùng đang dạy, ưu tiên giọng tự nhiên (Edge, Apple), rồi giọng Google, cuối cùng mới tới giọng cũ của máy. Tốc độ mặc định 0,85; chạm lần hai đọc chậm 0,6 (thay mức 1×/0,7× của D48). Không có giọng của ngôn ngữ đó thì báo, không đọc bằng giọng tiếng khác | Trước đây trình duyệt tự lấy giọng mặc định, thường là giọng cũ và nhanh. Giọng cần mạng gửi từ hoặc câu tới nhà sản xuất trình duyệt (đã ghi ở trang Quyền riêng tư). File âm thanh tạo sẵn vẫn chờ chọn nhà cung cấp |
 
 ## 3. Nguồn nội dung tiếng Nhật
 
