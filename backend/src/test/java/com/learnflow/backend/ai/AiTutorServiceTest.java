@@ -16,8 +16,11 @@ import com.learnflow.backend.ai.dto.response.ConversationMessageResponse;
 import com.learnflow.backend.ai.dto.response.ConversationSummaryResponse;
 import com.learnflow.backend.ai.dto.response.SentenceCorrectionApiResponse;
 import com.learnflow.backend.ai.provider.AIProvider;
+import com.learnflow.backend.ai.provider.AIProviderException;
 import com.learnflow.backend.ai.provider.ConversationMistake;
+import com.learnflow.backend.ai.provider.ConversationRequest;
 import com.learnflow.backend.ai.provider.ConversationSummary;
+import com.learnflow.backend.ai.provider.ConversationTurn;
 import com.learnflow.backend.ai.provider.MistakeAnalysis;
 import com.learnflow.backend.ai.provider.SentenceCorrection;
 import com.learnflow.backend.ai.provider.SuggestedVocabulary;
@@ -187,6 +190,44 @@ class AiTutorServiceTest {
         assertThat(received.toString()).isEqualTo("Hello there!");
         // 1 save for the user's message + 1 save for the fully-assembled assistant reply.
         verify(messageRepository, org.mockito.Mockito.times(2)).save(any(AIMessage.class));
+    }
+
+    @Test
+    void sendMessage_emptyReply_asksOnceMoreAndSkipsOldEmptyMessages() {
+        AIConversation conversation = newConversation(newLanguage("en", "English"), 1L);
+        when(conversationRepository.findByIdAndUser_Id(1L, USER_ID))
+                .thenReturn(Optional.of(conversation));
+        when(messageRepository.findByConversation_IdOrderByCreatedAtAsc(1L))
+                .thenReturn(
+                        List.of(
+                                new AIMessage(conversation, "USER", "hello", NOW),
+                                new AIMessage(conversation, "ASSISTANT", "", NOW)));
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A1"));
+        when(aiProvider.continueConversation(any())).thenReturn("", "Hi there!");
+
+        assertThat(service.sendMessage(USER_ID, 1L, "en", null, null, "hi").reply())
+                .isEqualTo("Hi there!");
+
+        var request = org.mockito.ArgumentCaptor.forClass(ConversationRequest.class);
+        verify(aiProvider, org.mockito.Mockito.times(2)).continueConversation(request.capture());
+        assertThat(request.getValue().history())
+                .extracting(ConversationTurn::content)
+                .containsExactly("hello");
+        assertThat(service.getConversation(USER_ID, 1L).messages()).hasSize(1);
+    }
+
+    @Test
+    void streamMessage_emptyReplyTwice_failsAndSavesOnlyTheUserMessage() {
+        AIConversation conversation = newConversation(newLanguage("en", "English"), 1L);
+        when(conversationRepository.findByIdAndUser_Id(1L, USER_ID))
+                .thenReturn(Optional.of(conversation));
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A1"));
+
+        assertThatThrownBy(() -> service.streamMessage(USER_ID, 1L, "Hi!", delta -> {}))
+                .isInstanceOf(AIProviderException.class);
+
+        verify(aiProvider, org.mockito.Mockito.times(2)).streamConversation(any(), any(), any());
+        verify(messageRepository).save(any(AIMessage.class));
     }
 
     @Test

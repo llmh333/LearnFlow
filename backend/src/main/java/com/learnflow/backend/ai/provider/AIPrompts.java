@@ -11,10 +11,10 @@ final class AIPrompts {
     private AIPrompts() {}
 
     /**
-     * Output cap for conversation replies: a few short sentences fit easily, an essay or a code
-     * listing does not.
+     * Output cap for conversation replies. Reasoning models spend it on their thinking first, so a
+     * tight cap leaves an empty reply; the prompt, not this cap, keeps replies short.
      */
-    static final int CONVERSATION_MAX_TOKENS = 300;
+    static final int CONVERSATION_MAX_TOKENS = 2000;
 
     /** Shared rule (D65): stay inside what the learner knows; gloss anything new. */
     private static String knownWordsRule(String languageCode) {

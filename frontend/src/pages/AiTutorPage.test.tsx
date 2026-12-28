@@ -336,6 +336,19 @@ describe('AiTutorPage', () => {
       expect(screen.getByText("I'm fine")).toBeInTheDocument()
     })
 
+    it('keeps the learner message when the AI fails to answer', async () => {
+      const api = await startConversation()
+      vi.mocked(api.streamConversationMessage).mockImplementationOnce(async (_id, msg) => {
+        serverMessages.push(turn('USER', msg))
+        throw new ApiError(502, 'AI service is temporarily unavailable. Please try again.')
+      })
+
+      await send("I'm fine")
+
+      expect(await screen.findByText(/reply was interrupted/i)).toBeInTheDocument()
+      expect(screen.getByText("I'm fine")).toBeInTheDocument()
+    })
+
     it('puts the text back in the box when a follow-up is rejected by the daily limit', async () => {
       const api = await startConversation()
       vi.mocked(api.streamConversationMessage).mockRejectedValueOnce(

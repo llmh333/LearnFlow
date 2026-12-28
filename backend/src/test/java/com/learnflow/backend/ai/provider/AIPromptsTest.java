@@ -42,7 +42,7 @@ class AIPromptsTest {
 
     @Test
     void conversation_capsReplyLength() {
-        assertThat(AIPrompts.CONVERSATION_MAX_TOKENS).isBetween(150, 400);
+        assertThat(AIPrompts.CONVERSATION_MAX_TOKENS).isBetween(1000, 4000);
     }
 
     @Test
