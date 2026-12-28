@@ -14,6 +14,7 @@ import com.learnflow.backend.ai.dto.response.ScenarioResponse;
 import com.learnflow.backend.ai.dto.response.SentenceCorrectionApiResponse;
 import com.learnflow.backend.ai.dto.response.SuggestedVocabularyResponse;
 import com.learnflow.backend.ai.provider.AIProvider;
+import com.learnflow.backend.ai.provider.AIProviderException;
 import com.learnflow.backend.ai.provider.ConversationRequest;
 import com.learnflow.backend.ai.provider.ConversationSummary;
 import com.learnflow.backend.ai.provider.ConversationSummaryRequest;
@@ -45,7 +46,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -66,6 +71,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Service
 public class AiTutorService {
 
+    private static final Logger log = LoggerFactory.getLogger(AiTutorService.class);
     private static final String CONVERSATION_MODE = "CONVERSATION";
 
     /** Scenario code of a conversation about a finished unit (D67). */
@@ -225,7 +231,7 @@ public class AiTutorService {
                                             UNIT_SCENARIO.equals(scenario) ? unitKey : null);
                     return beginTurn(userId, conversation, message);
                 });
-        String reply = aiProvider.continueConversation(turn.request(message));
+        String reply = nonBlankReply(() -> aiProvider.continueConversation(turn.request(message)));
         saveAssistantMessage(turn.conversationId(), reply);
         return new ConversationMessageResponse(turn.conversationId(), reply);
     }
@@ -249,15 +255,33 @@ public class AiTutorService {
                         beginTurn(
                                 userId, findConversationOrThrow(userId, conversationId), message));
         return onDelta -> {
-            StringBuilder fullReply = new StringBuilder();
-            aiProvider.streamConversation(
-                    turn.request(message),
-                    delta -> {
-                        fullReply.append(delta);
-                        onDelta.accept(delta);
-                    },
-                    () -> saveAssistantMessage(turn.conversationId(), fullReply.toString()));
+            String reply =
+                    nonBlankReply(() -> {
+                        StringBuilder fullReply = new StringBuilder();
+                        aiProvider.streamConversation(
+                                turn.request(message),
+                                delta -> {
+                                    fullReply.append(delta);
+                                    onDelta.accept(delta);
+                                },
+                                () -> {});
+                        return fullReply.toString();
+                    });
+            saveAssistantMessage(turn.conversationId(), reply);
         };
+    }
+
+    /** Asks once more when the model answers with nothing; an empty reply is never saved. */
+    private static String nonBlankReply(Supplier<String> call) {
+        String reply = call.get();
+        if (reply.isBlank()) {
+            log.warn("AI returned an empty conversation reply, asking once more");
+            reply = call.get();
+        }
+        if (reply.isBlank()) {
+            throw new AIProviderException("AI returned an empty conversation reply twice");
+        }
+        return reply;
     }
 
     /** {@link #prepareStream} and the stream in one call. */
@@ -427,9 +451,7 @@ public class AiTutorService {
     public ConversationDetailResponse getConversation(Long userId, Long conversationId) {
         AIConversation conversation = findConversationOrThrow(userId, conversationId);
         List<ConversationMessageItem> messages =
-                messageRepository.findByConversation_IdOrderByCreatedAtAsc(conversationId).stream()
-                        .map(ConversationMessageItem::from)
-                        .toList();
+                messagesOf(conversationId).map(ConversationMessageItem::from).toList();
         return ConversationDetailResponse.from(conversation, messages);
     }
 
@@ -473,12 +495,16 @@ public class AiTutorService {
     }
 
     private List<ConversationTurn> historyOf(AIConversation conversation) {
-        return messageRepository
-                .findByConversation_IdOrderByCreatedAtAsc(conversation.getId())
-                .stream()
+        return messagesOf(conversation.getId())
                 .map(m ->
                         new ConversationTurn(m.getRole().toLowerCase(Locale.ROOT), m.getContent()))
                 .toList();
+    }
+
+    /** Skips the empty replies that were saved before {@link #nonBlankReply} existed. */
+    private Stream<AIMessage> messagesOf(Long conversationId) {
+        return messageRepository.findByConversation_IdOrderByCreatedAtAsc(conversationId).stream()
+                .filter(m -> !m.getContent().isBlank());
     }
 
     private String renderSummaryText(ConversationSummary summary) {

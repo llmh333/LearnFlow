@@ -1,0 +1,68 @@
+package com.learnflow.backend.ai.provider;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.anything;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.jsonPath;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
+
+import com.learnflow.backend.ai.AIProperties;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.test.web.client.ExpectedCount;
+import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.web.client.RestClient;
+import tools.jackson.databind.ObjectMapper;
+
+class GroqAIProviderTest {
+
+    private static final ConversationRequest REQUEST =
+            new ConversationRequest("en", null, "A1", List.of(), "hello", "");
+
+    private final GroqAIProvider provider =
+            new GroqAIProvider(
+                    new AIProperties("groq", null, null, "test", null, 5, 20), new ObjectMapper());
+    private final StringBuilder reply = new StringBuilder();
+    private MockRestServiceServer server;
+
+    @BeforeEach
+    void setUp() {
+        RestClient.Builder builder = RestClient.builder();
+        server = MockRestServiceServer.bindTo(builder).build();
+        ReflectionTestUtils.setField(provider, "restClient", builder.build());
+    }
+
+    @Test
+    void streamConversation_httpError_retriesOnceThenFails() {
+        server.expect(ExpectedCount.twice(), anything())
+                .andRespond(withStatus(HttpStatus.TOO_MANY_REQUESTS).body("{\"error\":{}}"));
+
+        assertThatThrownBy(() -> provider.streamConversation(REQUEST, reply::append, () -> {}))
+                .isInstanceOf(AIProviderException.class);
+        server.verify();
+    }
+
+    @Test
+    void streamConversation_deliversOnlyTheAnswerNotTheReasoning() {
+        server.expect(jsonPath("$.max_tokens").value(AIPrompts.CONVERSATION_MAX_TOKENS))
+                .andRespond(
+                        withSuccess(
+                                """
+                                data: {"choices":[{"delta":{"reasoning":"The user greets"}}]}
+
+                                data: {"choices":[{"delta":{"content":"Hi!"}}]}
+
+                                data: [DONE]
+                                """,
+                                MediaType.TEXT_EVENT_STREAM));
+
+        provider.streamConversation(REQUEST, reply::append, () -> {});
+
+        assertThat(reply).hasToString("Hi!");
+    }
+}

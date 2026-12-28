@@ -403,6 +403,10 @@ public class GeminiAIProvider implements AIProvider {
                         .uri(uri)
                         .body(body)
                         .exchange((request, response) -> {
+                            // exchange() does not raise on 4xx/5xx by itself.
+                            if (response.getStatusCode().isError()) {
+                                throw response.createException();
+                            }
                             readSseStream(response.getBody(), onDelta);
                             return null;
                         });
