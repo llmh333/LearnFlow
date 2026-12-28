@@ -15,15 +15,18 @@ import com.learnflow.backend.practice.dto.response.PracticeResponse;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
 /** Practice over the shipped content (drafts are imported in the test profile). */
 class PracticeIntegrationTest extends AbstractIntegrationTest {
 
     @LocalServerPort private int port;
+    @Autowired private JdbcTemplate jdbc;
 
     private RestTestClient client() {
         return RestTestClient.bindToServer().baseUrl("http://localhost:" + port).build();
@@ -329,5 +332,93 @@ class PracticeIntegrationTest extends AbstractIntegrationTest {
                 .expectBody(new ParameterizedTypeReference<List<DialogueResponse>>() {})
                 .returnResult()
                 .getResponseBody();
+    }
+
+    @Test
+    void chineseLearner_practisesReadingWithChineseSentencesOnly() {
+        String token = register();
+        testOut(token, "zh.course.hsk1");
+        jdbc.update("update language set enabled = true where code = 'zh'");
+        try {
+            client().patch()
+                    .uri("/api/v1/account/profile")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                    .body(Map.of("studyLanguage", "zh"))
+                    .exchange()
+                    .expectStatus()
+                    .isOk();
+
+            PracticeResponse reading = session(token, "reading");
+
+            assertThat(reading.sentences()).isNotEmpty();
+            assertThat(reading.sentences()).allMatch(x -> x.key().startsWith("zh.sentence."));
+        } finally {
+            jdbc.update("update language set enabled = false where code = 'zh'");
+        }
+    }
+
+    @Test
+    void chineseLearner_todayPlansTheChineseCourse() {
+        String token = register();
+        jdbc.update("update language set enabled = true where code = 'zh'");
+        try {
+            client().patch()
+                    .uri("/api/v1/account/profile")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                    .body(Map.of("studyLanguage", "zh"))
+                    .exchange()
+                    .expectStatus()
+                    .isOk();
+
+            TodayResponse today = get(token, "/api/v1/learning/today", TodayResponse.class);
+
+            assertThat(today.courseKey()).isEqualTo("zh.course.hsk1");
+            assertThat(today.steps())
+                    .anyMatch(x -> x.lessonKey() != null && x.lessonKey().startsWith("zh.hsk1."));
+        } finally {
+            jdbc.update("update language set enabled = false where code = 'zh'");
+        }
+    }
+
+    @Test
+    void skillScores_areThoseOfTheStudyLanguage() {
+        String token = register();
+        testOut(token, "ja.course.n5");
+        Long sentence = session(token, "reading").sentences().getFirst().id();
+        finish(
+                        token,
+                        Map.of(
+                                "durationSeconds",
+                                60,
+                                "attempts",
+                                List.of(
+                                        Map.of(
+                                                "skill",
+                                                "READING",
+                                                "sentenceId",
+                                                sentence,
+                                                "score",
+                                                90))))
+                .expectStatus()
+                .isNoContent();
+        assertThat(readingScore(token)).isEqualTo(90);
+
+        client().patch()
+                .uri("/api/v1/account/profile")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("studyLanguage", "en"))
+                .exchange()
+                .expectStatus()
+                .isOk();
+
+        assertThat(readingScore(token)).isNull();
+    }
+
+    private Integer readingScore(String token) {
+        return get(token, "/api/v1/practice", PracticeOverviewResponse.class).skills().stream()
+                .filter(c -> c.skill() == Skill.READING)
+                .findFirst()
+                .orElseThrow()
+                .score();
     }
 }

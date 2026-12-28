@@ -159,7 +159,7 @@ export function RoleplayChat({
               key={index}
               sentence={line.sentence}
               challenge={challenge}
-              instruction={challenge ? 'Your turn: say this in Japanese' : 'Your turn: say it'}
+              instruction={challenge ? 'Your turn: say this line' : 'Your turn: say it'}
               onDone={(score) => say(score)}
             />
             <Button

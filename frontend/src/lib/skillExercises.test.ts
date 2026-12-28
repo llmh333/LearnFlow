@@ -221,3 +221,13 @@ describe('mistakeParts', () => {
     expect(mistakeParts([])).toEqual([])
   })
 })
+
+describe('Chinese sentences', () => {
+  it('are built back from their words, not shown as one piece', () => {
+    const zh = sentence(9, '书在桌子上。', 'Shū zài zhuōzi shàng.', 'Sách ở trên bàn.')
+    expect(buildPracticeExercises('WRITING', [zh])[0]).toMatchObject({
+      kind: 'build',
+      answer: ['书', '在', '桌子', '上'],
+    })
+  })
+})

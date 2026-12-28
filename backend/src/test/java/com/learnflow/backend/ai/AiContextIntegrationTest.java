@@ -245,4 +245,47 @@ class AiContextIntegrationTest extends AbstractIntegrationTest {
     private static Map<String, Object> castMap(Object value) {
         return (Map<String, Object>) value;
     }
+
+    @Test
+    void chineseUnitConversation_opensAfterTheCourseIsTestedOut_andPromptsInChinese() {
+        when(aiProvider.continueConversation(any())).thenReturn("你好！");
+        String token = register();
+        post(
+                        token,
+                        "/api/v1/ai/conversation/message",
+                        Map.of(
+                                "languageCode",
+                                "zh",
+                                "scenario",
+                                "UNIT",
+                                "unitKey",
+                                "zh.hsk1.u01",
+                                "message",
+                                "你好"))
+                .expectStatus()
+                .isBadRequest();
+
+        post(token, "/api/v1/learning/courses/zh.course.hsk1/test-out", Map.of("score", 95))
+                .expectStatus()
+                .isOk();
+        post(
+                        token,
+                        "/api/v1/ai/conversation/message",
+                        Map.of(
+                                "languageCode",
+                                "zh",
+                                "scenario",
+                                "UNIT",
+                                "unitKey",
+                                "zh.hsk1.u01",
+                                "message",
+                                "你好"))
+                .expectStatus()
+                .isOk();
+
+        ArgumentCaptor<ConversationRequest> request =
+                ArgumentCaptor.forClass(ConversationRequest.class);
+        verify(aiProvider).continueConversation(request.capture());
+        assertThat(request.getValue().languageCode()).isEqualTo("zh");
+    }
 }

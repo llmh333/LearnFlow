@@ -41,8 +41,8 @@ export function PlayPrompt({ text }: { text: string }) {
 }
 
 /**
- * Dictation (D48): hear a sentence, type it in romaji or kana; in a language with spaces, type its
- * words (D74).
+ * Dictation (D48): hear a sentence, type it in romaji or kana, or in Pinyin for Chinese; in a
+ * language with spaces, type its words (D74).
  */
 export function DictationExercise({
   sentence,
@@ -65,12 +65,14 @@ export function DictationExercise({
       />
     )
   }
+  const pinyin = study.code === 'zh'
   return (
     <TypingAnswer
+      pinyin={pinyin}
       prompt={<PlayPrompt text={sentence.text} />}
       instruction="Type what you hear"
       answer={reading}
-      matches={soundsTheSame}
+      matches={pinyin ? undefined : soundsTheSame}
       shownAnswer={`${sentence.text} (${reading})`}
       onAnswer={(correct) => onDone(correct)}
     />
