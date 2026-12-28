@@ -66,20 +66,40 @@ describe('LessonPlayer', () => {
     render(<LessonPlayer lesson={lesson({ kana: KANA })} onComplete={onComplete} />)
 
     expect(screen.getByText('strokes of や')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Start practice' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp theo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp theo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu luyện' }))
 
     // Answer every question correctly: the shown kana tells which romaji is right.
     for (let i = 0; i < KANA.length; i++) {
       const shown = KANA.find((k) => screen.queryAllByText(k.character).length > 0)!
       fireEvent.click(screen.getByRole('button', { name: shown.romaji }))
-      fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     }
 
-    expect(screen.getByText('Score: 100%')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Save and continue' }))
+    expect(screen.getByText('Điểm: 100%')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu và học tiếp' }))
     expect(onComplete).toHaveBeenCalledWith(100)
+  })
+
+  it('suggests a second go instead of celebrating a low score', () => {
+    const onComplete = vi.fn()
+    render(<LessonPlayer lesson={lesson({ kana: KANA })} onComplete={onComplete} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp theo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp theo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu luyện' }))
+    for (let i = 0; i < KANA.length; i++) {
+      const shown = KANA.find((k) => screen.queryAllByText(k.character).length > 0)!
+      const wrong = KANA.find((k) => k !== shown)!
+      fireEvent.click(screen.getByRole('button', { name: wrong.romaji }))
+      fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
+    }
+
+    expect(screen.getByText('Bài này còn khó với bạn')).toBeInTheDocument()
+    expect(screen.queryByText('Xong bài học!')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Học lại bài này' }))
+    expect(screen.getByText('strokes of や')).toBeInTheDocument()
+    expect(onComplete).not.toHaveBeenCalled()
   })
 
   it('teaches words with furigana and notes, then quizzes their meanings', () => {
@@ -91,21 +111,21 @@ describe('LessonPlayer', () => {
     const onComplete = vi.fn()
     render(<LessonPlayer lesson={lesson({ words })} onComplete={onComplete} />)
 
-    expect(screen.getByText('New word 1 / 3')).toBeInTheDocument()
+    expect(screen.getByText('Từ mới 1 / 3')).toBeInTheDocument()
     expect(screen.getByText('きって')).toBeInTheDocument()
     expect(screen.getByText('A pronunciation note.')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Start practice' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp theo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp theo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu luyện' }))
 
     for (let i = 0; i < words.length; i++) {
-      expect(screen.getByText('Pick the meaning')).toBeInTheDocument()
+      expect(screen.getByText('Chọn nghĩa đúng')).toBeInTheDocument()
       const shown = words.find((w) => screen.queryAllByText(w.written ?? w.reading).length > 0)!
       fireEvent.click(screen.getByRole('button', { name: shown.meaningsVi[0] }))
-      fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     }
 
-    fireEvent.click(screen.getByRole('button', { name: 'Save and continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu và học tiếp' }))
     expect(onComplete).toHaveBeenCalledWith(100)
   })
 
@@ -145,13 +165,13 @@ describe('LessonPlayer', () => {
       />,
     )
 
-    expect(screen.getByText('1/3 · Listening')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
-    expect(screen.getByText('2/3 · Reading')).toBeInTheDocument()
+    expect(screen.getByText('1/3 · Nghe')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Bỏ qua' }))
+    expect(screen.getByText('2/3 · Đọc')).toBeInTheDocument()
     expect(screen.getByText('Chào nhau')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
-    expect(screen.getByText('3/3 · Speaking')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bỏ qua' }))
+    expect(screen.getByText('3/3 · Nói')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Bỏ qua' }))
 
     expect(onSkillAttempts).toHaveBeenCalledTimes(3)
     expect(onSkillAttempts.mock.calls[0][0]).toEqual([
@@ -160,7 +180,7 @@ describe('LessonPlayer', () => {
     ])
     // The passage itself is not scored: only the questions after it are reported.
     expect(onSkillAttempts.mock.calls[1][0]).toHaveLength(2)
-    fireEvent.click(screen.getByRole('button', { name: 'Save and continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu và học tiếp' }))
     expect(onComplete).toHaveBeenCalledWith(100)
   })
 })

@@ -35,6 +35,20 @@ units:
           - ja.sentence.watashi-wa-gakusei-desu
           - ja.sentence.watashi-wa-betonamujin-desu
           - ja.sentence.hajimemashite-yoroshiku
+      - key: ja.n5.u01.l03
+        title: 'Chữ Hán: người và trường học'
+        status: reviewed
+        items:
+          - ja.kanji.日
+          - ja.kanji.人
+          - ja.kanji.先
+          - ja.kanji.生
+          - ja.kanji.学
+          - ja.kanji.校
+          - ja.kanji.父
+          - ja.kanji.母
+          - ja.kanji.大
+          - ja.kanji.手
 
 words:
   - key: ja.word.ohayougozaimasu

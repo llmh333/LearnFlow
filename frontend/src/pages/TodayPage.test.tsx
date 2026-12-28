@@ -42,16 +42,40 @@ const BASE: TodayPlan = {
   courseTitle: 'Sơ cấp N5',
   steps: [],
   allDone: false,
+  daysAway: 0,
 }
 
 describe('TodayPage', () => {
+  const review = {
+    kind: 'REVIEW' as const,
+    title: 'Ôn tập',
+    lessonKey: null,
+    cardCount: 40,
+    done: false,
+    skill: null,
+  }
+
+  it('offers a short review to a learner who was away', async () => {
+    renderToday({ ...BASE, steps: [review], daysAway: 3 })
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Ôn 5 thẻ' }))
+    expect(screen.getByText(/at \/review/)).toBeInTheDocument()
+  })
+
+  it('does not welcome back a learner who studied two days ago', async () => {
+    renderToday({ ...BASE, steps: [review], daysAway: 2 })
+
+    expect(await screen.findByRole('button', { name: 'Bắt đầu' })).toBeInTheDocument()
+    expect(screen.queryByText('Mừng bạn quay lại!')).not.toBeInTheDocument()
+  })
+
   it('shows the steps and opens the first unfinished one', async () => {
     renderToday({
       ...BASE,
       steps: [
         {
           kind: 'REVIEW',
-          title: 'Review',
+          title: 'Ôn tập',
           lessonKey: null,
           cardCount: 12,
           done: true,
@@ -68,10 +92,10 @@ describe('TodayPage', () => {
       ],
     })
 
-    expect(await screen.findByText('12 cards')).toBeInTheDocument()
+    expect(await screen.findByText('12 thẻ')).toBeInTheDocument()
     expect(screen.getByText('Âm ngắt っ/ッ')).toBeInTheDocument()
-    expect(screen.getByLabelText('4 of 10 minutes today')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    expect(screen.getByLabelText('Hôm nay học 4 trên 10 phút')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Học tiếp' }))
 
     expect(screen.getByText('at /lessons/ja.n5.u00.l01 from today')).toBeInTheDocument()
   })
@@ -82,7 +106,7 @@ describe('TodayPage', () => {
       steps: [
         {
           kind: 'REVIEW',
-          title: 'Review',
+          title: 'Ôn tập',
           lessonKey: null,
           cardCount: 5,
           done: false,
@@ -91,7 +115,7 @@ describe('TodayPage', () => {
       ],
     })
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Start' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Bắt đầu' }))
 
     expect(screen.getByText('at /review from today')).toBeInTheDocument()
   })
@@ -105,8 +129,8 @@ describe('TodayPage', () => {
       allDone: true,
     })
 
-    expect(await screen.findByText('All done for today!')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /Start|Continue/ })).not.toBeInTheDocument()
+    expect(await screen.findByText('Xong việc hôm nay!')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Bắt đầu/ })).not.toBeInTheDocument()
   })
   it('opens the practice of the weakest skill', async () => {
     renderToday({
@@ -114,7 +138,7 @@ describe('TodayPage', () => {
       steps: [
         {
           kind: 'PRACTICE',
-          title: 'Practice',
+          title: 'Luyện tập',
           lessonKey: null,
           cardCount: 0,
           done: false,
@@ -123,8 +147,8 @@ describe('TodayPage', () => {
       ],
     })
 
-    expect(await screen.findByText('Practice speaking')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(await screen.findByText('Luyện nói')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu' }))
 
     expect(screen.getByText('at /practice/speaking from today')).toBeInTheDocument()
   })

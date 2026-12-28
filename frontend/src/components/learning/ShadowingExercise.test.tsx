@@ -31,15 +31,19 @@ describe('ShadowingExercise', () => {
     const onDone = vi.fn()
     render(<ShadowingExercise sentence={SENTENCE} onDone={onDone} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Speak' }))
-    expect(await screen.findByText(/does not record or store your voice/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Nói' }))
+    expect(
+      await screen.findByText(
+        /Trình duyệt đổi giọng nói của bạn thành chữ để chấm phát âm\. Với Chrome, âm thanh được gửi tới Google để nhận dạng\. LearnFlow không ghi âm và không lưu giọng nói của bạn\./,
+      ),
+    ).toBeInTheDocument()
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'I understand' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Tôi hiểu' }))
     })
 
-    expect(await screen.findByText('Great! · 100%')).toBeInTheDocument()
+    expect(await screen.findByText('Rất tốt! · 100%')).toBeInTheDocument()
     expect(localStorage.getItem('learnflow.micConsent')).toBe('yes')
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     expect(onDone).toHaveBeenCalledWith(100)
   })
 
@@ -48,8 +52,8 @@ describe('ShadowingExercise', () => {
     const onDone = vi.fn()
     render(<ShadowingExercise sentence={SENTENCE} onDone={onDone} />)
 
-    expect(screen.queryByRole('button', { name: 'Speak' })).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Almost' }))
+    expect(screen.queryByRole('button', { name: 'Nói' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Gần được' }))
     expect(onDone).toHaveBeenCalledWith(65)
   })
 
@@ -60,9 +64,9 @@ describe('ShadowingExercise', () => {
     render(<ShadowingExercise sentence={SENTENCE} onDone={vi.fn()} />)
 
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Speak' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Nói' }))
     })
-    expect(await screen.findByRole('alert')).toHaveTextContent('The microphone is blocked')
-    expect(screen.getByRole('button', { name: 'I said it well' })).toBeInTheDocument()
+    expect(await screen.findByRole('alert')).toHaveTextContent('Micro đang bị chặn')
+    expect(screen.getByRole('button', { name: 'Tôi nói tốt' })).toBeInTheDocument()
   })
 })

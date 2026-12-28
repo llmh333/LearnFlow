@@ -51,6 +51,20 @@ units:
           - ja.sentence.mimashou
           - ja.sentence.shichiji-ni-ikimasen-ka
           - ja.sentence.shichiji-ni-ikimashou
+      - key: ja.n5.u10.l03
+        title: 'Chữ Hán: thiên nhiên và đi lại'
+        status: reviewed
+        items:
+          - ja.kanji.休
+          - ja.kanji.山
+          - ja.kanji.川
+          - ja.kanji.空
+          - ja.kanji.天
+          - ja.kanji.雨
+          - ja.kanji.花
+          - ja.kanji.車
+          - ja.kanji.電
+          - ja.kanji.道
 grammar:
   - key: ja.grammar.tai
     status: reviewed

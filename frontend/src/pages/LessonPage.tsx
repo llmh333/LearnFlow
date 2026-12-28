@@ -14,7 +14,7 @@ function BackLink({ courseKey }: { courseKey?: string }) {
       to={courseKey ? coursePath(courseKey) : '/courses'}
       className="flex items-center gap-2 text-sm font-semibold text-slate-500"
     >
-      <ArrowLeftOutlined /> Back to the course
+      <ArrowLeftOutlined /> Về khoá học
     </Link>
   )
 }
@@ -48,9 +48,7 @@ export function LessonPage() {
           type={locked ? 'info' : 'error'}
           showIcon
           message={
-            locked
-              ? 'This lesson is locked. Finish the lesson before it first.'
-              : 'Could not load this lesson.'
+            locked ? 'Bài này chưa mở. Bạn học xong bài trước nhé.' : 'Chưa tải được bài học này.'
           }
         />
       </Flex>
@@ -74,12 +72,12 @@ export function LessonPage() {
         <Alert
           type="warning"
           showIcon
-          message="You reached today's limit of new items."
-          description="Your lesson was not saved. Review what you learned and come back tomorrow, or raise the limit in your profile."
+          message="Bạn đã học đủ số mục mới của hôm nay."
+          description="Bài này chưa được lưu. Bạn ôn lại rồi mai học tiếp, hoặc tăng giới hạn trong Cài đặt học tập."
         />
       )}
       {complete.error && !limitError && (
-        <Alert type="error" showIcon message="Could not save the lesson. Please try again." />
+        <Alert type="error" showIcon message="Chưa lưu được bài học. Bạn thử lại nhé." />
       )}
       <LessonPlayer
         lesson={lesson.data}
@@ -95,7 +93,7 @@ export function LessonPage() {
             {
               onSuccess: (result) => {
                 if (result.newCards > 0) {
-                  message.success(`${result.newCards} new items added to your reviews`)
+                  message.success(`Đã thêm ${result.newCards} mục mới vào phần ôn tập`)
                 }
                 navigate(fromToday ? '/today' : coursePath(courseKey))
               },

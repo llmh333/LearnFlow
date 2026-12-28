@@ -39,7 +39,7 @@ export function ListenPrompt({ text, languageCode }: { text: string; languageCod
       className="h-36 w-36 rounded-3xl border-2 border-b-4 border-sky-200 bg-sky-50 dark:border-sky-900 dark:bg-sky-950"
     >
       <PronounceButton word={text} languageCode={lang} size={36} className="h-16 w-16" />
-      <span className="text-xs font-semibold text-sky-700 dark:text-sky-300">Tap to replay</span>
+      <span className="text-xs font-semibold text-sky-700 dark:text-sky-300">Chạm để nghe lại</span>
     </Flex>
   )
 }
@@ -78,7 +78,7 @@ export function IpaText({ ipa, className }: { ipa: string; className?: string })
   return (
     <span
       className={`font-sans text-slate-500 dark:text-slate-400 ${className ?? ''}`}
-      aria-label={`${pinyin ? 'Pinyin' : 'Pronunciation'} ${ipa}`}
+      aria-label={`${pinyin ? 'Pinyin' : 'Phát âm'} ${ipa}`}
     >
       {pinyin ? ipa : `/${ipa}/`}
     </span>

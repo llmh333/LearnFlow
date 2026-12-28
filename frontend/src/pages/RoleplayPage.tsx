@@ -35,7 +35,7 @@ function Setup({
     <Flex vertical gap={20}>
       <Flex vertical gap={8}>
         <span id="roleplay-role" className="text-sm font-bold text-slate-600 dark:text-slate-300">
-          Your part
+          Vai của bạn
         </span>
         <Radio.Group
           aria-labelledby="roleplay-role"
@@ -51,31 +51,31 @@ function Setup({
           </Flex>
         </Radio.Group>
         <span className="text-xs text-slate-500">
-          You say {lines} {lines === 1 ? 'line' : 'lines'}; the app reads the others.
+          Bạn nói {lines} câu, ứng dụng đọc phần còn lại.
         </span>
       </Flex>
       <Flex vertical gap={8}>
         <span id="roleplay-level" className="text-sm font-bold text-slate-600 dark:text-slate-300">
-          Level
+          Mức độ
         </span>
         <Segmented
-          aria-label="Level"
+          aria-label="Mức độ"
           block
           value={level}
           onChange={(v) => setLevel(v as Level)}
           options={[
-            { label: 'With text', value: 'TEXT' },
-            { label: 'Challenge', value: 'CHALLENGE' },
+            { label: 'Có chữ', value: 'TEXT' },
+            { label: 'Thử thách', value: 'CHALLENGE' },
           ]}
         />
         <span className="text-xs text-slate-500">
           {level === 'TEXT'
-            ? 'Your lines are shown as text.'
-            : 'Only the meaning is shown: say your lines from memory.'}
+            ? 'Câu của bạn hiện bằng chữ.'
+            : 'Chỉ hiện nghĩa: bạn nói câu của mình theo trí nhớ.'}
         </span>
       </Flex>
       <Button type="button" variant="primary" onClick={() => onStart(role, level)}>
-        Start the conversation
+        Bắt đầu hội thoại
       </Button>
     </Flex>
   )
@@ -135,12 +135,12 @@ function Roleplay({ dialogue }: { dialogue: Dialogue }) {
   const other = roles.find((r) => r !== phase.role)
   return (
     <PracticeResults
-      title="Conversation done!"
+      title="Xong hội thoại!"
       results={phase.results}
       seconds={phase.seconds}
       saving={finish.isPending}
       saveFailed={finish.isError}
-      backLabel="Back to the dialogues"
+      backLabel="Về danh sách hội thoại"
       onBack={() => navigate('/practice/roleplay')}
     >
       {isSpeechSupported() && (
@@ -161,7 +161,7 @@ function Roleplay({ dialogue }: { dialogue: Dialogue }) {
             )
           }}
         >
-          {replaying ? 'Stop' : 'Hear the whole conversation'}
+          {replaying ? 'Dừng' : 'Nghe cả hội thoại'}
         </Button>
       )}
       <Button
@@ -171,7 +171,7 @@ function Roleplay({ dialogue }: { dialogue: Dialogue }) {
           setPhase({ kind: 'playing', role: phase.role, level: phase.level, startedAt: Date.now() })
         }
       >
-        Play again
+        Đóng vai lại
       </Button>
       {other && (
         <Button
@@ -179,7 +179,7 @@ function Roleplay({ dialogue }: { dialogue: Dialogue }) {
           variant="secondary"
           onClick={() => setPhase({ kind: 'setup', role: other })}
         >
-          Switch to {other}
+          Đổi sang vai {other}
         </Button>
       )}
     </PracticeResults>
@@ -198,20 +198,20 @@ export function RoleplayPage() {
         to="/practice/roleplay"
         className="flex items-center gap-2 text-sm font-semibold text-slate-500"
       >
-        <ArrowLeftOutlined /> Back to the dialogues
+        <ArrowLeftOutlined /> Về danh sách hội thoại
       </Link>
       {dialogues.isLoading ? (
         <Flex justify="center" className="py-16">
           <Spin />
         </Flex>
       ) : dialogues.isError ? (
-        <Alert type="error" showIcon title="Could not load the dialogue." />
+        <Alert type="error" showIcon title="Chưa tải được hội thoại." />
       ) : !dialogue ? (
         <Alert
           type="info"
           showIcon
-          title="This dialogue is not open yet"
-          description="Finish the lesson it belongs to first."
+          title="Hội thoại này chưa mở"
+          description="Bạn học xong bài chứa hội thoại này trước nhé."
         />
       ) : (
         <>

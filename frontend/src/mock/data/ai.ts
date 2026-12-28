@@ -29,7 +29,7 @@ export const MOCK_SCENARIOS_BY_LANG: Record<string, Scenario[]> = {
       code: 'daily_talk_jp',
       label: '☕ 週末の会話 (Casual Weekend Chit-chat with a Japanese Friend)',
     },
-    { code: 'UNIT', label: '📘 A unit I learned' },
+    { code: 'UNIT', label: '📘 Một chương đã học' },
   ],
 }
 

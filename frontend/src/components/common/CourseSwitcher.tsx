@@ -75,13 +75,13 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
           </Flex>
           <div>
             <h4 className="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider">
-              Course &amp; Level Switcher
+              Đổi ngôn ngữ
             </h4>
-            <p className="text-[11px] text-slate-400">Choose active language or adjust level</p>
+            <p className="text-[11px] text-slate-400">Tiến độ của từng ngôn ngữ được giữ riêng</p>
           </div>
         </Flex>
         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-black text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-          3 Languages
+          3 ngôn ngữ
         </span>
       </Flex>
 
@@ -95,7 +95,7 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
           }
         }}
         disabled={changeLanguage.isPending}
-        aria-label="Course"
+        aria-label="Khoá học"
         className="w-full"
       >
         <Flex vertical gap={10}>
@@ -123,7 +123,7 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
           className="w-full py-2.5 font-black"
         >
           <IconGraduationCap size={16} />
-          <span>Full Level Placement &amp; Goal Setup</span>
+          <span>Chọn lại điểm bắt đầu</span>
         </Button>
       </div>
     </div>
@@ -147,7 +147,7 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
         type="button"
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        aria-label={`Current course: ${activeCourse.name}, Level: ${currentLevel}. Click to change.`}
+        aria-label={`Khoá đang học: ${activeCourse.name}, cấp ${currentLevel}. Bấm để đổi.`}
         className={cn(
           'group inline-flex items-center gap-2 rounded-2xl border-2 px-3 py-1.5 text-xs font-black transition-all select-none cursor-pointer',
           'border-b-4 active:border-b-2 active:translate-y-[2px]',
@@ -159,7 +159,7 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
       >
         <LanguageFlagBadge code={selectedLanguageCode} size={20} />
         <span className="font-extrabold text-slate-800 dark:text-slate-100">
-          {activeCourse.name.split(' ')[0]}
+          {activeCourse.name}
         </span>
         <span className="whitespace-nowrap rounded-full bg-[#E5F6FD] px-2 py-0.5 text-[11px] font-black text-[#0284C7] dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
           {currentLevel}
@@ -233,7 +233,7 @@ function CourseOption({
               </span>
             ) : (
               <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[10px] font-black uppercase text-slate-500 dark:text-slate-400">
-                Coming soon
+                Sắp có
               </span>
             )}
             {isCurrent && (
@@ -256,10 +256,10 @@ function CourseOption({
           <Flex align="center" justify="space-between" gap={8}>
             <div className="min-w-0">
               <span className="block text-[10px] font-black uppercase text-sky-800 dark:text-sky-300 tracking-wider">
-                Current course
+                Khoá đang học
               </span>
               <span className="block truncate text-xs font-bold text-slate-700 dark:text-slate-200">
-                {currentCourseTitle ?? 'Choose a course on your path'}
+                {currentCourseTitle ?? 'Chọn khoá trong lộ trình'}
               </span>
             </div>
             <button
@@ -267,7 +267,7 @@ function CourseOption({
               onClick={onOpenPath}
               className="shrink-0 rounded-xl border border-sky-200 bg-white px-2.5 py-1 text-xs font-black text-[#0284C7] hover:bg-sky-50 dark:border-sky-800 dark:bg-[#1A262C] dark:text-sky-300 cursor-pointer"
             >
-              Open path
+              Mở lộ trình
             </button>
           </Flex>
         </div>

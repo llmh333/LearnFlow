@@ -41,3 +41,36 @@ self.addEventListener('fetch', (event) => {
     ),
   )
 })
+
+// Study reminders (Web Push). The server sends { title, body, url }.
+self.addEventListener('push', (event) => {
+  let message = {}
+  try {
+    message = event.data ? event.data.json() : {}
+  } catch {
+    // An unreadable message still has to show something, or the browser drops the permission.
+  }
+  event.waitUntil(
+    self.registration.showNotification(message.title || 'LearnFlow', {
+      body: message.body || 'Hôm nay bạn học một chút nhé?',
+      icon: '/icon-192.png',
+      // One reminder at a time: a new one replaces one still unread.
+      tag: 'study-reminder',
+      data: { url: message.url || '/today' },
+    }),
+  )
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const url = new URL(event.notification.data.url, self.location.origin)
+  if (url.origin !== self.location.origin) return
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (tabs) => {
+      const tab = tabs[0]
+      if (!tab) return self.clients.openWindow(url.href)
+      await tab.focus()
+      return tab.navigate(url.href)
+    }),
+  )
+})

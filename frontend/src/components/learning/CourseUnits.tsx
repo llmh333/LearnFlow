@@ -8,10 +8,10 @@ import { cn } from '@/lib/cn'
 import type { CourseProgress, LessonProgressItem, LessonState } from '@/types/domain'
 
 const STATE_TAGS: Record<LessonState, { color: string; label: string }> = {
-  LOCKED: { color: 'default', label: 'Locked' },
-  AVAILABLE: { color: 'processing', label: 'Ready' },
-  COMPLETED: { color: 'success', label: 'Done' },
-  TESTED_OUT: { color: 'success', label: 'Skipped' },
+  LOCKED: { color: 'default', label: 'Chưa mở' },
+  AVAILABLE: { color: 'processing', label: 'Học được' },
+  COMPLETED: { color: 'success', label: 'Xong' },
+  TESTED_OUT: { color: 'success', label: 'Đã bỏ qua' },
 }
 
 function LessonRow({ lesson }: { lesson: LessonProgressItem }) {
@@ -54,7 +54,7 @@ function LessonRow({ lesson }: { lesson: LessonProgressItem }) {
   )
   if (locked) {
     return (
-      <div aria-disabled="true" aria-label={`${lesson.title} (locked)`}>
+      <div aria-disabled="true" aria-label={`${lesson.title} (chưa mở)`}>
         {body}
       </div>
     )
@@ -89,7 +89,7 @@ export function CourseUnits({ course }: { course: CourseProgress }) {
                 size="sm"
                 onClick={() => navigate(unitTestPath(course.key, unit.key))}
               >
-                Already know it? Take the test
+                Biết rồi? Làm bài kiểm tra để bỏ qua
               </Button>
             )}
           </Flex>

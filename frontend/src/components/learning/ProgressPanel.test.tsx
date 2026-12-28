@@ -39,10 +39,10 @@ describe('ProgressPanel', () => {
   it('shows the streak, course progress, known items and can-do statements', () => {
     render(<ProgressPanel progress={PROGRESS} />)
 
-    expect(screen.getByText('4 day streak')).toBeInTheDocument()
-    expect(screen.getByText('10/40 lessons')).toBeInTheDocument()
+    expect(screen.getByText('4 ngày liên tiếp')).toBeInTheDocument()
+    expect(screen.getByText('10/40 bài')).toBeInTheDocument()
     expect(screen.getByText('46')).toBeInTheDocument()
-    expect(screen.getByText('Kana known')).toBeInTheDocument()
+    expect(screen.getByText('Kana đã nhớ')).toBeInTheDocument()
     expect(screen.getByText('Đọc và viết được 46 chữ Hiragana cơ bản.')).toBeInTheDocument()
   })
 
@@ -51,13 +51,13 @@ describe('ProgressPanel', () => {
 
     expect(screen.getByText('45%')).toBeInTheDocument()
     expect(screen.getByText('80%')).toBeInTheDocument()
-    expect(screen.getByText('Not practised yet')).toBeInTheDocument()
+    expect(screen.getByText('Chưa luyện')).toBeInTheDocument()
   })
 
   it('shows how often reviews were remembered, apart from the skills (D54)', () => {
     render(<ProgressPanel progress={PROGRESS} />)
 
-    expect(screen.getByText('18 of 24 remembered')).toBeInTheDocument()
+    expect(screen.getByText('Nhớ 18 / 24 lần')).toBeInTheDocument()
     expect(screen.getByText('75%')).toBeInTheDocument()
   })
 
@@ -66,13 +66,13 @@ describe('ProgressPanel', () => {
       <ProgressPanel progress={{ ...PROGRESS, memory: { correct: 0, answers: 0, rate: null } }} />,
     )
 
-    expect(screen.getByText('No reviews yet.')).toBeInTheDocument()
+    expect(screen.getByText('Bạn chưa ôn lần nào.')).toBeInTheDocument()
   })
 
   it('invites to finish a unit when there is no can-do yet', () => {
     render(<ProgressPanel progress={{ ...PROGRESS, canDo: [] }} />)
 
-    expect(screen.getByText(/Finish a unit/)).toBeInTheDocument()
+    expect(screen.getByText(/Học xong một chương để xem bạn làm được gì\./)).toBeInTheDocument()
   })
 
   it('counts only words in English: it has no kana or characters', () => {
@@ -81,8 +81,8 @@ describe('ProgressPanel', () => {
         <ProgressPanel progress={PROGRESS} />
       </StudyLanguageContext.Provider>,
     )
-    expect(screen.getByText('Words known')).toBeInTheDocument()
-    expect(screen.queryByText('Kana known')).not.toBeInTheDocument()
-    expect(screen.queryByText('Characters known')).not.toBeInTheDocument()
+    expect(screen.getByText('Từ đã nhớ')).toBeInTheDocument()
+    expect(screen.queryByText('Kana đã nhớ')).not.toBeInTheDocument()
+    expect(screen.queryByText('Chữ Hán đã nhớ')).not.toBeInTheDocument()
   })
 })

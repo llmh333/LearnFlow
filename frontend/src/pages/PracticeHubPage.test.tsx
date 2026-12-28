@@ -39,30 +39,30 @@ describe('PracticeHubPage', () => {
   it('shows each skill with its score and suggests the weakest (D53, D54)', async () => {
     renderHub(OPEN)
 
-    const speaking = await screen.findByRole('region', { name: 'Speaking' })
-    expect(within(speaking).getByText('Suggested')).toBeInTheDocument()
-    expect(within(speaking).getByText('Not practised yet')).toBeInTheDocument()
-    const listening = screen.getByRole('region', { name: 'Listening' })
-    expect(within(listening).getByText('8 exercises in 30 days')).toBeInTheDocument()
+    const speaking = await screen.findByRole('region', { name: 'Nói' })
+    expect(within(speaking).getByText('Nên luyện')).toBeInTheDocument()
+    expect(within(speaking).getByText('Chưa luyện')).toBeInTheDocument()
+    const listening = screen.getByRole('region', { name: 'Nghe' })
+    expect(within(listening).getByText('8 bài trong 30 ngày')).toBeInTheDocument()
   })
 
   it('opens a session of a skill', async () => {
     renderHub(OPEN)
-    fireEvent.click(await screen.findByRole('button', { name: 'Practise reading' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Luyện đọc' }))
     expect(screen.getByText('session page')).toBeInTheDocument()
   })
 
   it('offers the mistakes to practise again', async () => {
     renderHub(OPEN)
-    const mistakes = await screen.findByRole('region', { name: 'To practise again' })
-    expect(within(mistakes).getByText('3 to practise again')).toBeInTheDocument()
-    fireEvent.click(within(mistakes).getByRole('button', { name: 'Listening · 3' }))
+    const mistakes = await screen.findByRole('region', { name: 'Cần luyện lại' })
+    expect(within(mistakes).getByText('3 câu cần luyện lại')).toBeInTheDocument()
+    fireEvent.click(within(mistakes).getByRole('button', { name: 'Nghe · 3' }))
     expect(screen.getByText('session page')).toBeInTheDocument()
   })
 
   it('opens role-play when there are dialogues (D57)', async () => {
     renderHub(OPEN)
-    fireEvent.click(await screen.findByRole('button', { name: 'Choose a dialogue (2)' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Chọn hội thoại (2)' }))
     expect(screen.getByText('roleplay list')).toBeInTheDocument()
   })
 
@@ -73,10 +73,10 @@ describe('PracticeHubPage', () => {
       dialogues: 0,
     })
 
-    const speaking = await screen.findByRole('region', { name: 'Speaking' })
-    expect(within(speaking).getByText('Unlocks after your first N5 lesson.')).toBeInTheDocument()
+    const speaking = await screen.findByRole('region', { name: 'Nói' })
+    expect(within(speaking).getByText('Mở sau bài học đầu tiên.')).toBeInTheDocument()
     expect(within(speaking).queryByRole('button')).not.toBeInTheDocument()
-    expect(screen.getByText(/Unlocks with the first N5 lesson/)).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: 'To practise again' })).not.toBeInTheDocument()
+    expect(screen.getByText(/Mở khi bạn học tới bài đầu tiên có hội thoại\./)).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Cần luyện lại' })).not.toBeInTheDocument()
   })
 })

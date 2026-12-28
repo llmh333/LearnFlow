@@ -8,27 +8,31 @@ import {
   useRequestPasswordReset,
   useVerifyPasswordReset,
 } from '@/hooks/usePasswordReset'
+import { fieldErrorMessage } from '@/lib/authErrors'
 import { useAuthStore } from '@/stores/authStore'
 
 /** The backend ignores repeat requests within 60 s of the last code, so the button waits too. */
 const RESEND_SECONDS = 60
-const STEPS = [{ title: 'Email' }, { title: 'Code' }, { title: 'New password' }]
+const STEPS = [{ title: 'Email' }, { title: 'Mã' }, { title: 'Mật khẩu mới' }]
 const labelClass = 'text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300'
 
 /** Puts the backend's `errors.<field>` under the matching inputs; returns false if there were none. */
 function showFieldErrors(form: FormInstance, error: unknown): boolean {
   if (!(error instanceof ApiError) || !error.errors) return false
   form.setFields(
-    Object.entries(error.errors).map(([name, message]) => ({ name, errors: [message] })),
+    Object.entries(error.errors).map(([name, message]) => ({
+      name,
+      errors: [fieldErrorMessage(message)],
+    })),
   )
   return true
 }
 
 function errorText(error: unknown): string {
   if (error instanceof ApiError && error.status === 429) {
-    return 'Too many attempts. Please wait a few minutes and try again.'
+    return 'Bạn thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.'
   }
-  return error instanceof ApiError ? error.message : 'Something went wrong. Please try again.'
+  return 'Đã có lỗi xảy ra. Bạn thử lại nhé.'
 }
 
 export function ForgotPasswordPage() {
@@ -96,7 +100,7 @@ export function ForgotPasswordPage() {
           // The code expired or ran out of attempts while the user typed: back to step 2.
           if (error instanceof ApiError && error.errors?.code) {
             setStep(1)
-            setGeneralError(`${error.errors.code}. Enter the code again or request a new one.`)
+            setGeneralError('Mã đã hết hạn. Bạn nhập lại mã hoặc xin mã mới nhé.')
             return
           }
           fail(passwordForm, error)
@@ -124,7 +128,7 @@ export function ForgotPasswordPage() {
             <Flowy size={46} />
           </Flex>
           <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-            Reset your password
+            Đặt lại mật khẩu
           </h1>
         </Flex>
 
@@ -142,12 +146,12 @@ export function ForgotPasswordPage() {
             onFinish={({ email: address }) => sendCode(address.trim())}
           >
             <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">
-              Enter your account email and we will send you a 6-digit code.
+              Nhập email của tài khoản, chúng tôi sẽ gửi cho bạn mã 6 số.
             </p>
             <Form.Item
               name="email"
-              label={<span className={labelClass}>Email address</span>}
-              rules={[{ required: true, type: 'email', message: 'Enter a valid email' }]}
+              label={<span className={labelClass}>Email</span>}
+              rules={[{ required: true, type: 'email', message: 'Email chưa đúng' }]}
             >
               <Input type="email" size="large" placeholder="you@example.com" autoFocus />
             </Form.Item>
@@ -159,7 +163,7 @@ export function ForgotPasswordPage() {
               loading={request.isPending}
               className="rounded-2xl font-black"
             >
-              Send code
+              Gửi mã
             </Button>
           </Form>
         )}
@@ -170,13 +174,13 @@ export function ForgotPasswordPage() {
               type="info"
               showIcon
               className="mb-4 rounded-2xl"
-              title="If this email has an account, we have sent a code. Check your inbox (and spam)."
-              description={`Sent to ${email}. The code is valid for 10 minutes.`}
+              title="Nếu email này có tài khoản, mã đã được gửi. Bạn xem hộp thư, cả mục thư rác."
+              description={`Đã gửi tới ${email}. Mã dùng được trong 10 phút.`}
             />
             <Form.Item
               name="code"
-              label={<span className={labelClass}>6-digit code</span>}
-              rules={[{ required: true, pattern: /^\d{6}$/, message: 'Enter the 6 digits' }]}
+              label={<span className={labelClass}>Mã 6 số</span>}
+              rules={[{ required: true, pattern: /^\d{6}$/, message: 'Nhập đủ 6 số' }]}
             >
               <Input.OTP length={6} size="large" autoFocus />
             </Form.Item>
@@ -188,11 +192,11 @@ export function ForgotPasswordPage() {
               loading={verify.isPending}
               className="rounded-2xl font-black"
             >
-              Verify code
+              Xác nhận mã
             </Button>
             <Flex justify="space-between" align="center" className="mt-4 text-xs">
               <Button type="link" size="small" className="px-0" onClick={() => setStep(0)}>
-                Use another email
+                Dùng email khác
               </Button>
               <Button
                 type="link"
@@ -201,7 +205,7 @@ export function ForgotPasswordPage() {
                 disabled={resendIn > 0 || request.isPending}
                 onClick={() => sendCode(email)}
               >
-                {resendIn > 0 ? `Resend code in ${resendIn}s` : 'Resend code'}
+                {resendIn > 0 ? `Gửi lại mã sau ${resendIn} giây` : 'Gửi lại mã'}
               </Button>
             </Flex>
           </Form>
@@ -211,23 +215,23 @@ export function ForgotPasswordPage() {
           <Form form={passwordForm} layout="vertical" requiredMark={false} onFinish={handleConfirm}>
             <Form.Item
               name="newPassword"
-              label={<span className={labelClass}>New password</span>}
-              extra="At least 8 characters, with a letter and a digit."
-              rules={[{ required: true, min: 8, message: 'At least 8 characters' }]}
+              label={<span className={labelClass}>Mật khẩu mới</span>}
+              extra="Ít nhất 8 ký tự, có chữ và số."
+              rules={[{ required: true, min: 8, message: 'Ít nhất 8 ký tự' }]}
             >
               <Input.Password size="large" autoComplete="new-password" autoFocus />
             </Form.Item>
             <Form.Item
               name="confirmNewPassword"
-              label={<span className={labelClass}>Confirm new password</span>}
+              label={<span className={labelClass}>Nhập lại mật khẩu mới</span>}
               dependencies={['newPassword']}
               rules={[
-                { required: true, message: 'Confirm your new password' },
+                { required: true, message: 'Bạn nhập lại mật khẩu nhé' },
                 ({ getFieldValue }) => ({
                   validator: (_, value) =>
                     !value || value === getFieldValue('newPassword')
                       ? Promise.resolve()
-                      : Promise.reject(new Error('Passwords do not match')),
+                      : Promise.reject(new Error('Hai mật khẩu chưa giống nhau')),
                 }),
               ]}
             >
@@ -241,15 +245,15 @@ export function ForgotPasswordPage() {
               loading={confirm.isPending}
               className="rounded-2xl font-black"
             >
-              Set new password
+              Đặt mật khẩu mới
             </Button>
           </Form>
         )}
 
         <p className="mt-6 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">
-          Remembered it?{' '}
+          Nhớ ra rồi?{' '}
           <Link to="/login" className="font-bold text-[#1CB0F6] hover:underline">
-            Back to log in
+            Về trang đăng nhập
           </Link>
         </p>
       </Card>

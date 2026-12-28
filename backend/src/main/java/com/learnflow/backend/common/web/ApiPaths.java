@@ -37,7 +37,10 @@ public final class ApiPaths {
             public static final String PASSWORD_RESET_REQUEST = "/password-reset/request";
             public static final String PASSWORD_RESET_VERIFY = "/password-reset/verify";
             public static final String PASSWORD_RESET_CONFIRM = "/password-reset/confirm";
+            public static final String EMAIL_VERIFICATION_REQUEST = "/email-verification/request";
+            public static final String EMAIL_VERIFICATION_CONFIRM = "/email-verification/confirm";
             public static final String ME = "/me";
+            public static final String DELETE_ACCOUNT = "/delete-account";
 
             private Auth() {}
         }
@@ -115,6 +118,21 @@ public final class ApiPaths {
             public static final String DUE = "/due";
 
             private Mistakes() {}
+        }
+
+        public static final class Feedback {
+            public static final String BASE = V1.ROOT + "/feedback";
+
+            private Feedback() {}
+        }
+
+        /** Study reminders shown by the browser (Web Push). */
+        public static final class Push {
+            public static final String BASE = V1.ROOT + "/push";
+            public static final String SUBSCRIBE = "/subscribe";
+            public static final String UNSUBSCRIBE = "/unsubscribe";
+
+            private Push() {}
         }
 
         public static final class Ai {

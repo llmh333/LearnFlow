@@ -18,12 +18,12 @@ export function GrammarPage() {
 
   return (
     <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
-      <h1 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">📘 Grammar</h1>
+      <h1 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">📘 Ngữ pháp</h1>
       <Input
         allowClear
         prefix={<SearchOutlined />}
-        placeholder="Search a pattern or a meaning"
-        aria-label="Search grammar"
+        placeholder="Tìm theo mẫu câu hoặc nghĩa"
+        aria-label="Tìm ngữ pháp"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
@@ -32,12 +32,12 @@ export function GrammarPage() {
           <Spin />
         </Flex>
       ) : book.isError || !book.data ? (
-        <Alert type="error" showIcon title="Could not load the grammar book." />
+        <Alert type="error" showIcon title="Chưa tải được sổ ngữ pháp." />
       ) : (
         (() => {
           const groups = groupGrammar(book.data, query)
           if (groups.length === 0) {
-            return <Alert type="info" showIcon title="No grammar point matches." />
+            return <Alert type="info" showIcon title="Không có mẫu ngữ pháp nào khớp." />
           }
           return groups.map((g) => (
             <Flex key={`${g.level}:${g.unitKey}`} vertical gap={8}>
@@ -75,8 +75,7 @@ export function GrammarPage() {
                         </Tag>
                         {item.openMistakes > 0 && (
                           <span className="text-xs font-bold text-red-500">
-                            {item.openMistakes} open{' '}
-                            {item.openMistakes === 1 ? 'mistake' : 'mistakes'}
+                            {item.openMistakes} lỗi chưa sửa
                           </span>
                         )}
                       </Flex>

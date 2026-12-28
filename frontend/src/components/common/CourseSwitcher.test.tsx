@@ -32,7 +32,7 @@ function renderComponent() {
 }
 
 const open = () =>
-  fireEvent.click(screen.getByRole('button', { name: /current course: japanese/i }))
+  fireEvent.click(screen.getByRole('button', { name: /khoá đang học: tiếng nhật/i }))
 
 describe('CourseSwitcher', () => {
   beforeEach(() => {
@@ -43,7 +43,7 @@ describe('CourseSwitcher', () => {
   it("shows the profile's study language and the level of the current course", () => {
     renderComponent()
 
-    expect(screen.getByRole('button', { name: /current course: japanese/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /khoá đang học: tiếng nhật/i })).toBeInTheDocument()
     expect(screen.getByText('N5')).toBeInTheDocument()
   })
 
@@ -51,10 +51,14 @@ describe('CourseSwitcher', () => {
     renderComponent()
     open()
 
-    expect(screen.getByText('Course & Level Switcher')).toBeInTheDocument()
-    expect(screen.getAllByText('Coming soon')).toHaveLength(2)
-    expect(screen.getByRole('radio', { name: /chinese/i })).toBeDisabled()
-    expect(screen.getByRole('radio', { name: /english/i })).toBeDisabled()
+    expect(screen.getByText('Đổi ngôn ngữ')).toBeInTheDocument()
+    expect(screen.getAllByText('Sắp có')).toHaveLength(2)
+    expect(
+      screen.getByRole('radio', {
+        name: /tiếng trung/i,
+      }),
+    ).toBeDisabled()
+    expect(screen.getByRole('radio', { name: /tiếng anh/i })).toBeDisabled()
   })
 
   it('switches the study language on the server and closes once that succeeded', () => {
@@ -62,10 +66,10 @@ describe('CourseSwitcher', () => {
     renderComponent()
     open()
 
-    fireEvent.click(screen.getByRole('radio', { name: /english/i }))
+    fireEvent.click(screen.getByRole('radio', { name: /tiếng anh/i }))
 
     expect(changeLanguage).toHaveBeenCalledWith('en', expect.anything())
-    const trigger = screen.getByRole('button', { name: /current course: japanese/i })
+    const trigger = screen.getByRole('button', { name: /khoá đang học: tiếng nhật/i })
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
     act(() => changeLanguage.mock.calls[0][1].onSuccess())
     expect(trigger).toHaveAttribute('aria-expanded', 'false')
@@ -76,7 +80,7 @@ describe('CourseSwitcher', () => {
     open()
 
     expect(screen.getByText('Sơ cấp N5')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Open path' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Mở lộ trình' }))
     expect(screen.getByText('Learning Path Page')).toBeInTheDocument()
   })
 
@@ -84,7 +88,7 @@ describe('CourseSwitcher', () => {
     renderComponent()
     open()
 
-    fireEvent.click(screen.getByRole('button', { name: /full level placement & goal setup/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Chọn lại điểm bắt đầu/i }))
 
     expect(screen.getByText('Onboarding Wizard Page')).toBeInTheDocument()
   })

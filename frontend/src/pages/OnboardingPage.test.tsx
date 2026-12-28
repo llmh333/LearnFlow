@@ -46,15 +46,12 @@ function renderOnboarding() {
 
 const next = () => fireEvent.click(screen.getByRole('button', { name: /tiếp tục/i }))
 
-function answer(start: RegExp, goal: RegExp, minutes: RegExp) {
+function answer(start: RegExp, minutes: RegExp) {
   next() // step 1: Japanese is preselected
   fireEvent.click(screen.getByRole('button', { name: start }))
   next()
-  fireEvent.click(screen.getByRole('button', { name: goal }))
-  next()
   fireEvent.click(screen.getByRole('button', { name: minutes }))
-  next()
-  fireEvent.click(screen.getByRole('button', { name: /bắt đầu học ngay/i }))
+  fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu học' }))
 }
 
 describe('OnboardingPage', () => {
@@ -68,18 +65,22 @@ describe('OnboardingPage', () => {
   it('offers only enabled languages; English and Chinese are coming soon', () => {
     renderOnboarding()
 
-    expect(screen.getByRole('button', { name: /japanese/i })).toBeEnabled()
-    expect(screen.getByRole('button', { name: /english/i })).toBeDisabled()
-    expect(screen.getByRole('button', { name: /chinese/i })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /tiếng nhật/i })).toBeEnabled()
+    expect(screen.getByRole('button', { name: /tiếng anh/i })).toBeDisabled()
+    expect(
+      screen.getByRole('button', {
+        name: /tiếng trung/i,
+      }),
+    ).toBeDisabled()
     expect(screen.getAllByText('Sắp ra mắt')).toHaveLength(2)
   })
 
-  it('saves goal and minutes, then a beginner lands on Today', () => {
+  it('saves the language and minutes, then a beginner lands on Today', () => {
     renderOnboarding()
 
-    answer(/mới bắt đầu/i, /thi chứng chỉ/i, /15 phút/i)
+    answer(/mới bắt đầu/i, /15 phút/i)
 
-    expect(mutate).toHaveBeenCalledWith({ goal: 'JLPT', dailyMinutes: 15, studyLanguage: 'ja' })
+    expect(mutate).toHaveBeenCalledWith({ dailyMinutes: 15, studyLanguage: 'ja' })
     expect(screen.getByText('Today page')).toBeInTheDocument()
     expect(useUiStore.getState().isOnboarded).toBe(true)
   })
@@ -87,9 +88,9 @@ describe('OnboardingPage', () => {
   it('sends a learner who can read kana to the placement test', () => {
     renderOnboarding()
 
-    answer(/đã đọc được kana/i, /du lịch/i, /^5 phút/i)
+    answer(/đã đọc được kana/i, /^5 phút/i)
 
-    expect(mutate).toHaveBeenCalledWith({ goal: 'TRAVEL', dailyMinutes: 5, studyLanguage: 'ja' })
+    expect(mutate).toHaveBeenCalledWith({ dailyMinutes: 5, studyLanguage: 'ja' })
     expect(screen.getByText('Placement page')).toBeInTheDocument()
   })
 
@@ -100,19 +101,15 @@ describe('OnboardingPage', () => {
     ]
     renderOnboarding()
 
-    fireEvent.click(screen.getByRole('button', { name: /english/i }))
+    fireEvent.click(screen.getByRole('button', { name: /tiếng anh/i }))
     next()
     expect(screen.queryByRole('button', { name: /đã đọc được kana/i })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /mới bắt đầu/i }))
     next()
-    fireEvent.click(screen.getByRole('button', { name: /giao tiếp/i }))
-    next()
     fireEvent.click(screen.getByRole('button', { name: /^10 phút/i }))
-    next()
-    fireEvent.click(screen.getByRole('button', { name: /bắt đầu học ngay/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu học' }))
 
     expect(mutate).toHaveBeenCalledWith({
-      goal: 'CONVERSATION',
       dailyMinutes: 10,
       studyLanguage: 'en',
     })
@@ -129,7 +126,7 @@ describe('OnboardingPage', () => {
   it('sends a learner who knows N5 to the N5 placement test', () => {
     n5Units = new Array(11).fill({})
     renderOnboarding()
-    answer(/đã học n5/i, /du lịch/i, /^5 phút/i)
+    answer(/đã học n5/i, /^5 phút/i)
     expect(screen.getByText('Placement page')).toBeInTheDocument()
   })
 })

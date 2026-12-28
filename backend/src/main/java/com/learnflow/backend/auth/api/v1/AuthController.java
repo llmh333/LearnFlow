@@ -2,12 +2,15 @@ package com.learnflow.backend.auth.api.v1;
 
 import com.learnflow.backend.auth.AuthService;
 import com.learnflow.backend.auth.AuthSession;
+import com.learnflow.backend.auth.EmailVerificationService;
 import com.learnflow.backend.auth.PasswordResetService;
 import com.learnflow.backend.auth.dto.request.ChangePasswordRequest;
+import com.learnflow.backend.auth.dto.request.DeleteAccountRequest;
 import com.learnflow.backend.auth.dto.request.ForgotPasswordRequest;
 import com.learnflow.backend.auth.dto.request.LoginRequest;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.request.ResetPasswordRequest;
+import com.learnflow.backend.auth.dto.request.VerifyEmailRequest;
 import com.learnflow.backend.auth.dto.request.VerifyResetCodeRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
 import com.learnflow.backend.auth.dto.response.UserResponse;
@@ -40,12 +43,17 @@ public class AuthController {
 
     private final AuthService authService;
     private final PasswordResetService passwordResetService;
+    private final EmailVerificationService emailVerificationService;
     private final Clock clock;
 
     public AuthController(
-            AuthService authService, PasswordResetService passwordResetService, Clock clock) {
+            AuthService authService,
+            PasswordResetService passwordResetService,
+            EmailVerificationService emailVerificationService,
+            Clock clock) {
         this.authService = authService;
         this.passwordResetService = passwordResetService;
+        this.emailVerificationService = emailVerificationService;
         this.clock = clock;
     }
 
@@ -74,9 +82,15 @@ public class AuthController {
         if (refreshToken != null && !refreshToken.isBlank()) {
             authService.logout(refreshToken);
         }
-        return ResponseEntity.noContent()
-                .header(HttpHeaders.SET_COOKIE, refreshCookie("", Duration.ZERO).toString())
-                .build();
+        return withoutRefreshCookie();
+    }
+
+    @PostMapping(ApiPaths.V1.Auth.DELETE_ACCOUNT)
+    public ResponseEntity<Void> deleteAccount(
+            @AuthenticationPrincipal Long userId,
+            @Valid @RequestBody DeleteAccountRequest request) {
+        authService.deleteAccount(userId, request);
+        return withoutRefreshCookie();
     }
 
     @PostMapping(ApiPaths.V1.Auth.CHANGE_PASSWORD)
@@ -107,6 +121,19 @@ public class AuthController {
         return ResponseEntity.noContent().build();
     }
 
+    /** 202 even within the resend cooldown or when the email is already verified. */
+    @PostMapping(ApiPaths.V1.Auth.EMAIL_VERIFICATION_REQUEST)
+    public ResponseEntity<Void> requestEmailVerification(@AuthenticationPrincipal Long userId) {
+        emailVerificationService.requestCode(userId);
+        return ResponseEntity.accepted().build();
+    }
+
+    @PostMapping(ApiPaths.V1.Auth.EMAIL_VERIFICATION_CONFIRM)
+    public UserResponse confirmEmailVerification(
+            @AuthenticationPrincipal Long userId, @Valid @RequestBody VerifyEmailRequest request) {
+        return emailVerificationService.confirm(userId, request.code());
+    }
+
     @GetMapping(ApiPaths.V1.Auth.ME)
     public UserResponse me(@AuthenticationPrincipal Long userId) {
         return authService.me(userId);
@@ -119,6 +146,12 @@ public class AuthController {
                         HttpHeaders.SET_COOKIE,
                         refreshCookie(session.refreshToken(), maxAge).toString())
                 .body(session.response());
+    }
+
+    private static ResponseEntity<Void> withoutRefreshCookie() {
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, refreshCookie("", Duration.ZERO).toString())
+                .build();
     }
 
     private static ResponseCookie refreshCookie(String value, Duration maxAge) {

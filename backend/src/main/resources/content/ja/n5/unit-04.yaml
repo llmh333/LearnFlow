@@ -69,6 +69,40 @@ units:
           - ja.sentence.asa-shichiji
           - ja.sentence.yoru-kuji
           - ja.sentence.hiru-ichiji
+      - key: ja.n5.u04.l03
+        title: 'Chữ Hán: số từ 1 đến 10'
+        status: reviewed
+        items:
+          - ja.kanji.一
+          - ja.kanji.二
+          - ja.kanji.三
+          - ja.kanji.四
+          - ja.kanji.五
+          - ja.kanji.六
+          - ja.kanji.七
+          - ja.kanji.八
+          - ja.kanji.九
+          - ja.kanji.十
+      - key: ja.n5.u04.l04
+        title: 'Chữ Hán: thứ trong tuần'
+        status: reviewed
+        items:
+          - ja.kanji.月
+          - ja.kanji.火
+          - ja.kanji.水
+          - ja.kanji.木
+          - ja.kanji.金
+          - ja.kanji.土
+      - key: ja.n5.u04.l05
+        title: 'Chữ Hán: giờ giấc'
+        status: reviewed
+        items:
+          - ja.kanji.今
+          - ja.kanji.分
+          - ja.kanji.半
+          - ja.kanji.午
+          - ja.kanji.前
+          - ja.kanji.後
 grammar:
   - key: ja.grammar.ima-ji-desu
     status: reviewed

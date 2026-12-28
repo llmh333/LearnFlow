@@ -40,7 +40,7 @@ function WordCard({ word }: { word: WordSummary }) {
       </span>
       {add.data ? (
         <span role="status" className="text-sm font-semibold text-lime-700 dark:text-lime-300">
-          {add.data.created ? 'Added to your reviews' : 'Already in your reviews'}
+          {add.data.created ? 'Đã thêm vào phần ôn tập' : 'Từ này đã có trong phần ôn tập'}
         </span>
       ) : (
         <Button
@@ -50,10 +50,10 @@ function WordCard({ word }: { word: WordSummary }) {
           disabled={add.isPending}
           onClick={() => add.mutate(word.id)}
         >
-          Add to reviews
+          Thêm vào ôn tập
         </Button>
       )}
-      {add.isError && <span className="text-xs text-red-600">Could not add the word.</span>}
+      {add.isError && <span className="text-xs text-red-600">Chưa thêm được từ này.</span>}
     </Flex>
   )
 }
@@ -63,13 +63,13 @@ function LookupContent({ text, offset }: { text: string; offset: number }) {
   const lookup = useLookup(study.code, text, offset)
   if (lookup.isLoading) return <Spin size="small" />
   if (lookup.isError || !lookup.data) {
-    return <span className="text-sm text-red-600">Could not look this up.</span>
+    return <span className="text-sm text-red-600">Chưa tra được.</span>
   }
   if (!lookup.data.word) {
     return (
       <span className="text-sm text-slate-500">
         <span lang={study.code || undefined}>{text.slice(lookup.data.start, lookup.data.end)}</span>{' '}
-        is not in the dictionary yet.
+        chưa có trong từ điển.
       </span>
     )
   }

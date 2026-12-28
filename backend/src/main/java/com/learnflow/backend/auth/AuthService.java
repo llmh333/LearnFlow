@@ -3,6 +3,7 @@ package com.learnflow.backend.auth;
 import com.learnflow.backend.account.AccountService;
 import com.learnflow.backend.auth.domain.User;
 import com.learnflow.backend.auth.dto.request.ChangePasswordRequest;
+import com.learnflow.backend.auth.dto.request.DeleteAccountRequest;
 import com.learnflow.backend.auth.dto.request.LoginRequest;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
@@ -135,6 +136,22 @@ public class AuthService {
         user.changePasswordHash(passwordEncoder.encode(request.newPassword()));
         refreshTokenService.revokeAll(userId);
         return startSession(user);
+    }
+
+    /**
+     * Erases the account for good. Every per-user table references {@code app_user} with ON DELETE
+     * CASCADE, so progress, conversations and feedback go with it.
+     */
+    public void deleteAccount(Long userId, DeleteAccountRequest request) {
+        User user =
+                userRepository
+                        .findById(userId)
+                        .orElseThrow(() -> new NotFoundException("User not found: " + userId));
+        if (!fitsBcrypt(request.password())
+                || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            throw new BadRequestException("password", "Password is incorrect");
+        }
+        userRepository.delete(user);
     }
 
     @Transactional(readOnly = true)

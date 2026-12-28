@@ -23,17 +23,17 @@ export function RouteErrorPage() {
         {notFound ? '🧭' : '🛠️'}
       </span>
       <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">
-        {notFound ? 'Page not found' : 'Something went wrong'}
+        {notFound ? 'Không tìm thấy trang' : 'Đã có lỗi xảy ra'}
       </h1>
       <p className="text-slate-500 dark:text-slate-400">
         {notFound
-          ? 'This page does not exist. It may have moved, or the link is incomplete.'
-          : 'The page hit an unexpected error. Reloading usually fixes it.'}
+          ? 'Trang này không tồn tại. Có thể địa chỉ đã đổi hoặc bị thiếu.'
+          : 'Trang gặp lỗi ngoài dự kiến. Tải lại thường sẽ hết.'}
       </p>
       <Flex vertical gap={8} className="w-full">
         {!notFound && (
           <Button type="button" variant="primary" onClick={() => window.location.reload()}>
-            Reload
+            Tải lại
           </Button>
         )}
         <Button
@@ -41,7 +41,7 @@ export function RouteErrorPage() {
           variant={notFound ? 'primary' : 'secondary'}
           onClick={() => navigate('/today')}
         >
-          Go to today
+          Về trang Hôm nay
         </Button>
       </Flex>
     </Flex>

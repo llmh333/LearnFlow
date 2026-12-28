@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Alert, Button, Card, Divider, Flex, Form, Input } from 'antd'
 import { LockOutlined, LoginOutlined, MailOutlined, PlayCircleOutlined } from '@ant-design/icons'
-import { ApiError } from '@/api/client'
 import { ChinaFlagBadge, EnglishFlagBadge, Flowy, JapanFlagBadge } from '@/assets'
 import { useAuth } from '@/hooks/useAuth'
+import { authErrorMessage } from '@/lib/authErrors'
 import { MOCK_AUTH_RESPONSE, isMockAvailable, setMockMode } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -92,10 +92,10 @@ export function LoginPage() {
           </div>
 
           <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-            Welcome back!
+            Chào mừng bạn trở lại
           </h1>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-            Pick up where you left off in Japanese, English or Chinese.
+            Học tiếp tiếng Nhật, tiếng Anh hoặc tiếng Trung từ chỗ bạn dừng.
           </p>
         </Flex>
 
@@ -103,7 +103,7 @@ export function LoginPage() {
           <Alert
             type="success"
             showIcon
-            title="Your password has been reset. Please log in."
+            title="Đã đặt lại mật khẩu. Bạn đăng nhập nhé."
             className="mb-4 rounded-2xl"
           />
         )}
@@ -112,7 +112,7 @@ export function LoginPage() {
           <Form.Item
             label={
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Email address
+                Email
               </span>
             }
             required
@@ -133,7 +133,7 @@ export function LoginPage() {
           <Form.Item
             label={
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Password
+                Mật khẩu
               </span>
             }
             required
@@ -155,7 +155,7 @@ export function LoginPage() {
               to="/forgot-password"
               className="text-xs font-bold text-[#1CB0F6] hover:underline"
             >
-              Forgot password?
+              Quên mật khẩu?
             </Link>
           </Flex>
 
@@ -164,7 +164,7 @@ export function LoginPage() {
               <Alert
                 type="error"
                 showIcon
-                title={login.error instanceof ApiError ? login.error.message : 'Login failed'}
+                title={authErrorMessage(login.error, 'Chưa đăng nhập được. Bạn thử lại nhé.')}
                 className="!rounded-2xl !border-2 !border-[#FF4B4B]/30 !bg-rose-50 dark:!bg-rose-950/40 text-xs font-bold"
               />
             </div>
@@ -179,7 +179,7 @@ export function LoginPage() {
               icon={<LoginOutlined />}
               className="w-full !h-12 !rounded-2xl !bg-[#58cc02] hover:!bg-[#61e002] !border-b-4 !border-[#46a302] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black !text-base !tracking-wide uppercase shadow-xs transition-all"
             >
-              {login.isPending ? 'Logging in…' : 'Log in 🚀'}
+              {login.isPending ? 'Đang đăng nhập…' : 'Đăng nhập'}
             </Button>
           </Form.Item>
 
@@ -187,7 +187,7 @@ export function LoginPage() {
           {isMockAvailable() && (
             <>
               <Divider dashed plain className="!my-3 !text-xs !font-bold !text-slate-400">
-                or no backend?
+                hoặc không có máy chủ?
               </Divider>
 
               <Button
@@ -197,19 +197,19 @@ export function LoginPage() {
                 icon={<PlayCircleOutlined />}
                 className="w-full !h-11 !rounded-2xl !bg-[#1cb0f6] hover:!bg-[#34bdff] !border-b-4 !border-[#1899d6] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black !text-xs !tracking-wide uppercase shadow-xs transition-all"
               >
-                Explore in Mock Mode
+                Dùng thử với dữ liệu giả
               </Button>
             </>
           )}
         </Form>
 
         <p className="mt-6 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">
-          No account yet?{' '}
+          Chưa có tài khoản?{' '}
           <Link
             to="/register"
             className="font-bold text-[#1CB0F6] hover:underline dark:text-[#1CB0F6]"
           >
-            Create an account free
+            Tạo tài khoản miễn phí
           </Link>
         </p>
       </Card>

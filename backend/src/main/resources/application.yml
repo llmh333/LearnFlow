@@ -21,6 +21,11 @@ app:
     import-on-startup: true
   cors:
     allowed-origins: http://localhost:5173
+  # Web Push reminders are off while the keys are empty (see scripts/generate-vapid-keys.mjs).
+  push:
+    public-key: ${VAPID_PUBLIC_KEY:}
+    private-key: ${VAPID_PRIVATE_KEY:}
+    subject: ${VAPID_SUBJECT:}
   ai:
     # No default `model` here — it's provider-specific (ClaudeAIProvider/GeminiAIProvider each
     # apply their own default when app.ai.model is blank), a shared default would silently pick

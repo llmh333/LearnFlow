@@ -63,9 +63,6 @@ public class AccountService {
         }
         if (request.goal() != null) {
             profile.setGoal(request.goal());
-            if (profile.getOnboardedAt() == null) {
-                profile.setOnboardedAt(Instant.now(clock));
-            }
         }
         if (request.dailyMinutes() != null) {
             if (!DAILY_MINUTES.contains(request.dailyMinutes())) {
@@ -85,6 +82,11 @@ public class AccountService {
                                             "studyLanguage",
                                             "must be a language the app teaches")));
         }
+        // Onboarding ends by saving the language to study; it no longer asks for a goal.
+        if (profile.getOnboardedAt() == null
+                && (request.studyLanguage() != null || request.goal() != null)) {
+            profile.setOnboardedAt(Instant.now(clock));
+        }
         if (request.reminderEnabled() != null) {
             profile.setReminderEnabled(request.reminderEnabled());
         }
@@ -96,13 +98,13 @@ public class AccountService {
     }
 
     /**
-     * Learners whose reminder is due now: it is on, their local clock shows their reminder hour and
-     * none was sent on their local date yet (R7).
+     * Learners whose reminder is due now: they get it by email or by push ({@code pushUserIds}),
+     * their local clock shows their reminder hour and none was sent on their local date yet (R7).
      */
     @Transactional(readOnly = true)
-    public List<Long> remindersDue() {
+    public List<Long> remindersDue(Set<Long> pushUserIds) {
         Instant now = Instant.now(clock);
-        return profileRepository.findByReminderEnabledTrue().stream()
+        return profileRepository.findForReminders(pushUserIds).stream()
                 .filter(p -> {
                     ZonedDateTime local = now.atZone(ZoneId.of(p.getTimezone()));
                     return local.getHour() == p.getReminderHour()
@@ -110,6 +112,12 @@ public class AccountService {
                 })
                 .map(UserProfile::getUserId)
                 .toList();
+    }
+
+    /** Whether the learner asked for the reminder email. */
+    @Transactional(readOnly = true)
+    public boolean wantsReminderEmail(Long userId) {
+        return find(userId).isReminderEnabled();
     }
 
     /** Records that today's reminder was handled, so the next run skips this learner. */

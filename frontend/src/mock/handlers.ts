@@ -133,6 +133,7 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
         id: 1,
         email,
         displayName: email.split('@')[0] || 'Learner',
+        emailVerified: false,
       },
     }
     return authRes as T
@@ -148,6 +149,7 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
         id: 1,
         email,
         displayName,
+        emailVerified: false,
       },
     }
     const prof = getMockProfile()
@@ -201,9 +203,32 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     } as T
   }
 
+  // Any password deletes the "account": leaving mock mode is all there is to erase.
+  if (path === '/auth/delete-account' && method === 'POST') {
+    setMockMode(false)
+    return undefined as T
+  }
+
+  // No server, so no push: the app then offers no reminders.
+  if (path === '/push' && method === 'GET') {
+    return { publicKey: null } as T
+  }
+
+  if (path === '/feedback' && method === 'POST') {
+    return undefined as T
+  }
+
   // Password reset: any email gets a "code", any 6 digits pass (real codes live in the backend log).
   if (path.startsWith('/auth/password-reset/') && method === 'POST') {
     return undefined as T
+  }
+
+  // Email verification: any 6 digits pass.
+  if (path === '/auth/email-verification/request' && method === 'POST') {
+    return undefined as T
+  }
+  if (path === '/auth/email-verification/confirm' && method === 'POST') {
+    return { ...getMockUser(), emailVerified: true } as T
   }
 
   if (path === '/auth/me' && method === 'GET') {

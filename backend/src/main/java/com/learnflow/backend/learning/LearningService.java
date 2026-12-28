@@ -168,7 +168,7 @@ public class LearningService {
         return last;
     }
 
-    /** A unit the learner finished; 400 when the key is unknown or a lesson is not done yet. */
+    /** A unit whose words and grammar are learned; 400 when it is unknown or not there yet. */
     @Transactional(readOnly = true)
     public DoneUnit doneUnit(Long userId, String unitKey) {
         for (CourseResponse tree : curriculumService.listCourses()) {
@@ -176,14 +176,20 @@ public class LearningService {
                 if (!unit.key().equals(unitKey)) {
                     continue;
                 }
-                if (!unit.lessons().stream().allMatch(l -> l.state().isDone())) {
-                    throw new BadRequestException("unitKey", "Unit not finished yet");
-                }
                 List<WordItemResponse> words = new ArrayList<>();
                 List<GrammarItemResponse> grammar = new ArrayList<>();
                 for (LessonProgressResponse lesson : unit.lessons()) {
                     LessonContentResponse content =
                             curriculumService.getLessonContent(lesson.key());
+                    // A lesson of characters only adds nothing to talk about, so it does not hold
+                    // back a unit whose words and grammar are all learned.
+                    boolean charactersOnly =
+                            content.kana().isEmpty()
+                                    && content.words().isEmpty()
+                                    && content.grammar().isEmpty();
+                    if (!lesson.state().isDone() && !charactersOnly) {
+                        throw new BadRequestException("unitKey", "Unit not finished yet");
+                    }
                     words.addAll(content.words());
                     grammar.addAll(content.grammar());
                 }

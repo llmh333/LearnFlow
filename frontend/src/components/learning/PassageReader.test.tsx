@@ -61,7 +61,7 @@ describe('PassageReader', () => {
     expect(screen.getByText('Đó là từ điển.')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('switch', { name: 'Furigana' }))
-    fireEvent.click(screen.getByRole('switch', { name: 'Translation' }))
+    fireEvent.click(screen.getByRole('switch', { name: 'Bản dịch' }))
     expect(container.querySelector('rt')).toBeNull()
     expect(screen.queryByText('Đó là từ điển.')).not.toBeInTheDocument()
   })
@@ -111,7 +111,7 @@ describe('PassageReader', () => {
     fireEvent.click(screen.getByText('書'))
     expect(lookups).toContainEqual(['それは辞書です。', 4])
     expect(await screen.findByText('từ điển')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Add to reviews' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm vào ôn tập' }))
     await waitFor(() => expect(addWord).toHaveBeenCalledWith(42))
   })
 
@@ -119,6 +119,6 @@ describe('PassageReader', () => {
     result = { start: 0, end: 1, word: null }
     render(<PassageReader passage={PASSAGE} />)
     fireEvent.click(screen.getAllByText('そ')[0])
-    expect(await screen.findByText(/is not in the/)).toBeInTheDocument()
+    expect(await screen.findByText(/chưa có trong từ điển/)).toBeInTheDocument()
   })
 })

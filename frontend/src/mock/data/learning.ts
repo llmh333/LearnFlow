@@ -670,6 +670,7 @@ export function mockToday(): TodayPlan {
     courseTitle: current ? COURSES[current].title : null,
     steps,
     allDone: steps.every((s) => s.done),
+    daysAway: secondsToday > 0 ? 0 : null,
   }
 }
 

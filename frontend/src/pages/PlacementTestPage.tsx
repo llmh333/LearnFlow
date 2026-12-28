@@ -48,13 +48,13 @@ export function PlacementTestPage() {
   return (
     <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
       <h1 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">
-        {isKana ? 'Kana check' : `${test.data?.title ?? 'Course'} check`}
+        {isKana ? 'Kiểm tra Kana' : `Kiểm tra ${test.data?.title ?? 'trình độ'}`}
       </h1>
       {test.isError || questions.length === 0 ? (
         <>
-          <Alert type="info" showIcon message="The check is not available right now." />
+          <Alert type="info" showIcon message="Bài kiểm tra hiện chưa mở được." />
           <Button type="button" variant="primary" onClick={() => navigate('/today')}>
-            Go to Today
+            Về trang Hôm nay
           </Button>
         </>
       ) : result ? (
@@ -65,11 +65,11 @@ export function PlacementTestPage() {
           <p className="text-center text-lg font-bold text-slate-700 dark:text-slate-200">
             {result.passed
               ? isKana
-                ? 'Great, you can skip the Kana course and start N5.'
-                : 'Great, you can skip this course and move on to the next one.'
+                ? 'Tốt lắm, bạn bỏ qua khoá Kana và vào thẳng N5.'
+                : 'Tốt lắm, bạn bỏ qua khoá này và học khoá tiếp theo.'
               : isKana
-                ? 'Let us start with the Kana course; you will move fast through what you know.'
-                : 'Let us start from the beginning; you will move fast through what you know.'}
+                ? 'Mình bắt đầu từ khoá Kana nhé. Phần đã biết bạn sẽ qua rất nhanh.'
+                : 'Mình bắt đầu từ đầu nhé. Phần đã biết bạn sẽ qua rất nhanh.'}
           </p>
           <Button
             type="button"
@@ -77,7 +77,7 @@ export function PlacementTestPage() {
             className="w-full"
             onClick={() => navigate('/today', { replace: true })}
           >
-            Go to Today
+            Về trang Hôm nay
           </Button>
         </Flex>
       ) : testOut.isPending ? (
@@ -97,7 +97,7 @@ export function PlacementTestPage() {
         />
       )}
       {testOut.isError && (
-        <Alert type="error" showIcon message="Could not save the result. Please try again." />
+        <Alert type="error" showIcon message="Chưa lưu được kết quả. Bạn thử lại nhé." />
       )}
     </Flex>
   )

@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import * as authApi from '@/api/auth'
+import { unsubscribeBrowser } from '@/lib/webPush'
 import { useAuthStore } from '@/stores/authStore'
 
 export const authKeys = {
@@ -28,6 +29,15 @@ export function useAuth() {
     onSuccess: (data) => setAuth(data.token, data.user),
   })
 
+  const deleteAccountMutation = useMutation({
+    mutationFn: authApi.deleteAccount,
+    onSuccess: () => {
+      void unsubscribeBrowser().catch(() => {})
+      clearAuth()
+      queryClient.clear()
+    },
+  })
+
   async function logout() {
     try {
       await authApi.logout()
@@ -35,6 +45,9 @@ export function useAuth() {
       // Sign out locally even if the server is unreachable; drop the previous user's cached data.
       clearAuth()
       queryClient.clear()
+      // The next person on this browser must not get this learner's reminders. The server learns it
+      // from the push service, which refuses the next one.
+      void unsubscribeBrowser().catch(() => {})
     }
   }
 
@@ -44,6 +57,7 @@ export function useAuth() {
     register: registerMutation,
     login: loginMutation,
     changePassword: changePasswordMutation,
+    deleteAccount: deleteAccountMutation,
     logout,
   }
 }

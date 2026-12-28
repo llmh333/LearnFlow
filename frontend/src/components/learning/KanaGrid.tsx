@@ -14,10 +14,10 @@ const MASTERY_STYLES: Record<Mastery, string> = {
 }
 
 const MASTERY_LABELS: Record<Mastery, string> = {
-  NOT_STARTED: 'Not started',
-  LEARNING: 'Learning',
-  FAMILIAR: 'Familiar',
-  MASTERED: 'Mastered',
+  NOT_STARTED: 'Chưa học',
+  LEARNING: 'Đang học',
+  FAMILIAR: 'Khá quen',
+  MASTERED: 'Đã thuộc',
 }
 
 /** The kana table, one cell per character, coloured by how well the learner knows it. */

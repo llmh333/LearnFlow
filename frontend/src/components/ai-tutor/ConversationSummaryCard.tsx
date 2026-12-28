@@ -16,7 +16,7 @@ export function ConversationSummaryCard({ summary }: ConversationSummaryCardProp
       <Flex align="center" gap={8}>
         <span className="text-2xl animate-bounce-playful">🌟</span>
         <h3 className="font-black text-base text-slate-800 dark:text-white">
-          Session Analysis & Feedback
+          Nhận xét cuộc trò chuyện
         </h3>
       </Flex>
 
@@ -28,9 +28,7 @@ export function ConversationSummaryCard({ summary }: ConversationSummaryCardProp
 
       {summary.mistakes.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-black text-[#FF4B4B] uppercase tracking-wide">
-            Areas to polish
-          </p>
+          <p className="text-xs font-black text-[#FF4B4B] uppercase tracking-wide">Lỗi cần sửa</p>
           <ul className="flex flex-col gap-2">
             {summary.mistakes.map((m) => (
               <li
@@ -51,9 +49,7 @@ export function ConversationSummaryCard({ summary }: ConversationSummaryCardProp
 
       {summary.suggestedVocabulary.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-black text-[#58CC02] uppercase tracking-wide">
-            Vocabulary Boost
-          </p>
+          <p className="text-xs font-black text-[#58CC02] uppercase tracking-wide">Từ nên học</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {summary.suggestedVocabulary.map((v) => (
               <div
@@ -73,7 +69,7 @@ export function ConversationSummaryCard({ summary }: ConversationSummaryCardProp
       {summary.betterExpressions.length > 0 && (
         <div className="space-y-2">
           <p className="text-xs font-black text-[#1CB0F6] uppercase tracking-wide">
-            Natural Native Expressions
+            Cách nói tự nhiên hơn
           </p>
           <ul className="space-y-2 rounded-2xl bg-[#DDF4FF]/60 p-3.5 border-2 border-[#A3E2FF] text-xs text-slate-800 dark:bg-sky-950/40 dark:border-sky-800 dark:text-sky-200">
             {summary.betterExpressions.map((expression) => (
@@ -89,7 +85,7 @@ export function ConversationSummaryCard({ summary }: ConversationSummaryCardProp
       {summary.grammarProblems.length > 0 && (
         <div className="space-y-2">
           <p className="text-xs font-black text-[#A16800] uppercase tracking-wide">
-            Grammar points to review
+            Ngữ pháp nên xem lại
           </p>
           <ul className="space-y-2 rounded-2xl bg-[#FFF5CC] p-3.5 border-2 border-amber-300 text-xs text-[#A16800] dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200">
             {summary.grammarProblems.map((problem) => (

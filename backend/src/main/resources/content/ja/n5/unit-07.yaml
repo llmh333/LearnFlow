@@ -64,6 +64,18 @@ units:
           - ja.sentence.ikutsu-desu-ka
           - ja.sentence.futatsu-kudasai
           - ja.sentence.nihyaku-en-desu
+      - key: ja.n5.u07.l03
+        title: 'Chữ Hán: tiền và mua sắm'
+        status: reviewed
+        items:
+          - ja.kanji.百
+          - ja.kanji.千
+          - ja.kanji.万
+          - ja.kanji.円
+          - ja.kanji.店
+          - ja.kanji.下
+          - ja.kanji.買
+          - ja.kanji.魚
 grammar:
   - key: ja.grammar.en-ikura
     status: reviewed

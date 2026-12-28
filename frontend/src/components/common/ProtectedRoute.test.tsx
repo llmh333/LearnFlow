@@ -40,7 +40,7 @@ describe('ProtectedRoute', () => {
   it('renders the protected content when a token is present', () => {
     useAuthStore.setState({
       token: 'fake-token',
-      user: { id: 1, email: 'user@example.com', displayName: 'User' },
+      user: { id: 1, email: 'user@example.com', displayName: 'User', emailVerified: true },
       status: 'authenticated',
     })
 
@@ -59,7 +59,7 @@ describe('ProtectedRoute', () => {
             JSON.stringify({
               token: 'restored',
               expiresAt: '2026-01-01T00:15:00Z',
-              user: { id: 1, email: 'user@example.com', displayName: 'User' },
+              user: { id: 1, email: 'user@example.com', displayName: 'User', emailVerified: true },
             }),
             { status: 200, headers: { 'Content-Type': 'application/json' } },
           ),

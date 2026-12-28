@@ -1,6 +1,8 @@
 package com.learnflow.backend.ai.provider;
 
 import com.learnflow.backend.ai.AIProperties;
+import com.learnflow.backend.ai.AiTokenUsageService;
+import com.learnflow.backend.ai.domain.AiOperation;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -42,9 +44,12 @@ public class GeminiAIProvider implements AIProvider {
 
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
+    private final AiTokenUsageService tokenUsage;
     private final String model;
 
-    public GeminiAIProvider(AIProperties properties, ObjectMapper objectMapper) {
+    public GeminiAIProvider(
+            AIProperties properties, ObjectMapper objectMapper, AiTokenUsageService tokenUsage) {
+        this.tokenUsage = tokenUsage;
         this.objectMapper = objectMapper;
         this.model =
                 properties.model() == null || properties.model().isBlank()
@@ -68,7 +73,10 @@ public class GeminiAIProvider implements AIProvider {
         String system =
                 AIPrompts.grammarExplain(
                         request.languageCode(), request.currentLevel(), request.context());
-        return extractText(post(baseBody(system, List.of(userContent(request.question())))));
+        return extractText(
+                post(
+                        AiOperation.GRAMMAR_EXPLAIN,
+                        baseBody(system, List.of(userContent(request.question())))));
     }
 
     @Override
@@ -85,7 +93,11 @@ public class GeminiAIProvider implements AIProvider {
                                         Map.of("type", "ARRAY", "items", Map.of("type", "STRING"))),
                         "required", List.of("examples"));
         Map<String, Object> result =
-                callStructured(system, "Generate examples for: " + request.word(), schema);
+                callStructured(
+                        AiOperation.EXAMPLES,
+                        system,
+                        "Generate examples for: " + request.word(),
+                        schema);
         Object examples = result.get("examples");
         return examples instanceof List<?> list
                 ? list.stream().map(String::valueOf).toList()
@@ -103,7 +115,8 @@ public class GeminiAIProvider implements AIProvider {
                                         "corrected", Map.of("type", "STRING"),
                                         "explanation", Map.of("type", "STRING")),
                         "required", List.of("corrected", "explanation"));
-        Map<String, Object> result = callStructured(system, request.text(), schema);
+        Map<String, Object> result =
+                callStructured(AiOperation.SENTENCE_CORRECTION, system, request.text(), schema);
         return new SentenceCorrection(
                 String.valueOf(result.get("corrected")), String.valueOf(result.get("explanation")));
     }
@@ -140,20 +153,21 @@ public class GeminiAIProvider implements AIProvider {
                                                 "description",
                                                 "Short label, 2-4 words")),
                         "required", List.of("category", "topic"));
-        Map<String, Object> result = callStructured(system, userMessage, schema);
+        Map<String, Object> result =
+                callStructured(AiOperation.MISTAKE_ANALYSIS, system, userMessage, schema);
         return new MistakeAnalysis(
                 String.valueOf(result.get("category")), String.valueOf(result.get("topic")));
     }
 
     @Override
     public String continueConversation(ConversationRequest request) {
-        return extractText(post(conversationBody(request)));
+        return extractText(post(AiOperation.CONVERSATION, conversationBody(request)));
     }
 
     @Override
     public void streamConversation(
             ConversationRequest request, Consumer<String> onDelta, Runnable onComplete) {
-        streamPost(conversationBody(request), onDelta);
+        streamPost(AiOperation.CONVERSATION, conversationBody(request), onDelta);
         onComplete.run();
     }
 
@@ -256,7 +270,8 @@ public class GeminiAIProvider implements AIProvider {
 
         List<Map<String, Object>> contents = toContents(request.history());
         contents.add(userContent("Please summarize this conversation for me."));
-        Map<String, Object> result = callStructured(system, contents, schema);
+        Map<String, Object> result =
+                callStructured(AiOperation.CONVERSATION_SUMMARY, system, contents, schema);
         return toConversationSummary(result);
     }
 
@@ -316,18 +331,21 @@ public class GeminiAIProvider implements AIProvider {
     }
 
     private Map<String, Object> callStructured(
-            String system, String userMessage, Map<String, Object> schema) {
-        return callStructured(system, List.of(userContent(userMessage)), schema);
+            AiOperation operation, String system, String userMessage, Map<String, Object> schema) {
+        return callStructured(operation, system, List.of(userContent(userMessage)), schema);
     }
 
     @SuppressWarnings("unchecked")
     private Map<String, Object> callStructured(
-            String system, List<Map<String, Object>> contents, Map<String, Object> schema) {
+            AiOperation operation,
+            String system,
+            List<Map<String, Object>> contents,
+            Map<String, Object> schema) {
         Map<String, Object> body = baseBody(system, contents);
         body.put(
                 "generationConfig",
                 Map.of("responseMimeType", "application/json", "responseSchema", schema));
-        String json = extractText(post(body));
+        String json = extractText(post(operation, body));
         return objectMapper.readValue(json, Map.class);
     }
 
@@ -365,7 +383,7 @@ public class GeminiAIProvider implements AIProvider {
     }
 
     @SuppressWarnings("unchecked")
-    private Map<String, Object> post(Map<String, Object> body) {
+    private Map<String, Object> post(AiOperation operation, Map<String, Object> body) {
         String uri = API_BASE + model + ":generateContent";
         RuntimeException lastError = null;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
@@ -375,7 +393,7 @@ public class GeminiAIProvider implements AIProvider {
                 if (response == null) {
                     throw new AIProviderException("AI response body was empty");
                 }
-                logUsage(response);
+                recordUsage(operation, objectMapper.valueToTree(response));
                 return response;
             } catch (RestClientException e) {
                 lastError = e;
@@ -393,7 +411,8 @@ public class GeminiAIProvider implements AIProvider {
      * Streams the response body as Gemini's SSE format, calling {@code onDelta} for each text
      * fragment. Retries once on failure, same as {@link #post}.
      */
-    private void streamPost(Map<String, Object> body, Consumer<String> onDelta) {
+    private void streamPost(
+            AiOperation operation, Map<String, Object> body, Consumer<String> onDelta) {
         String uri = API_BASE + model + ":streamGenerateContent?alt=sse";
         RuntimeException lastError = null;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
@@ -407,7 +426,7 @@ public class GeminiAIProvider implements AIProvider {
                             if (response.getStatusCode().isError()) {
                                 throw response.createException();
                             }
-                            readSseStream(response.getBody(), onDelta);
+                            readSseStream(operation, response.getBody(), onDelta);
                             return null;
                         });
                 return;
@@ -423,9 +442,11 @@ public class GeminiAIProvider implements AIProvider {
         throw new AIProviderException("Failed to stream from Gemini API", lastError);
     }
 
-    private void readSseStream(java.io.InputStream body, Consumer<String> onDelta) {
+    private void readSseStream(
+            AiOperation operation, java.io.InputStream body, Consumer<String> onDelta) {
         try (BufferedReader reader =
                 new BufferedReader(new InputStreamReader(body, StandardCharsets.UTF_8))) {
+            JsonNode last = objectMapper.nullNode();
             String line;
             while ((line = reader.readLine()) != null) {
                 if (!line.startsWith("data:")) {
@@ -439,6 +460,9 @@ public class GeminiAIProvider implements AIProvider {
                 if (event.has("error")) {
                     throw new AIProviderException("Gemini stream failed: " + event.path("error"));
                 }
+                if (event.has("usageMetadata")) {
+                    last = event;
+                }
                 String text =
                         event.path("candidates")
                                 .path(0)
@@ -451,18 +475,20 @@ public class GeminiAIProvider implements AIProvider {
                     onDelta.accept(text);
                 }
             }
+            recordUsage(operation, last);
         } catch (IOException e) {
             throw new AIProviderException("Failed to read Gemini streaming response", e);
         }
     }
 
-    private void logUsage(Map<String, Object> response) {
-        Object usage = response.get("usageMetadata");
-        if (usage instanceof Map<?, ?> usageMap) {
-            log.info(
-                    "Gemini usage - promptTokenCount={}, candidatesTokenCount={}",
-                    usageMap.get("promptTokenCount"),
-                    usageMap.get("candidatesTokenCount"));
-        }
+    /** Thinking tokens are billed as output but reported apart. */
+    private void recordUsage(AiOperation operation, JsonNode response) {
+        JsonNode usage = response.path("usageMetadata");
+        tokenUsage.record(
+                model,
+                operation,
+                usage.path("promptTokenCount").asInt(0),
+                usage.path("candidatesTokenCount").asInt(0)
+                        + usage.path("thoughtsTokenCount").asInt(0));
     }
 }

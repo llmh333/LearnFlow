@@ -24,7 +24,7 @@ describe('PronounceButton', () => {
   it('speaks the word in its language when clicked', () => {
     render(<PronounceButton word="achieve" languageCode="en" />)
 
-    fireEvent.click(screen.getByRole('button', { name: /listen/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Nghe/i }))
 
     expect(speakMock).toHaveBeenCalledTimes(1)
     expect(speakMock.mock.calls[0][0]).toMatchObject({ text: 'achieve', lang: 'en-US' })
@@ -34,6 +34,6 @@ describe('PronounceButton', () => {
     vi.unstubAllGlobals()
     render(<PronounceButton word="achieve" languageCode="en" />)
 
-    expect(screen.queryByRole('button', { name: /listen/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Nghe/i })).not.toBeInTheDocument()
   })
 })

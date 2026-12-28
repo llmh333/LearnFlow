@@ -32,26 +32,26 @@ describe('DictationExercise', () => {
   it('plays the sentence at the chosen speed', () => {
     renderIn('ja', <DictationExercise sentence={SENTENCE} onDone={vi.fn()} />)
     fireEvent.click(screen.getByText('0.7×'))
-    fireEvent.click(screen.getByRole('button', { name: 'Play the sentence' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Nghe câu' }))
     expect(speak).toHaveBeenCalledWith('これは何ですか。', 'ja', { rate: 0.7 })
   })
 
   it('accepts romaji typed by ear', () => {
     const onDone = vi.fn()
     render(<DictationExercise sentence={SENTENCE} onDone={onDone} />)
-    fireEvent.change(screen.getByLabelText('Your answer'), {
+    fireEvent.change(screen.getByLabelText('Câu trả lời của bạn'), {
       target: { value: 'korewa nandesuka' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
-    expect(screen.getByRole('status')).toHaveTextContent('Correct!')
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Đúng rồi!')
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     expect(onDone).toHaveBeenCalledWith(true)
   })
 
   it('shows the sentence and its reading when wrong', () => {
     render(<DictationExercise sentence={SENTENCE} onDone={vi.fn()} />)
-    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'sore' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.change(screen.getByLabelText('Câu trả lời của bạn'), { target: { value: 'sore' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
     expect(screen.getByRole('status')).toHaveTextContent('これは何ですか。 (これはなんですか。)')
   })
 
@@ -67,13 +67,13 @@ describe('DictationExercise', () => {
     }
     renderIn('en', <DictationExercise sentence={english} onDone={onDone} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Play the sentence' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Nghe câu' }))
     expect(speak).toHaveBeenLastCalledWith("I don't know.", 'en', { rate: 1 })
-    fireEvent.change(screen.getByRole('textbox', { name: 'Your answer' }), {
+    fireEvent.change(screen.getByRole('textbox', { name: 'Câu trả lời của bạn' }), {
       target: { value: 'i do not know' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
 
     expect(onDone).toHaveBeenCalledWith(true)
   })
@@ -90,11 +90,11 @@ describe('DictationExercise', () => {
     }
     renderIn('zh', <DictationExercise sentence={chinese} onDone={onDone} />)
 
-    fireEvent.change(screen.getByRole('textbox', { name: 'Your answer' }), {
+    fireEvent.change(screen.getByRole('textbox', { name: 'Câu trả lời của bạn' }), {
       target: { value: 'ni3 hao3' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
 
     expect(onDone).toHaveBeenCalledWith(true)
   })

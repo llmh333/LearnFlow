@@ -124,8 +124,8 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
             </Flex>
           </Flex>
           <Flex vertical gap={2} className="text-sm text-slate-600 dark:text-slate-300">
-            {c.onReadings.length > 0 && <span lang="ja">On: {c.onReadings.join('、')}</span>}
-            {c.kunReadings.length > 0 && <span lang="ja">Kun: {c.kunReadings.join('、')}</span>}
+            {c.onReadings.length > 0 && <span lang="ja">Âm On: {c.onReadings.join('、')}</span>}
+            {c.kunReadings.length > 0 && <span lang="ja">Âm Kun: {c.kunReadings.join('、')}</span>}
           </Flex>
           <WordStrokeOrder word={c.character} languageCode="ja" />
         </Flex>
@@ -166,10 +166,10 @@ function GrammarIntro({ grammar: g }: { grammar: GrammarItem }) {
           to={`/grammar/${encodeURIComponent(g.key)}`}
           className="text-sm font-semibold text-sky-600 dark:text-sky-400"
         >
-          Open in grammar book
+          Mở trong sổ ngữ pháp
         </Link>
         <Button type="button" variant="sky" size="sm" onClick={() => setAskOpen(true)}>
-          ✨ Ask AI
+          ✨ Hỏi AI
         </Button>
       </Flex>
       <AskAiDrawer

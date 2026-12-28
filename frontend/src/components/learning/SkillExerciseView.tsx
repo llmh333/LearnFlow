@@ -30,7 +30,7 @@ export function SkillExerciseView({
       return (
         <ChoiceQuestion
           prompt={<PlayPrompt text={exercise.sentence.text} />}
-          instruction="Pick what you heard"
+          instruction="Chọn câu bạn vừa nghe"
           options={exercise.options}
           answer={exercise.answer}
           onAnswer={scored}
@@ -43,7 +43,7 @@ export function SkillExerciseView({
         <Flex vertical gap={20} className="w-full">
           <PassageReader passage={exercise.passage} />
           <Button type="button" variant="primary" onClick={() => onDone(null)}>
-            Continue
+            Tiếp tục
           </Button>
         </Flex>
       )
@@ -56,7 +56,7 @@ export function SkillExerciseView({
               className="text-2xl font-bold leading-loose text-slate-800 dark:text-slate-100"
             />
           }
-          instruction="Pick the meaning (tap a word to look it up)"
+          instruction="Chọn nghĩa đúng (chạm vào từ để tra)"
           options={exercise.options}
           answer={exercise.answer}
           onAnswer={scored}
@@ -75,7 +75,7 @@ export function SkillExerciseView({
       return (
         <ChoiceQuestion
           prompt={<PlayPrompt text={exercise.kana.character} />}
-          instruction="Pick the kana you heard"
+          instruction="Chọn chữ bạn vừa nghe"
           options={exercise.options}
           answer={exercise.answer}
           largeOptions
@@ -90,7 +90,7 @@ export function SkillExerciseView({
               {exercise.kana.character}
             </span>
           }
-          instruction="Pick how it is read"
+          instruction="Chọn cách đọc"
           options={exercise.options}
           answer={exercise.answer}
           onAnswer={scored}
@@ -105,7 +105,7 @@ export function SkillExerciseView({
             </span>
           }
           instruction={
-            exercise.kana.script === 'KATAKANA' ? 'Type it in katakana' : 'Type it in hiragana'
+            exercise.kana.script === 'KATAKANA' ? 'Gõ bằng Katakana' : 'Gõ bằng Hiragana'
           }
           answer={exercise.kana.character}
           onAnswer={scored}
@@ -118,7 +118,7 @@ export function SkillExerciseView({
           <TypingAnswer
             spelling
             prompt={<MeaningPrompt meaning={exercise.sentence.translationVi} />}
-            instruction="Write it in the language you study"
+            instruction="Viết câu này bằng ngôn ngữ bạn đang học"
             answer={exercise.sentence.text}
             matches={sameWords}
             onAnswer={scored}
@@ -141,7 +141,7 @@ export function SkillExerciseView({
               </span>
             </Flex>
           }
-          instruction="Type how it is read"
+          instruction="Gõ cách đọc"
           answer={exercise.sentence.reading ?? exercise.sentence.text}
           matches={study.code === 'zh' ? undefined : soundsTheSame}
           onAnswer={scored}

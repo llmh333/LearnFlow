@@ -26,9 +26,9 @@ export function CoursePage() {
           to="/courses"
           className="flex items-center gap-2 text-sm font-semibold text-slate-500"
         >
-          <ArrowLeftOutlined /> All courses
+          <ArrowLeftOutlined /> Tất cả khoá học
         </Link>
-        <Alert type="error" showIcon message="Could not load this course." />
+        <Alert type="error" showIcon message="Chưa tải được khoá học này." />
       </Flex>
     )
   }
@@ -37,7 +37,7 @@ export function CoursePage() {
   return (
     <Flex vertical gap={24} className="mx-auto w-full max-w-2xl px-4 py-6">
       <Link to="/courses" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
-        <ArrowLeftOutlined /> All courses
+        <ArrowLeftOutlined /> Tất cả khoá học
       </Link>
       <Flex vertical gap={4}>
         <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">
@@ -54,10 +54,10 @@ export function CoursePage() {
           className="w-full"
           onClick={() => navigate(lessonPath(nextLessonKey))}
         >
-          Continue learning
+          Học tiếp
         </Button>
       ) : (
-        <Alert type="success" showIcon message="You finished every lesson of this course." />
+        <Alert type="success" showIcon message="Bạn đã học xong mọi bài của khoá này." />
       )}
       <CourseUnits course={course.data} />
     </Flex>

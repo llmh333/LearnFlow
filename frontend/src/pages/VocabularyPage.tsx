@@ -34,6 +34,7 @@ import { useLevelCounts, useWordDetail, useWords } from '@/hooks/useDictionary'
 import { useAddWordToReview } from '@/hooks/useReviews'
 import { useLanguages, useStudyLanguage } from '@/hooks/useLanguages'
 import type { LevelCount, WordSummary } from '@/types/domain'
+import { COURSES_BY_CODE } from '@/lib/courses'
 import { cn } from '@/lib/cn'
 
 const LEVEL_PALETTE = ['green', 'cyan', 'gold', 'orange', 'red', 'purple', 'magenta']
@@ -124,6 +125,9 @@ export function VocabularyPage() {
   const selectedLanguageCode = study.code
   const { isLoading: isLanguagesLoading } = useLanguages()
   const currentLanguage = study.language
+  const languageName = currentLanguage
+    ? (COURSES_BY_CODE[currentLanguage.code]?.name ?? currentLanguage.name)
+    : ''
   const isSupported = Boolean(currentLanguage)
 
   // Search & filter state
@@ -283,9 +287,7 @@ export function VocabularyPage() {
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-3 py-0.5 mb-1.5">
                 <span className="text-xs font-black text-emerald-700 dark:text-emerald-300">
-                  {currentLanguage
-                    ? `Từ vựng & Từ điển ${currentLanguage.name}`
-                    : 'Từ vựng & Từ điển'}
+                  {currentLanguage ? `Từ vựng & Từ điển ${languageName}` : 'Từ vựng & Từ điển'}
                 </span>
                 {totalWordsCount > 0 && (
                   <Tag
@@ -297,7 +299,7 @@ export function VocabularyPage() {
                 )}
               </div>
               <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                Thư viện Từ vựng {currentLanguage ? currentLanguage.name : ''}
+                Thư viện Từ vựng {languageName}
               </h1>
               <p className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
                 Tra cứu từ vựng kèm cách đọc, phát âm giọng chuẩn, nét viết chữ Hán và câu ví dụ
@@ -712,13 +714,15 @@ export function VocabularyPage() {
                     addToReview.mutate(wordDetail.id, {
                       onSuccess: (result) =>
                         message.success(
-                          result.created ? 'Added to your reviews' : 'Already in your reviews',
+                          result.created
+                            ? 'Đã thêm vào phần ôn tập'
+                            : 'Từ này đã có trong phần ôn tập',
                         ),
-                      onError: () => message.error('Could not add this word to your reviews'),
+                      onError: () => message.error('Chưa thêm được từ này vào phần ôn tập'),
                     })
                   }
                 >
-                  Add to review
+                  Thêm vào ôn tập
                 </Button>
               </div>
 
@@ -748,7 +752,7 @@ export function VocabularyPage() {
               {wordDetail.meaningsEn && wordDetail.meaningsEn.length > 0 && (
                 <div className="pt-2">
                   <h4 className="text-xs font-black uppercase tracking-wider text-slate-400 mb-1">
-                    English meanings
+                    Nghĩa tiếng Anh
                   </h4>
                   <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
                     {wordDetail.meaningsEn.join(' • ')}

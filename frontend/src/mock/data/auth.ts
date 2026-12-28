@@ -4,6 +4,7 @@ export const MOCK_USER: User = {
   id: 1,
   email: 'learner@learnflow.app',
   displayName: 'Minh Hiếu (Demo)',
+  emailVerified: false,
 }
 
 export const MOCK_AUTH_RESPONSE: AuthResponse = {
