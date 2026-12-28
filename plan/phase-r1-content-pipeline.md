@@ -69,6 +69,8 @@ Vì vậy chia thành hai branch:
       Câu Tatoeba ghi `sourceRef` = id câu, kèm tác giả trong `data` (CC BY yêu cầu ghi công từng người)
 - [x] `enrich-ai.ts` (nghĩa tiếng Việt, ví dụ; ghi lại model + prompt)
 - [ ] Xác minh giấy phép danh sách JLPT của Waller; nếu không rõ thì gán cấp bằng AI + đối chiếu
+  (thử lại 2026-12-28: tanos.co.uk không còn phân giải DNS, bản lưu archive.org chưa đọc được; vẫn chỉ có
+  lời ghi CC BY của repo bên thứ ba. Còn lại: người mở bản lưu của `tanos.co.uk/jlpt/sharing/` để xem)
 
 ### G. Đóng phase (người làm)
 - [x] Biến âm, âm ghép Kana

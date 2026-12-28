@@ -48,4 +48,6 @@ nội dung đã được người bản ngữ/giáo viên duyệt** và **AI đ�
 - [x] Chủ sản phẩm uỷ quyền Claude duyệt A1 và A2 (2026-12-24): A2 chuyển `reviewed` với căn cứ là các lượt
   `content-reviewer` + sửa lỗi. **Đây không phải người bản ngữ duyệt**; D93 (1) vẫn mở.
 - [ ] Người bản ngữ/giáo viên tiếng Anh duyệt A1 + A2 trước khi bán gói Pro (D93) — cần chủ sản phẩm.
-- [ ] Đối chiếu mức CEFR-J (`data/cefrj.csv` là bản tải về, một số từ A2 gán `a1`), chọn một kiểu ký âm `ɔɹ`/`oɹ`.
+- [x] Đối chiếu mức CEFR-J với bản 1.5 gốc (2026-12-28): 495/506 từ có trong danh sách, 479 từ khớp cấp. 14 từ A1
+  (`salt`, `cheap`, `sometimes`…) được khoá xếp sớm hơn có chủ ý (`data/*.fixes.tsv`); `exercise` và `little` lệch do từ loại.
+  Từ gán `a1` trong khoá A2 là đúng theo CEFR-J. Ký âm thống nhất `ɔɹ` và `ɝ`.

@@ -36,7 +36,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:four"
     written: "four"
-    reading: "foɹ"
+    reading: "fɔɹ"
     meaningsVi: ["bốn"]
     meaningsEn: ["four"]
     partOfSpeech: ["number"]
@@ -1053,7 +1053,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:morning"
     written: "morning"
-    reading: "ˈmoɹnɪŋ"
+    reading: "ˈmɔɹnɪŋ"
     meaningsVi: ["buổi sáng"]
     meaningsEn: ["morning"]
     partOfSpeech: ["noun"]
@@ -1074,7 +1074,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:before"
     written: "before"
-    reading: "bɪˈfoɹ"
+    reading: "bɪˈfɔɹ"
     meaningsVi: ["trước", "trước khi"]
     meaningsEn: ["before"]
     partOfSpeech: ["preposition"]
@@ -1239,7 +1239,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:orange"
     written: "orange"
-    reading: "ˈoɹəndʒ"
+    reading: "ˈɔɹəndʒ"
     meaningsVi: ["cam"]
     meaningsEn: ["orange"]
     partOfSpeech: ["noun"]
@@ -1549,7 +1549,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:order"
     written: "order"
-    reading: "ˈoɹdɚ"
+    reading: "ˈɔɹdɚ"
     meaningsVi: ["gọi (món)", "đặt"]
     meaningsEn: ["order"]
     partOfSpeech: ["verb"]
