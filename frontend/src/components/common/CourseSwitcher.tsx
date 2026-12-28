@@ -15,9 +15,6 @@ import { useToday } from '@/hooks/useLearning'
 import { COURSES, COURSES_BY_CODE, courseLevelLabel, type CourseDefinition } from '@/lib/courses'
 import { cn } from '@/lib/cn'
 
-/** Courses open to learners but not yet checked by a native speaker (product-english-paid.md, D89). */
-const BETA_COURSES = new Set(['en', 'zh'])
-
 interface CourseSwitcherProps {
   className?: string
 }
@@ -164,7 +161,7 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
         <span className="font-extrabold text-slate-800 dark:text-slate-100">
           {activeCourse.name.split(' ')[0]}
         </span>
-        <span className="rounded-full bg-[#E5F6FD] px-2 py-0.5 text-[11px] font-black text-[#0284C7] dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+        <span className="whitespace-nowrap rounded-full bg-[#E5F6FD] px-2 py-0.5 text-[11px] font-black text-[#0284C7] dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
           {currentLevel}
         </span>
         <IconChevronDown
@@ -212,28 +209,24 @@ function CourseOption({
         disabled={!available}
         className="m-0 flex w-full cursor-pointer [&_.ant-radio]:sr-only [&>span:last-child]:w-full [&>span:last-child]:p-0"
       >
-        <Flex align="center" justify="space-between" component="span" className="w-full">
-          <Flex align="center" gap={10} component="span">
+        <Flex align="center" justify="space-between" gap={8} component="span" className="w-full">
+          <Flex align="center" gap={10} component="span" className="min-w-0 flex-1">
             <LanguageFlagBadge code={course.code} size={24} />
-            <span className="block">
-              <Flex align="center" gap={8} component="span">
+            <span className="block min-w-0">
+              {/* On narrow screens the native name drops below the name instead of squeezing it. */}
+              <Flex align="center" wrap gap="2px 8px" component="span">
                 <span className="text-sm font-black text-slate-800 dark:text-white">
                   {course.name}
                 </span>
-                <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                <span className="whitespace-nowrap rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
                   {course.nativeName}
                 </span>
-                {BETA_COURSES.has(course.code) && available && (
-                  <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                    Beta
-                  </span>
-                )}
               </Flex>
               <span className="block text-[11px] text-slate-400 font-medium">{course.tagline}</span>
             </span>
           </Flex>
 
-          <Flex align="center" gap={8} component="span">
+          <Flex align="center" gap={8} component="span" className="shrink-0 whitespace-nowrap">
             {available ? (
               <span className="rounded-full bg-white dark:bg-[#1B272C] px-2.5 py-1 text-xs font-black text-[#0284C7] border border-sky-200 dark:border-sky-800 shadow-2xs">
                 {level}
