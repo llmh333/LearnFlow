@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Drawer, Flex, Input, Spin } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { AiQuotaNotice } from '@/components/ai-tutor/AiQuotaNotice'
+import { AiUsageMeter } from '@/components/ai-tutor/AiUsageMeter'
 import { useExplainGrammar } from '@/hooks/useAiTutor'
 import { useProfile } from '@/hooks/useAccount'
 
@@ -65,6 +66,7 @@ export function AskAiDrawer({
       size="min(420px, 100vw)"
     >
       <Flex vertical gap={16}>
+        <AiUsageMeter />
         {turns.map((t, i) => (
           <Flex key={i} vertical gap={6}>
             <span className="self-end rounded-2xl bg-sky-100 px-3 py-2 text-sm font-semibold text-sky-900 dark:bg-sky-900/40 dark:text-sky-100">

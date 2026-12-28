@@ -174,10 +174,7 @@ export function ChatWindow({
       {/* Quota Exceeded Inline Warning */}
       {isQuotaExceeded && (
         <div className="rounded-2xl border-2 border-amber-300 bg-[#FFF9E6] dark:border-amber-700/60 dark:bg-amber-950/40 px-3.5 py-2 text-xs font-bold text-amber-900 dark:text-amber-200 flex items-center justify-between gap-2 animate-fade-in">
-          <span>
-            ⚠️ Đã hết lượt gọi AI hôm nay (tối đa 50 lượt/ngày). Hạn mức sẽ tự động được mở lại vào
-            00:00!
-          </span>
+          <span>⚠️ Đã hết lượt gọi AI hôm nay. Hạn mức sẽ tự động được mở lại vào 00:00!</span>
         </div>
       )}
 
