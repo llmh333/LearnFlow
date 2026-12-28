@@ -65,41 +65,22 @@ export function sentenceSegments(text: string, furigana: string | null | undefin
   return parsed && parsed.map((s) => s.text).join('') === text ? parsed : [{ text, reading: null }]
 }
 
-/** Particles that stay with the word before them when a sentence is cut into pieces. */
-const PARTICLES = new Set(['は', 'が', 'を', 'も', 'に', 'へ', 'と', 'の'])
-
-function isHiragana(ch: string): boolean {
-  const c = ch.codePointAt(0)!
-  return c >= 0x3041 && c <= 0x309f
-}
+/** Where the hiragana of a piece ends: before the next word (and its お), ください, or a stop. */
+const END = String.raw`(?=お?[^\p{sc=Hiragana}\p{P}\s]|ください|[\p{P}\s]|$)`
+/**
+ * One piece: a kanji or katakana word, with an お/ご before it and either the particle right after
+ * it or its kana ending (食べます, 三つ); or the hiragana between two such words. です stays apart.
+ */
+const PIECE = new RegExp(
+  String.raw`(?:[おご]?[^\p{sc=Hiragana}\p{P}\s]+(?:[はがをもにへとの]|(?!です|でし|だ|ください|お[^\p{sc=Hiragana}\p{P}\s])\p{sc=Hiragana}+?${END})?|\p{sc=Hiragana}+?${END})[\p{P}\s]*`,
+  'gu',
+)
 
 /**
- * Pieces for building a sentence back (D48): each kanji or katakana word with the particle right
- * after it, the hiragana between them, commas kept on the piece before. The sentence-final stop is
- * dropped (it is shown with the answer). Kana-only sentences may come back as a single piece.
+ * Pieces for building a sentence back (D48): whole words with their particle, commas kept on the
+ * piece before. The sentence-final stop is dropped (it is shown with the answer). Kana-only
+ * sentences may come back as a single piece.
  */
 export function sentencePieces(text: string): string[] {
-  const chars = Array.from(text.replace(/[。！？!?.]+$/u, ''))
-  const pieces: string[] = []
-  let i = 0
-  while (i < chars.length) {
-    const ch = chars[i]
-    if (isPunctuationOrSpace(ch)) {
-      if (pieces.length > 0) pieces[pieces.length - 1] += ch
-      else pieces.push(ch)
-      i++
-      continue
-    }
-    let piece = ''
-    if (isHiragana(ch)) {
-      while (i < chars.length && isHiragana(chars[i])) piece += chars[i++]
-    } else {
-      while (i < chars.length && !isHiragana(chars[i]) && !isPunctuationOrSpace(chars[i])) {
-        piece += chars[i++]
-      }
-      if (i < chars.length && PARTICLES.has(chars[i])) piece += chars[i++]
-    }
-    pieces.push(piece)
-  }
-  return pieces
+  return text.replace(/[。！？!?.]+$/u, '').match(PIECE) ?? []
 }

@@ -1,7 +1,6 @@
 import { Modal } from 'antd'
 import type { ReactNode } from 'react'
 import { IconX } from '@/assets'
-import { cn } from '@/lib/cn'
 
 interface DialogProps {
   open: boolean
@@ -24,9 +23,9 @@ export function Dialog({ open, onClose, title, children, className }: DialogProp
       footer={null}
       centered
       destroyOnHidden
-      width={512}
+      width="min(32rem, calc(100vw - 2rem))"
       closeIcon={<IconX size={18} />}
-      className={cn('max-w-[calc(100vw-2rem)]', className)}
+      className={className}
       classNames={{
         container:
           'rounded-3xl border-2 border-b-4 border-slate-200 p-6 shadow-2xl dark:border-[#2B3940] dark:bg-[#1A262C]',
