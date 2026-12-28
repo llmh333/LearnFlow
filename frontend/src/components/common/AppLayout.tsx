@@ -29,7 +29,7 @@ const NAV_ITEMS = [
   { to: '/courses', label: 'Learning Path', emoji: '🗺️' },
   { to: '/review', label: 'Review', emoji: '🔁' },
   { to: '/practice', label: 'Practice', emoji: '🎯', badge: 'New' },
-  { to: '/vocabulary', label: 'Từ vựng & Tra cứu', emoji: '📖' },
+  { to: '/vocabulary', label: 'Vocabulary', emoji: '📖' },
   { to: '/grammar', label: 'Grammar', emoji: '📘' },
   { to: '/ai-tutor', label: 'AI Tutor', emoji: '💬', badge: 'Live' },
   { to: '/me', label: 'Me & Progress', emoji: '🏆' },
@@ -264,8 +264,8 @@ export function AppLayout() {
               <span className="text-xs font-black uppercase tracking-wider">Flowy Companion</span>
             </Flex>
             <p className="text-xs leading-relaxed font-bold">
-              &quot;Học ngoại ngữ để kết nối mọi người! Luyện tập 10 phút mỗi ngày cùng cộng đồng
-              toàn cầu.&quot;
+              &quot;Languages bring people together! Practice 10 minutes a day with learners around
+              the world.&quot;
             </p>
           </div>
         </aside>
