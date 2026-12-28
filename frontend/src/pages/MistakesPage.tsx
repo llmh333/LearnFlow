@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Alert, Flex, Pagination, Progress, Segmented, Spin, Tag } from 'antd'
+import { Markdown } from '@/components/ui/Markdown'
 import { Button } from '@/components/ui/Button'
 import { AskAiDrawer } from '@/components/grammar/AskAiDrawer'
 import { useMistakes } from '@/hooks/useMistakes'
@@ -56,9 +57,9 @@ function MistakeCard({ mistake, onAsk }: { mistake: Mistake; onAsk: () => void }
             {mistake.corrected}
           </span>
           {mistake.explanation && (
-            <span lang="vi" className="text-sm text-slate-600 dark:text-slate-300">
+            <Markdown lang="vi" className="text-sm text-slate-600 dark:text-slate-300">
               {mistake.explanation}
-            </span>
+            </Markdown>
           )}
         </Flex>
       ) : (

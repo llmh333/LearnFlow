@@ -39,6 +39,7 @@ import { streamConversationMessage, UNIT_SCENARIO } from '@/api/ai'
 import type { ConversationMessageItem, ConversationSummaryResult } from '@/api/ai'
 import { AiQuotaNotice } from '@/components/ai-tutor/AiQuotaNotice'
 import { AiUsageMeter } from '@/components/ai-tutor/AiUsageMeter'
+import { Markdown } from '@/components/ui/Markdown'
 import { cn } from '@/lib/cn'
 
 function AskTab({ languageCode }: { languageCode: string }) {
@@ -118,9 +119,9 @@ function AskTab({ languageCode }: { languageCode: string }) {
               AI Coach Explanation
             </span>
           </Flex>
-          <div className="whitespace-pre-wrap text-sm leading-relaxed text-slate-800 dark:text-slate-200 font-medium">
+          <Markdown className="text-sm leading-relaxed text-slate-800 dark:text-slate-200 font-medium">
             {explainGrammar.data.explanation}
-          </div>
+          </Markdown>
         </Card>
       )}
     </Flex>
@@ -210,7 +211,7 @@ function ExamplesTab({ languageCode }: { languageCode: string }) {
                 key={idx}
                 className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-3.5 text-sm font-medium text-slate-800 dark:border-[#2B3940] dark:bg-[#131F24] dark:text-slate-200 leading-relaxed"
               >
-                {example}
+                <Markdown>{example}</Markdown>
               </div>
             ))}
           </Flex>
@@ -304,9 +305,9 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
               <CheckOutlined />
               <p className="text-xs font-black uppercase tracking-wide">Natural Native Phrasing</p>
             </Flex>
-            <p className="text-base font-black text-[#265900] dark:text-emerald-100">
+            <Markdown className="text-base font-black text-[#265900] dark:text-emerald-100">
               {correctSentence.data.corrected}
-            </p>
+            </Markdown>
           </div>
 
           {/* Explanation */}
@@ -314,9 +315,9 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
             <p className="text-xs font-black text-slate-500 uppercase tracking-wide mb-1.5">
               Why this was corrected
             </p>
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
+            <Markdown className="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
               {correctSentence.data.explanation}
-            </p>
+            </Markdown>
           </div>
 
           {correctSentence.data.suggestedCategory && (
@@ -650,9 +651,9 @@ function ChatTab({
             title="Session review"
             className="!rounded-3xl !border-2 !border-b-4 !border-slate-200 dark:!border-[#2B3940] dark:!bg-[#1B272C]"
           >
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <Markdown className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
               {conversationDetail.data.summary}
-            </p>
+            </Markdown>
           </Card>
         )}
       </Flex>

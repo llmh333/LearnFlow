@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Drawer, Flex, Input, Spin } from 'antd'
 import { Button } from '@/components/ui/Button'
+import { Markdown } from '@/components/ui/Markdown'
 import { AiQuotaNotice } from '@/components/ai-tutor/AiQuotaNotice'
 import { AiUsageMeter } from '@/components/ai-tutor/AiUsageMeter'
 import { useExplainGrammar } from '@/hooks/useAiTutor'
@@ -72,12 +73,12 @@ export function AskAiDrawer({
             <span className="self-end rounded-2xl bg-sky-100 px-3 py-2 text-sm font-semibold text-sky-900 dark:bg-sky-900/40 dark:text-sky-100">
               {t.question}
             </span>
-            <p
+            <Markdown
               lang="vi"
-              className="whitespace-pre-wrap rounded-2xl bg-slate-50 px-3 py-2 text-sm leading-relaxed text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="rounded-2xl bg-slate-50 px-3 py-2 text-sm leading-relaxed text-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               {t.answer}
-            </p>
+            </Markdown>
           </Flex>
         ))}
         {explain.isPending && (
