@@ -3,6 +3,16 @@ import { isMockAvailable, isMockMode, handleMockStream } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
 import type { Language } from '@/types/domain'
 
+/** AI calls made on the learner's current local day, and how many that day allows (D8). */
+export interface AiUsage {
+  used: number
+  limit: number
+}
+
+export function fetchAiUsage(): Promise<AiUsage> {
+  return apiFetch('/ai/usage')
+}
+
 /** `grammarKey` / `mistakeId` (D66): the grammar point or own mistake the question is about. */
 export function explainGrammar(
   languageCode: string,

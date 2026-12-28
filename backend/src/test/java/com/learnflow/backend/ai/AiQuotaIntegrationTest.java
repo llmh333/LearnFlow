@@ -23,7 +23,7 @@ class AiQuotaIntegrationTest extends AbstractIntegrationTest {
     @MockitoBean private AIProvider aiProvider;
 
     @Test
-    void callBeyondTheDailyQuota_returns429() {
+    void callBeyondTheDailyQuota_returns429AndUsageShowsIt() {
         when(aiProvider.explainGrammar(any())).thenReturn("explanation");
         RestTestClient client =
                 RestTestClient.bindToServer().baseUrl("http://localhost:" + port).build();
@@ -47,6 +47,7 @@ class AiQuotaIntegrationTest extends AbstractIntegrationTest {
         Map<String, String> body =
                 Map.of("languageCode", "ja", "question", "は và が khác nhau thế nào?");
 
+        expectUsage(client, token, 0);
         for (int i = 0; i < 2; i++) {
             client.post()
                     .uri("/api/v1/ai/grammar/explain")
@@ -55,6 +56,7 @@ class AiQuotaIntegrationTest extends AbstractIntegrationTest {
                     .exchange()
                     .expectStatus()
                     .isOk();
+            expectUsage(client, token, i + 1);
         }
         client.post()
                 .uri("/api/v1/ai/grammar/explain")
@@ -68,5 +70,33 @@ class AiQuotaIntegrationTest extends AbstractIntegrationTest {
                 .value(d ->
                         org.assertj.core.api.Assertions.assertThat((String) d)
                                 .contains("Daily AI limit of 2"));
+        // The rejected call is not counted.
+        expectUsage(client, token, 2);
+    }
+
+    @Test
+    void usageWithoutAToken_returns401() {
+        RestTestClient.bindToServer()
+                .baseUrl("http://localhost:" + port)
+                .build()
+                .get()
+                .uri("/api/v1/ai/usage")
+                .exchange()
+                .expectStatus()
+                .isUnauthorized();
+    }
+
+    private void expectUsage(RestTestClient client, String token, int used) {
+        client.get()
+                .uri("/api/v1/ai/usage")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.used")
+                .isEqualTo(used)
+                .jsonPath("$.limit")
+                .isEqualTo(2);
     }
 }

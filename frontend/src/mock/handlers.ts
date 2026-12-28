@@ -56,6 +56,16 @@ import type {
   SkillAttempt,
 } from '@/types/domain'
 
+const MOCK_AI_LIMIT = 20
+let mockAiCalls = 0
+
+function countMockAiCall(): void {
+  if (mockAiCalls >= MOCK_AI_LIMIT) {
+    throw new ApiError(429, `Daily AI limit of ${MOCK_AI_LIMIT} requests reached.`)
+  }
+  mockAiCalls++
+}
+
 function delay(ms = 180): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
@@ -220,6 +230,13 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
   }
 
   // 5. AI endpoints
+  if (path === '/ai/usage') {
+    return { used: mockAiCalls, limit: MOCK_AI_LIMIT } as T
+  }
+  if (path.startsWith('/ai/') && method === 'POST') {
+    countMockAiCall()
+  }
+
   if (path === '/ai/grammar/explain' && method === 'POST') {
     return { explanation: MOCK_GRAMMAR_EXPLANATIONS.default } as T
   }
@@ -470,6 +487,7 @@ export async function handleMockStream(
   userMessage: string,
   onDelta: (chunk: string) => void,
 ): Promise<void> {
+  countMockAiCall()
   const reply = generateMockAssistantReply(userMessage)
   // Split into chunks to simulate real streaming tokens
   const words = reply.split(/(.{1,4})/gu).filter(Boolean)

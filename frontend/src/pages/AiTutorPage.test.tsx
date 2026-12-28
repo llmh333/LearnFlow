@@ -9,6 +9,7 @@ import type { ConversationMessageItem } from '@/api/ai'
 
 vi.mock('@/api/ai', () => ({
   UNIT_SCENARIO: 'UNIT',
+  fetchAiUsage: vi.fn(() => Promise.resolve({ used: 3, limit: 20 })),
   fetchScenarios: vi.fn(() =>
     Promise.resolve([
       { code: 'cafe', label: '☕ Ordering Coffee & Breakfast' },
@@ -113,6 +114,22 @@ describe('AiTutorPage', () => {
     expect(screen.getByPlaceholderText(/Type your message/i)).toBeInTheDocument()
   })
 
+  it('shows the used / allowed AI requests and refreshes them after a call', async () => {
+    const { explainGrammar, fetchAiUsage } = await import('@/api/ai')
+    vi.mocked(explainGrammar).mockResolvedValueOnce({ explanation: 'は marks the topic.' })
+    renderAiTutorPage()
+    expect(await screen.findByText('3 / 20')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByText('Grammar Clinic'))
+    const input = await screen.findByPlaceholderText(/When should I use/i)
+    vi.mocked(fetchAiUsage).mockResolvedValueOnce({ used: 4, limit: 20 })
+    fireEvent.change(input, { target: { value: 'Explain wa vs ga' } })
+    fireEvent.submit(input.closest('form')!)
+
+    expect(await screen.findByText('4 / 20')).toBeInTheDocument()
+    expect(screen.getByText('16 left')).toBeInTheDocument()
+  })
+
   describe('unit conversation (D67)', () => {
     it('starts a conversation about the unit passed from the practice page', async () => {
       const { sendConversationMessage } = await import('@/api/ai')
@@ -198,7 +215,7 @@ describe('AiTutorPage', () => {
     vi.mocked(sendConversationMessage).mockRejectedValueOnce(
       new ApiError(
         429,
-        'Daily AI limit of 50 requests reached. It resets at midnight in your time zone.',
+        'Daily AI limit of 20 requests reached. It resets at midnight in your time zone.',
       ),
     )
 
@@ -211,17 +228,15 @@ describe('AiTutorPage', () => {
     expect(form).not.toBeNull()
     fireEvent.submit(form!)
 
-    // Check that the 429 notice appears with timezone and 50 calls limit
+    // Check that the 429 notice appears with timezone and the limit the server reports
     const quotaNotice = await screen.findByTestId('ai-quota-exceeded-notice')
     expect(quotaNotice).toBeInTheDocument()
     expect(screen.getByText(/Đã dùng hết lượt AI hôm nay/i)).toBeInTheDocument()
-    expect(screen.getByText(/50 lượt gọi AI/i)).toBeInTheDocument()
+    expect(await screen.findByText('20 lượt gọi AI')).toBeInTheDocument()
     expect(screen.getByText(/Asia\/Ho_Chi_Minh/i)).toBeInTheDocument()
 
     // And input form shows quota reached warning
-    expect(
-      screen.getByText(/Đã hết lượt gọi AI hôm nay \(tối đa 50 lượt\/ngày\)/i),
-    ).toBeInTheDocument()
+    expect(screen.getByText(/Đã hết lượt gọi AI hôm nay/i)).toBeInTheDocument()
   })
 
   it('displays 429 notice in grammar tab when explain grammar rejects with 429', async () => {
@@ -229,7 +244,7 @@ describe('AiTutorPage', () => {
     vi.mocked(explainGrammar).mockRejectedValueOnce(
       new ApiError(
         429,
-        'Daily AI limit of 50 requests reached. It resets at midnight in your time zone.',
+        'Daily AI limit of 20 requests reached. It resets at midnight in your time zone.',
       ),
     )
 
@@ -324,7 +339,7 @@ describe('AiTutorPage', () => {
     it('puts the text back in the box when a follow-up is rejected by the daily limit', async () => {
       const api = await startConversation()
       vi.mocked(api.streamConversationMessage).mockRejectedValueOnce(
-        new ApiError(429, 'Daily AI limit of 50 requests reached.'),
+        new ApiError(429, 'Daily AI limit of 20 requests reached.'),
       )
 
       await send('One more question')

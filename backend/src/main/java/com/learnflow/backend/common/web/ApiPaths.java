@@ -119,6 +119,7 @@ public final class ApiPaths {
 
         public static final class Ai {
             public static final String BASE = V1.ROOT + "/ai";
+            public static final String USAGE = "/usage";
             public static final String GRAMMAR_EXPLAIN = "/grammar/explain";
             public static final String EXAMPLES_GENERATE = "/examples/generate";
             public static final String SENTENCE_CORRECT = "/sentence/correct";

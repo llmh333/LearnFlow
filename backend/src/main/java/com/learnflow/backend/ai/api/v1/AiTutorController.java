@@ -1,10 +1,12 @@
 package com.learnflow.backend.ai.api.v1;
 
 import com.learnflow.backend.ai.AiTutorService;
+import com.learnflow.backend.ai.AiUsageService;
 import com.learnflow.backend.ai.dto.request.ConversationMessageRequest;
 import com.learnflow.backend.ai.dto.request.ExampleGenerationApiRequest;
 import com.learnflow.backend.ai.dto.request.GrammarExplainApiRequest;
 import com.learnflow.backend.ai.dto.request.SentenceCorrectionApiRequest;
+import com.learnflow.backend.ai.dto.response.AiUsageResponse;
 import com.learnflow.backend.ai.dto.response.ConversationDetailResponse;
 import com.learnflow.backend.ai.dto.response.ConversationListItemResponse;
 import com.learnflow.backend.ai.dto.response.ConversationMessageResponse;
@@ -47,9 +49,16 @@ public class AiTutorController {
     private final ExecutorService streamingExecutor = Executors.newVirtualThreadPerTaskExecutor();
 
     private final AiTutorService aiTutorService;
+    private final AiUsageService aiUsageService;
 
-    public AiTutorController(AiTutorService aiTutorService) {
+    public AiTutorController(AiTutorService aiTutorService, AiUsageService aiUsageService) {
         this.aiTutorService = aiTutorService;
+        this.aiUsageService = aiUsageService;
+    }
+
+    @GetMapping(ApiPaths.V1.Ai.USAGE)
+    public AiUsageResponse usage(@AuthenticationPrincipal Long userId) {
+        return aiUsageService.today(userId);
     }
 
     @PostMapping(ApiPaths.V1.Ai.GRAMMAR_EXPLAIN)
