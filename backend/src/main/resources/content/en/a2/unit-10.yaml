@@ -67,6 +67,51 @@ units:
           - en.sentence.this-is-my-friend-lan
           - en.sentence.i-know-the-girl-who-lives-here
           - en.sentence.i-like-the-bag-which-she-bought
+      - key: en.a2.u10.l04
+        title: Bảo vệ thiên nhiên
+        status: reviewed
+        items:
+          - en.word.nature
+          - en.word.earth
+          - en.word.air
+          - en.word.pollution
+          - en.word.plastic
+          - en.word.trash
+          - en.word.recycle
+          - en.word.protect
+          - en.sentence.we-should-protect-nature
+          - en.sentence.the-air-is-clean-because-there-are-many-trees
+          - en.sentence.pollution-is-a-big-problem
+          - en.sentence.this-is-a-bottle-which-we-can-recycle
+          - en.sentence.there-is-a-lot-of-trash-in-the-sea
+          - en.sentence.many-animals-are-sick-because-they-eat-plastic
+          - en.sentence.if-we-recycle-the-sea-will-be-cleaner
+          - en.sentence.everyone-can-help-to-protect-the-earth
+      - key: en.a2.u10.l05
+        title: Tin tức và ý kiến
+        status: reviewed
+        items:
+          - en.word.news
+          - en.word.newspaper
+          - en.word.opinion
+          - en.word.agree
+          - en.word.disagree
+          - en.word.true
+          - en.word.wrong
+          - en.word.story
+          - en.word.language
+          - en.word.culture
+          - en.sentence.i-read-the-news-every-morning
+          - en.sentence.my-father-always-reads-the-newspaper
+          - en.sentence.i-agree-with-you
+          - en.sentence.your-answer-is-wrong
+          - en.sentence.she-can-speak-three-languages
+          - en.sentence.i-like-japanese-culture
+          - en.sentence.have-you-read-this-story
+          - en.sentence.yes-it-is-very-interesting
+          - en.sentence.do-you-think-it-is-true
+          - en.sentence.yes-i-do-what-is-your-opinion
+          - en.sentence.i-disagree-i-do-not-think-it-is-true
 
 grammar:
   - key: en.grammar.first-conditional
@@ -251,6 +296,101 @@ sentences:
     source: ai
     text: I like the bag which she bought.
     translationVi: Tôi thích chiếc túi mà cô ấy đã mua.
+  - key: en.sentence.we-should-protect-nature
+    status: reviewed
+    source: ai
+    text: We should protect nature.
+    translationVi: Chúng ta nên bảo vệ thiên nhiên.
+  - key: en.sentence.the-air-is-clean-because-there-are-many-trees
+    status: reviewed
+    source: ai
+    text: The air is clean because there are many trees.
+    translationVi: Không khí trong lành vì có nhiều cây.
+  - key: en.sentence.pollution-is-a-big-problem
+    status: reviewed
+    source: ai
+    text: Pollution is a big problem.
+    translationVi: Ô nhiễm là một vấn đề lớn.
+  - key: en.sentence.this-is-a-bottle-which-we-can-recycle
+    status: reviewed
+    source: ai
+    text: This is a bottle which we can recycle.
+    translationVi: Đây là cái chai mà chúng ta có thể tái chế.
+  - key: en.sentence.there-is-a-lot-of-trash-in-the-sea
+    status: reviewed
+    source: ai
+    text: There is a lot of trash in the sea.
+    translationVi: Có rất nhiều rác dưới biển.
+  - key: en.sentence.many-animals-are-sick-because-they-eat-plastic
+    status: reviewed
+    source: ai
+    text: Many animals are sick because they eat plastic.
+    translationVi: Nhiều động vật bị bệnh vì chúng ăn nhựa.
+  - key: en.sentence.if-we-recycle-the-sea-will-be-cleaner
+    status: reviewed
+    source: ai
+    text: If we recycle, the sea will be cleaner.
+    translationVi: Nếu chúng ta tái chế, biển sẽ sạch hơn.
+  - key: en.sentence.everyone-can-help-to-protect-the-earth
+    status: reviewed
+    source: ai
+    text: Everyone can help to protect the earth.
+    translationVi: Mọi người đều có thể góp phần bảo vệ trái đất.
+  - key: en.sentence.i-read-the-news-every-morning
+    status: reviewed
+    source: ai
+    text: I read the news every morning.
+    translationVi: Sáng nào tôi cũng đọc tin tức.
+  - key: en.sentence.my-father-always-reads-the-newspaper
+    status: reviewed
+    source: ai
+    text: My father always reads the newspaper.
+    translationVi: Bố tôi luôn đọc báo.
+  - key: en.sentence.i-agree-with-you
+    status: reviewed
+    source: ai
+    text: I agree with you.
+    translationVi: Tôi đồng ý với bạn.
+  - key: en.sentence.your-answer-is-wrong
+    status: reviewed
+    source: ai
+    text: Your answer is wrong.
+    translationVi: Câu trả lời của bạn sai.
+  - key: en.sentence.she-can-speak-three-languages
+    status: reviewed
+    source: ai
+    text: She can speak three languages.
+    translationVi: Cô ấy nói được ba ngôn ngữ.
+  - key: en.sentence.i-like-japanese-culture
+    status: reviewed
+    source: ai
+    text: I like Japanese culture.
+    translationVi: Tôi thích văn hóa Nhật Bản.
+  - key: en.sentence.have-you-read-this-story
+    status: reviewed
+    source: ai
+    text: Have you read this story?
+    translationVi: Bạn đã đọc câu chuyện này chưa?
+  - key: en.sentence.yes-it-is-very-interesting
+    status: reviewed
+    source: ai
+    text: Yes. It is very interesting.
+    translationVi: Rồi. Nó rất thú vị.
+  - key: en.sentence.do-you-think-it-is-true
+    status: reviewed
+    source: ai
+    text: Do you think it is true?
+    translationVi: Bạn có nghĩ là nó có thật không?
+  - key: en.sentence.yes-i-do-what-is-your-opinion
+    status: reviewed
+    source: ai
+    text: Yes, I do. What is your opinion?
+    translationVi: Có. Ý kiến của bạn thế nào?
+  - key: en.sentence.i-disagree-i-do-not-think-it-is-true
+    status: reviewed
+    source: ai
+    text: I disagree. I do not think it is true.
+    translationVi: Tôi không đồng ý. Tôi không nghĩ là nó có thật.
 
 passages:
   - key: en.passage.a2.u10.l01
@@ -284,3 +424,26 @@ passages:
       - { sentence: en.sentence.this-is-my-friend-lan }
       - { sentence: en.sentence.i-know-the-girl-who-lives-here }
       - { sentence: en.sentence.i-like-the-bag-which-she-bought }
+  - key: en.passage.a2.u10.l04
+    lesson: en.a2.u10.l04
+    kind: reading
+    title: Biển sạch
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.there-is-a-lot-of-trash-in-the-sea }
+      - { sentence: en.sentence.many-animals-are-sick-because-they-eat-plastic }
+      - { sentence: en.sentence.if-we-recycle-the-sea-will-be-cleaner }
+      - { sentence: en.sentence.everyone-can-help-to-protect-the-earth }
+  - key: en.passage.a2.u10.l05
+    lesson: en.a2.u10.l05
+    kind: dialogue
+    title: Bạn nghĩ sao?
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.have-you-read-this-story }
+      - { speaker: 'Lan', sentence: en.sentence.yes-it-is-very-interesting }
+      - { speaker: 'Mark', sentence: en.sentence.do-you-think-it-is-true }
+      - { speaker: 'Lan', sentence: en.sentence.yes-i-do-what-is-your-opinion }
+      - { speaker: 'Mark', sentence: en.sentence.i-disagree-i-do-not-think-it-is-true }

@@ -66,6 +66,59 @@ units:
           - en.sentence.i-would-love-to-but-i-am-busy
           - en.sentence.would-you-like-to-come-to-my-house
           - en.sentence.yes-please
+      - key: en.a2.u09.l04
+        title: Mời khách
+        status: reviewed
+        items:
+          - en.word.guest
+          - en.word.party
+          - en.word.wedding
+          - en.word.celebrate
+          - en.word.bring
+          - en.word.neighbor
+          - en.word.dessert
+          - en.word.pizza
+          - en.word.seat
+          - en.word.serve
+          - en.sentence.the-guests-are-arriving
+          - en.sentence.they-invited-us-to-their-wedding
+          - en.sentence.we-are-going-to-celebrate-her-birthday
+          - en.sentence.would-you-like-some-dessert
+          - en.sentence.could-you-order-a-pizza
+          - en.sentence.is-this-seat-free
+          - en.sentence.they-serve-good-coffee-here
+          - en.sentence.would-you-like-to-come-to-my-party
+          - en.sentence.i-would-love-to
+          - en.sentence.my-neighbors-will-come-too
+          - en.sentence.may-i-bring-a-dessert
+          - en.sentence.of-course
+      - key: en.a2.u09.l05
+        title: Nhờ việc nhỏ
+        status: reviewed
+        items:
+          - en.word.open
+          - en.word.close
+          - en.word.carry
+          - en.word.send
+          - en.word.show
+          - en.word.wait
+          - en.word.message
+          - en.word.repeat
+          - en.word.loud
+          - en.word.explain
+          - en.sentence.could-you-open-the-window
+          - en.sentence.would-you-mind-closing-the-door
+          - en.sentence.can-you-carry-this-suitcase
+          - en.sentence.could-you-send-me-the-report
+          - en.sentence.could-you-show-me-your-ticket
+          - en.sentence.could-you-wait-for-me
+          - en.sentence.the-music-is-too-loud
+          - en.sentence.can-you-explain-this-question
+          - en.sentence.this-is-mark-may-i-speak-to-lan
+          - en.sentence.she-is-busy-would-you-like-to-wait
+          - en.sentence.no-thank-you-may-i-leave-a-message
+          - en.sentence.of-course-could-you-repeat-your-name-please
+          - en.sentence.my-name-is-mark
 
 grammar:
   - key: en.grammar.could-would-requests
@@ -218,6 +271,116 @@ sentences:
     source: ai
     text: Would you like to come to my house?
     translationVi: Bạn có muốn đến nhà tôi không?
+  - key: en.sentence.the-guests-are-arriving
+    status: reviewed
+    source: ai
+    text: The guests are arriving.
+    translationVi: Các vị khách đang đến.
+  - key: en.sentence.they-invited-us-to-their-wedding
+    status: reviewed
+    source: ai
+    text: They invited us to their wedding.
+    translationVi: Họ đã mời chúng tôi đến đám cưới của họ.
+  - key: en.sentence.we-are-going-to-celebrate-her-birthday
+    status: reviewed
+    source: ai
+    text: We are going to celebrate her birthday.
+    translationVi: Chúng tôi sẽ tổ chức mừng sinh nhật cô ấy.
+  - key: en.sentence.would-you-like-some-dessert
+    status: reviewed
+    source: ai
+    text: Would you like some dessert?
+    translationVi: Bạn có muốn dùng món tráng miệng không?
+  - key: en.sentence.could-you-order-a-pizza
+    status: reviewed
+    source: ai
+    text: Could you order a pizza?
+    translationVi: Bạn có thể gọi một chiếc pizza được không?
+  - key: en.sentence.is-this-seat-free
+    status: reviewed
+    source: ai
+    text: Is this seat free?
+    translationVi: Chỗ này còn trống không?
+  - key: en.sentence.they-serve-good-coffee-here
+    status: reviewed
+    source: ai
+    text: They serve good coffee here.
+    translationVi: Ở đây họ phục vụ cà phê ngon.
+  - key: en.sentence.would-you-like-to-come-to-my-party
+    status: reviewed
+    source: ai
+    text: Would you like to come to my party?
+    translationVi: Bạn có muốn đến dự tiệc của tôi không?
+  - key: en.sentence.my-neighbors-will-come-too
+    status: reviewed
+    source: ai
+    text: My neighbors will come, too.
+    translationVi: Hàng xóm của tôi cũng sẽ đến.
+  - key: en.sentence.may-i-bring-a-dessert
+    status: reviewed
+    source: ai
+    text: May I bring a dessert?
+    translationVi: Tôi mang món tráng miệng đến được không?
+  - key: en.sentence.could-you-open-the-window
+    status: reviewed
+    source: ai
+    text: Could you open the window?
+    translationVi: Bạn mở cửa sổ giúp tôi được không?
+  - key: en.sentence.would-you-mind-closing-the-door
+    status: reviewed
+    source: ai
+    text: Would you mind closing the door?
+    translationVi: Phiền bạn đóng cửa giúp được không?
+  - key: en.sentence.can-you-carry-this-suitcase
+    status: reviewed
+    source: ai
+    text: Can you carry this suitcase?
+    translationVi: Bạn xách giúp cái va li này được không?
+  - key: en.sentence.could-you-send-me-the-report
+    status: reviewed
+    source: ai
+    text: Could you send me the report?
+    translationVi: Bạn gửi cho tôi bản báo cáo được không?
+  - key: en.sentence.could-you-show-me-your-ticket
+    status: reviewed
+    source: ai
+    text: Could you show me your ticket?
+    translationVi: Bạn cho tôi xem vé được không?
+  - key: en.sentence.could-you-wait-for-me
+    status: reviewed
+    source: ai
+    text: Could you wait for me?
+    translationVi: Bạn chờ tôi được không?
+  - key: en.sentence.the-music-is-too-loud
+    status: reviewed
+    source: ai
+    text: The music is too loud.
+    translationVi: Nhạc to quá.
+  - key: en.sentence.can-you-explain-this-question
+    status: reviewed
+    source: ai
+    text: Can you explain this question?
+    translationVi: Bạn giải thích câu hỏi này được không?
+  - key: en.sentence.this-is-mark-may-i-speak-to-lan
+    status: reviewed
+    source: ai
+    text: This is Mark. May I speak to Lan?
+    translationVi: Tôi là Mark. Cho tôi nói chuyện với Lan được không?
+  - key: en.sentence.she-is-busy-would-you-like-to-wait
+    status: reviewed
+    source: ai
+    text: She is busy. Would you like to wait?
+    translationVi: Cô ấy đang bận. Bạn có muốn chờ không?
+  - key: en.sentence.no-thank-you-may-i-leave-a-message
+    status: reviewed
+    source: ai
+    text: No, thank you. May I leave a message?
+    translationVi: Không, cảm ơn. Tôi để lại lời nhắn được không?
+  - key: en.sentence.of-course-could-you-repeat-your-name-please
+    status: reviewed
+    source: ai
+    text: Of course. Could you repeat your name, please?
+    translationVi: Tất nhiên. Bạn nhắc lại tên được không?
 
 passages:
   - key: en.passage.a2.u09.l01
@@ -253,3 +416,27 @@ passages:
       - { speaker: 'Mark', sentence: en.sentence.i-would-love-to-but-i-am-busy }
       - { speaker: 'Lan', sentence: en.sentence.would-you-like-some-tea }
       - { speaker: 'Mark', sentence: en.sentence.yes-please }
+  - key: en.passage.a2.u09.l04
+    lesson: en.a2.u09.l04
+    kind: dialogue
+    title: Mời dự tiệc
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.would-you-like-to-come-to-my-party }
+      - { speaker: 'Mark', sentence: en.sentence.i-would-love-to }
+      - { speaker: 'Lan', sentence: en.sentence.my-neighbors-will-come-too }
+      - { speaker: 'Mark', sentence: en.sentence.may-i-bring-a-dessert }
+      - { speaker: 'Lan', sentence: en.sentence.of-course }
+  - key: en.passage.a2.u09.l05
+    lesson: en.a2.u09.l05
+    kind: dialogue
+    title: Gọi điện thoại
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.this-is-mark-may-i-speak-to-lan }
+      - { speaker: 'Nam', sentence: en.sentence.she-is-busy-would-you-like-to-wait }
+      - { speaker: 'Mark', sentence: en.sentence.no-thank-you-may-i-leave-a-message }
+      - { speaker: 'Nam', sentence: en.sentence.of-course-could-you-repeat-your-name-please }
+      - { speaker: 'Mark', sentence: en.sentence.my-name-is-mark }

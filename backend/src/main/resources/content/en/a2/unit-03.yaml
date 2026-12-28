@@ -88,6 +88,55 @@ units:
           - en.sentence.it-was-boring
           - en.sentence.was-it-as-interesting-as-the-book
           - en.sentence.no-it-was-not-as-interesting-as-the-book
+      - key: en.a2.u03.l05
+        title: Tả người
+        status: reviewed
+        items:
+          - en.word.kind
+          - en.word.smart
+          - en.word.funny
+          - en.word.shy
+          - en.word.lazy
+          - en.word.strong
+          - en.word.weak
+          - en.word.thin
+          - en.word.handsome
+          - en.sentence.my-teacher-is-very-kind
+          - en.sentence.lan-is-smarter-than-her-brother
+          - en.sentence.my-friend-is-funny
+          - en.sentence.my-cat-is-lazy
+          - en.sentence.a-horse-is-stronger-than-a-dog
+          - en.sentence.my-grandfather-is-old-and-weak
+          - en.sentence.he-is-thinner-than-his-brother
+          - en.sentence.my-brother-is-strong-and-handsome
+          - en.sentence.he-is-not-as-smart-as-my-sister
+          - en.sentence.my-sister-is-kind-and-very-shy
+          - en.sentence.my-father-is-the-funniest-in-my-family
+      - key: en.a2.u03.l06
+        title: Tả đồ vật và sự việc
+        status: reviewed
+        items:
+          - en.word.long
+          - en.word.fast
+          - en.word.easy
+          - en.word.difficult
+          - en.word.important
+          - en.word.heavy
+          - en.word.high
+          - en.word.low
+          - en.word.different
+          - en.sentence.this-river-is-longer-than-that-river
+          - en.sentence.the-train-is-as-fast-as-the-car
+          - en.sentence.this-book-is-easier-than-that-book
+          - en.sentence.english-is-not-as-difficult-as-japanese
+          - en.sentence.sleep-is-very-important
+          - en.sentence.this-is-the-highest-mountain-in-the-country
+          - en.sentence.the-price-is-low
+          - en.sentence.these-two-bags-are-different
+          - en.sentence.is-this-bag-heavy
+          - en.sentence.no-it-is-not-as-heavy-as-that-bag
+          - en.sentence.is-the-road-long
+          - en.sentence.yes-it-is-the-longest-road-in-the-village
 
 grammar:
   - key: en.grammar.comparative
@@ -340,6 +389,116 @@ sentences:
     source: ai
     text: No, it was not as interesting as the book.
     translationVi: Không, phim không thú vị bằng quyển sách.
+  - key: en.sentence.my-teacher-is-very-kind
+    status: reviewed
+    source: ai
+    text: My teacher is very kind.
+    translationVi: Giáo viên của tôi rất tốt bụng.
+  - key: en.sentence.lan-is-smarter-than-her-brother
+    status: reviewed
+    source: ai
+    text: Lan is smarter than her brother.
+    translationVi: Lan thông minh hơn anh trai cô ấy.
+  - key: en.sentence.my-friend-is-funny
+    status: reviewed
+    source: ai
+    text: My friend is funny.
+    translationVi: Bạn tôi hài hước.
+  - key: en.sentence.my-cat-is-lazy
+    status: reviewed
+    source: ai
+    text: My cat is lazy.
+    translationVi: Con mèo của tôi lười.
+  - key: en.sentence.a-horse-is-stronger-than-a-dog
+    status: reviewed
+    source: ai
+    text: A horse is stronger than a dog.
+    translationVi: Ngựa khỏe hơn chó.
+  - key: en.sentence.my-grandfather-is-old-and-weak
+    status: reviewed
+    source: ai
+    text: My grandfather is old and weak.
+    translationVi: Ông tôi già yếu.
+  - key: en.sentence.he-is-thinner-than-his-brother
+    status: reviewed
+    source: ai
+    text: He is thinner than his brother.
+    translationVi: Anh ấy gầy hơn anh trai mình.
+  - key: en.sentence.my-brother-is-strong-and-handsome
+    status: reviewed
+    source: ai
+    text: My brother is strong and handsome.
+    translationVi: Anh trai tôi khỏe và đẹp trai.
+  - key: en.sentence.he-is-not-as-smart-as-my-sister
+    status: reviewed
+    source: ai
+    text: He is not as smart as my sister.
+    translationVi: Anh ấy không thông minh bằng chị gái tôi.
+  - key: en.sentence.my-sister-is-kind-and-very-shy
+    status: reviewed
+    source: ai
+    text: My sister is kind and very shy.
+    translationVi: Chị gái tôi tốt bụng và rất nhút nhát.
+  - key: en.sentence.my-father-is-the-funniest-in-my-family
+    status: reviewed
+    source: ai
+    text: My father is the funniest in my family.
+    translationVi: Bố tôi là người hài hước nhất trong gia đình.
+  - key: en.sentence.this-river-is-longer-than-that-river
+    status: reviewed
+    source: ai
+    text: This river is longer than that river.
+    translationVi: Con sông này dài hơn con sông kia.
+  - key: en.sentence.the-train-is-as-fast-as-the-car
+    status: reviewed
+    source: ai
+    text: The train is as fast as the car.
+    translationVi: Tàu hỏa nhanh bằng ô tô.
+  - key: en.sentence.this-book-is-easier-than-that-book
+    status: reviewed
+    source: ai
+    text: This book is easier than that book.
+    translationVi: Quyển sách này dễ hơn quyển sách kia.
+  - key: en.sentence.english-is-not-as-difficult-as-japanese
+    status: reviewed
+    source: ai
+    text: English is not as difficult as Japanese.
+    translationVi: Tiếng Anh không khó bằng tiếng Nhật.
+  - key: en.sentence.sleep-is-very-important
+    status: reviewed
+    source: ai
+    text: Sleep is very important.
+    translationVi: Giấc ngủ rất quan trọng.
+  - key: en.sentence.this-is-the-highest-mountain-in-the-country
+    status: reviewed
+    source: ai
+    text: This is the highest mountain in the country.
+    translationVi: Đây là ngọn núi cao nhất cả nước.
+  - key: en.sentence.these-two-bags-are-different
+    status: reviewed
+    source: ai
+    text: These two bags are different.
+    translationVi: Hai cái túi này khác nhau.
+  - key: en.sentence.is-this-bag-heavy
+    status: reviewed
+    source: ai
+    text: Is this bag heavy?
+    translationVi: Cái túi này có nặng không?
+  - key: en.sentence.no-it-is-not-as-heavy-as-that-bag
+    status: reviewed
+    source: ai
+    text: No, it is not as heavy as that bag.
+    translationVi: Không, nó không nặng bằng cái túi kia.
+  - key: en.sentence.is-the-road-long
+    status: reviewed
+    source: ai
+    text: Is the road long?
+    translationVi: Con đường có dài không?
+  - key: en.sentence.yes-it-is-the-longest-road-in-the-village
+    status: reviewed
+    source: ai
+    text: Yes. It is the longest road in the village.
+    translationVi: Có. Đó là con đường dài nhất trong làng.
 
 passages:
   - key: en.passage.a2.u03.l01
@@ -385,3 +544,25 @@ passages:
       - { speaker: 'Mark', sentence: en.sentence.it-was-boring }
       - { speaker: 'Lan', sentence: en.sentence.was-it-as-interesting-as-the-book }
       - { speaker: 'Mark', sentence: en.sentence.no-it-was-not-as-interesting-as-the-book }
+  - key: en.passage.a2.u03.l05
+    lesson: en.a2.u03.l05
+    kind: reading
+    title: Gia đình tôi
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.my-brother-is-strong-and-handsome }
+      - { sentence: en.sentence.he-is-not-as-smart-as-my-sister }
+      - { sentence: en.sentence.my-sister-is-kind-and-very-shy }
+      - { sentence: en.sentence.my-father-is-the-funniest-in-my-family }
+  - key: en.passage.a2.u03.l06
+    lesson: en.a2.u03.l06
+    kind: dialogue
+    title: Trên đường
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.is-this-bag-heavy }
+      - { speaker: 'Lan', sentence: en.sentence.no-it-is-not-as-heavy-as-that-bag }
+      - { speaker: 'Mark', sentence: en.sentence.is-the-road-long }
+      - { speaker: 'Lan', sentence: en.sentence.yes-it-is-the-longest-road-in-the-village }

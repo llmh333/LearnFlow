@@ -67,6 +67,57 @@ units:
           - en.sentence.lan-wants-to-be-fit
           - en.sentence.she-has-to-exercise-every-day
           - en.sentence.she-does-not-have-to-stop-eating-cake
+      - key: en.a2.u05.l04
+        title: Cơ thể
+        status: reviewed
+        items:
+          - en.word.body
+          - en.word.head
+          - en.word.hand
+          - en.word.arm
+          - en.word.leg
+          - en.word.foot
+          - en.word.eye
+          - en.word.ear
+          - en.word.stomach
+          - en.word.pain
+          - en.sentence.i-have-a-pain-in-my-leg
+          - en.sentence.she-has-a-pain-in-her-stomach
+          - en.sentence.my-feet-are-cold
+          - en.sentence.you-should-wash-your-hands
+          - en.sentence.he-has-blue-eyes
+          - en.sentence.an-elephant-has-big-ears
+          - en.sentence.exercise-is-good-for-your-body
+          - en.sentence.my-head-is-hot
+          - en.sentence.he-has-strong-arms
+          - en.sentence.where-is-the-pain
+          - en.sentence.it-is-in-my-left-foot
+          - en.sentence.you-should-not-run-today
+          - en.sentence.do-i-have-to-take-medicine
+          - en.sentence.no-you-do-not-have-to-take-medicine
+      - key: en.a2.u05.l05
+        title: Ở phòng khám
+        status: reviewed
+        items:
+          - en.word.fever
+          - en.word.cough
+          - en.word.pill
+          - en.word.patient
+          - en.word.appointment
+          - en.word.rest
+          - en.word.smoke
+          - en.word.break
+          - en.sentence.he-has-a-fever
+          - en.sentence.she-is-coughing
+          - en.sentence.the-doctor-has-many-patients
+          - en.sentence.i-have-an-appointment-at-ten
+          - en.sentence.you-should-not-smoke
+          - en.sentence.he-broke-his-arm
+          - en.sentence.how-do-you-feel
+          - en.sentence.i-have-a-fever-and-i-cough-a-lot
+          - en.sentence.you-should-take-these-pills
+          - en.sentence.do-i-have-to-stay-at-home
+          - en.sentence.yes-you-have-to-rest-for-three-days
 
 grammar:
   - key: en.grammar.have-feel-illness
@@ -256,6 +307,131 @@ sentences:
     source: ai
     text: She does not have to stop eating cake.
     translationVi: Cô ấy không cần ngừng ăn bánh.
+  - key: en.sentence.i-have-a-pain-in-my-leg
+    status: reviewed
+    source: ai
+    text: I have a pain in my leg.
+    translationVi: Tôi bị đau chân.
+  - key: en.sentence.she-has-a-pain-in-her-stomach
+    status: reviewed
+    source: ai
+    text: She has a pain in her stomach.
+    translationVi: Cô ấy bị đau bụng.
+  - key: en.sentence.my-feet-are-cold
+    status: reviewed
+    source: ai
+    text: My feet are cold.
+    translationVi: Bàn chân tôi lạnh.
+  - key: en.sentence.you-should-wash-your-hands
+    status: reviewed
+    source: ai
+    text: You should wash your hands.
+    translationVi: Bạn nên rửa tay.
+  - key: en.sentence.he-has-blue-eyes
+    status: reviewed
+    source: ai
+    text: He has blue eyes.
+    translationVi: Anh ấy có đôi mắt màu xanh dương.
+  - key: en.sentence.an-elephant-has-big-ears
+    status: reviewed
+    source: ai
+    text: An elephant has big ears.
+    translationVi: Voi có đôi tai to.
+  - key: en.sentence.exercise-is-good-for-your-body
+    status: reviewed
+    source: ai
+    text: Exercise is good for your body.
+    translationVi: Tập thể dục tốt cho cơ thể.
+  - key: en.sentence.my-head-is-hot
+    status: reviewed
+    source: ai
+    text: My head is hot.
+    translationVi: Đầu tôi nóng.
+  - key: en.sentence.he-has-strong-arms
+    status: reviewed
+    source: ai
+    text: He has strong arms.
+    translationVi: Anh ấy có cánh tay khỏe.
+  - key: en.sentence.where-is-the-pain
+    status: reviewed
+    source: ai
+    text: Where is the pain?
+    translationVi: Bạn đau ở đâu?
+  - key: en.sentence.it-is-in-my-left-foot
+    status: reviewed
+    source: ai
+    text: It is in my left foot.
+    translationVi: Ở bàn chân trái của tôi.
+  - key: en.sentence.you-should-not-run-today
+    status: reviewed
+    source: ai
+    text: You should not run today.
+    translationVi: Hôm nay bạn không nên chạy.
+  - key: en.sentence.do-i-have-to-take-medicine
+    status: reviewed
+    source: ai
+    text: Do I have to take medicine?
+    translationVi: Tôi có phải uống thuốc không?
+  - key: en.sentence.no-you-do-not-have-to-take-medicine
+    status: reviewed
+    source: ai
+    text: No, you do not have to take medicine.
+    translationVi: Không, bạn không cần uống thuốc.
+  - key: en.sentence.he-has-a-fever
+    status: reviewed
+    source: ai
+    text: He has a fever.
+    translationVi: Anh ấy bị sốt.
+  - key: en.sentence.she-is-coughing
+    status: reviewed
+    source: ai
+    text: She is coughing.
+    translationVi: Cô ấy đang ho.
+  - key: en.sentence.the-doctor-has-many-patients
+    status: reviewed
+    source: ai
+    text: The doctor has many patients.
+    translationVi: Bác sĩ có nhiều bệnh nhân.
+  - key: en.sentence.i-have-an-appointment-at-ten
+    status: reviewed
+    source: ai
+    text: I have an appointment at ten.
+    translationVi: Tôi có lịch hẹn lúc mười giờ.
+  - key: en.sentence.you-should-not-smoke
+    status: reviewed
+    source: ai
+    text: You should not smoke.
+    translationVi: Bạn không nên hút thuốc.
+  - key: en.sentence.he-broke-his-arm
+    status: reviewed
+    source: ai
+    text: He broke his arm.
+    translationVi: Anh ấy bị gãy tay.
+  - key: en.sentence.how-do-you-feel
+    status: reviewed
+    source: ai
+    text: How do you feel?
+    translationVi: Bạn thấy trong người thế nào?
+  - key: en.sentence.i-have-a-fever-and-i-cough-a-lot
+    status: reviewed
+    source: ai
+    text: I have a fever and I cough a lot.
+    translationVi: Tôi bị sốt và ho nhiều.
+  - key: en.sentence.you-should-take-these-pills
+    status: reviewed
+    source: ai
+    text: You should take these pills.
+    translationVi: Bạn nên uống những viên thuốc này.
+  - key: en.sentence.do-i-have-to-stay-at-home
+    status: reviewed
+    source: ai
+    text: Do I have to stay at home?
+    translationVi: Tôi có phải ở nhà không?
+  - key: en.sentence.yes-you-have-to-rest-for-three-days
+    status: reviewed
+    source: ai
+    text: Yes. You have to rest for three days.
+    translationVi: Có. Bạn phải nghỉ ngơi ba ngày.
 
 passages:
   - key: en.passage.a2.u05.l01
@@ -290,3 +466,27 @@ passages:
       - { sentence: en.sentence.lan-wants-to-be-fit }
       - { sentence: en.sentence.she-has-to-exercise-every-day }
       - { sentence: en.sentence.she-does-not-have-to-stop-eating-cake }
+  - key: en.passage.a2.u05.l04
+    lesson: en.a2.u05.l04
+    kind: dialogue
+    title: Đau ở đâu?
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Doctor', sentence: en.sentence.where-is-the-pain }
+      - { speaker: 'Lan', sentence: en.sentence.it-is-in-my-left-foot }
+      - { speaker: 'Doctor', sentence: en.sentence.you-should-not-run-today }
+      - { speaker: 'Lan', sentence: en.sentence.do-i-have-to-take-medicine }
+      - { speaker: 'Doctor', sentence: en.sentence.no-you-do-not-have-to-take-medicine }
+  - key: en.passage.a2.u05.l05
+    lesson: en.a2.u05.l05
+    kind: dialogue
+    title: Gặp bác sĩ
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Doctor', sentence: en.sentence.how-do-you-feel }
+      - { speaker: 'Lan', sentence: en.sentence.i-have-a-fever-and-i-cough-a-lot }
+      - { speaker: 'Doctor', sentence: en.sentence.you-should-take-these-pills }
+      - { speaker: 'Lan', sentence: en.sentence.do-i-have-to-stay-at-home }
+      - { speaker: 'Doctor', sentence: en.sentence.yes-you-have-to-rest-for-three-days }

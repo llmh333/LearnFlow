@@ -74,6 +74,52 @@ units:
           - en.sentence.the-customer-is-happy
           - en.sentence.now-i-work-in-an-office
           - en.sentence.today-i-have-a-meeting-and-i-will-write-an-email
+      - key: en.a2.u07.l04
+        title: Thêm nhiều nghề
+        status: reviewed
+        items:
+          - en.word.actor
+          - en.word.artist
+          - en.word.singer
+          - en.word.writer
+          - en.word.driver
+          - en.word.chef
+          - en.word.soldier
+          - en.word.businessman
+          - en.word.photographer
+          - en.sentence.he-is-a-famous-actor
+          - en.sentence.she-is-a-good-singer
+          - en.sentence.the-writer-has-written-three-books
+          - en.sentence.my-father-is-a-bus-driver
+          - en.sentence.the-chef-is-good-at-making-soup
+          - en.sentence.he-used-to-be-a-soldier
+          - en.sentence.her-husband-is-a-businessman
+          - en.sentence.what-does-your-sister-do
+          - en.sentence.she-is-a-photographer
+          - en.sentence.is-she-good-at-her-job
+          - en.sentence.yes-she-used-to-be-an-artist
+      - key: en.a2.u07.l05
+        title: Tìm việc
+        status: reviewed
+        items:
+          - en.word.business
+          - en.word.earn
+          - en.word.hire
+          - en.word.join
+          - en.word.quit
+          - en.word.part-time
+          - en.word.successful
+          - en.sentence.they-have-a-small-business
+          - en.sentence.she-earns-a-lot-of-money
+          - en.sentence.the-company-hired-three-engineers
+          - en.sentence.he-joined-our-team-last-year
+          - en.sentence.i-quit-my-job-last-week
+          - en.sentence.he-is-a-successful-lawyer
+          - en.sentence.lan-used-to-have-a-part-time-job
+          - en.sentence.she-did-not-earn-much-money
+          - en.sentence.she-quit-and-joined-a-new-company
+          - en.sentence.she-has-worked-there-for-two-years
+          - en.sentence.now-she-is-successful
 
 grammar:
   - key: en.grammar.good-at
@@ -273,6 +319,116 @@ sentences:
     source: ai
     text: Today I have a meeting and I will write an email.
     translationVi: Hôm nay tôi có một cuộc họp và tôi sẽ viết một email.
+  - key: en.sentence.he-is-a-famous-actor
+    status: reviewed
+    source: ai
+    text: He is a famous actor.
+    translationVi: Anh ấy là một diễn viên nổi tiếng.
+  - key: en.sentence.she-is-a-good-singer
+    status: reviewed
+    source: ai
+    text: She is a good singer.
+    translationVi: Cô ấy là một ca sĩ hát hay.
+  - key: en.sentence.the-writer-has-written-three-books
+    status: reviewed
+    source: ai
+    text: The writer has written three books.
+    translationVi: Nhà văn đã viết ba quyển sách.
+  - key: en.sentence.my-father-is-a-bus-driver
+    status: reviewed
+    source: ai
+    text: My father is a bus driver.
+    translationVi: Bố tôi là tài xế xe buýt.
+  - key: en.sentence.the-chef-is-good-at-making-soup
+    status: reviewed
+    source: ai
+    text: The chef is good at making soup.
+    translationVi: Đầu bếp nấu súp giỏi.
+  - key: en.sentence.he-used-to-be-a-soldier
+    status: reviewed
+    source: ai
+    text: He used to be a soldier.
+    translationVi: Trước đây anh ấy là lính.
+  - key: en.sentence.her-husband-is-a-businessman
+    status: reviewed
+    source: ai
+    text: Her husband is a businessman.
+    translationVi: Chồng cô ấy là doanh nhân.
+  - key: en.sentence.what-does-your-sister-do
+    status: reviewed
+    source: ai
+    text: What does your sister do?
+    translationVi: Chị gái bạn làm nghề gì?
+  - key: en.sentence.she-is-a-photographer
+    status: reviewed
+    source: ai
+    text: She is a photographer.
+    translationVi: Chị ấy là nhiếp ảnh gia.
+  - key: en.sentence.is-she-good-at-her-job
+    status: reviewed
+    source: ai
+    text: Is she good at her job?
+    translationVi: Chị ấy có giỏi nghề không?
+  - key: en.sentence.yes-she-used-to-be-an-artist
+    status: reviewed
+    source: ai
+    text: Yes. She used to be an artist.
+    translationVi: Có. Trước đây chị ấy là họa sĩ.
+  - key: en.sentence.they-have-a-small-business
+    status: reviewed
+    source: ai
+    text: They have a small business.
+    translationVi: Họ có một doanh nghiệp nhỏ.
+  - key: en.sentence.she-earns-a-lot-of-money
+    status: reviewed
+    source: ai
+    text: She earns a lot of money.
+    translationVi: Cô ấy kiếm được nhiều tiền.
+  - key: en.sentence.the-company-hired-three-engineers
+    status: reviewed
+    source: ai
+    text: The company hired three engineers.
+    translationVi: Công ty đã tuyển ba kỹ sư.
+  - key: en.sentence.he-joined-our-team-last-year
+    status: reviewed
+    source: ai
+    text: He joined our team last year.
+    translationVi: Anh ấy gia nhập đội của chúng tôi năm ngoái.
+  - key: en.sentence.i-quit-my-job-last-week
+    status: reviewed
+    source: ai
+    text: I quit my job last week.
+    translationVi: Tôi đã nghỉ việc tuần trước.
+  - key: en.sentence.he-is-a-successful-lawyer
+    status: reviewed
+    source: ai
+    text: He is a successful lawyer.
+    translationVi: Anh ấy là một luật sư thành công.
+  - key: en.sentence.lan-used-to-have-a-part-time-job
+    status: reviewed
+    source: ai
+    text: Lan used to have a part-time job.
+    translationVi: Trước đây Lan có một công việc bán thời gian.
+  - key: en.sentence.she-did-not-earn-much-money
+    status: reviewed
+    source: ai
+    text: She did not earn much money.
+    translationVi: Cô ấy không kiếm được nhiều tiền.
+  - key: en.sentence.she-quit-and-joined-a-new-company
+    status: reviewed
+    source: ai
+    text: She quit and joined a new company.
+    translationVi: Cô ấy nghỉ việc và vào một công ty mới.
+  - key: en.sentence.she-has-worked-there-for-two-years
+    status: reviewed
+    source: ai
+    text: She has worked there for two years.
+    translationVi: Cô ấy đã làm ở đó được hai năm.
+  - key: en.sentence.now-she-is-successful
+    status: reviewed
+    source: ai
+    text: Now she is successful.
+    translationVi: Bây giờ cô ấy thành công.
 
 passages:
   - key: en.passage.a2.u07.l01
@@ -308,3 +464,26 @@ passages:
       - { sentence: en.sentence.i-used-to-work-in-a-factory }
       - { sentence: en.sentence.now-i-work-in-an-office }
       - { sentence: en.sentence.today-i-have-a-meeting-and-i-will-write-an-email }
+  - key: en.passage.a2.u07.l04
+    lesson: en.a2.u07.l04
+    kind: dialogue
+    title: Nghề của chị tôi
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-does-your-sister-do }
+      - { speaker: 'Lan', sentence: en.sentence.she-is-a-photographer }
+      - { speaker: 'Mark', sentence: en.sentence.is-she-good-at-her-job }
+      - { speaker: 'Lan', sentence: en.sentence.yes-she-used-to-be-an-artist }
+  - key: en.passage.a2.u07.l05
+    lesson: en.a2.u07.l05
+    kind: reading
+    title: Công việc mới
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.lan-used-to-have-a-part-time-job }
+      - { sentence: en.sentence.she-did-not-earn-much-money }
+      - { sentence: en.sentence.she-quit-and-joined-a-new-company }
+      - { sentence: en.sentence.she-has-worked-there-for-two-years }
+      - { sentence: en.sentence.now-she-is-successful }

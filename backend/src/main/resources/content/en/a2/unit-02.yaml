@@ -90,6 +90,60 @@ units:
           - en.sentence.lan-has-lost-her-bag
           - en.sentence.she-has-tried-three-times
           - en.sentence.she-has-not-seen-it-yet
+      - key: en.a2.u02.l05
+        title: Động vật và bầu trời
+        status: reviewed
+        items:
+          - en.word.animal
+          - en.word.bird
+          - en.word.horse
+          - en.word.elephant
+          - en.word.monkey
+          - en.word.tree
+          - en.word.flower
+          - en.word.sky
+          - en.word.star
+          - en.word.moon
+          - en.sentence.have-you-ever-ridden-a-horse
+          - en.sentence.there-is-a-bird-in-the-tree
+          - en.sentence.the-monkey-has-eaten-my-banana
+          - en.sentence.the-elephant-is-a-very-big-animal
+          - en.sentence.she-has-painted-a-flower
+          - en.sentence.the-sky-is-blue
+          - en.sentence.we-can-see-many-stars-tonight
+          - en.sentence.the-moon-is-beautiful-tonight
+          - en.sentence.have-you-ever-seen-an-elephant
+          - en.sentence.yes-i-have
+          - en.sentence.where-did-you-see-it
+          - en.sentence.i-saw-it-in-a-forest
+          - en.sentence.was-it-big
+          - en.sentence.yes-it-was-very-big
+      - key: en.a2.u02.l06
+        title: Thể thao và sở thích
+        status: reviewed
+        items:
+          - en.word.sport
+          - en.word.soccer
+          - en.word.game
+          - en.word.team
+          - en.word.win
+          - en.word.hobby
+          - en.word.song
+          - en.word.guitar
+          - en.word.piano
+          - en.word.photo
+          - en.sentence.we-play-soccer-every-weekend
+          - en.sentence.our-team-has-won-three-games
+          - en.sentence.she-can-play-the-piano
+          - en.sentence.have-you-ever-played-the-guitar
+          - en.sentence.i-like-this-song
+          - en.sentence.he-has-taken-many-photos
+          - en.sentence.what-is-your-hobby
+          - en.sentence.i-like-sports
+          - en.sentence.have-you-ever-played-soccer
+          - en.sentence.yes-i-have
+          - en.sentence.has-your-team-ever-won-a-game
+          - en.sentence.no-we-have-never-won
 
 grammar:
   - key: en.grammar.present-perfect
@@ -342,6 +396,126 @@ sentences:
     source: ai
     text: She has not seen it yet.
     translationVi: Cô ấy vẫn chưa thấy nó.
+  - key: en.sentence.have-you-ever-ridden-a-horse
+    status: reviewed
+    source: ai
+    text: Have you ever ridden a horse?
+    translationVi: Bạn đã bao giờ cưỡi ngựa chưa?
+  - key: en.sentence.there-is-a-bird-in-the-tree
+    status: reviewed
+    source: ai
+    text: There is a bird in the tree.
+    translationVi: Có một con chim trên cây.
+  - key: en.sentence.the-monkey-has-eaten-my-banana
+    status: reviewed
+    source: ai
+    text: The monkey has eaten my banana.
+    translationVi: Con khỉ đã ăn quả chuối của tôi.
+  - key: en.sentence.the-elephant-is-a-very-big-animal
+    status: reviewed
+    source: ai
+    text: The elephant is a very big animal.
+    translationVi: Voi là một loài động vật rất to.
+  - key: en.sentence.she-has-painted-a-flower
+    status: reviewed
+    source: ai
+    text: She has painted a flower.
+    translationVi: Cô ấy đã vẽ một bông hoa.
+  - key: en.sentence.the-sky-is-blue
+    status: reviewed
+    source: ai
+    text: The sky is blue.
+    translationVi: Bầu trời xanh.
+  - key: en.sentence.we-can-see-many-stars-tonight
+    status: reviewed
+    source: ai
+    text: We can see many stars tonight.
+    translationVi: Tối nay chúng ta có thể nhìn thấy nhiều ngôi sao.
+  - key: en.sentence.the-moon-is-beautiful-tonight
+    status: reviewed
+    source: ai
+    text: The moon is beautiful tonight.
+    translationVi: Tối nay mặt trăng rất đẹp.
+  - key: en.sentence.have-you-ever-seen-an-elephant
+    status: reviewed
+    source: ai
+    text: Have you ever seen an elephant?
+    translationVi: Bạn đã bao giờ nhìn thấy voi chưa?
+  - key: en.sentence.where-did-you-see-it
+    status: reviewed
+    source: ai
+    text: Where did you see it?
+    translationVi: Bạn đã nhìn thấy nó ở đâu?
+  - key: en.sentence.i-saw-it-in-a-forest
+    status: reviewed
+    source: ai
+    text: I saw it in a forest.
+    translationVi: Tôi đã nhìn thấy nó trong một khu rừng.
+  - key: en.sentence.was-it-big
+    status: reviewed
+    source: ai
+    text: Was it big?
+    translationVi: Nó có to không?
+  - key: en.sentence.yes-it-was-very-big
+    status: reviewed
+    source: ai
+    text: Yes, it was very big.
+    translationVi: Có, nó rất to.
+  - key: en.sentence.we-play-soccer-every-weekend
+    status: reviewed
+    source: ai
+    text: We play soccer every weekend.
+    translationVi: Cuối tuần nào chúng tôi cũng chơi bóng đá.
+  - key: en.sentence.our-team-has-won-three-games
+    status: reviewed
+    source: ai
+    text: Our team has won three games.
+    translationVi: Đội của chúng tôi đã thắng ba trận.
+  - key: en.sentence.she-can-play-the-piano
+    status: reviewed
+    source: ai
+    text: She can play the piano.
+    translationVi: Cô ấy biết chơi piano.
+  - key: en.sentence.have-you-ever-played-the-guitar
+    status: reviewed
+    source: ai
+    text: Have you ever played the guitar?
+    translationVi: Bạn đã bao giờ chơi ghi-ta chưa?
+  - key: en.sentence.i-like-this-song
+    status: reviewed
+    source: ai
+    text: I like this song.
+    translationVi: Tôi thích bài hát này.
+  - key: en.sentence.he-has-taken-many-photos
+    status: reviewed
+    source: ai
+    text: He has taken many photos.
+    translationVi: Anh ấy đã chụp nhiều bức ảnh.
+  - key: en.sentence.what-is-your-hobby
+    status: reviewed
+    source: ai
+    text: What is your hobby?
+    translationVi: Sở thích của bạn là gì?
+  - key: en.sentence.i-like-sports
+    status: reviewed
+    source: ai
+    text: I like sports.
+    translationVi: Tôi thích thể thao.
+  - key: en.sentence.have-you-ever-played-soccer
+    status: reviewed
+    source: ai
+    text: Have you ever played soccer?
+    translationVi: Bạn đã bao giờ chơi bóng đá chưa?
+  - key: en.sentence.has-your-team-ever-won-a-game
+    status: reviewed
+    source: ai
+    text: Has your team ever won a game?
+    translationVi: Đội của bạn đã bao giờ thắng trận nào chưa?
+  - key: en.sentence.no-we-have-never-won
+    status: reviewed
+    source: ai
+    text: No, we have never won.
+    translationVi: Chưa, chúng tôi chưa bao giờ thắng.
 
 passages:
   - key: en.passage.a2.u02.l01
@@ -388,3 +562,29 @@ passages:
       - { sentence: en.sentence.lan-has-lost-her-bag }
       - { sentence: en.sentence.she-has-tried-three-times }
       - { sentence: en.sentence.she-has-not-seen-it-yet }
+  - key: en.passage.a2.u02.l05
+    lesson: en.a2.u02.l05
+    kind: dialogue
+    title: Con voi trong rừng
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.have-you-ever-seen-an-elephant }
+      - { speaker: 'Lan', sentence: en.sentence.yes-i-have }
+      - { speaker: 'Mark', sentence: en.sentence.where-did-you-see-it }
+      - { speaker: 'Lan', sentence: en.sentence.i-saw-it-in-a-forest }
+      - { speaker: 'Mark', sentence: en.sentence.was-it-big }
+      - { speaker: 'Lan', sentence: en.sentence.yes-it-was-very-big }
+  - key: en.passage.a2.u02.l06
+    lesson: en.a2.u02.l06
+    kind: dialogue
+    title: Sở thích của bạn
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-is-your-hobby }
+      - { speaker: 'Lan', sentence: en.sentence.i-like-sports }
+      - { speaker: 'Mark', sentence: en.sentence.have-you-ever-played-soccer }
+      - { speaker: 'Lan', sentence: en.sentence.yes-i-have }
+      - { speaker: 'Mark', sentence: en.sentence.has-your-team-ever-won-a-game }
+      - { speaker: 'Lan', sentence: en.sentence.no-we-have-never-won }

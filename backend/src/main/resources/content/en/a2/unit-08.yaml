@@ -72,6 +72,61 @@ units:
           - en.sentence.the-mall-is-big
           - en.sentence.here-you-are
           - en.sentence.here-is-your-change
+      - key: en.a2.u08.l04
+        title: Quần áo
+        status: reviewed
+        items:
+          - en.word.clothes
+          - en.word.jeans
+          - en.word.sweater
+          - en.word.t-shirt
+          - en.word.sock
+          - en.word.belt
+          - en.word.pocket
+          - en.word.ring
+          - en.word.uniform
+          - en.word.fashion
+          - en.sentence.these-clothes-are-too-small
+          - en.sentence.my-jeans-are-too-long
+          - en.sentence.this-sweater-is-warm-enough
+          - en.sentence.i-would-like-a-white-t-shirt
+          - en.sentence.your-socks-are-dirty
+          - en.sentence.the-belt-is-too-short
+          - en.sentence.there-is-a-little-money-in-my-pocket
+          - en.sentence.the-ring-is-too-expensive
+          - en.sentence.the-students-wear-a-uniform
+          - en.sentence.she-likes-fashion
+          - en.sentence.i-would-like-a-sweater-please
+          - en.sentence.is-this-one-big-enough
+          - en.sentence.no-it-is-too-small
+          - en.sentence.this-one-is-bigger
+          - en.sentence.good-i-will-take-it
+      - key: en.a2.u08.l05
+        title: Mua sắm thông minh
+        status: reviewed
+        items:
+          - en.word.store
+          - en.word.discount
+          - en.word.cost
+          - en.word.spend
+          - en.word.save
+          - en.word.online
+          - en.word.item
+          - en.word.quality
+          - en.word.cashier
+          - en.word.free
+          - en.sentence.the-store-is-near-my-house
+          - en.sentence.i-spent-too-much-money
+          - en.sentence.i-want-to-save-a-little-money
+          - en.sentence.i-bought-these-shoes-online
+          - en.sentence.the-quality-is-good-enough
+          - en.sentence.the-cashier-gave-me-a-receipt
+          - en.sentence.this-bag-is-free
+          - en.sentence.how-much-does-this-bag-cost
+          - en.sentence.it-costs-thirty-dollars
+          - en.sentence.is-there-a-discount
+          - en.sentence.yes-this-item-is-on-sale
+          - en.sentence.good-i-will-pay-in-cash
 
 grammar:
   - key: en.grammar.too-enough
@@ -84,6 +139,7 @@ grammar:
       nghĩa là đủ: The shirt is big enough. Enough đứng sau tính từ nhưng trước danh từ: I have enough
       money. Phủ định: not enough money (không đủ tiền), not big enough (chưa đủ lớn). Lưu ý: không
       nói too much expensive; too đi thẳng trước tính từ.
+      Với danh từ không đếm được, dùng too much: too much money.
     level: a2
     examples:
       - en.sentence.it-is-too-expensive
@@ -256,6 +312,141 @@ sentences:
     source: ai
     text: The mall is big.
     translationVi: Trung tâm thương mại rất lớn.
+  - key: en.sentence.these-clothes-are-too-small
+    status: reviewed
+    source: ai
+    text: These clothes are too small.
+    translationVi: Quần áo này quá nhỏ.
+  - key: en.sentence.my-jeans-are-too-long
+    status: reviewed
+    source: ai
+    text: My jeans are too long.
+    translationVi: Quần bò của tôi quá dài.
+  - key: en.sentence.this-sweater-is-warm-enough
+    status: reviewed
+    source: ai
+    text: This sweater is warm enough.
+    translationVi: Áo len này đủ ấm.
+  - key: en.sentence.i-would-like-a-white-t-shirt
+    status: reviewed
+    source: ai
+    text: I would like a white T-shirt.
+    translationVi: Tôi muốn một chiếc áo thun trắng.
+  - key: en.sentence.your-socks-are-dirty
+    status: reviewed
+    source: ai
+    text: Your socks are dirty.
+    translationVi: Tất của bạn bẩn.
+  - key: en.sentence.the-belt-is-too-short
+    status: reviewed
+    source: ai
+    text: The belt is too short.
+    translationVi: Thắt lưng quá ngắn.
+  - key: en.sentence.there-is-a-little-money-in-my-pocket
+    status: reviewed
+    source: ai
+    text: There is a little money in my pocket.
+    translationVi: Có một ít tiền trong túi quần tôi.
+  - key: en.sentence.the-ring-is-too-expensive
+    status: reviewed
+    source: ai
+    text: The ring is too expensive.
+    translationVi: Chiếc nhẫn quá đắt.
+  - key: en.sentence.the-students-wear-a-uniform
+    status: reviewed
+    source: ai
+    text: The students wear a uniform.
+    translationVi: Các học sinh mặc đồng phục.
+  - key: en.sentence.she-likes-fashion
+    status: reviewed
+    source: ai
+    text: She likes fashion.
+    translationVi: Cô ấy thích thời trang.
+  - key: en.sentence.i-would-like-a-sweater-please
+    status: reviewed
+    source: ai
+    text: I would like a sweater, please.
+    translationVi: Tôi muốn mua một chiếc áo len.
+  - key: en.sentence.is-this-one-big-enough
+    status: reviewed
+    source: ai
+    text: Is this one big enough?
+    translationVi: Chiếc này có đủ rộng không?
+  - key: en.sentence.no-it-is-too-small
+    status: reviewed
+    source: ai
+    text: No, it is too small.
+    translationVi: Không, nó quá nhỏ.
+  - key: en.sentence.this-one-is-bigger
+    status: reviewed
+    source: ai
+    text: This one is bigger.
+    translationVi: Chiếc này rộng hơn.
+  - key: en.sentence.good-i-will-take-it
+    status: reviewed
+    source: ai
+    text: Good. I will take it.
+    translationVi: Tốt. Tôi sẽ lấy chiếc này.
+  - key: en.sentence.the-store-is-near-my-house
+    status: reviewed
+    source: ai
+    text: The store is near my house.
+    translationVi: Cửa hàng ở gần nhà tôi.
+  - key: en.sentence.i-spent-too-much-money
+    status: reviewed
+    source: ai
+    text: I spent too much money.
+    translationVi: Tôi đã tiêu quá nhiều tiền.
+  - key: en.sentence.i-want-to-save-a-little-money
+    status: reviewed
+    source: ai
+    text: I want to save a little money.
+    translationVi: Tôi muốn tiết kiệm một ít tiền.
+  - key: en.sentence.i-bought-these-shoes-online
+    status: reviewed
+    source: ai
+    text: I bought these shoes online.
+    translationVi: Tôi đã mua đôi giày này trên mạng.
+  - key: en.sentence.the-quality-is-good-enough
+    status: reviewed
+    source: ai
+    text: The quality is good enough.
+    translationVi: Chất lượng đủ tốt.
+  - key: en.sentence.the-cashier-gave-me-a-receipt
+    status: reviewed
+    source: ai
+    text: The cashier gave me a receipt.
+    translationVi: Thu ngân đã đưa cho tôi biên lai.
+  - key: en.sentence.this-bag-is-free
+    status: reviewed
+    source: ai
+    text: This bag is free.
+    translationVi: Cái túi này miễn phí.
+  - key: en.sentence.how-much-does-this-bag-cost
+    status: reviewed
+    source: ai
+    text: How much does this bag cost?
+    translationVi: Cái túi này giá bao nhiêu?
+  - key: en.sentence.it-costs-thirty-dollars
+    status: reviewed
+    source: ai
+    text: It costs thirty dollars.
+    translationVi: Nó giá ba mươi đô la.
+  - key: en.sentence.is-there-a-discount
+    status: reviewed
+    source: ai
+    text: Is there a discount?
+    translationVi: Có giảm giá không?
+  - key: en.sentence.yes-this-item-is-on-sale
+    status: reviewed
+    source: ai
+    text: Yes. This item is on sale.
+    translationVi: Có. Món hàng này đang giảm giá.
+  - key: en.sentence.good-i-will-pay-in-cash
+    status: reviewed
+    source: ai
+    text: Good. I will pay in cash.
+    translationVi: Tốt. Tôi sẽ trả bằng tiền mặt.
 
 passages:
   - key: en.passage.a2.u08.l01
@@ -291,3 +482,27 @@ passages:
       - { speaker: 'Mark', sentence: en.sentence.i-will-pay-in-cash }
       - { speaker: 'Lan', sentence: en.sentence.here-is-your-change }
       - { speaker: 'Mark', sentence: en.sentence.can-i-have-the-receipt }
+  - key: en.passage.a2.u08.l04
+    lesson: en.a2.u08.l04
+    kind: dialogue
+    title: Mua áo len
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.i-would-like-a-sweater-please }
+      - { speaker: 'Lan', sentence: en.sentence.is-this-one-big-enough }
+      - { speaker: 'Mark', sentence: en.sentence.no-it-is-too-small }
+      - { speaker: 'Lan', sentence: en.sentence.this-one-is-bigger }
+      - { speaker: 'Mark', sentence: en.sentence.good-i-will-take-it }
+  - key: en.passage.a2.u08.l05
+    lesson: en.a2.u08.l05
+    kind: dialogue
+    title: Có giảm giá không?
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.how-much-does-this-bag-cost }
+      - { speaker: 'Lan', sentence: en.sentence.it-costs-thirty-dollars }
+      - { speaker: 'Mark', sentence: en.sentence.is-there-a-discount }
+      - { speaker: 'Lan', sentence: en.sentence.yes-this-item-is-on-sale }
+      - { speaker: 'Mark', sentence: en.sentence.good-i-will-pay-in-cash }
