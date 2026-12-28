@@ -7,11 +7,11 @@ units:
     canDo:
       - "Nói được điều mình muốn làm hay muốn có: 「映画を見たいです」「車が欲しいです」."
       - "Rủ và nhận lời rủ được: 「一緒に映画を見ませんか」「見ましょう」."
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.n5.u10.l01
         title: Tôi muốn…
-        status: draft
+        status: reviewed
         items:
           - ja.word.ryokou
           - ja.word.yasumi
@@ -34,7 +34,7 @@ units:
           - ja.sentence.eiga-wo-mitai-desu
       - key: ja.n5.u10.l02
         title: Cùng làm nhé
-        status: draft
+        status: reviewed
         items:
           - ja.word.tsukuru
           - ja.grammar.masen-ka
@@ -53,7 +53,7 @@ units:
           - ja.sentence.shichiji-ni-ikimashou
 grammar:
   - key: ja.grammar.tai
-    status: draft
+    status: reviewed
     source: ai
     pattern: V ます-bỏ + たいです
     meaningVi: muốn V
@@ -65,7 +65,7 @@ grammar:
       - ja.sentence.pan-ga-tabetai-desu
       - ja.sentence.mizu-wo-nomitaku-nai-desu
   - key: ja.grammar.hoshii-ga
-    status: draft
+    status: reviewed
     source: ai
     pattern: N が 欲しいです
     meaningVi: muốn có N
@@ -76,7 +76,7 @@ grammar:
       - ja.sentence.watashi-wa-kuruma-ga-hoshii-desu
       - ja.sentence.atarashii-tokei-ga-hoshii-desu
   - key: ja.grammar.masen-ka
-    status: draft
+    status: reviewed
     source: ai
     pattern: V ませんか
     meaningVi: … nhé? ／ cùng … không?
@@ -88,7 +88,7 @@ grammar:
       - ja.sentence.ocha-wo-nomimasen-ka
       - ja.sentence.ashita-issho-ni-eiga-wo-mimasen-ka
   - key: ja.grammar.mashou
-    status: draft
+    status: reviewed
     source: ai
     pattern: V ましょう
     meaningVi: cùng V nhé
@@ -101,232 +101,238 @@ grammar:
       - ja.sentence.mimashou
 sentences:
   - key: ja.sentence.watashi-wa-ryokou-e-ikitai-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 私は旅行へ行きたいです。
     reading: わたしはりょこうへいきたいです。
     furigana: 私[わたし]は旅行[りょこう]へ行[い]きたいです。
     translationVi: Tôi muốn đi du lịch.
   - key: ja.sentence.ocha-wo-nomitai-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: お茶を飲みたいです。
     reading: おちゃをのみたいです。
     furigana: お茶[ちゃ]を飲[の]みたいです。
     translationVi: Tôi muốn uống trà.
   - key: ja.sentence.watashi-wa-eiga-wo-mitaku-nai-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 私は映画を見たくないです。
     reading: わたしはえいがをみたくないです。
     furigana: 私[わたし]は映画[えいが]を見[み]たくないです。
     translationVi: Tôi không muốn xem phim.
   - key: ja.sentence.pan-ga-tabetai-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: パンが食べたいです。
     reading: パンがたべたいです。
     furigana: パンが食[た]べたいです。
     translationVi: Tôi muốn ăn bánh mì.
   - key: ja.sentence.mizu-wo-nomitaku-nai-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 水を飲みたくないです。
     reading: みずをのみたくないです。
     furigana: 水[みず]を飲[の]みたくないです。
     translationVi: Tôi không muốn uống nước.
   - key: ja.sentence.natsuyasumi-ni-tomodachi-to-aitai-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 夏休みに友達と会いたいです。
     reading: なつやすみにともだちとあいたいです。
     furigana: 夏休[なつやす]みに友達[ともだち]と会[あ]いたいです。
     translationVi: Kỳ nghỉ hè, tôi muốn gặp bạn bè.
   - key: ja.sentence.watashi-wa-kuruma-ga-hoshii-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 私は車が欲しいです。
     reading: わたしはくるまがほしいです。
     furigana: 私[わたし]は車[くるま]が欲[ほ]しいです。
     translationVi: Tôi muốn có xe ô tô.
   - key: ja.sentence.atarashii-tokei-ga-hoshii-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 新しい時計が欲しいです。
     reading: あたらしいとけいがほしいです。
     furigana: 新[あたら]しい時計[とけい]が欲[ほ]しいです。
     translationVi: Tôi muốn có một chiếc đồng hồ mới.
   - key: ja.sentence.ashita-wa-yasumi-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: 明日は休みですか。
     reading: あしたはやすみですか。
     furigana: 明日[あした]は休[やす]みですか。
     translationVi: Ngày mai bạn nghỉ à?
   - key: ja.sentence.ashita-wa-yasumi-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 明日は休みです。
     reading: あしたはやすみです。
     furigana: 明日[あした]は休[やす]みです。
     translationVi: Ngày mai tôi nghỉ.
   - key: ja.sentence.nani-wo-mitai-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: 何を見たいですか。
     reading: なにをみたいですか。
     furigana: 何[なに]を見[み]たいですか。
     translationVi: Bạn muốn xem gì?
   - key: ja.sentence.eiga-wo-mitai-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 映画を見たいです。
     reading: えいがをみたいです。
     furigana: 映画[えいが]を見[み]たいです。
     translationVi: Tôi muốn xem phim.
   - key: ja.sentence.issho-ni-ikimashou
-    status: draft
+    status: reviewed
     source: learnflow
     text: 一緒に行きましょう。
     reading: いっしょにいきましょう。
     furigana: 一緒[いっしょ]に行[い]きましょう。
     translationVi: Cùng đi nhé.
   - key: ja.sentence.issho-ni-tabemashou
-    status: draft
+    status: reviewed
     source: learnflow
     text: 一緒に食べましょう。
     reading: いっしょにたべましょう。
     furigana: 一緒[いっしょ]に食[た]べましょう。
     translationVi: Cùng ăn nhé.
   - key: ja.sentence.issho-ni-eiga-wo-mimasen-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: 一緒に映画を見ませんか。
     reading: いっしょにえいがをみませんか。
     furigana: 一緒[いっしょ]に映画[えいが]を見[み]ませんか。
     translationVi: Bạn có muốn cùng xem phim không?
   - key: ja.sentence.ocha-wo-nomimasen-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: お茶を飲みませんか。
     reading: おちゃをのみませんか。
     furigana: お茶[ちゃ]を飲[の]みませんか。
     translationVi: Mình uống trà nhé?
   - key: ja.sentence.ashita-aimashou
-    status: draft
+    status: reviewed
     source: learnflow
     text: 明日、会いましょう。
     reading: あした、あいましょう。
     furigana: 明日[あした]、会[あ]いましょう。
     translationVi: Ngày mai gặp nhau nhé.
   - key: ja.sentence.shichiji-ni-kaerimashou
-    status: draft
+    status: reviewed
     source: learnflow
     text: 七時に帰りましょう。
     reading: しちじにかえりましょう。
     furigana: 七時[しちじ]に帰[かえ]りましょう。
     translationVi: Bảy giờ mình về nhé.
   - key: ja.sentence.issho-ni-tsukurimashou
-    status: draft
+    status: reviewed
     source: learnflow
     text: 一緒に作りましょう。
     reading: いっしょにつくりましょう。
     furigana: 一緒[いっしょ]に作[つく]りましょう。
     translationVi: Cùng làm nhé.
   - key: ja.sentence.pan-wo-tsukurimasen-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: パンを作りませんか。
     reading: パンをつくりませんか。
     furigana: パンを作[つく]りませんか。
     translationVi: Mình cùng làm bánh mì nhé?
   - key: ja.sentence.ashita-issho-ni-eiga-wo-mimasen-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: 明日、一緒に映画を見ませんか。
     reading: あした、いっしょにえいがをみませんか。
     furigana: 明日[あした]、一緒[いっしょ]に映画[えいが]を見[み]ませんか。
     translationVi: Ngày mai cùng xem phim nhé?
   - key: ja.sentence.mimashou
-    status: draft
+    status: reviewed
     source: learnflow
     text: はい、見ましょう。
     reading: はい、みましょう。
     furigana: はい、見[み]ましょう。
     translationVi: Vâng, cùng xem nhé.
   - key: ja.sentence.shichiji-ni-ikimasen-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: 七時に行きませんか。
     reading: しちじにいきませんか。
     furigana: 七時[しちじ]に行[い]きませんか。
     translationVi: Bảy giờ mình đi nhé?
   - key: ja.sentence.shichiji-ni-ikimashou
-    status: draft
+    status: reviewed
     source: learnflow
     text: 七時に行きましょう。
     reading: しちじにいきましょう。
     furigana: 七時[しちじ]に行[い]きましょう。
     translationVi: Bảy giờ mình đi nhé.
-# N5 Unit 10 (muốn và rủ). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
-# Words come from the JLPT list (V22).
+# N5 Unit 10 (muốn và rủ). AI-drafted, content-reviewer checked; reviewed by AI only (D94).
+# Words: JMdict (n5-n4-remaining.words.tsv).
 words:
   - key: "ja.word.ryokou"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1553170"
     written: "旅行"
     reading: "りょこう"
     meaningsVi: ["du lịch", "chuyến đi"]
-    meaningsEn: ["travel, trip"]
+    meaningsEn: ["travel, trip, journey, excursion, tour"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.yasumi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1227500"
     written: "休み"
     reading: "やすみ"
     meaningsVi: ["ngày nghỉ", "kỳ nghỉ", "sự vắng mặt"]
-    meaningsEn: ["holiday", "day off", "absence"]
+    meaningsEn: ["vacation, holiday, absence, suspension", "rest, recess, respite"]
     partOfSpeech: [noun]
     level: n5
     note: "Ngày nghỉ, kỳ nghỉ, việc nghỉ ngơi."
   - key: "ja.word.natsuyasumi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1191420"
     written: "夏休み"
     reading: "なつやすみ"
     meaningsVi: ["nghỉ hè"]
-    meaningsEn: ["summer vacation"]
+    meaningsEn: ["summer vacation, summer holiday"]
     partOfSpeech: [noun]
     level: n5
     note: "Kỳ nghỉ hè (夏 + 休み)."
   - key: "ja.word.hoshii"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1547330"
     written: "欲しい"
     reading: "ほしい"
     meaningsVi: ["muốn có"]
-    meaningsEn: ["to want, in need of"]
+    meaningsEn: ["wanting (to have), desiring, wishing for"]
     partOfSpeech: [i-adjective]
     level: n5
     note: "Tính từ い; vật muốn có đi với が: 車が欲しいです. Không dùng với động từ (dùng ～たい)."
   - key: "ja.word.au"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1198180"
     written: "会う"
     reading: "あう"
     meaningsVi: ["gặp", "gặp gỡ"]
-    meaningsEn: ["to meet, to see"]
+    meaningsEn: ["to meet, to encounter, to see, to come across, to run into"]
     partOfSpeech: [verb]
     level: n5
     note: "Nhóm 1 (う → い + ます): 会います. Người gặp đi với に hoặc と: 友達と会います."
   - key: "ja.word.tsukuru"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1597890"
     written: "作る"
     reading: "つくる"
     meaningsVi: ["làm", "chế tạo", "nấu"]
-    meaningsEn: ["to make, to create"]
+    meaningsEn: ["to make, to produce, to manufacture, to build, to construct", "to prepare (food), to brew (alcohol)"]
     partOfSpeech: [verb]
     level: n5
     note: "Nhóm 1 (る → り + ます): 作ります. Chú ý: đuôi る nhưng không phải nhóm 2."
@@ -335,7 +341,7 @@ passages:
     lesson: ja.n5.u10.l01
     kind: dialogue
     title: Ngày nghỉ
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.ashita-wa-yasumi-desu-ka }
@@ -346,7 +352,7 @@ passages:
     lesson: ja.n5.u10.l02
     kind: dialogue
     title: Rủ đi xem phim
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.ashita-issho-ni-eiga-wo-mimasen-ka }

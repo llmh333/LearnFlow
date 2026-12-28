@@ -7,11 +7,11 @@ units:
     canDo:
       - "Nhờ người khác làm gì được: 「ここに座ってください」."
       - "Nói được ai đang làm gì: 「本を読んでいます」."
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.n4.u01.l01
         title: Xin hãy…
-        status: draft
+        status: reviewed
         items:
           - ja.word.matsu
           - ja.word.suwaru
@@ -38,7 +38,7 @@ units:
           - ja.sentence.hai-suwarimasu
       - key: ja.n4.u01.l02
         title: Đang làm gì?
-        status: draft
+        status: reviewed
         items:
           - ja.grammar.te-imasu
           - ja.sentence.ima-hon-wo-yonde-imasu
@@ -52,7 +52,7 @@ units:
           - ja.sentence.pan-wo-tabete-imasu
 grammar:
   - key: ja.grammar.te-form
-    status: draft
+    status: reviewed
     source: ai
     pattern: V て (cách chia thể て)
     meaningVi: thể て của động từ
@@ -64,7 +64,7 @@ grammar:
       - ja.sentence.mite-kudasai
       - ja.sentence.kiite-kudasai
   - key: ja.grammar.te-kudasai
-    status: draft
+    status: reviewed
     source: ai
     pattern: V て ください
     meaningVi: xin hãy V
@@ -76,7 +76,7 @@ grammar:
       - ja.sentence.chotto-matte-kudasai
       - ja.sentence.kyoushitsu-ni-haitte-kudasai
   - key: ja.grammar.te-imasu
-    status: draft
+    status: reviewed
     source: ai
     pattern: V て います
     meaningVi: đang V
@@ -89,179 +89,180 @@ grammar:
       - ja.sentence.nani-wo-yonde-imasu-ka
 sentences:
   - key: ja.sentence.koko-ni-suwatte-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: ここに座ってください。
     reading: ここにすわってください。
     furigana: ここに座[すわ]ってください。
     translationVi: Xin hãy ngồi ở đây.
   - key: ja.sentence.chotto-matte-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: ちょっと待ってください。
     reading: ちょっとまってください。
     furigana: ちょっと待[ま]ってください。
     translationVi: Xin hãy đợi một chút.
   - key: ja.sentence.hon-wo-yonde-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: 本を読んでください。
     reading: ほんをよんでください。
     furigana: 本[ほん]を読[よ]んでください。
     translationVi: Xin hãy đọc sách.
   - key: ja.sentence.koko-ni-kaite-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: ここに書いてください。
     reading: ここにかいてください。
     furigana: ここに書[か]いてください。
     translationVi: Xin hãy viết ở đây.
   - key: ja.sentence.kyoushitsu-ni-haitte-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: 教室に入ってください。
     reading: きょうしつにはいってください。
     furigana: 教室[きょうしつ]に入[はい]ってください。
     translationVi: Xin hãy vào lớp.
   - key: ja.sentence.koko-ni-kite-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: ここに来てください。
     reading: ここにきてください。
     furigana: ここに来[き]てください。
     translationVi: Xin hãy đến đây.
   - key: ja.sentence.eigo-wo-oshiete-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: 英語を教えてください。
     reading: えいごをおしえてください。
     furigana: 英語[えいご]を教[おし]えてください。
     translationVi: Xin hãy dạy tôi tiếng Anh.
   - key: ja.sentence.mizu-wo-nonde-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: 水を飲んでください。
     reading: みずをのんでください。
     furigana: 水[みず]を飲[の]んでください。
     translationVi: Xin hãy uống nước.
   - key: ja.sentence.gakkou-ni-itte-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: 学校に行ってください。
     reading: がっこうにいってください。
     furigana: 学校[がっこう]に行[い]ってください。
     translationVi: Xin hãy đến trường.
   - key: ja.sentence.koko-ni-tatte-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: ここに立ってください。
     reading: ここにたってください。
     furigana: ここに立[た]ってください。
     translationVi: Xin hãy đứng ở đây.
   - key: ja.sentence.mite-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: 見てください。
     reading: みてください。
     furigana: 見[み]てください。
     translationVi: Xin hãy xem.
   - key: ja.sentence.kiite-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: 聞いてください。
     reading: きいてください。
     furigana: 聞[き]いてください。
     translationVi: Xin hãy nghe.
   - key: ja.sentence.boorupen-wo-tsukatte-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: ボールペンを使ってください。
     reading: ボールペンをつかってください。
     furigana: ボールペンを使[つか]ってください。
     translationVi: Xin hãy dùng bút bi.
   - key: ja.sentence.hai-hairimasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: はい、入ります。
     reading: はい、はいります。
     furigana: はい、入[はい]ります。
     translationVi: Vâng, tôi vào.
   - key: ja.sentence.hai-suwarimasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: はい、座ります。
     reading: はい、すわります。
     furigana: はい、座[すわ]ります。
     translationVi: Vâng, tôi ngồi.
   - key: ja.sentence.ima-hon-wo-yonde-imasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今、本を読んでいます。
     reading: いま、ほんをよんでいます。
     furigana: 今[いま]、本[ほん]を読[よ]んでいます。
     translationVi: Bây giờ tôi đang đọc sách.
   - key: ja.sentence.ima-ocha-wo-nonde-imasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今、お茶を飲んでいます。
     reading: いま、おちゃをのんでいます。
     furigana: 今[いま]、お茶[ちゃ]を飲[の]んでいます。
     translationVi: Bây giờ tôi đang uống trà.
   - key: ja.sentence.ima-terebi-wo-mite-imasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今、テレビを見ています。
     reading: いま、テレビをみています。
     furigana: 今[いま]、テレビを見[み]ています。
     translationVi: Bây giờ tôi đang xem ti vi.
   - key: ja.sentence.tomodachi-wa-matte-imasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 友達は待っています。
     reading: ともだちはまっています。
     furigana: 友達[ともだち]は待[ま]っています。
     translationVi: Bạn tôi đang đợi.
   - key: ja.sentence.tomodachi-to-hanashite-imasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 友達と話しています。
     reading: ともだちとはなしています。
     furigana: 友達[ともだち]と話[はな]しています。
     translationVi: Tôi đang nói chuyện với bạn.
   - key: ja.sentence.nani-wo-yonde-imasu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: 何を読んでいますか。
     reading: なにをよんでいますか。
     furigana: 何[なに]を読[よ]んでいますか。
     translationVi: Bạn đang đọc gì?
   - key: ja.sentence.hon-wo-yonde-imasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 本を読んでいます。
     reading: ほんをよんでいます。
     furigana: 本[ほん]を読[よ]んでいます。
     translationVi: Tôi đang đọc sách.
   - key: ja.sentence.tomodachi-wa-nani-wo-tabete-imasu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: お友達は何を食べていますか。
     reading: おともだちはなにをたべていますか。
     furigana: お友達[ともだち]は何[なに]を食[た]べていますか。
     translationVi: Bạn của bạn đang ăn gì?
   - key: ja.sentence.pan-wo-tabete-imasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: パンを食べています。
     reading: パンをたべています。
     furigana: パンを食[た]べています。
     translationVi: (Bạn tôi) đang ăn bánh mì.
-# N4 Unit 1 (thể て). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
-# Words come from the JLPT list (V22).
+# N4 Unit 1 (thể て). AI-drafted, content-reviewer checked; reviewed by AI only (D94).
+# Words: JMdict (n5-n4-remaining.words.tsv).
 words:
   - key: "ja.word.matsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1410590"
     written: "待つ"
     reading: "まつ"
     meaningsVi: ["chờ", "đợi"]
@@ -270,52 +271,57 @@ words:
     level: n5
     note: "Nhóm 1 (つ → ち + ます, て: 待って)."
   - key: "ja.word.suwaru"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1291800"
     written: "座る"
     reading: "すわる"
     meaningsVi: ["ngồi"]
-    meaningsEn: ["to sit"]
+    meaningsEn: ["to sit (down), to have a seat, to be seated, to kneel (on the floor)"]
     partOfSpeech: [verb]
     level: n5
     note: "Nhóm 1 (る → り + ます, て: 座って)."
   - key: "ja.word.hairu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1465590"
     written: "入る"
     reading: "はいる"
     meaningsVi: ["vào", "đi vào"]
-    meaningsEn: ["to enter, to contain, to hold"]
+    meaningsEn: ["to enter, to come in, to go in, to get in, to arrive"]
     partOfSpeech: [verb]
     level: n5
     note: "Nhóm 1 dù đuôi る (る → り + ます, て: 入って); không phải nhóm 2 như 食べる."
   - key: "ja.word.oshieru"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1236900"
     written: "教える"
     reading: "おしえる"
     meaningsVi: ["dạy", "chỉ bảo"]
-    meaningsEn: ["to teach, to inform, to instruct"]
+    meaningsEn: ["to teach, to instruct"]
     partOfSpeech: [verb]
     level: n5
     note: "Nhóm 2 (bỏ る, て: 教えて)."
   - key: "ja.word.tsukau"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1305990"
     written: "使う"
     reading: "つかう"
     meaningsVi: ["sử dụng", "dùng"]
-    meaningsEn: ["to use"]
+    meaningsEn: ["to use (a tool, method, etc.), to make use of, to put to use"]
     partOfSpeech: [verb]
     level: n5
     note: "Nhóm 1 (う → い + ます, て: 使って)."
   - key: "ja.word.tatsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1597040"
     written: "立つ"
     reading: "たつ"
     meaningsVi: ["đứng", "đứng dậy"]
-    meaningsEn: ["to stand up"]
+    meaningsEn: ["to stand (up), to rise, to get to one's feet, to stand on end (e.g. of hairs), to stick up"]
     partOfSpeech: [verb]
     level: n5
     note: "Nhóm 1 (つ → ち + ます, て: 立って)."
@@ -324,7 +330,7 @@ passages:
     lesson: ja.n4.u01.l01
     kind: dialogue
     title: Vào lớp
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Tanaka', sentence: ja.sentence.kyoushitsu-ni-haitte-kudasai }
@@ -335,7 +341,7 @@ passages:
     lesson: ja.n4.u01.l02
     kind: dialogue
     title: Đang làm gì?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.nani-wo-yonde-imasu-ka }

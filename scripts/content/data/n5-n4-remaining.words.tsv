@@ -1,0 +1,149 @@
+# N5 units 0, 4–10 and N4 unit 1 words: key<TAB>written<TAB>reading<TAB>JLPT level (keys match migrations V22/V23)
+ja.word.kitte	切手	きって	N5
+ja.word.kippu	切符	きっぷ	N5
+ja.word.gakkou	学校	がっこう	N5
+ja.word.issho	一緒	いっしょ	N5
+ja.word.chotto		ちょっと	N5
+ja.word.motto		もっと	N5
+ja.word.koppu		コップ	N5
+ja.word.poketto		ポケット	N5
+ja.word.okaasan	お母さん	おかあさん	N5
+ja.word.otousan	お父さん	おとうさん	N5
+ja.word.oniisan	お兄さん	おにいさん	N5
+ja.word.oneesan	お姉さん	おねえさん	N5
+ja.word.obaasan		おばあさん	N5
+ja.word.obasan	伯母さん	おばさん	N5
+ja.word.ookii	大きい	おおきい	N5
+ja.word.hikouki	飛行機	ひこうき	N5
+ja.word.yuugata	夕方	ゆうがた	N5
+ja.word.koohii		コーヒー	N5
+ja.word.teeburu		テーブル	N5
+ja.word.supuun		スプーン	N5
+ja.word.paatii		パーティー	N5
+ja.word.fooku		フォーク	N5
+ja.word.ichi	一	いち	N5
+ja.word.ni	二	に	N5
+ja.word.san-2	三	さん	N5
+ja.word.shi	四	し	N5
+ja.word.go	五	ご	N5
+ja.word.roku	六	ろく	N5
+ja.word.shichi	七	しち	N5
+ja.word.hachi	八	はち	N5
+ja.word.kyuu	九	きゅう	N5
+ja.word.juu	十	じゅう	N5
+ja.word.ji	時	じ	N5
+ja.word.han	半	はん	N5
+ja.word.ima	今	いま	N5
+ja.word.kyou	今日	きょう	N5
+ja.word.ashita	明日	あした	N5
+ja.word.kinou	昨日	きのう	N5
+ja.word.getsuyoubi	月曜日	げつようび	N5
+ja.word.kayoubi	火曜日	かようび	N5
+ja.word.suiyoubi	水曜日	すいようび	N5
+ja.word.mokuyoubi	木曜日	もくようび	N5
+ja.word.kinyoubi	金曜日	きんようび	N5
+ja.word.doyoubi	土曜日	どようび	N5
+ja.word.nichiyoubi	日曜日	にちようび	N5
+ja.word.asa	朝	あさ	N5
+ja.word.hiru	昼	ひる	N5
+ja.word.yoru	夜	よる	N5
+ja.word.gozen	午前	ごぜん	N5
+ja.word.gogo	午後	ごご	N5
+ja.word.taberu	食べる	たべる	N5
+ja.word.nomu	飲む	のむ	N5
+ja.word.gohan	ご飯	ごはん	N5
+ja.word.pan		パン	N5
+ja.word.ocha	お茶	おちゃ	N5
+ja.word.mizu	水	みず	N5
+ja.word.miru	見る	みる	N5
+ja.word.kiku	聞く	きく	N5
+ja.word.yomu	読む	よむ	N5
+ja.word.kaku	書く	かく	N5
+ja.word.terebi		テレビ	N5
+ja.word.ongaku	音楽	おんがく	N5
+ja.word.eiga	映画	えいが	N5
+ja.word.tegami	手紙	てがみ	N5
+ja.word.mainichi	毎日	まいにち	N5
+ja.word.iku	行く	いく	N5
+ja.word.kuru	来る	くる	N5
+ja.word.neru	寝る	ねる	N5
+ja.word.okiru	起きる	おきる	N5
+ja.word.chiisai	小さい	ちいさい	N5
+ja.word.atarashii	新しい	あたらしい	N5
+ja.word.furui	古い	ふるい	N5
+ja.word.takai	高い	たかい	N5
+ja.word.yasui	安い	やすい	N5
+ja.word.oishii	美味しい	おいしい	N5
+ja.word.omoshiroi	面白い	おもしろい	N5
+ja.word.muzukashii	難しい	むずかしい	N5
+ja.word.yasashii	易しい	やさしい	N5
+ja.word.samui	寒い	さむい	N5
+ja.word.hana	花	はな	N5
+ja.word.heya	部屋	へや	N5
+ja.word.kuruma	車	くるま	N5
+ja.word.machi	町	まち	N5
+ja.word.suki	好き	すき	N5
+ja.word.kirai	嫌い	きらい	N5
+ja.word.kirei	綺麗	きれい	N5
+ja.word.shizuka	静か	しずか	N5
+ja.word.nigiyaka		にぎやか	N5
+ja.word.genki	元気	げんき	N5
+ja.word.yuumei	有名	ゆうめい	N5
+ja.word.benri	便利	べんり	N5
+ja.word.sakana	魚	さかな	N5
+ja.word.hyaku	百	ひゃく	N5
+ja.word.sen	千	せん	N5
+ja.word.man	万	まん	N5
+ja.word.en	円	えん	N5
+ja.word.ikura		いくら	N5
+ja.word.mise	店	みせ	N5
+ja.word.kudasai	下さい	ください	N5
+ja.word.kau	買う	かう	N5
+ja.word.hitotsu	一つ	ひとつ	N5
+ja.word.futatsu	二つ	ふたつ	N5
+ja.word.mittsu	三つ	みっつ	N5
+ja.word.yottsu	四つ	よっつ	N5
+ja.word.itsutsu	五つ	いつつ	N5
+ja.word.muttsu	六つ	むっつ	N5
+ja.word.nanatsu	七つ	ななつ	N5
+ja.word.yattsu	八つ	やっつ	N5
+ja.word.kokonotsu	九つ	ここのつ	N5
+ja.word.too	十	とお	N5
+ja.word.ikutsu		いくつ	N5
+ja.word.aru	有る	ある	N5
+ja.word.iru	居る	いる	N5
+ja.word.inu	犬	いぬ	N5
+ja.word.neko	猫	ねこ	N5
+ja.word.tori	鳥	とり	N5
+ja.word.hito	人	ひと	N5
+ja.word.hako	箱	はこ	N5
+ja.word.ki	木	き	N5
+ja.word.ue	上	うえ	N5
+ja.word.shita	下	した	N5
+ja.word.naka	中	なか	N5
+ja.word.mae	前	まえ	N5
+ja.word.ushiro	後ろ	うしろ	N5
+ja.word.tonari	隣	となり	N5
+ja.word.soto	外	そと	N5
+ja.word.senshuu	先週	せんしゅう	N5
+ja.word.kyonen	去年	きょねん	N5
+ja.word.kesa	今朝	けさ	N5
+ja.word.yuube	昨夜	ゆうべ	N5
+ja.word.ototoi	一昨日	おととい	N5
+ja.word.kaeru	帰る	かえる	N5
+ja.word.tomodachi	友達	ともだち	N5
+ja.word.hanasu	話す	はなす	N5
+ja.word.asobu	遊ぶ	あそぶ	N5
+ja.word.hataraku	働く	はたらく	N5
+ja.word.ryokou	旅行	りょこう	N5
+ja.word.yasumi	休み	やすみ	N5
+ja.word.natsuyasumi	夏休み	なつやすみ	N5
+ja.word.hoshii	欲しい	ほしい	N5
+ja.word.au	会う	あう	N5
+ja.word.tsukuru	作る	つくる	N5
+ja.word.matsu	待つ	まつ	N5
+ja.word.suwaru	座る	すわる	N5
+ja.word.hairu	入る	はいる	N5
+ja.word.oshieru	教える	おしえる	N5
+ja.word.tsukau	使う	つかう	N5
+ja.word.tatsu	立つ	たつ	N5

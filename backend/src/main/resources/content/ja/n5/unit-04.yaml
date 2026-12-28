@@ -7,11 +7,11 @@ units:
     canDo:
       - "Hỏi được giờ bằng 「今は何時ですか」 và nói giờ như 「今は三時半です」."
       - "Nói được hôm nay, ngày mai, hôm qua là thứ mấy: 「明日は火曜日です」."
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.n5.u04.l01
         title: Mấy giờ rồi?
-        status: draft
+        status: reviewed
         items:
           - ja.word.ichi
           - ja.word.ni
@@ -37,7 +37,7 @@ units:
           - ja.sentence.sanjihan-desu-ka
       - key: ja.n5.u04.l02
         title: Hôm nay thứ mấy?
-        status: draft
+        status: reviewed
         items:
           - ja.word.kyou
           - ja.word.ashita
@@ -71,7 +71,7 @@ units:
           - ja.sentence.hiru-ichiji
 grammar:
   - key: ja.grammar.ima-ji-desu
-    status: draft
+    status: reviewed
     source: ai
     pattern: 今は N時 です ・ 今は 何時 ですか
     meaningVi: Bây giờ là … giờ ・ Bây giờ là mấy giờ?
@@ -83,7 +83,7 @@ grammar:
       - ja.sentence.ima-sanji
       - ja.sentence.ima-shichiji-han
   - key: ja.grammar.n-youbi-desu
-    status: draft
+    status: reviewed
     source: ai
     pattern: 今日／明日は N曜日 です ・ 何曜日 ですか
     meaningVi: Hôm nay／ngày mai là thứ … ・ Thứ mấy?
@@ -95,7 +95,7 @@ grammar:
       - ja.sentence.kyou-getsuyoubi
       - ja.sentence.ashita-kayoubi
   - key: ja.grammar.deshita
-    status: draft
+    status: reviewed
     source: ai
     pattern: N でした ・ N でしたか
     meaningVi: là N (trong quá khứ) ・ có phải là N không? (trong quá khứ)
@@ -107,213 +107,220 @@ grammar:
       - ja.sentence.kinou-suiyoubi-deshita-ka
 sentences:
   - key: ja.sentence.ima-nanji
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は何時ですか。
     reading: いまはなんじですか。
     furigana: 今[いま]は何時[なんじ]ですか。
     translationVi: Bây giờ là mấy giờ?
   - key: ja.sentence.ima-sanji
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は三時です。
     reading: いまはさんじです。
     furigana: 今[いま]は三時[さんじ]です。
     translationVi: Bây giờ là 3 giờ.
   - key: ja.sentence.ima-yoji
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は四時です。
     reading: いまはよじです。
     furigana: 今[いま]は四時[よじ]です。
     translationVi: Bây giờ là 4 giờ.
   - key: ja.sentence.ima-shichiji-han
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は七時半です。
     reading: いまはしちじはんです。
     furigana: 今[いま]は七時半[しちじはん]です。
     translationVi: Bây giờ là 7 giờ rưỡi.
   - key: ja.sentence.ima-kuji
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は九時です。
     reading: いまはくじです。
     furigana: 今[いま]は九時[くじ]です。
     translationVi: Bây giờ là 9 giờ.
   - key: ja.sentence.sumimasen-ima-nanji
-    status: draft
+    status: reviewed
     source: learnflow
     text: すみません、今は何時ですか。
     reading: すみません、いまはなんじですか。
     furigana: すみません、今[いま]は何時[なんじ]ですか。
     translationVi: Xin lỗi, bây giờ là mấy giờ ạ?
   - key: ja.sentence.ima-sanji-han
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は三時半です。
     reading: いまはさんじはんです。
     furigana: 今[いま]は三時半[さんじはん]です。
     translationVi: Bây giờ là 3 giờ rưỡi.
   - key: ja.sentence.sanjihan-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: 三時半ですか。ありがとうございます。
     reading: さんじはんですか。ありがとうございます。
     furigana: 三時半[さんじはん]ですか。ありがとうございます。
     translationVi: 3 giờ rưỡi ạ? Cảm ơn ạ.
   - key: ja.sentence.gozen-kuji
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は午前九時です。
     reading: いまはごぜんくじです。
     furigana: 今[いま]は午前[ごぜん]九時[くじ]です。
     translationVi: Bây giờ là 9 giờ sáng.
   - key: ja.sentence.gogo-goji
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は午後五時です。
     reading: いまはごごごじです。
     furigana: 今[いま]は午後[ごご]五時[ごじ]です。
     translationVi: Bây giờ là 5 giờ chiều.
   - key: ja.sentence.kyou-nanyoubi
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今日は何曜日ですか。
     reading: きょうはなんようびですか。
     furigana: 今日[きょう]は何曜日[なんようび]ですか。
     translationVi: Hôm nay là thứ mấy?
   - key: ja.sentence.kyou-getsuyoubi
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今日は月曜日です。
     reading: きょうはげつようびです。
     furigana: 今日[きょう]は月曜日[げつようび]です。
     translationVi: Hôm nay là thứ Hai.
   - key: ja.sentence.kyou-kinyoubi
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今日は金曜日です。
     reading: きょうはきんようびです。
     furigana: 今日[きょう]は金曜日[きんようび]です。
     translationVi: Hôm nay là thứ Sáu.
   - key: ja.sentence.ashita-kayoubi
-    status: draft
+    status: reviewed
     source: learnflow
     text: 明日は火曜日です。
     reading: あしたはかようびです。
     furigana: 明日[あした]は火曜日[かようび]です。
     translationVi: Ngày mai là thứ Ba.
   - key: ja.sentence.ashita-doyoubi-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: 明日は土曜日ですか。
     reading: あしたはどようびですか。
     furigana: 明日[あした]は土曜日[どようび]ですか。
     translationVi: Ngày mai là thứ Bảy à?
   - key: ja.sentence.ashita-doyoubi
-    status: draft
+    status: reviewed
     source: learnflow
     text: 明日は土曜日です。
     reading: あしたはどようびです。
     furigana: 明日[あした]は土曜日[どようび]です。
     translationVi: Ngày mai là thứ Bảy.
   - key: ja.sentence.kinou-nichiyoubi-deshita
-    status: draft
+    status: reviewed
     source: learnflow
     text: 昨日は日曜日でした。
     reading: きのうはにちようびでした。
     furigana: 昨日[きのう]は日曜日[にちようび]でした。
     translationVi: Hôm qua là Chủ nhật.
   - key: ja.sentence.kinou-suiyoubi-deshita-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: 昨日は水曜日でしたか。
     reading: きのうはすいようびでしたか。
     furigana: 昨日[きのう]は水曜日[すいようび]でしたか。
     translationVi: Hôm qua là thứ Tư à?
   - key: ja.sentence.asa-shichiji
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は朝の七時です。
     reading: いまはあさのしちじです。
     furigana: 今[いま]は朝[あさ]の七時[しちじ]です。
     translationVi: Bây giờ là 7 giờ sáng.
   - key: ja.sentence.yoru-kuji
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は夜の九時です。
     reading: いまはよるのくじです。
     furigana: 今[いま]は夜[よる]の九時[くじ]です。
     translationVi: Bây giờ là 9 giờ tối.
   - key: ja.sentence.hiru-ichiji
-    status: draft
+    status: reviewed
     source: learnflow
     text: 今は昼の一時です。
     reading: いまはひるのいちじです。
     furigana: 今[いま]は昼[ひる]の一時[いちじ]です。
     translationVi: Bây giờ là 1 giờ trưa.
-# N5 Unit 4 (giờ và thứ trong tuần). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
-# Words come from the JLPT list (V22); readings and Vietnamese meanings as in that list.
+# N5 Unit 4 (giờ và thứ trong tuần). AI-drafted, content-reviewer checked; reviewed by AI only (D94).
+# Words: JMdict (n5-n4-remaining.words.tsv).
 words:
   - key: "ja.word.ichi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1160790"
     written: "一"
     reading: "いち"
     meaningsVi: ["một"]
-    meaningsEn: ["one"]
+    meaningsEn: ["one, 1"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.ni"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1461140"
     written: "二"
     reading: "に"
     meaningsVi: ["hai"]
-    meaningsEn: ["two"]
+    meaningsEn: ["two, 2"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.san-2"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1579350"
     written: "三"
     reading: "さん"
     meaningsVi: ["ba"]
-    meaningsEn: ["three"]
+    meaningsEn: ["three, 3"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.shi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1579470"
     written: "四"
     reading: "し"
     meaningsVi: ["bốn"]
-    meaningsEn: ["four"]
+    meaningsEn: ["four, 4"]
     partOfSpeech: [noun]
     level: n5
     note: "Đọc し hoặc よん; riêng 四時 là よじ (không đọc よんじ)."
   - key: "ja.word.go"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1268060"
     written: "五"
     reading: "ご"
     meaningsVi: ["năm"]
-    meaningsEn: ["five"]
+    meaningsEn: ["five, 5"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.roku"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1585310"
     written: "六"
     reading: "ろく"
     meaningsVi: ["sáu"]
-    meaningsEn: ["six"]
+    meaningsEn: ["six, 6"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.shichi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1319210"
     written: "七"
     reading: "しち"
     meaningsVi: ["bảy"]
@@ -322,66 +329,73 @@ words:
     level: n5
     note: "Đọc しち hoặc なな; 七時 đọc しちじ."
   - key: "ja.word.hachi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1583090"
     written: "八"
     reading: "はち"
     meaningsVi: ["tám"]
-    meaningsEn: ["eight"]
+    meaningsEn: ["eight, 8"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.kyuu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1578150"
     written: "九"
     reading: "きゅう"
     meaningsVi: ["chín"]
-    meaningsEn: ["nine"]
+    meaningsEn: ["nine, 9"]
     partOfSpeech: [noun]
     level: n5
     note: "Đọc きゅう hoặc く; 九時 đọc くじ."
   - key: "ja.word.juu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1579840"
     written: "十"
     reading: "じゅう"
     meaningsVi: ["mười"]
-    meaningsEn: ["ten"]
+    meaningsEn: ["ten, 10"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.ji"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "2020680"
     written: "～時"
     reading: "じ"
     meaningsVi: ["giờ (chỉ thời điểm)"]
-    meaningsEn: ["~ o'clock (time)"]
+    meaningsEn: ["hour, o'clock"]
     partOfSpeech: [noun]
     level: n5
     note: "Gắn sau số: 三時 (さんじ), 四時 (よじ), 七時 (しちじ), 九時 (くじ)."
   - key: "ja.word.han"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1478750"
     written: "半"
     reading: "はん"
     meaningsVi: ["rưỡi", "một nửa"]
-    meaningsEn: ["half; half past the hour"]
+    meaningsEn: ["half-past", "half, semi-, partial"]
     partOfSpeech: [noun]
     level: n5
     note: "Đặt sau giờ: 三時半 (さんじはん) = 3 giờ rưỡi."
   - key: "ja.word.ima"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1288850"
     written: "今"
     reading: "いま"
     meaningsVi: ["bây giờ"]
-    meaningsEn: ["now"]
+    meaningsEn: ["now, the present time, just now, soon, immediately"]
     partOfSpeech: [noun]
     level: n5
     note: "Dùng đầu câu: 今は〜時です."
   - key: "ja.word.kyou"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1579110"
     written: "今日"
     reading: "きょう"
     meaningsVi: ["hôm nay"]
@@ -389,8 +403,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.ashita"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1584660"
     written: "明日"
     reading: "あした"
     meaningsVi: ["ngày mai"]
@@ -398,8 +413,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.kinou"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1579260"
     written: "昨日"
     reading: "きのう"
     meaningsVi: ["hôm qua"]
@@ -407,8 +423,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.getsuyoubi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1255890"
     written: "月曜日"
     reading: "げつようび"
     meaningsVi: ["thứ Hai"]
@@ -416,8 +433,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.kayoubi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1194290"
     written: "火曜日"
     reading: "かようび"
     meaningsVi: ["thứ Ba"]
@@ -425,8 +443,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.suiyoubi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1372190"
     written: "水曜日"
     reading: "すいようび"
     meaningsVi: ["thứ Tư"]
@@ -434,8 +453,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.mokuyoubi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1534890"
     written: "木曜日"
     reading: "もくようび"
     meaningsVi: ["thứ Năm"]
@@ -443,8 +463,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.kinyoubi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1243320"
     written: "金曜日"
     reading: "きんようび"
     meaningsVi: ["thứ Sáu"]
@@ -452,8 +473,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.doyoubi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1445590"
     written: "土曜日"
     reading: "どようび"
     meaningsVi: ["thứ Bảy"]
@@ -461,8 +483,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.nichiyoubi"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1464900"
     written: "日曜日"
     reading: "にちようび"
     meaningsVi: ["Chủ nhật"]
@@ -470,8 +493,9 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.asa"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1428280"
     written: "朝"
     reading: "あさ"
     meaningsVi: ["buổi sáng"]
@@ -479,40 +503,44 @@ words:
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.hiru"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1426250"
     written: "昼"
     reading: "ひる"
     meaningsVi: ["buổi trưa", "ban ngày"]
-    meaningsEn: ["noon, daytime"]
+    meaningsEn: ["noon, midday", "daytime"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.yoru"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1536350"
     written: "夜"
     reading: "よる"
     meaningsVi: ["buổi tối", "ban đêm"]
-    meaningsEn: ["evening, night"]
+    meaningsEn: ["night, evening"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.gozen"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1269060"
     written: "午前"
     reading: "ごぜん"
     meaningsVi: ["buổi sáng (trước 12 giờ trưa)", "sáng (AM)"]
-    meaningsEn: ["morning, A.M."]
+    meaningsEn: ["morning, a.m."]
     partOfSpeech: [noun]
     level: n5
     note: "午前／午後 đứng trước giờ (午前九時), còn 朝／夜 đi với の (朝の七時)."
   - key: "ja.word.gogo"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1268990"
     written: "午後"
     reading: "ごご"
     meaningsVi: ["buổi chiều (sau 12 giờ trưa)", "chiều (PM)"]
-    meaningsEn: ["afternoon, P.M."]
+    meaningsEn: ["afternoon, p.m."]
     partOfSpeech: [noun]
     level: n5
     note: "午前／午後 đứng trước giờ (午後五時), còn 朝／夜 đi với の (夜の九時)."
@@ -521,7 +549,7 @@ passages:
     lesson: ja.n5.u04.l01
     kind: dialogue
     title: Mấy giờ rồi?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.sumimasen-ima-nanji }
@@ -531,7 +559,7 @@ passages:
     lesson: ja.n5.u04.l02
     kind: dialogue
     title: Thứ mấy?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.kyou-nanyoubi }
