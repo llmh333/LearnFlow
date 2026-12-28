@@ -5,11 +5,12 @@
 // work via the live fallback fetch in StrokeOrderDiagram; this script is a performance/offline
 // optimization for what the content already ships.
 //
-// Source: AnimCJK (https://github.com/parsimonhi/animCJK) — Arphic Public License (glyph SVGs).
+// Source: AnimCJK (https://github.com/parsimonhi/animCJK) — LGPL (kana, see LGPL.txt next to the
+// files) and Arphic Public License (han glyphs).
 // Each downloaded file keeps its original license header comment, so re-running this script is
 // safe whenever new content is added.
 //
-// Usage: node scripts/vendor-stroke-order-svgs.mjs
+// Usage: node scripts/vendor-stroke-order-svgs.mjs [content file or folder, e.g. ja/kana.yaml]
 
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -39,7 +40,8 @@ function listYamlFiles(dir) {
 // characters, each looked up on its own.
 function extractContentCharacters() {
   const values = new Set();
-  for (const file of listYamlFiles(contentDir)) {
+  const only = path.join(contentDir, process.argv[2] ?? "");
+  for (const file of listYamlFiles(contentDir).filter((f) => f.startsWith(only))) {
     for (const match of readFileSync(file, "utf8").matchAll(/^\s*(?:- )?character: (\S+)/gm)) {
       values.add(match[1]);
     }
@@ -71,7 +73,7 @@ async function downloadOne(char) {
       return { char, status: `ok (${dir})` };
     }
   }
-  return { char, status: "MISSING — no stroke data found in any source dir" };
+  return { char, status: "MISSING — not found, or the CDN refused" };
 }
 
 async function main() {
@@ -92,7 +94,7 @@ async function main() {
   const skipped = results.filter((r) => r.status.startsWith("skipped"));
   console.log(`Downloaded: ${ok.length}, already vendored: ${skipped.length}, missing: ${missing.length}`);
   if (missing.length > 0) {
-    console.log("Characters with no stroke data found:", missing.map((r) => r.char).join(" "));
+    console.log("Not downloaded (the CDN sometimes answers 403; run again later):", missing.map((r) => r.char).join(" "));
   }
 }
 

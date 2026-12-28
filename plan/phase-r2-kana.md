@@ -87,7 +87,7 @@ Từ `dev`, mỗi branch một PR:
 ### A. Nội dung
 - [x] `content/ja/kana-units.yaml`: 6 unit, bài theo hàng, `items` trỏ key kana; `ContentBundleTest` xanh
 - [x] `content-reviewer` cho file unit Kana
-- [ ] SVG thứ tự nét đủ 208 chữ Kana (script đọc từ `kana.yaml`)
+- [x] SVG thứ tự nét đủ 208 chữ Kana (script đọc từ `kana.yaml`) — 2026-12-28: tải thêm 126 file, đủ 148 ký tự tạo nên 208 mục
 - [ ] (Người làm) duyệt Kana + unit Kana sang `reviewed` — trùng R1 mục G
 
 ### B. Schema (mỗi bảng một migration)
