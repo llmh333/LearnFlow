@@ -414,6 +414,10 @@ public class GroqAIProvider implements AIProvider {
                         .uri(API_URL)
                         .body(body)
                         .exchange((request, response) -> {
+                            // exchange() does not raise on 4xx/5xx by itself.
+                            if (response.getStatusCode().isError()) {
+                                throw response.createException();
+                            }
                             readSseStream(response.getBody(), onDelta);
                             return null;
                         });

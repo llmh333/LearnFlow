@@ -460,13 +460,13 @@ function ChatTab({
       ])
       return true
     } catch (error) {
-      if (error instanceof ApiError) {
+      if (error instanceof ApiError && error.status < 500) {
         // Rejected before the server saved anything (429, 404, ...).
         setMessages((prev) => prev.slice(0, -1))
         setChatError(error)
         return false
       }
-      // The connection dropped mid-reply. The server already saved the learner's message, so
+      // The AI failed (5xx) or the connection dropped mid-reply. The server already saved the learner's message, so
       // keep it and reload the conversation to show exactly what was stored.
       setChatError(
         new Error('The AI reply was interrupted. Your message is saved, send again to continue.'),
