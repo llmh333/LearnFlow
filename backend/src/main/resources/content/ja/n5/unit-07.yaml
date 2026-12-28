@@ -7,11 +7,11 @@ units:
     canDo:
       - "Hỏi và nói được giá: 「これはいくらですか」「五百円です」."
       - "Mua được đồ và nói số lượng: 「パンを二つください」."
-    status: draft
+    status: reviewed
     lessons:
       - key: ja.n5.u07.l01
         title: Bao nhiêu tiền?
-        status: draft
+        status: reviewed
         items:
           - ja.word.hyaku
           - ja.word.sen
@@ -34,7 +34,7 @@ units:
           - ja.sentence.are-wa-sen-en-desu
       - key: ja.n5.u07.l02
         title: Cho tôi cái này
-        status: draft
+        status: reviewed
         items:
           - ja.word.kudasai
           - ja.word.kau
@@ -66,7 +66,7 @@ units:
           - ja.sentence.nihyaku-en-desu
 grammar:
   - key: ja.grammar.en-ikura
-    status: draft
+    status: reviewed
     source: ai
     pattern: N は Num 円 です ・ N は いくら ですか
     meaningVi: N giá … yên ・ N bao nhiêu tiền?
@@ -78,7 +78,7 @@ grammar:
       - ja.sentence.kono-hon-wa-sen-en-desu
       - ja.sentence.ano-tokei-wa-ichiman-en-desu
   - key: ja.grammar.kudasai
-    status: draft
+    status: reviewed
     source: ai
     pattern: N を ください
     meaningVi: Cho tôi N
@@ -90,7 +90,7 @@ grammar:
       - ja.sentence.hon-wo-kudasai
       - ja.sentence.sumimasen-pan-wo-kudasai
   - key: ja.grammar.tsu-count
-    status: draft
+    status: reviewed
     source: ai
     pattern: N を (số lượng) ください
     meaningVi: Cho tôi (số lượng) N
@@ -103,358 +103,377 @@ grammar:
       - ja.sentence.ikutsu-desu-ka
 sentences:
   - key: ja.sentence.kore-wa-ikura-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: これはいくらですか。
     reading: これはいくらですか。
     furigana: これはいくらですか。
     translationVi: Cái này bao nhiêu tiền?
   - key: ja.sentence.sore-wa-hyaku-en-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: それは百円です。
     reading: それはひゃくえんです。
     furigana: それは百円[ひゃくえん]です。
     translationVi: Cái đó 100 yên.
   - key: ja.sentence.kono-hon-wa-sen-en-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: この本は千円です。
     reading: このほんはせんえんです。
     furigana: この本[ほん]は千円[せんえん]です。
     translationVi: Quyển sách này 1.000 yên.
   - key: ja.sentence.ano-tokei-wa-ichiman-en-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: あの時計は一万円です。
     reading: あのとけいはいちまんえんです。
     furigana: あの時計[とけい]は一万円[いちまんえん]です。
     translationVi: Chiếc đồng hồ kia 10.000 yên.
   - key: ja.sentence.kono-nooto-wa-nihyaku-en-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: このノートは二百円です。
     reading: このノートはにひゃくえんです。
     furigana: このノートは二百円[にひゃくえん]です。
     translationVi: Quyển vở này 200 yên.
   - key: ja.sentence.kono-kasa-wa-gohyaku-en-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: この傘は五百円です。
     reading: このかさはごひゃくえんです。
     furigana: この傘[かさ]は五百円[ごひゃくえん]です。
     translationVi: Chiếc ô này 500 yên.
   - key: ja.sentence.ano-hon-wa-gosen-en-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: あの本は五千円です。
     reading: あのほんはごせんえんです。
     furigana: あの本[ほん]は五千円[ごせんえん]です。
     translationVi: Quyển sách kia 5.000 yên.
   - key: ja.sentence.mise-wa-asoko-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 店はあそこです。
     reading: みせはあそこです。
     furigana: 店[みせ]はあそこです。
     translationVi: Cửa hàng ở đằng kia.
   - key: ja.sentence.are-wa-ikura-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: あれはいくらですか。
     reading: あれはいくらですか。
     furigana: あれはいくらですか。
     translationVi: Cái kia bao nhiêu tiền?
   - key: ja.sentence.ikura-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: いくらですか。
     reading: いくらですか。
     furigana: いくらですか。
     translationVi: Bao nhiêu tiền?
   - key: ja.sentence.gohyaku-en-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 五百円です。
     reading: ごひゃくえんです。
     furigana: 五百円[ごひゃくえん]です。
     translationVi: 500 yên.
   - key: ja.sentence.are-wa-sen-en-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: あれは千円です。
     reading: あれはせんえんです。
     furigana: あれは千円[せんえん]です。
     translationVi: Cái kia 1.000 yên.
   - key: ja.sentence.kore-wo-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: これをください。
     reading: これをください。
     furigana: これをください。
     translationVi: Cho tôi cái này.
   - key: ja.sentence.hon-wo-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: この本をください。
     reading: このほんをください。
     furigana: この本[ほん]をください。
     translationVi: Cho tôi quyển sách này.
   - key: ja.sentence.pan-wo-hitotsu-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: パンを一つください。
     reading: パンをひとつください。
     furigana: パンを一[ひと]つください。
     translationVi: Cho tôi một cái bánh mì.
   - key: ja.sentence.ocha-wo-futatsu-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: お茶を二つください。
     reading: おちゃをふたつください。
     furigana: お茶[ちゃ]を二[ふた]つください。
     translationVi: Cho tôi hai tách trà.
   - key: ja.sentence.nooto-wo-mittsu-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: ノートを三つください。
     reading: ノートをみっつください。
     furigana: ノートを三[みっ]つください。
     translationVi: Cho tôi ba quyển vở.
   - key: ja.sentence.watashi-wa-hon-wo-kaimasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 私は本を買います。
     reading: わたしはほんをかいます。
     furigana: 私[わたし]は本[ほん]を買[か]います。
     translationVi: Tôi mua sách.
   - key: ja.sentence.kasa-wo-kaimasen
-    status: draft
+    status: reviewed
     source: learnflow
     text: 傘を買いません。
     reading: かさをかいません。
     furigana: 傘[かさ]を買[か]いません。
     translationVi: Tôi không mua ô.
   - key: ja.sentence.mittsu-kaimasu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 三つ買います。
     reading: みっつかいます。
     furigana: 三[みっ]つ買[か]います。
     translationVi: Tôi mua ba cái.
   - key: ja.sentence.ikutsu-kaimasu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: いくつ買いますか。
     reading: いくつかいますか。
     furigana: いくつ買[か]いますか。
     translationVi: Bạn mua mấy cái?
   - key: ja.sentence.sumimasen-pan-wo-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: すみません、パンをください。
     reading: すみません、パンをください。
     furigana: すみません、パンをください。
     translationVi: Xin lỗi, cho tôi bánh mì.
   - key: ja.sentence.ikutsu-desu-ka
-    status: draft
+    status: reviewed
     source: learnflow
     text: いくつですか。
     reading: いくつですか。
     furigana: いくつですか。
     translationVi: Mấy cái ạ?
   - key: ja.sentence.futatsu-kudasai
-    status: draft
+    status: reviewed
     source: learnflow
     text: 二つください。
     reading: ふたつください。
     furigana: 二[ふた]つください。
     translationVi: Cho tôi hai cái.
   - key: ja.sentence.nihyaku-en-desu
-    status: draft
+    status: reviewed
     source: learnflow
     text: 二百円です。
     reading: にひゃくえんです。
     furigana: 二百円[にひゃくえん]です。
     translationVi: 200 yên.
-# N5 Unit 7 (mua sắm). AI-drafted, content-reviewer checked; status stays draft until a Japanese reader signs off.
-# Words come from the JLPT list (V22).
+# N5 Unit 7 (mua sắm). AI-drafted, content-reviewer checked; reviewed by AI only (D94).
+# Words: JMdict (n5-n4-remaining.words.tsv).
 words:
   - key: "ja.word.hyaku"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1488000"
     written: "百"
     reading: "ひゃく"
     meaningsVi: ["trăm", "một trăm"]
-    meaningsEn: ["hundred"]
+    meaningsEn: ["hundred, 100"]
     partOfSpeech: [numeral]
     level: n5
     note: "Số tròn trăm: 二百 (にひゃく), 五百 (ごひゃく); 三百 là さんびゃく, 六百 là ろっぴゃく, 八百 là はっぴゃく (đọc biến âm)."
   - key: "ja.word.sen"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1388740"
     written: "千"
     reading: "せん"
     meaningsVi: ["nghìn", "một nghìn"]
-    meaningsEn: ["thousand"]
+    meaningsEn: ["thousand, 1,000"]
     partOfSpeech: [numeral]
     level: n5
     note: "一千 thường nói là 千; 三千 là さんぜん, 八千 là はっせん (đọc biến âm)."
   - key: "ja.word.man"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1584460"
     written: "万"
     reading: "まん"
     meaningsVi: ["vạn", "mười nghìn"]
-    meaningsEn: ["ten thousand"]
+    meaningsEn: ["10,000, ten thousand"]
     partOfSpeech: [numeral]
     level: n5
     note: "Một vạn = 10.000: 一万 (いちまん), 一万円 = 10.000 yên. Tiếng Nhật đếm theo vạn, không theo nghìn."
   - key: "ja.word.en"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1175570"
     written: "～円"
     reading: "えん"
     meaningsVi: ["yên (tiền Nhật)", "đồng yên"]
-    meaningsEn: ["Yen"]
+    meaningsEn: ["yen (currency of Japan)"]
     partOfSpeech: [counter]
     level: n5
     note: "Đứng sau số: 百円 (ひゃくえん), 千円 (せんえん), 一万円 (いちまんえん)."
   - key: "ja.word.ikura"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1219980"
     reading: "いくら"
     meaningsVi: ["bao nhiêu (tiền)"]
-    meaningsEn: ["how much, how many"]
+    meaningsEn: ["how much"]
     partOfSpeech: [pronoun]
     level: n5
     note: "Hỏi giá tiền; không dùng để hỏi số lượng đếm được (dùng いくつ)."
   - key: "ja.word.mise"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1582120"
     written: "店"
     reading: "みせ"
     meaningsVi: ["cửa hàng", "quán"]
-    meaningsEn: ["store, shop"]
+    meaningsEn: ["store, shop, establishment, restaurant"]
     partOfSpeech: [noun]
     level: n5
   - key: "ja.word.kudasai"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1184270"
     written: "下さい"
     reading: "ください"
     meaningsVi: ["cho tôi", "xin hãy"]
-    meaningsEn: ["please give me (N)"]
+    meaningsEn: ["please (give me)"]
     partOfSpeech: [expression]
     level: n5
     note: "Thường viết bằng kana (ください). Đi với を: これをください."
   - key: "ja.word.kau"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1473740"
     written: "買う"
     reading: "かう"
     meaningsVi: ["mua"]
-    meaningsEn: ["to buy"]
+    meaningsEn: ["to buy, to purchase"]
     partOfSpeech: [verb]
     level: n5
     note: "Nhóm 1 (đổi う → い + ます): 買います."
   - key: "ja.word.hitotsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1160820"
     written: "一つ"
     reading: "ひとつ"
     meaningsVi: ["một cái"]
-    meaningsEn: ["one thing"]
+    meaningsEn: ["one"]
     partOfSpeech: [numeral]
     level: n5
   - key: "ja.word.futatsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1461160"
     written: "二つ"
     reading: "ふたつ"
     meaningsVi: ["hai cái"]
-    meaningsEn: ["two things"]
+    meaningsEn: ["two"]
     partOfSpeech: [numeral]
     level: n5
   - key: "ja.word.mittsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1299740"
     written: "三つ"
     reading: "みっつ"
     meaningsVi: ["ba cái"]
-    meaningsEn: ["three things"]
+    meaningsEn: ["three"]
     partOfSpeech: [numeral]
     level: n5
   - key: "ja.word.yottsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1307040"
     written: "四つ"
     reading: "よっつ"
     meaningsVi: ["bốn cái"]
-    meaningsEn: ["four things"]
+    meaningsEn: ["four, 4"]
     partOfSpeech: [numeral]
     level: n5
   - key: "ja.word.itsutsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1268070"
     written: "五つ"
     reading: "いつつ"
     meaningsVi: ["năm cái"]
-    meaningsEn: ["five things"]
+    meaningsEn: ["five"]
     partOfSpeech: [numeral]
     level: n5
   - key: "ja.word.muttsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1585315"
     written: "六つ"
     reading: "むっつ"
     meaningsVi: ["sáu cái"]
-    meaningsEn: ["six things"]
+    meaningsEn: ["six"]
     partOfSpeech: [numeral]
     level: n5
   - key: "ja.word.nanatsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1319220"
     written: "七つ"
     reading: "ななつ"
     meaningsVi: ["bảy cái"]
-    meaningsEn: ["seven things"]
+    meaningsEn: ["seven"]
     partOfSpeech: [numeral]
     level: n5
   - key: "ja.word.yattsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1583095"
     written: "八つ"
     reading: "やっつ"
     meaningsVi: ["tám cái"]
-    meaningsEn: ["eight things"]
+    meaningsEn: ["eight"]
     partOfSpeech: [numeral]
     level: n5
   - key: "ja.word.kokonotsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1243600"
     written: "九つ"
     reading: "ここのつ"
     meaningsVi: ["chín cái"]
-    meaningsEn: ["nine things"]
+    meaningsEn: ["nine"]
     partOfSpeech: [numeral]
     level: n5
   - key: "ja.word.too"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1579840"
     written: "十"
     reading: "とお"
     meaningsVi: ["mười cái"]
-    meaningsEn: ["ten (~)"]
+    meaningsEn: ["ten, 10"]
     partOfSpeech: [numeral]
     level: n5
     note: "Mười cái: 十 đọc とお (không phải じゅう) trong cách đếm つ."
   - key: "ja.word.ikutsu"
-    status: draft
-    source: ai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1219960"
     reading: "いくつ"
     meaningsVi: ["mấy cái", "bao nhiêu tuổi"]
-    meaningsEn: ["how many, how old"]
+    meaningsEn: ["how many", "how old"]
     partOfSpeech: [pronoun]
     level: n5
     note: "Hỏi số lượng đồ vật (đếm bằng つ) hoặc hỏi tuổi (いくつですか)."
@@ -463,7 +482,7 @@ passages:
     lesson: ja.n5.u07.l01
     kind: dialogue
     title: Hỏi giá ở cửa hàng
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.kore-wa-ikura-desu-ka }
@@ -474,7 +493,7 @@ passages:
     lesson: ja.n5.u07.l02
     kind: dialogue
     title: Ở tiệm bánh
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Mai', sentence: ja.sentence.sumimasen-pan-wo-kudasai }

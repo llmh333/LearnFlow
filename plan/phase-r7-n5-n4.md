@@ -48,7 +48,7 @@
 - [x] Unit 4–6: giờ và thứ, động từ ます, tính từ (#129–#131), đã qua `content-reviewer`, trạng thái `draft`
 - [x] Unit 7–8: mua sắm và giá, có/ở và vị trí (#132, #133), `draft`
 - [x] Unit 9–10: quá khứ, muốn và rủ (#135, #136), `draft`. Thứ tự chủ đề khác bản thiết kế ở trên (thuận ngữ pháp hơn). Các unit viết tay (câu `source: learnflow`, từ lấy từ danh sách JLPT V22 nhưng ghi `source: ai`), chưa có kanji mới; còn thiếu: kanji N5 còn lại, câu Tatoeba, và giấy phép danh sách Waller chưa xác minh
-- [ ] Lấy lại từ của unit 4–10 và N4 unit 1 từ JMdict (đang theo danh sách Waller, V22), rồi chuyển `reviewed` — nội dung đã được AI duyệt và sửa ở #164 (D94); kiểm tra `GrammarClozeContentTest` chạy cả nội dung mới
+- [x] Lấy lại từ của unit 4–10 và N4 unit 1 từ JMdict (thay danh sách Waller, V22), chuyển `reviewed` (#167) — do AI duyệt theo uỷ quyền (D94), chưa có người biết tiếng Nhật duyệt; kiểm tra `GrammarClozeContentTest` chạy cả nội dung mới
 
 ### D. N4 và xếp lớp — `phase/r7-n4-start`
 - [x] `ja.course.n4` + unit 1 nháp (thể て)
