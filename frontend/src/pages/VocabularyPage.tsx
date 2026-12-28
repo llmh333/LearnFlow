@@ -28,6 +28,7 @@ import {
 } from '@ant-design/icons'
 import { Flowy } from '@/assets'
 import { ApiError } from '@/api/client'
+import { readingLang } from '@/lib/languages'
 import { spokenText } from '@/lib/speech'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { WordStrokeOrder } from '@/components/review/WordStrokeOrder'
@@ -207,11 +208,17 @@ export function VocabularyPage() {
           />
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-base font-black text-slate-900 dark:text-white">
+              <span
+                lang={selectedLanguageCode || undefined}
+                className="text-base font-black text-slate-900 dark:text-white"
+              >
                 {record.written || record.reading}
               </span>
               {record.written && (
-                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                <span
+                  lang={readingLang(selectedLanguageCode)}
+                  className="text-xs font-semibold text-slate-400 dark:text-slate-500"
+                >
                   [{record.reading}]
                 </span>
               )}
@@ -559,16 +566,25 @@ export function VocabularyPage() {
                         <div className="my-2">
                           {word.written ? (
                             <div>
-                              <p className="text-xs font-bold text-[#58CC02] dark:text-[#79e32a] tracking-wide">
+                              <p
+                                lang={readingLang(selectedLanguageCode)}
+                                className="text-xs font-bold text-[#58CC02] dark:text-[#79e32a] tracking-wide"
+                              >
                                 {word.reading}
                               </p>
-                              <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-0.5 group-hover:text-[#58CC02] transition-colors">
+                              <h3
+                                lang={selectedLanguageCode || undefined}
+                                className="text-2xl font-black text-slate-900 dark:text-white mt-0.5 group-hover:text-[#58CC02] transition-colors"
+                              >
                                 {word.written}
                               </h3>
                             </div>
                           ) : (
                             <div>
-                              <h3 className="text-2xl font-black text-slate-900 dark:text-white group-hover:text-[#58CC02] transition-colors">
+                              <h3
+                                lang={selectedLanguageCode || undefined}
+                                className="text-2xl font-black text-slate-900 dark:text-white group-hover:text-[#58CC02] transition-colors"
+                              >
                                 {word.reading}
                               </h3>
                             </div>
@@ -699,7 +715,10 @@ export function VocabularyPage() {
                 </div>
 
                 <div className="flex items-baseline gap-3 pt-1">
-                  <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
+                  <h2
+                    lang={selectedLanguageCode || undefined}
+                    className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white"
+                  >
                     {wordDetail.written || wordDetail.reading}
                   </h2>
                   <PronounceButton
@@ -710,7 +729,8 @@ export function VocabularyPage() {
 
                 {wordDetail.written && (
                   <p className="text-sm font-bold text-[#58CC02] dark:text-[#79e32a]">
-                    Phiên âm: {wordDetail.reading}
+                    Phiên âm:{' '}
+                    <span lang={readingLang(selectedLanguageCode)}>{wordDetail.reading}</span>
                   </p>
                 )}
                 <Button
@@ -815,11 +835,17 @@ export function VocabularyPage() {
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-sm font-black text-slate-900 dark:text-white">
+                          <p
+                            lang={selectedLanguageCode || undefined}
+                            className="text-sm font-black text-slate-900 dark:text-white"
+                          >
                             {ex.text}
                           </p>
                           {ex.reading && (
-                            <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                            <p
+                              lang={readingLang(selectedLanguageCode)}
+                              className="text-xs font-semibold text-slate-400 dark:text-slate-500"
+                            >
                               {ex.reading}
                             </p>
                           )}

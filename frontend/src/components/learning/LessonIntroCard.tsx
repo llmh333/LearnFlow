@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { WordStrokeOrder } from '@/components/review/WordStrokeOrder'
 import { RubyText } from './RubyText'
+import { readingLang } from '@/lib/languages'
 import { spokenText } from '@/lib/speech'
 import type { IntroItem } from '@/lib/lessonItems'
 import type { GrammarItem, SentenceItem } from '@/types/domain'
@@ -26,7 +27,7 @@ function Sentence({ sentence }: { sentence: SentenceItem }) {
         <PronounceButton word={sentence.text} languageCode={study.code} />
       </Flex>
       {sentence.reading && (
-        <span lang={study.code || undefined} className="text-xs text-slate-500 dark:text-slate-400">
+        <span lang={readingLang(study.code)} className="text-xs text-slate-500 dark:text-slate-400">
           {sentence.reading}
         </span>
       )}

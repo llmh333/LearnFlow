@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Flex } from 'antd'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { useStudyLanguage } from '@/hooks/useLanguages'
+import { cn } from '@/lib/cn'
 import { speechProblem } from '@/hooks/usePronunciation'
 import { speak } from '@/lib/speech'
 import { RubyText } from './RubyText'
@@ -97,7 +98,8 @@ export function IpaText({ ipa, className }: { ipa: string; className?: string })
   const pinyin = study.code === 'zh'
   return (
     <span
-      className={`font-sans text-slate-500 dark:text-slate-400 ${className ?? ''}`}
+      lang={pinyin ? 'zh-Latn' : undefined}
+      className={cn(!pinyin && 'font-sans', 'text-slate-500 dark:text-slate-400', className)}
       aria-label={`${pinyin ? 'Pinyin' : 'Phát âm'} ${ipa}`}
     >
       {pinyin ? ipa : `/${ipa}/`}
