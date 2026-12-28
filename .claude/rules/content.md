@@ -155,12 +155,12 @@ chữ/âm đã dạy tới unit đó (không vượt nội dung unit dạy).
 
 | Nguồn | Giấy phép | Phải làm |
 |---|---|---|
-| JMdict, KANJIDIC2 | CC BY-SA 4.0 | Ghi nguồn; dữ liệu phái sinh giữ CC BY-SA. Không dùng số liệu tần suất của Halpern |
+| JMdict, KANJIDIC2 | CC BY-SA 4.0 | Ghi nguồn; dữ liệu phái sinh giữ CC BY-SA. Không dùng số liệu tần suất của Halpern. Kiểm tra bản mới mỗi tháng: `ja/check-dictionary-updates.ts` (D110); thêm từ JMdict thì chạy lại với `--update yes` |
 | Tatoeba | CC BY 2.0 FR (một phần CC0) | Ghi nguồn và link; không dùng audio của Tatoeba |
 | Wiktionary (qua kaikki.org) | CC BY-SA 4.0 | Ghi nguồn; dữ liệu phái sinh (IPA, dạng từ) giữ CC BY-SA. Không dùng audio |
 | CEFR-J Wordlist 1.5 | Miễn phí cho nghiên cứu và thương mại, có trích dẫn | Trích dẫn: "The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies." |
 | Danh sách JLPT của Waller | CC BY theo các repo phân phối lại (chưa xác minh trực tiếp; tanos.co.uk không truy cập được) | Đã nạp N5/N4 ở `DRAFT` bằng migration V21–V23. **Xác minh giấy phép (và việc nghĩa tiếng Anh có lấy từ JMdict, CC BY-SA, hay không) trước khi chuyển sang `reviewed`**. Từ đưa vào khoá học phải lấy lại từ JMdict (`scripts/content/ja/import-jmdict.ts`), như N5 unit 0, 2–10 và N4 unit 1 |
-| AnimCJK | LGPL / Arphic | Giữ dòng giấy phép ở đầu mỗi SVG và `LGPL.txt` trong `frontend/public/stroke-order/`; Kanji (dạng Nhật) ở thư mục con `ja/`, chữ Hán (dạng Trung) ở ngoài. Thêm từ/chữ mới thì chạy `scripts/vendor-stroke-order-svgs.mjs`; giao diện không còn hiện dòng ghi nguồn (D43) |
+| AnimCJK | LGPL / Arphic | Giữ dòng giấy phép ở đầu mỗi SVG và hai tệp `LGPL.txt`, `ARPHICPL.TXT` (không sửa) trong `frontend/public/stroke-order/`; Kanji (dạng Nhật) ở thư mục con `ja/`, chữ Hán (dạng Trung) ở ngoài. Thêm từ/chữ mới thì chạy `scripts/vendor-stroke-order-svgs.mjs`; giao diện không còn hiện dòng ghi nguồn (D43) |
 
 ## Quy trình
 

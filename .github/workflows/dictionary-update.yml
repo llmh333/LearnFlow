@@ -1,0 +1,60 @@
+name: Dictionary update
+
+# The JMdict/KANJIDIC2 licence asks apps to keep the data up to date (plan/data-licences.md, L4).
+# Once a month this compares the entries used in lessons with the latest release and opens an issue
+# listing what changed. Content is never edited automatically: every change needs a review.
+on:
+  schedule:
+    - cron: "0 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: dictionary-update
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download the latest dictionaries
+        run: |
+          mkdir dict
+          gh release download --repo scriptin/jmdict-simplified --dir dict \
+            --pattern 'jmdict-eng-[0-9]*.json.tgz' --pattern 'kanjidic2-en-[0-9]*.json.tgz'
+          for f in dict/*.tgz; do tar -xzf "$f" -C dict; done
+
+      - name: Compare with the lessons
+        run: |
+          node scripts/content/ja/check-dictionary-updates.ts \
+            --jmdict dict/jmdict-eng-[0-9]*.json --kanjidic dict/kanjidic2-en-[0-9]*.json \
+            --report report.md | tee summary.txt
+
+      - name: Open or refresh the issue
+        run: |
+          if [ ! -s report.md ]; then echo "Nothing to do"; exit 0; fi
+          title="Dictionary update: entries used in lessons changed"
+          {
+            cat summary.txt
+            echo
+            echo "Update the content where it matters, then run the script with \`--update yes\`"
+            echo "(see scripts/content/README.md) and commit the snapshot."
+            echo
+            head -c 60000 report.md
+          } > body.md
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi

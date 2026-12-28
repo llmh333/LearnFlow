@@ -16,6 +16,7 @@ nguồn (tải về, không commit)  →  import-*.ts  →  candidates.json  →
 | `ja/import-kanjidic.ts --input kanjidic2-en.json --level N5 --out kanji.json` | KANJIDIC2 JSON (jmdict-simplified) | chữ Hán theo cấp, kèm âm Hán Việt, `readings` on/kun, số nét |
 | `ja/import-jmdict.ts --input jmdict-eng.json --words words.tsv --out words.json` | JMdict JSON + danh sách từ | id JMdict, từ loại, nghĩa tiếng Anh (nghĩa đầu tiên) |
 | `ja/import-tatoeba.ts --sentences … --vie-links … --vie … --eng-links … --eng … --words words.tsv --out s.json` | file per-language của Tatoeba | câu ngắn chứa từ, kèm id + tác giả (CC BY) |
+| `ja/check-dictionary-updates.ts --jmdict jmdict-eng.json --kanjidic kanjidic2-en.json --report report.md [--update yes]` | JMdict, KANJIDIC2 JSON mới nhất | từ và chữ Hán đang dạy đã đổi trong từ điển; `--update yes` lưu mốc so sánh mới vào `data/ja-dictionary-snapshot.json` |
 | `en/import-wiktionary.ts --fetch <dir> --words words.tsv` | danh sách từ | tải trang từng từ của kaikki.org (bỏ qua file đã có) |
 | `en/import-wiktionary.ts --dir <dir> --words words.tsv --cefrj cefrj.csv --fix fixes.tsv --out words.json` | trang kaikki + CEFR-J | IPA giọng Mỹ, từ loại, dạng bất quy tắc, cấp CEFR-J; báo từ thiếu IPA hoặc không phải A1 |
 | `en/import-tatoeba.ts --eng … --vie … --links … --words words.tsv --out s.json` | file per-language của Tatoeba | câu Anh ngắn có bản dịch Việt, kèm id + tác giả hai câu |
@@ -41,6 +42,12 @@ Tiếng Anh: `words.tsv` là `key<TAB>written<TAB>từ loại<TAB>unit`; `fixes.
 
 Không có `--vi`: `npm install` trong thư mục này, rồi đăng nhập (`ANTHROPIC_API_KEY` hoặc `ant auth login`).
 Mặc định model `claude-opus-5-5`. Header của YAML ghi model và prompt đã dùng.
+
+## Cập nhật từ điển hằng tháng
+
+`.github/workflows/dictionary-update.yml` chạy ngày 1 mỗi tháng (hoặc bấm chạy tay) và mở một issue nếu có mục đã đổi.
+Xử lý: sửa nội dung nếu thay đổi ảnh hưởng tới người học (qua `content-reviewer`), chạy script với `--update yes`, commit
+cả tệp mốc. Thêm từ mới lấy từ JMdict thì cũng chạy `--update yes`.
 
 ## Test
 
