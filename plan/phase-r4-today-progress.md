@@ -106,7 +106,7 @@ Từ `dev`, mỗi branch một PR, merge theo thứ tự:
 
 ### F. Việc còn mở từ R1–R3
 - [x] (Người làm) duyệt Kana + N5 Unit 0–1 sang `reviewed`; xác minh giấy phép Waller
-- [x] Vendor SVG nét chữ Kana (cần đồng ý tải ~180 file từ CDN AnimCJK)
+- [x] Vendor SVG nét chữ Kana (tick sớm; thực tế xong 2026-12-28, 126 file còn thiếu)
 - [x] Chạy thật với backend (cần Docker cho Postgres local)
 
 ### G. Cổng kiểm tra và đóng phase

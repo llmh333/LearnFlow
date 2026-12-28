@@ -101,7 +101,7 @@ Từ `dev`, mỗi branch một PR, merge theo thứ tự:
       ở `lessonQuiz.test.ts`; `LessonPlayer.test.tsx` chơi trọn một bài từ vựng
 
 ### F. Việc R2 còn mở
-- [ ] Vendor SVG nét chữ Kana (cần đồng ý tải ~180 file từ CDN AnimCJK)
+- [x] Vendor SVG nét chữ Kana (2026-12-28, người dùng đồng ý; 126 file còn thiếu)
 - [ ] Chạy thật với backend: người dùng mới học hết Hiragana, ôn được (cần Docker cho Postgres local)
 
 ### G. Cổng kiểm tra và đóng phase
