@@ -432,7 +432,8 @@ public class SrsService {
                                 ChoiceBuilder.options(
                                         meaning,
                                         pool.stream()
-                                                .filter(p -> !p.id().equals(w.id()))
+                                                // Homophones (他／她) would both be right when heard.
+                                                .filter(p -> !p.reading().equals(w.reading()))
                                                 .map(p -> p.meaningsVi().getFirst())
                                                 .filter(m -> !overlapsAny(m, w.meaningsVi()))
                                                 .toList(),

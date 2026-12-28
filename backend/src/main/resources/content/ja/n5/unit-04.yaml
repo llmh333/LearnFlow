@@ -98,9 +98,9 @@ grammar:
     status: draft
     source: ai
     pattern: N でした ・ N でしたか
-    meaningVi: là N (quá khứ) ・ đã là N à?
+    meaningVi: là N (trong quá khứ) ・ có phải là N không? (trong quá khứ)
     explanationVi: >-
-      Quá khứ của です là でした. Hỏi quá khứ thêm か: 昨日は水曜日でしたか。Dùng cho cả thời điểm: 昨日は日曜日でした。(Hôm qua là Chủ nhật.) Tiếng Nhật đánh dấu thì ngay trên です (でした), còn tiếng Việt không có dấu hiệu thì. Phủ định quá khứ (じゃありませんでした) học sau.
+      Quá khứ của です là でした. Hỏi quá khứ thêm か: 昨日は水曜日でしたか。Dùng cho cả thời điểm: 昨日は日曜日でした。(Hôm qua là Chủ nhật.) Tiếng Nhật đánh dấu thì ngay trên です (でした), còn tiếng Việt vẫn nói "là" cho cả hiện tại và quá khứ. Phủ định quá khứ (じゃありませんでした) học sau.
     level: n5
     examples:
       - ja.sentence.kinou-nichiyoubi-deshita
@@ -161,7 +161,7 @@ sentences:
     text: 三時半ですか。ありがとうございます。
     reading: さんじはんですか。ありがとうございます。
     furigana: 三時半[さんじはん]ですか。ありがとうございます。
-    translationVi: 3 giờ rưỡi à? Cảm ơn bạn.
+    translationVi: 3 giờ rưỡi ạ? Cảm ơn ạ.
   - key: ja.sentence.gozen-kuji
     status: draft
     source: learnflow

@@ -1,4 +1,4 @@
-# HSK 1 Unit 3 — Thời gian, nơi chốn và việc làm hằng ngày (R9). Words: unit-00-03.words.yaml. AI-drafted; a person must review before reviewed.
+# HSK 1 Unit 3 — Thời gian, nơi chốn và việc làm hằng ngày (R9). Words: unit-00-03.words.yaml. AI-drafted, reviewed by AI only (D94).
 units:
   - key: zh.hsk1.u03
     course: zh.course.hsk1
@@ -6,15 +6,15 @@ units:
     title: Thời gian, nơi chốn và việc làm hằng ngày
     description: Nói giờ, ngày tháng, ở đâu, đi đâu và những việc muốn làm hoặc biết làm.
     canDo:
-      - 'Hỏi và nói giờ: 现在几点？现在八点。'
-      - 'Nói thứ và ngày tháng: 今天是星期五。'
-      - 'Nói ở đâu và đi đâu: 我在学校。我去学校。'
-      - 'Nói muốn hoặc biết làm gì: 我想学习汉语。我会读。'
-    status: draft
+      - 'Hỏi và nói được giờ: 现在几点？现在八点。'
+      - 'Nói được thứ và ngày tháng: 今天是星期五。'
+      - 'Nói được ở đâu và đi đâu: 我在学校。我去学校。'
+      - 'Nói được muốn hoặc biết làm gì: 我想学习汉语。我会读。'
+    status: reviewed
     lessons:
       - key: zh.hsk1.u03.l01
         title: Giờ và ngày
-        status: draft
+        status: reviewed
         items:
           - zh.word.xian-zai
           - zh.word.dian
@@ -47,7 +47,7 @@ units:
           - zh.sentence.xiexie
       - key: zh.hsk1.u03.l02
         title: Ở đâu, đi đâu
-        status: draft
+        status: reviewed
         items:
           - zh.word.zai
           - zh.word.qu
@@ -69,7 +69,7 @@ units:
           - zh.sentence.zaijian
       - key: zh.hsk1.u03.l03
         title: Việc hằng ngày
-        status: draft
+        status: reviewed
         items:
           - zh.word.hui
           - zh.word.xiang
@@ -89,7 +89,7 @@ units:
           - zh.sentence.wo-bu-hui-xie
           - zh.sentence.ta-zai-shuohua
           - zh.sentence.wo-xiang-kan-shu
-          - zh.sentence.wo-kanjian-ta
+          - zh.sentence.wo-mei-kanjian-ta
           - zh.sentence.wo-xiang-ting-hanyu
           - zh.sentence.wo-xiang-shuijiao
           - zh.sentence.wo-shi-dian-shuijiao
@@ -101,22 +101,22 @@ units:
 
 grammar:
   - key: zh.grammar.time-word
-    status: draft
+    status: reviewed
     source: ai
     pattern: 现在 + Num + 点 ・ S + Time + V + N
     meaningVi: bây giờ … giờ ・ S + lúc nào + làm gì
     explanationVi: >-
       Giờ nói bằng số + 点 (diǎn): 现在八点。Hỏi giờ: 现在几点？ Từ chỉ thời gian đặt trước động từ (khác tiếng
       Việt hay đặt cuối): 我八点睡觉 = tôi ngủ lúc tám giờ, 明天我去学校 = ngày mai tôi đi học. Từ chỉ thời gian
-      có thể đứng trước hoặc sau chủ ngữ nhưng không đứng sau động từ. Thứ trong tuần: 星期 + số: 星期一 …
-      星期五. Ngày tháng nói theo thứ tự lớn → nhỏ: 十二月八日.
+      có thể đứng trước hoặc sau chủ ngữ nhưng không đứng sau động từ. Thứ trong tuần: 星期 + số: 星期一 (thứ Hai) …
+      星期六 (thứ Bảy); Chủ nhật là 星期天. Hai giờ nói 两点 (liǎng diǎn), không nói 二点. Ngày tháng nói theo thứ tự lớn → nhỏ: 十二月八日.
     level: hsk1
     examples:
       - zh.sentence.xianzai-ji-dian
       - zh.sentence.xianzai-ba-dian
       - zh.sentence.wo-shi-dian-shuijiao
   - key: zh.grammar.zai-place
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + 在 + Place ・ S + 不在 + Place ・ S + 在 + Place + V
     meaningVi: S ở Place ・ S không ở Place ・ S làm V ở Place
@@ -131,14 +131,13 @@ grammar:
       - zh.sentence.ta-bu-zai-xuexiao
       - zh.sentence.wo-zhu-zai-beijing
   - key: zh.grammar.hui-xiang
-    status: draft
+    status: reviewed
     source: ai
     pattern: S + 会 + V ・ S + 想 + V ・ S + 不 + 会／想 + V
     meaningVi: S biết V ・ S muốn V ・ S không biết／không muốn V
     explanationVi: >-
       想 (xiǎng) + động từ = muốn làm gì: 我想睡觉。会 (huì) + động từ = biết làm gì nhờ đã học, hoặc sẽ làm
-      gì: 我会读。Phủ định đặt 不 trước 想 hoặc 会: 我不想去, 我不会写. Động từ đứng ngay sau 想 và 会, không cần thêm
-      từ nối nào như "để" hay "thì" trong tiếng Việt.
+      gì: 我会读。Phủ định đặt 不 trước 想 hoặc 会: 我不想去, 我不会写. Động từ đứng ngay sau 想 và 会, giống tiếng Việt: muốn ngủ, biết đọc.
     level: hsk1
     examples:
       - zh.sentence.wo-xiang-shuijiao
@@ -147,223 +146,223 @@ grammar:
 
 sentences:
   - key: zh.sentence.xianzai-ji-dian
-    status: draft
+    status: reviewed
     source: ai
     text: '现在几点？'
     reading: 'Xiànzài jǐ diǎn?'
     translationVi: 'Bây giờ mấy giờ?'
   - key: zh.sentence.xianzai-ba-dian
-    status: draft
+    status: reviewed
     source: ai
     text: '现在八点。'
     reading: 'Xiànzài bā diǎn.'
     translationVi: 'Bây giờ là tám giờ.'
   - key: zh.sentence.xianzai-shi-shangwu
-    status: draft
+    status: reviewed
     source: ai
     text: '现在是上午。'
     reading: 'Xiànzài shì shàngwǔ.'
     translationVi: 'Bây giờ là buổi sáng.'
   - key: zh.sentence.xianzai-shi-xiawu-san-dian
-    status: draft
+    status: reviewed
     source: ai
     text: '现在是下午三点。'
     reading: 'Xiànzài shì xiàwǔ sān diǎn.'
     translationVi: 'Bây giờ là ba giờ chiều.'
   - key: zh.sentence.zhongwu-shi-er-dian
-    status: draft
+    status: reviewed
     source: ai
     text: '中午十二点。'
     reading: 'Zhōngwǔ shí''èr diǎn.'
     translationVi: 'Mười hai giờ trưa.'
   - key: zh.sentence.jintian-shi-xingqi-wu
-    status: draft
+    status: reviewed
     source: ai
     text: '今天是星期五。'
     reading: 'Jīntiān shì xīngqī wǔ.'
     translationVi: 'Hôm nay là thứ Sáu.'
   - key: zh.sentence.mingtian-shi-xingqi-liu
-    status: draft
+    status: reviewed
     source: ai
     text: '明天是星期六。'
     reading: 'Míngtiān shì xīngqī liù.'
     translationVi: 'Ngày mai là thứ Bảy.'
   - key: zh.sentence.zuotian-shi-xingqi-si
-    status: draft
+    status: reviewed
     source: ai
     text: '昨天是星期四。'
     reading: 'Zuótiān shì xīngqī sì.'
     translationVi: 'Hôm qua là thứ Năm.'
   - key: zh.sentence.jintian-shi-shi-er-yue-ba-ri
-    status: draft
+    status: reviewed
     source: ai
     text: '今天是十二月八日。'
     reading: 'Jīntiān shì shí''èr yuè bā rì.'
     translationVi: 'Hôm nay là ngày tám tháng mười hai.'
   - key: zh.sentence.yi-nian-you-shi-er-ge-yue
-    status: draft
+    status: reviewed
     source: ai
     text: '一年有十二个月。'
     reading: 'Yī nián yǒu shí''èr gè yuè.'
     translationVi: 'Một năm có mười hai tháng.'
   - key: zh.sentence.ni-shenme-shihou-gongzuo
-    status: draft
+    status: reviewed
     source: ai
     text: '你什么时候工作？'
     reading: 'Nǐ shénme shíhou gōngzuò?'
     translationVi: 'Khi nào bạn làm việc?'
   - key: zh.sentence.jintian-xingqi-ji
-    status: draft
+    status: reviewed
     source: ai
     text: '今天星期几？'
     reading: 'Jīntiān xīngqī jǐ?'
     translationVi: 'Hôm nay là thứ mấy?'
   - key: zh.sentence.jintian-xingqi-wu-mingtian-xingqi-liu
-    status: draft
+    status: reviewed
     source: ai
     text: '今天星期五。明天星期六。'
     reading: 'Jīntiān xīngqī wǔ. Míngtiān xīngqī liù.'
     translationVi: 'Hôm nay thứ Sáu. Ngày mai thứ Bảy.'
   - key: zh.sentence.wo-zai-jia
-    status: draft
+    status: reviewed
     source: ai
     text: '我在家。'
     reading: 'Wǒ zài jiā.'
     translationVi: 'Tôi ở nhà.'
   - key: zh.sentence.ta-bu-zai-xuexiao
-    status: draft
+    status: reviewed
     source: ai
     text: '他不在学校。'
     reading: 'Tā bù zài xuéxiào.'
     translationVi: 'Anh ấy không ở trường.'
   - key: zh.sentence.ta-zai-xuexiao
-    status: draft
+    status: reviewed
     source: ai
     text: '她在学校。'
     reading: 'Tā zài xuéxiào.'
     translationVi: 'Cô ấy ở trường.'
   - key: zh.sentence.ni-qu-xuexiao-ma
-    status: draft
+    status: reviewed
     source: ai
     text: '你去学校吗？'
     reading: 'Nǐ qù xuéxiào ma?'
     translationVi: 'Bạn có đi học không?'
   - key: zh.sentence.wo-qu-xuexiao
-    status: draft
+    status: reviewed
     source: ai
     text: '我去学校。'
     reading: 'Wǒ qù xuéxiào.'
     translationVi: 'Tôi đi học.'
   - key: zh.sentence.ta-mingtian-lai
-    status: draft
+    status: reviewed
     source: ai
     text: '他明天来。'
     reading: 'Tā míngtiān lái.'
     translationVi: 'Ngày mai anh ấy đến.'
   - key: zh.sentence.wo-xiawu-hui-jia
-    status: draft
+    status: reviewed
     source: ai
     text: '我下午回家。'
     reading: 'Wǒ xiàwǔ huí jiā.'
     translationVi: 'Buổi chiều tôi về nhà.'
   - key: zh.sentence.ni-shenme-shihou-hui-jia
-    status: draft
+    status: reviewed
     source: ai
     text: '你什么时候回家？'
     reading: 'Nǐ shénme shíhou huí jiā?'
     translationVi: 'Khi nào bạn về nhà?'
   - key: zh.sentence.wo-zhu-zai-beijing
-    status: draft
+    status: reviewed
     source: ai
     text: '我住在北京。'
     reading: 'Wǒ zhù zài Běijīng.'
     translationVi: 'Tôi sống ở Bắc Kinh.'
   - key: zh.sentence.wo-jia-zai-beijing
-    status: draft
+    status: reviewed
     source: ai
     text: '我家在北京。'
     reading: 'Wǒ jiā zài Běijīng.'
     translationVi: 'Nhà tôi ở Bắc Kinh.'
   - key: zh.sentence.wo-xiang-xuexi-hanyu
-    status: draft
+    status: reviewed
     source: ai
     text: '我想学习汉语。'
-    reading: 'Wǒ xiǎng xuéxí hànyǔ.'
+    reading: 'Wǒ xiǎng xuéxí Hànyǔ.'
     translationVi: 'Tôi muốn học tiếng Trung.'
   - key: zh.sentence.wo-hui-du
-    status: draft
+    status: reviewed
     source: ai
     text: '我会读。'
     reading: 'Wǒ huì dú.'
     translationVi: 'Tôi biết đọc.'
   - key: zh.sentence.wo-bu-hui-xie
-    status: draft
+    status: reviewed
     source: ai
     text: '我不会写。'
     reading: 'Wǒ bù huì xiě.'
     translationVi: 'Tôi không biết viết.'
   - key: zh.sentence.ta-zai-shuohua
-    status: draft
+    status: reviewed
     source: ai
     text: '他在说话。'
     reading: 'Tā zài shuōhuà.'
     translationVi: 'Anh ấy đang nói chuyện.'
   - key: zh.sentence.wo-xiang-kan-shu
-    status: draft
+    status: reviewed
     source: ai
     text: '我想看书。'
     reading: 'Wǒ xiǎng kàn shū.'
     translationVi: 'Tôi muốn đọc sách.'
-  - key: zh.sentence.wo-kanjian-ta
-    status: draft
+  - key: zh.sentence.wo-mei-kanjian-ta
+    status: reviewed
     source: ai
-    text: '我看见她。'
-    reading: 'Wǒ kànjiàn tā.'
-    translationVi: 'Tôi nhìn thấy cô ấy.'
+    text: '我没看见她。'
+    reading: 'Wǒ méi kànjiàn tā.'
+    translationVi: 'Tôi không nhìn thấy cô ấy.'
   - key: zh.sentence.wo-xiang-ting-hanyu
-    status: draft
+    status: reviewed
     source: ai
     text: '我想听汉语。'
-    reading: 'Wǒ xiǎng tīng hànyǔ.'
+    reading: 'Wǒ xiǎng tīng Hànyǔ.'
     translationVi: 'Tôi muốn nghe tiếng Trung.'
   - key: zh.sentence.wo-xiang-shuijiao
-    status: draft
+    status: reviewed
     source: ai
     text: '我想睡觉。'
     reading: 'Wǒ xiǎng shuìjiào.'
     translationVi: 'Tôi muốn đi ngủ.'
   - key: zh.sentence.wo-shi-dian-shuijiao
-    status: draft
+    status: reviewed
     source: ai
     text: '我十点睡觉。'
     reading: 'Wǒ shí diǎn shuìjiào.'
     translationVi: 'Tôi ngủ lúc mười giờ.'
   - key: zh.sentence.qing-kai-dianshi
-    status: draft
+    status: reviewed
     source: ai
     text: '请开电视。'
     reading: 'Qǐng kāi diànshì.'
     translationVi: 'Làm ơn bật ti vi.'
   - key: zh.sentence.wo-xiang-da-dianhua
-    status: draft
+    status: reviewed
     source: ai
     text: '我想打电话。'
     reading: 'Wǒ xiǎng dǎ diànhuà.'
     translationVi: 'Tôi muốn gọi điện thoại.'
   - key: zh.sentence.ni-hui-xie-ma
-    status: draft
+    status: reviewed
     source: ai
     text: '你会写吗？'
     reading: 'Nǐ huì xiě ma?'
     translationVi: 'Bạn biết viết không?'
   - key: zh.sentence.wo-shi-xuesheng-wo-xiang-xuexi-hanyu
-    status: draft
+    status: reviewed
     source: ai
     text: '我是学生，我想学习汉语。'
-    reading: 'Wǒ shì xuésheng, wǒ xiǎng xuéxí hànyǔ.'
+    reading: 'Wǒ shì xuésheng, wǒ xiǎng xuéxí Hànyǔ.'
     translationVi: 'Tôi là học sinh, tôi muốn học tiếng Trung.'
   - key: zh.sentence.wo-hui-du-wo-bu-hui-xie
-    status: draft
+    status: reviewed
     source: ai
     text: '我会读，我不会写。'
     reading: 'Wǒ huì dú, wǒ bù huì xiě.'
@@ -374,7 +373,7 @@ passages:
     lesson: zh.hsk1.u03.l01
     kind: dialogue
     title: Mấy giờ rồi?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Wang', sentence: zh.sentence.xianzai-ji-dian }
@@ -386,7 +385,7 @@ passages:
     lesson: zh.hsk1.u03.l02
     kind: dialogue
     title: Đi đâu đấy?
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { speaker: 'Wang', sentence: zh.sentence.ni-qu-xuexiao-ma }
@@ -398,7 +397,7 @@ passages:
     lesson: zh.hsk1.u03.l03
     kind: reading
     title: Lan học tiếng Trung
-    status: draft
+    status: reviewed
     source: ai
     lines:
       - { sentence: zh.sentence.wo-shi-xuesheng-wo-xiang-xuexi-hanyu }

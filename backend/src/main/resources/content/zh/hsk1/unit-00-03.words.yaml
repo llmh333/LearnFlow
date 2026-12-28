@@ -1,18 +1,18 @@
 # HSK 1 words (R9, D81–D83). Headwords from complete-hsk-vocabulary (old-1 = HSK 2.0 level 1, MIT);
-# Pinyin and Vietnamese meanings written by LearnFlow with AI assistance — a person must review before "reviewed".
+# Pinyin and Vietnamese meanings written by LearnFlow with AI assistance; reviewed by AI only (D94).
 words:
   - key: 'zh.word.ling'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:零'
     written: '零'
     reading: 'líng'
-    meaningsVi: ['không']
+    meaningsVi: ['số không']
     meaningsEn: ['zero']
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.yi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:一'
     written: '一'
@@ -22,7 +22,7 @@ words:
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.er'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:二'
     written: '二'
@@ -32,7 +32,7 @@ words:
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.san'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:三'
     written: '三'
@@ -42,7 +42,7 @@ words:
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.si'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:四'
     written: '四'
@@ -52,17 +52,17 @@ words:
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.wu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:五'
     written: '五'
     reading: 'wǔ'
-    meaningsVi: ['năm']
+    meaningsVi: ['năm (số 5)']
     meaningsEn: ['five']
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.liu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:六'
     written: '六'
@@ -72,7 +72,7 @@ words:
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.qi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:七'
     written: '七'
@@ -82,7 +82,7 @@ words:
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.ba'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:八'
     written: '八'
@@ -92,7 +92,7 @@ words:
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.jiu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:九'
     written: '九'
@@ -102,7 +102,7 @@ words:
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.shi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:十'
     written: '十'
@@ -112,7 +112,7 @@ words:
     partOfSpeech: ['number']
     level: hsk1
   - key: 'zh.word.ni'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:你'
     written: '你'
@@ -122,7 +122,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.hen'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:很'
     written: '很'
@@ -132,7 +132,7 @@ words:
     partOfSpeech: ['adverb']
     level: hsk1
   - key: 'zh.word.de'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:的'
     written: '的'
@@ -142,7 +142,7 @@ words:
     partOfSpeech: ['particle']
     level: hsk1
   - key: 'zh.word.hao'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:好'
     written: '好'
@@ -152,7 +152,7 @@ words:
     partOfSpeech: ['adjective']
     level: hsk1
   - key: 'zh.word.wo'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:我'
     written: '我'
@@ -162,7 +162,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.ta'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:他'
     written: '他'
@@ -172,7 +172,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.ta-2'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:她'
     written: '她'
@@ -182,7 +182,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.shi-2'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:是'
     written: '是'
@@ -192,7 +192,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.bu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:不'
     written: '不'
@@ -202,7 +202,7 @@ words:
     partOfSpeech: ['adverb']
     level: hsk1
   - key: 'zh.word.ma'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:吗'
     written: '吗'
@@ -212,7 +212,7 @@ words:
     partOfSpeech: ['particle']
     level: hsk1
   - key: 'zh.word.ne'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:呢'
     written: '呢'
@@ -222,7 +222,7 @@ words:
     partOfSpeech: ['particle']
     level: hsk1
   - key: 'zh.word.shen-me'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:什么'
     written: '什么'
@@ -232,7 +232,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.ming-zi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:名字'
     written: '名字'
@@ -242,7 +242,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.jiao'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:叫'
     written: '叫'
@@ -252,7 +252,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.shei'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:谁'
     written: '谁'
@@ -262,17 +262,17 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.ren-shi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:认识'
     written: '认识'
     reading: 'rèn shi'
-    meaningsVi: ['quen biết', 'biết']
+    meaningsVi: ['quen', 'quen biết']
     meaningsEn: ['to know (someone)']
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.gao-xing'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:高兴'
     written: '高兴'
@@ -282,7 +282,7 @@ words:
     partOfSpeech: ['adjective']
     level: hsk1
   - key: 'zh.word.xie-xie'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:谢谢'
     written: '谢谢'
@@ -292,7 +292,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.bu-ke-qi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:不客气'
     written: '不客气'
@@ -302,7 +302,7 @@ words:
     partOfSpeech: ['phrase']
     level: hsk1
   - key: 'zh.word.dui-bu-qi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:对不起'
     written: '对不起'
@@ -312,7 +312,7 @@ words:
     partOfSpeech: ['phrase']
     level: hsk1
   - key: 'zh.word.mei-guan-xi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:没关系'
     written: '没关系'
@@ -322,7 +322,7 @@ words:
     partOfSpeech: ['phrase']
     level: hsk1
   - key: 'zh.word.zai-jian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:再见'
     written: '再见'
@@ -332,7 +332,7 @@ words:
     partOfSpeech: ['phrase']
     level: hsk1
   - key: 'zh.word.qing'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:请'
     written: '请'
@@ -342,7 +342,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.zuo'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:坐'
     written: '坐'
@@ -352,7 +352,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.wei'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:喂'
     written: '喂'
@@ -362,7 +362,7 @@ words:
     partOfSpeech: ['interjection']
     level: hsk1
   - key: 'zh.word.lao-shi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:老师'
     written: '老师'
@@ -372,7 +372,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.xue-sheng'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:学生'
     written: '学生'
@@ -382,7 +382,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.tong-xue'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:同学'
     written: '同学'
@@ -392,7 +392,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.xian-sheng'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:先生'
     written: '先生'
@@ -402,7 +402,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.xiao-jie'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:小姐'
     written: '小姐'
@@ -411,8 +411,9 @@ words:
     meaningsEn: ['Miss']
     partOfSpeech: ['noun']
     level: hsk1
+    note: 'Nên gọi kèm họ: 李小姐. Ở Trung Quốc đại lục tránh gọi trống 小姐 vì dễ gây hiểu lầm.'
   - key: 'zh.word.zhong-guo'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:中国'
     written: '中国'
@@ -422,7 +423,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.bei-jing'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:北京'
     written: '北京'
@@ -432,7 +433,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.han-yu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:汉语'
     written: '汉语'
@@ -442,7 +443,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.ren'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:人'
     written: '人'
@@ -452,17 +453,17 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.peng-you'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:朋友'
     written: '朋友'
     reading: 'péng you'
-    meaningsVi: ['bạn', 'bạn bè']
+    meaningsVi: ['người bạn', 'bạn bè']
     meaningsEn: ['friend']
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.wo-men'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:我们'
     written: '我们'
@@ -472,7 +473,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.jia'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:家'
     written: '家'
@@ -482,17 +483,17 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.ba-ba'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:爸爸'
     written: '爸爸'
     reading: 'bà ba'
-    meaningsVi: ['bố', 'ba']
+    meaningsVi: ['bố', 'cha']
     meaningsEn: ['dad']
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.ma-ma'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:妈妈'
     written: '妈妈'
@@ -502,7 +503,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.er-zi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:儿子'
     written: '儿子'
@@ -512,7 +513,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.nu-er'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:女儿'
     written: '女儿'
@@ -522,7 +523,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.yi-sheng'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:医生'
     written: '医生'
@@ -532,7 +533,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.gong-zuo'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:工作'
     written: '工作'
@@ -542,7 +543,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.he'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:和'
     written: '和'
@@ -552,7 +553,7 @@ words:
     partOfSpeech: ['conjunction']
     level: hsk1
   - key: 'zh.word.dou'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:都'
     written: '都'
@@ -562,7 +563,7 @@ words:
     partOfSpeech: ['adverb']
     level: hsk1
   - key: 'zh.word.you'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:有'
     written: '有'
@@ -572,7 +573,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.mei'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:没'
     written: '没'
@@ -582,7 +583,7 @@ words:
     partOfSpeech: ['adverb']
     level: hsk1
   - key: 'zh.word.ge'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:个'
     written: '个'
@@ -592,7 +593,7 @@ words:
     partOfSpeech: ['measure word']
     level: hsk1
   - key: 'zh.word.gou'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:狗'
     written: '狗'
@@ -602,7 +603,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.mao'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:猫'
     written: '猫'
@@ -612,7 +613,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.sui'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:岁'
     written: '岁'
@@ -622,7 +623,7 @@ words:
     partOfSpeech: ['measure word']
     level: hsk1
   - key: 'zh.word.ji'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:几'
     written: '几'
@@ -632,7 +633,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.duo'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:多'
     written: '多'
@@ -642,7 +643,7 @@ words:
     partOfSpeech: ['adjective']
     level: hsk1
   - key: 'zh.word.da'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:大'
     written: '大'
@@ -652,7 +653,7 @@ words:
     partOfSpeech: ['adjective']
     level: hsk1
   - key: 'zh.word.xiao'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:小'
     written: '小'
@@ -662,7 +663,7 @@ words:
     partOfSpeech: ['adjective']
     level: hsk1
   - key: 'zh.word.piao-liang'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:漂亮'
     written: '漂亮'
@@ -672,7 +673,7 @@ words:
     partOfSpeech: ['adjective']
     level: hsk1
   - key: 'zh.word.zhuo-zi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:桌子'
     written: '桌子'
@@ -682,7 +683,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.yi-zi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:椅子'
     written: '椅子'
@@ -692,7 +693,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.bei-zi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:杯子'
     written: '杯子'
@@ -702,7 +703,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.shu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:书'
     written: '书'
@@ -712,7 +713,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.dian-nao'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:电脑'
     written: '电脑'
@@ -722,7 +723,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.dian-shi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:电视'
     written: '电视'
@@ -732,7 +733,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.dong-xi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:东西'
     written: '东西'
@@ -742,7 +743,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.zhe'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:这'
     written: '这'
@@ -752,7 +753,7 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.na'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:那'
     written: '那'
@@ -762,17 +763,17 @@ words:
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.na-2'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:哪'
     written: '哪'
     reading: 'nǎ'
-    meaningsVi: ['nào']
+    meaningsVi: ['nào', 'đâu (在哪: ở đâu)']
     meaningsEn: ['which']
     partOfSpeech: ['pronoun']
     level: hsk1
   - key: 'zh.word.xie'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:些'
     written: '些'
@@ -782,7 +783,7 @@ words:
     partOfSpeech: ['measure word']
     level: hsk1
   - key: 'zh.word.xian-zai'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:现在'
     written: '现在'
@@ -792,7 +793,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.dian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:点'
     written: '点'
@@ -802,17 +803,17 @@ words:
     partOfSpeech: ['measure word']
     level: hsk1
   - key: 'zh.word.fen-zhong'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:分钟'
     written: '分钟'
     reading: 'fēn zhōng'
-    meaningsVi: ['phút']
+    meaningsVi: ['phút (khoảng thời gian)']
     meaningsEn: ['minute']
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.jin-tian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:今天'
     written: '今天'
@@ -822,7 +823,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.ming-tian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:明天'
     written: '明天'
@@ -832,7 +833,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.zuo-tian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:昨天'
     written: '昨天'
@@ -842,7 +843,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.yue'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:月'
     written: '月'
@@ -852,17 +853,17 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.nian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:年'
     written: '年'
     reading: 'nián'
-    meaningsVi: ['năm']
+    meaningsVi: ['năm (thời gian)']
     meaningsEn: ['year']
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.ri'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:日'
     written: '日'
@@ -872,7 +873,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.xing-qi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:星期'
     written: '星期'
@@ -882,7 +883,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.shang-wu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:上午'
     written: '上午'
@@ -892,7 +893,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.zhong-wu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:中午'
     written: '中午'
@@ -902,7 +903,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.xia-wu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:下午'
     written: '下午'
@@ -912,7 +913,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.shi-hou'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:时候'
     written: '时候'
@@ -922,7 +923,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.zai'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:在'
     written: '在'
@@ -932,17 +933,17 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.hui'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:会'
     written: '会'
     reading: 'huì'
-    meaningsVi: ['biết', 'có thể', 'sẽ']
+    meaningsVi: ['biết (làm gì)', 'sẽ']
     meaningsEn: ['can']
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.xiang'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:想'
     written: '想'
@@ -952,7 +953,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.qu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:去'
     written: '去'
@@ -962,7 +963,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.lai'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:来'
     written: '来'
@@ -972,7 +973,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.hui-2'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:回'
     written: '回'
@@ -982,7 +983,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.zhu'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:住'
     written: '住'
@@ -992,7 +993,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.xue-xiao'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:学校'
     written: '学校'
@@ -1002,7 +1003,7 @@ words:
     partOfSpeech: ['noun']
     level: hsk1
   - key: 'zh.word.xue-xi'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:学习'
     written: '学习'
@@ -1012,7 +1013,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.du'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:读'
     written: '读'
@@ -1022,7 +1023,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.xie-2'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:写'
     written: '写'
@@ -1032,7 +1033,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.shuo-hua'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:说话'
     written: '说话'
@@ -1042,7 +1043,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.kan'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:看'
     written: '看'
@@ -1052,7 +1053,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.kan-jian'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:看见'
     written: '看见'
@@ -1062,7 +1063,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.ting'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:听'
     written: '听'
@@ -1072,7 +1073,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.shui-jiao'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:睡觉'
     written: '睡觉'
@@ -1082,7 +1083,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.kai'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:开'
     written: '开'
@@ -1092,7 +1093,7 @@ words:
     partOfSpeech: ['verb']
     level: hsk1
   - key: 'zh.word.da-dian-hua'
-    status: draft
+    status: reviewed
     source: hsk
     sourceRef: 'hsk:打电话'
     written: '打电话'

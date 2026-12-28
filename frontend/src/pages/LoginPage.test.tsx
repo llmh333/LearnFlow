@@ -14,20 +14,18 @@ function renderPage(page: React.ReactElement) {
 }
 
 describe('Sign-in page copy', () => {
-  it('keeps the three languages, says which is open now and shows no sample streak', () => {
+  it('keeps the three languages, says all are open and shows no sample streak', () => {
     renderPage(<LoginPage />)
 
     expect(screen.getByText('English • 中文 • 日本語')).toBeInTheDocument()
-    expect(screen.getByText(/japanese or english/i)).toHaveTextContent('Chinese is coming soon')
+    expect(screen.getByText(/in japanese, english or chinese/i)).toBeInTheDocument()
     expect(screen.queryByText(/streak/i)).not.toBeInTheDocument()
   })
 
-  it('says only Chinese is coming soon on register', () => {
+  it('names the three courses on register', () => {
     renderPage(<RegisterPage />)
 
-    expect(screen.getByText(/learn japanese from kana/i)).toHaveTextContent(
-      'Chinese is coming soon',
-    )
+    expect(screen.getByText(/learn japanese from kana/i)).toHaveTextContent('Chinese from HSK 1')
   })
 })
 

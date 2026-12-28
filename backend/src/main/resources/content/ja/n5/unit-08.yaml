@@ -88,7 +88,7 @@ grammar:
     pattern: N の 上／下／中／前／後ろ／隣／外
     meaningVi: trên／dưới／trong／trước／sau／bên cạnh／ngoài N
     explanationVi: >-
-      Từ chỉ vị trí đứng sau の: 駅の前 (trước ga), 箱の中 (trong hộp), 駅の隣 (cạnh ga). Cấu trúc ngược tiếng Việt: danh từ trước, từ vị trí sau. Thường đi với に: 駅の前に店があります。 後ろ là phía sau (không nhất thiết sát nhau); 隣 là bên cạnh, sát nhau, thường cùng loại: 駅の隣に銀行があります。 Các từ này là danh từ, nên nói 駅の前 (không phải 駅前に như ở dạng ghép).
+      Từ chỉ vị trí đứng sau の: 駅の前 (trước ga), 箱の中 (trong hộp), 駅の隣 (cạnh ga). Cấu trúc ngược tiếng Việt: danh từ trước, từ vị trí sau. Thường đi với に: 駅の前に店があります。 後ろ là phía sau (không nhất thiết sát nhau); 隣 là bên cạnh, sát nhau, thường cùng loại: 駅の隣に銀行があります。 Các từ này là danh từ, nên nối với danh từ bằng の: 駅の前.
     level: n5
     examples:
       - ja.sentence.eki-no-mae-ni-mise-ga-arimasu
@@ -255,9 +255,8 @@ words:
   - key: "ja.word.aru"
     status: draft
     source: ai
-    written: "在る"
     reading: "ある"
-    meaningsVi: ["có", "ở (đồ vật)"]
+    meaningsVi: ["có (đồ vật)", "ở (đồ vật)"]
     meaningsEn: ["to be, to have"]
     partOfSpeech: [verb]
     level: n5
@@ -265,9 +264,8 @@ words:
   - key: "ja.word.iru"
     status: draft
     source: ai
-    written: "居る"
     reading: "いる"
-    meaningsVi: ["có", "ở (người, động vật)"]
+    meaningsVi: ["có (người, động vật)", "ở (người, động vật)"]
     meaningsEn: ["to be, to exist (animate)"]
     partOfSpeech: [verb]
     level: n5
@@ -295,7 +293,7 @@ words:
     source: ai
     written: "鳥"
     reading: "とり"
-    meaningsVi: ["con chim", "gà"]
+    meaningsVi: ["con chim"]
     meaningsEn: ["bird"]
     partOfSpeech: [noun]
     level: n5
