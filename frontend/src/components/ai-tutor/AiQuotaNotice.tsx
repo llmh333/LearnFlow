@@ -52,8 +52,8 @@ export function AiQuotaNotice({ error, userTimezone, onOpenProfile }: AiQuotaNot
           <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <h4 className="text-sm sm:text-base font-black text-amber-900 dark:text-amber-200 flex items-center gap-2">
               <span>Đã dùng hết lượt AI hôm nay</span>
-              <span className="rounded-full bg-amber-200/90 dark:bg-amber-800/90 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-900 dark:text-amber-100">
-                Hết hạn mức (429)
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-amber-200/90 dark:bg-amber-800/90 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-900 dark:text-amber-100">
+                Hết hạn mức
               </span>
             </h4>
           </div>
