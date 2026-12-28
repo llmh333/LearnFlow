@@ -388,6 +388,8 @@ public class AiTutorService {
     /** Charges the quota first, so a rejected turn (429) rolls back the user's message too. */
     private Turn beginTurn(Long userId, AIConversation conversation, String message) {
         usageService.consume(userId, AiFeature.CONVERSATION);
+        // Read before saving: the providers add the new message themselves.
+        List<ConversationTurn> history = historyOf(conversation);
         appendUserMessage(conversation, message);
         String language = languageOf(conversation);
         LearnerContext context = contextBuilder.build(userId, language);
@@ -402,7 +404,7 @@ public class AiTutorService {
                 conversation.getId(),
                 language,
                 scenario,
-                historyOf(conversation),
+                history,
                 context.currentLevel(),
                 (unitContext + "\n" + context.render()).strip());
     }
