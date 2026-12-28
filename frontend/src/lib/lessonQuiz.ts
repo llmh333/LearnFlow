@@ -79,7 +79,10 @@ export function buildLessonQuiz(
     options: choices(
       c.meaningsVi[0],
       [
-        ...lesson.characters.filter((o) => o.id !== c.id).flatMap((o) => o.meaningsVi.slice(0, 1)),
+        ...lesson.characters
+          // A character that shares any meaning (天 and 空, 'bầu trời') would be a second right answer.
+          .filter((o) => !o.meaningsVi.some((m) => c.meaningsVi.includes(m)))
+          .flatMap((o) => o.meaningsVi.slice(0, 1)),
         ...wordMeanings,
       ].filter((m) => !c.meaningsVi.includes(m)),
       random,

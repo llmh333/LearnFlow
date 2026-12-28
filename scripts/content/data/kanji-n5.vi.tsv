@@ -23,13 +23,13 @@ ja.kanji.後	sau|phía sau	HẬU
 ja.kanji.前	trước|phía trước	TIỀN
 ja.kanji.生	sống|sinh ra|tươi sống (chưa nấu)	SINH
 ja.kanji.五	năm (số 5)	NGŨ
-ja.kanji.間	khoảng giữa|thời gian	GIAN
+ja.kanji.間	khoảng (không gian, thời gian)|ở giữa (hai vật)	GIAN
 ja.kanji.上	trên|lên	THƯỢNG
 ja.kanji.東	phía đông	ĐÔNG
 ja.kanji.四	bốn	TỨ
 ja.kanji.今	bây giờ	KIM
 ja.kanji.新	mới	TÂN
-ja.kanji.金	vàng|tiền|kim loại	KIM
+ja.kanji.金	vàng (kim loại)|tiền|kim loại	KIM
 ja.kanji.九	chín	CỬU
 ja.kanji.入	vào|cho vào	NHẬP
 ja.kanji.立	đứng|lập nên	LẬP
@@ -45,7 +45,7 @@ ja.kanji.八	tám	BÁT
 ja.kanji.六	sáu	LỤC
 ja.kanji.下	dưới|xuống	HẠ
 ja.kanji.来	đến|tới	LAI
-ja.kanji.気	khí|tinh thần|tâm trạng	KHÍ
+ja.kanji.気	tinh thần|tâm trạng|không khí	KHÍ
 ja.kanji.小	nhỏ|bé	TIỂU
 ja.kanji.七	bảy	THẤT
 ja.kanji.山	núi	SƠN
@@ -85,7 +85,7 @@ ja.kanji.店	cửa hàng|tiệm	ĐIẾM
 ja.kanji.毎	mỗi|hằng	MỖI
 ja.kanji.白	trắng	BẠCH
 ja.kanji.古	cũ	CỔ
-ja.kanji.天	trời|thiên	THIÊN
+ja.kanji.天	trời|bầu trời	THIÊN
 ja.kanji.買	mua	MÃI
 ja.kanji.週	tuần	CHU
 ja.kanji.母	mẹ	MẪU
@@ -93,7 +93,7 @@ ja.kanji.火	lửa	HỎA
 ja.kanji.花	hoa	HOA
 ja.kanji.右	bên phải	HỮU
 ja.kanji.読	đọc	ĐỘC
-ja.kanji.友	bạn	HỮU
+ja.kanji.友	bạn bè	HỮU
 ja.kanji.左	bên trái	TẢ
 ja.kanji.休	nghỉ	HƯU
 ja.kanji.父	bố|cha	PHỤ

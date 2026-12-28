@@ -92,6 +92,25 @@ describe('buildLessonQuiz', () => {
     }
   })
 
+  it('never offers a kanji whose meanings overlap with the asked one', () => {
+    const sky = { ...kanji(20, '天', 'trời'), meaningsVi: ['trời', 'bầu trời'] }
+    const lesson = {
+      ...LESSON,
+      words: [],
+      sentences: [],
+      grammar: [],
+      characters: [
+        sky,
+        kanji(21, '空', 'bầu trời'),
+        kanji(22, '山', 'núi'),
+        kanji(23, '川', 'sông'),
+      ],
+    }
+    const asked = buildLessonQuiz(lesson, seeded(3)).find((q) => q.text === '天')!
+
+    expect([...asked.options].sort()).toEqual(['núi', 'sông', 'trời'])
+  })
+
   it('shows furigana for words written with kanji only', () => {
     const quiz = buildLessonQuiz(LESSON, seeded(2))
 

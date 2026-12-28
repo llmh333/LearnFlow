@@ -271,7 +271,7 @@ characters:
     sourceRef: "U+9593"
     character: "間"
     hanViet: ["GIAN"]
-    meaningsVi: ["khoảng giữa", "thời gian"]
+    meaningsVi: ["khoảng (không gian, thời gian)", "ở giữa (hai vật)"]
     meaningsEn: ["interval", "space"]
     readings: {on: ["カン", "ケン"], kun: ["あいだ", "ま", "あい"]}
     strokeCount: 12
@@ -284,7 +284,7 @@ characters:
     hanViet: ["THƯỢNG"]
     meaningsVi: ["trên", "lên"]
     meaningsEn: ["above", "up"]
-    readings: {on: ["ジョウ", "ショウ", "シャン"], kun: ["うえ", "うわ", "かみ", "あ(げる)", "あ(がる)", "あ(がり)", "のぼ(る)", "のぼ(り)", "のぼ(せる)", "のぼ(す)", "たてまつ(る)"]}
+    readings: {on: ["ジョウ", "ショウ"], kun: ["うえ", "うわ", "かみ", "あ(げる)", "あ(がる)", "あ(がり)", "のぼ(る)", "のぼ(り)", "のぼ(せる)", "のぼ(す)", "たてまつ(る)"]}
     strokeCount: 3
     level: "n5"
   - key: "ja.kanji.東"
@@ -337,7 +337,7 @@ characters:
     sourceRef: "U+91D1"
     character: "金"
     hanViet: ["KIM"]
-    meaningsVi: ["vàng", "tiền", "kim loại"]
+    meaningsVi: ["vàng (kim loại)", "tiền", "kim loại"]
     meaningsEn: ["gold"]
     readings: {on: ["キン", "コン", "ゴン"], kun: ["かね", "かな", "がね"]}
     strokeCount: 8
@@ -372,7 +372,7 @@ characters:
     hanViet: ["LẬP"]
     meaningsVi: ["đứng", "lập nên"]
     meaningsEn: ["stand up", "rise", "set up", "erect"]
-    readings: {on: ["リツ", "リュウ", "リットル"], kun: ["た(つ)", "た(ち)", "た(てる)", "た(て)", "たて", "だ(て)", "だ(てる)"]}
+    readings: {on: ["リツ", "リュウ"], kun: ["た(つ)", "た(ち)", "た(てる)", "た(て)", "たて", "だ(て)", "だ(てる)"]}
     strokeCount: 5
     level: "n5"
   - key: "ja.kanji.手"
@@ -513,9 +513,9 @@ characters:
     sourceRef: "U+6C17"
     character: "気"
     hanViet: ["KHÍ"]
-    meaningsVi: ["khí", "tinh thần", "tâm trạng"]
+    meaningsVi: ["tinh thần", "tâm trạng", "không khí"]
     meaningsEn: ["spirit", "mind", "air", "atmosphere", "mood"]
-    readings: {on: ["キ", "ケ"], kun: ["いき", "き"]}
+    readings: {on: ["キ", "ケ"], kun: ["いき"]}
     strokeCount: 6
     level: "n5"
   - key: "ja.kanji.小"
@@ -636,7 +636,7 @@ characters:
     hanViet: ["THƯ"]
     meaningsVi: ["viết", "sách"]
     meaningsEn: ["write"]
-    readings: {on: ["ショ"], kun: ["か(く)", "が(き)", "がき"]}
+    readings: {on: ["ショ"], kun: ["か(く)"]}
     strokeCount: 10
     level: "n5"
   - key: "ja.kanji.先"
@@ -953,7 +953,7 @@ characters:
     sourceRef: "U+5929"
     character: "天"
     hanViet: ["THIÊN"]
-    meaningsVi: ["trời", "thiên"]
+    meaningsVi: ["trời", "bầu trời"]
     meaningsEn: ["heavens", "sky", "imperial"]
     readings: {on: ["テン"], kun: ["あまつ", "あめ", "あま"]}
     strokeCount: 4
@@ -1041,7 +1041,7 @@ characters:
     sourceRef: "U+53CB"
     character: "友"
     hanViet: ["HỮU"]
-    meaningsVi: ["bạn"]
+    meaningsVi: ["bạn bè"]
     meaningsEn: ["friend"]
     readings: {on: ["ユウ"], kun: ["とも"]}
     strokeCount: 4
