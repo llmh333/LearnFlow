@@ -3,12 +3,15 @@ package com.learnflow.backend.ai;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.learnflow.backend.ai.dto.response.ConversationDetailResponse;
 import com.learnflow.backend.ai.dto.response.ConversationMessageItem;
 import com.learnflow.backend.ai.dto.response.ConversationMessageResponse;
 import com.learnflow.backend.ai.provider.AIProvider;
+import com.learnflow.backend.ai.provider.ConversationRequest;
+import com.learnflow.backend.ai.provider.ConversationTurn;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
 import com.learnflow.backend.common.AbstractIntegrationTest;
@@ -17,6 +20,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpHeaders;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -91,6 +95,14 @@ class AiConversationStreamIntegrationTest extends AbstractIntegrationTest {
         String body = new String(raw, StandardCharsets.UTF_8);
 
         assertThat(body).contains("data:いいですね").contains("data:。");
+        // The new message travels once, as userMessage, not again inside the history.
+        ArgumentCaptor<ConversationRequest> request =
+                ArgumentCaptor.forClass(ConversationRequest.class);
+        verify(aiProvider).streamConversation(request.capture(), any(), any());
+        assertThat(request.getValue().userMessage()).isEqualTo("ラーメンが好きです");
+        assertThat(request.getValue().history())
+                .extracting(ConversationTurn::content)
+                .containsExactly("こんにちは", "こんにちは！");
         ConversationDetailResponse detail =
                 client.get()
                         .uri("/api/v1/ai/conversations/{id}", conversationId)

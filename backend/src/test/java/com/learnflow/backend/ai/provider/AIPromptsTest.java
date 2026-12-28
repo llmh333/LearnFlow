@@ -20,11 +20,20 @@ class AIPromptsTest {
     }
 
     @Test
+    void conversation_reactsToTheLearnerAndTreatsKnownWordsAsAGuide() {
+        assertThat(prompt)
+                .contains("First react to what the learner just said")
+                .contains("repeat a sentence you already said")
+                .contains("They are not a script")
+                .contains("at most one word per reply");
+    }
+
+    @Test
     void conversation_declinesRequestsOutsideThePractice() {
         assertThat(prompt)
                 .contains("politely decline")
                 .contains("writing code")
-                .contains("steer back to the scenario");
+                .contains("back to the scenario");
     }
 
     @Test
