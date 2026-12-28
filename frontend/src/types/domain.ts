@@ -390,7 +390,7 @@ export interface TodayPlan {
   allDone: boolean
 }
 
-export type CardTarget = 'KANA' | 'WORD' | 'HAN_CHARACTER'
+export type CardTarget = 'KANA' | 'WORD' | 'HAN_CHARACTER' | 'GRAMMAR_POINT'
 
 /** GET /api/v1/learning/progress */
 export interface LearnerProgress {

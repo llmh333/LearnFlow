@@ -22,15 +22,17 @@ export function PassageReader({ passage }: { passage: Passage }) {
     <Flex vertical gap={12} className="w-full">
       <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">{passage.title}</h2>
       <Flex wrap gap={16} className="text-sm text-slate-600 dark:text-slate-300">
-        <label className="flex items-center gap-2">
-          <Switch
-            size="small"
-            checked={furigana}
-            onChange={setFurigana}
-            aria-label={readingLabel}
-          />
-          {readingLabel}
-        </label>
+        {!study.separatesWords && (
+          <label className="flex items-center gap-2">
+            <Switch
+              size="small"
+              checked={furigana}
+              onChange={setFurigana}
+              aria-label={readingLabel}
+            />
+            {readingLabel}
+          </label>
+        )}
         <label className="flex items-center gap-2">
           <Switch
             size="small"
