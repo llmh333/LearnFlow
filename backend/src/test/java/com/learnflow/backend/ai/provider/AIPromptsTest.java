@@ -31,6 +31,15 @@ class AIPromptsTest {
     }
 
     @Test
+    void conversation_isNotAnInterviewAndFollowsTheLearnersRealLevel() {
+        assertThat(prompt)
+                .contains("do not interview them")
+                .contains("job and tastes")
+                .contains("answer at the level they write")
+                .contains("give two or three useful ones");
+    }
+
+    @Test
     void conversation_declinesRequestsOutsideThePractice() {
         assertThat(prompt)
                 .contains("politely decline")
