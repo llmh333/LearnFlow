@@ -143,7 +143,11 @@ export function SkillExerciseView({
           }
           instruction="Gõ cách đọc"
           answer={exercise.sentence.reading ?? exercise.sentence.text}
-          matches={study.code === 'zh' ? undefined : soundsTheSame}
+          matches={
+            study.code === 'zh'
+              ? undefined
+              : (typed, answer) => soundsTheSame(typed, answer, exercise.sentence.furigana)
+          }
           onAnswer={scored}
         />
       )

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import {
-  canonicalSound,
   levenshtein,
   normalizeJapanese,
   pronunciationScore,
@@ -13,13 +12,6 @@ describe('normalizeJapanese', () => {
   it('drops punctuation and spaces and reads katakana as hiragana', () => {
     expect(normalizeJapanese('トイレは どこですか。')).toBe('といれはどこですか')
     expect(normalizeJapanese('すみません、「本」！')).toBe('すみません本')
-  })
-})
-
-describe('canonicalSound', () => {
-  it('spells the particles は へ を as they sound', () => {
-    expect(canonicalSound('これはなんですか。')).toBe(canonicalSound('これわなんですか'))
-    expect(canonicalSound('がっこうへ')).toBe(canonicalSound('がっこうえ'))
   })
 })
 
@@ -62,5 +54,20 @@ describe('soundsTheSame', () => {
     expect(soundsTheSame('これはなんですか', 'これはなんですか。')).toBe(true)
     expect(soundsTheSame('korega nandesuka', 'これはなんですか。')).toBe(false)
     expect(soundsTheSame('  ', 'これ')).toBe(false)
+  })
+  it('takes わ え お only for the particles, not inside a word (D114)', () => {
+    const furigana = 'つまは花[はな]が好[す]きです。'
+    const reading = 'つまははながすきです。'
+    expect(soundsTheSame('tsuma wa hana ga suki desu', reading, furigana)).toBe(true)
+    expect(soundsTheSame('つまははながすきです', reading, furigana)).toBe(true)
+    expect(soundsTheSame('つまはわながすきです', reading, furigana)).toBe(false)
+    expect(
+      soundsTheSame('gakkoue ikimasu', 'がっこうへいきます。', '学校[がっこう]へ行[い]きます。'),
+    ).toBe(true)
+    expect(soundsTheSame('えやです', 'へやです。', '部屋[へや]です。')).toBe(false)
+    expect(soundsTheSame('わい、そうです', 'はい、そうです。')).toBe(false)
+    expect(soundsTheSame('くつおはきます', 'くつをはきます。')).toBe(true)
+    expect(soundsTheSame('くつをわきます', 'くつをはきます。')).toBe(false)
+    expect(soundsTheSame('konnichiwa', 'こんにちは。')).toBe(true)
   })
 })

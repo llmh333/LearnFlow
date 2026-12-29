@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  canDictate,
+  sameQuestion,
   buildKanaExercises,
   buildPracticeExercises,
   exerciseTarget,
@@ -229,5 +231,34 @@ describe('Chinese sentences', () => {
       kind: 'build',
       answer: ['书', '在', '桌子', '上'],
     })
+  })
+})
+
+describe('sentences that cannot be told apart (D114)', () => {
+  const zh = (id: number, text: string, reading: string, translationVi: string): SentenceItem => ({
+    id,
+    key: `zh.sentence.${id}`,
+    text,
+    reading,
+    furigana: null,
+    translationVi,
+  })
+
+  it('dictates a short Chinese sentence and not a long one', () => {
+    expect(canDictate(zh(1, '我爸爸是医生。', 'Wǒ bàba shì yīshēng.', 'Bố tôi là bác sĩ.'))).toBe(
+      true,
+    )
+    expect(
+      canDictate(zh(2, '我爸爸是医生，我妈妈是老师。', 'Wǒ bàba shì yīshēng…', 'Bố tôi là…')),
+    ).toBe(false)
+  })
+
+  it('treats 他 / 她 and a polite "ạ" as the same question', () => {
+    const he = zh(1, '他是我的朋友。', 'Tā shì wǒ de péngyou.', 'Anh ấy là bạn tôi.')
+    const she = zh(2, '她是我的朋友。', 'Tā shì wǒ de péngyou.', 'Cô ấy là bạn tôi.')
+    expect(sameQuestion(he, she)).toBe(true)
+    const where = zh(3, 'a', 'a', 'Bưu điện ở đâu?')
+    expect(sameQuestion(where, zh(4, 'b', 'b', 'Bưu điện ở đâu ạ?'))).toBe(true)
+    expect(sameQuestion(where, zh(5, 'c', 'c', 'Ga ở đâu ạ?'))).toBe(false)
   })
 })

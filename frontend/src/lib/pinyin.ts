@@ -45,6 +45,46 @@ export function matchesPinyin(typed: string, answer: string): boolean {
   return t !== '' && t === squash(answer)
 }
 
+/** The tone (1–4) of a marked vowel, 0 for any other letter. */
+function toneOf(letter: string): number {
+  for (const marks of Object.values(MARKED)) {
+    const at = marks.indexOf(letter)
+    if (at >= 0) return at + 1
+  }
+  return 0
+}
+
+const plainLetter = (letter: string) =>
+  letter.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '')
+
+/**
+ * Pinyin typed from hearing a sentence: the dictionary tones, or the tones as they are said in a row
+ * (D114): 3+3 is said 2+3 (nǐ hǎo → ní hǎo), 不 before tone 4 is bú, 一 is yí before tone 4 and yì
+ * before the others. Any other tone is still wrong.
+ */
+export function matchesSpokenPinyin(typed: string, answer: string): boolean {
+  const t = squash(typed)
+  const a = squash(answer)
+  if (t === '' || t.length !== a.length) return false
+  const letters = Array.from(a)
+  return Array.from(t).every((letter, i) => {
+    const expected = letters[i]
+    if (letter === expected) return true
+    if (plainLetter(letter) !== plainLetter(expected)) return false
+    const next =
+      letters
+        .slice(i + 1)
+        .map(toneOf)
+        .find((tone) => tone > 0) ?? 0
+    const said = toneOf(letter)
+    if (toneOf(expected) === 3) return said === 2 && next === 3
+    if (expected === 'ù' && letters[i - 1] === 'b') return said === 2 && next === 4
+    if (expected === 'ī' && letters[i - 1] === 'y')
+      return (said === 2 && next === 4) || (said === 4 && next > 0 && next < 4)
+    return false
+  })
+}
+
 /** Words of a Chinese sentence for building it back; punctuation stays on the word before. */
 export function chinesePieces(text: string): string[] {
   const pieces: string[] = []

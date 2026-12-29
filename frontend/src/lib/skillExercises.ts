@@ -69,6 +69,8 @@ export const PART_ORDER: Skill[] = ['LISTENING', 'READING', 'SPEAKING', 'WRITING
 
 /** Longest reading, in kana, worth typing from dictation. */
 export const MAX_DICTATION_LENGTH = 16
+/** Longest Chinese sentence, in syllables (one per character), worth typing from dictation. */
+export const MAX_DICTATION_SYLLABLES = 8
 /** Longest spaced sentence, in words, worth typing from dictation (D74). */
 export const MAX_DICTATION_WORDS = 8
 
@@ -104,6 +106,25 @@ export function lessonSentences(
   return all.filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true)))
 }
 
+const bare = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/(^|\s)(ạ|nhé|vậy|thế)(?=[\s\p{P}]|$)/gu, ' ')
+    .replace(/[\s\p{P}]+/gu, ' ')
+    .trim()
+
+/**
+ * Whether two sentences cannot be told apart in a "which meaning?" question: the same translation
+ * but for politeness (ạ), the same text, or the same sound (他 / 她).
+ */
+export function sameQuestion(a: SentenceItem, b: SentenceItem): boolean {
+  return (
+    bare(a.translationVi) === bare(b.translationVi) ||
+    bare(a.text) === bare(b.text) ||
+    (a.reading !== null && b.reading !== null && bare(a.reading) === bare(b.reading))
+  )
+}
+
 /** The right translation and up to three others from the pool, shuffled; null with no other. */
 function meaningOptions(
   sentence: SentenceItem,
@@ -111,11 +132,19 @@ function meaningOptions(
   random: () => number,
 ): string[] | null {
   const others = [
-    ...new Set(pool.map((s) => s.translationVi).filter((t) => t !== sentence.translationVi)),
+    // One per meaning, so two ways to say the same thing are not both offered.
+    ...new Map(
+      pool.filter((s) => !sameQuestion(s, sentence)).map((s) => [bare(s.translationVi), s]),
+    ).values(),
   ]
   if (others.length === 0) return null
   return shuffle(
-    [sentence.translationVi, ...shuffle(others, random).slice(0, OPTION_COUNT - 1)],
+    [
+      sentence.translationVi,
+      ...shuffle(others, random)
+        .slice(0, OPTION_COUNT - 1)
+        .map((s) => s.translationVi),
+    ],
     random,
   )
 }
@@ -123,6 +152,7 @@ function meaningOptions(
 /** Whether a sentence is short enough to type from hearing it. */
 export function canDictate(s: SentenceItem): boolean {
   if (isSpacedText(s.text)) return wordsOf(s.text).length <= MAX_DICTATION_WORDS
+  if (isChinese(s)) return (s.text.match(/\p{sc=Han}/gu) ?? []).length <= MAX_DICTATION_SYLLABLES
   const reading = normalizeJapanese(s.reading ?? s.text)
   return (
     reading.length > 0 &&
@@ -131,12 +161,15 @@ export function canDictate(s: SentenceItem): boolean {
   )
 }
 
+/** Only a Chinese sentence has a latin reading (its Pinyin). */
+function isChinese(s: SentenceItem): boolean {
+  return /\p{sc=Latin}/u.test(s.reading ?? '')
+}
+
 function buildable(s: SentenceItem): string[] | null {
-  // Only a Chinese sentence has a latin reading (its Pinyin).
-  const chinese = /\p{sc=Latin}/u.test(s.reading ?? '')
   const pieces = isSpacedText(s.text)
     ? spacedPieces(s.text)
-    : chinese
+    : isChinese(s)
       ? chinesePieces(s.text)
       : sentencePieces(s.text)
   return pieces.length >= 3 ? pieces : null

@@ -5,6 +5,7 @@ import {
   buildKanaExercises,
   canDictate,
   lessonSentences,
+  sameQuestion,
   sentenceBuild,
   type Exercise,
 } from './skillExercises'
@@ -197,7 +198,8 @@ function closest(sentence: SentenceItem, pool: SentenceItem[], random: () => num
   const near = shuffle(pool, random)
     .filter((o) => {
       const meaning = plain(o.translationVi)
-      if (o.text === sentence.text || overlaps(meaning, plain(sentence.translationVi))) return false
+      if (sameQuestion(o, sentence) || overlaps(meaning, plain(sentence.translationVi)))
+        return false
       return seen.has(meaning) ? false : (seen.add(meaning), true)
     })
     .map((o) => {

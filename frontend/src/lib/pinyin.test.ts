@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chinesePieces, matchesPinyin, numberedToMarked } from './pinyin'
+import { chinesePieces, matchesPinyin, matchesSpokenPinyin, numberedToMarked } from './pinyin'
 
 describe('numberedToMarked', () => {
   it('puts the mark on the right vowel', () => {
@@ -22,6 +22,26 @@ describe('matchesPinyin', () => {
     expect(matchesPinyin('ni hao', 'nǐ hǎo')).toBe(false)
     expect(matchesPinyin('ni2 hao3', 'nǐ hǎo')).toBe(false)
     expect(matchesPinyin('', 'nǐ hǎo')).toBe(false)
+  })
+})
+
+describe('matchesSpokenPinyin', () => {
+  it('accepts dictionary tones, as marks or numbers', () => {
+    expect(matchesSpokenPinyin('ni3 hao3', 'Nǐ hǎo!')).toBe(true)
+    expect(matchesSpokenPinyin('nǐ hǎo', 'Nǐ hǎo!')).toBe(true)
+  })
+  it('accepts the tones as they are said in a row', () => {
+    expect(matchesSpokenPinyin('ni2 hao3', 'Nǐ hǎo!')).toBe(true)
+    expect(matchesSpokenPinyin('wo3 bu2 shi4 lao3 shi1', 'Wǒ bù shì lǎoshī.')).toBe(true)
+    expect(matchesSpokenPinyin('yi2 ge4 ren2', 'yī gè rén')).toBe(true)
+    expect(matchesSpokenPinyin('yi4 ben3 shu1', 'yī běn shū')).toBe(true)
+  })
+  it('rejects any other tone, letter or a missing tone', () => {
+    expect(matchesSpokenPinyin('ni4 hao3', 'Nǐ hǎo!')).toBe(false)
+    expect(matchesSpokenPinyin('ni3 hao2', 'Nǐ hǎo!')).toBe(false)
+    expect(matchesSpokenPinyin('ni hao', 'Nǐ hǎo!')).toBe(false)
+    expect(matchesSpokenPinyin('wo3 bu2 lai2', 'Wǒ bù lái.')).toBe(false)
+    expect(matchesSpokenPinyin('', 'Nǐ hǎo!')).toBe(false)
   })
 })
 

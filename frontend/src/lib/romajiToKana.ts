@@ -178,7 +178,8 @@ export function romajiToKana(input: string): string {
       next !== undefined &&
       !VOWELS.includes(next) &&
       next !== 'y' &&
-      next !== 'n' &&
+      // Hepburn "nni" is んに (konnichiwa); せんえん is typed "sen'en".
+      (next !== 'n' || (text[i + 2] !== undefined && VOWELS.includes(text[i + 2]))) &&
       next !== "'"
     ) {
       out += 'ん'
