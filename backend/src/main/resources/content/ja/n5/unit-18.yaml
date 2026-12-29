@@ -7,6 +7,16 @@ units:
     canDo:
       - "Nói được về thời tiết và sự thay đổi: 「雨が降ります」「寒くなります」."
       - "Tả được ngoại hình và nói được chỗ đau: 「兄は背が高いです」「頭が痛いです」."
+    task:
+      steps:
+        - 'Dự báo ngày mai có tuyết và trời lạnh dần. Nói lại dự báo.'
+        - 'Nói bạn mặc gì và cần thêm gì, kèm lý do.'
+        - 'Một việc khác, ở phòng khám. Bạn đau họng từ hôm qua nhưng không sốt. Nói với bác sĩ.'
+      model:
+        - ja.sentence.task.n5.u18.1
+        - ja.sentence.task.n5.u18.2
+        - ja.sentence.task.n5.u18.3
+        - ja.sentence.task.n5.u18.4
     status: reviewed
     lessons:
       - key: ja.n5.u18.l01
@@ -183,6 +193,34 @@ grammar:
       - ja.sentence.haru-ni-narimashita
       - ja.sentence.heya-ga-kireini-narimashita
 sentences:
+  - key: ja.sentence.task.n5.u18.1
+    status: reviewed
+    source: ai
+    text: '明日は雪が降ります。寒くなります。'
+    reading: 'あしたはゆきがふります。さむくなります。'
+    furigana: '明日[あした]は雪[ゆき]が降[ふ]ります。寒[さむ]くなります。'
+    translationVi: 'Ngày mai có tuyết. Trời sẽ lạnh đi.'
+  - key: ja.sentence.task.n5.u18.2
+    status: reviewed
+    source: ai
+    text: '寒いですから、コートを着ます。'
+    reading: 'さむいですから、コートをきます。'
+    furigana: '寒[さむ]いですから、コートを着[き]ます。'
+    translationVi: 'Vì lạnh nên tôi mặc áo khoác.'
+  - key: ja.sentence.task.n5.u18.3
+    status: reviewed
+    source: ai
+    text: '手袋も要ります。'
+    reading: 'てぶくろもいります。'
+    furigana: '手袋[てぶくろ]も要[い]ります。'
+    translationVi: 'Tôi cũng cần găng tay.'
+  - key: ja.sentence.task.n5.u18.4
+    status: reviewed
+    source: ai
+    text: '昨日から、のどが痛いです。熱はありません。'
+    reading: 'きのうから、のどがいたいです。ねつはありません。'
+    furigana: '昨日[きのう]から、のどが痛[いた]いです。熱[ねつ]はありません。'
+    translationVi: 'Tôi đau họng từ hôm qua. Tôi không sốt.'
   - key: ja.sentence.kyou-wa-ii-tenki-desu
     status: reviewed
     source: learnflow

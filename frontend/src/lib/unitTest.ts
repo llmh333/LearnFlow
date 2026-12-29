@@ -5,6 +5,7 @@ import {
   buildKanaExercises,
   canDictate,
   lessonSentences,
+  sameQuestion,
   sentenceBuild,
   type Exercise,
 } from './skillExercises'
@@ -55,6 +56,7 @@ const GRAMMAR_COUNT = 6
 const LISTENING_COUNT = 6
 const READING_COUNT = 5
 const KANA_COUNT = 8
+const KANA_WORD_COUNT = 4
 
 /** The first item of every lesson, then the second…: no lesson of the unit is left out. */
 function acrossLessons<T>(perLesson: T[][], random: () => number): T[] {
@@ -197,7 +199,8 @@ function closest(sentence: SentenceItem, pool: SentenceItem[], random: () => num
   const near = shuffle(pool, random)
     .filter((o) => {
       const meaning = plain(o.translationVi)
-      if (o.text === sentence.text || overlaps(meaning, plain(sentence.translationVi))) return false
+      if (sameQuestion(o, sentence) || overlaps(meaning, plain(sentence.translationVi)))
+        return false
       return seen.has(meaning) ? false : (seen.add(meaning), true)
     })
     .map((o) => {
@@ -214,7 +217,11 @@ function closest(sentence: SentenceItem, pool: SentenceItem[], random: () => num
 function kanaSections(kana: Kana[], random: () => number): TestSection[] {
   // を sounds like お, ぢ like じ: neither can be told apart by ear or from the romaji.
   const sound = (k: Kana) => (k.romaji === 'wo' ? 'o' : k.romaji)
-  const clear = kana.filter((k) => kana.filter((o) => sound(o) === sound(k)).length === 1)
+  const clear = kana.filter(
+    (k) => kana.filter((o) => o.script === k.script && sound(o) === sound(k)).length === 1,
+  )
+  // A whole course has both あ and ア: only one of them is asked by ear.
+  const heard = clear.filter((k, i) => clear.findIndex((o) => sound(o) === sound(k)) === i)
   const part = (list: Kana[], from: number) => {
     const start = from + KANA_COUNT <= list.length ? from : Math.max(0, list.length - KANA_COUNT)
     return list.slice(start, start + KANA_COUNT)
@@ -225,7 +232,7 @@ function kanaSections(kana: Kana[], random: () => number): TestSection[] {
     { label: 'Đọc', questions: questions(buildKanaExercises('READING', part(kana, 0))) },
     {
       label: 'Nghe',
-      questions: questions(buildKanaExercises('LISTENING', part(clear, KANA_COUNT))),
+      questions: questions(buildKanaExercises('LISTENING', part(heard, KANA_COUNT))),
     },
     {
       label: 'Viết',
@@ -370,15 +377,18 @@ export function buildUnitTest(
         )
       }),
     )
+  // Words of a kana unit are there to be read, not learned: they are only written down by ear.
+  const isKana = kana.length > 0
   const dictations = sound
-    ? take(spread, 2, canDictate).map((sentence): TestQuestion => ({
+    ? take(spread, isKana ? KANA_WORD_COUNT : 2, canDictate).map((sentence): TestQuestion => ({
         kind: 'exercise',
         exercise: { kind: 'dictation', skill: 'LISTENING', sentence },
       }))
     : []
-  const listening = sound
-    ? [...heard, ...understood(LISTENING_COUNT - heard.length - dictations.length), ...dictations]
-    : []
+  const listening =
+    sound && !isKana
+      ? [...heard, ...understood(LISTENING_COUNT - heard.length - dictations.length), ...dictations]
+      : dictations
 
   const reading = present(
     take(spread, READING_COUNT - gaps.length, () => true).map((sentence): TestQuestion | null => {
@@ -393,9 +403,55 @@ export function buildUnitTest(
     ...kanaSections(kana, random).filter((s) => sound || s.label !== 'Nghe'),
     { label: characters.length > 0 ? 'Từ vựng và chữ Hán' : 'Từ vựng', questions: wordQuestions },
     { label: 'Ngữ pháp', questions: [...clozes, ...builds] },
-    { label: 'Nghe', questions: listening },
-    { label: 'Đọc', questions: [...reading, ...gaps] },
+    { label: isKana ? 'Nghe từ' : 'Nghe', questions: listening },
+    { label: 'Đọc', questions: isKana ? [] : [...reading, ...gaps] },
   ].filter((s) => s.questions.length > 0)
+}
+
+/** How many questions a whole-course placement test has, over its abilities. */
+const COURSE_QUESTIONS = 20
+
+/**
+ * The placement test of a whole course (D114): the same questions by ability, evenly many of each —
+ * words, characters inside words, grammar, listening and reading. Kana keeps its own three parts.
+ */
+export function buildCourseTest(
+  test: Pick<UnitTest, 'lessons' | 'grammarQuestions'>,
+  { sound = true, random = Math.random }: { sound?: boolean; random?: () => number } = {},
+): TestSection[] {
+  const sections = buildUnitTest(test, { sound, random }).flatMap((s): TestSection[] => {
+    if (s.label !== 'Từ vựng và chữ Hán') return [s]
+    const isCharacter = (q: TestQuestion) =>
+      q.kind === 'choice' && (q.show === 'character' || q.ask === 'reading')
+    return [
+      { label: 'Từ vựng', questions: s.questions.filter((q) => !isCharacter(q)) },
+      { label: 'Chữ Hán', questions: s.questions.filter(isCharacter) },
+    ]
+  })
+  if (test.lessons.some((l) => l.kana.length > 0)) {
+    return sections.map((s) => ({ ...s, questions: s.questions.slice(0, KANA_COUNT) }))
+  }
+  const each = Math.ceil(COURSE_QUESTIONS / sections.length)
+  return sections.map((s) => ({
+    ...s,
+    questions:
+      // The passages come last in reading; keep them.
+      s.label === 'Đọc' ? s.questions.slice(-each) : shuffle(s.questions, random).slice(0, each),
+  }))
+}
+
+/**
+ * A course is skipped on its questions as a whole, and only when no ability was under half: knowing
+ * the words alone is not knowing the course.
+ */
+export function courseTestScore(
+  parts: { correct: number; total: number }[],
+  passScore: number,
+): number {
+  const correct = parts.reduce((sum, p) => sum + p.correct, 0)
+  const total = parts.reduce((sum, p) => sum + p.total, 0)
+  const score = scorePercent(correct, total)
+  return parts.some((p) => p.correct * 2 < p.total) ? Math.min(score, passScore - 1) : score
 }
 
 /**

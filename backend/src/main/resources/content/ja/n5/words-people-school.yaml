@@ -1006,6 +1006,7 @@ words:
     meaningsEn: ["page"]
     partOfSpeech: [noun]
     level: n5
+    note: 'Giáo viên hay nói: 二十ページを見てください (hãy nhìn trang 20). Chỉ cần nghe hiểu cả cụm ～てください (hãy…); cách chia sẽ học ở N4.'
   - key: ja.word.kokuban
     status: reviewed
     source: jmdict

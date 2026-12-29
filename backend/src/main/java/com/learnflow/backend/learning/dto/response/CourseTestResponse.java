@@ -1,13 +1,16 @@
 package com.learnflow.backend.learning.dto.response;
 
-import com.learnflow.backend.curriculum.dto.response.KanaResponse;
-import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
+import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
+import com.learnflow.backend.srs.dto.response.GrammarQuestionResponse;
 import java.util.List;
 
-/** A placement test for a whole course (D32): the kana and words of every unfinished lesson. */
+/**
+ * What a whole-course placement test asks about (D32, D114): some unfinished lessons of every unit,
+ * others each time, and a ready cloze for the examples of their grammar points.
+ */
 public record CourseTestResponse(
         String courseKey,
         String title,
         int passScore,
-        List<KanaResponse> kana,
-        List<WordItemResponse> words) {}
+        List<LessonContentResponse> lessons,
+        List<GrammarQuestionResponse> grammarQuestions) {}

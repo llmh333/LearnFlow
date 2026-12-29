@@ -41,7 +41,7 @@ describe('ShadowingExercise', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Tôi hiểu' }))
     })
 
-    expect(await screen.findByText('Rất tốt! · 100%')).toBeInTheDocument()
+    expect(await screen.findByText('Rất tốt! · khớp 100%')).toBeInTheDocument()
     expect(localStorage.getItem('learnflow.micConsent')).toBe('yes')
     fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
     expect(onDone).toHaveBeenCalledWith(100)

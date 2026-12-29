@@ -8,6 +8,7 @@
 - [ ] 1. 🔴 Chọn khoá quảng bá trước. Một gói mở tất cả các khoá (D109). Đề xuất quảng bá: tiếng Nhật N5.
 - [x] 2. 🔴 Chọn gói theo tháng hay theo kỳ thi: **theo tháng** (D109).
 - [x] 3. 🔴 Chọn phần miễn phí và phần trả phí: nửa đầu A1, HSK 1, N5 và toàn bộ Kana miễn phí (D109).
+  N5 đã thêm bài nên cần chốt lại ranh giới: đề xuất hết chương 12, tức 49/95 bài (D115).
 - [x] 4. 🔴 Người đã học quá nửa một khoá có giữ quyền không: **có**, với khoá đó (D109). Người đang học A2 chưa quá nửa: chưa chốt.
 - [ ] 5. 🔴 Ai đứng tên bán: cá nhân, hộ kinh doanh hay công ty.
 - [ ] 12b. 🔴 Lập nhóm Zalo hoặc Facebook, rồi điền `COMMUNITY_URL` trong `frontend/src/lib/site.ts`.
@@ -18,7 +19,8 @@
 - [ ] 27b. 🔴 Đọc và duyệt trang Quyền riêng tư và Điều khoản; nên nhờ người có chuyên môn pháp lý xem.
 - [ ] 30. 🟡 Hỏi người có chuyên môn về thuế và nghĩa vụ của website có thu tiền.
 - [ ] 31. 🟡 Lập email hỗ trợ, điền `SUPPORT_EMAIL` trong `frontend/src/lib/site.ts`.
-- [ ] 32. 🔴 Mời 20 người dùng thử, phỏng vấn ít nhất 8 người.
+- [ ] 32. 🔴 Mời 20 người dùng thử, phỏng vấn ít nhất 8 người. Sau 48–72 giờ cho làm lại
+  "Nhiệm vụ cuối chương" (D115) mà không xem câu mẫu, để biết họ nhớ được gì.
 - [ ] 33. 🔴 100 người, giữ chân ngày 1/7/30 đạt 35% / 15% / 8%.
 - [ ] 34. 🔴 10 người trả tiền thật, thu và kích hoạt bằng tay.
 

@@ -11,6 +11,17 @@ units:
       - 'Nói được cái nhất trong nhóm: "This is the most popular restaurant in the city."'
       - 'Nói được hai thứ giống nhau: "My room is as quiet as your room."'
       - 'Mô tả được một nơi bằng các tính từ như safe, noisy, crowded, modern.'
+    task:
+      steps:
+        - 'Ba chuyến tàu. A: 10 đô la, chạy 2 tiếng. B: 10 đô la, chạy 3 tiếng. C: 20 đô la, chạy 1 tiếng.'
+        - 'So sánh giá của A với B, rồi của C với A.'
+        - 'Nói chuyến nào nhanh nhất.'
+        - 'Chọn một chuyến và giải thích bằng hai mẫu so sánh khác nhau.'
+      model:
+        - en.sentence.task.a2.u03.1
+        - en.sentence.task.a2.u03.2
+        - en.sentence.task.a2.u03.3
+        - en.sentence.task.a2.u03.4
     status: reviewed
     lessons:
       - key: en.a2.u03.l01
@@ -163,11 +174,11 @@ grammar:
     pattern: S + be + the + Adj-est + (in／of + N) ・ S + be + the + most + Adj + (in／of + N)
     meaningVi: S … nhất
     explanationVi: >-
-      So sánh nhất nói về cái nổi bật nhất trong cả nhóm, luôn có the. Tính từ ngắn thêm -est (small →
-      the smallest, safe → the safest, big → the biggest, noisy → the noisiest); tính từ dài dùng the
-      most (the most popular, the most dangerous). Bất quy tắc: good → the best. Sau đó thường có in +
-      nơi chốn／nhóm (in the city, in my class) hoặc of + số nhiều (of all). Lưu ý: tiếng Việt chỉ cần
-      “nhất”, tiếng Anh cần the.
+      So sánh nhất nói về cái nổi bật nhất trong một nhóm và thường có the. Tính từ ngắn thêm -est (small
+      → the smallest, safe → the safest, big → the biggest, noisy → the noisiest); tính từ dài dùng the
+      most (the most popular, the most dangerous). Bất quy tắc: good → the best. Sau đó thường có in + nơi
+      chốn／nhóm (in the city, in my class) hoặc of + số nhiều (of all). Khi đã có từ sở hữu thì không dùng
+      the: my best friend. Lưu ý: tiếng Việt chỉ cần “nhất”, tiếng Anh cần the hoặc từ sở hữu.
     level: a2
     examples:
       - en.sentence.this-is-the-most-popular-restaurant-in-the-city
@@ -189,6 +200,26 @@ grammar:
       - en.sentence.the-bike-is-as-quick-as-the-bus
 
 sentences:
+  - key: en.sentence.task.a2.u03.1
+    status: reviewed
+    source: ai
+    text: 'Train A is as cheap as train B.'
+    translationVi: 'Tàu A rẻ bằng tàu B.'
+  - key: en.sentence.task.a2.u03.2
+    status: reviewed
+    source: ai
+    text: 'Train C is more expensive than train A.'
+    translationVi: 'Tàu C đắt hơn tàu A.'
+  - key: en.sentence.task.a2.u03.3
+    status: reviewed
+    source: ai
+    text: 'Train C is the fastest.'
+    translationVi: 'Tàu C nhanh nhất.'
+  - key: en.sentence.task.a2.u03.4
+    status: reviewed
+    source: ai
+    text: 'I want train A. It is faster than train B, and it is not as expensive as train C.'
+    translationVi: 'Tôi chọn tàu A. Nó nhanh hơn tàu B và không đắt bằng tàu C.'
   - key: en.sentence.the-train-is-quicker-than-the-bus
     status: reviewed
     source: ai
@@ -505,6 +536,16 @@ passages:
     lesson: en.a2.u03.l01
     kind: reading
     title: Hai căn phòng
+    gist:
+      - 'So sánh phòng của hai người'
+      - 'Tìm một căn phòng để thuê'
+      - 'Kể về hàng xóm ồn ào'
+      - 'Mark thanh toán và lấy biên lai'
+    question: 'Phòng của Mark thế nào?'
+    answers:
+      - 'To và ồn hơn'
+      - 'Nhỏ và yên tĩnh hơn'
+      - 'To và yên tĩnh hơn'
     status: reviewed
     source: ai
     lines:
@@ -516,6 +557,16 @@ passages:
     lesson: en.a2.u03.l02
     kind: dialogue
     title: Chọn khách sạn
+    gist:
+      - 'Hai bạn so sánh hai khách sạn'
+      - 'Hai bạn trả phòng khách sạn'
+      - 'Hai bạn hỏi giá phòng'
+      - 'Hai người nói về chỗ làm của Lan'
+    question: 'Theo Lan, khách sạn này hơn khách sạn kia ở điểm nào?'
+    answers:
+      - 'Thoải mái và tiện hơn'
+      - 'Chỉ rẻ hơn'
+      - 'Chỉ yên tĩnh hơn'
     status: reviewed
     source: ai
     lines:
@@ -527,6 +578,16 @@ passages:
     lesson: en.a2.u03.l03
     kind: reading
     title: Thành phố của tôi
+    gist:
+      - 'Một người tả thành phố của mình'
+      - 'Một người tìm chợ ở nơi lạ'
+      - 'Một người so sánh hai thành phố'
+      - 'Mark khuyên Lan khi Lan không khoẻ'
+    question: 'Nơi nào được nhiều người thích nhất?'
+    answers:
+      - 'Khu chợ'
+      - 'Con phố'
+      - 'Bảo tàng'
     status: reviewed
     source: ai
     lines:
@@ -537,6 +598,16 @@ passages:
     lesson: en.a2.u03.l04
     kind: dialogue
     title: Sách hay phim?
+    gist:
+      - 'Hai bạn so sánh phim với sách'
+      - 'Hai bạn chọn sách để đọc'
+      - 'Hai bạn mua vé xem phim'
+      - 'Dự đoán và lời hứa của một người'
+    question: 'Mark thấy cái nào hay hơn?'
+    answers:
+      - 'Sách'
+      - 'Phim'
+      - 'Hai cái như nhau'
     status: reviewed
     source: ai
     lines:
@@ -548,6 +619,16 @@ passages:
     lesson: en.a2.u03.l05
     kind: reading
     title: Gia đình tôi
+    gist:
+      - 'Tính cách và ngoại hình của người nhà'
+      - 'Công việc của người nhà'
+      - 'Một ngày của gia đình'
+      - 'Chuyến thăm lâu đài và kế hoạch ngày mai'
+    question: 'Ai thông minh hơn anh trai?'
+    answers:
+      - 'Chị gái'
+      - 'Bố'
+      - 'Không ai'
     status: reviewed
     source: ai
     lines:
@@ -559,6 +640,16 @@ passages:
     lesson: en.a2.u03.l06
     kind: dialogue
     title: Trên đường
+    gist:
+      - 'Hai bạn nói chuyện khi đi đường'
+      - 'Hai bạn mua một chiếc túi'
+      - 'Hai bạn hỏi đường đến làng khác'
+      - 'Hai bạn kiểm tra đồ trước chuyến bay'
+    question: 'Con đường này thế nào?'
+    answers:
+      - 'Dài nhất làng'
+      - 'Ngắn nhất làng'
+      - 'Dài bằng đường khác'
     status: reviewed
     source: ai
     lines:

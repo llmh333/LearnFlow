@@ -7,6 +7,17 @@ units:
     canDo:
       - "Nói được mình ăn, uống, đọc, xem gì: 「パンを食べます」."
       - "Nói được mình dậy, đi ngủ lúc mấy giờ và đi đâu: 「七時に起きます」「学校へ行きます」."
+    task:
+      steps:
+        - 'Kể bạn dậy lúc mấy giờ, đi đâu lúc mấy giờ và ăn gì.'
+        - 'Hỏi người khác có uống cà phê mỗi ngày không, rồi trả lời là không.'
+        - 'Đọc to lại các câu. Trợ từ へ đọc là "e", を đọc là "o".'
+      model:
+        - ja.sentence.shichiji-ni-okimasu
+        - ja.sentence.task.n5.u05.2
+        - ja.sentence.pan-wo-tabemasu
+        - ja.sentence.task.n5.u05.4
+        - ja.sentence.task.n5.u05.5
     status: reviewed
     lessons:
       - key: ja.n5.u05.l01
@@ -133,6 +144,27 @@ grammar:
       - ja.sentence.juuji-ni-nemasu
       - ja.sentence.nanji-ni-nemasu-ka
 sentences:
+  - key: ja.sentence.task.n5.u05.2
+    status: reviewed
+    source: ai
+    text: '八時に学校へ行きます。'
+    reading: 'はちじにがっこうへいきます。'
+    furigana: '八時[はちじ]に学校[がっこう]へ行[い]きます。'
+    translationVi: 'Tôi đi đến trường lúc tám giờ.'
+  - key: ja.sentence.task.n5.u05.4
+    status: reviewed
+    source: ai
+    text: '毎日、コーヒーを飲みますか。'
+    reading: 'まいにち、コーヒーをのみますか。'
+    furigana: '毎日[まいにち]、コーヒーを飲[の]みますか。'
+    translationVi: 'Bạn có uống cà phê mỗi ngày không?'
+  - key: ja.sentence.task.n5.u05.5
+    status: reviewed
+    source: ai
+    text: 'いいえ、飲みません。お茶を飲みます。'
+    reading: 'いいえ、のみません。おちゃをのみます。'
+    furigana: 'いいえ、飲[の]みません。お茶[ちゃ]を飲[の]みます。'
+    translationVi: 'Không, tôi không uống. Tôi uống trà.'
   - key: ja.sentence.pan-wo-tabemasu
     status: reviewed
     source: learnflow
@@ -511,6 +543,16 @@ passages:
     lesson: ja.n5.u05.l01
     kind: dialogue
     title: Ăn gì?
+    gist:
+      - 'Mai hỏi Tanaka ăn gì, uống gì'
+      - 'Mai nấu ăn cho Tanaka'
+      - 'Mai hỏi giá bánh và trà'
+      - 'Mai hỏi việc hôm qua của Tanaka'
+    question: 'Tanaka uống gì khi ăn bánh mì?'
+    answers:
+      - 'Trà'
+      - 'Nước'
+      - 'Cà phê'
     status: reviewed
     source: ai
     lines:
@@ -522,6 +564,16 @@ passages:
     lesson: ja.n5.u05.l02
     kind: dialogue
     title: Đọc gì?
+    gist:
+      - 'Mai hỏi thói quen đọc của Tanaka'
+      - 'Mai mua báo cho Tanaka'
+      - 'Mai hỏi đường đến thư viện'
+      - 'Hai người nói về ngày nghỉ sắp tới'
+    question: 'Tanaka đọc những gì?'
+    answers:
+      - 'Báo và sách'
+      - 'Chỉ báo'
+      - 'Chỉ sách'
     status: reviewed
     source: ai
     lines:
@@ -533,6 +585,16 @@ passages:
     lesson: ja.n5.u05.l03
     kind: dialogue
     title: Mấy giờ dậy?
+    gist:
+      - 'Mai hỏi giờ ngủ và dậy của Tanaka'
+      - 'Mai hỏi giờ đi làm của Tanaka'
+      - 'Mai gọi Tanaka dậy'
+      - 'Mai hỏi chỗ các phòng trong trường'
+    question: 'Tanaka ngủ khoảng mấy tiếng mỗi đêm?'
+    answers:
+      - 'Chín tiếng'
+      - 'Bảy tiếng'
+      - 'Mười tiếng'
     status: reviewed
     source: ai
     lines:

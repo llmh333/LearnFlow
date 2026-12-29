@@ -10,6 +10,16 @@ units:
       - 'Cảm ơn và xin lỗi được: 谢谢！对不起！没关系。'
       - 'Giới thiệu được bản thân: 我叫…，我是学生。'
       - 'Hỏi được tên và quốc tịch: 你叫什么名字？你是中国人吗？'
+    task:
+      steps:
+        - 'Nghe một câu có âm tā rồi dịch, nêu cả hai khả năng nam và nữ. Khi mở câu mẫu, nhìn chữ viết để biết là ai.'
+        - 'Tự giới thiệu tên và nói bạn là học sinh.'
+        - 'Hỏi tiếp người kia bằng 呢, rồi hỏi người đó có phải giáo viên không.'
+      listen:
+        - zh.sentence.ta-shi-laoshi
+      model:
+        - zh.sentence.task.hsk1.u01.2
+        - zh.sentence.task.hsk1.u01.3
     status: reviewed
     lessons:
       - key: zh.hsk1.u01.l01
@@ -144,6 +154,18 @@ grammar:
       - zh.sentence.ta-shi-shei
 
 sentences:
+  - key: zh.sentence.task.hsk1.u01.2
+    status: reviewed
+    source: ai
+    text: '你好！我叫小明，我是学生。'
+    reading: 'Nǐ hǎo! Wǒ jiào Xiǎo Míng, wǒ shì xuésheng.'
+    translationVi: 'Xin chào! Tôi tên là Tiểu Minh, tôi là học sinh.'
+  - key: zh.sentence.task.hsk1.u01.3
+    status: reviewed
+    source: ai
+    text: '你呢？你是老师吗？'
+    reading: 'Nǐ ne? Nǐ shì lǎoshī ma?'
+    translationVi: 'Còn bạn? Bạn là giáo viên à?'
   - key: zh.sentence.ni-hao
     status: reviewed
     source: ai
@@ -360,6 +382,16 @@ passages:
     lesson: zh.hsk1.u01.l01
     kind: dialogue
     title: Gặp nhau
+    gist:
+      - 'Hai người chào và hỏi thăm nhau'
+      - 'Hai người giới thiệu tên'
+      - 'Hai người hẹn gặp ngày mai'
+      - 'Việc học tiếng Trung của người kể'
+    question: 'Lan trả lời thế nào khi được hỏi thăm?'
+    answers:
+      - 'Rất khoẻ, cảm ơn'
+      - 'Không khoẻ'
+      - 'Hỏi lại tên'
     status: reviewed
     source: ai
     lines:
@@ -372,6 +404,16 @@ passages:
     lesson: zh.hsk1.u01.l02
     kind: dialogue
     title: Bạn là ai?
+    gist:
+      - 'Hai người hỏi về nghề và quê'
+      - 'Hai người hỏi tuổi của nhau'
+      - 'Hai người nói về gia đình'
+      - 'Wang hỏi Lan có đi học không, khi nào về'
+    question: 'Ai là giáo viên?'
+    answers:
+      - 'Wang'
+      - 'Lan'
+      - 'Cả hai'
     status: reviewed
     source: ai
     lines:
@@ -384,6 +426,16 @@ passages:
     lesson: zh.hsk1.u01.l03
     kind: dialogue
     title: Làm quen
+    gist:
+      - 'Hai người lần đầu gặp nhau'
+      - 'Hai người bạn cũ gặp lại'
+      - 'Hai người tạm biệt nhau'
+      - 'Hỏi muốn uống gì và thích ăn gì'
+    question: 'Ai nói tên mình trước?'
+    answers:
+      - 'Tiểu Minh'
+      - 'Vương Minh'
+      - 'Không ai nói tên'
     status: reviewed
     source: ai
     lines:

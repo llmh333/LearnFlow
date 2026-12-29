@@ -10,6 +10,18 @@ units:
       - 'Nói được có hay không có: 我有狗，我没有猫。'
       - 'Hỏi và nói được tuổi: 你几岁？我八岁。'
       - 'Hỏi và gọi được tên đồ vật: 这是什么？这是书。'
+    task:
+      steps:
+        - 'Nhà bạn có hai người, bạn và mẹ. Giới thiệu, chọn đúng 二 hay 两.'
+        - 'Đọc dãy số 1, 2, 3, 2. Lần này chọn 二 hay 两?'
+        - 'Nói bạn không có mèo nhưng có chó.'
+        - 'Hỏi tuổi một em bé, rồi hỏi tuổi bố của một người bạn.'
+      model:
+        - zh.sentence.task.hsk1.u02.1
+        - zh.sentence.task.hsk1.u02.2
+        - zh.sentence.task.hsk1.u02.3
+        - zh.sentence.ni-ji-sui
+        - zh.sentence.ni-baba-duo-da
     status: reviewed
     lessons:
       - key: zh.hsk1.u02.l01
@@ -53,6 +65,7 @@ units:
           - zh.word.duo
           - zh.word.xiao
           - zh.word.piao-liang
+          - zh.word.liang
           - zh.grammar.you-meiyou
           - zh.grammar.measure-word
           - zh.grammar.age
@@ -61,6 +74,7 @@ units:
           - zh.sentence.ni-you-pengyou-ma
           - zh.sentence.wo-you-san-ge-pengyou
           - zh.sentence.ni-jia-you-ji-ge-ren
+          - zh.sentence.wo-jia-you-liang-ge-ren
           - zh.sentence.ni-ji-sui
           - zh.sentence.wo-ba-sui
           - zh.sentence.ni-baba-duo-da
@@ -138,13 +152,15 @@ grammar:
     pattern: Num + 个 + N ・ 这／那／哪 + 个 + N
     meaningVi: số + lượng từ + N ・ cái N này／đó／nào
     explanationVi: >-
-      Tiếng Trung cần lượng từ giữa số (hoặc 这, 那, 哪) và danh từ: 一个朋友, 这个人. 个 (gè) là lượng từ thông
-      dụng nhất, dùng cho người và nhiều vật. Học viên Việt hay quên lượng từ: không nói 三朋友 mà phải
-      nói 三个朋友. Riêng số hai đứng trước lượng từ dùng 两 (liǎng), không dùng 二: 两个人 (hai người).
-      Chú ý cách đọc: 一 đứng trước 个 đọc là yí (yí gè), trong khoá này Pinyin vẫn ghi thanh gốc yī.
+      Tiếng Trung cần lượng từ giữa số (hoặc 这, 那, 哪) và danh từ: 一个朋友, 这个人. 个 (gè) là lượng từ thông dụng
+      nhất, dùng cho người và nhiều vật. Học viên Việt hay quên lượng từ: không nói 三朋友 mà phải nói 三个朋友.
+      Số hai có hai chữ: đếm và đọc số dùng 二 (一、二、三), đứng trước lượng từ dùng 两 (liǎng): 两个人 (hai
+      người), 两点 (hai giờ). Chỉ số 2 đứng một mình mới đổi thành 两; số 12 vẫn là 十二: 十二个月. Chú ý cách đọc:
+      一 đứng trước 个 đọc là yí (yí gè), trong khoá này Pinyin vẫn ghi thanh gốc yī.
     level: hsk1
     examples:
       - zh.sentence.wo-you-san-ge-pengyou
+      - zh.sentence.wo-jia-you-liang-ge-ren
       - zh.sentence.zhe-ge-ren-shi-yisheng
       - zh.sentence.na-ge-shi-ni-de-beizi
   - key: zh.grammar.age
@@ -153,8 +169,9 @@ grammar:
     pattern: S + 几 + 岁 ・ S + 多 + 大 ・ S + Num + 岁
     meaningVi: S mấy tuổi ・ S bao nhiêu tuổi ・ S … tuổi
     explanationVi: >-
-      Hỏi tuổi trẻ em dùng 几岁 (số nhỏ, dưới 10), hỏi người lớn dùng 多大 (bao nhiêu tuổi). Trả lời bằng
-      số + 岁: 我八岁。Tiếng Trung không dùng "là" trong câu nói tuổi: nói 我八岁 chứ không nói 我是八岁.
+      Hỏi tuổi trẻ nhỏ thường dùng 几岁. Hỏi người lớn hoặc người cùng tuổi dùng 多大 (bao nhiêu tuổi). Không
+      có mốc tuổi cứng giữa hai cách, chỉ là 几 gợi ra số nhỏ. Trả lời bằng số + 岁: 我八岁。Tiếng Trung không
+      dùng "là" trong câu nói tuổi: nói 我八岁 chứ không nói 我是八岁.
     level: hsk1
     examples:
       - zh.sentence.ni-ji-sui
@@ -162,6 +179,30 @@ grammar:
       - zh.sentence.ni-baba-duo-da
 
 sentences:
+  - key: zh.sentence.task.hsk1.u02.1
+    status: reviewed
+    source: ai
+    text: '我家有两个人，我和我妈妈。'
+    reading: 'Wǒ jiā yǒu liǎng gè rén, wǒ hé wǒ māma.'
+    translationVi: 'Nhà tôi có hai người, tôi và mẹ tôi.'
+  - key: zh.sentence.task.hsk1.u02.2
+    status: reviewed
+    source: ai
+    text: '一，二，三，二。'
+    reading: 'Yī, èr, sān, èr.'
+    translationVi: 'Một, hai, ba, hai.'
+  - key: zh.sentence.task.hsk1.u02.3
+    status: reviewed
+    source: ai
+    text: '我没有猫，我有狗。'
+    reading: 'Wǒ méiyǒu māo, wǒ yǒu gǒu.'
+    translationVi: 'Tôi không có mèo, tôi có chó.'
+  - key: zh.sentence.wo-jia-you-liang-ge-ren
+    status: reviewed
+    source: ai
+    text: '我家有两个人。'
+    reading: 'Wǒ jiā yǒu liǎng gè rén.'
+    translationVi: 'Nhà tôi có hai người.'
   - key: zh.sentence.wo-jia-you-si-ge-ren
     status: reviewed
     source: ai
@@ -426,6 +467,16 @@ passages:
     lesson: zh.hsk1.u02.l01
     kind: reading
     title: Nhà tôi
+    gist:
+      - 'Gia đình bốn người của người kể'
+      - 'Trường học của người kể'
+      - 'Một ngày đi khám bệnh'
+      - 'Hai người hỏi về nghề và quê'
+    question: 'Ai trong nhà đi làm?'
+    answers:
+      - 'Cả bố và mẹ'
+      - 'Chỉ bố'
+      - 'Chỉ mẹ'
     status: reviewed
     source: ai
     lines:
@@ -436,6 +487,16 @@ passages:
     lesson: zh.hsk1.u02.l02
     kind: dialogue
     title: Bạn có thú cưng không?
+    gist:
+      - 'Hai người nói về chó và mèo'
+      - 'Hai người đi mua chó'
+      - 'Hai người tìm con mèo lạc'
+      - 'Thời tiết hôm nay và ngày mai'
+    question: 'Ai có mèo?'
+    answers:
+      - 'Bạn của Wang'
+      - 'Lan'
+      - 'Wang'
     status: reviewed
     source: ai
     lines:
@@ -448,6 +509,16 @@ passages:
     lesson: zh.hsk1.u02.l03
     kind: dialogue
     title: Trong phòng
+    gist:
+      - 'Wang hỏi về các đồ vật'
+      - 'Wang mua máy tính'
+      - 'Lan tìm cái cốc'
+      - 'Hai người lần đầu gặp nhau'
+    question: 'Cái cốc là của ai?'
+    answers:
+      - 'Của Lan'
+      - 'Của Wang'
+      - 'Không rõ'
     status: reviewed
     source: ai
     lines:

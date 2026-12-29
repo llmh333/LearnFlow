@@ -11,6 +11,17 @@ units:
       - 'Nêu được lý do và kết quả: "I stayed at home because I was ill. I was ill, so I stayed at home."'
       - 'Nói được ý đối lập: "Although it was cold, we went out."'
       - 'Nói rõ được người hay vật nào: "This is the girl who lives here. This is the bag which I bought."'
+    task:
+      steps:
+        - 'Viết tin nhắn 4 đến 5 câu hẹn một người bạn gặp ở công viên vào Chủ nhật.'
+        - 'Tin nhắn có lý do, có cách làm khác nếu trời mưa, và tả một người bạn sẽ đi cùng.'
+        - 'Đọc lại tin nhắn. Người nhận có biết đi đâu, khi nào và tìm ai không?'
+      model:
+        - en.sentence.task.a2.u10.1
+        - en.sentence.task.a2.u10.2
+        - en.sentence.task.a2.u10.3
+        - en.sentence.task.a2.u10.4
+        - en.sentence.task.a2.u10.5
     status: reviewed
     lessons:
       - key: en.a2.u10.l01
@@ -147,13 +158,14 @@ grammar:
   - key: en.grammar.who-which
     status: reviewed
     source: ai
-    pattern: N (người) + who + V ・ N (vật) + which + V
+    pattern: N (người) + who + V ・ N (vật) + which + V ・ N (vật) + which + S + V
     meaningVi: người mà … ・ vật mà …
     explanationVi: >-
-      Who và which nối thêm thông tin về danh từ đứng trước: who cho người, which cho vật. This is the
-      girl who lives here. This is the bag which I bought. Who／which thay cho người hay vật đó nên
-      không thêm he／it (không nói the bag which I bought it). Lưu ý: không dùng which cho người; tiếng
-      Việt chỉ dùng “mà”, tiếng Anh chọn who hoặc which.
+      Who và which nối thêm thông tin về danh từ đứng trước: who cho người, which cho vật. Có hai khung.
+      Khung 1: who／which làm chủ ngữ, động từ đứng ngay sau: the girl who lives here. Khung 2: sau
+      who／which đã có chủ ngữ khác: the bag which I bought. Ở khung 2, which thay cho cái túi nên không
+      thêm it (không nói the bag which I bought it); trong lời nói thường bỏ which: the bag I bought. Lưu
+      ý: không dùng which cho người; tiếng Việt chỉ dùng “mà”.
     level: a2
     examples:
       - en.sentence.this-is-the-girl-who-lives-here
@@ -161,6 +173,31 @@ grammar:
       - en.sentence.he-is-the-teacher-who-works-here
 
 sentences:
+  - key: en.sentence.task.a2.u10.1
+    status: reviewed
+    source: ai
+    text: 'I want to meet you at the park at nine on Sunday because I have a gift for you.'
+    translationVi: 'Tôi muốn gặp bạn ở công viên lúc chín giờ Chủ nhật vì tôi có quà cho bạn.'
+  - key: en.sentence.task.a2.u10.2
+    status: reviewed
+    source: ai
+    text: 'If it rains, we will go to the museum.'
+    translationVi: 'Nếu trời mưa, chúng ta sẽ đi bảo tàng.'
+  - key: en.sentence.task.a2.u10.3
+    status: reviewed
+    source: ai
+    text: 'My friend who lives in Hue will come, too.'
+    translationVi: 'Bạn tôi sống ở Huế cũng sẽ đến.'
+  - key: en.sentence.task.a2.u10.4
+    status: reviewed
+    source: ai
+    text: 'She will bring the red bag which I bought in Japan.'
+    translationVi: 'Cô ấy sẽ mang chiếc túi đỏ mà tôi mua ở Nhật Bản.'
+  - key: en.sentence.task.a2.u10.5
+    status: reviewed
+    source: ai
+    text: 'See you on Sunday!'
+    translationVi: 'Hẹn gặp bạn vào Chủ nhật!'
   - key: en.sentence.if-it-rains-we-will-stay-at-home
     status: reviewed
     source: ai
@@ -397,6 +434,16 @@ passages:
     lesson: en.a2.u10.l01
     kind: dialogue
     title: Một vấn đề
+    gist:
+      - 'Lan muốn giúp Mark giải quyết vấn đề'
+      - 'Lan gặp rắc rối và xin lỗi'
+      - 'Mark cho Lan lời khuyên'
+      - 'Mark hỏi giá và mua túi đang giảm giá'
+    question: 'Lan có thể giúp Mark bằng gì?'
+    answers:
+      - 'Một ý tưởng'
+      - 'Tiền'
+      - 'Một người bạn'
     status: reviewed
     source: ai
     lines:
@@ -408,6 +455,16 @@ passages:
     lesson: en.a2.u10.l02
     kind: reading
     title: Một ngày lạnh
+    gist:
+      - 'Đi công viên dù trời lạnh'
+      - 'Ở nhà vì trời lạnh'
+      - 'Một ngày hè nóng'
+      - 'Bác sĩ khám chân cho Lan'
+    question: 'Cuối cùng chuyện thế nào?'
+    answers:
+      - 'Tốt đẹp'
+      - 'Không vui'
+      - 'Họ quay về sớm'
     status: reviewed
     source: ai
     lines:
@@ -418,6 +475,16 @@ passages:
     lesson: en.a2.u10.l03
     kind: reading
     title: Bạn của tôi
+    gist:
+      - 'Một người giới thiệu bạn mình'
+      - 'Một người tìm chiếc túi bị mất'
+      - 'Một người chuyển nhà'
+      - 'Hai bạn nói về nghề và điểm mạnh'
+    question: 'Chiếc túi do ai mua?'
+    answers:
+      - 'Cô gái sống ở đây'
+      - 'Người kể'
+      - 'Mẹ của Lan'
     status: reviewed
     source: ai
     lines:
@@ -428,6 +495,16 @@ passages:
     lesson: en.a2.u10.l04
     kind: reading
     title: Biển sạch
+    gist:
+      - 'Rác ở biển và cách bảo vệ biển'
+      - 'Các loài vật sống ở biển'
+      - 'Một ngày đi câu cá'
+      - 'Mark khuyên Lan khi Lan không khoẻ'
+    question: 'Vì sao nhiều con vật bị ốm?'
+    answers:
+      - 'Chúng ăn phải nhựa'
+      - 'Nước biển quá lạnh'
+      - 'Chúng thiếu thức ăn'
     status: reviewed
     source: ai
     lines:
@@ -439,6 +516,16 @@ passages:
     lesson: en.a2.u10.l05
     kind: dialogue
     title: Bạn nghĩ sao?
+    gist:
+      - 'Hai bạn có ý kiến khác nhau về một câu chuyện'
+      - 'Hai bạn cùng viết một câu chuyện'
+      - 'Hai bạn kể chuyện có thật của mình'
+      - 'Mark gọi cho Lan nhưng Lan đang bận'
+    question: 'Ai tin câu chuyện là thật?'
+    answers:
+      - 'Lan'
+      - 'Mark'
+      - 'Cả hai'
     status: reviewed
     source: ai
     lines:

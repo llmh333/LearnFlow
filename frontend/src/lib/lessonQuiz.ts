@@ -1,7 +1,7 @@
 import { OPTION_COUNT, buildRomajiQuiz, shuffle } from './kanaQuiz'
-import type { Kana, LessonDetail, WordItem } from '@/types/domain'
+import type { GrammarQuestion, Kana, LessonDetail, WordItem } from '@/types/domain'
 
-export type QuizKind = 'kana' | 'word' | 'kanji' | 'sentence'
+export type QuizKind = 'kana' | 'word' | 'kanji' | 'sentence' | 'grammar'
 
 /** One multiple-choice question of a lesson practice or a placement test. */
 export interface QuizItem {
@@ -13,10 +13,14 @@ export interface QuizItem {
   reading: string | null
   answer: string
   options: string[]
+  /** The sentence around the missing part, for a grammar question. */
+  cloze?: GrammarQuestion['cloze']
 }
 
 /** Questions one lesson practice asks at most (a lesson is about ten minutes). */
 export const MAX_QUESTIONS = 10
+/** How many of them are about the lesson's grammar, when it teaches any (D114). */
+const GRAMMAR_QUESTIONS = 3
 
 /** Whether two meanings overlap, e.g. "sách" and "sách, gốc": never offer both. */
 export function overlaps(a: string, b: string): boolean {
@@ -62,7 +66,9 @@ function wordItems(words: WordItem[], random: () => number): QuizItem[] {
 /**
  * The practice of a lesson: recognise every item it teaches (kana → romaji, word → meaning,
  * kanji → meaning, sentence → translation). Distractors come from the same lesson; a question
- * that would offer fewer than two options is left out. Mixed and capped at {@link MAX_QUESTIONS}.
+ * that would offer fewer than two options is left out. Up to three grammar questions ("pick the
+ * missing part"), one per point first, always have a place. Mixed and capped at
+ * {@link MAX_QUESTIONS}.
  */
 export function buildLessonQuiz(
   lesson: LessonDetail,
@@ -107,17 +113,22 @@ export function buildLessonQuiz(
     ...kanji,
     ...sentences,
   ].filter((q) => q.options.length >= 2)
-  return shuffle(all, random).slice(0, max)
-}
-
-/** A placement test: the unit's kana and words, sampled. */
-export function buildUnitTestQuiz(
-  kana: Kana[],
-  words: WordItem[],
-  random: () => number = Math.random,
-  max = MAX_QUESTIONS,
-): QuizItem[] {
-  return shuffle([...kanaItems(kana, random), ...wordItems(words, random)], random)
-    .filter((q) => q.options.length >= 2)
-    .slice(0, max)
+  const asked = new Set<string>()
+  const clozes = shuffle(lesson.grammarQuestions, random)
+  const grammar = [
+    ...clozes.filter((q) => !asked.has(q.grammarKey) && asked.add(q.grammarKey)),
+    ...clozes,
+  ]
+    .filter((q, i, list) => list.indexOf(q) === i)
+    .slice(0, GRAMMAR_QUESTIONS)
+    .map((q): QuizItem => ({
+      key: `${q.grammarKey}:${q.sentence.key}`,
+      kind: 'grammar',
+      text: q.sentence.translationVi,
+      reading: null,
+      answer: q.answer,
+      options: q.options,
+      cloze: q.cloze,
+    }))
+  return shuffle([...grammar, ...shuffle(all, random).slice(0, max - grammar.length)], random)
 }

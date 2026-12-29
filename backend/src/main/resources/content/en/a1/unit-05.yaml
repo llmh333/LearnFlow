@@ -11,6 +11,16 @@ units:
       - 'Nói về người khác với -s: "She works at a school."'
       - 'Nói tần suất với always, usually, often, sometimes, never.'
       - 'Phủ định và hỏi bằng do／does: "I do not eat meat. Do you live in Hanoi?"'
+    task:
+      steps:
+        - 'Kể ba việc bạn làm mỗi ngày, vào sáng, chiều và tối.'
+        - 'Bây giờ coi đó là ba việc của một người bạn nữ. Kể lại về cô ấy, đổi I thành she.'
+        - 'Hỏi xem cô ấy có xem ti vi buổi tối không, rồi trả lời là không.'
+      model:
+        - en.sentence.task.a1.u05.1
+        - en.sentence.task.a1.u05.2
+        - en.sentence.task.a1.u05.3
+        - en.sentence.task.a1.u05.4
     status: reviewed
     lessons:
       - key: en.a1.u05.l01
@@ -28,6 +38,7 @@ units:
           - en.word.eat
           - en.word.drink
           - en.word.then
+          - en.word.every
           - en.grammar.present-simple
           - en.sentence.i-wake-up-at-six-o-clock
           - en.sentence.i-get-up-at-half-past-six
@@ -39,44 +50,54 @@ units:
           - en.sentence.then-i-go-to-school
           - en.sentence.i-get-up-at-six
       - key: en.a1.u05.l02
-        title: Ở trường và ở nhà
+        title: Đi học, đi làm
         status: reviewed
         items:
           - en.word.go
           - en.word.work
           - en.word.school
-          - en.word.home
-          - en.word.come
           - en.word.study
           - en.word.read
           - en.word.write
           - en.word.listen
           - en.word.music
-          - en.word.lunch
-          - en.word.dinner
-          - en.word.after
-          - en.word.before
           - en.grammar.he-she-s
           - en.sentence.i-go-to-school-at-eight
-          - en.sentence.we-go-home-after-school
-          - en.sentence.i-read-a-book-before-bed
           - en.sentence.i-study-english-every-day
-          - en.sentence.they-come-home-at-five
           - en.sentence.he-works-at-a-school
-          - en.sentence.she-works-at-home
           - en.sentence.he-studies-at-night
           - en.sentence.she-goes-to-school-by-bus
           - en.sentence.my-mother-writes-a-letter
           - en.sentence.my-father-reads-the-news
           - en.sentence.the-teacher-listens-to-music
+          - en.sentence.she-studies-english-every-day
+          - en.sentence.lan-goes-to-school-at-seven
+          - en.sentence.she-reads-a-book-every-day
+          - en.sentence.her-friend-listens-to-music
+      - key: en.a1.u05.l05
+        title: Buổi tối ở nhà
+        status: reviewed
+        items:
+          - en.word.home
+          - en.word.come
+          - en.word.lunch
+          - en.word.dinner
+          - en.word.after
+          - en.word.before
+          - en.word.bed
+          - en.sentence.we-go-home-after-school
+          - en.sentence.i-read-a-book-before-bed
+          - en.sentence.they-come-home-at-five
+          - en.sentence.she-works-at-home
+          - en.sentence.we-eat-lunch-at-twelve
+          - en.sentence.my-family-eats-dinner-at-seven
           - en.sentence.lan-wakes-up-at-six
           - en.sentence.she-eats-breakfast-with-her-family
           - en.sentence.then-she-goes-to-school
-          - en.sentence.she-studies-english-every-day
           - en.sentence.after-school-she-goes-home
           - en.sentence.she-reads-a-book-before-bed
       - key: en.a1.u05.l03
-        title: Việc nhà và thời gian rảnh
+        title: Việc nhà
         status: reviewed
         items:
           - en.word.watch-v
@@ -86,26 +107,30 @@ units:
           - en.word.play
           - en.word.walk
           - en.word.sleep
-          - en.word.bed
-          - en.word.every
+          - en.sentence.she-cooks-dinner-at-six
+          - en.sentence.he-cleans-the-kitchen
+          - en.sentence.my-dog-sleeps-in-my-bed
+          - en.sentence.the-dog-plays-in-the-garden
+          - en.sentence.i-walk-every-morning
+          - en.sentence.we-clean-the-house-every-week
+          - en.sentence.mark-cooks-dinner-at-six
+          - en.sentence.at-nine-he-watches-tv-and-the-dog-sleeps
+      - key: en.a1.u05.l06
+        title: Bao lâu một lần
+        status: reviewed
+        items:
           - en.word.always
           - en.word.usually
           - en.word.often
           - en.word.sometimes
           - en.word.never
           - en.grammar.frequency-adverbs
-          - en.sentence.she-cooks-dinner-at-six
-          - en.sentence.he-cleans-the-kitchen
-          - en.sentence.my-dog-sleeps-in-my-bed
-          - en.sentence.the-dog-plays-in-the-garden
           - en.sentence.i-always-get-up-early
           - en.sentence.she-usually-walks-to-school
           - en.sentence.he-often-watches-tv
           - en.sentence.we-sometimes-play-games
           - en.sentence.i-never-drink-coffee-at-night
           - en.sentence.they-are-always-late
-          - en.sentence.i-walk-every-morning
-          - en.sentence.we-clean-the-house-every-week
           - en.sentence.she-never-watches-tv-at-night
           - en.sentence.what-do-you-do-on-sunday
           - en.sentence.i-sometimes-play-games
@@ -222,6 +247,61 @@ grammar:
       - en.sentence.what-time-do-you-get-up
 
 sentences:
+  - key: en.sentence.lan-goes-to-school-at-seven
+    status: reviewed
+    source: ai
+    text: 'Lan goes to school at seven.'
+    translationVi: 'Lan đi học lúc bảy giờ.'
+  - key: en.sentence.she-reads-a-book-every-day
+    status: reviewed
+    source: ai
+    text: 'She reads a book every day.'
+    translationVi: 'Cô ấy đọc sách mỗi ngày.'
+  - key: en.sentence.her-friend-listens-to-music
+    status: reviewed
+    source: ai
+    text: 'Her friend listens to music.'
+    translationVi: 'Bạn của cô ấy nghe nhạc.'
+  - key: en.sentence.we-eat-lunch-at-twelve
+    status: reviewed
+    source: ai
+    text: 'We eat lunch at twelve.'
+    translationVi: 'Chúng tôi ăn trưa lúc mười hai giờ.'
+  - key: en.sentence.my-family-eats-dinner-at-seven
+    status: reviewed
+    source: ai
+    text: 'My family eats dinner at seven.'
+    translationVi: 'Gia đình tôi ăn tối lúc bảy giờ.'
+  - key: en.sentence.mark-cooks-dinner-at-six
+    status: reviewed
+    source: ai
+    text: 'Mark cooks dinner at six.'
+    translationVi: 'Mark nấu bữa tối lúc sáu giờ.'
+  - key: en.sentence.at-nine-he-watches-tv-and-the-dog-sleeps
+    status: reviewed
+    source: ai
+    text: 'At nine he watches TV, and the dog sleeps.'
+    translationVi: 'Lúc chín giờ anh ấy xem ti vi, còn con chó thì ngủ.'
+  - key: en.sentence.task.a1.u05.1
+    status: reviewed
+    source: ai
+    text: 'I get up at six. I go home at five. I read a book at night.'
+    translationVi: 'Tôi dậy lúc sáu giờ. Tôi về nhà lúc năm giờ chiều. Tôi đọc sách vào buổi tối.'
+  - key: en.sentence.task.a1.u05.2
+    status: reviewed
+    source: ai
+    text: 'She gets up at six. She goes home at five. She reads a book at night.'
+    translationVi: 'Cô ấy dậy lúc sáu giờ. Cô ấy về nhà lúc năm giờ chiều. Cô ấy đọc sách vào buổi tối.'
+  - key: en.sentence.task.a1.u05.3
+    status: reviewed
+    source: ai
+    text: 'Does she watch TV at night?'
+    translationVi: 'Buổi tối cô ấy có xem ti vi không?'
+  - key: en.sentence.task.a1.u05.4
+    status: reviewed
+    source: ai
+    text: 'No, she does not. She reads a book.'
+    translationVi: 'Không. Cô ấy đọc sách.'
   - key: en.sentence.i-wake-up-at-six-o-clock
     status: reviewed
     source: ai
@@ -553,6 +633,16 @@ passages:
     lesson: en.a1.u05.l01
     kind: reading
     title: Buổi sáng của tôi
+    gist:
+      - 'Những việc một người làm mỗi buổi sáng'
+      - 'Những việc một người làm ở trường'
+      - 'Cách nấu bữa sáng'
+      - 'Người viết tả đồ của mình và của Lan'
+    question: 'Người kể làm gì ngay trước khi đi học?'
+    answers:
+      - 'Ăn sáng'
+      - 'Đánh răng'
+      - 'Rửa mặt'
     status: reviewed
     source: ai
     lines:
@@ -564,7 +654,38 @@ passages:
   - key: en.passage.a1.u05.l02
     lesson: en.a1.u05.l02
     kind: reading
+    title: Lan ở trường
+    gist:
+      - 'Những việc Lan và bạn làm hằng ngày'
+      - 'Buổi học đầu tiên của Lan'
+      - 'Quyển sách Lan muốn mua'
+      - 'Mark hỏi chỗ có ngân hàng'
+    question: 'Ai nghe nhạc?'
+    answers:
+      - 'Bạn của Lan'
+      - 'Lan'
+      - 'Giáo viên'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.lan-goes-to-school-at-seven }
+      - { sentence: en.sentence.she-studies-english-every-day }
+      - { sentence: en.sentence.she-reads-a-book-every-day }
+      - { sentence: en.sentence.her-friend-listens-to-music }
+  - key: en.passage.a1.u05.l05
+    lesson: en.a1.u05.l05
+    kind: reading
     title: Một ngày của Lan
+    gist:
+      - 'Một ngày của Lan từ sáng đến tối'
+      - 'Một buổi học tiếng Anh của Lan'
+      - 'Kỳ nghỉ của gia đình Lan'
+      - 'Lan giới thiệu từng người trong nhà'
+    question: 'Lan làm gì sau khi về nhà và trước khi ngủ?'
+    answers:
+      - 'Đọc sách'
+      - 'Học ở trường'
+      - 'Ăn sáng với gia đình'
     status: reviewed
     source: ai
     lines:
@@ -576,8 +697,39 @@ passages:
       - { sentence: en.sentence.she-reads-a-book-before-bed }
   - key: en.passage.a1.u05.l03
     lesson: en.a1.u05.l03
+    kind: reading
+    title: Buổi tối của Mark
+    gist:
+      - 'Mark làm việc nhà rồi nghỉ ngơi'
+      - 'Mark đưa chó đi khám'
+      - 'Mark mời bạn đến ăn tối'
+      - 'Hai bạn tìm chìa khoá'
+    question: 'Lúc chín giờ con chó làm gì?'
+    answers:
+      - 'Ngủ'
+      - 'Chơi ngoài vườn'
+      - 'Xem ti vi cùng Mark'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.mark-cooks-dinner-at-six }
+      - { sentence: en.sentence.he-cleans-the-kitchen }
+      - { sentence: en.sentence.the-dog-plays-in-the-garden }
+      - { sentence: en.sentence.at-nine-he-watches-tv-and-the-dog-sleeps }
+  - key: en.passage.a1.u05.l06
+    lesson: en.a1.u05.l06
     kind: dialogue
     title: Cuối tuần của bạn
+    gist:
+      - 'Hai bạn nói về việc làm ngày Chủ nhật'
+      - 'Hai bạn hẹn chơi trò chơi'
+      - 'Hai bạn nói về giờ đi học'
+      - 'Mỗi người đi làm bằng phương tiện nào'
+    question: 'Điều gì đúng về Lan vào Chủ nhật?'
+    answers:
+      - 'Không bao giờ dậy sớm'
+      - 'Luôn dậy sớm'
+      - 'Không bao giờ chơi trò chơi'
     status: reviewed
     source: ai
     lines:
@@ -590,6 +742,16 @@ passages:
     lesson: en.a1.u05.l04
     kind: dialogue
     title: Công việc của bạn
+    gist:
+      - 'Hai bạn nói về công việc của Lan'
+      - 'Hai bạn tìm một công việc mới'
+      - 'Mark kể về trường của mình'
+      - 'Hai bạn nói về ngày hôm qua của Lan'
+    question: 'Lan nghĩ gì về nghề giáo viên?'
+    answers:
+      - 'Rất thích'
+      - 'Không thích'
+      - 'Muốn đổi nghề'
     status: reviewed
     source: ai
     lines:

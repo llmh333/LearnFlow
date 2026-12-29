@@ -7,6 +7,16 @@ units:
     canDo:
       - "Kể được việc đã làm hôm qua, tuần trước: 「昨日、映画を見ました」."
       - "Nói được mình đã làm gì cùng ai: 「友達と話しました」."
+    task:
+      steps:
+        - 'Hôm qua bạn đi vào thị trấn cùng bạn bè, về lúc 5 giờ và không xem phim. Kể lại.'
+        - 'Hỏi một người bạn hôm qua về lúc mấy giờ và đi cùng ai.'
+      model:
+        - ja.sentence.task.n5.u09.1
+        - ja.sentence.task.n5.u09.2
+        - ja.sentence.task.n5.u09.3
+        - ja.sentence.nanji-ni-kaerimashita-ka
+        - ja.sentence.dare-to-ikimashita-ka
     status: reviewed
     lessons:
       - key: ja.n5.u09.l01
@@ -103,6 +113,27 @@ grammar:
       - ja.sentence.tomodachi-to-hanashimashita
       - ja.sentence.dare-to-ikimashita-ka
 sentences:
+  - key: ja.sentence.task.n5.u09.1
+    status: reviewed
+    source: ai
+    text: '昨日、友達と町へ行きました。'
+    reading: 'きのう、ともだちとまちへいきました。'
+    furigana: '昨日[きのう]、友達[ともだち]と町[まち]へ行[い]きました。'
+    translationVi: 'Hôm qua tôi đi vào thị trấn cùng bạn.'
+  - key: ja.sentence.task.n5.u09.2
+    status: reviewed
+    source: ai
+    text: '五時に帰りました。'
+    reading: 'ごじにかえりました。'
+    furigana: '五時[ごじ]に帰[かえ]りました。'
+    translationVi: 'Tôi về lúc năm giờ.'
+  - key: ja.sentence.task.n5.u09.3
+    status: reviewed
+    source: ai
+    text: '映画を見ませんでした。'
+    reading: 'えいがをみませんでした。'
+    furigana: '映画[えいが]を見[み]ませんでした。'
+    translationVi: 'Tôi không xem phim.'
   - key: ja.sentence.kinou-eiga-wo-mimashita
     status: reviewed
     source: learnflow
@@ -367,6 +398,16 @@ passages:
     lesson: ja.n5.u09.l01
     kind: dialogue
     title: Hôm qua
+    gist:
+      - 'Mai hỏi việc hôm qua của Tanaka'
+      - 'Mai hỏi kế hoạch ngày mai của Tanaka'
+      - 'Mai mời Tanaka ăn bánh'
+      - 'Hai người hỏi tháng sinh của nhau'
+    question: 'Hôm qua Tanaka về lúc mấy giờ?'
+    answers:
+      - '6 giờ'
+      - '7 giờ'
+      - '9 giờ'
     status: reviewed
     source: ai
     lines:
@@ -378,6 +419,16 @@ passages:
     lesson: ja.n5.u09.l02
     kind: dialogue
     title: Đi chơi với bạn
+    gist:
+      - 'Mai hỏi Tanaka gặp và đi chơi với ai'
+      - 'Mai rủ Tanaka đi xem phim'
+      - 'Mai giới thiệu bạn cho Tanaka'
+      - 'So sánh đường đến công ty và đến trường'
+    question: 'Tuần trước Tanaka làm gì với bạn?'
+    answers:
+      - 'Xem phim'
+      - 'Học bài'
+      - 'Ăn tối'
     status: reviewed
     source: ai
     lines:

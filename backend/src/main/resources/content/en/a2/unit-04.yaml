@@ -11,6 +11,15 @@ units:
       - 'Hỏi và trả lời được về tương lai: "Will you come? Yes, I will."'
       - 'Nói được mức chắc chắn: "Maybe it will rain. She will probably come. It might be cold."'
       - 'Hứa và dặn được: "I will not forget. Do not worry."'
+    task:
+      steps:
+        - 'Trời nhiều mây, nhưng chưa chắc tối nay có mưa. Nói dự đoán của bạn.'
+        - 'Hứa tối nay sẽ gọi cho một người bạn.'
+        - 'Bạn đã mua vé xem phim ngày mai. Nói kế hoạch đó.'
+      model:
+        - en.sentence.task.a2.u04.1
+        - en.sentence.i-will-call-you-tonight
+        - en.sentence.task.a2.u04.3
     status: reviewed
     lessons:
       - key: en.a2.u04.l01
@@ -148,17 +157,12 @@ grammar:
     source: ai
     pattern: S + might + V ・ S + might + not + V
     meaningVi: S có thể V ・ S có thể không V
-    explanationVi: >-
-      Might nói điều có thể xảy ra nhưng chưa chắc, yếu hơn will: It might rain. He might not come.
-      Không thêm s với he／she／it và không dùng to: She might come (không phải mights, might to). Maybe
-      và perhaps đứng đầu câu cũng diễn tả khả năng: Maybe it will rain. Probably đứng giữa will và
-      động từ: She will probably come. Lưu ý: thang chắc chắn từ mạnh đến yếu: certainly > probably >
-      maybe／might.
+    explanationVi: 'Might nói điều có thể xảy ra nhưng chưa chắc, yếu hơn will: It might rain. He might not come. Không thêm s với he／she／it và không dùng to: She might come (không phải mights, might to). Maybe và perhaps đứng đầu câu cũng diễn tả khả năng: Maybe it will rain. Probably đứng giữa will và động từ: She will probably come. Lưu ý: thang chắc chắn từ mạnh đến yếu: certainly > probably > maybe／might.'
     level: a2
     examples:
       - en.sentence.it-might-rain
-      - en.sentence.maybe-it-will-rain
-      - en.sentence.she-will-probably-come
+      - en.sentence.he-might-not-come
+      - en.sentence.she-might-stay-at-home
   - key: en.grammar.will-questions
     status: reviewed
     source: ai
@@ -175,6 +179,21 @@ grammar:
       - en.sentence.what-will-you-do-tomorrow
 
 sentences:
+  - key: en.sentence.she-might-stay-at-home
+    status: reviewed
+    source: ai
+    text: 'She might stay at home.'
+    translationVi: 'Cô ấy có thể sẽ ở nhà.'
+  - key: en.sentence.task.a2.u04.1
+    status: reviewed
+    source: ai
+    text: 'It might rain tonight.'
+    translationVi: 'Tối nay có thể trời sẽ mưa.'
+  - key: en.sentence.task.a2.u04.3
+    status: reviewed
+    source: ai
+    text: 'I am going to watch a movie tomorrow. I have a ticket.'
+    translationVi: 'Ngày mai tôi sẽ đi xem phim. Tôi có vé rồi.'
   - key: en.sentence.it-will-rain-tomorrow
     status: reviewed
     source: ai
@@ -456,6 +475,16 @@ passages:
     lesson: en.a2.u04.l01
     kind: reading
     title: Ngày mai
+    gist:
+      - 'Dự đoán và lời hứa của một người'
+      - 'Việc đã xảy ra hôm qua'
+      - 'Lời mời đi công viên'
+      - 'Mark gọi cho Lan nhưng Lan đang bận'
+    question: 'Bạn của người kể sẽ làm gì ngày mai?'
+    answers:
+      - 'Không đến công viên'
+      - 'Đến công viên'
+      - 'Gọi điện vào buổi sáng'
     status: reviewed
     source: ai
     lines:
@@ -466,6 +495,16 @@ passages:
     lesson: en.a2.u04.l02
     kind: dialogue
     title: Đi chơi hay không?
+    gist:
+      - 'Hai bạn đoán thời tiết để tính việc ngày mai'
+      - 'Hai bạn đi chơi dưới mưa'
+      - 'Hai bạn kể về bộ phim đã xem'
+      - 'Việc cũ và việc hiện tại của một người'
+    question: 'Nếu mưa, hai bạn có thể làm gì?'
+    answers:
+      - 'Xem phim ở nhà'
+      - 'Đi công viên'
+      - 'Đi mua ô'
     status: reviewed
     source: ai
     lines:
@@ -478,6 +517,16 @@ passages:
     lesson: en.a2.u04.l03
     kind: dialogue
     title: Lời hứa
+    gist:
+      - 'Lan hứa gọi cho Mark'
+      - 'Lan quên gọi cho Mark'
+      - 'Mark hứa đến nhà Lan'
+      - 'Mark thử và chọn áo len'
+    question: 'Khi nào Lan gọi?'
+    answers:
+      - 'Tối nay'
+      - 'Ngày mai'
+      - 'Ngay bây giờ'
     status: reviewed
     source: ai
     lines:
@@ -490,6 +539,16 @@ passages:
     lesson: en.a2.u04.l04
     kind: dialogue
     title: Bạn muốn làm gì sau này?
+    gist:
+      - 'Hai bạn nói về nghề mơ ước của Lan'
+      - 'Hai bạn nói về kỳ thi đã qua'
+      - 'Hai bạn chọn trường cho Mark'
+      - 'Mark hỏi giá và mua túi đang giảm giá'
+    question: 'Vì sao nghề nhà khoa học hợp với Lan?'
+    answers:
+      - 'Lan thích môn khoa học'
+      - 'Lan đã đỗ kỳ thi'
+      - 'Mark khuyên như vậy'
     status: reviewed
     source: ai
     lines:
@@ -502,6 +561,16 @@ passages:
     lesson: en.a2.u04.l05
     kind: reading
     title: Tương lai
+    gist:
+      - 'Dự đoán về cuộc sống sau này'
+      - 'Cuộc sống của người xưa'
+      - 'Cách làm một con robot'
+      - 'Hai bạn nói về nghề của chị Lan'
+    question: 'Theo bài, việc gì chỉ là "có thể"?'
+    answers:
+      - 'Du hành vào không gian'
+      - 'Học trên mạng'
+      - 'Robot nấu ăn'
     status: reviewed
     source: ai
     lines:

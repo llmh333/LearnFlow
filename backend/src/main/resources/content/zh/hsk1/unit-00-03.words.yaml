@@ -1102,3 +1102,13 @@ words:
     meaningsEn: ['to make a phone call']
     partOfSpeech: ['verb']
     level: hsk1
+  - key: "zh.word.liang"
+    status: "reviewed"
+    source: "ai"
+    written: "两"
+    reading: "liǎng"
+    meaningsVi: ["hai (trước lượng từ)"]
+    meaningsEn: ["two"]
+    partOfSpeech: ["number"]
+    level: "hsk1"
+    note: "Dùng trước lượng từ: 两个人, 两点. Đọc số và đếm thì dùng 二."

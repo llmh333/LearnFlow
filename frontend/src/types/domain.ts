@@ -231,6 +231,11 @@ export interface Passage {
   kind: PassageKind
   title: string
   lines: { speaker: string | null; sentence: SentenceItem }[]
+  /** The main idea, then wrong ones (D115); empty when there is no such question. */
+  gist: string[]
+  /** A question about a detail; the first of `answers` is right. */
+  question: string | null
+  answers: string[]
 }
 
 export interface GrammarItem {
@@ -256,7 +261,12 @@ export interface LessonDetail {
   grammar: GrammarItem[]
   sentences: SentenceItem[]
   passage: Passage | null
+  /** A cloze of the examples of its grammar points (D114). */
+  grammarQuestions: GrammarQuestion[]
 }
+
+/** What a placement test knows of a lesson: its content, without the learner's state. */
+export type TestLesson = Omit<LessonDetail, 'state' | 'grammarQuestions'>
 
 /** POST /api/v1/learning/lessons/{lessonKey}/complete */
 export interface CompleteLessonResult {
@@ -273,8 +283,19 @@ export interface UnitTest {
   unitKey: string
   title: string
   passScore: number
-  lessons: Omit<LessonDetail, 'state'>[]
+  lessons: TestLesson[]
   grammarQuestions: GrammarQuestion[]
+}
+
+/** The task closing a unit (D115). */
+export interface UnitTask {
+  unitKey: string
+  title: string
+  steps: string[]
+  /** Sentences to hear before answering; empty for most. */
+  listen: SentenceItem[]
+  /** One way to say it, shown afterwards. */
+  model: SentenceItem[]
 }
 
 /** "Pick the missing part" of one example of a grammar point. */
@@ -510,8 +531,9 @@ export interface CourseTest {
   courseKey: string
   title: string
   passScore: number
-  kana: Kana[]
-  words: WordItem[]
+  /** Some unfinished lessons of every unit, others each time (D114). */
+  lessons: TestLesson[]
+  grammarQuestions: GrammarQuestion[]
 }
 
 export type MistakeSource = 'EXERCISE' | 'AI_CONVERSATION'

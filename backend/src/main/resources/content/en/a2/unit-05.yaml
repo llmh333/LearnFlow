@@ -11,6 +11,17 @@ units:
       - 'Cho được lời khuyên: "You should see a doctor. You should not work."'
       - 'Nói được điều bắt buộc: "I have to take medicine. You do not have to come."'
       - 'Nói được về thói quen lành mạnh: "I want to be fit. Her diet is healthy."'
+    task:
+      steps:
+        - 'Bạn bị đau đầu, còn chị gái thấy trong người không khoẻ. Nói cả hai điều.'
+        - 'Khuyên chị gái nghỉ ngơi.'
+        - 'Bác sĩ bắt chị uống thuốc, nhưng không bắt nằm viện. Nói lại hai điều đó cho chị.'
+      model:
+        - en.sentence.i-have-a-headache
+        - en.sentence.task.a2.u05.2
+        - en.sentence.task.a2.u05.3
+        - en.sentence.task.a2.u05.4
+        - en.sentence.task.a2.u05.5
     status: reviewed
     lessons:
       - key: en.a2.u05.l01
@@ -24,6 +35,7 @@ units:
           - en.word.medicine
           - en.grammar.have-feel-illness
           - en.sentence.i-have-a-headache
+          - en.sentence.he-has-a-headache
           - en.sentence.i-feel-ill
           - en.sentence.she-does-not-feel-ill
           - en.sentence.he-is-sick-today
@@ -123,15 +135,17 @@ grammar:
   - key: en.grammar.have-feel-illness
     status: reviewed
     source: ai
-    pattern: S + have + a + N ・ S + feel + Adj
+    pattern: S + have／has + a + N ・ S + feel／feels + Adj
     meaningVi: S bị … ・ S cảm thấy …
     explanationVi: >-
-      Nói bệnh bằng have + a + danh từ: I have a headache. Nói cảm giác bằng feel + tính từ: I feel
-      ill. He feels sick. Với he／she／it dùng has／feels. Hỏi thăm: Are you ill? Lưu ý: tiếng Việt “bị
-      đau đầu” nhưng tiếng Anh dùng have, không dùng be (không nói I am headache).
+      Nói triệu chứng đếm được bằng have + a + danh từ: I have a headache. He has a headache. Nói cảm giác
+      bằng feel + tính từ: I feel ill. She feels sick. Với he／she／it dùng has／feels. Tên một số bệnh dùng
+      khác, học theo cụm: have the flu (bị cúm). Hỏi thăm: Are you ill? Lưu ý: tiếng Việt nói “bị đau
+      đầu”, tiếng Anh dùng have, không dùng be (không nói I am headache).
     level: a2
     examples:
       - en.sentence.i-have-a-headache
+      - en.sentence.he-has-a-headache
       - en.sentence.i-feel-ill
       - en.sentence.she-does-not-feel-ill
   - key: en.grammar.should
@@ -167,6 +181,31 @@ grammar:
       - en.sentence.you-do-not-have-to-come
 
 sentences:
+  - key: en.sentence.task.a2.u05.2
+    status: reviewed
+    source: ai
+    text: 'My sister feels sick.'
+    translationVi: 'Chị tôi thấy không khoẻ.'
+  - key: en.sentence.task.a2.u05.3
+    status: reviewed
+    source: ai
+    text: 'You should rest today.'
+    translationVi: 'Hôm nay chị nên nghỉ ngơi.'
+  - key: en.sentence.task.a2.u05.4
+    status: reviewed
+    source: ai
+    text: 'You have to take this medicine.'
+    translationVi: 'Chị phải uống thuốc này.'
+  - key: en.sentence.task.a2.u05.5
+    status: reviewed
+    source: ai
+    text: 'You do not have to stay in the hospital.'
+    translationVi: 'Chị không cần phải nằm viện.'
+  - key: en.sentence.he-has-a-headache
+    status: reviewed
+    source: ai
+    text: 'He has a headache.'
+    translationVi: 'Anh ấy bị đau đầu.'
   - key: en.sentence.i-have-a-headache
     status: reviewed
     source: ai
@@ -438,6 +477,16 @@ passages:
     lesson: en.a2.u05.l01
     kind: dialogue
     title: Ở nhà
+    gist:
+      - 'Mark hỏi thăm vì Lan ốm'
+      - 'Mark bị đau đầu'
+      - 'Hai bạn đi mua thuốc'
+      - 'Lan nói về dự định du lịch'
+    question: 'Lan có cần mua thuốc không?'
+    answers:
+      - 'Không, đã có thuốc'
+      - 'Có, hết thuốc rồi'
+      - 'Có, Mark sẽ mua'
     status: reviewed
     source: ai
     lines:
@@ -449,6 +498,16 @@ passages:
     lesson: en.a2.u05.l02
     kind: dialogue
     title: Xin lời khuyên
+    gist:
+      - 'Mark khuyên Lan khi Lan không khoẻ'
+      - 'Lan khuyên Mark nghỉ việc'
+      - 'Hai bạn đến bệnh viện'
+      - 'Lan muốn giúp Mark giải quyết vấn đề'
+    question: 'Lan nên làm gì hôm nay?'
+    answers:
+      - 'Đi khám và nghỉ làm'
+      - 'Đi làm rồi uống thuốc'
+      - 'Chỉ uống thuốc'
     status: reviewed
     source: ai
     lines:
@@ -460,6 +519,16 @@ passages:
     lesson: en.a2.u05.l03
     kind: reading
     title: Khoẻ mạnh hơn
+    gist:
+      - 'Việc Lan làm để khoẻ hơn'
+      - 'Món ăn Lan không được ăn'
+      - 'Buổi khám bệnh của Lan'
+      - 'So sánh phòng của hai người'
+    question: 'Việc nào Lan không bắt buộc phải làm?'
+    answers:
+      - 'Bỏ ăn bánh'
+      - 'Tập thể dục'
+      - 'Cả hai việc'
     status: reviewed
     source: ai
     lines:
@@ -470,6 +539,16 @@ passages:
     lesson: en.a2.u05.l04
     kind: dialogue
     title: Đau ở đâu?
+    gist:
+      - 'Bác sĩ khám chân cho Lan'
+      - 'Bác sĩ khám đầu cho Lan'
+      - 'Lan đi mua thuốc'
+      - 'Một buổi đi chợ với một ít tiền'
+    question: 'Bác sĩ dặn Lan điều gì?'
+    answers:
+      - 'Không chạy hôm nay'
+      - 'Phải uống thuốc'
+      - 'Không được đi làm'
     status: reviewed
     source: ai
     lines:
@@ -482,6 +561,16 @@ passages:
     lesson: en.a2.u05.l05
     kind: dialogue
     title: Gặp bác sĩ
+    gist:
+      - 'Lan bị sốt và nghe bác sĩ dặn'
+      - 'Lan hết bệnh và đi làm lại'
+      - 'Bác sĩ hẹn Lan mổ'
+      - 'Lan mời Mark đến nhà và mời trà'
+    question: 'Lan phải làm gì trong ba ngày?'
+    answers:
+      - 'Nghỉ ngơi ở nhà'
+      - 'Đến bệnh viện'
+      - 'Tập thể dục'
     status: reviewed
     source: ai
     lines:

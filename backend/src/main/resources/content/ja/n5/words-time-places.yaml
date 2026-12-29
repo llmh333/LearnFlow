@@ -300,7 +300,7 @@ words:
     meaningsEn: ["nth day (of the month)", "counter for days"]
     partOfSpeech: [counter]
     level: n5
-    note: "Ngày 1–10 và ngày 20 có cách đọc riêng: ついたち, ふつか, …, はつか."
+    note: "Có cách đọc riêng: ngày 1–10 (ついたち, ふつか … とおか), 14 (じゅうよっか), 20 (はつか) và 24 (にじゅうよっか). 一日 đọc ついたち là ngày mùng 1, đọc いちにち là một ngày (thời lượng)."
   - key: ja.word.kagetsu
     status: reviewed
     source: jmdict

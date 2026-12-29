@@ -13,6 +13,17 @@ units:
       - 'Hỏi được câu có/không với be và trả lời ngắn: "Is this your bag? – Yes, it is. / No, it isn''t."'
       - 'Nói được về nhiều đồ vật với these/those và danh từ số nhiều: "These are my books."'
       - 'Tả được đồ vật bằng màu và kích cỡ, tính từ đứng trước danh từ: "a small red bag".'
+    task:
+      steps:
+        - 'Trên tay bạn có một quyển sách. Đằng xa có một chiếc ô. Trên bàn cạnh bạn có hai quả trứng. Đằng xa có ba cái hộp.'
+        - 'Hỏi và trả lời về cả bốn nhóm đồ vật, chú ý gần hay xa, một hay nhiều.'
+        - 'Nói rằng bạn có một chiếc đồng hồ đeo tay.'
+      model:
+        - en.sentence.task.a1.u03.1
+        - en.sentence.task.a1.u03.2
+        - en.sentence.task.a1.u03.3
+        - en.sentence.task.a1.u03.4
+        - en.sentence.i-have-a-watch
     status: reviewed
     lessons:
       - key: en.a1.u03.l01
@@ -48,6 +59,7 @@ units:
           - en.sentence.tatoeba-6358160
           - en.sentence.is-that-your-phone
           - en.sentence.tatoeba-13091267
+          - en.sentence.that-is-a-computer
       - key: en.a1.u03.l03
         title: Nhiều đồ vật
         status: reviewed
@@ -65,6 +77,7 @@ units:
           - en.sentence.those-are-apples
           - en.sentence.tatoeba-5502211
           - en.sentence.tatoeba-2251141
+          - en.sentence.i-have-a-watch
       - key: en.a1.u03.l04
         title: Màu sắc và kích cỡ
         status: reviewed
@@ -86,6 +99,7 @@ units:
           - en.sentence.tatoeba-13232679
           - en.sentence.this-is-a-new-phone
           - en.sentence.the-bag-is-red
+          - en.sentence.what-color-is-the-bag
 
 grammar:
   - key: en.grammar.what-is-this
@@ -94,8 +108,9 @@ grammar:
     pattern: what + is + this ・ it + is + a／an + N
     meaningVi: đây là cái gì? – nó là một N
     explanationVi: >-
-      Hỏi tên đồ vật ở gần: What is this? (nói nhanh: What's this?). Trả lời bằng it, không lặp lại
-      this: It is a book / It's a book. Nhớ thêm a hoặc an trước danh từ số ít.
+      Hỏi tên đồ vật ở gần: What is this? (nói nhanh: What's this?). Cách trả lời ngắn và tự nhiên là It's
+      a book, hoặc chỉ A book. Nói This is a book cũng đúng, chỉ là lặp lại this. Nhớ thêm a hoặc an trước
+      danh từ số ít.
     level: a1
     examples:
       - en.sentence.what-is-this
@@ -144,6 +159,41 @@ grammar:
       - en.sentence.this-is-a-new-phone
 
 sentences:
+  - key: en.sentence.what-color-is-the-bag
+    status: reviewed
+    source: ai
+    text: 'What color is the bag?'
+    translationVi: 'Chiếc túi màu gì?'
+  - key: en.sentence.that-is-a-computer
+    status: reviewed
+    source: ai
+    text: 'That is a computer.'
+    translationVi: 'Kia là một chiếc máy tính.'
+  - key: en.sentence.task.a1.u03.1
+    status: reviewed
+    source: ai
+    text: 'What is this? It''s a book.'
+    translationVi: 'Đây là cái gì? Là một quyển sách.'
+  - key: en.sentence.task.a1.u03.2
+    status: reviewed
+    source: ai
+    text: 'What is that? It''s an umbrella.'
+    translationVi: 'Kia là cái gì? Là một chiếc ô.'
+  - key: en.sentence.task.a1.u03.3
+    status: reviewed
+    source: ai
+    text: 'What are these? They''re eggs.'
+    translationVi: 'Đây là những gì? Là trứng.'
+  - key: en.sentence.task.a1.u03.4
+    status: reviewed
+    source: ai
+    text: 'What are those? They''re boxes.'
+    translationVi: 'Kia là những gì? Là những chiếc hộp.'
+  - key: en.sentence.i-have-a-watch
+    status: reviewed
+    source: ai
+    text: 'I have a watch.'
+    translationVi: 'Tôi có một cái đồng hồ đeo tay.'
   - key: en.sentence.what-is-this
     status: reviewed
     source: ai
@@ -350,6 +400,16 @@ passages:
     lesson: en.a1.u03.l01
     kind: dialogue
     title: Đây là cái gì?
+    gist:
+      - 'Lan hỏi tên các đồ vật'
+      - 'Lan mua bút ở cửa hàng'
+      - 'Lan cho Mark mượn bút'
+      - 'Bữa tối của một gia đình'
+    question: 'Lan hỏi về mấy đồ vật?'
+    answers:
+      - 'Hai'
+      - 'Một'
+      - 'Ba'
     status: reviewed
     source: ai
     lines:
@@ -362,6 +422,16 @@ passages:
     lesson: en.a1.u03.l02
     kind: dialogue
     title: Tìm chìa khóa
+    gist:
+      - 'Hai bạn tìm xem chìa khoá nào là của Mark'
+      - 'Lan làm mất chìa khoá của mình'
+      - 'Mark mua một chiếc chìa khoá mới'
+      - 'Hai bạn hỏi về nghề của mình và của Anna'
+    question: 'Chìa khoá nào là của Mark?'
+    answers:
+      - 'Chiếc Lan chỉ lần thứ hai'
+      - 'Chiếc Lan chỉ lần đầu'
+      - 'Không chiếc nào'
     status: reviewed
     source: ai
     lines:
@@ -373,6 +443,16 @@ passages:
     lesson: en.a1.u03.l03
     kind: dialogue
     title: Trong bếp
+    gist:
+      - 'Hai bạn nói về đồ có trong bếp'
+      - 'Hai bạn nấu bữa tối'
+      - 'Hai bạn dọn sang nhà mới'
+      - 'Hai bạn nói mọi người đang làm gì'
+    question: 'Những chiếc hộp là của ai?'
+    answers:
+      - 'Của Lan'
+      - 'Của Mark'
+      - 'Của mẹ Lan'
     status: reviewed
     source: ai
     lines:
@@ -384,6 +464,16 @@ passages:
     lesson: en.a1.u03.l04
     kind: reading
     title: Túi của tôi
+    gist:
+      - 'Người viết tả đồ của mình và của Lan'
+      - 'Người viết mua túi tặng Lan'
+      - 'Người viết tả ngôi nhà của Lan'
+      - 'Hai bạn hỏi quê và quốc tịch của nhau'
+    question: 'Túi của Lan khác túi người viết thế nào?'
+    answers:
+      - 'Nhỏ và màu đỏ'
+      - 'To và màu đen'
+      - 'Mới và màu trắng'
     status: reviewed
     source: ai
     lines:

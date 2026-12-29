@@ -7,6 +7,16 @@ units:
     canDo:
       - "Kể được cảm nhận về chuyện đã qua: 「旅行は楽しかったです」."
       - "So sánh và nêu lý do được: 「駅は学校より近いです」「忙しいですから、行きません」."
+    task:
+      steps:
+        - 'Quán A: gần, hẹp, yên tĩnh. Quán B: xa, rộng, đông người.'
+        - 'So sánh hai quán, rồi nói bạn thích quán nào và vì sao.'
+        - 'Nói bạn không đến quán B vì xa. Sau đó đổi ý, nói quán xa nhưng bạn vẫn muốn đến.'
+      model:
+        - ja.sentence.task.n5.u14.1
+        - ja.sentence.task.n5.u14.2
+        - ja.sentence.task.n5.u14.3
+        - ja.sentence.task.n5.u14.4
     status: reviewed
     lessons:
       - key: ja.n5.u14.l01
@@ -235,6 +245,34 @@ grammar:
       - ja.sentence.kono-mise-wa-takai-desu-ga-oishii-desu
       - ja.sentence.nihongo-wa-muzukashii-desu-ga-omoshiroi-desu
 sentences:
+  - key: ja.sentence.task.n5.u14.1
+    status: reviewed
+    source: ai
+    text: 'この店はあの店より近いです。'
+    reading: 'このみせはあのみせよりちかいです。'
+    furigana: 'この店[みせ]はあの店[みせ]より近[ちか]いです。'
+    translationVi: 'Quán này gần hơn quán kia.'
+  - key: ja.sentence.task.n5.u14.2
+    status: reviewed
+    source: ai
+    text: '静かですから、この店が好きです。'
+    reading: 'しずかですから、このみせがすきです。'
+    furigana: '静[しず]かですから、この店[みせ]が好[す]きです。'
+    translationVi: 'Vì yên tĩnh nên tôi thích quán này.'
+  - key: ja.sentence.task.n5.u14.3
+    status: reviewed
+    source: ai
+    text: 'あの店は遠いですから、行きません。'
+    reading: 'あのみせはとおいですから、いきません。'
+    furigana: 'あの店[みせ]は遠[とお]いですから、行[い]きません。'
+    translationVi: 'Vì quán kia xa nên tôi không đến.'
+  - key: ja.sentence.task.n5.u14.4
+    status: reviewed
+    source: ai
+    text: 'あの店は遠いですが、行きたいです。'
+    reading: 'あのみせはとおいですが、いきたいです。'
+    furigana: 'あの店[みせ]は遠[とお]いですが、行[い]きたいです。'
+    translationVi: 'Quán kia xa nhưng tôi muốn đến.'
   - key: ja.sentence.kinou-no-eiga-wa-yokatta-desu
     status: reviewed
     source: learnflow

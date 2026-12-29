@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { buildUnitTest, unitTestScore, type TestQuestion } from './unitTest'
+import {
+  buildCourseTest,
+  buildUnitTest,
+  courseTestScore,
+  unitTestScore,
+  type TestQuestion,
+} from './unitTest'
 import type { GrammarQuestion, Kana, SentenceItem, UnitTest, WordItem } from '@/types/domain'
 
 function seeded(seed: number) {
@@ -62,6 +68,9 @@ function lesson(n: number): UnitTest['lessons'][number] {
       key: `p${n}`,
       kind: 'DIALOGUE',
       title: 'Talk',
+      gist: [],
+      question: null,
+      answers: [],
       lines: [6, 7, 8].map((i) => ({ speaker: 'Mai', sentence: sentence(n, i) })),
     },
   }
@@ -142,6 +151,47 @@ describe('buildUnitTest', () => {
     // お and を sound the same, so neither is asked by ear.
     expect(JSON.stringify(sections[1])).not.toMatch(/"answer":"[おを]"/)
   })
+
+  it('asks a course of both scripts by ear and in writing too, one kana per sound by ear', () => {
+    const kana = ([...'あいうえアイウエ'] as string[]).map(
+      (character, i) =>
+        ({
+          id: i,
+          key: character,
+          character,
+          romaji: 'aiue'[i % 4],
+          script: i < 4 ? 'HIRAGANA' : 'KATAKANA',
+        }) as Kana,
+    )
+    const sections = buildUnitTest({
+      lessons: [{ ...lesson(1), kana, words: [], grammar: [], sentences: [], passage: null }],
+      grammarQuestions: [],
+    })
+    expect(sections.map((s) => [s.label, s.questions.length])).toEqual([
+      ['Đọc', 8],
+      ['Nghe', 4],
+      ['Viết', 8],
+    ])
+  })
+
+  it('has the words of a kana unit written down by ear', () => {
+    const kana = { id: 1, key: 'k', character: 'きゃ', romaji: 'kya' } as Kana
+    const words = ['おちゃ', 'きょう', 'しゃしん'].map((text, i) => ({
+      ...sentence(1, i),
+      key: `ja.sentence.${i}`,
+      text,
+      reading: text,
+    }))
+    const sections = buildUnitTest({
+      lessons: [
+        { ...lesson(1), kana: [kana], words: [], grammar: [], sentences: words, passage: null },
+      ],
+      grammarQuestions: [],
+    })
+    const byEar = sections.find((s) => s.label === 'Nghe từ')!.questions
+    expect(byEar).toHaveLength(3)
+    expect(byEar.every((q) => q.kind === 'exercise' && q.exercise.kind === 'dictation')).toBe(true)
+  })
 })
 
 describe('unitTestScore', () => {
@@ -159,5 +209,26 @@ describe('unitTestScore', () => {
       ]),
     ).toBe(83)
     expect(unitTestScore([])).toBe(0)
+  })
+})
+
+describe('buildCourseTest', () => {
+  it('asks twenty questions, evenly many per ability', () => {
+    const sections = buildCourseTest({ lessons, grammarQuestions }, { random: seeded(4) })
+    expect(sections.map((s) => [s.label, s.questions.length])).toEqual([
+      ['Từ vựng', 5],
+      ['Ngữ pháp', 5],
+      ['Nghe', 5],
+      ['Đọc', 5],
+    ])
+  })
+})
+
+describe('courseTestScore', () => {
+  it('passes on the whole, but never with an ability under half', () => {
+    const part = (correct: number) => ({ correct, total: 4 })
+    expect(courseTestScore([4, 4, 4, 2, 2].map(part), 80)).toBe(80)
+    expect(courseTestScore([4, 4, 4, 4, 1].map(part), 80)).toBe(79)
+    expect(courseTestScore([4, 4, 2, 2, 2].map(part), 80)).toBe(70)
   })
 })

@@ -59,8 +59,16 @@ public record ContentDocument(
             String description,
             /** "Bây giờ bạn có thể…" statements, Vietnamese (D34); optional. */
             List<String> canDo,
+            /** The task closing the unit (D115); optional. */
+            TaskDef task,
             ContentStatus status,
             List<LessonDef> lessons) {}
+
+    /**
+     * What to do with everything the unit taught. {@code listen}: sentences to hear before
+     * answering, optional; {@code model}: sentences to compare one's own with. Both are keys.
+     */
+    public record TaskDef(List<String> steps, List<String> listen, List<String> model) {}
 
     /** A lesson's position is its index in the unit's list, starting at 1. */
     public record LessonDef(String key, String title, ContentStatus status, List<String> items) {}
@@ -144,6 +152,11 @@ public record ContentDocument(
             String lesson,
             PassageKind kind,
             String title,
+            /** The main idea, then wrong ones, Vietnamese (D115); optional. */
+            List<String> gist,
+            /** A question about a detail and its options, the right one first; optional. */
+            String question,
+            List<String> answers,
             ContentStatus status,
             String source,
             List<LineDef> lines) {}

@@ -7,6 +7,18 @@ units:
     canDo:
       - "Nhờ người khác làm gì được: 「ここに座ってください」."
       - "Nói được ai đang làm gì: 「本を読んでいます」."
+    task:
+      steps:
+        - 'Đổi sang thể て: 待つ, 読む, 行く, 来る, する. Rồi thử một từ không có trong bài này, cùng nhóm với 待つ: 持つ (cầm, mang).'
+        - 'Nghe hai câu. Mỗi người đang làm gì?'
+        - 'Nhờ một người mang giúp hành lý. Nói mẹ bạn đang nấu ăn.'
+      listen:
+        - ja.sentence.task.n4.u01.1
+        - ja.sentence.task.n4.u01.2
+      model:
+        - ja.sentence.task.n4.u01.3
+        - ja.sentence.task.n4.u01.4
+        - ja.sentence.task.n4.u01.5
     status: reviewed
     lessons:
       - key: ja.n4.u01.l01
@@ -88,6 +100,41 @@ grammar:
       - ja.sentence.tomodachi-wa-matte-imasu
       - ja.sentence.nani-wo-yonde-imasu-ka
 sentences:
+  - key: ja.sentence.task.n4.u01.1
+    status: reviewed
+    source: ai
+    text: '友達は電車を待っています。'
+    reading: 'ともだちはでんしゃをまっています。'
+    furigana: '友達[ともだち]は電車[でんしゃ]を待[ま]っています。'
+    translationVi: 'Bạn tôi đang đợi tàu điện.'
+  - key: ja.sentence.task.n4.u01.2
+    status: reviewed
+    source: ai
+    text: '妹は音楽を聞いています。'
+    reading: 'いもうとはおんがくをきいています。'
+    furigana: '妹[いもうと]は音楽[おんがく]を聞[き]いています。'
+    translationVi: 'Em gái tôi đang nghe nhạc.'
+  - key: ja.sentence.task.n4.u01.3
+    status: reviewed
+    source: ai
+    text: '待って、読んで、行って、来て、して、持って。'
+    reading: 'まって、よんで、いって、きて、して、もって。'
+    furigana: '待[ま]って、読[よ]んで、行[い]って、来[き]て、して、持[も]って。'
+    translationVi: 'đợi, đọc, đi, đến, làm, cầm (thể て)'
+  - key: ja.sentence.task.n4.u01.4
+    status: reviewed
+    source: ai
+    text: 'すみません、荷物を持ってください。'
+    reading: 'すみません、にもつをもってください。'
+    furigana: 'すみません、荷物[にもつ]を持[も]ってください。'
+    translationVi: 'Xin lỗi, hãy mang giúp tôi hành lý.'
+  - key: ja.sentence.task.n4.u01.5
+    status: reviewed
+    source: ai
+    text: '母は料理をしています。'
+    reading: 'はははりょうりをしています。'
+    furigana: '母[はは]は料理[りょうり]をしています。'
+    translationVi: 'Mẹ tôi đang nấu ăn.'
   - key: ja.sentence.koko-ni-suwatte-kudasai
     status: reviewed
     source: learnflow
@@ -330,6 +377,16 @@ passages:
     lesson: ja.n4.u01.l01
     kind: dialogue
     title: Vào lớp
+    gist:
+      - 'Thầy mời Mai vào lớp và ngồi xuống'
+      - 'Thầy nhắc Mai ra khỏi lớp'
+      - 'Mai hỏi đường đến lớp học'
+      - 'Cuộc sống ở Nhật của một người Việt'
+    question: 'Mai làm gì sau khi vào lớp?'
+    answers:
+      - 'Ngồi xuống'
+      - 'Đứng lên'
+      - 'Đi về'
     status: reviewed
     source: ai
     lines:
@@ -341,6 +398,16 @@ passages:
     lesson: ja.n4.u01.l02
     kind: dialogue
     title: Đang làm gì?
+    gist:
+      - 'Mai hỏi mọi người đang làm gì'
+      - 'Mai rủ Tanaka đi ăn'
+      - 'Mai mượn Tanaka một quyển sách'
+      - 'Hai người nói sẽ mặc gì đi tiệc'
+    question: 'Ai đang ăn bánh mì?'
+    answers:
+      - 'Bạn của Tanaka'
+      - 'Tanaka'
+      - 'Mai'
     status: reviewed
     source: ai
     lines:

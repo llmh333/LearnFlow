@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 /**
  * Builds a cloze from a grammar point's example sentence (D63), with no content written for it. The
@@ -114,7 +115,13 @@ public final class GrammarCloze {
                                     o.length() > part.length()
                                             && overlaps(o, part, wholeWords)
                                             && occurrences(text, o, wholeWords) > 0);
+            // Without a rival of its own kind (name, yesterday) the wrong options would be words
+            // that never fit there: nothing to think about, so nothing to ask (D114).
+            boolean hasRivals =
+                    Stream.concat(groups.stream(), classes.stream())
+                            .anyMatch(g -> g.size() > 1 && g.contains(part));
             if (occurrences(text, part, wholeWords) == 1
+                    && hasRivals
                     && !insideLonger
                     && !candidates.contains(part)) {
                 candidates.add(part);
@@ -171,6 +178,24 @@ public final class GrammarCloze {
         }
         return new Cloze(
                 text.substring(0, at), shown, text.substring(at + answer.length()), choices);
+    }
+
+    /**
+     * Hides {@code verb}, a word of the sentence, among forms of the same verb (visit, visits,
+     * visited, visiting); null when the word is not in the sentence exactly once.
+     */
+    public static Cloze ofVerb(String text, String verb, List<String> forms, Random random) {
+        if (occurrences(text, verb, true) != 1) {
+            return null;
+        }
+        List<String> options = new ArrayList<>(forms);
+        options.add(verb);
+        int at = indexOf(text, verb, 0, true);
+        return new Cloze(
+                text.substring(0, at),
+                verb,
+                text.substring(at + verb.length()),
+                shuffled(options, random));
     }
 
     /** Whether one part holds the other: as substrings, or as whole words in word mode. */

@@ -36,6 +36,10 @@ units:
     title: Chào hỏi
     canDo:                        # tuỳ chọn: câu "bây giờ bạn có thể…" (D34), mở đầu "<động từ> được"
       - 'Chào được theo thời điểm trong ngày, cảm ơn và xin lỗi.'
+    task:                         # nhiệm vụ cuối chương (D115), xem bên dưới
+      steps: ['Bạn gặp một người mới. Chào và nói tên.']
+      listen: [ja.sentence.…]     # tuỳ chọn: câu phải nghe trước khi làm
+      model: [ja.sentence.…]      # câu mẫu, hiện sau khi làm xong
     status: draft
     lessons:                      # vị trí bài = thứ tự trong list
       - key: ja.n5.u01.l01
@@ -64,6 +68,9 @@ passages:                         # hội thoại / bài đọc của một bài
     lesson: ja.n5.u02.l01         # passage tự trỏ tới bài; mỗi bài tối đa một passage
     kind: dialogue                # dialogue | reading
     title: Trong lớp học
+    gist: [Hỏi tên đồ vật, Mua đồ, Hẹn nhau]     # ý chính; đáp án đúng đứng đầu, app tự trộn
+    question: Mai hỏi về cái gì?                 # một chi tiết, đi cùng answers
+    answers: [Quyển từ điển, Cái ô, Cái cặp]
     status: draft
     source: ai
     lines:                        # mỗi dòng là một câu; dialogue: mọi dòng có speaker; reading: không có
@@ -88,6 +95,21 @@ Câu chỉ có kana không cần `furigana`.
 **Passage (D44):** passage nêu `lesson` của nó (bài không liệt kê passage), nên passage `draft` bị bỏ ở prod mà bài
 `reviewed` vẫn chạy. Passage `reviewed` chỉ được trỏ tới bài và câu `reviewed`. Câu được lặp trong cùng passage
 (hai người cùng nói よろしくお願いします). Chỉ dùng từ và ngữ pháp đã dạy tới bài đó.
+
+**Câu hỏi đọc hiểu (D115):** mọi passage đều có `gist`, `question`, `answers`, viết bằng tiếng Việt (test CI kiểm). Trả
+lời được chỉ từ bài đọc; mỗi phương án sai phải sai rõ ràng theo bài đọc, và đáp án đúng không được luôn dài nhất.
+
+**Nhiệm vụ cuối chương (D115):** mọi unit đều có `task` (test CI kiểm). Tình huống và dữ kiện phải mới, không chép lại
+bài đã học; đủ dữ kiện để làm mà không phải đoán; chỉ dùng từ và ngữ pháp đã dạy tới hết unit. Câu riêng của nhiệm vụ
+có key `<lang>.sentence.task.<cấp>.<unit>.<số>`; câu nào đã có trong nội dung thì trỏ tới câu đó. Nếu mọi câu là từ đơn
+(không dấu câu cuối) thì app cho đánh dấu từng từ thay vì chấm 4 mục.
+
+**Câu một từ (D114):** trong bài phát âm (Kana, thanh điệu), mục `sentences` có thể là một từ, **không có dấu câu cuối**
+(`きょう`, `马`). App nhận ra nhờ dấu câu: hỏi nghe từ dễ nhầm, không bắt nói, không đưa vào trang Luyện tập, không tạo
+thẻ ôn hay mục từ điển. Câu thật luôn phải có dấu câu cuối.
+
+**Chuyển passage sang bài khác:** không đổi `lesson` của một passage đã import (mỗi bài một passage, DB kiểm ngay từng
+dòng nên app không khởi động được). Giữ `key` ở bài cũ và đổi `title`, `kind`, `lines`; bài mới dùng key mới.
 
 Mọi mục đều cần `key`, `status`, `source`. Course cần `language`; `level` để trống với khoá ngoài khung cấp
 (Kana). Unit có thể có `canDo`: danh sách câu tiếng Việt mô tả người học làm được gì sau unit (D34), hiện trên trang

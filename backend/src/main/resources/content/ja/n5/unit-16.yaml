@@ -7,6 +7,20 @@ units:
     canDo:
       - "Gọi món được: 「カレーと紅茶をください」."
       - "Nói được món mình thích và mùi vị: 「寿司が一番好きです」「カレーは辛いです」."
+    task:
+      steps:
+        - 'Nghe nhân viên giới thiệu món và giá, ghi lại. Che phần dịch.'
+        - 'Bạn nghe chưa rõ. Nhờ nói lại.'
+        - 'Gọi một phần tempura và hai ly trà, rồi đổi thành ba ly.'
+        - 'Ăn xong, hỏi tổng số tiền.'
+      listen:
+        - ja.sentence.task.n5.u16.1
+        - ja.sentence.task.n5.u16.2
+      model:
+        - ja.sentence.sumimasen-mouichido-onegaishimasu
+        - ja.sentence.task.n5.u16.4
+        - ja.sentence.task.n5.u16.5
+        - ja.sentence.task.n5.u16.6
     status: reviewed
     lessons:
       - key: ja.n5.u16.l01
@@ -138,14 +152,124 @@ units:
           - ja.word.narabu
           - ja.word.toru
           - ja.word.yukkuri
-          - ja.word.mouichido
           - ja.sentence.eki-no-mae-ni-resutoran-ga-arimasu
           - ja.sentence.kissaten-de-koohii-wo-nomimashita
           - ja.sentence.watashi-ga-okane-wo-haraimasu
           - ja.sentence.mise-no-mae-ni-narabimashita
           - ja.sentence.hondana-kara-jisho-wo-torimashita
           - ja.sentence.nichiyoubi-wa-yukkuri-asagohan-wo-tabemasu
+      - key: ja.n5.u16.l07
+        title: 'Ôn tập: Sinh nhật em gái'
+        status: reviewed
+        items:
+          - ja.sentence.review-u16-q1
+          - ja.sentence.review-u16-q2
+          - ja.sentence.review-u16-q3
 sentences:
+  - key: ja.sentence.task.n5.u16.1
+    status: reviewed
+    source: ai
+    text: 'いらっしゃいませ。今日は寿司と天ぷらがあります。'
+    reading: 'いらっしゃいませ。きょうはすしとてんぷらがあります。'
+    furigana: 'いらっしゃいませ。今日[きょう]は寿司[すし]と天[てん]ぷらがあります。'
+    translationVi: 'Xin chào quý khách. Hôm nay có sushi và tempura.'
+  - key: ja.sentence.task.n5.u16.2
+    status: reviewed
+    source: ai
+    text: '天ぷらは八百円です。寿司は千二百円です。'
+    reading: 'てんぷらははっぴゃくえんです。すしはせんにひゃくえんです。'
+    furigana: '天[てん]ぷらは八百円[はっぴゃくえん]です。寿司[すし]は千二百円[せんにひゃくえん]です。'
+    translationVi: 'Tempura giá 800 yên. Sushi giá 1.200 yên.'
+  - key: ja.sentence.task.n5.u16.4
+    status: reviewed
+    source: ai
+    text: '天ぷらを一つとお茶を二つください。'
+    reading: 'てんぷらをひとつとおちゃをふたつください。'
+    furigana: '天[てん]ぷらを一[ひと]つとお茶[ちゃ]を二[ふた]つください。'
+    translationVi: 'Cho tôi một phần tempura và hai ly trà.'
+  - key: ja.sentence.task.n5.u16.5
+    status: reviewed
+    source: ai
+    text: 'すみません、お茶を三つお願いします。'
+    reading: 'すみません、おちゃをみっつおねがいします。'
+    furigana: 'すみません、お茶[ちゃ]を三[みっ]つお願[ねが]いします。'
+    translationVi: 'Xin lỗi, cho tôi ba ly trà.'
+  - key: ja.sentence.task.n5.u16.6
+    status: reviewed
+    source: ai
+    text: '全部でいくらですか。'
+    reading: 'ぜんぶでいくらですか。'
+    furigana: '全部[ぜんぶ]でいくらですか。'
+    translationVi: 'Tất cả bao nhiêu tiền ạ?'
+  - key: ja.sentence.review-u16-q3
+    status: reviewed
+    source: ai
+    text: 'ケーキはどうでしたか。'
+    reading: 'ケーキはどうでしたか。'
+    translationVi: 'Bánh kem thế nào?'
+  - key: ja.sentence.review-u16-q2
+    status: reviewed
+    source: ai
+    text: '妹は友達に何をもらいましたか。'
+    reading: 'いもうとはともだちになにをもらいましたか。'
+    furigana: '妹[いもうと]は友達[ともだち]に何[なに]をもらいましたか。'
+    translationVi: 'Em gái được bạn tặng gì?'
+  - key: ja.sentence.review-u16-q1
+    status: reviewed
+    source: ai
+    text: '誰がケーキを作りましたか。'
+    reading: 'だれがケーキをつくりましたか。'
+    furigana: '誰[だれ]がケーキを作[つく]りましたか。'
+    translationVi: 'Ai đã làm bánh kem?'
+  - key: ja.sentence.review-u16-7
+    status: reviewed
+    source: ai
+    text: 'とても楽しい一日でした。'
+    reading: 'とてもたのしいいちにちでした。'
+    furigana: 'とても楽[たの]しい一日[いちにち]でした。'
+    translationVi: 'Đó là một ngày rất vui.'
+  - key: ja.sentence.review-u16-6
+    status: reviewed
+    source: ai
+    text: 'それから、一緒に写真を見ました。'
+    reading: 'それから、いっしょにしゃしんをみました。'
+    furigana: 'それから、一緒[いっしょ]に写真[しゃしん]を見[み]ました。'
+    translationVi: 'Sau đó chúng tôi cùng nhau xem ảnh.'
+  - key: ja.sentence.review-u16-5
+    status: reviewed
+    source: ai
+    text: '妹は友達に花をもらいました。'
+    reading: 'いもうとはともだちにはなをもらいました。'
+    furigana: '妹[いもうと]は友達[ともだち]に花[はな]をもらいました。'
+    translationVi: 'Em gái tôi được bạn tặng hoa.'
+  - key: ja.sentence.review-u16-4
+    status: reviewed
+    source: ai
+    text: '父は妹に新しいかばんをあげました。'
+    reading: 'ちちはいもうとにあたらしいかばんをあげました。'
+    furigana: '父[ちち]は妹[いもうと]に新[あたら]しいかばんをあげました。'
+    translationVi: 'Bố tặng em gái tôi một cái cặp mới.'
+  - key: ja.sentence.review-u16-3
+    status: reviewed
+    source: ai
+    text: 'ケーキは少し甘かったですが、おいしかったです。'
+    reading: 'ケーキはすこしあまかったですが、おいしかったです。'
+    furigana: 'ケーキは少[すこ]し甘[あま]かったですが、おいしかったです。'
+    translationVi: 'Bánh hơi ngọt nhưng ngon.'
+  - key: ja.sentence.review-u16-2
+    status: reviewed
+    source: ai
+    text: '母と私はケーキを作りました。'
+    reading: 'ははとわたしはケーキをつくりました。'
+    furigana: '母[はは]と私[わたし]はケーキを作[つく]りました。'
+    translationVi: 'Mẹ và tôi đã làm bánh kem.'
+  - key: ja.sentence.review-u16-1
+    status: reviewed
+    source: ai
+    text: '昨日は妹の誕生日でした。'
+    reading: 'きのうはいもうとのたんじょうびでした。'
+    furigana: '昨日[きのう]は妹[いもうと]の誕生日[たんじょうび]でした。'
+    translationVi: 'Hôm qua là sinh nhật em gái tôi.'
   - key: ja.sentence.asagohan-wa-pan-to-koohii-desu
     status: reviewed
     source: learnflow
@@ -621,7 +745,7 @@ sentences:
     text: "すみません、もう一度お願いします。"
     reading: "すみません、もういちどおねがいします。"
     furigana: "すみません、もう一度[いちど]お願[ねが]いします。"
-    translationVi: "Xin lỗi, phiền chị nói lại một lần nữa ạ."
+    translationVi: 'Xin lỗi, xin nói lại một lần nữa ạ.'
   - key: ja.sentence.karee-wo-hitotsu-to-koucha-wo-hitotsu-kudasai
     status: reviewed
     source: learnflow
@@ -629,3 +753,29 @@ sentences:
     reading: "カレーをひとつとこうちゃをひとつください。"
     furigana: "カレーを一[ひと]つと紅茶[こうちゃ]を一[ひと]つください。"
     translationVi: "Cho tôi một phần cà ri và một tách hồng trà."
+
+passages:
+  - key: ja.passage.n5.u16.l07
+    lesson: ja.n5.u16.l07
+    kind: reading
+    title: 'Sinh nhật em gái'
+    gist:
+      - 'Buổi mừng sinh nhật em gái'
+      - 'Cách làm bánh kem'
+      - 'Sinh nhật của người kể'
+      - 'Mai hỏi đường trong toà nhà'
+    question: 'Bố tặng em gái cái gì?'
+    answers:
+      - 'Chiếc cặp mới'
+      - 'Hoa'
+      - 'Bức ảnh'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.review-u16-1 }
+      - { sentence: ja.sentence.review-u16-2 }
+      - { sentence: ja.sentence.review-u16-3 }
+      - { sentence: ja.sentence.review-u16-4 }
+      - { sentence: ja.sentence.review-u16-5 }
+      - { sentence: ja.sentence.review-u16-6 }
+      - { sentence: ja.sentence.review-u16-7 }

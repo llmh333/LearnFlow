@@ -13,7 +13,7 @@ import { spokenText } from '@/lib/speech'
 import type { IntroItem } from '@/lib/lessonItems'
 import type { GrammarItem, SentenceItem } from '@/types/domain'
 
-function Sentence({ sentence }: { sentence: SentenceItem }) {
+export function Sentence({ sentence }: { sentence: SentenceItem }) {
   const study = useStudyLanguage()
   return (
     <Flex vertical gap={2} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800">
@@ -36,6 +36,12 @@ function Sentence({ sentence }: { sentence: SentenceItem }) {
   )
 }
 
+/** The two kana whose romaji misleads. */
+const KANA_NOTES: Record<string, string> = {
+  wo: 'Đọc như お (o), nhưng gõ là wo. Chữ を (Hiragana) hầu như chỉ làm trợ từ chỉ tân ngữ: ほんをよみます. Chữ ヲ (Katakana) rất hiếm gặp.',
+  n: 'Một nhịp riêng, dài bằng các chữ khác: さん có hai nhịp (さ・ん).',
+}
+
 /** Introduces one lesson item before the practice: what it is, how it sounds, how it is written. */
 export function LessonIntroCard({ intro }: { intro: IntroItem }) {
   const study = useStudyLanguage()
@@ -55,6 +61,11 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
               <PronounceButton word={k.character} languageCode="ja" />
             </Flex>
           </Flex>
+          {KANA_NOTES[k.romaji] && (
+            <p className="w-full max-w-md rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+              {KANA_NOTES[k.romaji]}
+            </p>
+          )}
           <WordStrokeOrder word={k.character} languageCode="ja" />
         </Flex>
       )

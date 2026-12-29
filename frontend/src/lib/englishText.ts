@@ -11,6 +11,7 @@ const CONTRACTIONS: Record<string, string[]> = {
   "wasn't": ['was', 'not'],
   "weren't": ['were', 'not'],
   "can't": ['can', 'not'],
+  cannot: ['can', 'not'],
   "won't": ['will', 'not'],
   "i'm": ['i', 'am'],
   "you're": ['you', 'are'],
@@ -44,12 +45,15 @@ export function wordsOf(text: string): string[] {
     .flatMap((w) => CONTRACTIONS[w] ?? [w])
 }
 
+/** Sounds of thinking that recognition writes down; they are not part of what was said. */
+const FILLERS = new Set(['um', 'uh', 'er', 'erm', 'hmm'])
+
 /**
- * Shadowing score (D74): the share of the sentence's words that were heard, in order (longest
- * common subsequence), so a missing or wrong word costs its share and extra words cost nothing.
+ * Shadowing score (D74, D114): the words of the sentence that were heard, in order (longest common
+ * subsequence), out of the longer of the two, so missing, wrong and added words all cost a share.
  */
 export function wordOverlapScore(heard: string, expected: string): number {
-  const said = wordsOf(heard)
+  const said = wordsOf(heard).filter((w) => !FILLERS.has(w))
   const target = wordsOf(expected)
   if (target.length === 0) return 0
   const row = new Array<number>(said.length + 1).fill(0)
@@ -61,7 +65,7 @@ export function wordOverlapScore(heard: string, expected: string): number {
       diagonal = above
     }
   }
-  return Math.round((row[said.length] / target.length) * 100)
+  return Math.round((row[said.length] / Math.max(said.length, target.length)) * 100)
 }
 
 /**

@@ -20,6 +20,8 @@ import java.util.List;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 /** A lesson's dialogue or reading text (D44); at most one per lesson. */
 @Entity
@@ -45,6 +47,18 @@ public class Passage {
 
     @Column(nullable = false)
     private String title;
+
+    /** The main idea, then wrong ones (D115); empty when there is no such question. */
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(nullable = false, columnDefinition = "text[]")
+    private List<String> gist = new ArrayList<>();
+
+    private String question;
+
+    /** Options of {@link #question}, the right one first. */
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(nullable = false, columnDefinition = "text[]")
+    private List<String> answers = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -79,5 +93,11 @@ public class Passage {
             this.lines.clear();
             this.lines.addAll(lines);
         }
+    }
+
+    public void updateQuestions(List<String> gist, String question, List<String> answers) {
+        this.gist = new ArrayList<>(gist);
+        this.question = question;
+        this.answers = new ArrayList<>(answers);
     }
 }

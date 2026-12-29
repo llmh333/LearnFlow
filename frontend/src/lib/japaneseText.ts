@@ -1,3 +1,4 @@
+import { parseFurigana } from './furigana'
 import { finishRomaji, normalizeKana } from './romajiToKana'
 
 /**
@@ -8,12 +9,24 @@ export function normalizeJapanese(text: string): string {
   return normalizeKana(text.replace(/[\s\p{P}　-〄〈-〿！-／]/gu, ''))
 }
 
+/** How a particle sounds when it is not read as it is written. */
+const PARTICLE_SOUND: Record<string, string> = { は: 'わ', へ: 'え', を: 'お' }
+
 /**
- * Like {@link normalizeJapanese}, and the particles は へ を written as they sound (わ え お) on both
- * sides, so a learner who types what they hear is not marked wrong.
+ * For every は へ を of a sentence's reading, in order, whether it is a particle. A reading over
+ * kanji (花[はな]) never is; a kana one is, except where it starts a word: at the start of the
+ * sentence (はい), after を お ご (くつをはきます, おはよう, ごはん) and in はがき.
  */
-export function canonicalSound(text: string): string {
-  return normalizeJapanese(text).replace(/は/g, 'わ').replace(/へ/g, 'え').replace(/を/g, 'お')
+function particleFlags(reading: string, furigana: string | null | undefined): boolean[] {
+  const segments = (furigana && parseFurigana(furigana)) || [{ text: reading, reading: null }]
+  return segments.flatMap((segment, at) =>
+    Array.from((segment.reading ?? segment.text).matchAll(/[はへをハヘヲ]/g), (m) => {
+      if (segment.reading !== null || !(m[0] in PARTICLE_SOUND)) return false
+      const before = segment.text.slice(0, m.index)
+      const wordStart = before === '' ? at === 0 : /[をおご\p{P}\s]$/u.test(before)
+      return !wordStart && !/^はがき/.test(segment.text.slice(m.index))
+    }),
+  )
 }
 
 /** Edit distance between two strings, by code point. */
@@ -60,8 +73,18 @@ export function scoreBand(score: number): ScoreBand {
   return 'retry'
 }
 
-/** A typed answer (romaji or kana) matches when it sounds the same as `reading`. */
-export function soundsTheSame(typed: string, reading: string): boolean {
-  const heard = canonicalSound(finishRomaji(typed.trim()))
-  return heard.length > 0 && heard === canonicalSound(reading)
+/**
+ * A typed answer (romaji or kana) matches when it is the reading; the particles は へ を may also be
+ * typed as they sound (わ え お), and only the particles.
+ */
+export function soundsTheSame(typed: string, reading: string, furigana?: string | null): boolean {
+  const heard = normalizeJapanese(finishRomaji(typed.trim()))
+  const expected = normalizeJapanese(reading)
+  if (heard.length === 0 || heard.length !== expected.length) return false
+  const flags = particleFlags(reading, furigana)
+  let nth = 0
+  return Array.from(expected).every((ch, i) => {
+    const particle = ch in PARTICLE_SOUND && flags[nth++]
+    return heard[i] === ch || (particle && heard[i] === PARTICLE_SOUND[ch])
+  })
 }

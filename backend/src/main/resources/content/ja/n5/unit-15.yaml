@@ -7,6 +7,15 @@ units:
     canDo:
       - "Tả được nhà mình và việc nhà: 「私の家は広いです」「掃除をします」."
       - "Nói được ai cho ai cái gì: 「父に時計をもらいました」「姉が本をくれました」."
+    task:
+      steps:
+        - 'Vẽ mũi tên: chị gái → tôi, món quà là quyển sách.'
+        - 'Nói cùng việc đó bằng hai cách: một câu lấy chị làm chủ ngữ, một câu lấy bạn làm chủ ngữ.'
+        - 'Đổi mũi tên: tôi → em gái, món quà là hoa. Chọn đúng động từ.'
+      model:
+        - ja.sentence.ane-ga-hon-wo-kuremashita
+        - ja.sentence.task.n5.u15.2
+        - ja.sentence.task.n5.u15.3
     status: reviewed
     lessons:
       - key: ja.n5.u15.l01
@@ -159,13 +168,27 @@ grammar:
     source: ai
     pattern: "N1 に N2 を あげました／もらいました ・ N1 が N2 を くれました"
     meaningVi: "cho ／ được cho ／ (ai) cho mình"
-    explanationVi: "あげます: mình (hoặc người khác) cho người khác, người nhận đi với に. もらいます: nhận, người cho đi với に. くれます: người khác cho mình (hoặc người nhà mình), người cho đi với が hoặc は. Không dùng あげます khi người nhận là mình."
+    explanationVi: 'あげます: mình (hoặc người khác) cho người khác, người nhận đi với に. もらいます: nhận, người cho đi với に. くれます: người khác cho mình (hoặc người nhà mình), người cho đi với が hoặc は. Không dùng あげます khi người nhận là mình. Một việc có thể kể từ hai phía: 姉が本をくれました。 (chị là chủ thể) và 姉に本をもらいました。 (tôi là chủ thể) đều nói chị tặng tôi quyển sách.'
     level: n5
     examples:
       - ja.sentence.tomodachi-ni-hana-wo-agemashita
       - ja.sentence.chichi-ni-tokei-wo-moraimashita
       - ja.sentence.ane-ga-hon-wo-kuremashita
 sentences:
+  - key: ja.sentence.task.n5.u15.2
+    status: reviewed
+    source: ai
+    text: '姉に本をもらいました。'
+    reading: 'あねにほんをもらいました。'
+    furigana: '姉[あね]に本[ほん]をもらいました。'
+    translationVi: 'Tôi được chị gái tặng quyển sách.'
+  - key: ja.sentence.task.n5.u15.3
+    status: reviewed
+    source: ai
+    text: '妹に花をあげました。'
+    reading: 'いもうとにはなをあげました。'
+    furigana: '妹[いもうと]に花[はな]をあげました。'
+    translationVi: 'Tôi tặng hoa cho em gái.'
   - key: ja.sentence.ani-no-apaato-wa-semai-desu
     status: reviewed
     source: learnflow

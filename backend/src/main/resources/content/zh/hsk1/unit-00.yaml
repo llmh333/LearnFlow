@@ -4,13 +4,39 @@ units:
     course: zh.course.hsk1
     position: 1
     title: Phát âm và số đếm
-    description: Đọc Pinyin có dấu thanh của các số từ 0 đến 10 và làm quen với bốn thanh điệu.
+    description: Nghe và phân biệt bốn thanh, đếm từ 0 đến 10, rồi luyện các âm dễ nhầm.
     canDo:
       - 'Đọc đúng được Pinyin có dấu thanh của các số 0–10.'
       - 'Đếm được từ 0 đến 10 bằng tiếng Trung.'
-      - 'Nhận ra được bốn thanh điệu qua các số: yī (thanh 1), shí (thanh 2), wǔ (thanh 3), sì (thanh 4).'
+      - 'Nghe và phân biệt được bốn thanh trên cùng một âm: mā, má, mǎ, mà.'
+      - 'Phân biệt được zh/z, ch/c, sh/s, j/q/x và u/ü khi nghe.'
+    task:
+      steps:
+        - 'Nghe bốn lần âm ma và ghi lại số thanh của từng lần.'
+        - 'Nghe hai dãy số không theo thứ tự và ghi lại bằng chữ số.'
+        - 'Gõ hoặc viết Pinyin của ba số 四, 九, 十. Có thể ghi dấu thanh hoặc số thanh, ví dụ ma3.'
+      listen:
+        - zh.sentence.tone-ma-4
+        - zh.sentence.tone-ma-1
+        - zh.sentence.tone-ma-3
+        - zh.sentence.tone-ma-2
+        - zh.sentence.task.hsk1.u00.5
+        - zh.sentence.task.hsk1.u00.6
+      model:
+        - zh.sentence.task.hsk1.u00.7
     status: reviewed
     lessons:
+      - key: zh.hsk1.u00.l03
+        title: 'Bốn thanh và thanh nhẹ'
+        status: reviewed
+        items:
+          - zh.grammar.four-tones
+          - zh.sentence.tone-ma-1
+          - zh.sentence.tone-ma-2
+          - zh.sentence.tone-ma-3
+          - zh.sentence.tone-ma-4
+          - zh.sentence.tone-ma-0
+          - zh.sentence.mama-ma-ma-ma
       - key: zh.hsk1.u00.l01
         title: Số 0–5
         status: reviewed
@@ -36,10 +62,182 @@ units:
           - zh.sentence.liu-qi-ba-jiu-shi
           - zh.sentence.qi-ba-jiu
           - zh.sentence.yi-er-san-si-wu-liu-qi-ba-jiu-shi
+      - key: zh.hsk1.u00.l04
+        title: 'Những âm dễ nhầm'
+        status: reviewed
+        items:
+          - zh.grammar.initials
+          - zh.sentence.sound-zao
+          - zh.sentence.sound-zhao
+          - zh.sentence.sound-ca
+          - zh.sentence.sound-cha
+          - zh.sentence.sound-san
+          - zh.sentence.sound-shan
+          - zh.sentence.sound-ji
+          - zh.sentence.sound-qi
+          - zh.sentence.sound-xi
+          - zh.sentence.sound-lu
+          - zh.sentence.sound-lv
+          - zh.sentence.shisi-shi-shisi
 
 grammar:
+  - key: zh.grammar.initials
+    status: reviewed
+    source: ai
+    pattern: 'zh／z ・ ch／c ・ sh／s ・ j／q／x ・ u／ü'
+    meaningVi: 'những âm người Việt dễ nhầm'
+    explanationVi: >-
+      zh, ch, sh cong đầu lưỡi lên; z, c, s để đầu lưỡi sát răng. ch, c, q bật hơi mạnh; zh, z, j không
+      bật hơi. z đọc như "ts" không bật hơi, không phải d hay gi; c là "ts" bật hơi, không phải c hay k; s
+      mới giống x tiếng Việt. j, q, x chỉ đi với i và ü, mặt lưỡi áp gần ngạc. ü: miệng đọc i nhưng giữ
+      môi tròn như u, gần giống uy; sau j, q, x, y người ta bỏ hai chấm: qù đọc là qǜ. Gõ ü bằng phím v:
+      lv4 = lǜ. Thử câu: shísì (14) và sìshí (40).
+    level: hsk1
+    examples:
+      - zh.sentence.shisi-shi-shisi
+  - key: zh.grammar.four-tones
+    status: reviewed
+    source: ai
+    pattern: 'mā ・ má ・ mǎ ・ mà ・ ma'
+    meaningVi: 'bốn thanh và thanh nhẹ'
+    explanationVi: >-
+      Mỗi âm tiết có một thanh, đổi thanh là đổi nghĩa. Thanh 1 (ā) cao và ngang. Thanh 2 (á) đi từ giữa
+      lên cao. Thanh 3 (ǎ) xuống thấp; trong câu thường chỉ xuống thấp chứ không lên lại. Thanh 4 (à) rơi
+      nhanh từ cao xuống; dấu à trông giống dấu huyền nhưng không đọc như thanh huyền. Thanh nhẹ không có
+      dấu, đọc ngắn. Pinyin trong khoá ghi thanh gốc. Khi nói liền có biến điệu: hai thanh 3 đi liền thì
+      âm trước đọc như thanh 2, nǐ hǎo nghe như ní hǎo. Gõ thanh bằng dấu hoặc bằng số 1–4: ma1, ma2, ma3,
+      ma4.
+    level: hsk1
+    examples:
+      - zh.sentence.mama-ma-ma-ma
 
 sentences:
+  - key: zh.sentence.task.hsk1.u00.5
+    status: reviewed
+    source: ai
+    text: '七，二，九，四'
+    reading: 'qī, èr, jiǔ, sì'
+    translationVi: 'bảy, hai, chín, bốn'
+  - key: zh.sentence.task.hsk1.u00.6
+    status: reviewed
+    source: ai
+    text: '六，十，零，八'
+    reading: 'liù, shí, líng, bā'
+    translationVi: 'sáu, mười, không, tám'
+  - key: zh.sentence.task.hsk1.u00.7
+    status: reviewed
+    source: ai
+    text: '四，九，十'
+    reading: 'sì, jiǔ, shí'
+    translationVi: 'bốn, chín, mười'
+  - key: zh.sentence.sound-lv
+    status: reviewed
+    source: ai
+    text: '绿'
+    reading: 'lǜ'
+    translationVi: 'màu xanh lá (ü: miệng đọc i, môi tròn như u; gõ v hoặc u:)'
+  - key: zh.sentence.sound-lu
+    status: reviewed
+    source: ai
+    text: '路'
+    reading: 'lù'
+    translationVi: 'đường đi (u: tròn môi)'
+  - key: zh.sentence.sound-xi
+    status: reviewed
+    source: ai
+    text: '西'
+    reading: 'xī'
+    translationVi: 'phía tây (x: mặt lưỡi áp gần ngạc, không phải x tiếng Việt)'
+  - key: zh.sentence.sound-qi
+    status: reviewed
+    source: ai
+    text: '七'
+    reading: 'qī'
+    translationVi: 'bảy (q: bật hơi)'
+  - key: zh.sentence.sound-ji
+    status: reviewed
+    source: ai
+    text: '鸡'
+    reading: 'jī'
+    translationVi: 'con gà (j: không bật hơi)'
+  - key: zh.sentence.sound-shan
+    status: reviewed
+    source: ai
+    text: '山'
+    reading: 'shān'
+    translationVi: 'núi (sh: cong lưỡi)'
+  - key: zh.sentence.sound-san
+    status: reviewed
+    source: ai
+    text: '三'
+    reading: 'sān'
+    translationVi: 'ba (s: giống x tiếng Việt)'
+  - key: zh.sentence.sound-cha
+    status: reviewed
+    source: ai
+    text: '插'
+    reading: 'chā'
+    translationVi: 'cắm vào (ch: cong lưỡi, bật hơi)'
+  - key: zh.sentence.sound-ca
+    status: reviewed
+    source: ai
+    text: '擦'
+    reading: 'cā'
+    translationVi: 'lau (c: đầu lưỡi sát răng, bật hơi)'
+  - key: zh.sentence.sound-zhao
+    status: reviewed
+    source: ai
+    text: '找'
+    reading: 'zhǎo'
+    translationVi: 'tìm (zh: cong lưỡi)'
+  - key: zh.sentence.sound-zao
+    status: reviewed
+    source: ai
+    text: '早'
+    reading: 'zǎo'
+    translationVi: 'sớm (z: đầu lưỡi sát răng)'
+  - key: zh.sentence.shisi-shi-shisi
+    status: reviewed
+    source: ai
+    text: '十四是十四，四十是四十。'
+    reading: 'Shísì shì shísì, sìshí shì sìshí.'
+    translationVi: 'Mười bốn là mười bốn, bốn mươi là bốn mươi.'
+  - key: zh.sentence.mama-ma-ma-ma
+    status: reviewed
+    source: ai
+    text: '妈妈骂马吗？'
+    reading: 'Māma mà mǎ ma?'
+    translationVi: 'Mẹ mắng ngựa à?'
+  - key: zh.sentence.tone-ma-0
+    status: reviewed
+    source: ai
+    text: '吗'
+    reading: 'ma'
+    translationVi: '… không? (thanh nhẹ: ngắn, không dấu)'
+  - key: zh.sentence.tone-ma-4
+    status: reviewed
+    source: ai
+    text: '骂'
+    reading: 'mà'
+    translationVi: 'mắng (thanh 4: rơi nhanh và dứt khoát)'
+  - key: zh.sentence.tone-ma-3
+    status: reviewed
+    source: ai
+    text: '马'
+    reading: 'mǎ'
+    translationVi: 'con ngựa (thanh 3: xuống thấp rồi hơi lên)'
+  - key: zh.sentence.tone-ma-2
+    status: reviewed
+    source: ai
+    text: '麻'
+    reading: 'má'
+    translationVi: 'cây gai (thanh 2: đi lên, gần như thanh sắc)'
+  - key: zh.sentence.tone-ma-1
+    status: reviewed
+    source: ai
+    text: '妈'
+    reading: 'mā'
+    translationVi: 'mẹ (thanh 1: cao và ngang)'
   - key: zh.sentence.ling-yi-er-san-si-wu
     status: reviewed
     source: ai

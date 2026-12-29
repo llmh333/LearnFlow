@@ -47,6 +47,14 @@ describe('kanaQuiz', () => {
     }
   })
 
+  it('fills a three-kana lesson with other romaji, its own first', () => {
+    const three = [kana(1, 'わ', 'wa'), kana(2, 'を', 'wo'), kana(3, 'ん', 'n')]
+    for (const q of buildRomajiQuiz(three, three, 3, seeded(3))) {
+      expect(new Set(q.options).size).toBe(4)
+      expect(q.options).toEqual(expect.arrayContaining(['wa', 'wo', 'n']))
+    }
+  })
+
   it('never offers a second option that reads the same as the answer', () => {
     const quiz = buildRomajiQuiz([POOL[5]], POOL, 1, seeded(3))
 

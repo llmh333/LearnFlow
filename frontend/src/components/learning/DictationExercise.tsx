@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { useStudyLanguage } from '@/hooks/useLanguages'
 import { sameWords } from '@/lib/englishText'
 import { soundsTheSame } from '@/lib/japaneseText'
+import { matchesSpokenPinyin } from '@/lib/pinyin'
 import { usePronunciation } from '@/hooks/usePronunciation'
 import type { SpeechPace } from '@/lib/speech'
 import { TypingAnswer } from './TypingAnswer'
@@ -78,7 +79,11 @@ export function DictationExercise({
       prompt={<PlayPrompt text={sentence.text} />}
       instruction="Gõ lại câu bạn nghe được"
       answer={reading}
-      matches={pinyin ? undefined : soundsTheSame}
+      matches={
+        pinyin
+          ? matchesSpokenPinyin
+          : (typed, answer) => soundsTheSame(typed, answer, sentence.furigana)
+      }
       shownAnswer={`${sentence.text} (${reading})`}
       onAnswer={(correct) => onDone(correct)}
     />

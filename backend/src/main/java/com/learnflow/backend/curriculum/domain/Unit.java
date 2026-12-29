@@ -47,6 +47,19 @@ public class Unit {
     @Column(name = "can_do", nullable = false, columnDefinition = "text[]")
     private List<String> canDo = new ArrayList<>();
 
+    /** The task closing the unit (D115): Vietnamese steps, then sentence keys. */
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "task_steps", nullable = false, columnDefinition = "text[]")
+    private List<String> taskSteps = new ArrayList<>();
+
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "task_listen", nullable = false, columnDefinition = "text[]")
+    private List<String> taskListen = new ArrayList<>();
+
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "task_model", nullable = false, columnDefinition = "text[]")
+    private List<String> taskModel = new ArrayList<>();
+
     @Column(nullable = false)
     private Integer position;
 
@@ -75,5 +88,11 @@ public class Unit {
         this.canDo = new ArrayList<>(canDo);
         this.position = position;
         this.status = status;
+    }
+
+    public void updateTask(List<String> steps, List<String> listen, List<String> model) {
+        this.taskSteps = new ArrayList<>(steps);
+        this.taskListen = new ArrayList<>(listen);
+        this.taskModel = new ArrayList<>(model);
     }
 }

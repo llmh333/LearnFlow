@@ -7,6 +7,18 @@ units:
     canDo:
       - "Nói được mình học ở đâu và hiểu gì: 「図書館で勉強します」「日本語が分かります」."
       - "Tự giới thiệu được tên, tuổi và sở thích: 「私の名前はマイです」「二十歳です」."
+    task:
+      steps:
+        - 'Tự giới thiệu tên và nói bạn học tiếng Nhật ở đâu.'
+        - 'Bạn không hiểu một từ. Hỏi giáo viên nghĩa của từ đó.'
+        - 'Giáo viên nói nhanh quá. Nhờ nói lại lần nữa.'
+        - 'Kể với bạn bè rằng bạn đã hỏi giáo viên.'
+      model:
+        - ja.sentence.task.n5.u12.1
+        - ja.sentence.task.n5.u12.2
+        - ja.sentence.task.n5.u12.3
+        - ja.sentence.sumimasen-mouichido-onegaishimasu
+        - ja.sentence.task.n5.u12.5
     status: reviewed
     lessons:
       - key: ja.n5.u12.l01
@@ -23,6 +35,7 @@ units:
           - ja.word.shukudai
           - ja.word.renshuu
           - ja.word.kyoukasho
+          - ja.word.mouichido
           - ja.grammar.basho-de
           - ja.sentence.daigaku-de-nihongo-wo-benkyou-shimasu
           - ja.sentence.toshokan-de-hon-wo-yomimasu
@@ -108,6 +121,7 @@ units:
           - ja.sentence.imouto-wa-e-ga-jouzu-desu
           - ja.sentence.sensei-no-hanashi-wa-omoshiroi-desu
           - ja.sentence.kyoushitsu-no-bangou-wa-nan-ban-desu-ka
+          - ja.sentence.kyoukasho-wo-mite-kudasai
       - key: ja.n5.u12.l05
         title: "Thông tin cá nhân"
         status: reviewed
@@ -185,6 +199,41 @@ grammar:
       - ja.sentence.mai-to-iimasu-hatachi-desu
       - ja.sentence.tomodachi-wa-watashi-wo-mai-san-to-yobimasu
 sentences:
+  - key: ja.sentence.kyoukasho-wo-mite-kudasai
+    status: reviewed
+    source: ai
+    text: '教科書を見てください。'
+    reading: 'きょうかしょをみてください。'
+    furigana: '教科書[きょうかしょ]を見[み]てください。'
+    translationVi: 'Hãy nhìn vào sách giáo khoa.'
+  - key: ja.sentence.task.n5.u12.1
+    status: reviewed
+    source: ai
+    text: 'はじめまして。ランと言います。'
+    reading: 'はじめまして。ランといいます。'
+    furigana: 'はじめまして。ランと言[い]います。'
+    translationVi: 'Rất vui được gặp bạn. Tôi tên là Lan.'
+  - key: ja.sentence.task.n5.u12.2
+    status: reviewed
+    source: ai
+    text: '学校で日本語を勉強します。'
+    reading: 'がっこうでにほんごをべんきょうします。'
+    furigana: '学校[がっこう]で日本語[にほんご]を勉強[べんきょう]します。'
+    translationVi: 'Tôi học tiếng Nhật ở trường.'
+  - key: ja.sentence.task.n5.u12.3
+    status: reviewed
+    source: ai
+    text: 'この言葉の意味は何ですか。'
+    reading: 'このことばのいみはなんですか。'
+    furigana: 'この言葉[ことば]の意味[いみ]は何[なん]ですか。'
+    translationVi: 'Từ này nghĩa là gì ạ?'
+  - key: ja.sentence.task.n5.u12.5
+    status: reviewed
+    source: ai
+    text: '先生に質問をしました。'
+    reading: 'せんせいにしつもんをしました。'
+    furigana: '先生[せんせい]に質問[しつもん]をしました。'
+    translationVi: 'Tôi đã hỏi giáo viên.'
   - key: ja.sentence.daigaku-de-nihongo-wo-benkyou-shimasu
     status: reviewed
     source: learnflow

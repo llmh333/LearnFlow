@@ -13,3 +13,7 @@ export function coursePath(courseKey: string): string {
 export function unitTestPath(courseKey: string, unitKey: string): string {
   return `/courses/${encodeURIComponent(courseKey)}/units/${encodeURIComponent(unitKey)}/test`
 }
+
+export function unitTaskPath(courseKey: string, unitKey: string): string {
+  return `/courses/${encodeURIComponent(courseKey)}/units/${encodeURIComponent(unitKey)}/task`
+}
