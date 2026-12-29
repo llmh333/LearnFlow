@@ -11,6 +11,18 @@ units:
       - 'Xin phép được: "May I borrow your phone?"'
       - 'Đề nghị và mời được người khác: "Would you like some tea? I would love to."'
       - 'Nhận lời hoặc từ chối được một cách lịch sự.'
+    task:
+      steps:
+        - 'Bạn là khách ở quán. Xin phép ngồi vào một chỗ và nhờ nhân viên mang thực đơn.'
+        - 'Đổi vai, bạn là nhân viên. Mời khách món tráng miệng, rồi nhờ khách đóng cửa giúp.'
+        - 'Đổi lại thành khách. Từ chối món tráng miệng, nhưng nhận lời đóng cửa bằng một câu trọn vẹn.'
+      model:
+        - en.sentence.task.a2.u09.1
+        - en.sentence.task.a2.u09.2
+        - en.sentence.would-you-like-some-dessert
+        - en.sentence.task.a2.u09.4
+        - en.sentence.would-you-mind-closing-the-door
+        - en.sentence.task.a2.u09.6
     status: reviewed
     lessons:
       - key: en.a2.u09.l01
@@ -126,11 +138,7 @@ grammar:
     source: ai
     pattern: Could／Can + you + V ・ Would you mind + V-ing
     meaningVi: Bạn có thể V giúp tôi không? ・ Bạn có phiền V không?
-    explanationVi: >-
-      Could you và can you dùng để nhờ; could lịch sự hơn: Could you call me tonight? Would you mind +
-      V-ing là cách nhờ rất lịch sự: Would you mind calling me? Với could／can you trả lời nhận lời
-      bằng Sure. / Of course. Với would you mind, trả lời No, not at all. (“No” nghĩa là không phiền).
-      Lưu ý: tiếng Việt “có thể… không” nhưng tiếng Anh tăng độ lịch sự bằng could, would, please.
+    explanationVi: 'Could you và can you dùng để nhờ; could lịch sự hơn: Could you call me tonight? Would you mind + V-ing là cách nhờ rất lịch sự: Would you mind calling me? Với could／can you trả lời nhận lời bằng Sure. / Of course. Với would you mind, trả lời No, not at all. (“No” nghĩa là không phiền). Lưu ý: tiếng Việt “có thể… không” nhưng tiếng Anh tăng độ lịch sự bằng could, would, please. Người làm việc đó là người nghe: Could you close the door? là nhờ bạn đóng cửa.'
     level: a2
     examples:
       - en.sentence.could-you-call-me-tonight
@@ -141,10 +149,7 @@ grammar:
     source: ai
     pattern: May／Can／Could + I + V
     meaningVi: Tôi có thể V không? (xin phép)
-    explanationVi: >-
-      Xin phép bằng May I, Can I hoặc Could I + động từ nguyên mẫu: May I borrow your phone? Can I ask
-      a question? May lịch sự nhất. Trả lời: Yes, of course. / Sure. / Sorry, no. Lưu ý: may và could
-      không thêm s hay to: May I come in (không nói May I to come).
+    explanationVi: 'Xin phép bằng May I, Can I hoặc Could I + động từ nguyên mẫu: May I borrow your phone? Can I ask a question? May lịch sự nhất. Trả lời: Yes, of course. / Sure. / Sorry, no. Lưu ý: may và could không thêm s hay to: May I come in (không nói May I to come). Người làm việc đó là người nói: May I sit here? là tôi xin ngồi. Khác Could you, là nhờ người nghe làm.'
     level: a2
     examples:
       - en.sentence.may-i-borrow-your-phone
@@ -166,6 +171,26 @@ grammar:
       - en.sentence.i-would-love-to
 
 sentences:
+  - key: en.sentence.task.a2.u09.1
+    status: reviewed
+    source: ai
+    text: 'May I sit here?'
+    translationVi: 'Tôi ngồi đây được không?'
+  - key: en.sentence.task.a2.u09.2
+    status: reviewed
+    source: ai
+    text: 'Could you bring me the menu, please?'
+    translationVi: 'Bạn mang thực đơn giúp tôi được không?'
+  - key: en.sentence.task.a2.u09.4
+    status: reviewed
+    source: ai
+    text: 'No, thank you. The food was delicious.'
+    translationVi: 'Không, cảm ơn. Đồ ăn ngon lắm.'
+  - key: en.sentence.task.a2.u09.6
+    status: reviewed
+    source: ai
+    text: 'No, not at all. I will close it now.'
+    translationVi: 'Không phiền đâu. Tôi đóng ngay đây.'
   - key: en.sentence.could-you-call-me-tonight
     status: reviewed
     source: ai
@@ -387,6 +412,16 @@ passages:
     lesson: en.a2.u09.l01
     kind: dialogue
     title: Nhờ một chút
+    gist:
+      - 'Lan nhờ Mark vài việc'
+      - 'Mark từ chối giúp Lan'
+      - 'Hai bạn hỏi số điện thoại'
+      - 'Việc Lan làm để khoẻ hơn'
+    question: '"No, not at all" của Mark nghĩa là gì ở đây?'
+    answers:
+      - 'Không phiền, đồng ý giúp'
+      - 'Không muốn giúp'
+      - 'Không có điện thoại'
     status: reviewed
     source: ai
     lines:
@@ -398,6 +433,16 @@ passages:
     lesson: en.a2.u09.l02
     kind: dialogue
     title: Mượn điện thoại
+    gist:
+      - 'Mark hỏi mượn điện thoại'
+      - 'Mark làm hỏng điện thoại'
+      - 'Lan gọi cho Mark'
+      - 'Hai bạn xem cỡ và giá của áo'
+    question: 'Khi nào Mark trả điện thoại?'
+    answers:
+      - 'Tối nay'
+      - 'Ngày mai'
+      - 'Tuần sau'
     status: reviewed
     source: ai
     lines:
@@ -409,6 +454,16 @@ passages:
     lesson: en.a2.u09.l03
     kind: dialogue
     title: Lời mời
+    gist:
+      - 'Lan mời Mark đến nhà và mời trà'
+      - 'Mark mời Lan đi ăn'
+      - 'Lan hỏi đường đến nhà Mark'
+      - 'Hai bạn nói về nghề mơ ước của Lan'
+    question: 'Mark trả lời hai lời mời thế nào?'
+    answers:
+      - 'Từ chối đến nhà, nhận trà'
+      - 'Nhận cả hai'
+      - 'Từ chối cả hai'
     status: reviewed
     source: ai
     lines:
@@ -420,6 +475,16 @@ passages:
     lesson: en.a2.u09.l04
     kind: dialogue
     title: Mời dự tiệc
+    gist:
+      - 'Lan mời Mark dự tiệc'
+      - 'Mark huỷ bữa tiệc'
+      - 'Hai bạn mua bánh'
+      - 'Mark hỏi thăm vì Lan ốm'
+    question: 'Mark sẽ mang gì đến?'
+    answers:
+      - 'Món tráng miệng'
+      - 'Đồ uống'
+      - 'Hoa'
     status: reviewed
     source: ai
     lines:
@@ -432,6 +497,16 @@ passages:
     lesson: en.a2.u09.l05
     kind: dialogue
     title: Gọi điện thoại
+    gist:
+      - 'Mark gọi cho Lan nhưng Lan đang bận'
+      - 'Lan gọi lại cho Mark'
+      - 'Nam hẹn gặp Mark'
+      - 'Việc cũ và việc hiện tại của một người'
+    question: 'Mark chọn cách nào?'
+    answers:
+      - 'Để lại lời nhắn'
+      - 'Chờ máy'
+      - 'Gọi lại sau'
     status: reviewed
     source: ai
     lines:

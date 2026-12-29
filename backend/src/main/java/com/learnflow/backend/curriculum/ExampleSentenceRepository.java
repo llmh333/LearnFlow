@@ -10,4 +10,6 @@ public interface ExampleSentenceRepository extends JpaRepository<ExampleSentence
 
     @Query("select s.id from ExampleSentence s where s.id in :ids")
     List<Long> findExistingIds(Collection<Long> ids);
+
+    List<ExampleSentence> findByContentKeyIn(Collection<String> contentKeys);
 }

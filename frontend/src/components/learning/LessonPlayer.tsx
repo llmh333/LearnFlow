@@ -7,14 +7,20 @@ import { SkillPartRunner } from './SkillPartRunner'
 import { introItems, type IntroItem } from '@/lib/lessonItems'
 import { buildLessonQuiz } from '@/lib/lessonQuiz'
 import { scorePercent } from '@/lib/kanaQuiz'
-import { buildSkillParts, SKILL_LABELS } from '@/lib/skillExercises'
-import type { LessonDetail, SkillAttempt } from '@/types/domain'
+import { buildSkillParts, SKILL_LABELS, WEAK_BELOW } from '@/lib/skillExercises'
+import type { LessonDetail, Skill, SkillAttempt } from '@/types/domain'
+
+/** How a skill part went: the average of what was tried, null when all of it was skipped. */
+interface SkillResult {
+  skill: Skill
+  score: number | null
+}
 
 type Phase =
   | { kind: 'intro'; index: number }
   | { kind: 'quiz' }
-  | { kind: 'skills'; part: number; score: number }
-  | { kind: 'done'; score: number }
+  | { kind: 'skills'; part: number; score: number; done: SkillResult[] }
+  | { kind: 'done'; score: number; done: SkillResult[] }
 
 /** Below this the lesson has not stuck: suggest a second go before celebrating. */
 const REDO_BELOW = 60
@@ -48,7 +54,9 @@ export function LessonPlayer({
   const parts = useMemo(() => buildSkillParts(lesson), [lesson])
 
   const afterQuiz = (score: number): Phase =>
-    parts.length > 0 ? { kind: 'skills', part: 0, score } : { kind: 'done', score }
+    parts.length > 0
+      ? { kind: 'skills', part: 0, score, done: [] }
+      : { kind: 'done', score, done: [] }
   const afterIntro = (): Phase => (questions.length > 0 ? { kind: 'quiz' } : afterQuiz(100))
 
   const [phase, setPhase] = useState<Phase>(() =>
@@ -104,9 +112,10 @@ export function LessonPlayer({
         heading={`${phase.part + 1}/${parts.length} · ${SKILL_LABELS[part.skill]}`}
         exercises={part.exercises}
         onFinish={(results) => {
-          if (results.length > 0) {
+          const saved = results.filter((r) => r.sentenceId ?? r.kanaId)
+          if (saved.length > 0) {
             onSkillAttempts?.(
-              results.map((r) => ({
+              saved.map((r) => ({
                 skill: part.skill,
                 lessonKey: lesson.key,
                 sentenceId: r.sentenceId,
@@ -115,17 +124,29 @@ export function LessonPlayer({
               })),
             )
           }
+          const tried = results.flatMap((r) => (r.score === null ? [] : [r.score]))
+          const done = [
+            ...phase.done,
+            {
+              skill: part.skill,
+              score:
+                tried.length === 0
+                  ? null
+                  : Math.round(tried.reduce((sum, s) => sum + s, 0) / tried.length),
+            },
+          ]
           setPhase(
             phase.part + 1 < parts.length
-              ? { kind: 'skills', part: phase.part + 1, score: phase.score }
-              : { kind: 'done', score: phase.score },
+              ? { kind: 'skills', part: phase.part + 1, score: phase.score, done }
+              : { kind: 'done', score: phase.score, done },
           )
         }}
       />
     )
   }
 
-  const score = phase.kind === 'done' ? phase.score : 100
+  const { score, done } = phase
+  const weak = done.filter((d) => d.score !== null && d.score < WEAK_BELOW)
   const low = score < REDO_BELOW
   return (
     <Flex vertical gap={16} align="center" className="w-full" role="status">
@@ -135,7 +156,32 @@ export function LessonPlayer({
       <h2 className="text-center text-2xl font-extrabold text-slate-800 dark:text-slate-100">
         {low ? 'Bài này còn khó với bạn' : 'Xong bài học!'}
       </h2>
-      <p className="text-lg font-semibold text-slate-600 dark:text-slate-300">Điểm: {score}%</p>
+      {done.length === 0 ? (
+        <p className="text-lg font-semibold text-slate-600 dark:text-slate-300">Điểm: {score}%</p>
+      ) : (
+        <ul className="w-full max-w-md text-base text-slate-700 dark:text-slate-200">
+          {[
+            { label: 'Nhận biết', value: `${score}%` },
+            ...done.map((d) => ({
+              label: SKILL_LABELS[d.skill],
+              value: d.score === null ? 'Đã bỏ qua' : `${d.score}%`,
+            })),
+          ].map(({ label, value }) => (
+            <li key={label} className="py-1">
+              <Flex justify="space-between">
+                <span>{label}</span>
+                <b>{value}</b>
+              </Flex>
+            </li>
+          ))}
+        </ul>
+      )}
+      {weak.length > 0 && (
+        <p className="text-center text-base text-slate-600 dark:text-slate-300">
+          Nên luyện thêm: {weak.map((d) => SKILL_LABELS[d.skill]).join(', ')}. Câu làm sai đã có
+          trong Lỗi của tôi để bạn ôn lại.
+        </p>
+      )}
       {low && (
         <>
           <p className="text-center text-base text-slate-600 dark:text-slate-300">

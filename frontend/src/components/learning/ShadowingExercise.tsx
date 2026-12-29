@@ -6,8 +6,8 @@ import { Dialog } from '@/components/ui/Dialog'
 import { PronounceButton } from '@/components/ui/PronounceButton'
 import { cn } from '@/lib/cn'
 import { useStudyLanguage } from '@/hooks/useLanguages'
-import { wordOverlapScore } from '@/lib/englishText'
-import { pronunciationScore, scoreBand, type ScoreBand } from '@/lib/japaneseText'
+import { scoreBand, type ScoreBand } from '@/lib/japaneseText'
+import { speechScore, type SpeechScore } from '@/lib/speechScore'
 import {
   giveMicConsent,
   hasMicConsent,
@@ -90,7 +90,7 @@ export function ShadowingExercise({
   const showText = !challenge || hint
   const [noticeOpen, setNoticeOpen] = useState(false)
   const [listening, setListening] = useState(false)
-  const [heard, setHeard] = useState<{ text: string; score: number } | null>(null)
+  const [heard, setHeard] = useState<SpeechScore | null>(null)
   const [best, setBest] = useState<number | null>(null)
   const [failure, setFailure] = useState<RecognitionFailure | null>(null)
   const session = useRef<RecognitionSession | null>(null)
@@ -108,13 +108,7 @@ export function ShadowingExercise({
     session.current = s
     s.result
       .then((alternatives) => {
-        const scored = alternatives.map((text) => ({
-          text,
-          // D74: words heard in order where words are spaced; sound similarity for Japanese (D50).
-          score: study.separatesWords
-            ? wordOverlapScore(text, sentence.text)
-            : pronunciationScore(text, sentence.text, sentence.reading),
-        }))
+        const scored = alternatives.map((text) => speechScore(text, sentence, study))
         const top = scored.reduce((a, b) => (b.score > a.score ? b : a))
         setHeard(top)
         setBest((prev) => Math.max(prev ?? 0, top.score))
@@ -179,10 +173,18 @@ export function ShadowingExercise({
       {heard && (
         <Flex vertical gap={4} align="center" role="status">
           <span className="text-lg font-extrabold">
-            {BAND_TEXT[scoreBand(heard.score)]} · {heard.score}%
+            {BAND_TEXT[scoreBand(heard.score)]} · khớp {heard.score}%
           </span>
           <span className="text-sm text-slate-500">
             Nghe được: <span lang={study.code || undefined}>{heard.text}</span>
+          </span>
+          {heard.reversed && (
+            <span className="max-w-md text-center text-sm font-semibold text-red-600">
+              Câu này thừa hoặc thiếu từ phủ định nên bị ngược nghĩa. Nghe lại mẫu rồi nói lại nhé.
+            </span>
+          )}
+          <span className="text-xs text-slate-500">
+            Điểm so lời máy nghe được với câu mẫu, không chấm giọng hay thanh điệu.
           </span>
         </Flex>
       )}

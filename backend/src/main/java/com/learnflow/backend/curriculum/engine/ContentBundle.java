@@ -239,6 +239,7 @@ public final class ContentBundle {
                                         u.title(),
                                         u.description(),
                                         u.canDo(),
+                                        u.task(),
                                         u.status(),
                                         lessonsOf(u).stream()
                                                 .filter(l -> reviewed.test(l.status()))
@@ -257,6 +258,15 @@ public final class ContentBundle {
         for (UnitDef unit : p.units) {
             if (!courseKeys.contains(unit.course())) {
                 errors.add("unit " + unit.key() + ": " + missing + " course " + unit.course());
+            }
+            if (unit.task() != null) {
+                Stream.concat(
+                                orEmpty(unit.task().listen()).stream(),
+                                orEmpty(unit.task().model()).stream())
+                        .filter(s -> !sentenceKeys.contains(s))
+                        .forEach(s ->
+                                errors.add(
+                                        "unit " + unit.key() + ": " + missing + " sentence " + s));
             }
             for (LessonDef lesson : lessonsOf(unit)) {
                 for (String itemKey : lesson.items()) {
@@ -312,6 +322,11 @@ public final class ContentBundle {
         require(errors, where, "title", x.title());
         require(errors, where, "status", x.status());
         require(errors, where, "source", x.source());
+        checkOptions(errors, where, "gist", orEmpty(x.gist()));
+        checkOptions(errors, where, "answers", orEmpty(x.answers()));
+        if ((x.question() == null) != orEmpty(x.answers()).isEmpty()) {
+            errors.add(where + ": question and answers go together");
+        }
         List<LineDef> lines = orEmpty(x.lines());
         if (lines.isEmpty()) {
             errors.add(where + ": lines must not be empty");
@@ -326,6 +341,14 @@ public final class ContentBundle {
             errors.add(where + ": every dialogue line needs a speaker");
         } else if (x.kind() == PassageKind.READING && hasSpeaker) {
             errors.add(where + ": a reading text has no speakers");
+        }
+    }
+
+    /** Options of a question, the right one first: none at all, or two and more that differ. */
+    private static void checkOptions(
+            List<String> errors, String where, String name, List<String> options) {
+        if (options.size() == 1 || Set.copyOf(options).size() != options.size()) {
+            errors.add(where + ": " + name + " needs at least two different options");
         }
     }
 
@@ -353,6 +376,10 @@ public final class ContentBundle {
         requirePositive(errors, where, "position", u.position());
         require(errors, where, "title", u.title());
         require(errors, where, "status", u.status());
+        if (u.task() != null
+                && (orEmpty(u.task().steps()).isEmpty() || orEmpty(u.task().model()).isEmpty())) {
+            errors.add(where + ": a task needs steps and model sentences");
+        }
         for (LessonDef l : lessonsOf(u)) {
             String lessonWhere = "lesson " + l.key();
             require(errors, lessonWhere, "title", l.title());

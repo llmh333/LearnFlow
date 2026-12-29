@@ -1,0 +1,656 @@
+units:
+  - key: ja.n5.u12
+    course: ja.course.n5
+    position: 13
+    title: "Trường học và tiếng Nhật"
+    description: "Nói về trường lớp, việc học tiếng Nhật, bài kiểm tra và thông tin cá nhân."
+    canDo:
+      - "Nói được mình học ở đâu và hiểu gì: 「図書館で勉強します」「日本語が分かります」."
+      - "Tự giới thiệu được tên, tuổi và sở thích: 「私の名前はマイです」「二十歳です」."
+    task:
+      steps:
+        - 'Tự giới thiệu tên và nói bạn học tiếng Nhật ở đâu.'
+        - 'Bạn không hiểu một từ. Hỏi giáo viên nghĩa của từ đó.'
+        - 'Giáo viên nói nhanh quá. Nhờ nói lại lần nữa.'
+        - 'Kể với bạn bè rằng bạn đã hỏi giáo viên.'
+      model:
+        - ja.sentence.task.n5.u12.1
+        - ja.sentence.task.n5.u12.2
+        - ja.sentence.task.n5.u12.3
+        - ja.sentence.sumimasen-mouichido-onegaishimasu
+        - ja.sentence.task.n5.u12.5
+    status: reviewed
+    lessons:
+      - key: ja.n5.u12.l01
+        title: "Trường và lớp"
+        status: reviewed
+        items:
+          - ja.word.daigaku
+          - ja.word.koukou
+          - ja.word.chuugakkou
+          - ja.word.shougakkou
+          - ja.word.kurasu
+          - ja.word.jugyou
+          - ja.word.benkyou
+          - ja.word.shukudai
+          - ja.word.renshuu
+          - ja.word.kyoukasho
+          - ja.word.mouichido
+          - ja.grammar.basho-de
+          - ja.sentence.daigaku-de-nihongo-wo-benkyou-shimasu
+          - ja.sentence.toshokan-de-hon-wo-yomimasu
+          - ja.sentence.otouto-wa-mainichi-koukou-e-ikimasu
+          - ja.sentence.imouto-no-chuugakkou-wa-eki-no-tonari-ni-arimasu
+          - ja.sentence.uchi-no-mae-ni-shougakkou-ga-arimasu
+          - ja.sentence.watashi-no-kurasu-ni-ryuugakusei-ga-san-nin-imasu
+          - ja.sentence.kyou-wa-jugyou-ga-arimasen
+          - ja.sentence.mainichi-nihongo-no-renshuu-wo-shimasu
+      - key: ja.n5.u12.l02
+        title: "Từ và chữ"
+        status: reviewed
+        items:
+          - ja.word.kotoba
+          - ja.word.tango
+          - ja.word.kanji
+          - ja.word.hiragana
+          - ja.word.katakana
+          - ja.word.kaiwa
+          - ja.word.bun
+          - ja.word.ji-2
+          - ja.word.imi
+          - ja.word.wakaru
+          - ja.word.oboeru
+          - ja.word.wasureru
+          - ja.grammar.ga-wakarimasu
+          - ja.sentence.watashi-wa-nihongo-ga-wakarimasu
+          - ja.sentence.kono-kanji-no-imi-ga-wakarimasen
+          - ja.sentence.mainichi-tango-wo-itsutsu-oboemasu
+          - ja.sentence.hiragana-to-katakana-wo-oboemashita
+          - ja.sentence.ano-kotoba-wo-wasuremashita
+          - ja.sentence.sensei-no-ji-wa-kirei-desu
+          - ja.sentence.nooto-ni-bun-wo-kakimasu
+          - ja.sentence.tomodachi-to-kaiwa-no-renshuu-wo-shimasu
+      - key: ja.n5.u12.l03
+        title: "Bài kiểm tra"
+        status: reviewed
+        items:
+          - ja.word.shiken
+          - ja.word.tesuto
+          - ja.word.shitsumon
+          - ja.word.kotae
+          - ja.word.kotaeru
+          - ja.word.mondai
+          - ja.word.sakubun
+          - ja.word.kantan
+          - ja.word.jouzu
+          - ja.word.heta
+          - ja.word.narau
+          - ja.word.suugaku
+          - ja.word.rekishi
+          - ja.grammar.ni-taishou
+          - ja.grammar.ga-jouzu
+          - ja.sentence.ashita-nihongo-no-shiken-ga-arimasu
+          - ja.sentence.sensei-no-shitsumon-ni-kotaemasu
+          - ja.sentence.kono-mondai-no-kotae-wa-nan-desu-ka
+          - ja.sentence.tanaka-san-wa-eigo-ga-jouzu-desu
+          - ja.sentence.watashi-wa-ji-ga-heta-desu
+          - ja.sentence.koukou-de-rekishi-wo-benkyou-shimashita
+          - ja.sentence.haha-ni-eigo-wo-naraimashita
+          - ja.sentence.suugaku-no-shukudai-wa-muzukashii-desu
+      - key: ja.n5.u12.l04
+        title: "Đồ dùng trong lớp"
+        status: reviewed
+        items:
+          - ja.word.pen
+          - ja.word.keshigomu
+          - ja.word.kami
+          - ja.word.hondana
+          - ja.word.kokuban
+          - ja.word.chizu
+          - ja.word.peeji
+          - ja.word.e
+          - ja.word.hanashi
+          - ja.word.ban-2
+          - ja.word.bangou
+          - ja.word.mai
+          - ja.word.satsu
+          - ja.sentence.pen-to-keshigomu-wo-kaimashita
+          - ja.sentence.kami-wo-ni-mai-kudasai
+          - ja.sentence.hondana-ni-jisho-ga-san-satsu-arimasu
+          - ja.sentence.kyoushitsu-ni-nihon-no-chizu-ga-arimasu
+          - ja.sentence.imouto-wa-e-ga-jouzu-desu
+          - ja.sentence.sensei-no-hanashi-wa-omoshiroi-desu
+          - ja.sentence.kyoushitsu-no-bangou-wa-nan-ban-desu-ka
+          - ja.sentence.kyoukasho-wo-mite-kudasai
+      - key: ja.n5.u12.l05
+        title: "Thông tin cá nhân"
+        status: reviewed
+        items:
+          - ja.word.namae
+          - ja.word.sai
+          - ja.word.hatachi
+          - ja.word.tanjoubi
+          - ja.word.juusho
+          - ja.word.denwa
+          - ja.word.denwabangou
+          - ja.word.shumi
+          - ja.word.iu
+          - ja.word.shiru
+          - ja.word.yobu
+          - ja.word.zero
+          - ja.grammar.to-iimasu
+          - ja.sentence.watashi-no-namae-wa-mai-desu
+          - ja.sentence.otouto-wa-juu-go-sai-desu
+          - ja.sentence.ashita-wa-haha-no-tanjoubi-desu
+          - ja.sentence.koko-ni-juusho-wo-kakimasu
+          - ja.sentence.kare-no-denwabangou-wo-shirimasen
+          - ja.sentence.kinou-tomodachi-ni-denwa-wo-shimashita
+          - ja.sentence.tomodachi-wa-watashi-wo-mai-san-to-yobimasu
+          - ja.sentence.kono-mondai-no-kotae-wa-zero-desu
+grammar:
+  - key: ja.grammar.basho-de
+    status: reviewed
+    source: ai
+    pattern: "Nơi chốn で V ます"
+    meaningVi: "làm V ở nơi chốn"
+    explanationVi: "で đứng sau nơi diễn ra hành động: 図書館で本を読みます。 Khác に: に đi với あります／います để chỉ nơi có vật hay người (図書館にいます), còn で đi với hành động. Riêng khi viết hay đặt vật vào đâu, nơi đó đi với に: ノートに書きます (viết vào vở)."
+    level: n5
+    examples:
+      - ja.sentence.daigaku-de-nihongo-wo-benkyou-shimasu
+      - ja.sentence.toshokan-de-hon-wo-yomimasu
+  - key: ja.grammar.ga-wakarimasu
+    status: reviewed
+    source: ai
+    pattern: "N が 分かります／分かりません"
+    meaningVi: "hiểu ／ không hiểu N"
+    explanationVi: "Điều mình hiểu đi với が, không dùng を: 日本語が分かります。 Khi vừa nghe và hiểu ra, người Nhật nói 分かりました."
+    level: n5
+    examples:
+      - ja.sentence.watashi-wa-nihongo-ga-wakarimasu
+      - ja.sentence.kono-kanji-no-imi-ga-wakarimasen
+  - key: ja.grammar.ni-taishou
+    status: reviewed
+    source: ai
+    pattern: "N に V ます"
+    meaningVi: "V với ／ cho N; học từ N (với 習います)"
+    explanationVi: "に chỉ người hay việc mà hành động hướng tới: 質問に答えます (trả lời câu hỏi), 友達に会います (gặp bạn). Riêng với 習います, に chỉ người dạy mình: 母に英語を習いました."
+    level: n5
+    examples:
+      - ja.sentence.sensei-no-shitsumon-ni-kotaemasu
+      - ja.sentence.haha-ni-eigo-wo-naraimashita
+  - key: ja.grammar.ga-jouzu
+    status: reviewed
+    source: ai
+    pattern: "N が 上手／下手 です"
+    meaningVi: "giỏi ／ kém N"
+    explanationVi: "Việc mình giỏi hay kém đi với が, giống 好き: 英語が上手です。 上手 dùng để khen người khác; không tự nói mình 上手. Quá khứ của tính từ な dùng でした như danh từ: 簡単でした (đã dễ)."
+    level: n5
+    examples:
+      - ja.sentence.tanaka-san-wa-eigo-ga-jouzu-desu
+      - ja.sentence.watashi-wa-ji-ga-heta-desu
+  - key: ja.grammar.to-iimasu
+    status: reviewed
+    source: ai
+    pattern: "N と 言います／呼びます"
+    meaningVi: "tên là N ／ gọi là N"
+    explanationVi: "と đánh dấu lời nói hoặc tên gọi. N と言います là cách giới thiệu tên lịch sự hơn N です. A を N と呼びます nghĩa là gọi A là N."
+    level: n5
+    examples:
+      - ja.sentence.mai-to-iimasu-hatachi-desu
+      - ja.sentence.tomodachi-wa-watashi-wo-mai-san-to-yobimasu
+sentences:
+  - key: ja.sentence.kyoukasho-wo-mite-kudasai
+    status: reviewed
+    source: ai
+    text: '教科書を見てください。'
+    reading: 'きょうかしょをみてください。'
+    furigana: '教科書[きょうかしょ]を見[み]てください。'
+    translationVi: 'Hãy nhìn vào sách giáo khoa.'
+  - key: ja.sentence.task.n5.u12.1
+    status: reviewed
+    source: ai
+    text: 'はじめまして。ランと言います。'
+    reading: 'はじめまして。ランといいます。'
+    furigana: 'はじめまして。ランと言[い]います。'
+    translationVi: 'Rất vui được gặp bạn. Tôi tên là Lan.'
+  - key: ja.sentence.task.n5.u12.2
+    status: reviewed
+    source: ai
+    text: '学校で日本語を勉強します。'
+    reading: 'がっこうでにほんごをべんきょうします。'
+    furigana: '学校[がっこう]で日本語[にほんご]を勉強[べんきょう]します。'
+    translationVi: 'Tôi học tiếng Nhật ở trường.'
+  - key: ja.sentence.task.n5.u12.3
+    status: reviewed
+    source: ai
+    text: 'この言葉の意味は何ですか。'
+    reading: 'このことばのいみはなんですか。'
+    furigana: 'この言葉[ことば]の意味[いみ]は何[なん]ですか。'
+    translationVi: 'Từ này nghĩa là gì ạ?'
+  - key: ja.sentence.task.n5.u12.5
+    status: reviewed
+    source: ai
+    text: '先生に質問をしました。'
+    reading: 'せんせいにしつもんをしました。'
+    furigana: '先生[せんせい]に質問[しつもん]をしました。'
+    translationVi: 'Tôi đã hỏi giáo viên.'
+  - key: ja.sentence.daigaku-de-nihongo-wo-benkyou-shimasu
+    status: reviewed
+    source: learnflow
+    text: "大学で日本語を勉強します。"
+    reading: "だいがくでにほんごをべんきょうします。"
+    furigana: "大学[だいがく]で日本語[にほんご]を勉強[べんきょう]します。"
+    translationVi: "Tôi học tiếng Nhật ở trường đại học."
+  - key: ja.sentence.toshokan-de-hon-wo-yomimasu
+    status: reviewed
+    source: learnflow
+    text: "図書館で本を読みます。"
+    reading: "としょかんでほんをよみます。"
+    furigana: "図書館[としょかん]で本[ほん]を読[よ]みます。"
+    translationVi: "Tôi đọc sách ở thư viện."
+  - key: ja.sentence.otouto-wa-mainichi-koukou-e-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "弟は毎日、高校へ行きます。"
+    reading: "おとうとはまいにち、こうこうへいきます。"
+    furigana: "弟[おとうと]は毎日[まいにち]、高校[こうこう]へ行[い]きます。"
+    translationVi: "Hằng ngày em trai tôi đến trường cấp ba."
+  - key: ja.sentence.imouto-no-chuugakkou-wa-eki-no-tonari-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "妹の中学校は駅の隣にあります。"
+    reading: "いもうとのちゅうがっこうはえきのとなりにあります。"
+    furigana: "妹[いもうと]の中学校[ちゅうがっこう]は駅[えき]の隣[となり]にあります。"
+    translationVi: "Trường cấp hai của em gái tôi ở cạnh nhà ga."
+  - key: ja.sentence.uchi-no-mae-ni-shougakkou-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "うちの前に小学校があります。"
+    reading: "うちのまえにしょうがっこうがあります。"
+    furigana: "うちの前[まえ]に小学校[しょうがっこう]があります。"
+    translationVi: "Trước nhà tôi có trường tiểu học."
+  - key: ja.sentence.watashi-no-kurasu-ni-ryuugakusei-ga-san-nin-imasu
+    status: reviewed
+    source: learnflow
+    text: "私のクラスに留学生が三人います。"
+    reading: "わたしのクラスにりゅうがくせいがさんにんいます。"
+    furigana: "私[わたし]のクラスに留学生[りゅうがくせい]が三人[さんにん]います。"
+    translationVi: "Lớp tôi có ba du học sinh."
+  - key: ja.sentence.kyou-wa-jugyou-ga-arimasen
+    status: reviewed
+    source: learnflow
+    text: "今日は授業がありません。"
+    reading: "きょうはじゅぎょうがありません。"
+    furigana: "今日[きょう]は授業[じゅぎょう]がありません。"
+    translationVi: "Hôm nay không có giờ học."
+  - key: ja.sentence.mainichi-nihongo-no-renshuu-wo-shimasu
+    status: reviewed
+    source: learnflow
+    text: "毎日、日本語の練習をします。"
+    reading: "まいにち、にほんごのれんしゅうをします。"
+    furigana: "毎日[まいにち]、日本語[にほんご]の練習[れんしゅう]をします。"
+    translationVi: "Ngày nào tôi cũng luyện tập tiếng Nhật."
+  - key: ja.sentence.kinou-doko-de-benkyou-shimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "昨日、どこで勉強しましたか。"
+    reading: "きのう、どこでべんきょうしましたか。"
+    furigana: "昨日[きのう]、どこで勉強[べんきょう]しましたか。"
+    translationVi: "Hôm qua bạn học ở đâu?"
+  - key: ja.sentence.toshokan-de-benkyou-shimashita
+    status: reviewed
+    source: learnflow
+    text: "図書館で勉強しました。"
+    reading: "としょかんでべんきょうしました。"
+    furigana: "図書館[としょかん]で勉強[べんきょう]しました。"
+    translationVi: "Tôi học ở thư viện."
+  - key: ja.sentence.shukudai-mo-shimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "宿題もしましたか。"
+    reading: "しゅくだいもしましたか。"
+    furigana: "宿題[しゅくだい]もしましたか。"
+    translationVi: "Bạn có làm cả bài tập về nhà không?"
+  - key: ja.sentence.hai-kyoukasho-mo-yomimashita
+    status: reviewed
+    source: learnflow
+    text: "はい、教科書も読みました。"
+    reading: "はい、きょうかしょもよみました。"
+    furigana: "はい、教科書[きょうかしょ]も読[よ]みました。"
+    translationVi: "Có, tôi đọc cả sách giáo khoa nữa."
+  - key: ja.sentence.watashi-wa-nihongo-ga-wakarimasu
+    status: reviewed
+    source: learnflow
+    text: "私は日本語が分かります。"
+    reading: "わたしはにほんごがわかります。"
+    furigana: "私[わたし]は日本語[にほんご]が分[わ]かります。"
+    translationVi: "Tôi hiểu tiếng Nhật."
+  - key: ja.sentence.kono-kanji-no-imi-ga-wakarimasen
+    status: reviewed
+    source: learnflow
+    text: "この漢字の意味が分かりません。"
+    reading: "このかんじのいみがわかりません。"
+    furigana: "この漢字[かんじ]の意味[いみ]が分[わ]かりません。"
+    translationVi: "Tôi không hiểu nghĩa của chữ Hán này."
+  - key: ja.sentence.mainichi-tango-wo-itsutsu-oboemasu
+    status: reviewed
+    source: learnflow
+    text: "毎日、単語を五つ覚えます。"
+    reading: "まいにち、たんごをいつつおぼえます。"
+    furigana: "毎日[まいにち]、単語[たんご]を五[いつ]つ覚[おぼ]えます。"
+    translationVi: "Mỗi ngày tôi ghi nhớ năm từ."
+  - key: ja.sentence.hiragana-to-katakana-wo-oboemashita
+    status: reviewed
+    source: learnflow
+    text: "ひらがなとカタカナを覚えました。"
+    reading: "ひらがなとカタカナをおぼえました。"
+    furigana: "ひらがなとカタカナを覚[おぼ]えました。"
+    translationVi: "Tôi đã học thuộc chữ Hiragana và Katakana."
+  - key: ja.sentence.ano-kotoba-wo-wasuremashita
+    status: reviewed
+    source: learnflow
+    text: "あの言葉を忘れました。"
+    reading: "あのことばをわすれました。"
+    furigana: "あの言葉[ことば]を忘[わす]れました。"
+    translationVi: "Tôi đã quên từ đó."
+  - key: ja.sentence.sensei-no-ji-wa-kirei-desu
+    status: reviewed
+    source: learnflow
+    text: "先生の字はきれいです。"
+    reading: "せんせいのじはきれいです。"
+    furigana: "先生[せんせい]の字[じ]はきれいです。"
+    translationVi: "Chữ của thầy giáo đẹp."
+  - key: ja.sentence.nooto-ni-bun-wo-kakimasu
+    status: reviewed
+    source: learnflow
+    text: "ノートに文を書きます。"
+    reading: "ノートにぶんをかきます。"
+    furigana: "ノートに文[ぶん]を書[か]きます。"
+    translationVi: "Tôi viết câu vào vở."
+  - key: ja.sentence.tomodachi-to-kaiwa-no-renshuu-wo-shimasu
+    status: reviewed
+    source: learnflow
+    text: "友達と会話の練習をします。"
+    reading: "ともだちとかいわのれんしゅうをします。"
+    furigana: "友達[ともだち]と会話[かいわ]の練習[れんしゅう]をします。"
+    translationVi: "Tôi luyện hội thoại với bạn."
+  - key: ja.sentence.sumimasen-sofu-no-imi-wa-nan-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "すみません。「祖父」の意味は何ですか。"
+    reading: "すみません。「そふ」のいみはなんですか。"
+    furigana: "すみません。「祖父[そふ]」の意味[いみ]は何[なん]ですか。"
+    translationVi: "Xin lỗi, \"sofu\" nghĩa là gì?"
+  - key: ja.sentence.ojiisan-desu
+    status: reviewed
+    source: learnflow
+    text: "「おじいさん」です。"
+    reading: "「おじいさん」です。"
+    furigana: "「おじいさん」です。"
+    translationVi: "Nghĩa là \"ông\"."
+  - key: ja.sentence.wakarimashita-arigatougozaimasu
+    status: reviewed
+    source: learnflow
+    text: "分かりました。ありがとうございます。"
+    reading: "わかりました。ありがとうございます。"
+    furigana: "分[わ]かりました。ありがとうございます。"
+    translationVi: "Tôi hiểu rồi. Cảm ơn bạn."
+  - key: ja.sentence.issho-ni-oboemashou
+    status: reviewed
+    source: learnflow
+    text: "一緒に覚えましょう。"
+    reading: "いっしょにおぼえましょう。"
+    furigana: "一緒[いっしょ]に覚[おぼ]えましょう。"
+    translationVi: "Cùng nhau ghi nhớ nhé."
+  - key: ja.sentence.ashita-nihongo-no-shiken-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "明日、日本語の試験があります。"
+    reading: "あした、にほんごのしけんがあります。"
+    furigana: "明日[あした]、日本語[にほんご]の試験[しけん]があります。"
+    translationVi: "Ngày mai có kỳ thi tiếng Nhật."
+  - key: ja.sentence.sensei-no-shitsumon-ni-kotaemasu
+    status: reviewed
+    source: learnflow
+    text: "先生の質問に答えます。"
+    reading: "せんせいのしつもんにこたえます。"
+    furigana: "先生[せんせい]の質問[しつもん]に答[こた]えます。"
+    translationVi: "Tôi trả lời câu hỏi của thầy giáo."
+  - key: ja.sentence.kono-mondai-no-kotae-wa-nan-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "この問題の答えは何ですか。"
+    reading: "このもんだいのこたえはなんですか。"
+    furigana: "この問題[もんだい]の答[こた]えは何[なん]ですか。"
+    translationVi: "Đáp án của câu này là gì?"
+  - key: ja.sentence.tanaka-san-wa-eigo-ga-jouzu-desu
+    status: reviewed
+    source: learnflow
+    text: "田中さんは英語が上手です。"
+    reading: "たなかさんはえいごがじょうずです。"
+    furigana: "田中[たなか]さんは英語[えいご]が上手[じょうず]です。"
+    translationVi: "Anh Tanaka giỏi tiếng Anh."
+  - key: ja.sentence.watashi-wa-ji-ga-heta-desu
+    status: reviewed
+    source: learnflow
+    text: "私は字が下手です。"
+    reading: "わたしはじがへたです。"
+    furigana: "私[わたし]は字[じ]が下手[へた]です。"
+    translationVi: "Tôi viết chữ xấu."
+  - key: ja.sentence.koukou-de-rekishi-wo-benkyou-shimashita
+    status: reviewed
+    source: learnflow
+    text: "高校で歴史を勉強しました。"
+    reading: "こうこうでれきしをべんきょうしました。"
+    furigana: "高校[こうこう]で歴史[れきし]を勉強[べんきょう]しました。"
+    translationVi: "Tôi đã học lịch sử ở trường cấp ba."
+  - key: ja.sentence.haha-ni-eigo-wo-naraimashita
+    status: reviewed
+    source: learnflow
+    text: "母に英語を習いました。"
+    reading: "ははにえいごをならいました。"
+    furigana: "母[はは]に英語[えいご]を習[なら]いました。"
+    translationVi: "Tôi học tiếng Anh từ mẹ."
+  - key: ja.sentence.suugaku-no-shukudai-wa-muzukashii-desu
+    status: reviewed
+    source: learnflow
+    text: "数学の宿題は難しいです。"
+    reading: "すうがくのしゅくだいはむずかしいです。"
+    furigana: "数学[すうがく]の宿題[しゅくだい]は難[むずか]しいです。"
+    translationVi: "Bài tập toán về nhà khó."
+  - key: ja.sentence.kyou-no-tesuto-wa-kantan-deshita-ka
+    status: reviewed
+    source: learnflow
+    text: "今日のテストは簡単でしたか。"
+    reading: "きょうのテストはかんたんでしたか。"
+    furigana: "今日[きょう]のテストは簡単[かんたん]でしたか。"
+    translationVi: "Bài kiểm tra hôm nay có dễ không?"
+  - key: ja.sentence.iie-muzukashii-mondai-ga-arimashita
+    status: reviewed
+    source: learnflow
+    text: "いいえ、難しい問題がありました。"
+    reading: "いいえ、むずかしいもんだいがありました。"
+    furigana: "いいえ、難[むずか]しい問題[もんだい]がありました。"
+    translationVi: "Không, có câu khó."
+  - key: ja.sentence.sakubun-mo-kakimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "作文も書きましたか。"
+    reading: "さくぶんもかきましたか。"
+    furigana: "作文[さくぶん]も書[か]きましたか。"
+    translationVi: "Bạn có viết cả bài văn không?"
+  - key: ja.sentence.hai-sakubun-wa-kantan-deshita
+    status: reviewed
+    source: learnflow
+    text: "はい、作文は簡単でした。"
+    reading: "はい、さくぶんはかんたんでした。"
+    furigana: "はい、作文[さくぶん]は簡単[かんたん]でした。"
+    translationVi: "Có, phần bài văn thì dễ."
+  - key: ja.sentence.pen-to-keshigomu-wo-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "ペンと消しゴムを買いました。"
+    reading: "ペンとけしゴムをかいました。"
+    furigana: "ペンと消[け]しゴムを買[か]いました。"
+    translationVi: "Tôi đã mua bút và cục tẩy."
+  - key: ja.sentence.kami-wo-ni-mai-kudasai
+    status: reviewed
+    source: learnflow
+    text: "紙を二枚ください。"
+    reading: "かみをにまいください。"
+    furigana: "紙[かみ]を二枚[にまい]ください。"
+    translationVi: "Cho tôi hai tờ giấy."
+  - key: ja.sentence.hondana-ni-jisho-ga-san-satsu-arimasu
+    status: reviewed
+    source: learnflow
+    text: "本棚に辞書が三冊あります。"
+    reading: "ほんだなにじしょがさんさつあります。"
+    furigana: "本棚[ほんだな]に辞書[じしょ]が三冊[さんさつ]あります。"
+    translationVi: "Trên giá sách có ba quyển từ điển."
+  - key: ja.sentence.kyoushitsu-ni-nihon-no-chizu-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "教室に日本の地図があります。"
+    reading: "きょうしつににほんのちずがあります。"
+    furigana: "教室[きょうしつ]に日本[にほん]の地図[ちず]があります。"
+    translationVi: "Trong lớp có bản đồ Nhật Bản."
+  - key: ja.sentence.imouto-wa-e-ga-jouzu-desu
+    status: reviewed
+    source: learnflow
+    text: "妹は絵が上手です。"
+    reading: "いもうとはえがじょうずです。"
+    furigana: "妹[いもうと]は絵[え]が上手[じょうず]です。"
+    translationVi: "Em gái tôi vẽ đẹp."
+  - key: ja.sentence.sensei-no-hanashi-wa-omoshiroi-desu
+    status: reviewed
+    source: learnflow
+    text: "先生の話は面白いです。"
+    reading: "せんせいのはなしはおもしろいです。"
+    furigana: "先生[せんせい]の話[はなし]は面白[おもしろ]いです。"
+    translationVi: "Câu chuyện của thầy giáo thú vị."
+  - key: ja.sentence.kyoushitsu-no-bangou-wa-nan-ban-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "教室の番号は何番ですか。"
+    reading: "きょうしつのばんごうはなんばんですか。"
+    furigana: "教室[きょうしつ]の番号[ばんごう]は何番[なんばん]ですか。"
+    translationVi: "Phòng học số mấy?"
+  - key: ja.sentence.kyoukasho-no-ni-juu-peeji-wo-yomimashou
+    status: reviewed
+    source: learnflow
+    text: "教科書の二十ページを読みましょう。"
+    reading: "きょうかしょのにじゅうページをよみましょう。"
+    furigana: "教科書[きょうかしょ]の二十[にじゅう]ページを読[よ]みましょう。"
+    translationVi: "Chúng ta cùng đọc trang 20 sách giáo khoa nhé."
+  - key: ja.sentence.sensei-san-ban-no-mondai-ga-wakarimasen
+    status: reviewed
+    source: learnflow
+    text: "先生、三番の問題が分かりません。"
+    reading: "せんせい、さんばんのもんだいがわかりません。"
+    furigana: "先生[せんせい]、三番[さんばん]の問題[もんだい]が分[わ]かりません。"
+    translationVi: "Thưa cô, em không hiểu câu số 3."
+  - key: ja.sentence.kokuban-ni-kotae-wo-kakimasu
+    status: reviewed
+    source: learnflow
+    text: "黒板に答えを書きます。"
+    reading: "こくばんにこたえをかきます。"
+    furigana: "黒板[こくばん]に答[こた]えを書[か]きます。"
+    translationVi: "Cô sẽ viết đáp án lên bảng."
+  - key: ja.sentence.hai-wakarimashita
+    status: reviewed
+    source: learnflow
+    text: "はい、分かりました。"
+    reading: "はい、わかりました。"
+    furigana: "はい、分[わ]かりました。"
+    translationVi: "Vâng, em hiểu rồi."
+  - key: ja.sentence.watashi-no-namae-wa-mai-desu
+    status: reviewed
+    source: learnflow
+    text: "私の名前はマイです。"
+    reading: "わたしのなまえはマイです。"
+    furigana: "私[わたし]の名前[なまえ]はマイです。"
+    translationVi: "Tên tôi là Mai."
+  - key: ja.sentence.otouto-wa-juu-go-sai-desu
+    status: reviewed
+    source: learnflow
+    text: "弟は十五歳です。"
+    reading: "おとうとはじゅうごさいです。"
+    furigana: "弟[おとうと]は十五歳[じゅうごさい]です。"
+    translationVi: "Em trai tôi mười lăm tuổi."
+  - key: ja.sentence.ashita-wa-haha-no-tanjoubi-desu
+    status: reviewed
+    source: learnflow
+    text: "明日は母の誕生日です。"
+    reading: "あしたはははのたんじょうびです。"
+    furigana: "明日[あした]は母[はは]の誕生日[たんじょうび]です。"
+    translationVi: "Ngày mai là sinh nhật mẹ tôi."
+  - key: ja.sentence.koko-ni-juusho-wo-kakimasu
+    status: reviewed
+    source: learnflow
+    text: "ここに住所を書きます。"
+    reading: "ここにじゅうしょをかきます。"
+    furigana: "ここに住所[じゅうしょ]を書[か]きます。"
+    translationVi: "Tôi viết địa chỉ vào đây."
+  - key: ja.sentence.kare-no-denwabangou-wo-shirimasen
+    status: reviewed
+    source: learnflow
+    text: "彼の電話番号を知りません。"
+    reading: "かれのでんわばんごうをしりません。"
+    furigana: "彼[かれ]の電話番号[でんわばんごう]を知[し]りません。"
+    translationVi: "Tôi không biết số điện thoại của anh ấy."
+  - key: ja.sentence.kinou-tomodachi-ni-denwa-wo-shimashita
+    status: reviewed
+    source: learnflow
+    text: "昨日、友達に電話をしました。"
+    reading: "きのう、ともだちにでんわをしました。"
+    furigana: "昨日[きのう]、友達[ともだち]に電話[でんわ]をしました。"
+    translationVi: "Hôm qua tôi đã gọi điện cho bạn."
+  - key: ja.sentence.tomodachi-wa-watashi-wo-mai-san-to-yobimasu
+    status: reviewed
+    source: learnflow
+    text: "友達は私を「マイさん」と呼びます。"
+    reading: "ともだちはわたしを「マイさん」とよびます。"
+    furigana: "友達[ともだち]は私[わたし]を「マイさん」と呼[よ]びます。"
+    translationVi: "Bạn bè gọi tôi là \"Mai-san\"."
+  - key: ja.sentence.kono-mondai-no-kotae-wa-zero-desu
+    status: reviewed
+    source: learnflow
+    text: "この問題の答えはゼロです。"
+    reading: "このもんだいのこたえはゼロです。"
+    furigana: "この問題[もんだい]の答[こた]えはゼロです。"
+    translationVi: "Đáp án của câu này là số không."
+  - key: ja.sentence.o-namae-wa-nan-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "お名前は何ですか。"
+    reading: "おなまえはなんですか。"
+    furigana: "お名前[なまえ]は何[なん]ですか。"
+    translationVi: "Bạn tên là gì?"
+  - key: ja.sentence.mai-to-iimasu-hatachi-desu
+    status: reviewed
+    source: learnflow
+    text: "マイと言います。二十歳です。"
+    reading: "マイといいます。はたちです。"
+    furigana: "マイと言[い]います。二十歳[はたち]です。"
+    translationVi: "Tôi tên là Mai. Tôi hai mươi tuổi."
+  - key: ja.sentence.shumi-wa-nan-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "趣味は何ですか。"
+    reading: "しゅみはなんですか。"
+    furigana: "趣味[しゅみ]は何[なん]ですか。"
+    translationVi: "Sở thích của bạn là gì?"
+  - key: ja.sentence.ongaku-desu
+    status: reviewed
+    source: learnflow
+    text: "音楽です。"
+    reading: "おんがくです。"
+    furigana: "音楽[おんがく]です。"
+    translationVi: "Là âm nhạc."
+  - key: ja.sentence.watashi-no-shumi-wa-ryokou-desu
+    status: reviewed
+    source: learnflow
+    text: "私の趣味は旅行です。"
+    reading: "わたしのしゅみはりょこうです。"
+    furigana: "私[わたし]の趣味[しゅみ]は旅行[りょこう]です。"
+    translationVi: "Sở thích của tôi là du lịch."

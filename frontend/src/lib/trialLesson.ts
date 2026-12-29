@@ -38,6 +38,7 @@ export const TRIAL_LESSON: LessonDetail = {
   grammar: [],
   sentences: [],
   passage: null,
+  grammarQuestions: [],
 }
 
 /** Remembers a finished trial in this tab, until the visitor signs up. */

@@ -20,6 +20,9 @@ const DIALOGUE: Dialogue = {
     key: 'ja.passage.n5.u02.l01',
     kind: 'DIALOGUE',
     title: 'Trong lớp học',
+    gist: [],
+    question: null,
+    answers: [],
     lines: [
       { speaker: 'Mai', sentence: sentence(1, 'これは何ですか。', 'Đây là cái gì?') },
       { speaker: 'Tanaka', sentence: sentence(2, 'それは本です。', 'Đó là quyển sách.') },

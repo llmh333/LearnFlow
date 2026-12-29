@@ -11,6 +11,16 @@ units:
       - 'Nói có gì ở đâu: "There is a lamp on the table."'
       - 'Nói vị trí với in, on, under, behind, near, between.'
       - 'Hỏi và chỉ nơi chốn: "Where is the bank? It is near the park."'
+    task:
+      steps:
+        - 'Phòng A xếp thành hàng: [giường] [đèn] [bàn làm việc]. Có một con mèo dưới giường.'
+        - 'Phòng B xếp thành hàng: [bàn làm việc] [giường] [cửa]. Có hai chiếc ghế gần bàn.'
+        - 'Tả từng phòng để người nghe nhận ra đó là phòng nào.'
+      model:
+        - en.sentence.task.a1.u07.1
+        - en.sentence.task.a1.u07.2
+        - en.sentence.task.a1.u07.3
+        - en.sentence.task.a1.u07.4
     status: reviewed
     lessons:
       - key: en.a1.u07.l01
@@ -139,11 +149,7 @@ grammar:
     source: ai
     pattern: S + be + in／on／under／behind／near／between + N
     meaningVi: ở trong／trên／dưới／sau／gần／giữa N
-    explanationVi: >-
-      Giới từ chỉ vị trí đứng sau be và trước danh từ: in (ở trong), on (ở trên, có chạm vào), under
-      (ở dưới), behind (ở phía sau), near (ở gần), between (ở giữa hai vật): The cat is under the
-      table. The bag is on the chair. The lamp is between the bed and the door. Trả lời cho câu hỏi
-      Where is the cat?
+    explanationVi: 'Giới từ chỉ vị trí đứng sau be và trước danh từ: in (ở trong), on (ở trên, có chạm vào), under (ở dưới), behind (ở phía sau), near (ở gần), between (ở giữa hai vật): The cat is under the table. The bag is on the chair. The lamp is between the bed and the door. Trả lời cho câu hỏi Where is the cat? Phân biệt ba từ bằng sơ đồ [giường] [đèn] [cửa]: đèn ở giữa giường và cửa là between; đèn sát ngay cạnh giường là next to; near chỉ cần gần, có thể cách một quãng.'
     level: a1
     examples:
       - en.sentence.the-cat-is-under-the-table
@@ -165,6 +171,26 @@ grammar:
       - en.sentence.the-bank-is-near-the-park
 
 sentences:
+  - key: en.sentence.task.a1.u07.1
+    status: reviewed
+    source: ai
+    text: 'There is a lamp between the bed and the desk.'
+    translationVi: 'Có một chiếc đèn ở giữa giường và bàn làm việc.'
+  - key: en.sentence.task.a1.u07.2
+    status: reviewed
+    source: ai
+    text: 'There is a cat under the bed.'
+    translationVi: 'Có một con mèo dưới giường.'
+  - key: en.sentence.task.a1.u07.3
+    status: reviewed
+    source: ai
+    text: 'The bed is between the desk and the door.'
+    translationVi: 'Chiếc giường ở giữa bàn làm việc và cửa.'
+  - key: en.sentence.task.a1.u07.4
+    status: reviewed
+    source: ai
+    text: 'There are two chairs near the desk.'
+    translationVi: 'Có hai chiếc ghế gần bàn làm việc.'
   - key: en.sentence.i-live-in-a-house
     status: reviewed
     source: ai
@@ -441,6 +467,16 @@ passages:
     lesson: en.a1.u07.l01
     kind: reading
     title: Nhà của Lan
+    gist:
+      - 'Ngôi nhà nơi Lan ở'
+      - 'Khu vườn của trường'
+      - 'Cách Lan nấu ăn'
+      - 'Thời tiết của từng mùa'
+    question: 'Nhà của Lan như thế nào?'
+    answers:
+      - 'Nhỏ, có vườn'
+      - 'To, có vườn'
+      - 'Nhỏ, không có vườn'
     status: reviewed
     source: ai
     lines:
@@ -452,6 +488,16 @@ passages:
     lesson: en.a1.u07.l02
     kind: reading
     title: Phòng của Mark
+    gist:
+      - 'Đồ đạc trong phòng của Mark'
+      - 'Mark dọn sang phòng mới'
+      - 'Những món đồ Mark muốn mua'
+      - 'Một người đi chợ và nói về giá'
+    question: 'Đèn nằm ở đâu?'
+    answers:
+      - 'Trên bàn làm việc'
+      - 'Trên tường'
+      - 'Trên giường'
     status: reviewed
     source: ai
     lines:
@@ -463,6 +509,16 @@ passages:
     lesson: en.a1.u07.l03
     kind: dialogue
     title: Chìa khoá ở đâu?
+    gist:
+      - 'Mark tìm chìa khoá, Lan giúp'
+      - 'Lan tìm điện thoại, Mark giúp'
+      - 'Mark mua chìa khoá mới'
+      - 'Mark hỏi tuổi người nhà của Lan'
+    question: 'Chìa khoá nằm ở đâu?'
+    answers:
+      - 'Gần điện thoại'
+      - 'Trên bàn'
+      - 'Dưới ghế'
     status: reviewed
     source: ai
     lines:
@@ -475,6 +531,16 @@ passages:
     lesson: en.a1.u07.l04
     kind: dialogue
     title: Gần đây có gì?
+    gist:
+      - 'Mark hỏi chỗ có ngân hàng'
+      - 'Mark hỏi chỗ có công viên'
+      - 'Lan rủ Mark đến thư viện'
+      - 'Mark mua trái cây và làm bánh'
+    question: 'Ngân hàng nằm sau chỗ nào?'
+    answers:
+      - 'Thư viện'
+      - 'Công viên'
+      - 'Trường học'
     status: reviewed
     source: ai
     lines:

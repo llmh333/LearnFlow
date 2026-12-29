@@ -1,25 +1,26 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Alert, Flex, Spin } from 'antd'
+import { Alert, Checkbox, Flex, Spin } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
+import { ApiError } from '@/api/client'
 import { Button } from '@/components/ui/Button'
-import { QuizRunner } from '@/components/learning/QuizRunner'
+import { UnitTestRunner, type PartResult } from '@/components/learning/UnitTestRunner'
 import { useTestOutUnit, useUnitTest } from '@/hooks/useLearning'
-import { scorePercent } from '@/lib/kanaQuiz'
 import { coursePath } from '@/lib/learningPaths'
-import { MAX_QUESTIONS, buildUnitTestQuiz } from '@/lib/lessonQuiz'
+import { buildUnitTest, unitTestScore } from '@/lib/unitTest'
 
-/** Placement test: pass it to skip a whole unit of any course. */
+/** Placement test: pass it to skip a whole unit of any course (D113). */
 export function UnitTestPage() {
   const { courseKey = '', unitKey = '' } = useParams()
   const navigate = useNavigate()
   const test = useUnitTest(courseKey, unitKey)
   const testOut = useTestOutUnit()
-  const [started, setStarted] = useState(false)
-  const [startedAt, setStartedAt] = useState(0)
-  const questions = useMemo(
-    () => (test.data ? buildUnitTestQuiz(test.data.kana, test.data.words) : []),
-    [test.data],
+  const [silent, setSilent] = useState(false)
+  const [startedAt, setStartedAt] = useState<number | null>(null)
+  const [done, setDone] = useState<{ parts: PartResult[]; seconds: number } | null>(null)
+  const sections = useMemo(
+    () => (test.data ? buildUnitTest(test.data, { sound: !silent }) : []),
+    [test.data, silent],
   )
 
   const back = (
@@ -38,23 +39,41 @@ export function UnitTestPage() {
       </Flex>
     )
   }
-  if (test.isError || !test.data || questions.length === 0) {
+  if (test.isError || !test.data) {
+    const closed = test.error instanceof ApiError && test.error.status === 409
     return (
       <Flex vertical gap={16} className="mx-auto w-full max-w-xl px-4 py-6">
         {back}
-        <Alert type="info" showIcon message="Bài kiểm tra này hiện chưa mở được." />
+        <Alert
+          type={closed ? 'info' : 'error'}
+          showIcon
+          message={
+            closed
+              ? 'Chương này đã học xong, hoặc chưa mở vì bạn chưa xong chương trước.'
+              : 'Chưa tải được bài kiểm tra. Bạn thử lại nhé.'
+          }
+        />
       </Flex>
     )
   }
 
+  const save = (finished: { parts: PartResult[]; seconds: number }) =>
+    testOut.mutate({
+      courseKey,
+      unitKey,
+      score: unitTestScore(finished.parts),
+      durationSeconds: finished.seconds,
+    })
+
+  const { passScore, title } = test.data
   const result = testOut.data
   return (
     <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
       {back}
       <h1 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">
-        Kiểm tra: {test.data.title}
+        Kiểm tra: {title}
       </h1>
-      {result ? (
+      {done && result ? (
         <Flex vertical gap={16} align="center" role="status">
           <span className="text-6xl" aria-hidden>
             {result.passed ? '🏆' : '💪'}
@@ -64,6 +83,21 @@ export function UnitTestPage() {
               ? `Đạt rồi! Bạn bỏ qua được ${result.testedOutLessonKeys.length} bài.`
               : `Chưa đạt: cần ${result.passScore}% để bỏ qua chương này.`}
           </p>
+          <p className="text-base font-semibold text-slate-600 dark:text-slate-300">
+            Điểm của bạn: {unitTestScore(done.parts)}%
+          </p>
+          <ul className="w-full text-base text-slate-700 dark:text-slate-200">
+            {done.parts.map((p) => (
+              <li key={p.label} className="py-1">
+                <Flex justify="space-between">
+                  <span>{p.label}</span>
+                  <b>
+                    {p.correct}/{p.total}
+                  </b>
+                </Flex>
+              </li>
+            ))}
+          </ul>
           <Button
             type="button"
             variant="primary"
@@ -73,44 +107,56 @@ export function UnitTestPage() {
             Về khoá học
           </Button>
         </Flex>
-      ) : started ? (
-        testOut.isPending ? (
+      ) : done ? (
+        testOut.isError ? (
+          <>
+            <Alert type="error" showIcon message="Chưa lưu được kết quả." />
+            <Button type="button" variant="primary" onClick={() => save(done)}>
+              Lưu lại
+            </Button>
+          </>
+        ) : (
           <Flex justify="center" className="py-8">
             <Spin />
           </Flex>
-        ) : (
-          <QuizRunner
-            items={questions}
-            onFinish={(correct, total) =>
-              testOut.mutate({
-                courseKey,
-                unitKey,
-                score: scorePercent(correct, total),
-                durationSeconds: Math.round((Date.now() - startedAt) / 1000),
-              })
-            }
-          />
         )
+      ) : startedAt !== null ? (
+        <UnitTestRunner
+          sections={sections}
+          onFinish={(parts) => {
+            const finished = { parts, seconds: Math.round((Date.now() - startedAt) / 1000) }
+            setDone(finished)
+            save(finished)
+          }}
+        />
       ) : (
-        <Flex vertical gap={16}>
-          <p className="text-slate-600 dark:text-slate-300">
-            Trả lời {Math.min(MAX_QUESTIONS, questions.length)} câu. Đạt từ {test.data.passScore}%
-            là bạn bỏ qua được cả chương này; những gì chương dạy vẫn quay lại trong phần ôn tập.
+        <Flex vertical gap={16} className="text-slate-600 dark:text-slate-300">
+          <p>
+            Bài kiểm tra lấy câu hỏi từ mọi bài trong chương, có cả câu phải tự viết. Điểm tính theo
+            từng phần, nên phần nào yếu cũng kéo điểm xuống. Đạt từ {passScore}% là bạn bỏ qua được
+            chương này.
           </p>
+          <ul className="list-disc pl-5">
+            {sections.map((s) => (
+              <li key={s.label}>
+                {s.label}: {s.questions.length} câu
+              </li>
+            ))}
+          </ul>
+          {(silent || sections.some((s) => s.label === 'Nghe')) && (
+            <Checkbox checked={silent} onChange={(e) => setSilent(e.target.checked)}>
+              Mình không nghe được lúc này, bỏ phần Nghe
+            </Checkbox>
+          )}
           <Button
             type="button"
             variant="primary"
-            onClick={() => {
-              setStartedAt(Date.now())
-              setStarted(true)
-            }}
+            disabled={sections.length === 0}
+            onClick={() => setStartedAt(Date.now())}
           >
             Bắt đầu kiểm tra
           </Button>
         </Flex>
-      )}
-      {testOut.isError && (
-        <Alert type="error" showIcon message="Chưa lưu được kết quả. Bạn thử lại nhé." />
       )}
     </Flex>
   )

@@ -11,6 +11,16 @@ units:
       - 'Nói được số lượng: "I have a little cash. I bought a few bags. We bought a lot of food."'
       - 'Trả được tiền bằng tiền mặt hoặc thẻ: "I will pay in cash. Can I have the receipt?"'
       - 'Hỏi được cỡ và nói được về giảm giá: "What size is it? It is on sale."'
+    task:
+      steps:
+        - 'Bạn nấu ăn cho bốn người. Trong bếp có một quả trứng, một ít sữa và quá nhiều đường.'
+        - 'Nói thứ gì không đủ, thứ gì quá nhiều.'
+        - 'Nói cần mua thêm vài quả cà chua và một ít nước ép, rồi hỏi xem sữa có đủ không.'
+      model:
+        - en.sentence.task.a2.u08.1
+        - en.sentence.task.a2.u08.2
+        - en.sentence.task.a2.u08.3
+        - en.sentence.task.a2.u08.4
     status: reviewed
     lessons:
       - key: en.a2.u08.l01
@@ -177,6 +187,26 @@ grammar:
       - en.sentence.i-do-not-have-much-money
 
 sentences:
+  - key: en.sentence.task.a2.u08.1
+    status: reviewed
+    source: ai
+    text: 'We do not have enough eggs.'
+    translationVi: 'Chúng ta không có đủ trứng.'
+  - key: en.sentence.task.a2.u08.2
+    status: reviewed
+    source: ai
+    text: 'There is too much sugar.'
+    translationVi: 'Có quá nhiều đường.'
+  - key: en.sentence.task.a2.u08.3
+    status: reviewed
+    source: ai
+    text: 'We need a few tomatoes and a little juice.'
+    translationVi: 'Chúng ta cần vài quả cà chua và một ít nước ép.'
+  - key: en.sentence.task.a2.u08.4
+    status: reviewed
+    source: ai
+    text: 'Is there enough milk?'
+    translationVi: 'Có đủ sữa không?'
   - key: en.sentence.it-is-too-expensive
     status: reviewed
     source: ai
@@ -453,6 +483,16 @@ passages:
     lesson: en.a2.u08.l01
     kind: dialogue
     title: Chọn áo
+    gist:
+      - 'Hai bạn xem cỡ và giá của áo'
+      - 'Hai bạn trả lại một chiếc áo'
+      - 'Hai bạn giặt áo'
+      - 'Dự đoán về cuộc sống sau này'
+    question: 'Chiếc áo đầu tiên có vấn đề gì?'
+    answers:
+      - 'Quá to'
+      - 'Quá đắt'
+      - 'Quá nhỏ'
     status: reviewed
     source: ai
     lines:
@@ -464,6 +504,16 @@ passages:
     lesson: en.a2.u08.l02
     kind: reading
     title: Đi chợ
+    gist:
+      - 'Một buổi đi chợ với một ít tiền'
+      - 'Một người bán trái cây'
+      - 'Một người mất tiền ở chợ'
+      - 'Lan đổi việc và thành công'
+    question: 'Sau khi mua, người kể còn gì?'
+    answers:
+      - 'Ít tiền lẻ'
+      - 'Không còn đồng nào'
+      - 'Rất nhiều tiền lẻ'
     status: reviewed
     source: ai
     lines:
@@ -474,6 +524,16 @@ passages:
     lesson: en.a2.u08.l03
     kind: dialogue
     title: Ở quầy tính tiền
+    gist:
+      - 'Mark thanh toán và lấy biên lai'
+      - 'Mark gọi món ăn'
+      - 'Mark đổi hàng bị hỏng'
+      - 'Hai người nói về chỗ làm của Lan'
+    question: 'Mark trả bằng gì?'
+    answers:
+      - 'Tiền mặt'
+      - 'Thẻ'
+      - 'Mark chưa trả'
     status: reviewed
     source: ai
     lines:
@@ -486,6 +546,16 @@ passages:
     lesson: en.a2.u08.l04
     kind: dialogue
     title: Mua áo len
+    gist:
+      - 'Mark thử và chọn áo len'
+      - 'Mark bán áo len'
+      - 'Mark tìm áo cho Lan'
+      - 'Đi công viên dù trời lạnh'
+    question: 'Vì sao Mark lấy chiếc thứ hai?'
+    answers:
+      - 'Chiếc đầu quá nhỏ'
+      - 'Chiếc đầu quá đắt'
+      - 'Chiếc đầu quá to'
     status: reviewed
     source: ai
     lines:
@@ -498,6 +568,16 @@ passages:
     lesson: en.a2.u08.l05
     kind: dialogue
     title: Có giảm giá không?
+    gist:
+      - 'Mark hỏi giá và mua túi đang giảm giá'
+      - 'Mark trả lại túi'
+      - 'Lan mua túi cho Mark'
+      - 'Chuyện nguy hiểm ở biển nhưng rồi an toàn'
+    question: 'Điều gì khiến Mark quyết định mua?'
+    answers:
+      - 'Túi đang giảm giá'
+      - 'Túi rất to'
+      - 'Lan tặng thêm một chiếc'
     status: reviewed
     source: ai
     lines:

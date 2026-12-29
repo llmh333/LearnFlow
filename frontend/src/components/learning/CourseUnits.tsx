@@ -3,7 +3,7 @@ import { useStudyLanguage } from '@/hooks/useLanguages'
 import { Flex, Tag } from 'antd'
 import { CheckOutlined, LockOutlined, PlayCircleFilled } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
-import { lessonPath, unitTestPath } from '@/lib/learningPaths'
+import { lessonPath, unitTaskPath, unitTestPath } from '@/lib/learningPaths'
 import { cn } from '@/lib/cn'
 import type { CourseProgress, LessonProgressItem, LessonState } from '@/types/domain'
 
@@ -96,6 +96,15 @@ export function CourseUnits({ course }: { course: CourseProgress }) {
           {unit.lessons.map((lesson) => (
             <LessonRow key={lesson.key} lesson={lesson} />
           ))}
+          {unit.lessons.every((l) => l.state === 'COMPLETED' || l.state === 'TESTED_OUT') && (
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => navigate(unitTaskPath(course.key, unit.key))}
+            >
+              Nhiệm vụ cuối chương
+            </Button>
+          )}
         </Flex>
       ))}
     </Flex>

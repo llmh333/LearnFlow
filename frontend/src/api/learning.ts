@@ -12,6 +12,7 @@ import type {
   LessonDetail,
   SkillAttempt,
   TestOutResult,
+  UnitTask,
   UnitTest,
 } from '@/types/domain'
 
@@ -39,6 +40,10 @@ export function completeLesson(
 
 export function fetchUnitTest(courseKey: string, unitKey: string): Promise<UnitTest> {
   return apiFetch<UnitTest>(`/learning/courses/${enc(courseKey)}/units/${enc(unitKey)}/test`)
+}
+
+export function fetchUnitTask(courseKey: string, unitKey: string): Promise<UnitTask> {
+  return apiFetch<UnitTask>(`/learning/courses/${enc(courseKey)}/units/${enc(unitKey)}/task`)
 }
 
 export function testOutUnit(

@@ -292,14 +292,23 @@ public class ContentImporter implements ApplicationRunner {
                         unitRepository,
                         Unit::getContentKey,
                         Unit::new,
-                        (e, d) ->
-                                e.update(
-                                        courses.get(d.course()),
-                                        d.title(),
-                                        d.description(),
-                                        d.canDo() == null ? List.of() : d.canDo(),
-                                        d.position(),
-                                        d.status()));
+                        (e, d) -> {
+                            e.update(
+                                    courses.get(d.course()),
+                                    d.title(),
+                                    d.description(),
+                                    ContentBundle.orEmpty(d.canDo()),
+                                    d.position(),
+                                    d.status());
+                            if (d.task() == null) {
+                                e.updateTask(List.of(), List.of(), List.of());
+                            } else {
+                                e.updateTask(
+                                        d.task().steps(),
+                                        ContentBundle.orEmpty(d.task().listen()),
+                                        d.task().model());
+                            }
+                        });
 
         Map<String, Lesson> lessons = byKey(lessonRepository.findAll(), Lesson::getContentKey);
         int lessonCount = 0;
@@ -326,19 +335,24 @@ public class ContentImporter implements ApplicationRunner {
                         passageRepository,
                         Passage::getContentKey,
                         Passage::new,
-                        (e, d) ->
-                                e.update(
-                                        lessons.get(d.lesson()),
-                                        d.kind(),
-                                        d.title(),
-                                        d.status(),
-                                        sources.get(d.source()),
-                                        d.lines().stream()
-                                                .map(l ->
-                                                        new PassageLine(
-                                                                l.speaker(),
-                                                                sentences.get(l.sentence())))
-                                                .toList()));
+                        (e, d) -> {
+                            e.update(
+                                    lessons.get(d.lesson()),
+                                    d.kind(),
+                                    d.title(),
+                                    d.status(),
+                                    sources.get(d.source()),
+                                    d.lines().stream()
+                                            .map(l ->
+                                                    new PassageLine(
+                                                            l.speaker(),
+                                                            sentences.get(l.sentence())))
+                                            .toList());
+                            e.updateQuestions(
+                                    ContentBundle.orEmpty(d.gist()),
+                                    d.question(),
+                                    ContentBundle.orEmpty(d.answers()));
+                        });
 
         log.info(
                 "Content import from {} file(s): {} sources, {} courses, {} units, {} lessons, {}"

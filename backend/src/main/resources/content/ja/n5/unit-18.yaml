@@ -1,0 +1,790 @@
+units:
+  - key: ja.n5.u18
+    course: ja.course.n5
+    position: 19
+    title: "Thiên nhiên, quần áo và cơ thể"
+    description: "Nói về thời tiết, thiên nhiên, màu sắc, quần áo, ngoại hình và khi bị ốm."
+    canDo:
+      - "Nói được về thời tiết và sự thay đổi: 「雨が降ります」「寒くなります」."
+      - "Tả được ngoại hình và nói được chỗ đau: 「兄は背が高いです」「頭が痛いです」."
+    task:
+      steps:
+        - 'Dự báo ngày mai có tuyết và trời lạnh dần. Nói lại dự báo.'
+        - 'Nói bạn mặc gì và cần thêm gì, kèm lý do.'
+        - 'Một việc khác, ở phòng khám. Bạn đau họng từ hôm qua nhưng không sốt. Nói với bác sĩ.'
+      model:
+        - ja.sentence.task.n5.u18.1
+        - ja.sentence.task.n5.u18.2
+        - ja.sentence.task.n5.u18.3
+        - ja.sentence.task.n5.u18.4
+    status: reviewed
+    lessons:
+      - key: ja.n5.u18.l01
+        title: "Thời tiết"
+        status: reviewed
+        items:
+          - ja.word.tenki
+          - ja.word.ame
+          - ja.word.yuki
+          - ja.word.kaze
+          - ja.word.hare
+          - ja.word.kumori
+          - ja.word.kumo
+          - ja.word.furu
+          - ja.word.hareru
+          - ja.word.fuku-2
+          - ja.word.do
+          - ja.word.dandan
+          - ja.word.naru
+          - ja.grammar.ni-narimasu
+          - ja.sentence.kyou-wa-ii-tenki-desu
+          - ja.sentence.senshuu-yuki-ga-furimashita
+          - ja.sentence.kinou-wa-kumori-deshita
+          - ja.sentence.kyou-wa-kumo-ga-ooi-desu
+          - ja.sentence.gogo-haremashita
+          - ja.sentence.tsuyoi-kaze-ga-fukimashita
+          - ja.sentence.dandan-samuku-narimasu
+          - ja.sentence.haru-ni-narimashita
+          - ja.sentence.heya-ga-kireini-narimashita
+      - key: ja.n5.u18.l02
+        title: "Núi, biển và động vật"
+        status: reviewed
+        items:
+          - ja.word.sora
+          - ja.word.hoshi
+          - ja.word.umi
+          - ja.word.yama
+          - ja.word.kawa
+          - ja.word.ike
+          - ja.word.mura
+          - ja.word.doubutsu
+          - ja.word.uma
+          - ja.word.ushi
+          - ja.word.hiki
+          - ja.word.saku
+          - ja.word.noboru
+          - ja.word.oyogu
+          - ja.sentence.sora-ga-kirei-desu
+          - ja.sentence.natsu-ni-umi-de-oyogimasu
+          - ja.sentence.nichiyoubi-ni-yama-ni-noborimashita
+          - ja.sentence.ike-ni-sakana-ga-go-hiki-imasu
+          - ja.sentence.watashi-wa-uma-ga-ichiban-suki-desu
+          - ja.sentence.ushi-wa-ookii-doubutsu-desu
+      - key: ja.n5.u18.l03
+        title: "Màu sắc"
+        status: reviewed
+        items:
+          - ja.word.iro
+          - ja.word.aka
+          - ja.word.ao
+          - ja.word.shiro
+          - ja.word.kuro
+          - ja.word.midori
+          - ja.word.kiiro
+          - ja.word.chairo
+          - ja.word.akai
+          - ja.word.aoi
+          - ja.word.shiroi
+          - ja.word.kuroi
+          - ja.word.kiiroi
+          - ja.sentence.sukina-iro-wa-nan-desu-ka
+          - ja.sentence.shiro-to-kuro-no-neko-ga-imasu
+          - ja.sentence.midori-no-kasa-wo-kaimashita
+          - ja.sentence.kono-nooto-no-iro-wa-kiiro-desu
+          - ja.sentence.chairo-no-inu-ga-imasu
+          - ja.sentence.akai-ringo-wa-amai-desu
+          - ja.sentence.shiroi-kuruma-ga-hoshii-desu
+          - ja.sentence.sono-kuroi-kaban-wa-dare-no-desu-ka
+          - ja.sentence.kiiroi-hana-ga-sakimashita
+      - key: ja.n5.u18.l04
+        title: "Quần áo"
+        status: reviewed
+        items:
+          - ja.word.fuku
+          - ja.word.kimono
+          - ja.word.shatsu
+          - ja.word.seetaa
+          - ja.word.kooto
+          - ja.word.uwagi
+          - ja.word.kiru-2
+          - ja.word.nekutai
+          - ja.word.zubon
+          - ja.word.sukaato
+          - ja.word.haku
+          - ja.word.boushi
+          - ja.word.kaburu
+          - ja.sentence.atarashii-fuku-wo-kaimashita
+          - ja.sentence.oshougatsu-ni-kimono-wo-kimasu
+          - ja.sentence.chichi-wa-mainichi-shiroi-shatsu-wo-kimasu
+          - ja.sentence.samui-desu-kara-seetaa-to-kooto-wo-kimasu
+          - ja.sentence.kuroi-zubon-wo-hakimasu
+          - ja.sentence.atsui-desu-kara-boushi-wo-kaburimasu
+      - key: ja.n5.u18.l05
+        title: "Giày và phụ kiện"
+        status: reviewed
+        items:
+          - ja.word.kutsu
+          - ja.word.kutsushita
+          - ja.word.tebukuro
+          - ja.word.hankachi
+          - ja.word.nugu
+          - ja.word.kakeru
+          - ja.word.iru-2
+          - ja.word.miseru
+          - ja.sentence.genkan-de-kutsu-wo-nugimasu
+          - ja.sentence.shiroi-kutsushita-wo-hakimasu
+          - ja.sentence.fuyu-wa-tebukuro-ga-irimasu
+          - ja.sentence.kaban-ni-hankachi-wo-iremashita
+          - ja.sentence.kooto-wo-koko-ni-kakemasu
+          - ja.sentence.tomodachi-ni-shashin-wo-misemashita
+      - key: ja.n5.u18.l06
+        title: "Cơ thể và ngoại hình"
+        status: reviewed
+        items:
+          - ja.word.karada
+          - ja.word.atama
+          - ja.word.me
+          - ja.word.mimi
+          - ja.word.hana-2
+          - ja.word.kuchi
+          - ja.word.kubi
+          - ja.word.ashi
+          - ja.word.onaka
+          - ja.word.se
+          - ja.word.kami-2
+          - ja.word.koe
+          - ja.sentence.ani-wa-se-ga-takai-desu
+          - ja.sentence.imouto-wa-kami-ga-nagai-desu
+          - ja.sentence.akachan-wa-te-ga-chiisai-desu
+          - ja.sentence.kanojo-wa-me-ga-kirei-desu
+          - ja.sentence.inu-wa-hana-to-mimi-ga-ii-desu
+          - ja.sentence.kuchi-wo-akemasu
+          - ja.sentence.maiasa-atama-wo-araimasu
+          - ja.sentence.jibun-no-karada-wa-taisetsu-desu
+          - ja.sentence.uma-wa-kubi-to-ashi-ga-nagai-desu
+          - ja.sentence.tsuma-no-onaka-ga-ookiku-narimashita
+      - key: ja.n5.u18.l07
+        title: "Khi bị ốm"
+        status: reviewed
+        items:
+          - ja.word.byouki
+          - ja.word.kaze-2
+          - ja.word.netsu
+          - ja.word.kusuri
+          - ja.word.itai
+          - ja.word.nodo
+          - ja.word.tsukareru
+          - ja.word.komaru
+          - ja.sentence.senshuu-kaze-wo-hikimashita
+          - ja.sentence.nodo-ga-itai-desu
+          - ja.sentence.sofu-wa-byouki-desu
+          - ja.sentence.kyou-wa-totemo-tsukaremashita
+          - ja.sentence.saifu-wo-wasuremashita-kara-komarimashita
+grammar:
+  - key: ja.grammar.ni-narimasu
+    status: reviewed
+    source: ai
+    pattern: "Adj-い → ～く なります／なりました ・ Adj-な／N に なります／なりました"
+    meaningVi: "trở nên …, trở thành N"
+    explanationVi: "Nói sự thay đổi. Tính từ い: bỏ い thêm く (寒い → 寒くなります), không nói 寒いになります. いい đổi thành よくなります. Tính từ な và danh từ: thêm に (きれいになります, 春になります)."
+    level: n5
+    examples:
+      - ja.sentence.dandan-samuku-narimasu
+      - ja.sentence.haru-ni-narimashita
+      - ja.sentence.heya-ga-kireini-narimashita
+sentences:
+  - key: ja.sentence.task.n5.u18.1
+    status: reviewed
+    source: ai
+    text: '明日は雪が降ります。寒くなります。'
+    reading: 'あしたはゆきがふります。さむくなります。'
+    furigana: '明日[あした]は雪[ゆき]が降[ふ]ります。寒[さむ]くなります。'
+    translationVi: 'Ngày mai có tuyết. Trời sẽ lạnh đi.'
+  - key: ja.sentence.task.n5.u18.2
+    status: reviewed
+    source: ai
+    text: '寒いですから、コートを着ます。'
+    reading: 'さむいですから、コートをきます。'
+    furigana: '寒[さむ]いですから、コートを着[き]ます。'
+    translationVi: 'Vì lạnh nên tôi mặc áo khoác.'
+  - key: ja.sentence.task.n5.u18.3
+    status: reviewed
+    source: ai
+    text: '手袋も要ります。'
+    reading: 'てぶくろもいります。'
+    furigana: '手袋[てぶくろ]も要[い]ります。'
+    translationVi: 'Tôi cũng cần găng tay.'
+  - key: ja.sentence.task.n5.u18.4
+    status: reviewed
+    source: ai
+    text: '昨日から、のどが痛いです。熱はありません。'
+    reading: 'きのうから、のどがいたいです。ねつはありません。'
+    furigana: '昨日[きのう]から、のどが痛[いた]いです。熱[ねつ]はありません。'
+    translationVi: 'Tôi đau họng từ hôm qua. Tôi không sốt.'
+  - key: ja.sentence.kyou-wa-ii-tenki-desu
+    status: reviewed
+    source: learnflow
+    text: "今日はいい天気です。"
+    reading: "きょうはいいてんきです。"
+    furigana: "今日[きょう]はいい天気[てんき]です。"
+    translationVi: "Hôm nay thời tiết đẹp."
+  - key: ja.sentence.senshuu-yuki-ga-furimashita
+    status: reviewed
+    source: learnflow
+    text: "先週、雪が降りました。"
+    reading: "せんしゅう、ゆきがふりました。"
+    furigana: "先週[せんしゅう]、雪[ゆき]が降[ふ]りました。"
+    translationVi: "Tuần trước tuyết rơi."
+  - key: ja.sentence.kinou-wa-kumori-deshita
+    status: reviewed
+    source: learnflow
+    text: "昨日は曇りでした。"
+    reading: "きのうはくもりでした。"
+    furigana: "昨日[きのう]は曇[くも]りでした。"
+    translationVi: "Hôm qua trời nhiều mây."
+  - key: ja.sentence.kyou-wa-kumo-ga-ooi-desu
+    status: reviewed
+    source: learnflow
+    text: "今日は雲が多いです。"
+    reading: "きょうはくもがおおいです。"
+    furigana: "今日[きょう]は雲[くも]が多[おお]いです。"
+    translationVi: "Hôm nay nhiều mây."
+  - key: ja.sentence.gogo-haremashita
+    status: reviewed
+    source: learnflow
+    text: "午後、晴れました。"
+    reading: "ごご、はれました。"
+    furigana: "午後[ごご]、晴[は]れました。"
+    translationVi: "Buổi chiều trời quang ra."
+  - key: ja.sentence.tsuyoi-kaze-ga-fukimashita
+    status: reviewed
+    source: learnflow
+    text: "強い風が吹きました。"
+    reading: "つよいかぜがふきました。"
+    furigana: "強[つよ]い風[かぜ]が吹[ふ]きました。"
+    translationVi: "Gió đã thổi mạnh."
+  - key: ja.sentence.dandan-samuku-narimasu
+    status: reviewed
+    source: learnflow
+    text: "だんだん寒くなります。"
+    reading: "だんだんさむくなります。"
+    furigana: "だんだん寒[さむ]くなります。"
+    translationVi: "Trời dần dần lạnh đi."
+  - key: ja.sentence.haru-ni-narimashita
+    status: reviewed
+    source: learnflow
+    text: "春になりました。"
+    reading: "はるになりました。"
+    furigana: "春[はる]になりました。"
+    translationVi: "Đã sang xuân."
+  - key: ja.sentence.heya-ga-kireini-narimashita
+    status: reviewed
+    source: learnflow
+    text: "部屋がきれいになりました。"
+    reading: "へやがきれいになりました。"
+    furigana: "部屋[へや]がきれいになりました。"
+    translationVi: "Căn phòng đã sạch sẽ hơn."
+  - key: ja.sentence.ashita-no-tenki-wa-dou-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "明日の天気はどうですか。"
+    reading: "あしたのてんきはどうですか。"
+    furigana: "明日[あした]の天気[てんき]はどうですか。"
+    translationVi: "Thời tiết ngày mai thế nào?"
+  - key: ja.sentence.asa-wa-hare-desu-ga-gogo-wa-ame-ga-furimasu
+    status: reviewed
+    source: learnflow
+    text: "朝は晴れですが、午後は雨が降ります。"
+    reading: "あさははれですが、ごごはあめがふります。"
+    furigana: "朝[あさ]は晴[は]れですが、午後[ごご]は雨[あめ]が降[ふ]ります。"
+    translationVi: "Buổi sáng nắng nhưng buổi chiều mưa."
+  - key: ja.sentence.samuku-narimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "寒くなりますか。"
+    reading: "さむくなりますか。"
+    furigana: "寒[さむ]くなりますか。"
+    translationVi: "Trời có lạnh đi không?"
+  - key: ja.sentence.hai-juu-do-ni-narimasu
+    status: reviewed
+    source: learnflow
+    text: "はい、十度になります。"
+    reading: "はい、じゅうどになります。"
+    furigana: "はい、十度[じゅうど]になります。"
+    translationVi: "Có, xuống còn mười độ."
+  - key: ja.sentence.sora-ga-kirei-desu
+    status: reviewed
+    source: learnflow
+    text: "空がきれいです。"
+    reading: "そらがきれいです。"
+    furigana: "空[そら]がきれいです。"
+    translationVi: "Bầu trời đẹp."
+  - key: ja.sentence.natsu-ni-umi-de-oyogimasu
+    status: reviewed
+    source: learnflow
+    text: "夏に海で泳ぎます。"
+    reading: "なつにうみでおよぎます。"
+    furigana: "夏[なつ]に海[うみ]で泳[およ]ぎます。"
+    translationVi: "Mùa hè tôi bơi ở biển."
+  - key: ja.sentence.nichiyoubi-ni-yama-ni-noborimashita
+    status: reviewed
+    source: learnflow
+    text: "日曜日に山に登りました。"
+    reading: "にちようびにやまにのぼりました。"
+    furigana: "日曜日[にちようび]に山[やま]に登[のぼ]りました。"
+    translationVi: "Chủ nhật tôi đã leo núi."
+  - key: ja.sentence.ike-ni-sakana-ga-go-hiki-imasu
+    status: reviewed
+    source: learnflow
+    text: "池に魚が五匹います。"
+    reading: "いけにさかながごひきいます。"
+    furigana: "池[いけ]に魚[さかな]が五匹[ごひき]います。"
+    translationVi: "Trong ao có năm con cá."
+  - key: ja.sentence.watashi-wa-uma-ga-ichiban-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "私は馬が一番好きです。"
+    reading: "わたしはうまがいちばんすきです。"
+    furigana: "私[わたし]は馬[うま]が一番[いちばん]好[す]きです。"
+    translationVi: "Tôi thích ngựa nhất."
+  - key: ja.sentence.ushi-wa-ookii-doubutsu-desu
+    status: reviewed
+    source: learnflow
+    text: "牛は大きい動物です。"
+    reading: "うしはおおきいどうぶつです。"
+    furigana: "牛[うし]は大[おお]きい動物[どうぶつ]です。"
+    translationVi: "Bò là loài động vật lớn."
+  - key: ja.sentence.sobo-no-mura-wa-yama-no-chikaku-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "祖母の村は山の近くにあります。"
+    reading: "そぼのむらはやまのちかくにあります。"
+    furigana: "祖母[そぼ]の村[むら]は山[やま]の近[ちか]くにあります。"
+    translationVi: "Làng của bà tôi ở gần núi."
+  - key: ja.sentence.haru-ni-hana-ga-takusan-sakimasu
+    status: reviewed
+    source: learnflow
+    text: "春に花がたくさん咲きます。"
+    reading: "はるにはながたくさんさきます。"
+    furigana: "春[はる]に花[はな]がたくさん咲[さ]きます。"
+    translationVi: "Mùa xuân hoa nở nhiều."
+  - key: ja.sentence.natsu-wa-kawa-de-oyogimasu
+    status: reviewed
+    source: learnflow
+    text: "夏は川で泳ぎます。"
+    reading: "なつはかわでおよぎます。"
+    furigana: "夏[なつ]は川[かわ]で泳[およ]ぎます。"
+    translationVi: "Mùa hè chúng tôi bơi ở sông."
+  - key: ja.sentence.yoru-wa-hoshi-ga-kirei-desu
+    status: reviewed
+    source: learnflow
+    text: "夜は星がきれいです。"
+    reading: "よるはほしがきれいです。"
+    furigana: "夜[よる]は星[ほし]がきれいです。"
+    translationVi: "Ban đêm sao rất đẹp."
+  - key: ja.sentence.sukina-iro-wa-nan-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "好きな色は何ですか。"
+    reading: "すきないろはなんですか。"
+    furigana: "好[す]きな色[いろ]は何[なん]ですか。"
+    translationVi: "Bạn thích màu gì?"
+  - key: ja.sentence.shiro-to-kuro-no-neko-ga-imasu
+    status: reviewed
+    source: learnflow
+    text: "白と黒の猫がいます。"
+    reading: "しろとくろのねこがいます。"
+    furigana: "白[しろ]と黒[くろ]の猫[ねこ]がいます。"
+    translationVi: "Có con mèo màu trắng và đen."
+  - key: ja.sentence.midori-no-kasa-wo-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "緑の傘を買いました。"
+    reading: "みどりのかさをかいました。"
+    furigana: "緑[みどり]の傘[かさ]を買[か]いました。"
+    translationVi: "Tôi đã mua một cái ô màu xanh lá."
+  - key: ja.sentence.kono-nooto-no-iro-wa-kiiro-desu
+    status: reviewed
+    source: learnflow
+    text: "このノートの色は黄色です。"
+    reading: "このノートのいろはきいろです。"
+    furigana: "このノートの色[いろ]は黄色[きいろ]です。"
+    translationVi: "Màu của quyển vở này là màu vàng."
+  - key: ja.sentence.chairo-no-inu-ga-imasu
+    status: reviewed
+    source: learnflow
+    text: "茶色の犬がいます。"
+    reading: "ちゃいろのいぬがいます。"
+    furigana: "茶色[ちゃいろ]の犬[いぬ]がいます。"
+    translationVi: "Có con chó màu nâu."
+  - key: ja.sentence.akai-ringo-wa-amai-desu
+    status: reviewed
+    source: learnflow
+    text: "赤いりんごは甘いです。"
+    reading: "あかいりんごはあまいです。"
+    furigana: "赤[あか]いりんごは甘[あま]いです。"
+    translationVi: "Táo đỏ ngọt."
+  - key: ja.sentence.shiroi-kuruma-ga-hoshii-desu
+    status: reviewed
+    source: learnflow
+    text: "白い車が欲しいです。"
+    reading: "しろいくるまがほしいです。"
+    furigana: "白[しろ]い車[くるま]が欲[ほ]しいです。"
+    translationVi: "Tôi muốn có ô tô màu trắng."
+  - key: ja.sentence.sono-kuroi-kaban-wa-dare-no-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "その黒いかばんは誰のですか。"
+    reading: "そのくろいかばんはだれのですか。"
+    furigana: "その黒[くろ]いかばんは誰[だれ]のですか。"
+    translationVi: "Cái túi đen đó là của ai?"
+  - key: ja.sentence.kiiroi-hana-ga-sakimashita
+    status: reviewed
+    source: learnflow
+    text: "黄色い花が咲きました。"
+    reading: "きいろいはながさきました。"
+    furigana: "黄色[きいろ]い花[はな]が咲[さ]きました。"
+    translationVi: "Hoa vàng đã nở."
+  - key: ja.sentence.nani-iro-ga-ii-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "何色がいいですか。"
+    reading: "なにいろがいいですか。"
+    furigana: "何色[なにいろ]がいいですか。"
+    translationVi: "Chị thích màu gì ạ?"
+  - key: ja.sentence.aka-ga-ii-desu
+    status: reviewed
+    source: learnflow
+    text: "赤がいいです。"
+    reading: "あかがいいです。"
+    furigana: "赤[あか]がいいです。"
+    translationVi: "Tôi thích màu đỏ."
+  - key: ja.sentence.sumimasen-aka-wa-arimasen-ao-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "すみません、赤はありません。青があります。"
+    reading: "すみません、あかはありません。あおがあります。"
+    furigana: "すみません、赤[あか]はありません。青[あお]があります。"
+    translationVi: "Xin lỗi, không có màu đỏ. Có màu xanh dương ạ."
+  - key: ja.sentence.jaa-sono-aoi-kaban-wo-kudasai
+    status: reviewed
+    source: learnflow
+    text: "じゃあ、その青いかばんをください。"
+    reading: "じゃあ、そのあおいかばんをください。"
+    furigana: "じゃあ、その青[あお]いかばんをください。"
+    translationVi: "Vậy cho tôi cái túi xanh dương đó."
+  - key: ja.sentence.atarashii-fuku-wo-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "新しい服を買いました。"
+    reading: "あたらしいふくをかいました。"
+    furigana: "新[あたら]しい服[ふく]を買[か]いました。"
+    translationVi: "Tôi đã mua quần áo mới."
+  - key: ja.sentence.oshougatsu-ni-kimono-wo-kimasu
+    status: reviewed
+    source: learnflow
+    text: "お正月に着物を着ます。"
+    reading: "おしょうがつにきものをきます。"
+    furigana: "お正月[しょうがつ]に着物[きもの]を着[き]ます。"
+    translationVi: "Năm mới tôi mặc kimono."
+  - key: ja.sentence.chichi-wa-mainichi-shiroi-shatsu-wo-kimasu
+    status: reviewed
+    source: learnflow
+    text: "父は毎日、白いシャツを着ます。"
+    reading: "ちちはまいにち、しろいシャツをきます。"
+    furigana: "父[ちち]は毎日[まいにち]、白[しろ]いシャツを着[き]ます。"
+    translationVi: "Ngày nào bố tôi cũng mặc áo sơ mi trắng."
+  - key: ja.sentence.samui-desu-kara-seetaa-to-kooto-wo-kimasu
+    status: reviewed
+    source: learnflow
+    text: "寒いですから、セーターとコートを着ます。"
+    reading: "さむいですから、セーターとコートをきます。"
+    furigana: "寒[さむ]いですから、セーターとコートを着[き]ます。"
+    translationVi: "Vì lạnh nên tôi mặc áo len và áo khoác dài."
+  - key: ja.sentence.kuroi-zubon-wo-hakimasu
+    status: reviewed
+    source: learnflow
+    text: "黒いズボンをはきます。"
+    reading: "くろいズボンをはきます。"
+    furigana: "黒[くろ]いズボンをはきます。"
+    translationVi: "Tôi mặc quần đen."
+  - key: ja.sentence.atsui-desu-kara-boushi-wo-kaburimasu
+    status: reviewed
+    source: learnflow
+    text: "暑いですから、帽子をかぶります。"
+    reading: "あついですから、ぼうしをかぶります。"
+    furigana: "暑[あつ]いですから、帽子[ぼうし]をかぶります。"
+    translationVi: "Vì nóng nên tôi đội mũ."
+  - key: ja.sentence.ashita-no-paatii-de-nani-wo-kimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "明日のパーティーで何を着ますか。"
+    reading: "あしたのパーティーでなにをきますか。"
+    furigana: "明日[あした]のパーティーで何[なに]を着[き]ますか。"
+    translationVi: "Bữa tiệc ngày mai anh mặc gì?"
+  - key: ja.sentence.kuroi-uwagi-wo-kimasu-aoi-nekutai-mo-shimasu
+    status: reviewed
+    source: learnflow
+    text: "黒い上着を着ます。青いネクタイもします。"
+    reading: "くろいうわぎをきます。あおいネクタイもします。"
+    furigana: "黒[くろ]い上着[うわぎ]を着[き]ます。青[あお]いネクタイもします。"
+    translationVi: "Tôi mặc áo khoác đen. Tôi cũng đeo cà vạt xanh dương."
+  - key: ja.sentence.watashi-wa-akai-sukaato-wo-hakimasu
+    status: reviewed
+    source: learnflow
+    text: "私は赤いスカートをはきます。"
+    reading: "わたしはあかいスカートをはきます。"
+    furigana: "私[わたし]は赤[あか]いスカートをはきます。"
+    translationVi: "Tôi mặc chân váy đỏ."
+  - key: ja.sentence.ii-desu-ne
+    status: reviewed
+    source: learnflow
+    text: "いいですね。"
+    reading: "いいですね。"
+    furigana: "いいですね。"
+    translationVi: "Đẹp đấy."
+  - key: ja.sentence.genkan-de-kutsu-wo-nugimasu
+    status: reviewed
+    source: learnflow
+    text: "玄関で靴を脱ぎます。"
+    reading: "げんかんでくつをぬぎます。"
+    furigana: "玄関[げんかん]で靴[くつ]を脱[ぬ]ぎます。"
+    translationVi: "Tôi cởi giày ở lối vào nhà."
+  - key: ja.sentence.shiroi-kutsushita-wo-hakimasu
+    status: reviewed
+    source: learnflow
+    text: "白い靴下をはきます。"
+    reading: "しろいくつしたをはきます。"
+    furigana: "白[しろ]い靴下[くつした]をはきます。"
+    translationVi: "Tôi đi tất trắng."
+  - key: ja.sentence.fuyu-wa-tebukuro-ga-irimasu
+    status: reviewed
+    source: learnflow
+    text: "冬は手袋が要ります。"
+    reading: "ふゆはてぶくろがいります。"
+    furigana: "冬[ふゆ]は手袋[てぶくろ]が要[い]ります。"
+    translationVi: "Mùa đông cần găng tay."
+  - key: ja.sentence.kaban-ni-hankachi-wo-iremashita
+    status: reviewed
+    source: learnflow
+    text: "かばんにハンカチを入れました。"
+    reading: "かばんにハンカチをいれました。"
+    furigana: "かばんにハンカチを入[い]れました。"
+    translationVi: "Tôi đã cho khăn tay vào túi."
+  - key: ja.sentence.kooto-wo-koko-ni-kakemasu
+    status: reviewed
+    source: learnflow
+    text: "コートをここにかけます。"
+    reading: "コートをここにかけます。"
+    furigana: "コートをここにかけます。"
+    translationVi: "Tôi treo áo khoác ở đây."
+  - key: ja.sentence.tomodachi-ni-shashin-wo-misemashita
+    status: reviewed
+    source: learnflow
+    text: "友達に写真を見せました。"
+    reading: "ともだちにしゃしんをみせました。"
+    furigana: "友達[ともだち]に写真[しゃしん]を見[み]せました。"
+    translationVi: "Tôi đã cho bạn xem ảnh."
+  - key: ja.sentence.sumimasen-kuroi-kutsu-ga-arimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "すみません、黒い靴がありますか。"
+    reading: "すみません、くろいくつがありますか。"
+    furigana: "すみません、黒[くろ]い靴[くつ]がありますか。"
+    translationVi: "Xin lỗi, có giày đen không?"
+  - key: ja.sentence.hai-kochira-desu
+    status: reviewed
+    source: learnflow
+    text: "はい、こちらです。"
+    reading: "はい、こちらです。"
+    furigana: "はい、こちらです。"
+    translationVi: "Có ạ, ở đây ạ."
+  - key: ja.sentence.sukoshi-chiisai-desu
+    status: reviewed
+    source: learnflow
+    text: "少し小さいです。"
+    reading: "すこしちいさいです。"
+    furigana: "少[すこ]し小[ちい]さいです。"
+    translationVi: "Hơi nhỏ."
+  - key: ja.sentence.kono-kutsu-wa-dou-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "この靴はどうですか。"
+    reading: "このくつはどうですか。"
+    furigana: "この靴[くつ]はどうですか。"
+    translationVi: "Đôi này thì sao ạ?"
+  - key: ja.sentence.choudo-ii-desu-kore-wo-kudasai
+    status: reviewed
+    source: learnflow
+    text: "ちょうどいいです。これをください。"
+    reading: "ちょうどいいです。これをください。"
+    furigana: "ちょうどいいです。これをください。"
+    translationVi: "Vừa đẹp. Cho tôi đôi này."
+  - key: ja.sentence.ani-wa-se-ga-takai-desu
+    status: reviewed
+    source: learnflow
+    text: "兄は背が高いです。"
+    reading: "あにはせがたかいです。"
+    furigana: "兄[あに]は背[せ]が高[たか]いです。"
+    translationVi: "Anh trai tôi cao."
+  - key: ja.sentence.imouto-wa-kami-ga-nagai-desu
+    status: reviewed
+    source: learnflow
+    text: "妹は髪が長いです。"
+    reading: "いもうとはかみがながいです。"
+    furigana: "妹[いもうと]は髪[かみ]が長[なが]いです。"
+    translationVi: "Em gái tôi tóc dài."
+  - key: ja.sentence.akachan-wa-te-ga-chiisai-desu
+    status: reviewed
+    source: learnflow
+    text: "赤ちゃんは手が小さいです。"
+    reading: "あかちゃんはてがちいさいです。"
+    furigana: "赤[あか]ちゃんは手[て]が小[ちい]さいです。"
+    translationVi: "Tay em bé nhỏ."
+  - key: ja.sentence.kanojo-wa-me-ga-kirei-desu
+    status: reviewed
+    source: learnflow
+    text: "彼女は目がきれいです。"
+    reading: "かのじょはめがきれいです。"
+    furigana: "彼女[かのじょ]は目[め]がきれいです。"
+    translationVi: "Cô ấy có đôi mắt đẹp."
+  - key: ja.sentence.inu-wa-hana-to-mimi-ga-ii-desu
+    status: reviewed
+    source: learnflow
+    text: "犬は鼻と耳がいいです。"
+    reading: "いぬははなとみみがいいです。"
+    furigana: "犬[いぬ]は鼻[はな]と耳[みみ]がいいです。"
+    translationVi: "Chó thính mũi và thính tai."
+  - key: ja.sentence.kuchi-wo-akemasu
+    status: reviewed
+    source: learnflow
+    text: "口を開けます。"
+    reading: "くちをあけます。"
+    furigana: "口[くち]を開[あ]けます。"
+    translationVi: "Tôi mở miệng."
+  - key: ja.sentence.maiasa-atama-wo-araimasu
+    status: reviewed
+    source: learnflow
+    text: "毎朝、頭を洗います。"
+    reading: "まいあさ、あたまをあらいます。"
+    furigana: "毎朝[まいあさ]、頭[あたま]を洗[あら]います。"
+    translationVi: "Sáng nào tôi cũng gội đầu."
+  - key: ja.sentence.jibun-no-karada-wa-taisetsu-desu
+    status: reviewed
+    source: learnflow
+    text: "自分の体は大切です。"
+    reading: "じぶんのからだはたいせつです。"
+    furigana: "自分[じぶん]の体[からだ]は大切[たいせつ]です。"
+    translationVi: "Cơ thể của mình rất quan trọng."
+  - key: ja.sentence.uma-wa-kubi-to-ashi-ga-nagai-desu
+    status: reviewed
+    source: learnflow
+    text: "馬は首と足が長いです。"
+    reading: "うまはくびとあしがながいです。"
+    furigana: "馬[うま]は首[くび]と足[あし]が長[なが]いです。"
+    translationVi: "Ngựa có cổ và chân dài."
+  - key: ja.sentence.tsuma-no-onaka-ga-ookiku-narimashita
+    status: reviewed
+    source: learnflow
+    text: "妻のお腹が大きくなりました。"
+    reading: "つまのおなかがおおきくなりました。"
+    furigana: "妻[つま]のお腹[なか]が大[おお]きくなりました。"
+    translationVi: "Bụng bầu của vợ tôi đã to lên."
+  - key: ja.sentence.tanaka-san-no-oniisan-wa-dono-hito-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "田中さんのお兄さんはどの人ですか。"
+    reading: "たなかさんのおにいさんはどのひとですか。"
+    furigana: "田中[たなか]さんのお兄[にい]さんはどの人[ひと]ですか。"
+    translationVi: "Anh trai của anh Tanaka là người nào?"
+  - key: ja.sentence.ano-hito-desu-se-ga-takai-desu
+    status: reviewed
+    source: learnflow
+    text: "あの人です。背が高いです。"
+    reading: "あのひとです。せがたかいです。"
+    furigana: "あの人[ひと]です。背[せ]が高[たか]いです。"
+    translationVi: "Người kia. Anh ấy cao."
+  - key: ja.sentence.kami-ga-mijikai-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "髪が短いですか。"
+    reading: "かみがみじかいですか。"
+    furigana: "髪[かみ]が短[みじか]いですか。"
+    translationVi: "Anh ấy tóc ngắn à?"
+  - key: ja.sentence.hai-soshite-koe-ga-ookii-desu
+    status: reviewed
+    source: learnflow
+    text: "はい。そして、声が大きいです。"
+    reading: "はい。そして、こえがおおきいです。"
+    furigana: "はい。そして、声[こえ]が大[おお]きいです。"
+    translationVi: "Vâng. Và giọng nói to nữa."
+  - key: ja.sentence.senshuu-kaze-wo-hikimashita
+    status: reviewed
+    source: learnflow
+    text: "先週、風邪を引きました。"
+    reading: "せんしゅう、かぜをひきました。"
+    furigana: "先週[せんしゅう]、風邪[かぜ]を引[ひ]きました。"
+    translationVi: "Tuần trước tôi bị cảm lạnh."
+  - key: ja.sentence.nodo-ga-itai-desu
+    status: reviewed
+    source: learnflow
+    text: "のどが痛いです。"
+    reading: "のどがいたいです。"
+    furigana: "のどが痛[いた]いです。"
+    translationVi: "Tôi đau họng."
+  - key: ja.sentence.sofu-wa-byouki-desu
+    status: reviewed
+    source: learnflow
+    text: "祖父は病気です。"
+    reading: "そふはびょうきです。"
+    furigana: "祖父[そふ]は病気[びょうき]です。"
+    translationVi: "Ông tôi bị bệnh."
+  - key: ja.sentence.kyou-wa-totemo-tsukaremashita
+    status: reviewed
+    source: learnflow
+    text: "今日はとても疲れました。"
+    reading: "きょうはとてもつかれました。"
+    furigana: "今日[きょう]はとても疲[つか]れました。"
+    translationVi: "Hôm nay tôi rất mệt."
+  - key: ja.sentence.saifu-wo-wasuremashita-kara-komarimashita
+    status: reviewed
+    source: learnflow
+    text: "財布を忘れましたから、困りました。"
+    reading: "さいふをわすれましたから、こまりました。"
+    furigana: "財布[さいふ]を忘[わす]れましたから、困[こま]りました。"
+    translationVi: "Vì quên ví nên tôi gặp khó khăn."
+  - key: ja.sentence.dou-shimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "どうしましたか。"
+    reading: "どうしましたか。"
+    furigana: "どうしましたか。"
+    translationVi: "Bạn bị làm sao?"
+  - key: ja.sentence.atama-ga-itai-desu-netsu-mo-arimasu
+    status: reviewed
+    source: learnflow
+    text: "頭が痛いです。熱もあります。"
+    reading: "あたまがいたいです。ねつもあります。"
+    furigana: "頭[あたま]が痛[いた]いです。熱[ねつ]もあります。"
+    translationVi: "Tôi đau đầu. Tôi cũng bị sốt."
+  - key: ja.sentence.itsu-kara-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "いつからですか。"
+    reading: "いつからですか。"
+    furigana: "いつからですか。"
+    translationVi: "Từ khi nào?"
+  - key: ja.sentence.kinou-no-yoru-kara-desu
+    status: reviewed
+    source: learnflow
+    text: "昨日の夜からです。"
+    reading: "きのうのよるからです。"
+    furigana: "昨日[きのう]の夜[よる]からです。"
+    translationVi: "Từ tối qua ạ."
+  - key: ja.sentence.kaze-desu-ne-kono-kusuri-wo-mikka-nomimashou
+    status: reviewed
+    source: learnflow
+    text: "風邪ですね。この薬を三日飲みましょう。"
+    reading: "かぜですね。このくすりをみっかのみましょう。"
+    furigana: "風邪[かぜ]ですね。この薬[くすり]を三日[みっか]飲[の]みましょう。"
+    translationVi: "Bạn bị cảm lạnh rồi. Uống thuốc này trong ba ngày nhé."

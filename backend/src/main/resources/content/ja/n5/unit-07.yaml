@@ -7,6 +7,19 @@ units:
     canDo:
       - "Hỏi và nói được giá: 「これはいくらですか」「五百円です」."
       - "Mua được đồ và nói số lượng: 「パンを二つください」."
+    task:
+      steps:
+        - 'Nghe người bán nói giá và ghi lại số tiền từng món.'
+        - 'Mua hai cái bánh mì và ba phần trà.'
+        - 'Hỏi lại giá trà và nhắc lại số tiền để chắc mình nghe đúng.'
+      listen:
+        - ja.sentence.task.n5.u07.1
+        - ja.sentence.task.n5.u07.2
+      model:
+        - ja.sentence.task.n5.u07.3
+        - ja.sentence.task.n5.u07.4
+        - ja.sentence.task.n5.u07.5
+        - ja.sentence.task.n5.u07.6
     status: reviewed
     lessons:
       - key: ja.n5.u07.l01
@@ -114,6 +127,48 @@ grammar:
       - ja.sentence.ocha-wo-futatsu-kudasai
       - ja.sentence.ikutsu-desu-ka
 sentences:
+  - key: ja.sentence.task.n5.u07.1
+    status: reviewed
+    source: ai
+    text: 'パンは二百円です。'
+    reading: 'パンはにひゃくえんです。'
+    furigana: 'パンは二百円[にひゃくえん]です。'
+    translationVi: 'Bánh mì giá 200 yên.'
+  - key: ja.sentence.task.n5.u07.2
+    status: reviewed
+    source: ai
+    text: 'お茶は三百五十円です。'
+    reading: 'おちゃはさんびゃくごじゅうえんです。'
+    furigana: 'お茶[ちゃ]は三百五十円[さんびゃくごじゅうえん]です。'
+    translationVi: 'Trà giá 350 yên.'
+  - key: ja.sentence.task.n5.u07.3
+    status: reviewed
+    source: ai
+    text: 'すみません、パンを二つください。'
+    reading: 'すみません、パンをふたつください。'
+    furigana: 'すみません、パンを二[ふた]つください。'
+    translationVi: 'Xin lỗi, cho tôi hai cái bánh mì.'
+  - key: ja.sentence.task.n5.u07.4
+    status: reviewed
+    source: ai
+    text: 'お茶を三つください。'
+    reading: 'おちゃをみっつください。'
+    furigana: 'お茶[ちゃ]を三[みっ]つください。'
+    translationVi: 'Cho tôi ba phần trà.'
+  - key: ja.sentence.task.n5.u07.5
+    status: reviewed
+    source: ai
+    text: 'お茶はいくらですか。'
+    reading: 'おちゃはいくらですか。'
+    furigana: 'お茶[ちゃ]はいくらですか。'
+    translationVi: 'Trà bao nhiêu tiền?'
+  - key: ja.sentence.task.n5.u07.6
+    status: reviewed
+    source: ai
+    text: '三百五十円ですか。ありがとうございます。'
+    reading: 'さんびゃくごじゅうえんですか。ありがとうございます。'
+    furigana: '三百五十円[さんびゃくごじゅうえん]ですか。ありがとうございます。'
+    translationVi: '350 yên ạ? Cảm ơn.'
   - key: ja.sentence.kore-wa-ikura-desu-ka
     status: reviewed
     source: learnflow
@@ -494,6 +549,16 @@ passages:
     lesson: ja.n5.u07.l01
     kind: dialogue
     title: Hỏi giá ở cửa hàng
+    gist:
+      - 'Mai hỏi giá hai món đồ'
+      - 'Mai trả lại một món đồ'
+      - 'Mai hỏi giờ đóng cửa'
+      - 'Mai rủ Tanaka đi xem phim'
+    question: 'Món nào rẻ hơn?'
+    answers:
+      - 'Món ở gần Mai'
+      - 'Món ở xa'
+      - 'Hai món bằng giá'
     status: reviewed
     source: ai
     lines:
@@ -505,6 +570,16 @@ passages:
     lesson: ja.n5.u07.l02
     kind: dialogue
     title: Ở tiệm bánh
+    gist:
+      - 'Mai mua bánh mì'
+      - 'Mai làm bánh mì'
+      - 'Mai tìm tiệm bánh'
+      - 'Mai hỏi giờ hiện tại'
+    question: 'Mai trả bao nhiêu cho hai cái bánh?'
+    answers:
+      - '200 yên'
+      - '500 yên'
+      - '1.000 yên'
     status: reviewed
     source: ai
     lines:

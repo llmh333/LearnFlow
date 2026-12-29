@@ -1,6 +1,5 @@
 # N5 words chosen by LearnFlow by topic and everyday use, looked up in JMdict (D111). No exam list was
-# used, so the level is an estimate. They are for the dictionary and tap-to-look-up; no lesson teaches
-# them yet.
+# used, so the level is an estimate. Units 11-19 teach them.
 words:
   # people and family
   - key: ja.word.watashitachi
@@ -1007,6 +1006,7 @@ words:
     meaningsEn: ["page"]
     partOfSpeech: [noun]
     level: n5
+    note: 'Giáo viên hay nói: 二十ページを見てください (hãy nhìn trang 20). Chỉ cần nghe hiểu cả cụm ～てください (hãy…); cách chia sẽ học ở N4.'
   - key: ja.word.kokuban
     status: reviewed
     source: jmdict

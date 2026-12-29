@@ -1,0 +1,451 @@
+units:
+  - key: ja.n5.u19
+    course: ja.course.n5
+    position: 20
+    title: "Sở thích và đời sống"
+    description: "Nói về thể thao, giải trí, hẹn hò, mượn trả và kế hoạch cuộc sống."
+    canDo:
+      - "Nói được mình biết làm gì: 「テニスができます」."
+      - "Kể được cuộc sống và dự định: 「夜はアルバイトをします」「来年も日本に住みたいです」."
+    task:
+      steps:
+        - 'Lịch câu lạc bộ: サッカー 土曜日 十時から. テニス 日曜日 二時から.'
+        - 'Bạn làm thêm sáng thứ Bảy, buổi chiều rảnh. Nghe thông báo đổi lịch, rồi chọn buổi bạn đến được.'
+        - 'Nói bạn chọn buổi nào và vì sao. Giới thiệu sở thích và một điều bạn muốn làm năm sau.'
+      listen:
+        - ja.sentence.task.n5.u19.1
+        - ja.sentence.task.n5.u19.2
+      model:
+        - ja.sentence.task.n5.u19.3
+        - ja.sentence.task.n5.u19.4
+        - ja.sentence.task.n5.u19.5
+    status: reviewed
+    lessons:
+      - key: ja.n5.u19.l01
+        title: "Thể thao và âm nhạc"
+        status: reviewed
+        items:
+          - ja.word.uta
+          - ja.word.utau
+          - ja.word.supootsu
+          - ja.word.sakkaa
+          - ja.word.tenisu
+          - ja.word.yakyuu
+          - ja.word.gitaa
+          - ja.word.piano
+          - ja.word.hiku-2
+          - ja.word.dekiru
+          - ja.grammar.ga-dekimasu
+          - ja.sentence.nihon-no-uta-wo-utaimasu
+          - ja.sentence.chichi-wa-tokidoki-yakyuu-wo-mimasu
+          - ja.sentence.ane-wa-piano-ga-dekimasu
+          - ja.sentence.maiban-gitaa-wo-hikimasu
+          - ja.sentence.imouto-wa-ryouri-ga-dekimasen
+      - key: ja.n5.u19.l02
+        title: "Giải trí"
+        status: reviewed
+        items:
+          - ja.word.geemu
+          - ja.word.anime
+          - ja.word.manga
+          - ja.word.nyuusu
+          - ja.word.konsaato
+          - ja.word.toru-2
+          - ja.word.warau
+          - ja.word.naku
+          - ja.sentence.otouto-wa-mainichi-geemu-wo-shimasu
+          - ja.sentence.nihon-no-anime-wa-omoshiroi-desu
+          - ja.sentence.manga-wo-yomimashita-takusan-waraimashita
+          - ja.sentence.asa-sumaho-de-nyuusu-wo-yomimasu
+          - ja.sentence.eiga-ga-kanashikatta-desu-kara-nakimashita
+      - key: ja.n5.u19.l03
+        title: "Cuộc sống của tôi"
+        status: reviewed
+        items:
+          - ja.word.arubaito
+          - ja.word.kopii
+          - ja.word.yakusoku
+          - ja.word.youji
+          - ja.word.sanpo
+          - ja.word.kasu
+          - ja.word.kariru
+          - ja.word.kaesu
+          - ja.word.umareru
+          - ja.word.shinu
+          - ja.word.sumu
+          - ja.word.yasumu
+          - ja.sentence.kono-kami-wo-kopii-shimasu
+          - ja.sentence.konban-tomodachi-to-yakusoku-ga-arimasu
+          - ja.sentence.youji-ga-arimasu-kara-kaerimasu
+          - ja.sentence.tomodachi-ni-kasa-wo-kashimashita
+          - ja.sentence.toshokan-de-hon-wo-karimashita
+          - ja.sentence.ashita-toshokan-ni-hon-wo-kaeshimasu
+          - ja.sentence.kyonen-inu-ga-shinimashita
+          - ja.sentence.netsu-ga-arimasu-kara-gakkou-wo-yasumimasu
+      - key: ja.n5.u19.l04
+        title: 'Ôn tập: Lịch tập quần vợt'
+        status: reviewed
+        items:
+          - ja.sentence.review-u19-q1
+          - ja.sentence.review-u19-q2
+          - ja.sentence.review-u19-q3
+grammar:
+  - key: ja.grammar.ga-dekimasu
+    status: reviewed
+    source: ai
+    pattern: "N が できます／できません"
+    meaningVi: "biết ／ không biết N, có thể làm N"
+    explanationVi: "できます đi với が để nói việc mình có khả năng làm: thể thao, nhạc cụ, ngoại ngữ, nấu ăn. Trước が là danh từ, không phải động từ: テニスができます. Phủ định: できません. Khi so sánh hai việc, thay が bằng は: テニスができます。でも、サッカーはできません."
+    level: n5
+    examples:
+      - ja.sentence.ane-wa-piano-ga-dekimasu
+      - ja.sentence.imouto-wa-ryouri-ga-dekimasen
+sentences:
+  - key: ja.sentence.task.n5.u19.1
+    status: reviewed
+    source: ai
+    text: '土曜日のサッカーの練習は三時からです。'
+    reading: 'どようびのサッカーのれんしゅうはさんじからです。'
+    furigana: '土曜日[どようび]のサッカーの練習[れんしゅう]は三時[さんじ]からです。'
+    translationVi: 'Buổi tập bóng đá thứ Bảy bắt đầu từ ba giờ.'
+  - key: ja.sentence.task.n5.u19.2
+    status: reviewed
+    source: ai
+    text: '日曜日のテニスの練習は休みです。'
+    reading: 'にちようびのテニスのれんしゅうはやすみです。'
+    furigana: '日曜日[にちようび]のテニスの練習[れんしゅう]は休[やす]みです。'
+    translationVi: 'Buổi tập quần vợt Chủ nhật được nghỉ.'
+  - key: ja.sentence.task.n5.u19.3
+    status: reviewed
+    source: ai
+    text: '土曜日の午後は暇ですから、サッカーの練習に行きます。'
+    reading: 'どようびのごごはひまですから、サッカーのれんしゅうにいきます。'
+    furigana: '土曜日[どようび]の午後[ごご]は暇[ひま]ですから、サッカーの練習[れんしゅう]に行[い]きます。'
+    translationVi: 'Chiều thứ Bảy tôi rảnh nên tôi đi tập bóng đá.'
+  - key: ja.sentence.task.n5.u19.4
+    status: reviewed
+    source: ai
+    text: '趣味はスポーツです。サッカーができます。'
+    reading: 'しゅみはスポーツです。サッカーができます。'
+    furigana: '趣味[しゅみ]はスポーツです。サッカーができます。'
+    translationVi: 'Sở thích của tôi là thể thao. Tôi biết chơi bóng đá.'
+  - key: ja.sentence.task.n5.u19.5
+    status: reviewed
+    source: ai
+    text: '来年、日本へ行きたいです。'
+    reading: 'らいねん、にほんへいきたいです。'
+    furigana: '来年[らいねん]、日本[にほん]へ行[い]きたいです。'
+    translationVi: 'Năm sau tôi muốn đi Nhật.'
+  - key: ja.sentence.review-u19-q3
+    status: reviewed
+    source: ai
+    text: '何が要りますか。'
+    reading: 'なにがいりますか。'
+    furigana: '何[なに]が要[い]りますか。'
+    translationVi: 'Cần những gì?'
+  - key: ja.sentence.review-u19-q2
+    status: reviewed
+    source: ai
+    text: '雨の日も練習をしますか。'
+    reading: 'あめのひもれんしゅうをしますか。'
+    furigana: '雨[あめ]の日[ひ]も練習[れんしゅう]をしますか。'
+    translationVi: 'Ngày mưa cũng tập à?'
+  - key: ja.sentence.review-u19-q1
+    status: reviewed
+    source: ai
+    text: '今週の練習は何時からですか。'
+    reading: 'こんしゅうのれんしゅうはなんじからですか。'
+    furigana: '今週[こんしゅう]の練習[れんしゅう]は何時[なんじ]からですか。'
+    translationVi: 'Tuần này tập từ mấy giờ?'
+  - key: ja.sentence.review-u19-7
+    status: reviewed
+    source: ai
+    text: 'だから、今週は練習に行きます。'
+    reading: 'だから、こんしゅうはれんしゅうにいきます。'
+    furigana: 'だから、今週[こんしゅう]は練習[れんしゅう]に行[い]きます。'
+    translationVi: 'Vì vậy tuần này tôi sẽ đi tập.'
+  - key: ja.sentence.review-u19-6
+    status: reviewed
+    source: ai
+    text: '土曜日は午前にアルバイトがありますが、午後は暇です。'
+    reading: 'どようびはごぜんにアルバイトがありますが、ごごはひまです。'
+    furigana: '土曜日[どようび]は午前[ごぜん]にアルバイトがありますが、午後[ごご]は暇[ひま]です。'
+    translationVi: 'Thứ Bảy, buổi sáng tôi có việc làm thêm nhưng buổi chiều thì rảnh.'
+  - key: ja.sentence.review-u19-5
+    status: reviewed
+    source: ai
+    text: '雨の日は練習をしません。'
+    reading: 'あめのひはれんしゅうをしません。'
+    furigana: '雨[あめ]の日[ひ]は練習[れんしゅう]をしません。'
+    translationVi: 'Ngày mưa thì không tập.'
+  - key: ja.sentence.review-u19-4
+    status: reviewed
+    source: ai
+    text: '白い靴と帽子が要ります。'
+    reading: 'しろいくつとぼうしがいります。'
+    furigana: '白[しろ]い靴[くつ]と帽子[ぼうし]が要[い]ります。'
+    translationVi: 'Cần giày trắng và mũ.'
+  - key: ja.sentence.review-u19-3
+    status: reviewed
+    source: ai
+    text: '練習は駅の近くの公園でします。'
+    reading: 'れんしゅうはえきのちかくのこうえんでします。'
+    furigana: '練習[れんしゅう]は駅[えき]の近[ちか]くの公園[こうえん]でします。'
+    translationVi: 'Tập ở công viên gần ga.'
+  - key: ja.sentence.review-u19-2
+    status: reviewed
+    source: ai
+    text: 'いつもは十時からですが、今週は二時からです。'
+    reading: 'いつもはじゅうじからですが、こんしゅうはにじからです。'
+    furigana: 'いつもは十時[じゅうじ]からですが、今週[こんしゅう]は二時[にじ]からです。'
+    translationVi: 'Mọi khi bắt đầu từ mười giờ, nhưng tuần này từ hai giờ.'
+  - key: ja.sentence.review-u19-1
+    status: reviewed
+    source: ai
+    text: '今週のテニスの練習は土曜日です。'
+    reading: 'こんしゅうのテニスのれんしゅうはどようびです。'
+    furigana: '今週[こんしゅう]のテニスの練習[れんしゅう]は土曜日[どようび]です。'
+    translationVi: 'Buổi tập quần vợt tuần này là thứ Bảy.'
+  - key: ja.sentence.nihon-no-uta-wo-utaimasu
+    status: reviewed
+    source: learnflow
+    text: "日本の歌を歌います。"
+    reading: "にほんのうたをうたいます。"
+    furigana: "日本[にほん]の歌[うた]を歌[うた]います。"
+    translationVi: "Tôi hát bài hát Nhật."
+  - key: ja.sentence.chichi-wa-tokidoki-yakyuu-wo-mimasu
+    status: reviewed
+    source: learnflow
+    text: "父は時々、野球を見ます。"
+    reading: "ちちはときどき、やきゅうをみます。"
+    furigana: "父[ちち]は時々[ときどき]、野球[やきゅう]を見[み]ます。"
+    translationVi: "Thỉnh thoảng bố tôi xem bóng chày."
+  - key: ja.sentence.ane-wa-piano-ga-dekimasu
+    status: reviewed
+    source: learnflow
+    text: "姉はピアノができます。"
+    reading: "あねはピアノができます。"
+    furigana: "姉[あね]はピアノができます。"
+    translationVi: "Chị gái tôi biết chơi piano."
+  - key: ja.sentence.maiban-gitaa-wo-hikimasu
+    status: reviewed
+    source: learnflow
+    text: "毎晩、ギターを弾きます。"
+    reading: "まいばん、ギターをひきます。"
+    furigana: "毎晩[まいばん]、ギターを弾[ひ]きます。"
+    translationVi: "Tối nào tôi cũng chơi ghi-ta."
+  - key: ja.sentence.imouto-wa-ryouri-ga-dekimasen
+    status: reviewed
+    source: learnflow
+    text: "妹は料理ができません。"
+    reading: "いもうとはりょうりができません。"
+    furigana: "妹[いもうと]は料理[りょうり]ができません。"
+    translationVi: "Em gái tôi không biết nấu ăn."
+  - key: ja.sentence.mai-san-wa-donna-supootsu-ga-dekimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "マイさんはどんなスポーツができますか。"
+    reading: "マイさんはどんなスポーツができますか。"
+    furigana: "マイさんはどんなスポーツができますか。"
+    translationVi: "Mai biết chơi môn thể thao nào?"
+  - key: ja.sentence.tenisu-ga-dekimasu-demo-sakkaa-wa-dekimasen
+    status: reviewed
+    source: learnflow
+    text: "テニスができます。でも、サッカーはできません。"
+    reading: "テニスができます。でも、サッカーはできません。"
+    furigana: "テニスができます。でも、サッカーはできません。"
+    translationVi: "Tôi biết chơi tennis. Nhưng tôi không biết chơi bóng đá."
+  - key: ja.sentence.jaa-nichiyoubi-ni-isshoni-tenisu-wo-shimasen-ka
+    status: reviewed
+    source: learnflow
+    text: "じゃあ、日曜日に一緒にテニスをしませんか。"
+    reading: "じゃあ、にちようびにいっしょにテニスをしませんか。"
+    furigana: "じゃあ、日曜日[にちようび]に一緒[いっしょ]にテニスをしませんか。"
+    translationVi: "Vậy Chủ nhật cùng chơi tennis không?"
+  - key: ja.sentence.hai-shimashou
+    status: reviewed
+    source: learnflow
+    text: "はい、しましょう。"
+    reading: "はい、しましょう。"
+    furigana: "はい、しましょう。"
+    translationVi: "Vâng, chơi đi."
+  - key: ja.sentence.otouto-wa-mainichi-geemu-wo-shimasu
+    status: reviewed
+    source: learnflow
+    text: "弟は毎日、ゲームをします。"
+    reading: "おとうとはまいにち、ゲームをします。"
+    furigana: "弟[おとうと]は毎日[まいにち]、ゲームをします。"
+    translationVi: "Ngày nào em trai tôi cũng chơi trò chơi điện tử."
+  - key: ja.sentence.nihon-no-anime-wa-omoshiroi-desu
+    status: reviewed
+    source: learnflow
+    text: "日本のアニメは面白いです。"
+    reading: "にほんのアニメはおもしろいです。"
+    furigana: "日本[にほん]のアニメは面白[おもしろ]いです。"
+    translationVi: "Phim hoạt hình Nhật thú vị."
+  - key: ja.sentence.manga-wo-yomimashita-takusan-waraimashita
+    status: reviewed
+    source: learnflow
+    text: "漫画を読みました。たくさん笑いました。"
+    reading: "まんがをよみました。たくさんわらいました。"
+    furigana: "漫画[まんが]を読[よ]みました。たくさん笑[わら]いました。"
+    translationVi: "Tôi đọc truyện tranh. Tôi đã cười rất nhiều."
+  - key: ja.sentence.asa-sumaho-de-nyuusu-wo-yomimasu
+    status: reviewed
+    source: learnflow
+    text: "朝、スマホでニュースを読みます。"
+    reading: "あさ、スマホでニュースをよみます。"
+    furigana: "朝[あさ]、スマホでニュースを読[よ]みます。"
+    translationVi: "Buổi sáng tôi đọc tin tức bằng điện thoại."
+  - key: ja.sentence.eiga-ga-kanashikatta-desu-kara-nakimashita
+    status: reviewed
+    source: learnflow
+    text: "映画が悲しかったですから、泣きました。"
+    reading: "えいががかなしかったですから、なきました。"
+    furigana: "映画[えいが]が悲[かな]しかったですから、泣[な]きました。"
+    translationVi: "Vì phim buồn nên tôi đã khóc."
+  - key: ja.sentence.kinou-tomodachi-to-konsaato-e-ikimashita
+    status: reviewed
+    source: learnflow
+    text: "昨日、友達とコンサートへ行きました。"
+    reading: "きのう、ともだちとコンサートへいきました。"
+    furigana: "昨日[きのう]、友達[ともだち]とコンサートへ行[い]きました。"
+    translationVi: "Hôm qua tôi đi xem buổi hoà nhạc với bạn."
+  - key: ja.sentence.dou-deshita-ka
+    status: reviewed
+    source: learnflow
+    text: "どうでしたか。"
+    reading: "どうでしたか。"
+    furigana: "どうでしたか。"
+    translationVi: "Thế nào?"
+  - key: ja.sentence.totemo-tanoshikatta-desu-shashin-mo-torimashita
+    status: reviewed
+    source: learnflow
+    text: "とても楽しかったです。写真も撮りました。"
+    reading: "とてもたのしかったです。しゃしんもとりました。"
+    furigana: "とても楽[たの]しかったです。写真[しゃしん]も撮[と]りました。"
+    translationVi: "Rất vui. Tôi cũng chụp ảnh nữa."
+  - key: ja.sentence.shashin-wo-mitai-desu
+    status: reviewed
+    source: learnflow
+    text: "写真を見たいです。"
+    reading: "しゃしんをみたいです。"
+    furigana: "写真[しゃしん]を見[み]たいです。"
+    translationVi: "Tôi muốn xem ảnh."
+  - key: ja.sentence.kono-kami-wo-kopii-shimasu
+    status: reviewed
+    source: learnflow
+    text: "この紙をコピーします。"
+    reading: "このかみをコピーします。"
+    furigana: "この紙[かみ]をコピーします。"
+    translationVi: "Tôi phô tô tờ giấy này."
+  - key: ja.sentence.konban-tomodachi-to-yakusoku-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "今晩、友達と約束があります。"
+    reading: "こんばん、ともだちとやくそくがあります。"
+    furigana: "今晩[こんばん]、友達[ともだち]と約束[やくそく]があります。"
+    translationVi: "Tối nay tôi có hẹn với bạn."
+  - key: ja.sentence.youji-ga-arimasu-kara-kaerimasu
+    status: reviewed
+    source: learnflow
+    text: "用事がありますから、帰ります。"
+    reading: "ようじがありますから、かえります。"
+    furigana: "用事[ようじ]がありますから、帰[かえ]ります。"
+    translationVi: "Vì có việc bận nên tôi về."
+  - key: ja.sentence.tomodachi-ni-kasa-wo-kashimashita
+    status: reviewed
+    source: learnflow
+    text: "友達に傘を貸しました。"
+    reading: "ともだちにかさをかしました。"
+    furigana: "友達[ともだち]に傘[かさ]を貸[か]しました。"
+    translationVi: "Tôi đã cho bạn mượn ô."
+  - key: ja.sentence.toshokan-de-hon-wo-karimashita
+    status: reviewed
+    source: learnflow
+    text: "図書館で本を借りました。"
+    reading: "としょかんでほんをかりました。"
+    furigana: "図書館[としょかん]で本[ほん]を借[か]りました。"
+    translationVi: "Tôi đã mượn sách ở thư viện."
+  - key: ja.sentence.ashita-toshokan-ni-hon-wo-kaeshimasu
+    status: reviewed
+    source: learnflow
+    text: "明日、図書館に本を返します。"
+    reading: "あした、としょかんにほんをかえします。"
+    furigana: "明日[あした]、図書館[としょかん]に本[ほん]を返[かえ]します。"
+    translationVi: "Ngày mai tôi trả sách cho thư viện."
+  - key: ja.sentence.kyonen-inu-ga-shinimashita
+    status: reviewed
+    source: learnflow
+    text: "去年、犬が死にました。"
+    reading: "きょねん、いぬがしにました。"
+    furigana: "去年[きょねん]、犬[いぬ]が死[し]にました。"
+    translationVi: "Năm ngoái con chó của tôi đã chết."
+  - key: ja.sentence.netsu-ga-arimasu-kara-gakkou-wo-yasumimasu
+    status: reviewed
+    source: learnflow
+    text: "熱がありますから、学校を休みます。"
+    reading: "ねつがありますから、がっこうをやすみます。"
+    furigana: "熱[ねつ]がありますから、学校[がっこう]を休[やす]みます。"
+    translationVi: "Vì bị sốt nên tôi nghỉ học."
+  - key: ja.sentence.watashi-wa-betonamu-de-umaremashita
+    status: reviewed
+    source: learnflow
+    text: "私はベトナムで生まれました。"
+    reading: "わたしはベトナムでうまれました。"
+    furigana: "私[わたし]はベトナムで生[う]まれました。"
+    translationVi: "Tôi sinh ra ở Việt Nam."
+  - key: ja.sentence.kotoshi-nihon-e-kimashita
+    status: reviewed
+    source: learnflow
+    text: "今年、日本へ来ました。"
+    reading: "ことし、にほんへきました。"
+    furigana: "今年[ことし]、日本[にほん]へ来[き]ました。"
+    translationVi: "Năm nay tôi đến Nhật."
+  - key: ja.sentence.hiru-wa-daigaku-de-benkyou-shimasu-yoru-wa-arubaito-wo-shimasu
+    status: reviewed
+    source: learnflow
+    text: "昼は大学で勉強します。夜はアルバイトをします。"
+    reading: "ひるはだいがくでべんきょうします。よるはアルバイトをします。"
+    furigana: "昼[ひる]は大学[だいがく]で勉強[べんきょう]します。夜[よる]はアルバイトをします。"
+    translationVi: "Ban ngày tôi học ở trường đại học. Buổi tối tôi làm thêm."
+  - key: ja.sentence.yasumi-no-hi-wa-kouen-de-sanpo-wo-shimasu
+    status: reviewed
+    source: learnflow
+    text: "休みの日は公園で散歩をします。"
+    reading: "やすみのひはこうえんでさんぽをします。"
+    furigana: "休[やす]みの日[ひ]は公園[こうえん]で散歩[さんぽ]をします。"
+    translationVi: "Ngày nghỉ tôi đi dạo ở công viên."
+  - key: ja.sentence.rainen-mo-nihon-ni-sumitai-desu
+    status: reviewed
+    source: learnflow
+    text: "来年も日本に住みたいです。"
+    reading: "らいねんもにほんにすみたいです。"
+    furigana: "来年[らいねん]も日本[にほん]に住[す]みたいです。"
+    translationVi: "Năm sau tôi vẫn muốn sống ở Nhật."
+
+passages:
+  - key: ja.passage.n5.u19.l04
+    lesson: ja.n5.u19.l04
+    kind: reading
+    title: 'Lịch tập quần vợt'
+    gist:
+      - 'Tuần này buổi tập đổi giờ nên người kể đi được'
+      - 'Tuần này buổi tập bị huỷ'
+      - 'Người kể nghỉ tập vì phải làm thêm'
+      - 'So sánh đường đến công ty và đến trường'
+    question: 'Vì sao đổi giờ lại tiện cho người kể?'
+    answers:
+      - 'Buổi chiều rảnh, buổi sáng đi làm'
+      - 'Buổi sáng rảnh, buổi chiều đi làm'
+      - 'Cả ngày đều rảnh'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.review-u19-1 }
+      - { sentence: ja.sentence.review-u19-2 }
+      - { sentence: ja.sentence.review-u19-3 }
+      - { sentence: ja.sentence.review-u19-4 }
+      - { sentence: ja.sentence.review-u19-5 }
+      - { sentence: ja.sentence.review-u19-6 }
+      - { sentence: ja.sentence.review-u19-7 }

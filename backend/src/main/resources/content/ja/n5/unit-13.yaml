@@ -1,0 +1,956 @@
+units:
+  - key: ja.n5.u13
+    course: ja.course.n5
+    position: 14
+    title: "Thời gian, lịch và mùa"
+    description: "Nói giờ giấc, thói quen, ngày tháng, khoảng thời gian và bốn mùa."
+    canDo:
+      - "Nói được khoảng thời gian: 「授業は九時から十一時までです」."
+      - "Nói được ngày tháng: 「試験は十日です」「誕生日は九月です」."
+    task:
+      steps:
+        - 'Nghe và ghi lại giờ học và ngày thi. Buổi học dài bao lâu?'
+        - 'Đọc to ngày trong tháng: 一日, 十四日, 二十日, 二十四日.'
+        - 'Nói bạn đã học cả ngày. Lần này 一日 đọc khác.'
+      listen:
+        - ja.sentence.task.n5.u13.1
+        - ja.sentence.task.n5.u13.2
+      model:
+        - ja.sentence.task.n5.u13.3
+        - ja.sentence.task.n5.u13.4
+        - ja.sentence.task.n5.u13.5
+    status: reviewed
+    lessons:
+      - key: ja.n5.u13.l01
+        title: "Từ mấy giờ đến mấy giờ?"
+        status: reviewed
+        items:
+          - ja.word.jikan
+          - ja.word.fun
+          - ja.word.nanji
+          - ja.word.choudo
+          - ja.word.hajimaru
+          - ja.word.owaru
+          - ja.word.hajimeru
+          - ja.word.hajime
+          - ja.word.owari
+          - ja.word.kaigi
+          - ja.grammar.kara-made
+          - ja.grammar.ga-v
+          - ja.sentence.jugyou-wa-kuji-kara-juu-ichi-ji-made-desu
+          - ja.sentence.kaigi-wa-nanji-ni-hajimarimasu-ka
+          - ja.sentence.kuji-ni-jugyou-ga-hajimarimasu
+          - ja.sentence.ashita-sensei-ga-kimasu
+          - ja.sentence.kaigi-wa-san-ji-ni-owarimasu
+          - ja.sentence.ima-choudo-juu-ni-ji-desu
+          - ja.sentence.shigoto-wo-hajimemashou
+          - ja.sentence.eiga-no-hajime-wo-mimasendeshita
+          - ja.sentence.hanashi-no-owari-wo-wasuremashita
+      - key: ja.n5.u13.l02
+        title: "Thói quen"
+        status: reviewed
+        items:
+          - ja.word.ban
+          - ja.word.konban
+          - ja.word.maiasa
+          - ja.word.maiban
+          - ja.word.maishuu
+          - ja.word.maitsuki
+          - ja.word.maitoshi
+          - ja.word.itsumo
+          - ja.word.tokidoki
+          - ja.word.yoku
+          - ja.sentence.maishuu-toshokan-e-ikimasu
+          - ja.sentence.maitsuki-hon-wo-ni-satsu-kaimasu
+          - ja.sentence.maitoshi-kazoku-to-ryokou-wo-shimasu
+          - ja.sentence.chichi-wa-itsumo-uchi-de-shinbun-wo-yomimasu
+          - ja.sentence.ane-wa-yoku-ongaku-wo-kikimasu
+          - ja.sentence.konban-uchi-ni-imasu-ka
+          - ja.sentence.doyoubi-no-ban-tomodachi-ga-kimasu
+      - key: ja.n5.u13.l03
+        title: "Tuần, tháng, năm"
+        status: reviewed
+        items:
+          - ja.word.konshuu
+          - ja.word.raishuu
+          - ja.word.kongetsu
+          - ja.word.sengetsu
+          - ja.word.raigetsu
+          - ja.word.kotoshi
+          - ja.word.rainen
+          - ja.word.ototoshi
+          - ja.word.asatte
+          - ja.word.shuumatsu
+          - ja.word.itsu
+          - ja.sentence.konshuu-wa-jugyou-ga-arimasen
+          - ja.sentence.raishuu-shiken-ga-arimasu
+          - ja.sentence.kongetsu-wa-yasumi-ga-arimasen
+          - ja.sentence.sengetsu-nihon-e-kimashita
+          - ja.sentence.kotoshi-otouto-wa-jussai-desu
+          - ja.sentence.rainen-daigaku-de-benkyou-shitai-desu
+          - ja.sentence.ototoshi-ani-ga-kekkon-shimashita
+          - ja.sentence.asatte-sensei-ni-aimasu
+      - key: ja.n5.u13.l04
+        title: "Mười hai tháng"
+        status: reviewed
+        items:
+          - ja.word.ichigatsu
+          - ja.word.nigatsu
+          - ja.word.sangatsu
+          - ja.word.shigatsu
+          - ja.word.gogatsu
+          - ja.word.rokugatsu
+          - ja.word.shichigatsu
+          - ja.word.hachigatsu
+          - ja.word.kugatsu
+          - ja.word.juugatsu
+          - ja.word.juuichigatsu
+          - ja.word.juunigatsu
+          - ja.word.nangatsu
+          - ja.grammar.tsuki-hi-ni
+          - ja.sentence.ichigatsu-wa-samui-desu
+          - ja.sentence.nigatsu-to-sangatsu-ni-shiken-ga-arimasu
+          - ja.sentence.shigatsu-ni-gakkou-ga-hajimarimasu
+          - ja.sentence.gogatsu-ni-kuni-e-kaerimasu
+          - ja.sentence.rokugatsu-wa-yasumi-ga-arimasen
+          - ja.sentence.shichigatsu-to-hachigatsu-wa-natsuyasumi-desu
+          - ja.sentence.juugatsu-ni-nihon-e-ikitai-desu
+          - ja.sentence.juuichigatsu-ni-ane-ga-kekkon-shimasu
+          - ja.sentence.juunigatsu-ni-jugyou-ga-owarimasu
+      - key: ja.n5.u13.l05
+        title: "Ngày trong tháng"
+        status: reviewed
+        items:
+          - ja.word.tsuitachi
+          - ja.word.futsuka
+          - ja.word.mikka
+          - ja.word.yokka
+          - ja.word.itsuka
+          - ja.word.muika
+          - ja.word.nanoka
+          - ja.word.youka
+          - ja.word.kokonoka
+          - ja.word.tooka
+          - ja.word.hatsuka
+          - ja.word.nichi
+          - ja.word.nannichi
+          - ja.sentence.kyou-wa-tsuitachi-desu
+          - ja.sentence.shiken-wa-futsuka-to-mikka-desu
+          - ja.sentence.yokka-ni-tomodachi-to-aimasu
+          - ja.sentence.itsuka-kara-youka-made-yasumi-desu
+          - ja.sentence.muika-ni-ryokou-e-ikimasu
+          - ja.sentence.nanoka-ni-kaerimasu
+          - ja.sentence.kaigi-wa-kokonoka-desu
+          - ja.sentence.jugyou-wa-hatsuka-ni-owarimasu
+          - ja.sentence.gogatsu-juu-go-nichi-ni-nihon-e-kimashita
+      - key: ja.n5.u13.l06
+        title: "Bao lâu?"
+        status: reviewed
+        items:
+          - ja.word.ichinichi
+          - ja.word.isshuukan
+          - ja.word.kagetsu
+          - ja.word.nen
+          - ja.word.nanyoubi
+          - ja.word.hi
+          - ja.word.toki
+          - ja.word.kakaru
+          - ja.word.tsugi
+          - ja.word.atode
+          - ja.word.ato
+          - ja.sentence.kinou-wa-ichinichi-uchi-ni-imashita
+          - ja.sentence.isshuukan-kuni-e-kaerimasu
+          - ja.sentence.nihon-de-san-kagetsu-hatarakimashita
+          - ja.sentence.ni-sen-ni-juu-nen-ni-nihon-e-kimashita
+          - ja.sentence.tsugi-no-jugyou-wa-nanyoubi-desu-ka
+          - ja.sentence.yasumi-no-hi-tomodachi-to-asobimasu
+          - ja.sentence.gakusei-no-toki-nihon-e-ikimashita
+          - ja.sentence.atode-denwa-wo-shimasu
+          - ja.sentence.jugyou-no-ato-toshokan-e-ikimasu
+      - key: ja.n5.u13.l07
+        title: "Bốn mùa"
+        status: reviewed
+        items:
+          - ja.word.haru
+          - ja.word.natsu
+          - ja.word.aki
+          - ja.word.fuyu
+          - ja.word.kisetsu
+          - ja.word.fuyuyasumi
+          - ja.word.oshougatsu
+          - ja.word.matsuri
+          - ja.word.atatakai
+          - ja.word.suzushii
+          - ja.word.atsui-2
+          - ja.sentence.haru-wa-atatakai-desu
+          - ja.sentence.fuyu-wa-samui-desu
+          - ja.sentence.sukina-kisetsu-wa-haru-desu
+          - ja.sentence.fuyuyasumi-wa-juunigatsu-ni-hajimarimasu
+          - ja.sentence.oshougatsu-wa-kazoku-to-uchi-ni-imasu
+          - ja.sentence.natsu-ni-matsuri-ga-arimasu
+      - key: ja.n5.u13.l08
+        title: 'Ôn tập: Một năm ở Nhật'
+        status: reviewed
+        items:
+          - ja.sentence.review-u13-q1
+          - ja.sentence.review-u13-q2
+          - ja.sentence.review-u13-q3
+grammar:
+  - key: ja.grammar.kara-made
+    status: reviewed
+    source: ai
+    pattern: "N1 から N2 まで"
+    meaningVi: "từ N1 đến N2"
+    explanationVi: "から là điểm bắt đầu, まで là điểm kết thúc, dùng cho cả thời gian và nơi chốn: 九時から十一時まで, うちから駅まで. Có thể dùng riêng từng phần: 会議は十時からです。"
+    level: n5
+    examples:
+      - ja.sentence.jugyou-wa-kuji-kara-juu-ichi-ji-made-desu
+      - ja.sentence.juu-ji-kara-juu-ni-ji-made-desu
+  - key: ja.grammar.ga-v
+    status: reviewed
+    source: ai
+    pattern: "N が V ます"
+    meaningVi: "N (tự) V; có N V"
+    explanationVi: "が đánh dấu chủ thể khi kể một việc xảy ra, hoặc khi chủ thể được nhắc tới lần đầu: 先生が来ます (có thầy giáo đến), 授業が始まります (giờ học bắt đầu). Khi nói tiếp về chủ đề đã biết thì dùng は: 会議は三時に終わります。"
+    level: n5
+    examples:
+      - ja.sentence.kuji-ni-jugyou-ga-hajimarimasu
+      - ja.sentence.ashita-sensei-ga-kimasu
+  - key: ja.grammar.tsuki-hi-ni
+    status: reviewed
+    source: ai
+    pattern: "Tháng／ngày／năm に V ます"
+    meaningVi: "V vào tháng／ngày／năm …"
+    explanationVi: "Tháng, ngày, năm có số cụ thể thì thêm に: 四月に学校が始まります. Từ chỉ thời gian tính từ hiện tại (来週, 先月, 今年, 来年) thì không thêm に: 来週、試験があります."
+    level: n5
+    examples:
+      - ja.sentence.shigatsu-ni-gakkou-ga-hajimarimasu
+      - ja.sentence.gogatsu-ni-kuni-e-kaerimasu
+sentences:
+  - key: ja.sentence.task.n5.u13.1
+    status: reviewed
+    source: ai
+    text: '授業は九時から十一時半までです。'
+    reading: 'じゅぎょうはくじからじゅういちじはんまでです。'
+    furigana: '授業[じゅぎょう]は九時[くじ]から十一時半[じゅういちじはん]までです。'
+    translationVi: 'Giờ học từ chín giờ đến mười một giờ rưỡi.'
+  - key: ja.sentence.task.n5.u13.2
+    status: reviewed
+    source: ai
+    text: '試験は十四日です。'
+    reading: 'しけんはじゅうよっかです。'
+    furigana: '試験[しけん]は十四日[じゅうよっか]です。'
+    translationVi: 'Kỳ thi vào ngày mười bốn.'
+  - key: ja.sentence.task.n5.u13.3
+    status: reviewed
+    source: ai
+    text: '二時間半です。'
+    reading: 'にじかんはんです。'
+    furigana: '二時間半[にじかんはん]です。'
+    translationVi: 'Hai tiếng rưỡi.'
+  - key: ja.sentence.task.n5.u13.4
+    status: reviewed
+    source: ai
+    text: '一日、十四日、二十日、二十四日。'
+    reading: 'ついたち、じゅうよっか、はつか、にじゅうよっか。'
+    furigana: '一日[ついたち]、十四日[じゅうよっか]、二十日[はつか]、二十四日[にじゅうよっか]。'
+    translationVi: 'Ngày mồng một, ngày mười bốn, ngày hai mươi, ngày hai mươi bốn.'
+  - key: ja.sentence.task.n5.u13.5
+    status: reviewed
+    source: ai
+    text: '一日、勉強しました。'
+    reading: 'いちにち、べんきょうしました。'
+    furigana: '一日[いちにち]、勉強[べんきょう]しました。'
+    translationVi: 'Tôi đã học cả ngày.'
+  - key: ja.sentence.review-u13-q3
+    status: reviewed
+    source: ai
+    text: 'いつ国へ帰りますか。'
+    reading: 'いつくにへかえりますか。'
+    furigana: 'いつ国[くに]へ帰[かえ]りますか。'
+    translationVi: 'Khi nào bạn ấy về nước?'
+  - key: ja.sentence.review-u13-q2
+    status: reviewed
+    source: ai
+    text: '毎晩、どこで宿題をしますか。'
+    reading: 'まいばん、どこでしゅくだいをしますか。'
+    furigana: '毎晩[まいばん]、どこで宿題[しゅくだい]をしますか。'
+    translationVi: 'Mỗi tối bạn ấy làm bài tập ở đâu?'
+  - key: ja.sentence.review-u13-q1
+    status: reviewed
+    source: ai
+    text: '授業は何時までですか。'
+    reading: 'じゅぎょうはなんじまでですか。'
+    furigana: '授業[じゅぎょう]は何時[なんじ]までですか。'
+    translationVi: 'Giờ học đến mấy giờ?'
+  - key: ja.sentence.review-u13-8
+    status: reviewed
+    source: ai
+    text: '来年の三月に国へ帰ります。'
+    reading: 'らいねんのさんがつにくにへかえります。'
+    furigana: '来年[らいねん]の三月[さんがつ]に国[くに]へ帰[かえ]ります。'
+    translationVi: 'Tháng Ba năm sau tôi về nước.'
+  - key: ja.sentence.review-u13-7
+    status: reviewed
+    source: ai
+    text: '私は春が好きです。'
+    reading: 'わたしははるがすきです。'
+    furigana: '私[わたし]は春[はる]が好[す]きです。'
+    translationVi: 'Tôi thích mùa xuân.'
+  - key: ja.sentence.review-u13-6
+    status: reviewed
+    source: ai
+    text: '日本の夏は暑いです。冬は寒いです。'
+    reading: 'にほんのなつはあついです。ふゆはさむいです。'
+    furigana: '日本[にほん]の夏[なつ]は暑[あつ]いです。冬[ふゆ]は寒[さむ]いです。'
+    translationVi: 'Mùa hè ở Nhật nóng. Mùa đông lạnh.'
+  - key: ja.sentence.review-u13-5
+    status: reviewed
+    source: ai
+    text: '週末は時々、友達に会います。'
+    reading: 'しゅうまつはときどき、ともだちにあいます。'
+    furigana: '週末[しゅうまつ]は時々[ときどき]、友達[ともだち]に会[あ]います。'
+    translationVi: 'Cuối tuần thỉnh thoảng tôi gặp bạn.'
+  - key: ja.sentence.review-u13-4
+    status: reviewed
+    source: ai
+    text: '毎晩、うちで宿題をします。'
+    reading: 'まいばん、うちでしゅくだいをします。'
+    furigana: '毎晩[まいばん]、うちで宿題[しゅくだい]をします。'
+    translationVi: 'Tối nào tôi cũng làm bài tập ở nhà.'
+  - key: ja.sentence.review-u13-3
+    status: reviewed
+    source: ai
+    text: '授業は九時から三時までです。'
+    reading: 'じゅぎょうはくじからさんじまでです。'
+    furigana: '授業[じゅぎょう]は九時[くじ]から三時[さんじ]までです。'
+    translationVi: 'Giờ học từ chín giờ đến ba giờ.'
+  - key: ja.sentence.review-u13-2
+    status: reviewed
+    source: ai
+    text: '四月に日本へ来ました。'
+    reading: 'しがつににほんへきました。'
+    furigana: '四月[しがつ]に日本[にほん]へ来[き]ました。'
+    translationVi: 'Tôi đến Nhật vào tháng Tư.'
+  - key: ja.sentence.review-u13-1
+    status: reviewed
+    source: ai
+    text: '私はベトナムの留学生です。'
+    reading: 'わたしはベトナムのりゅうがくせいです。'
+    furigana: '私[わたし]はベトナムの留学生[りゅうがくせい]です。'
+    translationVi: 'Tôi là du học sinh người Việt Nam.'
+  - key: ja.sentence.jugyou-wa-kuji-kara-juu-ichi-ji-made-desu
+    status: reviewed
+    source: learnflow
+    text: "授業は九時から十一時までです。"
+    reading: "じゅぎょうはくじからじゅういちじまでです。"
+    furigana: "授業[じゅぎょう]は九時[くじ]から十一時[じゅういちじ]までです。"
+    translationVi: "Giờ học từ chín giờ đến mười một giờ."
+  - key: ja.sentence.kaigi-wa-nanji-ni-hajimarimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "会議は何時に始まりますか。"
+    reading: "かいぎはなんじにはじまりますか。"
+    furigana: "会議[かいぎ]は何時[なんじ]に始[はじ]まりますか。"
+    translationVi: "Cuộc họp bắt đầu lúc mấy giờ?"
+  - key: ja.sentence.kuji-ni-jugyou-ga-hajimarimasu
+    status: reviewed
+    source: learnflow
+    text: "九時に授業が始まります。"
+    reading: "くじにじゅぎょうがはじまります。"
+    furigana: "九時[くじ]に授業[じゅぎょう]が始[はじ]まります。"
+    translationVi: "Giờ học bắt đầu lúc chín giờ."
+  - key: ja.sentence.ashita-sensei-ga-kimasu
+    status: reviewed
+    source: learnflow
+    text: "明日、先生が来ます。"
+    reading: "あした、せんせいがきます。"
+    furigana: "明日[あした]、先生[せんせい]が来[き]ます。"
+    translationVi: "Ngày mai có thầy giáo đến."
+  - key: ja.sentence.kaigi-wa-san-ji-ni-owarimasu
+    status: reviewed
+    source: learnflow
+    text: "会議は三時に終わります。"
+    reading: "かいぎはさんじにおわります。"
+    furigana: "会議[かいぎ]は三時[さんじ]に終[お]わります。"
+    translationVi: "Cuộc họp kết thúc lúc ba giờ."
+  - key: ja.sentence.ima-choudo-juu-ni-ji-desu
+    status: reviewed
+    source: learnflow
+    text: "今、ちょうど十二時です。"
+    reading: "いま、ちょうどじゅうにじです。"
+    furigana: "今[いま]、ちょうど十二時[じゅうにじ]です。"
+    translationVi: "Bây giờ đúng mười hai giờ."
+  - key: ja.sentence.shigoto-wo-hajimemashou
+    status: reviewed
+    source: learnflow
+    text: "仕事を始めましょう。"
+    reading: "しごとをはじめましょう。"
+    furigana: "仕事[しごと]を始[はじ]めましょう。"
+    translationVi: "Bắt đầu làm việc thôi."
+  - key: ja.sentence.eiga-no-hajime-wo-mimasendeshita
+    status: reviewed
+    source: learnflow
+    text: "映画の初めを見ませんでした。"
+    reading: "えいがのはじめをみませんでした。"
+    furigana: "映画[えいが]の初[はじ]めを見[み]ませんでした。"
+    translationVi: "Tôi không xem được đoạn đầu phim."
+  - key: ja.sentence.hanashi-no-owari-wo-wasuremashita
+    status: reviewed
+    source: learnflow
+    text: "話の終わりを忘れました。"
+    reading: "はなしのおわりをわすれました。"
+    furigana: "話[はなし]の終[お]わりを忘[わす]れました。"
+    translationVi: "Tôi quên đoạn kết của câu chuyện."
+  - key: ja.sentence.kaigi-wa-nanji-kara-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "会議は何時からですか。"
+    reading: "かいぎはなんじからですか。"
+    furigana: "会議[かいぎ]は何時[なんじ]からですか。"
+    translationVi: "Cuộc họp bắt đầu từ mấy giờ?"
+  - key: ja.sentence.juu-ji-kara-juu-ni-ji-made-desu
+    status: reviewed
+    source: learnflow
+    text: "十時から十二時までです。"
+    reading: "じゅうじからじゅうにじまでです。"
+    furigana: "十時[じゅうじ]から十二時[じゅうにじ]までです。"
+    translationVi: "Từ mười giờ đến mười hai giờ."
+  - key: ja.sentence.ima-wa-kuji-go-juppun-desu
+    status: reviewed
+    source: learnflow
+    text: "今は九時五十分です。"
+    reading: "いまはくじごじゅっぷんです。"
+    furigana: "今[いま]は九時五十分[くじごじゅっぷん]です。"
+    translationVi: "Bây giờ là chín giờ năm mươi phút."
+  - key: ja.sentence.jikan-ga-arimasen-ikimashou
+    status: reviewed
+    source: learnflow
+    text: "時間がありません。行きましょう。"
+    reading: "じかんがありません。いきましょう。"
+    furigana: "時間[じかん]がありません。行[い]きましょう。"
+    translationVi: "Không còn thời gian nữa. Đi thôi."
+  - key: ja.sentence.maishuu-toshokan-e-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "毎週、図書館へ行きます。"
+    reading: "まいしゅう、としょかんへいきます。"
+    furigana: "毎週[まいしゅう]、図書館[としょかん]へ行[い]きます。"
+    translationVi: "Tuần nào tôi cũng đến thư viện."
+  - key: ja.sentence.maitsuki-hon-wo-ni-satsu-kaimasu
+    status: reviewed
+    source: learnflow
+    text: "毎月、本を二冊買います。"
+    reading: "まいつき、ほんをにさつかいます。"
+    furigana: "毎月[まいつき]、本[ほん]を二冊[にさつ]買[か]います。"
+    translationVi: "Mỗi tháng tôi mua hai quyển sách."
+  - key: ja.sentence.maitoshi-kazoku-to-ryokou-wo-shimasu
+    status: reviewed
+    source: learnflow
+    text: "毎年、家族と旅行をします。"
+    reading: "まいとし、かぞくとりょこうをします。"
+    furigana: "毎年[まいとし]、家族[かぞく]と旅行[りょこう]をします。"
+    translationVi: "Năm nào tôi cũng đi du lịch với gia đình."
+  - key: ja.sentence.chichi-wa-itsumo-uchi-de-shinbun-wo-yomimasu
+    status: reviewed
+    source: learnflow
+    text: "父はいつもうちで新聞を読みます。"
+    reading: "ちちはいつもうちでしんぶんをよみます。"
+    furigana: "父[ちち]はいつもうちで新聞[しんぶん]を読[よ]みます。"
+    translationVi: "Bố tôi luôn đọc báo ở nhà."
+  - key: ja.sentence.ane-wa-yoku-ongaku-wo-kikimasu
+    status: reviewed
+    source: learnflow
+    text: "姉はよく音楽を聞きます。"
+    reading: "あねはよくおんがくをききます。"
+    furigana: "姉[あね]はよく音楽[おんがく]を聞[き]きます。"
+    translationVi: "Chị gái tôi hay nghe nhạc."
+  - key: ja.sentence.konban-uchi-ni-imasu-ka
+    status: reviewed
+    source: learnflow
+    text: "今晩、うちにいますか。"
+    reading: "こんばん、うちにいますか。"
+    furigana: "今晩[こんばん]、うちにいますか。"
+    translationVi: "Tối nay bạn có ở nhà không?"
+  - key: ja.sentence.doyoubi-no-ban-tomodachi-ga-kimasu
+    status: reviewed
+    source: learnflow
+    text: "土曜日の晩、友達が来ます。"
+    reading: "どようびのばん、ともだちがきます。"
+    furigana: "土曜日[どようび]の晩[ばん]、友達[ともだち]が来[き]ます。"
+    translationVi: "Tối thứ Bảy bạn tôi đến."
+  - key: ja.sentence.maiasa-shichiji-ni-okimasu
+    status: reviewed
+    source: learnflow
+    text: "毎朝、七時に起きます。"
+    reading: "まいあさ、しちじにおきます。"
+    furigana: "毎朝[まいあさ]、七時[しちじ]に起[お]きます。"
+    translationVi: "Mỗi sáng tôi dậy lúc bảy giờ."
+  - key: ja.sentence.kuji-kara-san-ji-made-gakkou-de-benkyou-shimasu
+    status: reviewed
+    source: learnflow
+    text: "九時から三時まで学校で勉強します。"
+    reading: "くじからさんじまでがっこうでべんきょうします。"
+    furigana: "九時[くじ]から三時[さんじ]まで学校[がっこう]で勉強[べんきょう]します。"
+    translationVi: "Từ chín giờ đến ba giờ tôi học ở trường."
+  - key: ja.sentence.tokidoki-tomodachi-to-toshokan-e-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "時々、友達と図書館へ行きます。"
+    reading: "ときどき、ともだちととしょかんへいきます。"
+    furigana: "時々[ときどき]、友達[ともだち]と図書館[としょかん]へ行[い]きます。"
+    translationVi: "Thỉnh thoảng tôi đi thư viện với bạn."
+  - key: ja.sentence.maiban-juu-ichi-ji-ni-nemasu
+    status: reviewed
+    source: learnflow
+    text: "毎晩、十一時に寝ます。"
+    reading: "まいばん、じゅういちじにねます。"
+    furigana: "毎晩[まいばん]、十一時[じゅういちじ]に寝[ね]ます。"
+    translationVi: "Mỗi tối tôi ngủ lúc mười một giờ."
+  - key: ja.sentence.konshuu-wa-jugyou-ga-arimasen
+    status: reviewed
+    source: learnflow
+    text: "今週は授業がありません。"
+    reading: "こんしゅうはじゅぎょうがありません。"
+    furigana: "今週[こんしゅう]は授業[じゅぎょう]がありません。"
+    translationVi: "Tuần này không có giờ học."
+  - key: ja.sentence.raishuu-shiken-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "来週、試験があります。"
+    reading: "らいしゅう、しけんがあります。"
+    furigana: "来週[らいしゅう]、試験[しけん]があります。"
+    translationVi: "Tuần sau có kỳ thi."
+  - key: ja.sentence.kongetsu-wa-yasumi-ga-arimasen
+    status: reviewed
+    source: learnflow
+    text: "今月は休みがありません。"
+    reading: "こんげつはやすみがありません。"
+    furigana: "今月[こんげつ]は休[やす]みがありません。"
+    translationVi: "Tháng này không có ngày nghỉ."
+  - key: ja.sentence.sengetsu-nihon-e-kimashita
+    status: reviewed
+    source: learnflow
+    text: "先月、日本へ来ました。"
+    reading: "せんげつ、にほんへきました。"
+    furigana: "先月[せんげつ]、日本[にほん]へ来[き]ました。"
+    translationVi: "Tháng trước tôi đã đến Nhật."
+  - key: ja.sentence.kotoshi-otouto-wa-jussai-desu
+    status: reviewed
+    source: learnflow
+    text: "今年、弟は十歳です。"
+    reading: "ことし、おとうとはじゅっさいです。"
+    furigana: "今年[ことし]、弟[おとうと]は十歳[じゅっさい]です。"
+    translationVi: "Năm nay em trai tôi mười tuổi."
+  - key: ja.sentence.rainen-daigaku-de-benkyou-shitai-desu
+    status: reviewed
+    source: learnflow
+    text: "来年、大学で勉強したいです。"
+    reading: "らいねん、だいがくでべんきょうしたいです。"
+    furigana: "来年[らいねん]、大学[だいがく]で勉強[べんきょう]したいです。"
+    translationVi: "Năm sau tôi muốn học ở trường đại học."
+  - key: ja.sentence.ototoshi-ani-ga-kekkon-shimashita
+    status: reviewed
+    source: learnflow
+    text: "おととし、兄が結婚しました。"
+    reading: "おととし、あにがけっこんしました。"
+    furigana: "おととし、兄[あに]が結婚[けっこん]しました。"
+    translationVi: "Năm kia anh trai tôi đã kết hôn."
+  - key: ja.sentence.asatte-sensei-ni-aimasu
+    status: reviewed
+    source: learnflow
+    text: "あさって、先生に会います。"
+    reading: "あさって、せんせいにあいます。"
+    furigana: "あさって、先生[せんせい]に会[あ]います。"
+    translationVi: "Ngày kia tôi gặp thầy giáo."
+  - key: ja.sentence.ryokou-wa-itsu-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "旅行はいつですか。"
+    reading: "りょこうはいつですか。"
+    furigana: "旅行[りょこう]はいつですか。"
+    translationVi: "Chuyến du lịch là khi nào?"
+  - key: ja.sentence.raigetsu-desu-kazoku-to-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "来月です。家族と行きます。"
+    reading: "らいげつです。かぞくといきます。"
+    furigana: "来月[らいげつ]です。家族[かぞく]と行[い]きます。"
+    translationVi: "Tháng sau. Tôi đi với gia đình."
+  - key: ja.sentence.shuumatsu-wa-nani-wo-shimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "週末は何をしますか。"
+    reading: "しゅうまつはなにをしますか。"
+    furigana: "週末[しゅうまつ]は何[なに]をしますか。"
+    translationVi: "Cuối tuần bạn làm gì?"
+  - key: ja.sentence.atarashii-kaban-wo-kaitai-desu
+    status: reviewed
+    source: learnflow
+    text: "新しいかばんを買いたいです。"
+    reading: "あたらしいかばんをかいたいです。"
+    furigana: "新[あたら]しいかばんを買[か]いたいです。"
+    translationVi: "Tôi muốn mua một cái túi mới."
+  - key: ja.sentence.ichigatsu-wa-samui-desu
+    status: reviewed
+    source: learnflow
+    text: "一月は寒いです。"
+    reading: "いちがつはさむいです。"
+    furigana: "一月[いちがつ]は寒[さむ]いです。"
+    translationVi: "Tháng Một lạnh."
+  - key: ja.sentence.nigatsu-to-sangatsu-ni-shiken-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "二月と三月に試験があります。"
+    reading: "にがつとさんがつにしけんがあります。"
+    furigana: "二月[にがつ]と三月[さんがつ]に試験[しけん]があります。"
+    translationVi: "Tháng Hai và tháng Ba có kỳ thi."
+  - key: ja.sentence.shigatsu-ni-gakkou-ga-hajimarimasu
+    status: reviewed
+    source: learnflow
+    text: "四月に学校が始まります。"
+    reading: "しがつにがっこうがはじまります。"
+    furigana: "四月[しがつ]に学校[がっこう]が始[はじ]まります。"
+    translationVi: "Trường học bắt đầu vào tháng Tư."
+  - key: ja.sentence.gogatsu-ni-kuni-e-kaerimasu
+    status: reviewed
+    source: learnflow
+    text: "五月に国へ帰ります。"
+    reading: "ごがつにくにへかえります。"
+    furigana: "五月[ごがつ]に国[くに]へ帰[かえ]ります。"
+    translationVi: "Tháng Năm tôi về nước."
+  - key: ja.sentence.rokugatsu-wa-yasumi-ga-arimasen
+    status: reviewed
+    source: learnflow
+    text: "六月は休みがありません。"
+    reading: "ろくがつはやすみがありません。"
+    furigana: "六月[ろくがつ]は休[やす]みがありません。"
+    translationVi: "Tháng Sáu không có ngày nghỉ."
+  - key: ja.sentence.shichigatsu-to-hachigatsu-wa-natsuyasumi-desu
+    status: reviewed
+    source: learnflow
+    text: "七月と八月は夏休みです。"
+    reading: "しちがつとはちがつはなつやすみです。"
+    furigana: "七月[しちがつ]と八月[はちがつ]は夏休[なつやす]みです。"
+    translationVi: "Tháng Bảy và tháng Tám là kỳ nghỉ hè."
+  - key: ja.sentence.juugatsu-ni-nihon-e-ikitai-desu
+    status: reviewed
+    source: learnflow
+    text: "十月に日本へ行きたいです。"
+    reading: "じゅうがつににほんへいきたいです。"
+    furigana: "十月[じゅうがつ]に日本[にほん]へ行[い]きたいです。"
+    translationVi: "Tôi muốn đi Nhật vào tháng Mười."
+  - key: ja.sentence.juuichigatsu-ni-ane-ga-kekkon-shimasu
+    status: reviewed
+    source: learnflow
+    text: "十一月に姉が結婚します。"
+    reading: "じゅういちがつにあねがけっこんします。"
+    furigana: "十一月[じゅういちがつ]に姉[あね]が結婚[けっこん]します。"
+    translationVi: "Tháng Mười một chị gái tôi kết hôn."
+  - key: ja.sentence.juunigatsu-ni-jugyou-ga-owarimasu
+    status: reviewed
+    source: learnflow
+    text: "十二月に授業が終わります。"
+    reading: "じゅうにがつにじゅぎょうがおわります。"
+    furigana: "十二月[じゅうにがつ]に授業[じゅぎょう]が終[お]わります。"
+    translationVi: "Các buổi học kết thúc vào tháng Mười hai."
+  - key: ja.sentence.tanjoubi-wa-nangatsu-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "誕生日は何月ですか。"
+    reading: "たんじょうびはなんがつですか。"
+    furigana: "誕生日[たんじょうび]は何月[なんがつ]ですか。"
+    translationVi: "Sinh nhật bạn tháng mấy?"
+  - key: ja.sentence.kugatsu-desu-tanaka-san-wa-nangatsu-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "九月です。田中さんは何月ですか。"
+    reading: "くがつです。たなかさんはなんがつですか。"
+    furigana: "九月[くがつ]です。田中[たなか]さんは何月[なんがつ]ですか。"
+    translationVi: "Tháng Chín. Anh Tanaka tháng mấy?"
+  - key: ja.sentence.kongetsu-desu
+    status: reviewed
+    source: learnflow
+    text: "今月です。"
+    reading: "こんげつです。"
+    furigana: "今月[こんげつ]です。"
+    translationVi: "Tháng này."
+  - key: ja.sentence.kyou-wa-tsuitachi-desu
+    status: reviewed
+    source: learnflow
+    text: "今日は一日です。"
+    reading: "きょうはついたちです。"
+    furigana: "今日[きょう]は一日[ついたち]です。"
+    translationVi: "Hôm nay là ngày mùng 1."
+  - key: ja.sentence.shiken-wa-futsuka-to-mikka-desu
+    status: reviewed
+    source: learnflow
+    text: "試験は二日と三日です。"
+    reading: "しけんはふつかとみっかです。"
+    furigana: "試験[しけん]は二日[ふつか]と三日[みっか]です。"
+    translationVi: "Kỳ thi vào ngày mùng 2 và mùng 3."
+  - key: ja.sentence.yokka-ni-tomodachi-to-aimasu
+    status: reviewed
+    source: learnflow
+    text: "四日に友達と会います。"
+    reading: "よっかにともだちとあいます。"
+    furigana: "四日[よっか]に友達[ともだち]と会[あ]います。"
+    translationVi: "Mùng 4 tôi gặp bạn."
+  - key: ja.sentence.itsuka-kara-youka-made-yasumi-desu
+    status: reviewed
+    source: learnflow
+    text: "五日から八日まで休みです。"
+    reading: "いつかからようかまでやすみです。"
+    furigana: "五日[いつか]から八日[ようか]まで休[やす]みです。"
+    translationVi: "Tôi nghỉ từ mùng 5 đến mùng 8."
+  - key: ja.sentence.muika-ni-ryokou-e-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "六日に旅行へ行きます。"
+    reading: "むいかにりょこうへいきます。"
+    furigana: "六日[むいか]に旅行[りょこう]へ行[い]きます。"
+    translationVi: "Mùng 6 tôi đi du lịch."
+  - key: ja.sentence.nanoka-ni-kaerimasu
+    status: reviewed
+    source: learnflow
+    text: "七日に帰ります。"
+    reading: "なのかにかえります。"
+    furigana: "七日[なのか]に帰[かえ]ります。"
+    translationVi: "Mùng 7 tôi về."
+  - key: ja.sentence.kaigi-wa-kokonoka-desu
+    status: reviewed
+    source: learnflow
+    text: "会議は九日です。"
+    reading: "かいぎはここのかです。"
+    furigana: "会議[かいぎ]は九日[ここのか]です。"
+    translationVi: "Cuộc họp vào ngày mùng 9."
+  - key: ja.sentence.jugyou-wa-hatsuka-ni-owarimasu
+    status: reviewed
+    source: learnflow
+    text: "授業は二十日に終わります。"
+    reading: "じゅぎょうははつかにおわります。"
+    furigana: "授業[じゅぎょう]は二十日[はつか]に終[お]わります。"
+    translationVi: "Các buổi học kết thúc vào ngày 20."
+  - key: ja.sentence.gogatsu-juu-go-nichi-ni-nihon-e-kimashita
+    status: reviewed
+    source: learnflow
+    text: "五月十五日に日本へ来ました。"
+    reading: "ごがつじゅうごにちににほんへきました。"
+    furigana: "五月[ごがつ]十五日[じゅうごにち]に日本[にほん]へ来[き]ました。"
+    translationVi: "Tôi đến Nhật vào ngày 15 tháng 5."
+  - key: ja.sentence.nihongo-no-shiken-wa-nannichi-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "日本語の試験は何日ですか。"
+    reading: "にほんごのしけんはなんにちですか。"
+    furigana: "日本語[にほんご]の試験[しけん]は何日[なんにち]ですか。"
+    translationVi: "Kỳ thi tiếng Nhật vào ngày mấy?"
+  - key: ja.sentence.tooka-desu-kinyoubi-desu
+    status: reviewed
+    source: learnflow
+    text: "十日です。金曜日です。"
+    reading: "とおかです。きんようびです。"
+    furigana: "十日[とおか]です。金曜日[きんようび]です。"
+    translationVi: "Mùng 10. Thứ Sáu."
+  - key: ja.sentence.kyou-wa-nannichi-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "今日は何日ですか。"
+    reading: "きょうはなんにちですか。"
+    furigana: "今日[きょう]は何日[なんにち]ですか。"
+    translationVi: "Hôm nay là ngày mấy?"
+  - key: ja.sentence.youka-desu-issho-ni-benkyou-shimashou
+    status: reviewed
+    source: learnflow
+    text: "八日です。一緒に勉強しましょう。"
+    reading: "ようかです。いっしょにべんきょうしましょう。"
+    furigana: "八日[ようか]です。一緒[いっしょ]に勉強[べんきょう]しましょう。"
+    translationVi: "Mùng 8. Cùng học nhé."
+  - key: ja.sentence.kinou-wa-ichinichi-uchi-ni-imashita
+    status: reviewed
+    source: learnflow
+    text: "昨日は一日、うちにいました。"
+    reading: "きのうはいちにち、うちにいました。"
+    furigana: "昨日[きのう]は一日[いちにち]、うちにいました。"
+    translationVi: "Hôm qua tôi ở nhà cả ngày."
+  - key: ja.sentence.isshuukan-kuni-e-kaerimasu
+    status: reviewed
+    source: learnflow
+    text: "一週間、国へ帰ります。"
+    reading: "いっしゅうかん、くにへかえります。"
+    furigana: "一週間[いっしゅうかん]、国[くに]へ帰[かえ]ります。"
+    translationVi: "Tôi về nước một tuần."
+  - key: ja.sentence.nihon-de-san-kagetsu-hatarakimashita
+    status: reviewed
+    source: learnflow
+    text: "日本で三か月働きました。"
+    reading: "にほんでさんかげつはたらきました。"
+    furigana: "日本[にほん]で三[さん]か月[げつ]働[はたら]きました。"
+    translationVi: "Tôi đã làm việc ở Nhật ba tháng."
+  - key: ja.sentence.ni-sen-ni-juu-nen-ni-nihon-e-kimashita
+    status: reviewed
+    source: learnflow
+    text: "二千二十年に日本へ来ました。"
+    reading: "にせんにじゅうねんににほんへきました。"
+    furigana: "二千二十年[にせんにじゅうねん]に日本[にほん]へ来[き]ました。"
+    translationVi: "Tôi đến Nhật năm 2020."
+  - key: ja.sentence.tsugi-no-jugyou-wa-nanyoubi-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "次の授業は何曜日ですか。"
+    reading: "つぎのじゅぎょうはなんようびですか。"
+    furigana: "次[つぎ]の授業[じゅぎょう]は何曜日[なんようび]ですか。"
+    translationVi: "Giờ học tiếp theo là thứ mấy?"
+  - key: ja.sentence.yasumi-no-hi-tomodachi-to-asobimasu
+    status: reviewed
+    source: learnflow
+    text: "休みの日、友達と遊びます。"
+    reading: "やすみのひ、ともだちとあそびます。"
+    furigana: "休[やす]みの日[ひ]、友達[ともだち]と遊[あそ]びます。"
+    translationVi: "Ngày nghỉ, tôi đi chơi với bạn."
+  - key: ja.sentence.gakusei-no-toki-nihon-e-ikimashita
+    status: reviewed
+    source: learnflow
+    text: "学生の時、日本へ行きました。"
+    reading: "がくせいのとき、にほんへいきました。"
+    furigana: "学生[がくせい]の時[とき]、日本[にほん]へ行[い]きました。"
+    translationVi: "Hồi còn là sinh viên, tôi đã đi Nhật."
+  - key: ja.sentence.atode-denwa-wo-shimasu
+    status: reviewed
+    source: learnflow
+    text: "後で電話をします。"
+    reading: "あとででんわをします。"
+    furigana: "後[あと]で電話[でんわ]をします。"
+    translationVi: "Lát nữa tôi sẽ gọi điện."
+  - key: ja.sentence.jugyou-no-ato-toshokan-e-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "授業の後、図書館へ行きます。"
+    reading: "じゅぎょうのあと、としょかんへいきます。"
+    furigana: "授業[じゅぎょう]の後[あと]、図書館[としょかん]へ行[い]きます。"
+    translationVi: "Sau giờ học, tôi đến thư viện."
+  - key: ja.sentence.betonamu-kara-nihon-made-nan-jikan-kakarimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "ベトナムから日本まで何時間かかりますか。"
+    reading: "ベトナムからにほんまでなんじかんかかりますか。"
+    furigana: "ベトナムから日本[にほん]まで何時間[なんじかん]かかりますか。"
+    translationVi: "Từ Việt Nam đến Nhật mất mấy tiếng?"
+  - key: ja.sentence.roku-jikan-kakarimasu
+    status: reviewed
+    source: learnflow
+    text: "六時間かかります。"
+    reading: "ろくじかんかかります。"
+    furigana: "六時間[ろくじかん]かかります。"
+    translationVi: "Mất sáu tiếng."
+  - key: ja.sentence.tsugi-no-ryokou-wa-itsu-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "次の旅行はいつですか。"
+    reading: "つぎのりょこうはいつですか。"
+    furigana: "次[つぎ]の旅行[りょこう]はいつですか。"
+    translationVi: "Chuyến du lịch tiếp theo là khi nào?"
+  - key: ja.sentence.rainen-desu-betonamu-e-ikitai-desu
+    status: reviewed
+    source: learnflow
+    text: "来年です。ベトナムへ行きたいです。"
+    reading: "らいねんです。ベトナムへいきたいです。"
+    furigana: "来年[らいねん]です。ベトナムへ行[い]きたいです。"
+    translationVi: "Năm sau. Tôi muốn đi Việt Nam."
+  - key: ja.sentence.haru-wa-atatakai-desu
+    status: reviewed
+    source: learnflow
+    text: "春は暖かいです。"
+    reading: "はるはあたたかいです。"
+    furigana: "春[はる]は暖[あたた]かいです。"
+    translationVi: "Mùa xuân ấm áp."
+  - key: ja.sentence.fuyu-wa-samui-desu
+    status: reviewed
+    source: learnflow
+    text: "冬は寒いです。"
+    reading: "ふゆはさむいです。"
+    furigana: "冬[ふゆ]は寒[さむ]いです。"
+    translationVi: "Mùa đông lạnh."
+  - key: ja.sentence.sukina-kisetsu-wa-haru-desu
+    status: reviewed
+    source: learnflow
+    text: "好きな季節は春です。"
+    reading: "すきなきせつははるです。"
+    furigana: "好[す]きな季節[きせつ]は春[はる]です。"
+    translationVi: "Mùa tôi thích là mùa xuân."
+  - key: ja.sentence.fuyuyasumi-wa-juunigatsu-ni-hajimarimasu
+    status: reviewed
+    source: learnflow
+    text: "冬休みは十二月に始まります。"
+    reading: "ふゆやすみはじゅうにがつにはじまります。"
+    furigana: "冬休[ふゆやす]みは十二月[じゅうにがつ]に始[はじ]まります。"
+    translationVi: "Kỳ nghỉ đông bắt đầu vào tháng Mười hai."
+  - key: ja.sentence.oshougatsu-wa-kazoku-to-uchi-ni-imasu
+    status: reviewed
+    source: learnflow
+    text: "お正月は家族とうちにいます。"
+    reading: "おしょうがつはかぞくとうちにいます。"
+    furigana: "お正月[しょうがつ]は家族[かぞく]とうちにいます。"
+    translationVi: "Năm mới tôi ở nhà với gia đình."
+  - key: ja.sentence.natsu-ni-matsuri-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "夏に祭りがあります。"
+    reading: "なつにまつりがあります。"
+    furigana: "夏[なつ]に祭[まつ]りがあります。"
+    translationVi: "Mùa hè có lễ hội."
+  - key: ja.sentence.mai-san-wa-natsu-ga-suki-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "マイさんは夏が好きですか。"
+    reading: "マイさんはなつがすきですか。"
+    furigana: "マイさんは夏[なつ]が好[す]きですか。"
+    translationVi: "Mai có thích mùa hè không?"
+  - key: ja.sentence.iie-natsu-wa-atsui-desu-watashi-wa-aki-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "いいえ、夏は暑いです。私は秋が好きです。"
+    reading: "いいえ、なつはあついです。わたしはあきがすきです。"
+    furigana: "いいえ、夏[なつ]は暑[あつ]いです。私[わたし]は秋[あき]が好[す]きです。"
+    translationVi: "Không, mùa hè nóng. Tôi thích mùa thu."
+  - key: ja.sentence.watashi-mo-aki-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "私も秋が好きです。"
+    reading: "わたしもあきがすきです。"
+    furigana: "私[わたし]も秋[あき]が好[す]きです。"
+    translationVi: "Tôi cũng thích mùa thu."
+  - key: ja.sentence.aki-wa-suzushii-desu
+    status: reviewed
+    source: learnflow
+    text: "秋は涼しいです。"
+    reading: "あきはすずしいです。"
+    furigana: "秋[あき]は涼[すず]しいです。"
+    translationVi: "Mùa thu mát mẻ."
+
+passages:
+  - key: ja.passage.n5.u13.l08
+    lesson: ja.n5.u13.l08
+    kind: reading
+    title: 'Một năm ở Nhật'
+    gist:
+      - 'Cuộc sống du học của người kể trong một năm'
+      - 'Kỳ nghỉ của người kể ở Việt Nam'
+      - 'Lịch thi của người kể'
+      - 'Mai hỏi anh trai của Tanaka trông thế nào'
+    question: 'Từ lúc đến Nhật tới lúc về nước là khoảng bao lâu?'
+    answers:
+      - 'Gần một năm'
+      - 'Hai năm'
+      - 'Ba tháng'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.review-u13-1 }
+      - { sentence: ja.sentence.review-u13-2 }
+      - { sentence: ja.sentence.review-u13-3 }
+      - { sentence: ja.sentence.review-u13-4 }
+      - { sentence: ja.sentence.review-u13-5 }
+      - { sentence: ja.sentence.review-u13-6 }
+      - { sentence: ja.sentence.review-u13-7 }
+      - { sentence: ja.sentence.review-u13-8 }

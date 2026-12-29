@@ -11,6 +11,18 @@ units:
       - 'Hỏi được: "What were you doing at ten?"'
       - 'Kể được hai việc đan xen: "I was cooking when my friend called. While I was walking, it started to rain."'
       - 'Kể được một sự việc ngắn có mở đầu và kết thúc: an accident, a storm, a dream.'
+    task:
+      steps:
+        - 'Nghe ba câu. Sắp xếp ba việc theo thứ tự xảy ra: (a) ra cửa, (b) xem phim, (c) nghe thấy tiếng động.'
+        - 'Kể lại câu chuyện cho người khác, đổi I thành she. Dùng while cho việc đang diễn ra.'
+      listen:
+        - en.sentence.task.a2.u06.1
+        - en.sentence.task.a2.u06.2
+        - en.sentence.task.a2.u06.3
+      model:
+        - en.sentence.task.a2.u06.4
+        - en.sentence.task.a2.u06.5
+        - en.sentence.task.a2.u06.6
     status: reviewed
     lessons:
       - key: en.a2.u06.l01
@@ -146,12 +158,7 @@ grammar:
     source: ai
     pattern: S + was／were + V-ing + when + S + V-ed ・ While + S + was／were + V-ing, S + V-ed
     meaningVi: S đang V thì S khác V ・ Trong lúc S đang V, S khác V
-    explanationVi: >-
-      Dùng when và while để nối một việc kéo dài (quá khứ tiếp diễn) với một việc ngắn xen vào (quá
-      khứ đơn): I was cooking when my friend called. While I was walking, I saw my teacher. When + quá
-      khứ đơn (việc ngắn), while + quá khứ tiếp diễn (việc kéo dài). Khi while đứng đầu câu có dấu
-      phẩy sau mệnh đề. Lưu ý: tiếng Việt dùng “thì” hay “trong lúc”, tiếng Anh phải chọn đúng when
-      hay while.
+    explanationVi: 'Hãy vẽ một đường thời gian. Việc dài làm nền là một đường kẻ, dùng was／were + V-ing. Việc ngắn xen vào là một dấu chấm trên đường đó, dùng quá khứ đơn. I was cooking when my friend called: đang nấu (đường kẻ) thì bạn gọi (dấu chấm). While I was walking, I saw my teacher: đang đi (đường kẻ) thì gặp giáo viên (dấu chấm). While đứng trước việc dài. When thường đứng trước việc ngắn. Hãy hỏi việc nào đang diễn ra rồi mới chọn thì, đừng chỉ nhìn chữ when hay while: khi hai việc nối tiếp nhau, cả hai đều dùng quá khứ đơn: When the movie ended, I went home. Mệnh đề when hay while đứng đầu câu thì có dấu phẩy.'
     level: a2
     examples:
       - en.sentence.i-was-cooking-when-my-friend-called
@@ -173,6 +180,36 @@ grammar:
       - en.sentence.where-was-he-going
 
 sentences:
+  - key: en.sentence.task.a2.u06.1
+    status: reviewed
+    source: ai
+    text: 'Last night I was watching a movie at home.'
+    translationVi: 'Tối qua tôi đang xem phim ở nhà.'
+  - key: en.sentence.task.a2.u06.2
+    status: reviewed
+    source: ai
+    text: 'Suddenly, I heard a noise.'
+    translationVi: 'Đột nhiên tôi nghe thấy một tiếng động.'
+  - key: en.sentence.task.a2.u06.3
+    status: reviewed
+    source: ai
+    text: 'I went to the door and saw a small dog.'
+    translationVi: 'Tôi ra cửa và thấy một con chó nhỏ.'
+  - key: en.sentence.task.a2.u06.4
+    status: reviewed
+    source: ai
+    text: 'Last night she was watching a movie at home.'
+    translationVi: 'Tối qua cô ấy đang xem phim ở nhà.'
+  - key: en.sentence.task.a2.u06.5
+    status: reviewed
+    source: ai
+    text: 'While she was watching the movie, she heard a noise.'
+    translationVi: 'Trong lúc đang xem phim, cô ấy nghe thấy một tiếng động.'
+  - key: en.sentence.task.a2.u06.6
+    status: reviewed
+    source: ai
+    text: 'She went to the door and saw a small dog.'
+    translationVi: 'Cô ấy ra cửa và thấy một con chó nhỏ.'
   - key: en.sentence.it-was-raining
     status: reviewed
     source: ai
@@ -449,6 +486,16 @@ passages:
     lesson: en.a2.u06.l01
     kind: reading
     title: Cơn bão
+    gist:
+      - 'Một hôm có bão lớn'
+      - 'Một ngày nắng ở biển'
+      - 'Dự báo thời tiết ngày mai'
+      - 'Lan nhờ Mark vài việc'
+    question: 'Thời tiết lúc đó thế nào?'
+    answers:
+      - 'Mưa và bão lớn'
+      - 'Nắng đẹp'
+      - 'Có tuyết'
     status: reviewed
     source: ai
     lines:
@@ -459,6 +506,16 @@ passages:
     lesson: en.a2.u06.l02
     kind: reading
     title: Bờ biển
+    gist:
+      - 'Chuyện nguy hiểm ở biển nhưng rồi an toàn'
+      - 'Một buổi học bơi'
+      - 'Một chuyến đi thuyền'
+      - 'Hai bạn đoán thời tiết để tính việc ngày mai'
+    question: 'Chuyện gì xảy ra khi họ đang chạy?'
+    answers:
+      - 'Chị gái bị ngã'
+      - 'Sóng lớn ập đến'
+      - 'Trời đổ mưa'
     status: reviewed
     source: ai
     lines:
@@ -469,6 +526,16 @@ passages:
     lesson: en.a2.u06.l03
     kind: dialogue
     title: Chuyện tối qua
+    gist:
+      - 'Hai bạn kể lại chuyện lúc mười giờ tối qua'
+      - 'Hai bạn hẹn gặp tối nay'
+      - 'Hai bạn kể về giấc mơ của Mark'
+      - 'Rác ở biển và cách bảo vệ biển'
+    question: 'Tối qua ai thấy vụ tai nạn?'
+    answers:
+      - 'Mark'
+      - 'Lan'
+      - 'Cả hai'
     status: reviewed
     source: ai
     lines:
@@ -481,6 +548,16 @@ passages:
     lesson: en.a2.u06.l04
     kind: reading
     title: Tiếng động trong đêm
+    gist:
+      - 'Tiếng động lạ hoá ra là con mèo'
+      - 'Con mèo bị lạc trong mưa'
+      - 'Kẻ trộm vào nhà lúc nửa đêm'
+      - 'Một người giới thiệu bạn mình'
+    question: 'Vì sao cuối cùng người kể mỉm cười?'
+    answers:
+      - 'Tiếng động là do con mèo'
+      - 'Trời đã tạnh mưa'
+      - 'Có bạn đến chơi'
     status: reviewed
     source: ai
     lines:
@@ -493,6 +570,16 @@ passages:
     lesson: en.a2.u06.l05
     kind: dialogue
     title: Chuyện gì đã xảy ra?
+    gist:
+      - 'Lan kể chuyện bị trộm ví'
+      - 'Lan nhặt được một chiếc ví'
+      - 'Mark bị mất vé'
+      - 'Lan kể về lần nhìn thấy voi'
+    question: 'Kẻ trộm lấy ví khi Lan đang làm gì?'
+    answers:
+      - 'Mua vé'
+      - 'Gọi cảnh sát'
+      - 'Ngủ'
     status: reviewed
     source: ai
     lines:

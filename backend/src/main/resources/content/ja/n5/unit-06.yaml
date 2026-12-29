@@ -7,6 +7,16 @@ units:
     canDo:
       - "Nói được đồ vật hay nơi chốn thế nào: 「この本は新しいです」「町は静かです」."
       - "Nói được mình thích hay ghét gì: 「音楽が好きです」."
+    task:
+      steps:
+        - 'Đổi sang phủ định trong câu có danh từ: 高い, いい (tốt), 静か, きれい. Chú ý từ nào không đổi theo quy tắc thường.'
+        - 'Dùng いい và きれい đứng trước một danh từ.'
+      model:
+        - ja.sentence.task.n5.u06.1
+        - ja.sentence.task.n5.u06.2
+        - ja.sentence.task.n5.u06.3
+        - ja.sentence.kono-heya-wa-kirei-ja-arimasen
+        - ja.sentence.task.n5.u06.5
     status: reviewed
     lessons:
       - key: ja.n5.u06.l01
@@ -112,7 +122,9 @@ grammar:
     pattern: Adj-い → ～くないです
     meaningVi: không … (phủ định tính từ い)
     explanationVi: >-
-      Phủ định tính từ い: bỏ い, thêm くないです: 高い → 高くないです, 難しい → 難しくないです. Dạng lịch sự hơn là くありません (高くありません). Không dùng じゃありません với tính từ い.
+      Phủ định tính từ い: bỏ い, thêm くないです: 高い → 高くないです, 難しい → 難しくないです. Ngoại lệ phải nhớ ngay: いい (tốt) →
+      よくないです, không nói いくないです. 綺麗 (きれい) tận cùng bằng い nhưng là tính từ な, nên phủ định là 綺麗じゃありません.
+      Dạng lịch sự hơn là くありません (高くありません). Không dùng じゃありません với tính từ い.
     level: n5
     examples:
       - ja.sentence.kono-hon-wa-takakunai
@@ -156,6 +168,34 @@ grammar:
       - ja.sentence.watashi-wa-sakana-ga-kirai
       - ja.sentence.eiga-ga-suki-desu-ka
 sentences:
+  - key: ja.sentence.task.n5.u06.1
+    status: reviewed
+    source: ai
+    text: 'この車は高くないです。'
+    reading: 'このくるまはたかくないです。'
+    furigana: 'この車[くるま]は高[たか]くないです。'
+    translationVi: 'Chiếc xe này không đắt.'
+  - key: ja.sentence.task.n5.u06.2
+    status: reviewed
+    source: ai
+    text: 'この部屋はよくないです。'
+    reading: 'このへやはよくないです。'
+    furigana: 'この部屋[へや]はよくないです。'
+    translationVi: 'Căn phòng này không tốt.'
+  - key: ja.sentence.task.n5.u06.3
+    status: reviewed
+    source: ai
+    text: '町は静かじゃありません。'
+    reading: 'まちはしずかじゃありません。'
+    furigana: '町[まち]は静[しず]かじゃありません。'
+    translationVi: 'Thị trấn không yên tĩnh.'
+  - key: ja.sentence.task.n5.u06.5
+    status: reviewed
+    source: ai
+    text: 'いい本です。きれいな花です。'
+    reading: 'いいほんです。きれいなはなです。'
+    furigana: 'いい本[ほん]です。きれいな花[はな]です。'
+    translationVi: 'Đây là một quyển sách hay. Đây là một bông hoa đẹp.'
   - key: ja.sentence.kono-hon-wa-atarashii
     status: reviewed
     source: learnflow
@@ -639,6 +679,16 @@ passages:
     lesson: ja.n5.u06.l01
     kind: dialogue
     title: Quyển sách mới
+    gist:
+      - 'Mai hỏi về một quyển sách'
+      - 'Mai trả sách cho thư viện'
+      - 'Mai chọn quà cho Tanaka'
+      - 'Tanaka hỏi thăm gia đình Mai'
+    question: 'Quyển sách này thế nào?'
+    answers:
+      - 'Hay và không đắt'
+      - 'Hay nhưng đắt'
+      - 'Không hay nhưng rẻ'
     status: reviewed
     source: ai
     lines:
@@ -650,6 +700,16 @@ passages:
     lesson: ja.n5.u06.l02
     kind: dialogue
     title: Hỏi về thị trấn và sở thích
+    gist:
+      - 'Mai hỏi về thị trấn và sở thích của Tanaka'
+      - 'Mai hỏi đường vào thị trấn'
+      - 'Mai rủ Tanaka đi nghe nhạc'
+      - 'Hai người chào nhau từ sáng đến lúc ra về'
+    question: 'Thị trấn thế nào?'
+    answers:
+      - 'Yên tĩnh'
+      - 'Ồn ào'
+      - 'Đẹp và đông'
     status: reviewed
     source: ai
     lines:

@@ -11,6 +11,18 @@ units:
       - 'Nói mình có thể làm gì: "I can swim. I cannot drive."'
       - 'Nhờ giúp đỡ lịch sự: "Can you help me, please?"'
       - 'Hỏi đường và chỉ đường: "Turn left. Go straight. It is on the right."'
+    task:
+      steps:
+        - 'Bản đồ: đi thẳng, ngã rẽ thứ nhất ở ngân hàng, ngã rẽ thứ hai ở trường học. Ở ngân hàng, bên trái là bệnh viện, bên phải là công viên. Ở trường học, bên trái là bảo tàng, bên phải là khách sạn.'
+        - 'Nghe ba lời chỉ đường và nói mỗi lần đến đâu.'
+        - 'Bạn đang ở bảo tàng. Tự chỉ đường quay về chỗ xuất phát.'
+      listen:
+        - en.sentence.task.a1.u09.1
+        - en.sentence.task.a1.u09.2
+        - en.sentence.task.a1.u09.3
+      model:
+        - en.sentence.task.a1.u09.4
+        - en.sentence.task.a1.u09.5
     status: reviewed
     lessons:
       - key: en.a1.u09.l01
@@ -113,10 +125,7 @@ grammar:
     source: ai
     pattern: S + go + to + N + by + N ・ how + do／does + S + go + to + N
     meaningVi: S đi đến N bằng phương tiện ・ S đi đến N bằng phương tiện gì?
-    explanationVi: >-
-      Nói đi bằng phương tiện gì dùng by + danh từ, không có a／the: by bus, by car, by train, by bike,
-      by plane, by taxi. Hỏi How do you go to school? Trả lời I go to school by bus. Ở bài sau sẽ học
-      thêm các động từ take, ride, drive.
+    explanationVi: 'Nói đi bằng phương tiện gì dùng by + danh từ, không có a／the: by bus, by car, by train, by bike, by plane, by taxi. Hỏi How do you go to school? Trả lời I go to school by bus. Ở bài sau sẽ học thêm các động từ take, ride, drive. Ba cách nói dễ lẫn: by bus nói cách đi; on the bus nói đang ở trên xe: I am on the bus; đi bộ thường nói on foot, ít khi nói by foot.'
     level: a1
     examples:
       - en.sentence.i-go-to-school-by-bus
@@ -139,6 +148,31 @@ grammar:
       - en.sentence.the-bank-is-on-the-right
 
 sentences:
+  - key: en.sentence.task.a1.u09.1
+    status: reviewed
+    source: ai
+    text: 'Go straight. Turn right at the bank.'
+    translationVi: 'Đi thẳng. Rẽ phải ở ngân hàng.'
+  - key: en.sentence.task.a1.u09.2
+    status: reviewed
+    source: ai
+    text: 'Go straight. Turn left at the school.'
+    translationVi: 'Đi thẳng. Rẽ trái ở trường học.'
+  - key: en.sentence.task.a1.u09.3
+    status: reviewed
+    source: ai
+    text: 'Go straight. Turn left at the bank.'
+    translationVi: 'Đi thẳng. Rẽ trái ở ngân hàng.'
+  - key: en.sentence.task.a1.u09.4
+    status: reviewed
+    source: ai
+    text: 'The first is the park. The second is the museum. The third is the hospital.'
+    translationVi: 'Chỗ thứ nhất là công viên. Chỗ thứ hai là bảo tàng. Chỗ thứ ba là bệnh viện.'
+  - key: en.sentence.task.a1.u09.5
+    status: reviewed
+    source: ai
+    text: 'Turn right at the school. Then go straight.'
+    translationVi: 'Rẽ phải ở trường học. Sau đó đi thẳng.'
   - key: en.sentence.i-go-to-school-by-bus
     status: reviewed
     source: ai
@@ -198,7 +232,7 @@ sentences:
     status: reviewed
     source: ai
     text: Her father goes by car, and there is a lot of traffic.
-    translationVi: Bố của họ đi bằng ô tô, và giao thông rất đông.
+    translationVi: 'Bố cô ấy đi bằng ô tô, và đường rất đông xe.'
   - key: en.sentence.i-can-swim
     status: reviewed
     source: ai
@@ -340,6 +374,16 @@ passages:
     lesson: en.a1.u09.l01
     kind: reading
     title: Đi làm
+    gist:
+      - 'Mỗi người đi làm bằng phương tiện nào'
+      - 'Vì sao Lan đi làm muộn'
+      - 'Cách mua vé xe buýt'
+      - 'Lan mang đồ uống và nói về bánh cho Mark'
+    question: 'Ai đi làm bằng xe đạp?'
+    answers:
+      - 'Mark'
+      - 'Lan'
+      - 'Bố của Lan'
     status: reviewed
     source: ai
     lines:
@@ -350,6 +394,16 @@ passages:
     lesson: en.a1.u09.l02
     kind: dialogue
     title: Bạn có thể giúp tôi không?
+    gist:
+      - 'Mark nhờ Lan giúp về ngoại ngữ'
+      - 'Lan dạy Mark tiếng Anh'
+      - 'Mark hỏi đường đến Nhật Bản'
+      - 'Hai bạn nói về thời tiết hôm nay'
+    question: 'Ngoại ngữ nào cả hai đều chưa giỏi?'
+    answers:
+      - 'Tiếng Nhật'
+      - 'Tiếng Anh'
+      - 'Tiếng Pháp'
     status: reviewed
     source: ai
     lines:
@@ -362,6 +416,16 @@ passages:
     lesson: en.a1.u09.l03
     kind: dialogue
     title: Nhà ga ở đâu?
+    gist:
+      - 'Mark hỏi đường đến nhà ga'
+      - 'Mark hỏi giờ tàu chạy'
+      - 'Mark mua vé tàu'
+      - 'Mark tìm chìa khoá, Lan giúp'
+    question: 'Đến góc đường thì đi hướng nào?'
+    answers:
+      - 'Rẽ trái'
+      - 'Rẽ phải'
+      - 'Đi thẳng tiếp'
     status: reviewed
     source: ai
     lines:

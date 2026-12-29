@@ -17,6 +17,7 @@ import com.learnflow.backend.learning.dto.response.LessonResponse;
 import com.learnflow.backend.learning.dto.response.ProgressResponse;
 import com.learnflow.backend.learning.dto.response.TestOutResponse;
 import com.learnflow.backend.learning.dto.response.TodayResponse;
+import com.learnflow.backend.learning.dto.response.UnitTestResponse;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -192,6 +193,7 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
     @Test
     void passingThePlacementTest_skipsTheWholeUnit() {
         String token = register();
+        unitTask(token).expectStatus().isEqualTo(409);
 
         client().get()
                 .uri(COURSE + "/units/ja.kana.u01/test")
@@ -200,8 +202,8 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                 .expectStatus()
                 .isOk()
                 .expectBody()
-                .jsonPath("$.kana.length()")
-                .isEqualTo(46)
+                .jsonPath("$.lessons[*].kana[*]")
+                .value(kana -> assertThat((List<?>) kana).hasSize(46))
                 .jsonPath("$.passScore")
                 .isEqualTo(80);
 
@@ -221,6 +223,23 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
         assertThat(result.testedOutLessonKeys()).hasSize(10);
         assertThat(result.nextLessonKey()).isEqualTo("ja.kana.u02.l01");
 
+        // The task closing the unit is open now (D115), its sentences in the order written.
+        unitTask(token)
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.steps.length()")
+                .isEqualTo(2)
+                .jsonPath("$.listen[0].text")
+                .isEqualTo("うみ")
+                .jsonPath("$.model[4].text")
+                .isEqualTo("ふね");
+        client().get()
+                .uri(COURSE + "/units/ja.kana.u01/task")
+                .exchange()
+                .expectStatus()
+                .isUnauthorized();
+
         // 46 tested-out kana must not use up the daily limit of 10 new items.
         client().post()
                 .uri("/api/v1/learning/lessons/ja.kana.u02.l01/complete")
@@ -229,6 +248,57 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                 .exchange()
                 .expectStatus()
                 .isOk();
+    }
+
+    private RestTestClient.ResponseSpec unitTask(String token) {
+        return client().get()
+                .uri(COURSE + "/units/ja.kana.u01/task")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange();
+    }
+
+    @Test
+    void unitTest_hasTheLessonsAndGrammarQuestions_untilTheUnitIsDone() {
+        String token = register();
+        // Units 0 and 1 of N5: only unit 1 has grammar.
+        for (String unit : List.of("ja.n5.u00", "ja.n5.u01")) {
+            String uri = "/api/v1/learning/courses/ja.course.n5/units/" + unit + "/test";
+            UnitTestResponse test =
+                    client().get()
+                            .uri(uri)
+                            .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                            .exchange()
+                            .expectStatus()
+                            .isOk()
+                            .expectBody(UnitTestResponse.class)
+                            .returnResult()
+                            .getResponseBody();
+            assertThat(test.lessons()).isNotEmpty();
+            if (unit.endsWith("u01")) {
+                assertThat(test.grammarQuestions())
+                        .isNotEmpty()
+                        .allSatisfy(q -> {
+                            assertThat(q.options()).contains(q.answer());
+                            assertThat(q.cloze().before() + q.answer() + q.cloze().after())
+                                    .isEqualTo(q.sentence().text());
+                        });
+            } else {
+                assertThat(test.grammarQuestions()).isEmpty();
+            }
+            client().post()
+                    .uri(uri + "-out")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                    .body(Map.of("score", 90))
+                    .exchange()
+                    .expectStatus()
+                    .isOk();
+            client().get()
+                    .uri(uri)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                    .exchange()
+                    .expectStatus()
+                    .isEqualTo(409);
+        }
     }
 
     @Test
@@ -461,8 +531,8 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                 .expectStatus()
                 .isOk()
                 .expectBody()
-                .jsonPath("$.kana.length()")
-                .isEqualTo(208);
+                .jsonPath("$.lessons.length()")
+                .isEqualTo(12);
         client().post()
                 .uri("/api/v1/learning/courses/ja.course.kana/test-out")
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)

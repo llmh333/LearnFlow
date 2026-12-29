@@ -86,8 +86,8 @@ public final class JapaneseRules implements LanguageRules {
 
     /**
      * Pairs that are both grammatical in the example sentences and that a learner at N5 cannot tell
-     * apart from the translation (content review of D63): は/が, の/と, これ/ここ ("đây"), それ/そこ, あれ/あそこ,
-     * and か after です (ですか).
+     * apart from the translation (content review of D63): は/が, の/と, へ/に (駅へ行く, 駅に行く), これ/ここ
+     * ("đây"), それ/そこ, あれ/あそこ, and か after です (ですか).
      */
     @Override
     public Map<String, Set<String>> grammarClozeExclusions() {
@@ -95,6 +95,8 @@ public final class JapaneseRules implements LanguageRules {
                 Map.entry("は", Set.of("が")),
                 Map.entry("が", Set.of("は")),
                 Map.entry("の", Set.of("と")),
+                Map.entry("へ", Set.of("に")),
+                Map.entry("に", Set.of("へ")),
                 Map.entry("これ", Set.of("ここ")),
                 Map.entry("ここ", Set.of("これ")),
                 Map.entry("それ", Set.of("そこ")),

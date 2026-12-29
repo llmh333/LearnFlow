@@ -30,11 +30,11 @@ public record PracticePoolResponse(
             String lessonKey, String lessonTitle, PassageResponse passage) {}
 
     /**
-     * Skills with something to practise (D56): speaking needs sentences; listening, reading and
-     * writing need sentences or kana.
+     * Skills with something to practise (D56): speaking needs sentences (single words are not
+     * recognised reliably); listening, reading and writing need sentences or kana.
      */
     public Set<Skill> openSkills() {
-        if (!sentences.isEmpty()) {
+        if (sentences.stream().anyMatch(s -> !s.sentence().isWord())) {
             return EnumSet.allOf(Skill.class);
         }
         if (!kana.isEmpty()) {

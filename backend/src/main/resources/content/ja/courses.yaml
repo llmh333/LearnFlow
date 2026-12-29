@@ -15,7 +15,7 @@ courses:
   - key: ja.course.n4
     language: ja
     level: n4
-    title: Sơ cấp N4
-    description: Ngữ pháp và từ vựng N4, bắt đầu với thể て.
+    title: Làm quen N4
+    description: Hai bài mở đầu về thể て, chưa phải toàn bộ N4.
     position: 3
     status: reviewed

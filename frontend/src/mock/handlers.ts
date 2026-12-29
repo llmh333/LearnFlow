@@ -13,6 +13,7 @@ import {
   mockTestOut,
   mockTestOutCourse,
   mockToday,
+  mockUnitTask,
   mockUnitTest,
   mockLookup,
   mockDialogues,
@@ -449,6 +450,9 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     }
     if (p.startsWith('/learning/courses/') && parts[4] === 'units' && parts[6] === 'test') {
       return mockUnitTest(parts[3], parts[5]) as T
+    }
+    if (p.startsWith('/learning/courses/') && parts[4] === 'units' && parts[6] === 'task') {
+      return mockUnitTask(parts[3], parts[5]) as T
     }
     if (p.startsWith('/learning/courses/') && parts[4] === 'units' && parts[6] === 'test-out') {
       return mockTestOut(parts[3], parts[5], score) as T

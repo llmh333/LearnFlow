@@ -1,0 +1,872 @@
+units:
+  - key: ja.n5.u11
+    course: ja.course.n5
+    position: 12
+    title: "Giao tiếp và con người"
+    description: "Trả lời, chào hỏi hằng ngày, nói về gia đình, đất nước và nghề nghiệp."
+    canDo:
+      - "Giới thiệu được gia đình: 「父と母は先生です」「子供が二人います」."
+      - "Nói được mình đến từ đâu và làm nghề gì: 「ベトナムから来ました」「会社員です」."
+    task:
+      steps:
+        - 'Hỏi thăm mẹ của một người bạn theo cách lịch sự.'
+        - 'Đến lượt bạn trả lời về mẹ mình. Chọn đúng từ chỉ mẹ khi nói với người ngoài.'
+        - 'Bạn ra khỏi nhà. Nói lời chào của bạn, rồi lời đáp của người ở nhà.'
+      model:
+        - ja.sentence.o-kaasan-wa-o-genki-desu-ka
+        - ja.sentence.task.n5.u11.2
+        - ja.sentence.ittekimasu
+        - ja.sentence.itterasshai
+    status: reviewed
+    lessons:
+      - key: ja.n5.u11.l01
+        title: "Trả lời và cảm ơn"
+        status: reviewed
+        items:
+          - ja.word.hai-2
+          - ja.word.iie
+          - ja.word.ee
+          - ja.word.un
+          - ja.word.arigatou
+          - ja.word.doumo
+          - ja.word.douitashimashite
+          - ja.word.douzo
+          - ja.word.gomennasai
+          - ja.word.onegaishimasu
+          - ja.word.shitsureishimasu
+          - ja.word.daijoubu
+          - ja.sentence.hai-onegaishimasu
+          - ja.sentence.iie-daijoubu-desu
+          - ja.sentence.ee-sou-desu
+          - ja.sentence.un-daijoubu
+          - ja.sentence.arigatou
+          - ja.sentence.gomennasai
+      - key: ja.n5.u11.l02
+        title: "Chào ở nhà và lời chào quen thuộc"
+        status: reviewed
+        items:
+          - ja.word.ohayou
+          - ja.word.oyasuminasai
+          - ja.word.itadakimasu
+          - ja.word.gochisousamadeshita
+          - ja.word.ittekimasu
+          - ja.word.itterasshai
+          - ja.word.tadaima
+          - ja.word.okaerinasai
+          - ja.word.moshimoshi
+          - ja.word.irasshaimase
+          - ja.word.omedetougozaimasu
+          - ja.sentence.ohayou
+          - ja.sentence.oyasuminasai
+          - ja.sentence.itadakimasu
+          - ja.sentence.gochisousamadeshita
+          - ja.sentence.moshimoshi-tanaka-desu
+          - ja.sentence.irasshaimase
+          - ja.sentence.omedetougozaimasu
+      - key: ja.n5.u11.l03
+        title: "Mọi người"
+        status: reviewed
+        items:
+          - ja.word.watashitachi
+          - ja.word.anata
+          - ja.word.kare
+          - ja.word.kanojo
+          - ja.word.minasan
+          - ja.word.minna
+          - ja.word.jibun
+          - ja.word.otoko
+          - ja.word.onna
+          - ja.word.otokonohito
+          - ja.word.onnanohito
+          - ja.word.otokonoko
+          - ja.word.onnanoko
+          - ja.sentence.watashitachi-wa-gakusei-desu
+          - ja.sentence.kore-wa-anata-no-kasa-desu-ka
+          - ja.sentence.kare-wa-sensei-desu
+          - ja.sentence.minna-genki-desu
+          - ja.sentence.jibun-no-heya-ga-hoshii-desu
+          - ja.sentence.minasan-ohayougozaimasu
+          - ja.sentence.ano-otokonohito-wa-nihonjin-desu
+          - ja.sentence.ano-onnanoko-wa-hana-ga-suki-desu
+      - key: ja.n5.u11.l04
+        title: "Gia đình tôi"
+        status: reviewed
+        items:
+          - ja.word.kazoku
+          - ja.word.ryoushin
+          - ja.word.chichi
+          - ja.word.haha
+          - ja.word.ani
+          - ja.word.ane
+          - ja.word.otouto
+          - ja.word.imouto
+          - ja.word.kyoudai
+          - ja.word.sofu
+          - ja.word.sobo
+          - ja.word.ojiisan
+          - ja.word.ojisan
+          - ja.grammar.n-to-n
+          - ja.grammar.o-go
+          - ja.sentence.kazoku-wa-genki-desu
+          - ja.sentence.chichi-to-haha-wa-sensei-desu
+          - ja.sentence.ane-wa-ongaku-ga-suki-desu
+          - ja.sentence.otouto-to-imouto-ga-imasu
+          - ja.sentence.sofu-to-sobo-wa-genki-desu
+          - ja.sentence.ojiisan-wa-shinbun-wo-yomimasu
+          - ja.sentence.ojisan-wa-eigo-no-sensei-desu
+          - ja.sentence.o-kaasan-wa-o-genki-desu-ka
+          - ja.sentence.haha-wa-genki-desu
+          - ja.sentence.o-shigoto-wa-nan-desu-ka
+      - key: ja.n5.u11.l05
+        title: "Vợ chồng và con cái"
+        status: reviewed
+        items:
+          - ja.word.otto
+          - ja.word.tsuma
+          - ja.word.goshujin
+          - ja.word.okusan
+          - ja.word.kodomo
+          - ja.word.otona
+          - ja.word.akachan
+          - ja.word.kekkon
+          - ja.word.toshi
+          - ja.word.hitori
+          - ja.word.futari
+          - ja.word.nin
+          - ja.word.suru
+          - ja.grammar.ga-nin-imasu
+          - ja.grammar.n-suru
+          - ja.sentence.kodomo-ga-futari-imasu
+          - ja.sentence.heya-ni-otona-ga-san-nin-imasu
+          - ja.sentence.otto-wa-kaisha-e-ikimashita
+          - ja.sentence.tsuma-wa-hana-ga-suki-desu
+          - ja.sentence.goshujin-wa-o-genki-desu-ka
+          - ja.sentence.okusan-wa-sensei-desu-ka
+          - ja.sentence.o-toshi-wa-ikutsu-desu-ka
+          - ja.sentence.natsuyasumi-ni-ryokou-wo-shimasu
+      - key: ja.n5.u11.l06
+        title: "Đất nước và ngôn ngữ"
+        status: reviewed
+        items:
+          - ja.word.nihon
+          - ja.word.betonamu
+          - ja.word.chuugoku
+          - ja.word.kankoku
+          - ja.word.amerika
+          - ja.word.igirisu
+          - ja.word.furansu
+          - ja.word.kuni
+          - ja.word.gaikoku
+          - ja.word.gaikokujin
+          - ja.word.nihongo
+          - ja.word.betonamugo
+          - ja.word.chuugokugo
+          - ja.word.kankokugo
+          - ja.grammar.kara-kimashita
+          - ja.sentence.watashi-wa-betonamu-kara-kimashita
+          - ja.sentence.kare-wa-chuugoku-kara-kimashita
+          - ja.sentence.kankoku-no-eiga-ga-suki-desu
+          - ja.sentence.kyonen-furansu-to-igirisu-e-ikimashita
+          - ja.sentence.natsuyasumi-ni-amerika-e-ikitai-desu
+          - ja.sentence.haha-wa-chuugokugo-wo-hanashimasu
+          - ja.sentence.kankokugo-wa-muzukashii-desu-ka
+          - ja.sentence.kore-wa-betonamugo-no-hon-desu
+          - ja.sentence.gaikoku-e-ikitai-desu
+          - ja.sentence.gakkou-ni-gaikokujin-no-sensei-ga-imasu
+      - key: ja.n5.u11.l07
+        title: "Nghề nghiệp"
+        status: reviewed
+        items:
+          - ja.word.shigoto
+          - ja.word.kaishain
+          - ja.word.isha
+          - ja.word.kangoshi
+          - ja.word.tenin
+          - ja.word.keikan
+          - ja.word.omawarisan
+          - ja.word.untenshu
+          - ja.word.kashu
+          - ja.word.daigakusei
+          - ja.word.koukousei
+          - ja.word.ryuugakusei
+          - ja.word.seito
+          - ja.sentence.haha-wa-isha-desu
+          - ja.sentence.ane-wa-kangoshi-desu
+          - ja.sentence.mise-no-naka-ni-tenin-ga-imasu
+          - ja.sentence.eki-no-mae-ni-keikan-ga-imasu
+          - ja.sentence.omawarisan-sumimasen-eki-wa-doko-desu-ka
+          - ja.sentence.otouto-wa-koukousei-desu
+          - ja.sentence.ani-wa-daigakusei-desu
+          - ja.sentence.watashi-wa-ano-kashu-ga-suki-desu
+          - ja.sentence.ojisan-wa-untenshu-desu
+          - ja.sentence.kyoushitsu-ni-seito-ga-juu-nin-imasu
+grammar:
+  - key: ja.grammar.n-to-n
+    status: reviewed
+    source: ai
+    pattern: "N1 と N2"
+    meaningVi: "N1 và N2"
+    explanationVi: "と nối hai danh từ: 父と母 (bố và mẹ). と chỉ nối danh từ, không nối hai câu hay hai động từ. Khác N と V (làm gì cùng ai): ở đây N1 và N2 cùng một vai trò trong câu, trợ từ đứng sau N2: 弟と妹がいます (có em trai và em gái). Còn 友達と映画を見ました là xem phim cùng bạn."
+    level: n5
+    examples:
+      - ja.sentence.chichi-to-haha-wa-sensei-desu
+      - ja.sentence.otouto-to-imouto-ga-imasu
+      - ja.sentence.sofu-to-sobo-wa-genki-desu
+  - key: ja.grammar.o-go
+    status: reviewed
+    source: ai
+    pattern: "お／ご N"
+    meaningVi: "(cách nói lịch sự khi nói về người nghe)"
+    explanationVi: "Thêm お hoặc ご trước danh từ, tính từ khi nói về người nghe để lịch sự: ご両親 (bố mẹ bạn), お元気ですか (bạn có khoẻ không). Không dùng khi nói về mình: trả lời là 元気です. Mỗi từ đi với お hay ご thì học theo từ. Một số từ thường ngày hầu như luôn có お, như お茶. Riêng mẹ: nói về mẹ mình với người ngoài dùng 母; gọi mẹ, hoặc nói về mẹ người khác thì dùng お母さん."
+    level: n5
+    examples:
+      - ja.sentence.go-ryoushin-wa-o-genki-desu-ka
+      - ja.sentence.o-kaasan-wa-o-genki-desu-ka
+      - ja.sentence.o-shigoto-wa-nan-desu-ka
+  - key: ja.grammar.ga-nin-imasu
+    status: reviewed
+    source: ai
+    pattern: "N が Num います"
+    meaningVi: "có … (bao nhiêu) người N"
+    explanationVi: "Nói số người: đặt số người sau が và trước います, không thêm trợ từ sau số: 子供が二人います。 Một người là 一人(ひとり), hai người là 二人(ふたり), từ ba người trở lên dùng số + 人(にん): 三人, 四人(よにん)."
+    level: n5
+    examples:
+      - ja.sentence.kodomo-ga-futari-imasu
+      - ja.sentence.heya-ni-otona-ga-san-nin-imasu
+  - key: ja.grammar.n-suru
+    status: reviewed
+    source: ai
+    pattern: "N (を) します"
+    meaningVi: "làm N"
+    explanationVi: "する là động từ bất quy tắc: します, しません, しました. Ghép với danh từ chỉ hoạt động để thành động từ: 結婚します (kết hôn), 旅行をします (đi du lịch). Nhiều danh từ dùng được cả có を và không có を, nhưng 結婚します không dùng を."
+    level: n5
+    examples:
+      - ja.sentence.kyonen-ane-ga-kekkon-shimashita
+      - ja.sentence.natsuyasumi-ni-ryokou-wo-shimasu
+  - key: ja.grammar.kara-kimashita
+    status: reviewed
+    source: ai
+    pattern: "N から 来ました"
+    meaningVi: "đến từ N"
+    explanationVi: "から chỉ nơi xuất phát. Khi giới thiệu nước mình, nói N から来ました: ベトナムから来ました。"
+    level: n5
+    examples:
+      - ja.sentence.watashi-wa-betonamu-kara-kimashita
+      - ja.sentence.kare-wa-chuugoku-kara-kimashita
+sentences:
+  - key: ja.sentence.task.n5.u11.2
+    status: reviewed
+    source: ai
+    text: 'はい、母は元気です。'
+    reading: 'はい、はははげんきです。'
+    furigana: 'はい、母[はは]は元気[げんき]です。'
+    translationVi: 'Vâng, mẹ tôi khoẻ.'
+  - key: ja.sentence.natsuyasumi-ni-ryokou-wo-shimasu
+    status: reviewed
+    source: ai
+    text: '夏休みに旅行をします。'
+    reading: 'なつやすみにりょこうをします。'
+    furigana: '夏休[なつやす]みに旅行[りょこう]をします。'
+    translationVi: 'Nghỉ hè tôi đi du lịch.'
+  - key: ja.sentence.o-kaasan-wa-o-genki-desu-ka
+    status: reviewed
+    source: ai
+    text: 'お母さんはお元気ですか。'
+    reading: 'おかあさんはおげんきですか。'
+    furigana: 'お母[かあ]さんはお元気[げんき]ですか。'
+    translationVi: 'Mẹ bạn có khoẻ không?'
+  - key: ja.sentence.haha-wa-genki-desu
+    status: reviewed
+    source: ai
+    text: '母は元気です。'
+    reading: 'はははげんきです。'
+    furigana: '母[はは]は元気[げんき]です。'
+    translationVi: 'Mẹ tôi khoẻ.'
+  - key: ja.sentence.hai-onegaishimasu
+    status: reviewed
+    source: learnflow
+    text: "はい、お願いします。"
+    reading: "はい、おねがいします。"
+    furigana: "はい、お願[ねが]いします。"
+    translationVi: "Vâng, nhờ bạn giúp."
+  - key: ja.sentence.iie-daijoubu-desu
+    status: reviewed
+    source: learnflow
+    text: "いいえ、大丈夫です。"
+    reading: "いいえ、だいじょうぶです。"
+    furigana: "いいえ、大丈夫[だいじょうぶ]です。"
+    translationVi: "Không, tôi không sao."
+  - key: ja.sentence.ee-sou-desu
+    status: reviewed
+    source: learnflow
+    text: "ええ、そうです。"
+    reading: "ええ、そうです。"
+    furigana: "ええ、そうです。"
+    translationVi: "Vâng, đúng vậy."
+  - key: ja.sentence.un-daijoubu
+    status: reviewed
+    source: learnflow
+    text: "うん、大丈夫。"
+    reading: "うん、だいじょうぶ。"
+    furigana: "うん、大丈夫[だいじょうぶ]。"
+    translationVi: "Ừ, không sao đâu."
+  - key: ja.sentence.arigatou
+    status: reviewed
+    source: learnflow
+    text: "ありがとう。"
+    reading: "ありがとう。"
+    furigana: "ありがとう。"
+    translationVi: "Cảm ơn nhé."
+  - key: ja.sentence.gomennasai
+    status: reviewed
+    source: learnflow
+    text: "ごめんなさい。"
+    reading: "ごめんなさい。"
+    furigana: "ごめんなさい。"
+    translationVi: "Xin lỗi."
+  - key: ja.sentence.shitsureishimasu
+    status: reviewed
+    source: learnflow
+    text: "失礼します。"
+    reading: "しつれいします。"
+    furigana: "失礼[しつれい]します。"
+    translationVi: "Tôi xin phép."
+  - key: ja.sentence.ocha-wo-douzo
+    status: reviewed
+    source: learnflow
+    text: "お茶をどうぞ。"
+    reading: "おちゃをどうぞ。"
+    furigana: "お茶[ちゃ]をどうぞ。"
+    translationVi: "Mời bạn dùng trà."
+  - key: ja.sentence.doumo-arigatougozaimasu
+    status: reviewed
+    source: learnflow
+    text: "どうもありがとうございます。"
+    reading: "どうもありがとうございます。"
+    furigana: "どうもありがとうございます。"
+    translationVi: "Cảm ơn bạn rất nhiều."
+  - key: ja.sentence.douitashimashite
+    status: reviewed
+    source: learnflow
+    text: "どういたしまして。"
+    reading: "どういたしまして。"
+    furigana: "どういたしまして。"
+    translationVi: "Không có gì."
+  - key: ja.sentence.ohayou
+    status: reviewed
+    source: learnflow
+    text: "おはよう。"
+    reading: "おはよう。"
+    furigana: "おはよう。"
+    translationVi: "Chào buổi sáng."
+  - key: ja.sentence.oyasuminasai
+    status: reviewed
+    source: learnflow
+    text: "おやすみなさい。"
+    reading: "おやすみなさい。"
+    furigana: "おやすみなさい。"
+    translationVi: "Chúc ngủ ngon."
+  - key: ja.sentence.itadakimasu
+    status: reviewed
+    source: learnflow
+    text: "いただきます。"
+    reading: "いただきます。"
+    furigana: "いただきます。"
+    translationVi: "Tôi xin phép dùng bữa."
+  - key: ja.sentence.gochisousamadeshita
+    status: reviewed
+    source: learnflow
+    text: "ごちそうさまでした。"
+    reading: "ごちそうさまでした。"
+    furigana: "ごちそうさまでした。"
+    translationVi: "Cảm ơn vì bữa ăn."
+  - key: ja.sentence.moshimoshi-tanaka-desu
+    status: reviewed
+    source: learnflow
+    text: "もしもし、田中です。"
+    reading: "もしもし、たなかです。"
+    furigana: "もしもし、田中[たなか]です。"
+    translationVi: "A lô, tôi là Tanaka."
+  - key: ja.sentence.irasshaimase
+    status: reviewed
+    source: learnflow
+    text: "いらっしゃいませ。"
+    reading: "いらっしゃいませ。"
+    furigana: "いらっしゃいませ。"
+    translationVi: "Kính chào quý khách."
+  - key: ja.sentence.omedetougozaimasu
+    status: reviewed
+    source: learnflow
+    text: "おめでとうございます。"
+    reading: "おめでとうございます。"
+    furigana: "おめでとうございます。"
+    translationVi: "Xin chúc mừng."
+  - key: ja.sentence.ittekimasu
+    status: reviewed
+    source: learnflow
+    text: "いってきます。"
+    reading: "いってきます。"
+    furigana: "いってきます。"
+    translationVi: "Con đi đây."
+  - key: ja.sentence.itterasshai
+    status: reviewed
+    source: learnflow
+    text: "いってらっしゃい。"
+    reading: "いってらっしゃい。"
+    furigana: "いってらっしゃい。"
+    translationVi: "Con đi cẩn thận nhé."
+  - key: ja.sentence.tadaima
+    status: reviewed
+    source: learnflow
+    text: "ただいま。"
+    reading: "ただいま。"
+    furigana: "ただいま。"
+    translationVi: "Con về rồi."
+  - key: ja.sentence.okaerinasai
+    status: reviewed
+    source: learnflow
+    text: "おかえりなさい。"
+    reading: "おかえりなさい。"
+    furigana: "おかえりなさい。"
+    translationVi: "Con về rồi à."
+  - key: ja.sentence.watashitachi-wa-gakusei-desu
+    status: reviewed
+    source: learnflow
+    text: "私たちは学生です。"
+    reading: "わたしたちはがくせいです。"
+    furigana: "私[わたし]たちは学生[がくせい]です。"
+    translationVi: "Chúng tôi là sinh viên."
+  - key: ja.sentence.kore-wa-anata-no-kasa-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "これはあなたの傘ですか。"
+    reading: "これはあなたのかさですか。"
+    furigana: "これはあなたの傘[かさ]ですか。"
+    translationVi: "Đây là ô của bạn à?"
+  - key: ja.sentence.kare-wa-sensei-desu
+    status: reviewed
+    source: learnflow
+    text: "彼は先生です。"
+    reading: "かれはせんせいです。"
+    furigana: "彼[かれ]は先生[せんせい]です。"
+    translationVi: "Anh ấy là giáo viên."
+  - key: ja.sentence.minna-genki-desu
+    status: reviewed
+    source: learnflow
+    text: "みんな元気です。"
+    reading: "みんなげんきです。"
+    furigana: "みんな元気[げんき]です。"
+    translationVi: "Mọi người đều khoẻ."
+  - key: ja.sentence.jibun-no-heya-ga-hoshii-desu
+    status: reviewed
+    source: learnflow
+    text: "自分の部屋が欲しいです。"
+    reading: "じぶんのへやがほしいです。"
+    furigana: "自分[じぶん]の部屋[へや]が欲[ほ]しいです。"
+    translationVi: "Tôi muốn có phòng riêng của mình."
+  - key: ja.sentence.minasan-ohayougozaimasu
+    status: reviewed
+    source: learnflow
+    text: "皆さん、おはようございます。"
+    reading: "みなさん、おはようございます。"
+    furigana: "皆[みな]さん、おはようございます。"
+    translationVi: "Chào buổi sáng mọi người."
+  - key: ja.sentence.ano-otokonohito-wa-nihonjin-desu
+    status: reviewed
+    source: learnflow
+    text: "あの男の人は日本人です。"
+    reading: "あのおとこのひとはにほんじんです。"
+    furigana: "あの男[おとこ]の人[ひと]は日本人[にほんじん]です。"
+    translationVi: "Người đàn ông kia là người Nhật."
+  - key: ja.sentence.ano-onnanoko-wa-hana-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "あの女の子は花が好きです。"
+    reading: "あのおんなのこははながすきです。"
+    furigana: "あの女[おんな]の子[こ]は花[はな]が好[す]きです。"
+    translationVi: "Bé gái kia thích hoa."
+  - key: ja.sentence.ano-onnanohito-wa-dare-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "あの女の人は誰ですか。"
+    reading: "あのおんなのひとはだれですか。"
+    furigana: "あの女[おんな]の人[ひと]は誰[だれ]ですか。"
+    translationVi: "Người phụ nữ kia là ai vậy?"
+  - key: ja.sentence.kanojo-wa-watashi-no-tomodachi-desu
+    status: reviewed
+    source: learnflow
+    text: "彼女は私の友達です。"
+    reading: "かのじょはわたしのともだちです。"
+    furigana: "彼女[かのじょ]は私[わたし]の友達[ともだち]です。"
+    translationVi: "Cô ấy là bạn tôi."
+  - key: ja.sentence.ano-otokonoko-wa-dare-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "あの男の子は誰ですか。"
+    reading: "あのおとこのこはだれですか。"
+    furigana: "あの男[おとこ]の子[こ]は誰[だれ]ですか。"
+    translationVi: "Còn cậu bé kia là ai?"
+  - key: ja.sentence.ano-otokonoko-mo-watashi-no-tomodachi-desu
+    status: reviewed
+    source: learnflow
+    text: "あの男の子も私の友達です。"
+    reading: "あのおとこのこもわたしのともだちです。"
+    furigana: "あの男[おとこ]の子[こ]も私[わたし]の友達[ともだち]です。"
+    translationVi: "Cậu bé kia cũng là bạn tôi."
+  - key: ja.sentence.kazoku-wa-genki-desu
+    status: reviewed
+    source: learnflow
+    text: "家族は元気です。"
+    reading: "かぞくはげんきです。"
+    furigana: "家族[かぞく]は元気[げんき]です。"
+    translationVi: "Gia đình tôi khoẻ."
+  - key: ja.sentence.chichi-to-haha-wa-sensei-desu
+    status: reviewed
+    source: learnflow
+    text: "父と母は先生です。"
+    reading: "ちちとはははせんせいです。"
+    furigana: "父[ちち]と母[はは]は先生[せんせい]です。"
+    translationVi: "Bố và mẹ tôi là giáo viên."
+  - key: ja.sentence.ane-wa-ongaku-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "姉は音楽が好きです。"
+    reading: "あねはおんがくがすきです。"
+    furigana: "姉[あね]は音楽[おんがく]が好[す]きです。"
+    translationVi: "Chị gái tôi thích âm nhạc."
+  - key: ja.sentence.otouto-to-imouto-ga-imasu
+    status: reviewed
+    source: learnflow
+    text: "弟と妹がいます。"
+    reading: "おとうとといもうとがいます。"
+    furigana: "弟[おとうと]と妹[いもうと]がいます。"
+    translationVi: "Tôi có em trai và em gái."
+  - key: ja.sentence.sofu-to-sobo-wa-genki-desu
+    status: reviewed
+    source: learnflow
+    text: "祖父と祖母は元気です。"
+    reading: "そふとそぼはげんきです。"
+    furigana: "祖父[そふ]と祖母[そぼ]は元気[げんき]です。"
+    translationVi: "Ông và bà tôi khoẻ."
+  - key: ja.sentence.ojiisan-wa-shinbun-wo-yomimasu
+    status: reviewed
+    source: learnflow
+    text: "おじいさんは新聞を読みます。"
+    reading: "おじいさんはしんぶんをよみます。"
+    furigana: "おじいさんは新聞[しんぶん]を読[よ]みます。"
+    translationVi: "Ông đọc báo."
+  - key: ja.sentence.ojisan-wa-eigo-no-sensei-desu
+    status: reviewed
+    source: learnflow
+    text: "おじさんは英語の先生です。"
+    reading: "おじさんはえいごのせんせいです。"
+    furigana: "おじさんは英語[えいご]の先生[せんせい]です。"
+    translationVi: "Chú tôi là giáo viên tiếng Anh."
+  - key: ja.sentence.kyoudai-ga-imasu-ka
+    status: reviewed
+    source: learnflow
+    text: "兄弟がいますか。"
+    reading: "きょうだいがいますか。"
+    furigana: "兄弟[きょうだい]がいますか。"
+    translationVi: "Bạn có anh chị em không?"
+  - key: ja.sentence.hai-ani-to-imouto-ga-imasu
+    status: reviewed
+    source: learnflow
+    text: "はい、兄と妹がいます。"
+    reading: "はい、あにといもうとがいます。"
+    furigana: "はい、兄[あに]と妹[いもうと]がいます。"
+    translationVi: "Có, tôi có anh trai và em gái."
+  - key: ja.sentence.go-ryoushin-wa-o-genki-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "ご両親はお元気ですか。"
+    reading: "ごりょうしんはおげんきですか。"
+    furigana: "ご両親[りょうしん]はお元気[げんき]ですか。"
+    translationVi: "Bố mẹ bạn có khoẻ không?"
+  - key: ja.sentence.hai-genki-desu
+    status: reviewed
+    source: learnflow
+    text: "はい、元気です。"
+    reading: "はい、げんきです。"
+    furigana: "はい、元気[げんき]です。"
+    translationVi: "Vâng, bố mẹ tôi khoẻ."
+  - key: ja.sentence.kodomo-ga-futari-imasu
+    status: reviewed
+    source: learnflow
+    text: "子供が二人います。"
+    reading: "こどもがふたりいます。"
+    furigana: "子供[こども]が二人[ふたり]います。"
+    translationVi: "Tôi có hai con."
+  - key: ja.sentence.heya-ni-otona-ga-san-nin-imasu
+    status: reviewed
+    source: learnflow
+    text: "部屋に大人が三人います。"
+    reading: "へやにおとながさんにんいます。"
+    furigana: "部屋[へや]に大人[おとな]が三人[さんにん]います。"
+    translationVi: "Trong phòng có ba người lớn."
+  - key: ja.sentence.otto-wa-kaisha-e-ikimashita
+    status: reviewed
+    source: learnflow
+    text: "夫は会社へ行きました。"
+    reading: "おっとはかいしゃへいきました。"
+    furigana: "夫[おっと]は会社[かいしゃ]へ行[い]きました。"
+    translationVi: "Chồng tôi đã đến công ty."
+  - key: ja.sentence.tsuma-wa-hana-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "妻は花が好きです。"
+    reading: "つまははながすきです。"
+    furigana: "妻[つま]は花[はな]が好[す]きです。"
+    translationVi: "Vợ tôi thích hoa."
+  - key: ja.sentence.goshujin-wa-o-genki-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "ご主人はお元気ですか。"
+    reading: "ごしゅじんはおげんきですか。"
+    furigana: "ご主人[しゅじん]はお元気[げんき]ですか。"
+    translationVi: "Chồng chị có khoẻ không?"
+  - key: ja.sentence.okusan-wa-sensei-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "奥さんは先生ですか。"
+    reading: "おくさんはせんせいですか。"
+    furigana: "奥[おく]さんは先生[せんせい]ですか。"
+    translationVi: "Vợ anh là giáo viên à?"
+  - key: ja.sentence.o-toshi-wa-ikutsu-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "お年はいくつですか。"
+    reading: "おとしはいくつですか。"
+    furigana: "お年[とし]はいくつですか。"
+    translationVi: "Bạn bao nhiêu tuổi?"
+  - key: ja.sentence.kyonen-ane-ga-kekkon-shimashita
+    status: reviewed
+    source: learnflow
+    text: "去年、姉が結婚しました。"
+    reading: "きょねん、あねがけっこんしました。"
+    furigana: "去年[きょねん]、姉[あね]が結婚[けっこん]しました。"
+    translationVi: "Năm ngoái chị gái tôi đã kết hôn."
+  - key: ja.sentence.ane-no-otto-wa-nihonjin-desu
+    status: reviewed
+    source: learnflow
+    text: "姉の夫は日本人です。"
+    reading: "あねのおっとはにほんじんです。"
+    furigana: "姉[あね]の夫[おっと]は日本人[にほんじん]です。"
+    translationVi: "Chồng chị là người Nhật."
+  - key: ja.sentence.ane-wa-kodomo-ga-hitori-imasu
+    status: reviewed
+    source: learnflow
+    text: "姉は子供が一人います。"
+    reading: "あねはこどもがひとりいます。"
+    furigana: "姉[あね]は子供[こども]が一人[ひとり]います。"
+    translationVi: "Chị có một con."
+  - key: ja.sentence.akachan-wa-genki-desu
+    status: reviewed
+    source: learnflow
+    text: "赤ちゃんは元気です。"
+    reading: "あかちゃんはげんきです。"
+    furigana: "赤[あか]ちゃんは元気[げんき]です。"
+    translationVi: "Em bé khoẻ."
+  - key: ja.sentence.watashi-wa-betonamu-kara-kimashita
+    status: reviewed
+    source: learnflow
+    text: "私はベトナムから来ました。"
+    reading: "わたしはベトナムからきました。"
+    furigana: "私[わたし]はベトナムから来[き]ました。"
+    translationVi: "Tôi đến từ Việt Nam."
+  - key: ja.sentence.kare-wa-chuugoku-kara-kimashita
+    status: reviewed
+    source: learnflow
+    text: "彼は中国から来ました。"
+    reading: "かれはちゅうごくからきました。"
+    furigana: "彼[かれ]は中国[ちゅうごく]から来[き]ました。"
+    translationVi: "Anh ấy đến từ Trung Quốc."
+  - key: ja.sentence.kankoku-no-eiga-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "韓国の映画が好きです。"
+    reading: "かんこくのえいががすきです。"
+    furigana: "韓国[かんこく]の映画[えいが]が好[す]きです。"
+    translationVi: "Tôi thích phim Hàn Quốc."
+  - key: ja.sentence.kyonen-furansu-to-igirisu-e-ikimashita
+    status: reviewed
+    source: learnflow
+    text: "去年、フランスとイギリスへ行きました。"
+    reading: "きょねん、フランスとイギリスへいきました。"
+    furigana: "去年[きょねん]、フランスとイギリスへ行[い]きました。"
+    translationVi: "Năm ngoái tôi đã đi Pháp và Anh."
+  - key: ja.sentence.natsuyasumi-ni-amerika-e-ikitai-desu
+    status: reviewed
+    source: learnflow
+    text: "夏休みにアメリカへ行きたいです。"
+    reading: "なつやすみにアメリカへいきたいです。"
+    furigana: "夏休[なつやす]みにアメリカへ行[い]きたいです。"
+    translationVi: "Kỳ nghỉ hè, tôi muốn đi Mỹ."
+  - key: ja.sentence.haha-wa-chuugokugo-wo-hanashimasu
+    status: reviewed
+    source: learnflow
+    text: "母は中国語を話します。"
+    reading: "はははちゅうごくごをはなします。"
+    furigana: "母[はは]は中国語[ちゅうごくご]を話[はな]します。"
+    translationVi: "Mẹ tôi nói tiếng Trung."
+  - key: ja.sentence.kankokugo-wa-muzukashii-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "韓国語は難しいですか。"
+    reading: "かんこくごはむずかしいですか。"
+    furigana: "韓国語[かんこくご]は難[むずか]しいですか。"
+    translationVi: "Tiếng Hàn có khó không?"
+  - key: ja.sentence.kore-wa-betonamugo-no-hon-desu
+    status: reviewed
+    source: learnflow
+    text: "これはベトナム語の本です。"
+    reading: "これはベトナムごのほんです。"
+    furigana: "これはベトナム語[ご]の本[ほん]です。"
+    translationVi: "Đây là sách tiếng Việt."
+  - key: ja.sentence.gaikoku-e-ikitai-desu
+    status: reviewed
+    source: learnflow
+    text: "外国へ行きたいです。"
+    reading: "がいこくへいきたいです。"
+    furigana: "外国[がいこく]へ行[い]きたいです。"
+    translationVi: "Tôi muốn đi nước ngoài."
+  - key: ja.sentence.gakkou-ni-gaikokujin-no-sensei-ga-imasu
+    status: reviewed
+    source: learnflow
+    text: "学校に外国人の先生がいます。"
+    reading: "がっこうにがいこくじんのせんせいがいます。"
+    furigana: "学校[がっこう]に外国人[がいこくじん]の先生[せんせい]がいます。"
+    translationVi: "Ở trường có giáo viên người nước ngoài."
+  - key: ja.sentence.mai-san-no-kuni-wa-doko-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "マイさんの国はどこですか。"
+    reading: "マイさんのくにはどこですか。"
+    furigana: "マイさんの国[くに]はどこですか。"
+    translationVi: "Mai đến từ nước nào?"
+  - key: ja.sentence.betonamu-desu
+    status: reviewed
+    source: learnflow
+    text: "ベトナムです。"
+    reading: "ベトナムです。"
+    furigana: "ベトナムです。"
+    translationVi: "Việt Nam."
+  - key: ja.sentence.nihon-ga-suki-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "日本が好きですか。"
+    reading: "にほんがすきですか。"
+    furigana: "日本[にほん]が好[す]きですか。"
+    translationVi: "Bạn có thích Nhật Bản không?"
+  - key: ja.sentence.hai-nihongo-mo-omoshiroi-desu
+    status: reviewed
+    source: learnflow
+    text: "はい。日本語も面白いです。"
+    reading: "はい。にほんごもおもしろいです。"
+    furigana: "はい。日本語[にほんご]も面白[おもしろ]いです。"
+    translationVi: "Có. Tiếng Nhật cũng thú vị."
+  - key: ja.sentence.haha-wa-isha-desu
+    status: reviewed
+    source: learnflow
+    text: "母は医者です。"
+    reading: "はははいしゃです。"
+    furigana: "母[はは]は医者[いしゃ]です。"
+    translationVi: "Mẹ tôi là bác sĩ."
+  - key: ja.sentence.ane-wa-kangoshi-desu
+    status: reviewed
+    source: learnflow
+    text: "姉は看護師です。"
+    reading: "あねはかんごしです。"
+    furigana: "姉[あね]は看護師[かんごし]です。"
+    translationVi: "Chị gái tôi là y tá."
+  - key: ja.sentence.mise-no-naka-ni-tenin-ga-imasu
+    status: reviewed
+    source: learnflow
+    text: "店の中に店員がいます。"
+    reading: "みせのなかにてんいんがいます。"
+    furigana: "店[みせ]の中[なか]に店員[てんいん]がいます。"
+    translationVi: "Trong cửa hàng có nhân viên."
+  - key: ja.sentence.eki-no-mae-ni-keikan-ga-imasu
+    status: reviewed
+    source: learnflow
+    text: "駅の前に警官がいます。"
+    reading: "えきのまえにけいかんがいます。"
+    furigana: "駅[えき]の前[まえ]に警官[けいかん]がいます。"
+    translationVi: "Trước nhà ga có cảnh sát."
+  - key: ja.sentence.omawarisan-sumimasen-eki-wa-doko-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "おまわりさん、すみません。駅はどこですか。"
+    reading: "おまわりさん、すみません。えきはどこですか。"
+    furigana: "おまわりさん、すみません。駅[えき]はどこですか。"
+    translationVi: "Chú cảnh sát ơi, xin lỗi, nhà ga ở đâu ạ?"
+  - key: ja.sentence.otouto-wa-koukousei-desu
+    status: reviewed
+    source: learnflow
+    text: "弟は高校生です。"
+    reading: "おとうとはこうこうせいです。"
+    furigana: "弟[おとうと]は高校生[こうこうせい]です。"
+    translationVi: "Em trai tôi là học sinh cấp ba."
+  - key: ja.sentence.ani-wa-daigakusei-desu
+    status: reviewed
+    source: learnflow
+    text: "兄は大学生です。"
+    reading: "あにはだいがくせいです。"
+    furigana: "兄[あに]は大学生[だいがくせい]です。"
+    translationVi: "Anh trai tôi là sinh viên đại học."
+  - key: ja.sentence.watashi-wa-ano-kashu-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "私はあの歌手が好きです。"
+    reading: "わたしはあのかしゅがすきです。"
+    furigana: "私[わたし]はあの歌手[かしゅ]が好[す]きです。"
+    translationVi: "Tôi thích ca sĩ đó."
+  - key: ja.sentence.ojisan-wa-untenshu-desu
+    status: reviewed
+    source: learnflow
+    text: "おじさんは運転手です。"
+    reading: "おじさんはうんてんしゅです。"
+    furigana: "おじさんは運転手[うんてんしゅ]です。"
+    translationVi: "Chú tôi là tài xế."
+  - key: ja.sentence.kyoushitsu-ni-seito-ga-juu-nin-imasu
+    status: reviewed
+    source: learnflow
+    text: "教室に生徒が十人います。"
+    reading: "きょうしつにせいとがじゅうにんいます。"
+    furigana: "教室[きょうしつ]に生徒[せいと]が十人[じゅうにん]います。"
+    translationVi: "Trong lớp có mười học sinh."
+  - key: ja.sentence.o-shigoto-wa-nan-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "お仕事は何ですか。"
+    reading: "おしごとはなんですか。"
+    furigana: "お仕事[しごと]は何[なん]ですか。"
+    translationVi: "Bạn làm nghề gì?"
+  - key: ja.sentence.watashi-wa-ryuugakusei-desu-o-shigoto-wa-nan-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "私は留学生です。お仕事は何ですか。"
+    reading: "わたしはりゅうがくせいです。おしごとはなんですか。"
+    furigana: "私[わたし]は留学生[りゅうがくせい]です。お仕事[しごと]は何[なん]ですか。"
+    translationVi: "Tôi là du học sinh. Còn anh làm nghề gì?"
+  - key: ja.sentence.kaishain-desu
+    status: reviewed
+    source: learnflow
+    text: "会社員です。"
+    reading: "かいしゃいんです。"
+    furigana: "会社員[かいしゃいん]です。"
+    translationVi: "Tôi là nhân viên công ty."
+  - key: ja.sentence.mainichi-hatarakimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "毎日、働きますか。"
+    reading: "まいにち、はたらきますか。"
+    furigana: "毎日[まいにち]、働[はたら]きますか。"
+    translationVi: "Ngày nào anh cũng làm việc à?"
+  - key: ja.sentence.iie-doyoubi-to-nichiyoubi-wa-yasumi-desu
+    status: reviewed
+    source: learnflow
+    text: "いいえ、土曜日と日曜日は休みです。"
+    reading: "いいえ、どようびとにちようびはやすみです。"
+    furigana: "いいえ、土曜日[どようび]と日曜日[にちようび]は休[やす]みです。"
+    translationVi: "Không, thứ Bảy và Chủ nhật tôi nghỉ."

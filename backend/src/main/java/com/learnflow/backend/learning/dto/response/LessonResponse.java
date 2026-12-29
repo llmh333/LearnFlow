@@ -7,6 +7,7 @@ import com.learnflow.backend.curriculum.dto.response.PassageResponse;
 import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.learning.domain.LessonState;
+import com.learnflow.backend.srs.dto.response.GrammarQuestionResponse;
 import java.util.List;
 
 /** An open lesson ready to play, its items grouped by type in lesson order. */
@@ -21,4 +22,5 @@ public record LessonResponse(
         List<HanCharacterItemResponse> characters,
         List<GrammarItemResponse> grammar,
         List<SentenceItemResponse> sentences,
-        PassageResponse passage) {}
+        PassageResponse passage,
+        List<GrammarQuestionResponse> grammarQuestions) {}

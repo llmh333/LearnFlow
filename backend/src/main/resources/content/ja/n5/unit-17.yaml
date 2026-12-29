@@ -1,0 +1,818 @@
+units:
+  - key: ja.n5.u17
+    course: ja.course.n5
+    position: 18
+    title: "Đi lại trong thành phố"
+    description: "Nói về phương tiện, vị trí, chỉ đường, cửa hàng và nơi công cộng."
+    canDo:
+      - "Nói được mình đi bằng gì: 「電車で会社へ行きます」."
+      - "Hỏi và chỉ đường được: 「信号を左に曲がります」「橋を渡ります」."
+    task:
+      steps:
+        - 'Bạn muốn đọc sách. Nghe chỉ đường và cho biết nơi cần đến ở bên trái hay bên phải.'
+        - 'Kể lại đường đi cho người khác, bắt đầu bằng việc lên xe buýt ở nhà ga.'
+        - 'Nói bạn đến đó để làm gì.'
+      listen:
+        - ja.sentence.task.n5.u17.1
+        - ja.sentence.task.n5.u17.2
+      model:
+        - ja.sentence.task.n5.u17.3
+        - ja.sentence.task.n5.u17.4
+        - ja.sentence.task.n5.u17.5
+        - ja.sentence.task.n5.u17.6
+    status: reviewed
+    lessons:
+      - key: ja.n5.u17.l01
+        title: "Phương tiện"
+        status: reviewed
+        items:
+          - ja.word.densha
+          - ja.word.chikatetsu
+          - ja.word.shinkansen
+          - ja.word.basu
+          - ja.word.basutei
+          - ja.word.takushii
+          - ja.word.jitensha
+          - ja.word.baiku
+          - ja.word.fune
+          - ja.word.noru
+          - ja.word.oriru
+          - ja.word.aruku
+          - ja.grammar.ni-norimasu
+          - ja.sentence.densha-de-kaisha-e-ikimasu
+          - ja.sentence.maiasa-basu-ni-norimasu
+          - ja.sentence.tsugi-no-eki-de-densha-wo-orimasu
+          - ja.sentence.shinkansen-wa-totemo-hayai-desu
+          - ja.sentence.basutei-wa-gakkou-no-mae-desu
+          - ja.sentence.nimotsu-ga-ooi-desu-kara-takushii-de-kaerimashou
+          - ja.sentence.otouto-wa-jitensha-de-gakkou-e-ikimasu
+          - ja.sentence.betonamu-wa-baiku-ga-ooi-desu
+          - ja.sentence.fune-ni-noritai-desu
+      - key: ja.n5.u17.l02
+        title: "Phương hướng và vị trí"
+        status: reviewed
+        items:
+          - ja.word.higashi
+          - ja.word.nishi
+          - ja.word.minami
+          - ja.word.kita
+          - ja.word.migi
+          - ja.word.hidari
+          - ja.word.aida
+          - ja.word.yoko
+          - ja.word.chikaku
+          - ja.word.mukou
+          - ja.word.tokoro
+          - ja.sentence.eki-no-higashi-ni-daigaku-ga-arimasu
+          - ja.sentence.gakkou-wa-machi-no-nishi-ni-arimasu
+          - ja.sentence.nihon-no-minami-wa-atatakai-desu
+          - ja.sentence.ginkou-no-migi-ni-mise-ga-arimasu
+          - ja.sentence.toire-wa-kaidan-no-hidari-desu
+          - ja.sentence.teeburu-no-yoko-ni-isu-ga-arimasu
+          - ja.sentence.byouin-wa-eki-no-mukou-desu
+          - ja.sentence.koko-wa-shizukana-tokoro-desu
+      - key: ja.n5.u17.l03
+        title: "Chỉ đường"
+        status: reviewed
+        items:
+          - ja.word.michi
+          - ja.word.kado
+          - ja.word.hashi-2
+          - ja.word.kousaten
+          - ja.word.shingou
+          - ja.word.massugu
+          - ja.word.magaru
+          - ja.word.wataru
+          - ja.word.tomaru
+          - ja.word.tomeru
+          - ja.word.chuushajou
+          - ja.grammar.basho-wo
+          - ja.sentence.kono-michi-wa-semai-desu
+          - ja.sentence.tsugi-no-kado-wo-migi-ni-magarimasu
+          - ja.sentence.kousaten-de-kuruma-ga-tomarimashita
+          - ja.sentence.chuushajou-ni-kuruma-wo-tomemasu
+      - key: ja.n5.u17.l04
+        title: "Cửa hàng"
+        status: reviewed
+        items:
+          - ja.word.tatemono
+          - ja.word.biru
+          - ja.word.depaato
+          - ja.word.suupaa
+          - ja.word.konbini
+          - ja.word.honya
+          - ja.word.hanaya
+          - ja.word.yaoya
+          - ja.word.yakkyoku
+          - ja.word.uru
+          - ja.word.kaimono
+          - ja.grammar.ni-ikimasu
+          - ja.sentence.honya-e-jisho-wo-kaini-ikimashita
+          - ja.sentence.ano-takai-biru-wa-ginkou-desu
+          - ja.sentence.kore-wa-machi-de-ichiban-furui-tatemono-desu
+          - ja.sentence.suupaa-de-yasai-wo-kaimashita
+          - ja.sentence.ani-wa-kuruma-wo-urimashita
+          - ja.sentence.hanaya-wa-eki-no-mae-ni-arimasu
+          - ja.sentence.yaoya-no-ringo-wa-amai-desu
+          - ja.sentence.yakkyoku-wa-byouin-no-yoko-ni-arimasu
+          - ja.sentence.uchi-no-chikaku-ni-konbini-ga-arimasu
+      - key: ja.n5.u17.l05
+        title: "Nơi công cộng"
+        status: reviewed
+        items:
+          - ja.word.kouen
+          - ja.word.doubutsuen
+          - ja.word.bijutsukan
+          - ja.word.eigakan
+          - ja.word.hoteru
+          - ja.word.kuukou
+          - ja.word.taishikan
+          - ja.word.kouban
+          - ja.word.keisatsu
+          - ja.word.koujou
+          - ja.word.puuru
+          - ja.word.uketsuke
+          - ja.sentence.eigakan-wa-eki-no-chikaku-ni-arimasu
+          - ja.sentence.kono-hoteru-wa-shizuka-desu
+          - ja.sentence.kuukou-made-takushii-de-ikimashita
+          - ja.sentence.ashita-taishikan-e-ikimasu
+          - ja.sentence.kouban-wa-kousaten-no-kado-ni-arimasu
+          - ja.sentence.keisatsu-ni-denwa-wo-shimashita
+          - ja.sentence.kono-machi-wa-koujou-ga-ooi-desu
+          - ja.sentence.natsu-wa-yoku-puuru-e-ikimasu
+          - ja.sentence.uketsuke-wa-doko-desu-ka
+      - key: ja.n5.u17.l06
+        title: "Lối vào và lối ra"
+        status: reviewed
+        items:
+          - ja.word.iriguchi
+          - ja.word.deguchi
+          - ja.word.kai-2
+          - ja.word.osu
+          - ja.word.hiku
+          - ja.word.kochira
+          - ja.word.sochira
+          - ja.word.achira
+          - ja.word.dochira
+          - ja.word.deru
+          - ja.sentence.deguchi-wa-achira-desu
+          - ja.sentence.uketsuke-wa-sochira-desu
+          - ja.sentence.kyoushitsu-wa-sangai-ni-arimasu
+          - ja.sentence.kono-doa-wa-oshimasu
+          - ja.sentence.ano-doa-wa-hikimasu
+          - ja.sentence.hachi-ji-ni-ie-wo-demasu
+      - key: ja.n5.u17.l07
+        title: "Đi chơi xa"
+        status: reviewed
+        items:
+          - ja.word.tsuku-2
+          - ja.word.dekakeru
+          - ja.word.isogu
+          - ja.word.tomaru-2
+          - ja.word.hashiru
+          - ja.word.tobu
+          - ja.word.hajimete
+          - ja.word.meetoru
+          - ja.word.kiro
+          - ja.word.kai
+          - ja.sentence.shuumatsu-kazoku-to-dekakemasu
+          - ja.sentence.jikan-ga-arimasen-kara-isogimashou
+          - ja.sentence.maiasa-kouen-de-hashirimasu
+          - ja.sentence.tori-ga-tobimashita
+          - ja.sentence.eki-made-hyaku-meetoru-desu
+          - ja.sentence.okome-wo-go-kiro-kaimashita
+          - ja.sentence.kyonen-nihon-e-san-kai-ikimashita
+grammar:
+  - key: ja.grammar.ni-norimasu
+    status: reviewed
+    source: ai
+    pattern: "N に 乗ります ・ N を 降ります"
+    meaningVi: "lên (đi) N ／ xuống N"
+    explanationVi: "Lên xe, tàu dùng に: バスに乗ります. Xuống xe, tàu dùng を: 電車を降ります. Muốn nói đi đâu bằng phương tiện gì thì dùng で: 電車で行きます. Đi bộ thì dùng động từ 歩きます: 駅から会社まで歩きます."
+    level: n5
+    examples:
+      - ja.sentence.maiasa-basu-ni-norimasu
+      - ja.sentence.tsugi-no-eki-de-densha-wo-orimasu
+  - key: ja.grammar.basho-wo
+    status: reviewed
+    source: ai
+    pattern: "Nơi chốn を 行きます／渡ります／曲がります"
+    meaningVi: "đi theo ／ đi qua ／ rẽ ở (nơi chốn)"
+    explanationVi: "Với động từ di chuyển, を chỉ nơi mình đi qua: 道を行きます, 橋を渡ります, 角を曲がります. Hướng rẽ đi với に: 右に曲がります (rẽ phải), 左に曲がります (rẽ trái). Khác với で: で chỉ nơi làm một việc."
+    level: n5
+    examples:
+      - ja.sentence.tsugi-no-kado-wo-migi-ni-magarimasu
+      - ja.sentence.kono-michi-wo-massugu-ikimasu
+  - key: ja.grammar.ni-ikimasu
+    status: reviewed
+    source: ai
+    pattern: "N1 へ N2 を V ます-bỏ + に 行きます ・ N1 へ N に 行きます"
+    meaningVi: "đi đến N1 để V ／ để làm N"
+    explanationVi: "Nói mục đích đi: bỏ ます của động từ rồi thêm に行きます: 買います → 買いに行きます. Danh từ chỉ hoạt động thì thêm に luôn: 買い物に行きます. Có thể thay 行きます bằng 来ます, 帰ります."
+    level: n5
+    examples:
+      - ja.sentence.honya-e-jisho-wo-kaini-ikimashita
+      - ja.sentence.tomodachi-to-depaato-e-kaimono-ni-ikimashita
+sentences:
+  - key: ja.sentence.task.n5.u17.1
+    status: reviewed
+    source: ai
+    text: 'この道をまっすぐ行きます。信号を右に曲がります。'
+    reading: 'このみちをまっすぐいきます。しんごうをみぎにまがります。'
+    furigana: 'この道[みち]をまっすぐ行[い]きます。信号[しんごう]を右[みぎ]に曲[ま]がります。'
+    translationVi: 'Đi thẳng đường này. Rẽ phải ở đèn giao thông.'
+  - key: ja.sentence.task.n5.u17.2
+    status: reviewed
+    source: ai
+    text: '橋を渡ります。左に銀行、右に図書館があります。'
+    reading: 'はしをわたります。ひだりにぎんこう、みぎにとしょかんがあります。'
+    furigana: '橋[はし]を渡[わた]ります。左[ひだり]に銀行[ぎんこう]、右[みぎ]に図書館[としょかん]があります。'
+    translationVi: 'Đi qua cầu. Bên trái có ngân hàng, bên phải có thư viện.'
+  - key: ja.sentence.task.n5.u17.3
+    status: reviewed
+    source: ai
+    text: '図書館は右です。'
+    reading: 'としょかんはみぎです。'
+    furigana: '図書館[としょかん]は右[みぎ]です。'
+    translationVi: 'Thư viện ở bên phải.'
+  - key: ja.sentence.task.n5.u17.4
+    status: reviewed
+    source: ai
+    text: '駅でバスに乗ります。'
+    reading: 'えきでバスにのります。'
+    furigana: '駅[えき]でバスに乗[の]ります。'
+    translationVi: 'Tôi lên xe buýt ở nhà ga.'
+  - key: ja.sentence.task.n5.u17.5
+    status: reviewed
+    source: ai
+    text: 'この道をまっすぐ行きます。信号を右に曲がります。それから、橋を渡ります。'
+    reading: 'このみちをまっすぐいきます。しんごうをみぎにまがります。それから、はしをわたります。'
+    furigana: 'この道[みち]をまっすぐ行[い]きます。信号[しんごう]を右[みぎ]に曲[ま]がります。それから、橋[はし]を渡[わた]ります。'
+    translationVi: 'Đi thẳng đường này. Rẽ phải ở đèn giao thông. Sau đó đi qua cầu.'
+  - key: ja.sentence.task.n5.u17.6
+    status: reviewed
+    source: ai
+    text: '図書館へ本を読みに行きます。'
+    reading: 'としょかんへほんをよみにいきます。'
+    furigana: '図書館[としょかん]へ本[ほん]を読[よ]みに行[い]きます。'
+    translationVi: 'Tôi đến thư viện để đọc sách.'
+  - key: ja.sentence.densha-de-kaisha-e-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "電車で会社へ行きます。"
+    reading: "でんしゃでかいしゃへいきます。"
+    furigana: "電車[でんしゃ]で会社[かいしゃ]へ行[い]きます。"
+    translationVi: "Tôi đến công ty bằng tàu điện."
+  - key: ja.sentence.maiasa-basu-ni-norimasu
+    status: reviewed
+    source: learnflow
+    text: "毎朝、バスに乗ります。"
+    reading: "まいあさ、バスにのります。"
+    furigana: "毎朝[まいあさ]、バスに乗[の]ります。"
+    translationVi: "Sáng nào tôi cũng đi xe buýt."
+  - key: ja.sentence.tsugi-no-eki-de-densha-wo-orimasu
+    status: reviewed
+    source: learnflow
+    text: "次の駅で電車を降ります。"
+    reading: "つぎのえきででんしゃをおります。"
+    furigana: "次[つぎ]の駅[えき]で電車[でんしゃ]を降[お]ります。"
+    translationVi: "Tôi xuống tàu ở ga tiếp theo."
+  - key: ja.sentence.shinkansen-wa-totemo-hayai-desu
+    status: reviewed
+    source: learnflow
+    text: "新幹線はとても速いです。"
+    reading: "しんかんせんはとてもはやいです。"
+    furigana: "新幹線[しんかんせん]はとても速[はや]いです。"
+    translationVi: "Tàu Shinkansen rất nhanh."
+  - key: ja.sentence.basutei-wa-gakkou-no-mae-desu
+    status: reviewed
+    source: learnflow
+    text: "バス停は学校の前です。"
+    reading: "バスていはがっこうのまえです。"
+    furigana: "バス停[てい]は学校[がっこう]の前[まえ]です。"
+    translationVi: "Trạm xe buýt ở trước trường."
+  - key: ja.sentence.nimotsu-ga-ooi-desu-kara-takushii-de-kaerimashou
+    status: reviewed
+    source: learnflow
+    text: "荷物が多いですから、タクシーで帰りましょう。"
+    reading: "にもつがおおいですから、タクシーでかえりましょう。"
+    furigana: "荷物[にもつ]が多[おお]いですから、タクシーで帰[かえ]りましょう。"
+    translationVi: "Vì nhiều hành lý nên về bằng taxi đi."
+  - key: ja.sentence.otouto-wa-jitensha-de-gakkou-e-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "弟は自転車で学校へ行きます。"
+    reading: "おとうとはじてんしゃでがっこうへいきます。"
+    furigana: "弟[おとうと]は自転車[じてんしゃ]で学校[がっこう]へ行[い]きます。"
+    translationVi: "Em trai tôi đi xe đạp đến trường."
+  - key: ja.sentence.betonamu-wa-baiku-ga-ooi-desu
+    status: reviewed
+    source: learnflow
+    text: "ベトナムはバイクが多いです。"
+    reading: "ベトナムはバイクがおおいです。"
+    furigana: "ベトナムはバイクが多[おお]いです。"
+    translationVi: "Việt Nam nhiều xe máy."
+  - key: ja.sentence.fune-ni-noritai-desu
+    status: reviewed
+    source: learnflow
+    text: "船に乗りたいです。"
+    reading: "ふねにのりたいです。"
+    furigana: "船[ふね]に乗[の]りたいです。"
+    translationVi: "Tôi muốn đi tàu thuỷ."
+  - key: ja.sentence.mainichi-nani-de-kaisha-e-ikimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "毎日、何で会社へ行きますか。"
+    reading: "まいにち、なにでかいしゃへいきますか。"
+    furigana: "毎日[まいにち]、何[なに]で会社[かいしゃ]へ行[い]きますか。"
+    translationVi: "Hằng ngày anh đến công ty bằng gì?"
+  - key: ja.sentence.chikatetsu-de-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "地下鉄で行きます。"
+    reading: "ちかてつでいきます。"
+    furigana: "地下鉄[ちかてつ]で行[い]きます。"
+    translationVi: "Tôi đi bằng tàu điện ngầm."
+  - key: ja.sentence.eki-kara-kaisha-made-arukimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "駅から会社まで歩きますか。"
+    reading: "えきからかいしゃまであるきますか。"
+    furigana: "駅[えき]から会社[かいしゃ]まで歩[ある]きますか。"
+    translationVi: "Anh đi bộ từ ga đến công ty à?"
+  - key: ja.sentence.hai-go-fun-arukimasu
+    status: reviewed
+    source: learnflow
+    text: "はい、五分歩きます。"
+    reading: "はい、ごふんあるきます。"
+    furigana: "はい、五分[ごふん]歩[ある]きます。"
+    translationVi: "Vâng, tôi đi bộ năm phút."
+  - key: ja.sentence.eki-no-higashi-ni-daigaku-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "駅の東に大学があります。"
+    reading: "えきのひがしにだいがくがあります。"
+    furigana: "駅[えき]の東[ひがし]に大学[だいがく]があります。"
+    translationVi: "Phía đông nhà ga có trường đại học."
+  - key: ja.sentence.gakkou-wa-machi-no-nishi-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "学校は町の西にあります。"
+    reading: "がっこうはまちのにしにあります。"
+    furigana: "学校[がっこう]は町[まち]の西[にし]にあります。"
+    translationVi: "Trường học ở phía tây thị trấn."
+  - key: ja.sentence.nihon-no-minami-wa-atatakai-desu
+    status: reviewed
+    source: learnflow
+    text: "日本の南は暖かいです。"
+    reading: "にほんのみなみはあたたかいです。"
+    furigana: "日本[にほん]の南[みなみ]は暖[あたた]かいです。"
+    translationVi: "Phía nam Nhật Bản ấm áp."
+  - key: ja.sentence.ginkou-no-migi-ni-mise-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "銀行の右に店があります。"
+    reading: "ぎんこうのみぎにみせがあります。"
+    furigana: "銀行[ぎんこう]の右[みぎ]に店[みせ]があります。"
+    translationVi: "Bên phải ngân hàng có cửa hàng."
+  - key: ja.sentence.toire-wa-kaidan-no-hidari-desu
+    status: reviewed
+    source: learnflow
+    text: "トイレは階段の左です。"
+    reading: "トイレはかいだんのひだりです。"
+    furigana: "トイレは階段[かいだん]の左[ひだり]です。"
+    translationVi: "Nhà vệ sinh ở bên trái cầu thang."
+  - key: ja.sentence.teeburu-no-yoko-ni-isu-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "テーブルの横に椅子があります。"
+    reading: "テーブルのよこにいすがあります。"
+    furigana: "テーブルの横[よこ]に椅子[いす]があります。"
+    translationVi: "Bên cạnh bàn có ghế."
+  - key: ja.sentence.byouin-wa-eki-no-mukou-desu
+    status: reviewed
+    source: learnflow
+    text: "病院は駅の向こうです。"
+    reading: "びょういんはえきのむこうです。"
+    furigana: "病院[びょういん]は駅[えき]の向[む]こうです。"
+    translationVi: "Bệnh viện ở phía bên kia nhà ga."
+  - key: ja.sentence.koko-wa-shizukana-tokoro-desu
+    status: reviewed
+    source: learnflow
+    text: "ここは静かな所です。"
+    reading: "ここはしずかなところです。"
+    furigana: "ここは静[しず]かな所[ところ]です。"
+    translationVi: "Đây là một nơi yên tĩnh."
+  - key: ja.sentence.sumimasen-kono-chikaku-ni-ginkou-ga-arimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "すみません、この近くに銀行がありますか。"
+    reading: "すみません、このちかくにぎんこうがありますか。"
+    furigana: "すみません、この近[ちか]くに銀行[ぎんこう]がありますか。"
+    translationVi: "Xin lỗi, gần đây có ngân hàng không ạ?"
+  - key: ja.sentence.hai-eki-no-kita-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "はい、駅の北にあります。"
+    reading: "はい、えきのきたにあります。"
+    furigana: "はい、駅[えき]の北[きた]にあります。"
+    translationVi: "Có, ở phía bắc nhà ga."
+  - key: ja.sentence.yuubinkyoku-no-tonari-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "郵便局の隣ですか。"
+    reading: "ゆうびんきょくのとなりですか。"
+    furigana: "郵便局[ゆうびんきょく]の隣[となり]ですか。"
+    translationVi: "Ở cạnh bưu điện ạ?"
+  - key: ja.sentence.hai-yuubinkyoku-to-toshokan-no-aida-desu
+    status: reviewed
+    source: learnflow
+    text: "はい、郵便局と図書館の間です。"
+    reading: "はい、ゆうびんきょくととしょかんのあいだです。"
+    furigana: "はい、郵便局[ゆうびんきょく]と図書館[としょかん]の間[あいだ]です。"
+    translationVi: "Vâng, ở giữa bưu điện và thư viện."
+  - key: ja.sentence.kono-michi-wa-semai-desu
+    status: reviewed
+    source: learnflow
+    text: "この道は狭いです。"
+    reading: "このみちはせまいです。"
+    furigana: "この道[みち]は狭[せま]いです。"
+    translationVi: "Con đường này hẹp."
+  - key: ja.sentence.tsugi-no-kado-wo-migi-ni-magarimasu
+    status: reviewed
+    source: learnflow
+    text: "次の角を右に曲がります。"
+    reading: "つぎのかどをみぎにまがります。"
+    furigana: "次[つぎ]の角[かど]を右[みぎ]に曲[ま]がります。"
+    translationVi: "Rẽ phải ở góc đường tiếp theo."
+  - key: ja.sentence.kousaten-de-kuruma-ga-tomarimashita
+    status: reviewed
+    source: learnflow
+    text: "交差点で車が止まりました。"
+    reading: "こうさてんでくるまがとまりました。"
+    furigana: "交差点[こうさてん]で車[くるま]が止[と]まりました。"
+    translationVi: "Ô tô dừng lại ở ngã tư."
+  - key: ja.sentence.chuushajou-ni-kuruma-wo-tomemasu
+    status: reviewed
+    source: learnflow
+    text: "駐車場に車を止めます。"
+    reading: "ちゅうしゃじょうにくるまをとめます。"
+    furigana: "駐車場[ちゅうしゃじょう]に車[くるま]を止[と]めます。"
+    translationVi: "Tôi đỗ xe ở bãi đỗ xe."
+  - key: ja.sentence.sumimasen-eki-wa-doko-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "すみません、駅はどこですか。"
+    reading: "すみません、えきはどこですか。"
+    furigana: "すみません、駅[えき]はどこですか。"
+    translationVi: "Xin lỗi, nhà ga ở đâu ạ?"
+  - key: ja.sentence.kono-michi-wo-massugu-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "この道をまっすぐ行きます。"
+    reading: "このみちをまっすぐいきます。"
+    furigana: "この道[みち]をまっすぐ行[い]きます。"
+    translationVi: "Đi thẳng con đường này."
+  - key: ja.sentence.shingou-wo-magarimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "信号を曲がりますか。"
+    reading: "しんごうをまがりますか。"
+    furigana: "信号[しんごう]を曲[ま]がりますか。"
+    translationVi: "Có rẽ ở đèn giao thông không ạ?"
+  - key: ja.sentence.hai-shingou-wo-hidari-ni-magarimasu-sorekara-hashi-wo-watarimasu
+    status: reviewed
+    source: learnflow
+    text: "はい、信号を左に曲がります。それから、橋を渡ります。"
+    reading: "はい、しんごうをひだりにまがります。それから、はしをわたります。"
+    furigana: "はい、信号[しんごう]を左[ひだり]に曲[ま]がります。それから、橋[はし]を渡[わた]ります。"
+    translationVi: "Có, rẽ trái ở đèn giao thông. Sau đó đi qua cầu."
+  - key: ja.sentence.honya-e-jisho-wo-kaini-ikimashita
+    status: reviewed
+    source: learnflow
+    text: "本屋へ辞書を買いに行きました。"
+    reading: "ほんやへじしょをかいにいきました。"
+    furigana: "本屋[ほんや]へ辞書[じしょ]を買[か]いに行[い]きました。"
+    translationVi: "Tôi đã đến hiệu sách để mua từ điển."
+  - key: ja.sentence.ano-takai-biru-wa-ginkou-desu
+    status: reviewed
+    source: learnflow
+    text: "あの高いビルは銀行です。"
+    reading: "あのたかいビルはぎんこうです。"
+    furigana: "あの高[たか]いビルは銀行[ぎんこう]です。"
+    translationVi: "Toà nhà cao kia là ngân hàng."
+  - key: ja.sentence.kore-wa-machi-de-ichiban-furui-tatemono-desu
+    status: reviewed
+    source: learnflow
+    text: "これは町で一番古い建物です。"
+    reading: "これはまちでいちばんふるいたてものです。"
+    furigana: "これは町[まち]で一番[いちばん]古[ふる]い建物[たてもの]です。"
+    translationVi: "Đây là toà nhà cổ nhất thị trấn."
+  - key: ja.sentence.suupaa-de-yasai-wo-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "スーパーで野菜を買いました。"
+    reading: "スーパーでやさいをかいました。"
+    furigana: "スーパーで野菜[やさい]を買[か]いました。"
+    translationVi: "Tôi đã mua rau ở siêu thị."
+  - key: ja.sentence.ani-wa-kuruma-wo-urimashita
+    status: reviewed
+    source: learnflow
+    text: "兄は車を売りました。"
+    reading: "あにはくるまをうりました。"
+    furigana: "兄[あに]は車[くるま]を売[う]りました。"
+    translationVi: "Anh trai tôi đã bán ô tô."
+  - key: ja.sentence.hanaya-wa-eki-no-mae-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "花屋は駅の前にあります。"
+    reading: "はなやはえきのまえにあります。"
+    furigana: "花屋[はなや]は駅[えき]の前[まえ]にあります。"
+    translationVi: "Cửa hàng hoa ở trước nhà ga."
+  - key: ja.sentence.yaoya-no-ringo-wa-amai-desu
+    status: reviewed
+    source: learnflow
+    text: "八百屋のりんごは甘いです。"
+    reading: "やおやのりんごはあまいです。"
+    furigana: "八百屋[やおや]のりんごは甘[あま]いです。"
+    translationVi: "Táo ở cửa hàng rau quả ngọt."
+  - key: ja.sentence.yakkyoku-wa-byouin-no-yoko-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "薬局は病院の横にあります。"
+    reading: "やっきょくはびょういんのよこにあります。"
+    furigana: "薬局[やっきょく]は病院[びょういん]の横[よこ]にあります。"
+    translationVi: "Hiệu thuốc ở bên cạnh bệnh viện."
+  - key: ja.sentence.uchi-no-chikaku-ni-konbini-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "うちの近くにコンビニがあります。"
+    reading: "うちのちかくにコンビニがあります。"
+    furigana: "うちの近[ちか]くにコンビニがあります。"
+    translationVi: "Gần nhà tôi có cửa hàng tiện lợi."
+  - key: ja.sentence.shuumatsu-wa-nani-wo-shimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "週末は何をしましたか。"
+    reading: "しゅうまつはなにをしましたか。"
+    furigana: "週末[しゅうまつ]は何[なに]をしましたか。"
+    translationVi: "Cuối tuần bạn đã làm gì?"
+  - key: ja.sentence.tomodachi-to-depaato-e-kaimono-ni-ikimashita
+    status: reviewed
+    source: learnflow
+    text: "友達とデパートへ買い物に行きました。"
+    reading: "ともだちとデパートへかいものにいきました。"
+    furigana: "友達[ともだち]とデパートへ買[か]い物[もの]に行[い]きました。"
+    translationVi: "Tôi đi mua sắm ở cửa hàng bách hoá với bạn."
+  - key: ja.sentence.nani-wo-kaimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "何を買いましたか。"
+    reading: "なにをかいましたか。"
+    furigana: "何[なに]を買[か]いましたか。"
+    translationVi: "Bạn đã mua gì?"
+  - key: ja.sentence.atarashii-kasa-wo-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "新しい傘を買いました。"
+    reading: "あたらしいかさをかいました。"
+    furigana: "新[あたら]しい傘[かさ]を買[か]いました。"
+    translationVi: "Tôi đã mua một cái ô mới."
+  - key: ja.sentence.eigakan-wa-eki-no-chikaku-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "映画館は駅の近くにあります。"
+    reading: "えいがかんはえきのちかくにあります。"
+    furigana: "映画館[えいがかん]は駅[えき]の近[ちか]くにあります。"
+    translationVi: "Rạp chiếu phim ở gần nhà ga."
+  - key: ja.sentence.kono-hoteru-wa-shizuka-desu
+    status: reviewed
+    source: learnflow
+    text: "このホテルは静かです。"
+    reading: "このホテルはしずかです。"
+    furigana: "このホテルは静[しず]かです。"
+    translationVi: "Khách sạn này yên tĩnh."
+  - key: ja.sentence.kuukou-made-takushii-de-ikimashita
+    status: reviewed
+    source: learnflow
+    text: "空港までタクシーで行きました。"
+    reading: "くうこうまでタクシーでいきました。"
+    furigana: "空港[くうこう]までタクシーで行[い]きました。"
+    translationVi: "Tôi đã đi taxi đến sân bay."
+  - key: ja.sentence.ashita-taishikan-e-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "明日、大使館へ行きます。"
+    reading: "あした、たいしかんへいきます。"
+    furigana: "明日[あした]、大使館[たいしかん]へ行[い]きます。"
+    translationVi: "Ngày mai tôi đến đại sứ quán."
+  - key: ja.sentence.kouban-wa-kousaten-no-kado-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "交番は交差点の角にあります。"
+    reading: "こうばんはこうさてんのかどにあります。"
+    furigana: "交番[こうばん]は交差点[こうさてん]の角[かど]にあります。"
+    translationVi: "Bốt cảnh sát ở góc ngã tư."
+  - key: ja.sentence.keisatsu-ni-denwa-wo-shimashita
+    status: reviewed
+    source: learnflow
+    text: "警察に電話をしました。"
+    reading: "けいさつにでんわをしました。"
+    furigana: "警察[けいさつ]に電話[でんわ]をしました。"
+    translationVi: "Tôi đã gọi điện cho cảnh sát."
+  - key: ja.sentence.kono-machi-wa-koujou-ga-ooi-desu
+    status: reviewed
+    source: learnflow
+    text: "この町は工場が多いです。"
+    reading: "このまちはこうじょうがおおいです。"
+    furigana: "この町[まち]は工場[こうじょう]が多[おお]いです。"
+    translationVi: "Thị trấn này có nhiều nhà máy."
+  - key: ja.sentence.natsu-wa-yoku-puuru-e-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "夏はよくプールへ行きます。"
+    reading: "なつはよくプールへいきます。"
+    furigana: "夏[なつ]はよくプールへ行[い]きます。"
+    translationVi: "Mùa hè tôi hay đến bể bơi."
+  - key: ja.sentence.uketsuke-wa-doko-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "受付はどこですか。"
+    reading: "うけつけはどこですか。"
+    furigana: "受付[うけつけ]はどこですか。"
+    translationVi: "Quầy lễ tân ở đâu?"
+  - key: ja.sentence.nichiyoubi-doko-e-ikitai-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "日曜日、どこへ行きたいですか。"
+    reading: "にちようび、どこへいきたいですか。"
+    furigana: "日曜日[にちようび]、どこへ行[い]きたいですか。"
+    translationVi: "Chủ nhật bạn muốn đi đâu?"
+  - key: ja.sentence.doubutsuen-e-ikitai-desu
+    status: reviewed
+    source: learnflow
+    text: "動物園へ行きたいです。"
+    reading: "どうぶつえんへいきたいです。"
+    furigana: "動物園[どうぶつえん]へ行[い]きたいです。"
+    translationVi: "Tôi muốn đi sở thú."
+  - key: ja.sentence.doubutsuen-wa-tooi-desu-bijutsukan-wa-dou-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "動物園は遠いです。美術館はどうですか。"
+    reading: "どうぶつえんはとおいです。びじゅつかんはどうですか。"
+    furigana: "動物園[どうぶつえん]は遠[とお]いです。美術館[びじゅつかん]はどうですか。"
+    translationVi: "Sở thú xa. Bảo tàng mỹ thuật thì sao?"
+  - key: ja.sentence.ii-desu-ne-ikimashou
+    status: reviewed
+    source: learnflow
+    text: "いいですね。行きましょう。"
+    reading: "いいですね。いきましょう。"
+    furigana: "いいですね。行[い]きましょう。"
+    translationVi: "Hay đấy. Mình cùng đi nhé."
+  - key: ja.sentence.jaa-kouen-no-mae-de-aimashou
+    status: reviewed
+    source: learnflow
+    text: "じゃあ、公園の前で会いましょう。"
+    reading: "じゃあ、こうえんのまえであいましょう。"
+    furigana: "じゃあ、公園[こうえん]の前[まえ]で会[あ]いましょう。"
+    translationVi: "Vậy gặp nhau trước công viên nhé."
+  - key: ja.sentence.deguchi-wa-achira-desu
+    status: reviewed
+    source: learnflow
+    text: "出口はあちらです。"
+    reading: "でぐちはあちらです。"
+    furigana: "出口[でぐち]はあちらです。"
+    translationVi: "Lối ra ở phía kia."
+  - key: ja.sentence.uketsuke-wa-sochira-desu
+    status: reviewed
+    source: learnflow
+    text: "受付はそちらです。"
+    reading: "うけつけはそちらです。"
+    furigana: "受付[うけつけ]はそちらです。"
+    translationVi: "Quầy lễ tân ở phía đó."
+  - key: ja.sentence.kyoushitsu-wa-sangai-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "教室は三階にあります。"
+    reading: "きょうしつはさんがいにあります。"
+    furigana: "教室[きょうしつ]は三階[さんがい]にあります。"
+    translationVi: "Lớp học ở tầng ba."
+  - key: ja.sentence.kono-doa-wa-oshimasu
+    status: reviewed
+    source: learnflow
+    text: "このドアは押します。"
+    reading: "このドアはおします。"
+    furigana: "このドアは押[お]します。"
+    translationVi: "Cửa này thì đẩy."
+  - key: ja.sentence.ano-doa-wa-hikimasu
+    status: reviewed
+    source: learnflow
+    text: "あのドアは引きます。"
+    reading: "あのドアはひきます。"
+    furigana: "あのドアは引[ひ]きます。"
+    translationVi: "Cửa kia thì kéo."
+  - key: ja.sentence.hachi-ji-ni-ie-wo-demasu
+    status: reviewed
+    source: learnflow
+    text: "八時に家を出ます。"
+    reading: "はちじにいえをでます。"
+    furigana: "八時[はちじ]に家[いえ]を出[で]ます。"
+    translationVi: "Tôi ra khỏi nhà lúc tám giờ."
+  - key: ja.sentence.sumimasen-shokudou-wa-dochira-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "すみません、食堂はどちらですか。"
+    reading: "すみません、しょくどうはどちらですか。"
+    furigana: "すみません、食堂[しょくどう]はどちらですか。"
+    translationVi: "Xin lỗi, nhà ăn ở phía nào ạ?"
+  - key: ja.sentence.shokudou-wa-go-kai-desu
+    status: reviewed
+    source: learnflow
+    text: "食堂は五階です。"
+    reading: "しょくどうはごかいです。"
+    furigana: "食堂[しょくどう]は五階[ごかい]です。"
+    translationVi: "Nhà ăn ở tầng năm ạ."
+  - key: ja.sentence.iriguchi-no-yoko-desu-kochira-e-douzo
+    status: reviewed
+    source: learnflow
+    text: "入口の横です。こちらへどうぞ。"
+    reading: "いりぐちのよこです。こちらへどうぞ。"
+    furigana: "入口[いりぐち]の横[よこ]です。こちらへどうぞ。"
+    translationVi: "Bên cạnh lối vào. Mời đi lối này ạ."
+  - key: ja.sentence.shuumatsu-kazoku-to-dekakemasu
+    status: reviewed
+    source: learnflow
+    text: "週末、家族と出かけます。"
+    reading: "しゅうまつ、かぞくとでかけます。"
+    furigana: "週末[しゅうまつ]、家族[かぞく]と出[で]かけます。"
+    translationVi: "Cuối tuần tôi đi chơi với gia đình."
+  - key: ja.sentence.jikan-ga-arimasen-kara-isogimashou
+    status: reviewed
+    source: learnflow
+    text: "時間がありませんから、急ぎましょう。"
+    reading: "じかんがありませんから、いそぎましょう。"
+    furigana: "時間[じかん]がありませんから、急[いそ]ぎましょう。"
+    translationVi: "Không có thời gian nên nhanh lên nào."
+  - key: ja.sentence.maiasa-kouen-de-hashirimasu
+    status: reviewed
+    source: learnflow
+    text: "毎朝、公園で走ります。"
+    reading: "まいあさ、こうえんではしります。"
+    furigana: "毎朝[まいあさ]、公園[こうえん]で走[はし]ります。"
+    translationVi: "Sáng nào tôi cũng chạy ở công viên."
+  - key: ja.sentence.tori-ga-tobimashita
+    status: reviewed
+    source: learnflow
+    text: "鳥が飛びました。"
+    reading: "とりがとびました。"
+    furigana: "鳥[とり]が飛[と]びました。"
+    translationVi: "Con chim đã bay."
+  - key: ja.sentence.eki-made-hyaku-meetoru-desu
+    status: reviewed
+    source: learnflow
+    text: "駅まで百メートルです。"
+    reading: "えきまでひゃくメートルです。"
+    furigana: "駅[えき]まで百[ひゃく]メートルです。"
+    translationVi: "Từ đây đến nhà ga là một trăm mét."
+  - key: ja.sentence.okome-wo-go-kiro-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "お米を五キロ買いました。"
+    reading: "おこめをごキロかいました。"
+    furigana: "お米[こめ]を五[ご]キロ買[か]いました。"
+    translationVi: "Tôi đã mua năm ki-lô-gam gạo."
+  - key: ja.sentence.kyonen-nihon-e-san-kai-ikimashita
+    status: reviewed
+    source: learnflow
+    text: "去年、日本へ三回行きました。"
+    reading: "きょねん、にほんへさんかいいきました。"
+    furigana: "去年[きょねん]、日本[にほん]へ三回[さんかい]行[い]きました。"
+    translationVi: "Năm ngoái tôi đã đi Nhật ba lần."
+  - key: ja.sentence.sengetsu-hajimete-shinkansen-ni-norimashita
+    status: reviewed
+    source: learnflow
+    text: "先月、初めて新幹線に乗りました。"
+    reading: "せんげつ、はじめてしんかんせんにのりました。"
+    furigana: "先月[せんげつ]、初[はじ]めて新幹線[しんかんせん]に乗[の]りました。"
+    translationVi: "Tháng trước tôi đi Shinkansen lần đầu tiên."
+  - key: ja.sentence.shinkansen-wa-totemo-hayakatta-desu
+    status: reviewed
+    source: learnflow
+    text: "新幹線はとても速かったです。"
+    reading: "しんかんせんはとてもはやかったです。"
+    furigana: "新幹線[しんかんせん]はとても速[はや]かったです。"
+    translationVi: "Tàu Shinkansen rất nhanh."
+  - key: ja.sentence.juu-ji-ni-eki-ni-tsukimashita
+    status: reviewed
+    source: learnflow
+    text: "十時に駅に着きました。"
+    reading: "じゅうじにえきにつきました。"
+    furigana: "十時[じゅうじ]に駅[えき]に着[つ]きました。"
+    translationVi: "Tôi đến ga lúc mười giờ."
+  - key: ja.sentence.chiisai-hoteru-ni-tomarimashita
+    status: reviewed
+    source: learnflow
+    text: "小さいホテルに泊まりました。"
+    reading: "ちいさいホテルにとまりました。"
+    furigana: "小[ちい]さいホテルに泊[と]まりました。"
+    translationVi: "Tôi trọ lại ở một khách sạn nhỏ."

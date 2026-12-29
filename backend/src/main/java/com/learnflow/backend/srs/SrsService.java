@@ -21,6 +21,7 @@ import com.learnflow.backend.srs.dto.response.AnswerCountResponse;
 import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import com.learnflow.backend.srs.dto.response.CardSummaryResponse;
 import com.learnflow.backend.srs.dto.response.DueCardsResponse;
+import com.learnflow.backend.srs.dto.response.GrammarQuestionResponse;
 import com.learnflow.backend.srs.dto.response.ReviewCardResponse;
 import com.learnflow.backend.srs.dto.response.ReviewCardResponse.ClozeResponse;
 import com.learnflow.backend.srs.dto.response.ReviewResultResponse;
@@ -34,6 +35,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -44,6 +46,7 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -53,6 +56,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional
 public class SrsService {
+
+    /** Words that put an English sentence in the past. */
+    private static final Pattern PAST_TIME = Pattern.compile("\\b(yesterday|last|ago)\\b");
 
     /** Tested-out items start here: known, but checked again soon. */
     static final double KNOWN_INTERVAL_DAYS = 4;
@@ -309,6 +315,67 @@ public class SrsService {
                 card.getId(), rating, card.getState(), card.getIntervalDays(), card.getDueAt());
     }
 
+    /**
+     * A cloze of every example of these grammar points, for a unit's placement test (D113); an
+     * example with nothing to hide is left out.
+     */
+    @Transactional(readOnly = true)
+    public List<GrammarQuestionResponse> grammarQuestions(List<GrammarItemResponse> points) {
+        List<GrammarQuestionResponse> questions = new ArrayList<>();
+        for (GrammarItemResponse g : points) {
+            for (SentenceItemResponse s : g.examples()) {
+                GrammarCloze.Cloze c = clozeOf(g, s, s.id(), new Random(s.id()));
+                if (c != null) {
+                    questions.add(
+                            new GrammarQuestionResponse(
+                                    g.key(),
+                                    s,
+                                    new ClozeResponse(c.before(), c.after()),
+                                    c.answer(),
+                                    c.options()));
+                }
+            }
+        }
+        return questions;
+    }
+
+    /** Hides one part of an example; null when the pattern has no part to hide in it. */
+    private GrammarCloze.Cloze clozeOf(
+            GrammarItemResponse g, SentenceItemResponse sentence, long variant, Random random) {
+        String language = curriculumService.languageOfKey(g.key());
+        GrammarCloze.Cloze cloze =
+                GrammarCloze.of(
+                        g.pattern(),
+                        sentence.text(),
+                        curriculumService.grammarClozeClasses(language),
+                        curriculumService.grammarClozeExclusions(language),
+                        curriculumService.separatesWords(language),
+                        variant,
+                        random);
+        return cloze != null ? cloze : verbClozeOf(language, g.pattern(), sentence.text(), random);
+    }
+
+    /**
+     * The verb form a pattern is about (D114): V-ing anywhere, a past form only where the sentence
+     * says when it was, since Vietnamese does not mark the tense. Null when there is none.
+     */
+    private GrammarCloze.Cloze verbClozeOf(
+            String language, String pattern, String text, Random random) {
+        boolean ing = pattern.contains("V-ing");
+        boolean past = pattern.contains("V-ed") && PAST_TIME.matcher(text).find();
+        if (!ing && !past) {
+            return null;
+        }
+        for (String word : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) {
+            List<String> forms = curriculumService.verbForms(language, word);
+            boolean isIng = !forms.isEmpty() && word.equals(forms.getLast());
+            if (isIng ? ing : past && !forms.isEmpty() && !forms.contains(word)) {
+                return GrammarCloze.ofVerb(text, word, forms, random);
+            }
+        }
+        return null;
+    }
+
     /** Builds each due card's question; distractor pools are loaded once per script or level. */
     private final class Questions {
         private final Map<Long, KanaResponse> kana;
@@ -354,16 +421,7 @@ public class SrsService {
             long variant = card.getId() + epochDay;
             SentenceItemResponse sentence =
                     g.examples().get((int) Math.floorMod(variant, g.examples().size()));
-            String language = curriculumService.languageOfKey(g.key());
-            GrammarCloze.Cloze cloze =
-                    GrammarCloze.of(
-                            g.pattern(),
-                            sentence.text(),
-                            curriculumService.grammarClozeClasses(language),
-                            curriculumService.grammarClozeExclusions(language),
-                            curriculumService.separatesWords(language),
-                            variant / 2,
-                            random);
+            GrammarCloze.Cloze cloze = clozeOf(g, sentence, variant / 2, random);
             QuestionType type = QuestionPicker.forGrammar(scheduleOf(card), cloze != null, variant);
             if (type == QuestionType.GRAMMAR_CLOZE) {
                 return new ReviewCardResponse(

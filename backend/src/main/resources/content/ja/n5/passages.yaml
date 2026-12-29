@@ -190,6 +190,16 @@ passages:
     lesson: ja.n5.u01.l01
     kind: dialogue
     title: Một ngày ở lớp
+    gist:
+      - 'Hai người chào nhau từ sáng đến lúc ra về'
+      - 'Hai người giới thiệu tên với nhau'
+      - 'Hai người xin lỗi nhau'
+      - 'Mai hỏi về thị trấn và sở thích của Tanaka'
+    question: 'Hai người chào nhau mấy lần, kể cả lúc ra về?'
+    answers:
+      - 'Ba lần'
+      - 'Một lần'
+      - 'Hai lần'
     status: reviewed
     source: ai
     lines:
@@ -203,6 +213,16 @@ passages:
     lesson: ja.n5.u01.l02
     kind: dialogue
     title: Làm quen
+    gist:
+      - 'Hai người gặp lần đầu và tự giới thiệu'
+      - 'Hai người bạn cũ gặp lại'
+      - 'Hai người hỏi nhau bao nhiêu tuổi'
+      - 'Mai chỉ cho Tanaka các nơi trong khu phố'
+    question: 'Tanaka là ai?'
+    answers:
+      - 'Giáo viên người Nhật'
+      - 'Học sinh người Nhật'
+      - 'Giáo viên người Việt'
     status: reviewed
     source: ai
     lines:
@@ -217,6 +237,16 @@ passages:
     lesson: ja.n5.u02.l01
     kind: dialogue
     title: Trong lớp học
+    gist:
+      - 'Mai hỏi tên các đồ vật'
+      - 'Mai mua sách và báo'
+      - 'Mai tìm quyển từ điển bị mất'
+      - 'Mai hỏi Tanaka ăn gì, uống gì'
+    question: 'Vật Mai đoán là báo thật ra là gì?'
+    answers:
+      - 'Quyển sách'
+      - 'Tạp chí'
+      - 'Từ điển'
     status: reviewed
     source: ai
     lines:
@@ -230,6 +260,16 @@ passages:
     lesson: ja.n5.u02.l02
     kind: dialogue
     title: Đồ của ai?
+    gist:
+      - 'Mai hỏi từng món đồ là của ai'
+      - 'Mai hỏi giá các món đồ'
+      - 'Mai cho Tanaka mượn ô'
+      - 'Mai hỏi thói quen đọc của Tanaka'
+    question: 'Đồng hồ là của ai?'
+    answers:
+      - 'Của thầy giáo'
+      - 'Của Mai'
+      - 'Của bạn Mai'
     status: reviewed
     source: ai
     lines:
@@ -243,6 +283,16 @@ passages:
     lesson: ja.n5.u03.l01
     kind: dialogue
     title: Hỏi đường trong trường
+    gist:
+      - 'Mai hỏi chỗ các phòng trong trường'
+      - 'Mai hỏi giờ nhà ăn mở cửa'
+      - 'Mai dẫn Tanaka đi xem trường'
+      - 'Mai hỏi vị trí ngân hàng và bưu điện'
+    question: 'Chỗ nào ở xa cả hai người?'
+    answers:
+      - 'Nhà vệ sinh'
+      - 'Nhà ăn'
+      - 'Cả hai chỗ'
     status: reviewed
     source: ai
     lines:
@@ -255,6 +305,16 @@ passages:
     lesson: ja.n5.u03.l02
     kind: dialogue
     title: Đi quanh khu phố
+    gist:
+      - 'Mai chỉ cho Tanaka các nơi trong khu phố'
+      - 'Mai và Tanaka chờ tàu ở ga'
+      - 'Mai đưa Tanaka đến bệnh viện khám'
+      - 'Hai người gặp lần đầu và tự giới thiệu'
+    question: 'Bưu điện ở cùng phía với chỗ nào?'
+    answers:
+      - 'Ngân hàng'
+      - 'Bệnh viện'
+      - 'Nhà của Mai'
     status: reviewed
     source: ai
     lines:
@@ -266,3 +326,1177 @@ passages:
       - { speaker: 'Tanaka', sentence: ja.sentence.byouin-wa-doko-desu-ka }
       - { speaker: 'Mai', sentence: ja.sentence.byouin-wa-soko-desu }
       - { speaker: 'Mai', sentence: ja.sentence.watashi-no-uchi-mo-soko-desu }
+  - key: ja.passage.n5.u11.l01
+    lesson: ja.n5.u11.l01
+    kind: dialogue
+    title: "Mời trà"
+    gist:
+      - 'Tanaka mời Mai uống trà'
+      - 'Mai mời Tanaka ăn cơm'
+      - 'Hai người chào tạm biệt'
+      - 'Việc người kể làm mỗi sáng'
+    question: 'Ai là khách?'
+    answers:
+      - 'Mai'
+      - 'Tanaka'
+      - 'Cả hai'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.shitsureishimasu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ocha-wo-douzo }
+      - { speaker: 'Mai', sentence: ja.sentence.doumo-arigatougozaimasu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.douitashimashite }
+  - key: ja.passage.n5.u11.l02
+    lesson: ja.n5.u11.l02
+    kind: dialogue
+    title: "Đi học và về nhà"
+    gist:
+      - 'Lời chào khi ra khỏi nhà và khi về nhà'
+      - 'Lời chào khi gặp thầy cô'
+      - 'Lời chúc trước khi ngủ'
+      - 'Cuộc sống du học của người kể trong một năm'
+    question: 'Câu nào mẹ nói khi Mai về đến nhà?'
+    answers:
+      - 'おかえりなさい。'
+      - 'いってらっしゃい。'
+      - 'ただいま。'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.ittekimasu }
+      - { speaker: 'Mẹ', sentence: ja.sentence.itterasshai }
+      - { speaker: 'Mai', sentence: ja.sentence.tadaima }
+      - { speaker: 'Mẹ', sentence: ja.sentence.okaerinasai }
+  - key: ja.passage.n5.u11.l03
+    lesson: ja.n5.u11.l03
+    kind: dialogue
+    title: "Người kia là ai?"
+    gist:
+      - 'Mai hỏi những người ở đằng kia là ai'
+      - 'Mai giới thiệu bạn cho Tanaka'
+      - 'Mai tìm một cậu bé bị lạc'
+      - 'Hai người nói về phim rồi hẹn cùng xem'
+    question: 'Cậu bé là ai?'
+    answers:
+      - 'Bạn của Tanaka'
+      - 'Em trai của Tanaka'
+      - 'Bạn của Mai'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.ano-onnanohito-wa-dare-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.kanojo-wa-watashi-no-tomodachi-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.ano-otokonoko-wa-dare-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ano-otokonoko-mo-watashi-no-tomodachi-desu }
+  - key: ja.passage.n5.u11.l04
+    lesson: ja.n5.u11.l04
+    kind: dialogue
+    title: "Gia đình bạn thế nào?"
+    gist:
+      - 'Tanaka hỏi thăm gia đình Mai'
+      - 'Tanaka kể về gia đình mình'
+      - 'Mai mời Tanaka về nhà'
+      - 'Hai người nói về mùa mình thích'
+    question: 'Mai có những anh chị em nào?'
+    answers:
+      - 'Anh trai và em gái'
+      - 'Chị gái và em trai'
+      - 'Chỉ có anh trai'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.kyoudai-ga-imasu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-ani-to-imouto-ga-imasu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.go-ryoushin-wa-o-genki-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-genki-desu }
+  - key: ja.passage.n5.u11.l05
+    lesson: ja.n5.u11.l05
+    kind: reading
+    title: "Gia đình chị tôi"
+    gist:
+      - 'Gia đình nhỏ của người chị'
+      - 'Đám cưới sắp tới của người chị'
+      - 'Công việc của người chị'
+      - 'Hai người nói về bài kiểm tra'
+    question: 'Điều gì đúng về người chị?'
+    answers:
+      - 'Lấy chồng Nhật, có một con'
+      - 'Lấy chồng Việt, có một con'
+      - 'Lấy chồng Nhật, chưa có con'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.kyonen-ane-ga-kekkon-shimashita }
+      - { sentence: ja.sentence.ane-no-otto-wa-nihonjin-desu }
+      - { sentence: ja.sentence.ane-wa-kodomo-ga-hitori-imasu }
+      - { sentence: ja.sentence.akachan-wa-genki-desu }
+  - key: ja.passage.n5.u11.l06
+    lesson: ja.n5.u11.l06
+    kind: dialogue
+    title: "Bạn đến từ nước nào?"
+    gist:
+      - 'Suzuki hỏi Mai đến từ đâu và có thích Nhật Bản không'
+      - 'Suzuki chỉ đường cho Mai'
+      - 'Mai dạy Suzuki tiếng Việt'
+      - 'Bài tập chưa xong nên hai người hẹn học chung'
+    question: 'Mai nghĩ gì về tiếng Nhật?'
+    answers:
+      - 'Thú vị'
+      - 'Khó'
+      - 'Chán'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Suzuki', sentence: ja.sentence.mai-san-no-kuni-wa-doko-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.betonamu-desu }
+      - { speaker: 'Suzuki', sentence: ja.sentence.nihon-ga-suki-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-nihongo-mo-omoshiroi-desu }
+  - key: ja.passage.n5.u11.l07
+    lesson: ja.n5.u11.l07
+    kind: dialogue
+    title: "Bạn làm nghề gì?"
+    gist:
+      - 'Hai người hỏi nghề của nhau'
+      - 'Hai người cùng tìm việc'
+      - 'Hai người hẹn cuối tuần'
+      - 'Mai kể các món Nhật mình thích'
+    question: 'Suzuki nghỉ vào những ngày nào?'
+    answers:
+      - 'Thứ Bảy và Chủ nhật'
+      - 'Chỉ Chủ nhật'
+      - 'Không ngày nào'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Suzuki', sentence: ja.sentence.o-shigoto-wa-nan-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.watashi-wa-ryuugakusei-desu-o-shigoto-wa-nan-desu-ka }
+      - { speaker: 'Suzuki', sentence: ja.sentence.kaishain-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.mainichi-hatarakimasu-ka }
+      - { speaker: 'Suzuki', sentence: ja.sentence.iie-doyoubi-to-nichiyoubi-wa-yasumi-desu }
+  - key: ja.passage.n5.u12.l01
+    lesson: ja.n5.u12.l01
+    kind: dialogue
+    title: "Học ở đâu?"
+    gist:
+      - 'Việc học hôm qua của Mai'
+      - 'Kế hoạch học ngày mai'
+      - 'Đường đến thư viện'
+      - 'Mai hỏi kỹ về một chiếc túi'
+    question: 'Ở thư viện, Mai làm gì?'
+    answers:
+      - 'Làm bài tập và đọc sách giáo khoa'
+      - 'Chỉ làm bài tập'
+      - 'Gặp bạn bè'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.kinou-doko-de-benkyou-shimashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.toshokan-de-benkyou-shimashita }
+      - { speaker: 'Tanaka', sentence: ja.sentence.shukudai-mo-shimashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-kyoukasho-mo-yomimashita }
+  - key: ja.passage.n5.u12.l02
+    lesson: ja.n5.u12.l02
+    kind: dialogue
+    title: "Hỏi nghĩa của từ"
+    gist:
+      - 'Mai hỏi nghĩa của một từ'
+      - 'Mai hỏi thăm ông của Tanaka'
+      - 'Mai mượn từ điển'
+      - 'Mai hỏi đường đến ngân hàng'
+    question: '「祖父」 nghĩa là gì?'
+    answers:
+      - 'Ông'
+      - 'Bà'
+      - 'Bố'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.sumimasen-sofu-no-imi-wa-nan-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ojiisan-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.wakarimashita-arigatougozaimasu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.issho-ni-oboemashou }
+  - key: ja.passage.n5.u12.l03
+    lesson: ja.n5.u12.l03
+    kind: dialogue
+    title: "Sau bài kiểm tra"
+    gist:
+      - 'Hai người nói về bài kiểm tra'
+      - 'Hai người ôn bài trước khi thi'
+      - 'Hai người xem lại điểm thi năm ngoái'
+      - 'Tanaka hỏi về chuyến đi của Mai'
+    question: 'Phần nào dễ với Mai?'
+    answers:
+      - 'Bài văn'
+      - 'Tất cả các câu hỏi'
+      - 'Không phần nào'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.kyou-no-tesuto-wa-kantan-deshita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.iie-muzukashii-mondai-ga-arimashita }
+      - { speaker: 'Tanaka', sentence: ja.sentence.sakubun-mo-kakimashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-sakubun-wa-kantan-deshita }
+  - key: ja.passage.n5.u12.l04
+    lesson: ja.n5.u12.l04
+    kind: dialogue
+    title: "Trong giờ học"
+    gist:
+      - 'Một câu bài tập được giải thích trong giờ học'
+      - 'Giáo viên cho học sinh nghỉ'
+      - 'Mai đi mua sách giáo khoa'
+      - 'Suzuki hỏi Mai đến từ đâu và có thích Nhật Bản không'
+    question: 'Giáo viên giúp Mai bằng cách nào?'
+    answers:
+      - 'Viết đáp án lên bảng'
+      - 'Cho Mai mượn sách'
+      - 'Đọc lại câu hỏi'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Giáo viên', sentence: ja.sentence.kyoukasho-no-ni-juu-peeji-wo-yomimashou }
+      - { speaker: 'Mai', sentence: ja.sentence.sensei-san-ban-no-mondai-ga-wakarimasen }
+      - { speaker: 'Giáo viên', sentence: ja.sentence.kokuban-ni-kotae-wo-kakimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-wakarimashita }
+  - key: ja.passage.n5.u12.l05
+    lesson: ja.n5.u12.l05
+    kind: dialogue
+    title: "Làm quen"
+    gist:
+      - 'Hai người mới gặp hỏi tên và sở thích'
+      - 'Hai người lên kế hoạch du lịch'
+      - 'Hai người chọn bài hát'
+      - 'Lời chào khi ra khỏi nhà và khi về nhà'
+    question: 'Ai thích du lịch?'
+    answers:
+      - 'Sato'
+      - 'Mai'
+      - 'Cả hai'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Sato', sentence: ja.sentence.o-namae-wa-nan-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.mai-to-iimasu-hatachi-desu }
+      - { speaker: 'Sato', sentence: ja.sentence.shumi-wa-nan-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.ongaku-desu }
+      - { speaker: 'Sato', sentence: ja.sentence.watashi-no-shumi-wa-ryokou-desu }
+  - key: ja.passage.n5.u13.l01
+    lesson: ja.n5.u13.l01
+    kind: dialogue
+    title: "Sắp đến giờ họp"
+    gist:
+      - 'Hai người sắp đi họp'
+      - 'Hai người vừa họp xong'
+      - 'Hai người đổi giờ họp'
+      - 'Mai hỏi và mua máy tính'
+    question: 'Còn bao lâu nữa thì họp?'
+    answers:
+      - '10 phút'
+      - '50 phút'
+      - '2 tiếng'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.kaigi-wa-nanji-kara-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.juu-ji-kara-juu-ni-ji-made-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.ima-wa-kuji-go-juppun-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.jikan-ga-arimasen-ikimashou }
+  - key: ja.passage.n5.u13.l02
+    lesson: ja.n5.u13.l02
+    kind: reading
+    title: "Một ngày của tôi"
+    gist:
+      - 'Một ngày của người kể'
+      - 'Một chuyến đi của người kể'
+      - 'Ngày nghỉ của người kể'
+      - 'Mai hỏi nghĩa của một từ'
+    question: 'Người kể học ở trường bao lâu?'
+    answers:
+      - '6 tiếng'
+      - '3 tiếng'
+      - '9 tiếng'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.maiasa-shichiji-ni-okimasu }
+      - { sentence: ja.sentence.kuji-kara-san-ji-made-gakkou-de-benkyou-shimasu }
+      - { sentence: ja.sentence.tokidoki-tomodachi-to-toshokan-e-ikimasu }
+      - { sentence: ja.sentence.maiban-juu-ichi-ji-ni-nemasu }
+  - key: ja.passage.n5.u13.l03
+    lesson: ja.n5.u13.l03
+    kind: dialogue
+    title: "Chuyến đi tháng sau"
+    gist:
+      - 'Hai người nói về chuyến đi và cuối tuần'
+      - 'Hai người đang đi du lịch'
+      - 'Hai người chọn quà cho gia đình'
+      - 'Mai hỏi anh trai của Tanaka trông thế nào'
+    question: 'Mai đi du lịch với ai?'
+    answers:
+      - 'Gia đình'
+      - 'Tanaka'
+      - 'Bạn'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.ryokou-wa-itsu-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.raigetsu-desu-kazoku-to-ikimasu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.shuumatsu-wa-nani-wo-shimasu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.atarashii-kaban-wo-kaitai-desu }
+  - key: ja.passage.n5.u13.l04
+    lesson: ja.n5.u13.l04
+    kind: dialogue
+    title: "Sinh nhật tháng mấy?"
+    gist:
+      - 'Hai người hỏi tháng sinh của nhau'
+      - 'Hai người mua quà sinh nhật'
+      - 'Hai người hẹn gặp tháng sau'
+      - 'Mai hỏi những người ở đằng kia là ai'
+    question: 'Vì sao Mai nói lời chúc mừng?'
+    answers:
+      - 'Tháng này là tháng sinh của Tanaka'
+      - 'Tanaka vừa thi đỗ'
+      - 'Hôm nay là sinh nhật Mai'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.tanjoubi-wa-nangatsu-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.kugatsu-desu-tanaka-san-wa-nangatsu-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.kongetsu-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.omedetougozaimasu }
+  - key: ja.passage.n5.u13.l05
+    lesson: ja.n5.u13.l05
+    kind: dialogue
+    title: "Thi ngày mấy?"
+    gist:
+      - 'Hai người nói về ngày thi tiếng Nhật'
+      - 'Hai người vừa thi xong'
+      - 'Hai người đổi ngày thi'
+      - 'Lần đầu đi Shinkansen của người kể'
+    question: 'Còn mấy ngày nữa thì thi?'
+    answers:
+      - '2 ngày'
+      - '8 ngày'
+      - '10 ngày'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.nihongo-no-shiken-wa-nannichi-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.tooka-desu-kinyoubi-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.kyou-wa-nannichi-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.youka-desu-issho-ni-benkyou-shimashou }
+  - key: ja.passage.n5.u13.l06
+    lesson: ja.n5.u13.l06
+    kind: dialogue
+    title: "Mất mấy tiếng?"
+    gist:
+      - 'Hai người nói về việc đi lại giữa hai nước'
+      - 'Hai người mua vé máy bay'
+      - 'Hai người kể về chuyến đi đã qua'
+      - 'Một câu bài tập được giải thích trong giờ học'
+    question: 'Tanaka muốn đi Việt Nam khi nào?'
+    answers:
+      - 'Năm sau'
+      - 'Tháng sau'
+      - 'Năm nay'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.betonamu-kara-nihon-made-nan-jikan-kakarimasu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.roku-jikan-kakarimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.tsugi-no-ryokou-wa-itsu-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.rainen-desu-betonamu-e-ikitai-desu }
+  - key: ja.passage.n5.u13.l07
+    lesson: ja.n5.u13.l07
+    kind: dialogue
+    title: "Bạn thích mùa nào?"
+    gist:
+      - 'Hai người nói về mùa mình thích'
+      - 'Hai người kể về kỳ nghỉ hè'
+      - 'Hai người chọn ngày đi chơi'
+      - 'Hai người nói về bữa trưa của Mai'
+    question: 'Vì sao Mai không thích mùa hè?'
+    answers:
+      - 'Trời nóng'
+      - 'Mưa nhiều'
+      - 'Phải đi học'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.mai-san-wa-natsu-ga-suki-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.iie-natsu-wa-atsui-desu-watashi-wa-aki-ga-suki-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.watashi-mo-aki-ga-suki-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.aki-wa-suzushii-desu }
+  - key: ja.passage.n5.u14.l01
+    lesson: ja.n5.u14.l01
+    kind: dialogue
+    title: "Chuyến đi thế nào?"
+    gist:
+      - 'Tanaka hỏi về chuyến đi của Mai'
+      - 'Tanaka rủ Mai đi du lịch'
+      - 'Mai than trời quá nóng'
+      - 'Mai kể về quà sinh nhật được tặng'
+    question: 'Thời tiết ở đó thế nào?'
+    answers:
+      - 'Không nóng lắm'
+      - 'Rất nóng'
+      - 'Lạnh'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.ryokou-wa-yokatta-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-totemo-yokatta-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.machi-wa-atsukatta-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.iie-amari-atsukunakatta-desu }
+  - key: ja.passage.n5.u14.l02
+    lesson: ja.n5.u14.l02
+    kind: dialogue
+    title: "Mua túi"
+    gist:
+      - 'Mai hỏi kỹ về một chiếc túi'
+      - 'Mai trả lại túi bị hỏng'
+      - 'Mai bán túi cũ'
+      - 'Chọn chỗ đi chơi ngày Chủ nhật'
+    question: 'Chiếc túi có gì tốt?'
+    answers:
+      - 'Nhẹ và bền'
+      - 'Rẻ và to'
+      - 'Nhẹ nhưng dễ hỏng'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.kono-kaban-wa-karui-desu-ka }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.hai-totemo-karui-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.joubu-desu-ka }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.hai-joubu-desu-hassen-en-desu }
+  - key: ja.passage.n5.u14.l03
+    lesson: ja.n5.u14.l03
+    kind: dialogue
+    title: "Nhà có gần không?"
+    gist:
+      - 'So sánh đường đến công ty và đến trường'
+      - 'Tìm nhà gần công ty'
+      - 'Chọn xe đi làm'
+      - 'Tuần này buổi tập đổi giờ nên người kể đi được'
+    question: 'Tanaka mất nhiều hơn Mai bao lâu?'
+    answers:
+      - '50 phút'
+      - '10 phút'
+      - '1 tiếng'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.kaisha-wa-uchi-kara-chikai-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.iie-tooi-desu-ichi-jikan-kakarimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.watashi-no-gakkou-wa-kaisha-yori-chikai-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.nanpun-kakarimasu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.juppun-kakarimasu }
+  - key: ja.passage.n5.u14.l04
+    lesson: ja.n5.u14.l04
+    kind: dialogue
+    title: "Tối nay bận rồi"
+    gist:
+      - 'Đổi buổi xem phim sang ngày mai'
+      - 'Huỷ hẳn buổi xem phim'
+      - 'Xem phim ngay tối nay'
+      - 'Mai muốn giúp Tanaka làm việc nhà'
+    question: 'Vì sao tối nay Mai bận?'
+    answers:
+      - 'Có bài tập'
+      - 'Phải đi làm'
+      - 'Bị ốm'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.konban-eiga-wo-mimasen-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.sumimasen-shukudai-ga-arimasu-kara-isogashii-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ashita-wa-hima-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-hima-desu-ashita-mimashou }
+  - key: ja.passage.n5.u14.l05
+    lesson: ja.n5.u14.l05
+    kind: dialogue
+    title: "Phòng mới"
+    gist:
+      - 'Mai kể về phòng mới'
+      - 'Mai đi tìm phòng mới'
+      - 'Mai nuôi một con chó'
+      - 'Mai kể về buổi hoà nhạc'
+    question: 'Vì sao ban đêm hơi ồn?'
+    answers:
+      - 'Có con chó'
+      - 'Người hàng xóm hát'
+      - 'Gần đường lớn'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.atarashii-heya-wa-suki-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-tonari-no-hito-wa-totemo-shinsetsu-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.yoru-wa-shizuka-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.iie-inu-ga-imasu-kara-sukoshi-urusai-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.sono-inu-wa-kawaii-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-totemo-kawaii-desu }
+  - key: ja.passage.n5.u14.l06
+    lesson: ja.n5.u14.l06
+    kind: dialogue
+    title: "Bạn thích phim gì?"
+    gist:
+      - 'Hai người nói về phim rồi hẹn cùng xem'
+      - 'Hai người chê một bộ phim'
+      - 'Hai người học tiếng Nhật qua phim'
+      - 'Suzuki hỏi Mai đến từ đâu và có thích Nhật Bản không'
+    question: 'Hai người sẽ làm gì tối nay?'
+    answers:
+      - 'Cùng xem phim'
+      - 'Đi ăn'
+      - 'Học bài'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.donna-eiga-ga-suki-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.omoshiroi-eiga-ga-suki-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.nihon-no-eiga-wa-dou-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.daisuki-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.konban-nanika-mimasen-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.mimashou }
+  - key: ja.passage.n5.u14.l07
+    lesson: ja.n5.u14.l07
+    kind: dialogue
+    title: "Đã xong chưa?"
+    gist:
+      - 'Bài tập chưa xong nên hai người hẹn học chung'
+      - 'Bài tập xong nên hai người đi chơi'
+      - 'Mai quên mang bài tập'
+      - 'Ngày nghỉ hôm qua của Mai và điều muốn làm ngày mai'
+    question: 'Hai người sẽ học ở đâu?'
+    answers:
+      - 'Thư viện'
+      - 'Nhà Tanaka'
+      - 'Lớp học'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.shukudai-wa-mou-owarimashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.iie-mada-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.jaa-toshokan-de-issho-ni-benkyou-shimashou }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-sugu-ikimasu }
+  - key: ja.passage.n5.u15.l01
+    lesson: ja.n5.u15.l01
+    kind: reading
+    title: "Ngôi nhà của tôi"
+    gist:
+      - 'Người kể tả ngôi nhà của mình'
+      - 'Người kể bán ngôi nhà'
+      - 'Người kể trồng cây trong công viên'
+      - 'Đổi buổi xem phim sang ngày mai'
+    question: 'Cái cây to ở đâu?'
+    answers:
+      - 'Ngoài cửa sổ, trong vườn'
+      - 'Trước cửa ra vào'
+      - 'Trong nhà'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.watashi-no-ie-wa-furui-desu-ga-hiroi-desu }
+      - { sentence: ja.sentence.mado-no-soto-ni-niwa-ga-arimasu }
+      - { sentence: ja.sentence.niwa-ni-ookii-ki-ga-arimasu }
+      - { sentence: ja.sentence.maiasa-mado-wo-akemasu }
+  - key: ja.passage.n5.u15.l02
+    lesson: ja.n5.u15.l02
+    kind: dialogue
+    title: "Mua máy tính"
+    gist:
+      - 'Mai hỏi và mua máy tính'
+      - 'Mai sửa máy tính'
+      - 'Mai đổi máy tính cũ'
+      - 'Buổi mừng sinh nhật em gái'
+    question: 'Vì sao Mai có thể do dự?'
+    answers:
+      - 'Giá hơi cao'
+      - 'Máy nặng'
+      - 'Máy chậm'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.atarashii-pasokon-ga-hoshii-desu }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.kono-pasokon-wa-karui-desu-soshite-hayai-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.ikura-desu-ka }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.kyuu-man-en-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.sukoshi-takai-desu-ga-sore-wo-kudasai }
+  - key: ja.passage.n5.u15.l03
+    lesson: ja.n5.u15.l03
+    kind: dialogue
+    title: "Tìm ví"
+    gist:
+      - 'Mai tìm ví bị mất'
+      - 'Mai mua ví mới'
+      - 'Mai nhặt được ví của Tanaka'
+      - 'Hai người sắp đi họp'
+    question: 'Ví nằm ở đâu?'
+    answers:
+      - 'Dưới ghế'
+      - 'Trong túi'
+      - 'Trên bàn'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.watashi-no-saifu-ga-arimasen }
+      - { speaker: 'Tanaka', sentence: ja.sentence.kaban-no-naka-wa-mimashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-demo-arimasendeshita }
+      - { speaker: 'Tanaka', sentence: ja.sentence.isu-no-shita-ni-nanika-arimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.watashi-no-saifu-desu-arigatougozaimasu }
+  - key: ja.passage.n5.u15.l04
+    lesson: ja.n5.u15.l04
+    kind: reading
+    title: "Buổi sáng của tôi"
+    gist:
+      - 'Việc người kể làm mỗi sáng'
+      - 'Việc người kể làm mỗi tối'
+      - 'Việc người kể làm ngày nghỉ'
+      - 'Mai chuẩn bị ăn ở nhà Tanaka'
+    question: 'Từ lúc dậy đến lúc ăn sáng là bao lâu?'
+    answers:
+      - 'Một tiếng'
+      - 'Nửa tiếng'
+      - 'Hai tiếng'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.roku-ji-han-ni-okimasu }
+      - { sentence: ja.sentence.kao-wo-araimasu-sorekara-ha-wo-migakimasu }
+      - { sentence: ja.sentence.tokidoki-shawaa-wo-abimasu }
+      - { sentence: ja.sentence.shichiji-han-ni-gohan-wo-tabemasu }
+  - key: ja.passage.n5.u15.l05
+    lesson: ja.n5.u15.l05
+    kind: dialogue
+    title: "Quà sinh nhật"
+    gist:
+      - 'Mai kể về quà sinh nhật được tặng'
+      - 'Mai mua quà tặng bố'
+      - 'Mai chụp ảnh cho gia đình'
+      - 'Mai hỏi những người ở đằng kia là ai'
+    question: 'Bố tặng Mai cái gì?'
+    answers:
+      - 'Máy ảnh'
+      - 'Đồng hồ'
+      - 'Không tặng gì'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.sono-tokei-wa-atarashii-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-tanjoubi-no-purezento-desu-ane-ga-kuremashita }
+      - { speaker: 'Tanaka', sentence: ja.sentence.otousan-mo-nanika-kuremashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-chichi-ni-kamera-wo-moraimashita }
+  - key: ja.passage.n5.u15.l06
+    lesson: ja.n5.u15.l06
+    kind: dialogue
+    title: "Dọn nhà cuối tuần"
+    gist:
+      - 'Mai muốn giúp Tanaka làm việc nhà'
+      - 'Mai nhờ Tanaka dọn phòng'
+      - 'Hai người đi chơi thứ Bảy'
+      - 'Hai người nói về ngày thi tiếng Nhật'
+    question: 'Thứ Bảy hai người làm gì?'
+    answers:
+      - 'Dọn dẹp và giặt đồ'
+      - 'Đi mua đồ'
+      - 'Nấu ăn'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.doyoubi-wa-isogashii-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.hai-souji-to-sentaku-wo-shimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.jaa-tetsudaimasu-isshoni-shimashou }
+      - { speaker: 'Tanaka', sentence: ja.sentence.arigatougozaimasu }
+  - key: ja.passage.n5.u16.l01
+    lesson: ja.n5.u16.l01
+    kind: dialogue
+    title: "Ăn trưa ở đâu?"
+    gist:
+      - 'Hai người nói về bữa trưa của Mai'
+      - 'Hai người chọn quán ăn trưa'
+      - 'Mai dạy Tanaka nấu ăn'
+      - 'Hai người nói về ngày thi tiếng Nhật'
+    question: 'Ai làm cơm hộp?'
+    answers:
+      - 'Mẹ của Mai'
+      - 'Mai'
+      - 'Tanaka'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.hirugohan-wa-doko-de-tabemasu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.kyoushitsu-de-tabemasu-obentou-ga-arimasu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.jibun-de-tsukurimashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.iie-haha-ga-tsukurimashita }
+  - key: ja.passage.n5.u16.l02
+    lesson: ja.n5.u16.l02
+    kind: dialogue
+    title: "Mua hoa quả"
+    gist:
+      - 'Hai người chọn trái cây để mua'
+      - 'Hai người ăn trái cây ở nhà'
+      - 'Hai người bán trái cây'
+      - 'Cảnh làng của bà qua các mùa'
+    question: 'Vì sao Mai không mua táo?'
+    answers:
+      - 'Hôm qua ăn táo rồi'
+      - 'Táo đắt'
+      - 'Không thích táo'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.kudamono-wo-kaitai-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ringo-wa-dou-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.ringo-wa-kinou-tabemashita-mikan-ga-ii-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.nan-ko-kaimasu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.go-ko-kaimashou }
+  - key: ja.passage.n5.u16.l03
+    lesson: ja.n5.u16.l03
+    kind: dialogue
+    title: "Uống gì?"
+    gist:
+      - 'Hai người nói về đồ uống'
+      - 'Hai người gọi món ăn'
+      - 'Hai người pha nước ép'
+      - 'Hai người hẹn chơi thể thao'
+    question: 'Mai muốn uống gì?'
+    answers:
+      - 'Nước ép lạnh'
+      - 'Rượu'
+      - 'Trà nóng'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.nanika-nomimasen-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.tsumetai-juusu-wo-nomitai-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.osake-wa-nomimasu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.iie-osake-wa-nomimasen }
+  - key: ja.passage.n5.u16.l04
+    lesson: ja.n5.u16.l04
+    kind: dialogue
+    title: "Bữa tối ở nhà bạn"
+    gist:
+      - 'Mai chuẩn bị ăn ở nhà Tanaka'
+      - 'Mai nấu ăn cho Tanaka'
+      - 'Mai đi mua đũa'
+      - 'Gia đình nhỏ của người chị'
+    question: 'Món ăn có vị gì?'
+    answers:
+      - 'Hơi ngọt'
+      - 'Cay'
+      - 'Mặn'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.hashi-wa-doko-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.osara-no-tonari-ni-arimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.kono-ryouri-wa-karai-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.iie-sukoshi-amai-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.itadakimasu }
+  - key: ja.passage.n5.u16.l05
+    lesson: ja.n5.u16.l05
+    kind: dialogue
+    title: "Món Nhật bạn thích"
+    gist:
+      - 'Mai kể các món Nhật mình thích'
+      - 'Mai học nấu món Nhật'
+      - 'Mai gọi món ở quán'
+      - 'Cuối tuần đi mua sắm của Mai'
+    question: 'Vì sao Mai ít ăn tempura?'
+    answers:
+      - 'Đắt'
+      - 'Không ngon'
+      - 'Khó nấu'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.nihon-no-ryouri-wa-nani-ga-ichiban-suki-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.sushi-ga-ichiban-suki-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.tenpura-wa-dou-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.tenpura-mo-suki-desu-demo-takai-desu-kara-amari-tabemasen }
+      - { speaker: 'Tanaka', sentence: ja.sentence.karee-wa-dou-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.daisuki-desu }
+  - key: ja.passage.n5.u16.l06
+    lesson: ja.n5.u16.l06
+    kind: dialogue
+    title: "Gọi món"
+    gist:
+      - 'Mai gọi món ở quán'
+      - 'Mai thanh toán ở quán'
+      - 'Mai đặt bàn trước'
+      - 'Một ngày của người kể'
+    question: 'Vì sao Mai phải nói lại?'
+    answers:
+      - 'Nhân viên chưa nghe rõ'
+      - 'Mai đổi món'
+      - 'Quán hết cà ri'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Nhân viên', sentence: ja.sentence.irasshaimase-menyuu-wo-douzo }
+      - { speaker: 'Mai', sentence: ja.sentence.karee-to-koucha-wo-kudasai }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.sumimasen-mouichido-onegaishimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.karee-wo-hitotsu-to-koucha-wo-hitotsu-kudasai }
+  - key: ja.passage.n5.u17.l01
+    lesson: ja.n5.u17.l01
+    kind: dialogue
+    title: "Đi làm bằng gì?"
+    gist:
+      - 'Cách Tanaka đi làm'
+      - 'Cách Mai đi học'
+      - 'Giờ tàu điện ngầm'
+      - 'Mai đi khám vì bị cảm'
+    question: 'Từ ga, Tanaka đến công ty thế nào?'
+    answers:
+      - 'Đi bộ 5 phút'
+      - 'Đi xe buýt 5 phút'
+      - 'Đi tàu tiếp'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.mainichi-nani-de-kaisha-e-ikimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.chikatetsu-de-ikimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.eki-kara-kaisha-made-arukimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.hai-go-fun-arukimasu }
+  - key: ja.passage.n5.u17.l02
+    lesson: ja.n5.u17.l02
+    kind: dialogue
+    title: "Tìm ngân hàng"
+    gist:
+      - 'Mai hỏi đường đến ngân hàng'
+      - 'Mai hỏi đường đến ga'
+      - 'Mai hỏi giờ mở cửa thư viện'
+      - 'Hai người chọn trái cây để mua'
+    question: 'Ngân hàng nằm giữa hai nơi nào?'
+    answers:
+      - 'Bưu điện và thư viện'
+      - 'Nhà ga và thư viện'
+      - 'Nhà ga và bưu điện'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.sumimasen-kono-chikaku-ni-ginkou-ga-arimasu-ka }
+      - { speaker: 'Người đi đường', sentence: ja.sentence.hai-eki-no-kita-ni-arimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.yuubinkyoku-no-tonari-desu-ka }
+      - { speaker: 'Người đi đường', sentence: ja.sentence.hai-yuubinkyoku-to-toshokan-no-aida-desu }
+  - key: ja.passage.n5.u17.l03
+    lesson: ja.n5.u17.l03
+    kind: dialogue
+    title: "Đường ra ga"
+    gist:
+      - 'Mai được chỉ đường ra ga'
+      - 'Mai chỉ đường cho người khác'
+      - 'Mai lên nhầm tàu'
+      - 'Hai người nói về đồ uống'
+    question: 'Sau khi rẽ ở đèn giao thông thì làm gì?'
+    answers:
+      - 'Qua cầu'
+      - 'Rẽ phải'
+      - 'Lên xe buýt'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.sumimasen-eki-wa-doko-desu-ka }
+      - { speaker: 'Người đi đường', sentence: ja.sentence.kono-michi-wo-massugu-ikimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.shingou-wo-magarimasu-ka }
+      - { speaker: 'Người đi đường', sentence: ja.sentence.hai-shingou-wo-hidari-ni-magarimasu-sorekara-hashi-wo-watarimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.wakarimashita-arigatougozaimasu }
+  - key: ja.passage.n5.u17.l04
+    lesson: ja.n5.u17.l04
+    kind: dialogue
+    title: "Đi mua sắm"
+    gist:
+      - 'Cuối tuần đi mua sắm của Mai'
+      - 'Kế hoạch mua sắm tuần sau'
+      - 'Chuyến đi làm của Mai'
+      - 'Hai người nói về mùa mình thích'
+    question: 'Mai mua gì?'
+    answers:
+      - 'Một chiếc ô'
+      - 'Một đôi giày'
+      - 'Một chiếc túi'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.shuumatsu-wa-nani-wo-shimashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.tomodachi-to-depaato-e-kaimono-ni-ikimashita }
+      - { speaker: 'Tanaka', sentence: ja.sentence.nani-wo-kaimashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.atarashii-kasa-wo-kaimashita }
+  - key: ja.passage.n5.u17.l05
+    lesson: ja.n5.u17.l05
+    kind: dialogue
+    title: "Chủ nhật đi đâu?"
+    gist:
+      - 'Chọn chỗ đi chơi ngày Chủ nhật'
+      - 'Kể lại buổi đi sở thú'
+      - 'Hỏi đường đến bảo tàng'
+      - 'Mai muốn giúp Tanaka làm việc nhà'
+    question: 'Hai người chọn đi chơi ở đâu?'
+    answers:
+      - 'Bảo tàng mỹ thuật'
+      - 'Sở thú'
+      - 'Công viên'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.nichiyoubi-doko-e-ikitai-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.doubutsuen-e-ikitai-desu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.doubutsuen-wa-tooi-desu-bijutsukan-wa-dou-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.ii-desu-ne-ikimashou }
+      - { speaker: 'Tanaka', sentence: ja.sentence.jaa-kouen-no-mae-de-aimashou }
+  - key: ja.passage.n5.u17.l06
+    lesson: ja.n5.u17.l06
+    kind: dialogue
+    title: "Trong toà nhà"
+    gist:
+      - 'Mai hỏi đường trong toà nhà'
+      - 'Mai đặt món ở nhà ăn'
+      - 'Mai sửa thang máy'
+      - 'Hai người chọn trái cây để mua'
+    question: 'Để lên nhà ăn, Mai cần đến đâu trước?'
+    answers:
+      - 'Cạnh lối vào'
+      - 'Tầng hai'
+      - 'Sau toà nhà'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.sumimasen-shokudou-wa-dochira-desu-ka }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.shokudou-wa-go-kai-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.erebeetaa-wa-doko-desu-ka }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.iriguchi-no-yoko-desu-kochira-e-douzo }
+  - key: ja.passage.n5.u17.l07
+    lesson: ja.n5.u17.l07
+    kind: reading
+    title: "Chuyến đi bằng Shinkansen"
+    gist:
+      - 'Lần đầu đi Shinkansen của người kể'
+      - 'Cách mua vé Shinkansen'
+      - 'Một ngày làm việc ở nhà ga'
+      - 'Hai người mới gặp hỏi tên và sở thích'
+    question: 'Người kể nghỉ đêm ở đâu?'
+    answers:
+      - 'Khách sạn nhỏ'
+      - 'Nhà bạn'
+      - 'Trên tàu'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.sengetsu-hajimete-shinkansen-ni-norimashita }
+      - { sentence: ja.sentence.shinkansen-wa-totemo-hayakatta-desu }
+      - { sentence: ja.sentence.juu-ji-ni-eki-ni-tsukimashita }
+      - { sentence: ja.sentence.chiisai-hoteru-ni-tomarimashita }
+      - { sentence: ja.sentence.ryokou-wa-tanoshikatta-desu }
+  - key: ja.passage.n5.u18.l01
+    lesson: ja.n5.u18.l01
+    kind: dialogue
+    title: "Thời tiết ngày mai"
+    gist:
+      - 'Thời tiết ngày mai'
+      - 'Thời tiết hôm qua'
+      - 'Mùa yêu thích của Mai'
+      - 'Mai kể về phòng mới'
+    question: 'Ngày mai nên mang ô lúc nào?'
+    answers:
+      - 'Buổi chiều'
+      - 'Buổi sáng'
+      - 'Không cần mang'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.ashita-no-tenki-wa-dou-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.asa-wa-hare-desu-ga-gogo-wa-ame-ga-furimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.samuku-narimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.hai-juu-do-ni-narimasu }
+  - key: ja.passage.n5.u18.l02
+    lesson: ja.n5.u18.l02
+    kind: reading
+    title: "Làng của bà"
+    gist:
+      - 'Cảnh làng của bà qua các mùa'
+      - 'Công việc hằng ngày của bà'
+      - 'Chuyến leo núi mùa đông'
+      - 'Đổi buổi xem phim sang ngày mai'
+    question: 'Mùa hè ở đó làm gì?'
+    answers:
+      - 'Bơi ở sông'
+      - 'Ngắm hoa'
+      - 'Leo núi'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.sobo-no-mura-wa-yama-no-chikaku-ni-arimasu }
+      - { sentence: ja.sentence.haru-ni-hana-ga-takusan-sakimasu }
+      - { sentence: ja.sentence.natsu-wa-kawa-de-oyogimasu }
+      - { sentence: ja.sentence.yoru-wa-hoshi-ga-kirei-desu }
+  - key: ja.passage.n5.u18.l03
+    lesson: ja.n5.u18.l03
+    kind: dialogue
+    title: "Chọn màu"
+    gist:
+      - 'Mai chọn màu túi'
+      - 'Mai trả lại túi đỏ'
+      - 'Mai hỏi giá túi'
+      - 'Mai gọi món ở quán'
+    question: 'Vì sao Mai lấy túi xanh?'
+    answers:
+      - 'Không có màu đỏ'
+      - 'Thích màu xanh nhất'
+      - 'Túi xanh rẻ hơn'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Nhân viên', sentence: ja.sentence.nani-iro-ga-ii-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.aka-ga-ii-desu }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.sumimasen-aka-wa-arimasen-ao-ga-arimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.jaa-sono-aoi-kaban-wo-kudasai }
+  - key: ja.passage.n5.u18.l04
+    lesson: ja.n5.u18.l04
+    kind: dialogue
+    title: "Mặc gì đi tiệc?"
+    gist:
+      - 'Hai người nói sẽ mặc gì đi tiệc'
+      - 'Hai người đi mua quần áo'
+      - 'Hai người kể về bữa tiệc hôm qua'
+      - 'Lần đầu đi Shinkansen của người kể'
+    question: 'Ai mặc đồ màu đỏ?'
+    answers:
+      - 'Mai'
+      - 'Tanaka'
+      - 'Cả hai'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.ashita-no-paatii-de-nani-wo-kimasu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.kuroi-uwagi-wo-kimasu-aoi-nekutai-mo-shimasu }
+      - { speaker: 'Mai', sentence: ja.sentence.watashi-wa-akai-sukaato-wo-hakimasu }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ii-desu-ne }
+  - key: ja.passage.n5.u18.l05
+    lesson: ja.n5.u18.l05
+    kind: dialogue
+    title: "Mua giày"
+    gist:
+      - 'Mai thử và mua giày'
+      - 'Mai đổi giày cũ'
+      - 'Mai mua giày tặng bạn'
+      - 'Mai được chỉ đường ra ga'
+    question: 'Đôi giày đầu tiên thế nào?'
+    answers:
+      - 'Hơi nhỏ'
+      - 'Hơi to'
+      - 'Vừa chân'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.sumimasen-kuroi-kutsu-ga-arimasu-ka }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.hai-kochira-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.sukoshi-chiisai-desu }
+      - { speaker: 'Nhân viên', sentence: ja.sentence.kono-kutsu-wa-dou-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.choudo-ii-desu-kore-wo-kudasai }
+  - key: ja.passage.n5.u18.l06
+    lesson: ja.n5.u18.l06
+    kind: dialogue
+    title: "Anh trai anh là người nào?"
+    gist:
+      - 'Mai hỏi anh trai của Tanaka trông thế nào'
+      - 'Mai hỏi nghề của anh Tanaka'
+      - 'Mai gặp anh trai mình'
+      - 'Bài tập chưa xong nên hai người hẹn học chung'
+    question: 'Anh của Tanaka thế nào?'
+    answers:
+      - 'Cao, tóc ngắn'
+      - 'Cao, tóc dài'
+      - 'Thấp, tóc ngắn'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.tanaka-san-no-oniisan-wa-dono-hito-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.ano-hito-desu-se-ga-takai-desu }
+      - { speaker: 'Mai', sentence: ja.sentence.kami-ga-mijikai-desu-ka }
+      - { speaker: 'Tanaka', sentence: ja.sentence.hai-soshite-koe-ga-ookii-desu }
+  - key: ja.passage.n5.u18.l07
+    lesson: ja.n5.u18.l07
+    kind: dialogue
+    title: "Ở bệnh viện"
+    gist:
+      - 'Mai đi khám vì bị cảm'
+      - 'Mai đi thăm người ốm'
+      - 'Mai mua thuốc cho bạn'
+      - 'Mai được chỉ đường ra ga'
+    question: 'Mai bị từ khi nào?'
+    answers:
+      - 'Tối hôm qua'
+      - 'Sáng nay'
+      - 'Ba ngày trước'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Bác sĩ', sentence: ja.sentence.dou-shimashita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.atama-ga-itai-desu-netsu-mo-arimasu }
+      - { speaker: 'Bác sĩ', sentence: ja.sentence.itsu-kara-desu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.kinou-no-yoru-kara-desu }
+      - { speaker: 'Bác sĩ', sentence: ja.sentence.kaze-desu-ne-kono-kusuri-wo-mikka-nomimashou }
+  - key: ja.passage.n5.u19.l01
+    lesson: ja.n5.u19.l01
+    kind: dialogue
+    title: "Chơi tennis nhé?"
+    gist:
+      - 'Hai người hẹn chơi thể thao'
+      - 'Hai người xem trận bóng đá'
+      - 'Hai người học bơi'
+      - 'Mai kể các món Nhật mình thích'
+    question: 'Vì sao hai người chọn quần vợt?'
+    answers:
+      - 'Mai chơi được quần vợt'
+      - 'Mai chơi được bóng đá'
+      - 'Trời mưa'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Tanaka', sentence: ja.sentence.mai-san-wa-donna-supootsu-ga-dekimasu-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.tenisu-ga-dekimasu-demo-sakkaa-wa-dekimasen }
+      - { speaker: 'Tanaka', sentence: ja.sentence.jaa-nichiyoubi-ni-isshoni-tenisu-wo-shimasen-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.hai-shimashou }
+  - key: ja.passage.n5.u19.l02
+    lesson: ja.n5.u19.l02
+    kind: dialogue
+    title: "Buổi hoà nhạc"
+    gist:
+      - 'Mai kể về buổi hoà nhạc'
+      - 'Mai rủ Tanaka đi hoà nhạc'
+      - 'Mai tập đàn cho buổi diễn'
+      - 'Việc người kể làm mỗi sáng'
+    question: 'Tanaka muốn làm gì?'
+    answers:
+      - 'Xem ảnh Mai chụp'
+      - 'Đi hoà nhạc'
+      - 'Chụp ảnh Mai'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mai', sentence: ja.sentence.kinou-tomodachi-to-konsaato-e-ikimashita }
+      - { speaker: 'Tanaka', sentence: ja.sentence.dou-deshita-ka }
+      - { speaker: 'Mai', sentence: ja.sentence.totemo-tanoshikatta-desu-shashin-mo-torimashita }
+      - { speaker: 'Tanaka', sentence: ja.sentence.shashin-wo-mitai-desu }
+  - key: ja.passage.n5.u19.l03
+    lesson: ja.n5.u19.l03
+    kind: reading
+    title: "Cuộc sống ở Nhật"
+    gist:
+      - 'Cuộc sống ở Nhật của một người Việt'
+      - 'Chuyến du lịch Nhật Bản ngắn ngày'
+      - 'Tuổi thơ ở Nhật'
+      - 'Hai người nói về phim rồi hẹn cùng xem'
+    question: 'Buổi tối người kể làm gì?'
+    answers:
+      - 'Làm thêm'
+      - 'Học ở đại học'
+      - 'Đi dạo'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.watashi-wa-betonamu-de-umaremashita }
+      - { sentence: ja.sentence.kotoshi-nihon-e-kimashita }
+      - { sentence: ja.sentence.hiru-wa-daigaku-de-benkyou-shimasu-yoru-wa-arubaito-wo-shimasu }
+      - { sentence: ja.sentence.yasumi-no-hi-wa-kouen-de-sanpo-wo-shimasu }
+      - { sentence: ja.sentence.rainen-mo-nihon-ni-sumitai-desu }

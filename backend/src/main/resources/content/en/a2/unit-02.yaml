@@ -11,6 +11,16 @@ units:
       - 'Hỏi và trả lời được về kinh nghiệm: "Have you ever been to Japan? No, I have never been to Japan."'
       - 'Nói được việc đã làm rồi hoặc chưa: "I have already seen it. It has not started yet."'
       - 'Kể được một trải nghiệm ngắn về núi, hồ, lễ hội hay buổi hòa nhạc.'
+    task:
+      steps:
+        - 'Hỏi một người bạn đã từng leo núi chưa. Người đó trả lời là rồi.'
+        - 'Hỏi tiếp là khi nào, và trả lời bằng một mốc cụ thể.'
+        - 'Viết hai câu về một trải nghiệm của bạn, câu đầu không nêu thời điểm, câu sau có nêu.'
+      model:
+        - en.sentence.have-you-ever-climbed-a-mountain
+        - en.sentence.task.a2.u02.2
+        - en.sentence.task.a2.u02.3
+        - en.sentence.task.a2.u02.4
     status: reviewed
     lessons:
       - key: en.a2.u02.l01
@@ -196,6 +206,21 @@ grammar:
       - en.sentence.has-the-festival-started-yet
 
 sentences:
+  - key: en.sentence.task.a2.u02.2
+    status: reviewed
+    source: ai
+    text: 'Yes, I have. I have climbed a mountain in Japan.'
+    translationVi: 'Rồi. Tôi đã từng leo một ngọn núi ở Nhật Bản.'
+  - key: en.sentence.task.a2.u02.3
+    status: reviewed
+    source: ai
+    text: 'When did you climb it?'
+    translationVi: 'Bạn leo khi nào?'
+  - key: en.sentence.task.a2.u02.4
+    status: reviewed
+    source: ai
+    text: 'I climbed it last summer.'
+    translationVi: 'Tôi leo hồi mùa hè năm ngoái.'
   - key: en.sentence.i-have-climbed-a-mountain
     status: reviewed
     source: ai
@@ -522,6 +547,16 @@ passages:
     lesson: en.a2.u02.l01
     kind: reading
     title: Một trải nghiệm
+    gist:
+      - 'Những việc Lan đã từng làm'
+      - 'Những việc Lan sắp làm'
+      - 'Những việc Lan làm hằng ngày'
+      - 'Hai bạn so sánh hai khách sạn'
+    question: 'Trải nghiệm đó thế nào?'
+    answers:
+      - 'Tốt'
+      - 'Quá khó'
+      - 'Quá ngắn'
     status: reviewed
     source: ai
     lines:
@@ -532,6 +567,16 @@ passages:
     lesson: en.a2.u02.l02
     kind: dialogue
     title: Chúng ta đã từng…
+    gist:
+      - 'Hai bạn nói về việc cắm trại'
+      - 'Hai bạn đang cắm trại'
+      - 'Hai bạn đi mua lều'
+      - 'Hai bạn nói chuyện khi đi đường'
+    question: 'Ai đã từng cắm trại?'
+    answers:
+      - 'Mark'
+      - 'Lan'
+      - 'Cả hai'
     status: reviewed
     source: ai
     lines:
@@ -544,6 +589,16 @@ passages:
     lesson: en.a2.u02.l03
     kind: dialogue
     title: Ở lễ hội
+    gist:
+      - 'Hai bạn chờ buổi diễn bắt đầu'
+      - 'Hai bạn về nhà sau buổi diễn'
+      - 'Hai bạn tìm chỗ ăn tối'
+      - 'Hai bạn nói về nghề và điểm mạnh'
+    question: 'Lúc này điều gì đúng?'
+    answers:
+      - 'Lan ăn rồi, buổi diễn chưa bắt đầu'
+      - 'Lan chưa ăn, buổi diễn bắt đầu rồi'
+      - 'Lan chưa ăn, buổi diễn chưa bắt đầu'
     status: reviewed
     source: ai
     lines:
@@ -556,6 +611,16 @@ passages:
     lesson: en.a2.u02.l04
     kind: reading
     title: Chiếc túi
+    gist:
+      - 'Lan mất túi và chưa tìm thấy'
+      - 'Lan mua một chiếc túi mới'
+      - 'Lan tìm thấy túi của bạn'
+      - 'Một người tả thành phố của mình'
+    question: 'Lan đã thử tìm mấy lần?'
+    answers:
+      - 'Ba lần'
+      - 'Một lần'
+      - 'Hai lần'
     status: reviewed
     source: ai
     lines:
@@ -566,6 +631,16 @@ passages:
     lesson: en.a2.u02.l05
     kind: dialogue
     title: Con voi trong rừng
+    gist:
+      - 'Lan kể về lần nhìn thấy voi'
+      - 'Mark kể về sở thú'
+      - 'Hai bạn đi tìm voi'
+      - 'Lan chuẩn bị cho chuyến đi đảo'
+    question: 'Lan thấy con voi ở đâu?'
+    answers:
+      - 'Trong rừng'
+      - 'Trong sở thú'
+      - 'Bên bờ sông'
     status: reviewed
     source: ai
     lines:
@@ -579,6 +654,16 @@ passages:
     lesson: en.a2.u02.l06
     kind: dialogue
     title: Sở thích của bạn
+    gist:
+      - 'Hai bạn nói về sở thích thể thao'
+      - 'Hai bạn xem một trận bóng'
+      - 'Lan khoe chiếc cúp mới'
+      - 'Mark hỏi chi tiết chuyến đi của Lan'
+    question: 'Đội của Lan thế nào?'
+    answers:
+      - 'Chưa thắng trận nào'
+      - 'Thắng một trận'
+      - 'Luôn thắng'
     status: reviewed
     source: ai
     lines:

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Flex, Progress } from 'antd'
 import { ChoiceQuestion } from './ChoiceQuestion'
-import { KanaPrompt, SentencePrompt, WordPrompt } from './KanaPrompt'
+import { ClozePrompt, KanaPrompt, SentencePrompt, WordPrompt } from './KanaPrompt'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import type { QuizItem, QuizKind } from '@/lib/lessonQuiz'
 
 const INSTRUCTIONS: Record<QuizKind, string> = {
@@ -9,6 +10,7 @@ const INSTRUCTIONS: Record<QuizKind, string> = {
   word: 'Chọn nghĩa đúng',
   kanji: 'Chọn nghĩa đúng',
   sentence: 'Chọn bản dịch đúng',
+  grammar: 'Chọn phần còn thiếu',
 }
 
 function Prompt({ item }: { item: QuizItem }) {
@@ -20,6 +22,8 @@ function Prompt({ item }: { item: QuizItem }) {
       return <WordPrompt text={item.text} reading={item.reading} />
     case 'sentence':
       return <SentencePrompt text={item.text} reading={item.reading} />
+    case 'grammar':
+      return <ClozePrompt cloze={item.cloze!} translation={item.text} />
   }
 }
 
@@ -31,6 +35,7 @@ export function QuizRunner({
   items: QuizItem[]
   onFinish: (correct: number, total: number) => void
 }) {
+  const study = useStudyLanguage()
   const [index, setIndex] = useState(0)
   const [correct, setCorrect] = useState(0)
   const item = items[index]
@@ -51,6 +56,7 @@ export function QuizRunner({
         instruction={INSTRUCTIONS[item.kind]}
         options={item.options}
         answer={item.answer}
+        optionLang={item.kind === 'grammar' ? study.code || undefined : undefined}
         onAnswer={(isCorrect) => {
           const nextCorrect = correct + (isCorrect ? 1 : 0)
           if (index + 1 >= items.length) {

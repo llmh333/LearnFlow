@@ -32,6 +32,7 @@ import { ReviewPage } from '@/pages/ReviewPage'
 import { RoleplayListPage } from '@/pages/RoleplayListPage'
 import { RoleplayPage } from '@/pages/RoleplayPage'
 import { TodayPage } from '@/pages/TodayPage'
+import { UnitTaskPage } from '@/pages/UnitTaskPage'
 import { UnitTestPage } from '@/pages/UnitTestPage'
 import { VocabularyPage } from '@/pages/VocabularyPage'
 
@@ -71,6 +72,7 @@ export const routes: RouteObject[] = [
       { path: 'courses', element: <CoursesPage /> },
       { path: 'courses/:courseKey', element: <CoursePage /> },
       { path: 'courses/:courseKey/units/:unitKey/test', element: <UnitTestPage /> },
+      { path: 'courses/:courseKey/units/:unitKey/task', element: <UnitTaskPage /> },
       { path: 'lessons/:lessonKey', element: <LessonPage /> },
       // A path cut off before its key goes to the list it came from.
       { path: 'lessons', element: <Navigate to="/courses" replace /> },

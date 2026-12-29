@@ -92,6 +92,43 @@ class GrammarClozeTest {
         }
     }
 
+    @Test
+    void aPartWithoutARivalOfItsKind_isNotHidden() {
+        Cloze cloze =
+                GrammarCloze.of(
+                        "My name is + N",
+                        "My name is Jack.",
+                        List.of(List.of("a", "an", "the"), List.of("am", "is", "are")),
+                        Map.of(),
+                        true,
+                        0,
+                        new Random(1));
+        assertThat(cloze.answer()).isEqualTo("is");
+        assertThat(
+                        GrammarCloze.of(
+                                "S + yesterday",
+                                "I ran yesterday.",
+                                ENGLISH,
+                                Map.of(),
+                                true,
+                                0,
+                                new Random(1)))
+                .isNull();
+    }
+
+    @Test
+    void aVerbIsHiddenAmongItsOwnForms() {
+        Cloze cloze =
+                GrammarCloze.ofVerb(
+                        "I visited her yesterday.",
+                        "visited",
+                        List.of("visit", "visits", "visiting"),
+                        new Random(1));
+        assertThat(cloze.before() + "_" + cloze.after()).isEqualTo("I _ her yesterday.");
+        assertThat(cloze.options())
+                .containsExactlyInAnyOrder("visit", "visits", "visited", "visiting");
+    }
+
     private static final List<List<String>> ENGLISH =
             List.of(List.of("a", "an", "the"), List.of("in", "on", "at", "to", "from"));
 

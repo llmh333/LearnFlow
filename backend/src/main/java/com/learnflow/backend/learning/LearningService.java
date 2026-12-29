@@ -16,6 +16,7 @@ import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
 import com.learnflow.backend.curriculum.dto.response.PassageResponse;
 import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
+import com.learnflow.backend.curriculum.dto.response.UnitTaskResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.learning.domain.ActivityLog;
 import com.learnflow.backend.learning.domain.ActivityType;
@@ -44,9 +45,11 @@ import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -61,12 +64,16 @@ public class LearningService {
     /** Minimum placement-test score to skip a unit. */
     public static final int TEST_OUT_PASS_SCORE = 80;
 
+    /** Enough for every ability to have questions, few enough to load at once. */
+    private static final int COURSE_TEST_LESSONS_PER_UNIT = 2;
+
     private final LessonProgressRepository progressRepository;
     private final ActivityLogRepository activityRepository;
     private final CurriculumService curriculumService;
     private final SrsService srsService;
     private final AccountService accountService;
     private final Clock clock;
+    private final Random random;
 
     public LearningService(
             LessonProgressRepository progressRepository,
@@ -74,13 +81,15 @@ public class LearningService {
             CurriculumService curriculumService,
             SrsService srsService,
             AccountService accountService,
-            Clock clock) {
+            Clock clock,
+            Random random) {
         this.progressRepository = progressRepository;
         this.activityRepository = activityRepository;
         this.curriculumService = curriculumService;
         this.srsService = srsService;
         this.accountService = accountService;
         this.clock = clock;
+        this.random = random;
     }
 
     @Transactional(readOnly = true)
@@ -231,7 +240,8 @@ public class LearningService {
                 lesson.characters(),
                 lesson.grammar(),
                 lesson.sentences(),
-                lesson.passage());
+                lesson.passage(),
+                srsService.grammarQuestions(lesson.grammar()));
     }
 
     /**
@@ -268,7 +278,9 @@ public class LearningService {
                 course.nextLessonKey());
     }
 
-    /** The unit's kana for its placement test; 409 unless the unit can be tested out. */
+    /**
+     * What the unit teaches, for its placement test (D113); 409 unless the unit can be tested out.
+     */
     @Transactional(readOnly = true)
     public UnitTestResponse getUnitTest(Long userId, String courseKey, String unitKey) {
         Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
@@ -282,8 +294,20 @@ public class LearningService {
                 unitKey,
                 unit.title(),
                 TEST_OUT_PASS_SCORE,
-                lessons.stream().flatMap(l -> l.kana().stream()).toList(),
-                lessons.stream().flatMap(l -> l.words().stream()).toList());
+                lessons,
+                srsService.grammarQuestions(
+                        lessons.stream().flatMap(l -> l.grammar().stream()).toList()));
+    }
+
+    /** The task closing a unit (D115); 409 until every lesson of the unit is done. */
+    @Transactional(readOnly = true)
+    public UnitTaskResponse getUnitTask(Long userId, String courseKey, String unitKey) {
+        Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
+        UnitResponse unit = findUnit(loaded, unitKey);
+        if (!unit.lessons().stream().allMatch(l -> loaded.states().get(l.id()).isDone())) {
+            throw new ConflictException("Unit not finished yet: " + unitKey);
+        }
+        return curriculumService.getUnitTask(unitKey);
     }
 
     /**
@@ -297,20 +321,37 @@ public class LearningService {
         return testOut(userId, loaded, unit.lessons(), score, durationSeconds);
     }
 
-    /** Every unfinished lesson's kana and words, for a whole-course placement test (D32). */
+    /**
+     * What a whole-course placement test (D32, D114) asks about: up to {@link
+     * #COURSE_TEST_LESSONS_PER_UNIT} unfinished lessons of each unit, drawn anew each time.
+     */
     @Transactional(readOnly = true)
     public CourseTestResponse getCourseTest(Long userId, String courseKey) {
         Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
-        List<LessonContentResponse> lessons =
+        Set<Long> unfinished =
                 unfinishedLessons(loaded).stream()
+                        .map(LessonSummaryResponse::id)
+                        .collect(Collectors.toSet());
+        List<LessonContentResponse> lessons =
+                loaded.course().units().stream()
+                        .flatMap(u -> {
+                            List<LessonSummaryResponse> left =
+                                    new ArrayList<>(
+                                            u.lessons().stream()
+                                                    .filter(l -> unfinished.contains(l.id()))
+                                                    .toList());
+                            Collections.shuffle(left, random);
+                            return left.stream().limit(COURSE_TEST_LESSONS_PER_UNIT);
+                        })
                         .map(l -> curriculumService.getLessonContent(l.key()))
                         .toList();
         return new CourseTestResponse(
                 courseKey,
                 loaded.course().title(),
                 TEST_OUT_PASS_SCORE,
-                lessons.stream().flatMap(l -> l.kana().stream()).toList(),
-                lessons.stream().flatMap(l -> l.words().stream()).toList());
+                lessons,
+                srsService.grammarQuestions(
+                        lessons.stream().flatMap(l -> l.grammar().stream()).toList()));
     }
 
     /** Skips every unfinished lesson of a course after a passed placement test (D32). */
@@ -479,12 +520,15 @@ public class LearningService {
         return new Loaded(course, LessonUnlocker.states(lessonIds, statuses), progress);
     }
 
+    private static UnitResponse findUnit(Loaded loaded, String unitKey) {
+        return loaded.course().units().stream()
+                .filter(u -> u.key().equals(unitKey))
+                .findFirst()
+                .orElseThrow(() -> new NotFoundException("Unit not found: " + unitKey));
+    }
+
     private static UnitResponse testableUnit(Loaded loaded, String unitKey) {
-        UnitResponse unit =
-                loaded.course().units().stream()
-                        .filter(u -> u.key().equals(unitKey))
-                        .findFirst()
-                        .orElseThrow(() -> new NotFoundException("Unit not found: " + unitKey));
+        UnitResponse unit = findUnit(loaded, unitKey);
         if (!canTestOut(unit, loaded.states())) {
             throw new ConflictException("Unit is locked or already done: " + unitKey);
         }

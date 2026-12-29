@@ -18,9 +18,10 @@ describe('wordOverlapScore', () => {
     expect(wordOverlapScore('my game is Anna', 'My name is Anna.')).toBe(75)
   })
 
-  it('counts words only in order and ignores extra words', () => {
+  it('counts words only in order, ignores fillers and takes off added words', () => {
     expect(wordOverlapScore('um my name is uh Anna', 'My name is Anna.')).toBe(100)
     expect(wordOverlapScore('Anna is name my', 'My name is Anna.')).toBe(25)
+    expect(wordOverlapScore('my old name is Anna', 'My name is Anna.')).toBe(80)
   })
 
   it('is 0 when nothing was heard', () => {
