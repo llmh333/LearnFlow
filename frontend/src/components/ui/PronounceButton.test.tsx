@@ -1,5 +1,6 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { message } from 'antd'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PronounceButton } from './PronounceButton'
 import type { SpeechResult } from '@/lib/speech'
 
@@ -14,6 +15,14 @@ describe('PronounceButton', () => {
   beforeEach(() => {
     speak.mockReset().mockResolvedValue('ended')
     supported.mockReturnValue(true)
+  })
+
+  // The toast has its own React root: left alone, it may still render after jsdom is gone.
+  afterEach(async () => {
+    await act(async () => {
+      message.destroy()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
   })
 
   it('speaks at the normal pace, slower on the next tap, then normal again', async () => {
