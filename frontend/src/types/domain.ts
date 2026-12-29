@@ -273,8 +273,17 @@ export interface UnitTest {
   unitKey: string
   title: string
   passScore: number
-  kana: Kana[]
-  words: WordItem[]
+  lessons: Omit<LessonDetail, 'state'>[]
+  grammarQuestions: GrammarQuestion[]
+}
+
+/** "Pick the missing part" of one example of a grammar point. */
+export interface GrammarQuestion {
+  grammarKey: string
+  sentence: SentenceItem
+  cloze: { before: string; after: string }
+  answer: string
+  options: string[]
 }
 
 /** POST /api/v1/learning/courses/{courseKey}/units/{unitKey}/test-out */

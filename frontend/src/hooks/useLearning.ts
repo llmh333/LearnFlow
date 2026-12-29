@@ -19,6 +19,12 @@ export const learningKeys = {
   grammarPoint: (key: string) => [...learningKeys.all, 'grammar', key] as const,
 }
 
+/**
+ * A placement test stays as it is while it is on screen (a refetch would change its questions) and
+ * is fetched again on the next visit.
+ */
+const TEST_QUERY = { retry: false, staleTime: Infinity, gcTime: 0 } as const
+
 export function useGrammarBook() {
   return useQuery({ queryKey: learningKeys.grammar(), queryFn: learningApi.fetchGrammarBook })
 }
@@ -43,7 +49,7 @@ export function useCourseTest(courseKey: string) {
   return useQuery({
     queryKey: learningKeys.courseTest(courseKey),
     queryFn: () => learningApi.fetchCourseTest(courseKey),
-    retry: false,
+    ...TEST_QUERY,
   })
 }
 
@@ -82,7 +88,7 @@ export function useUnitTest(courseKey: string, unitKey: string) {
   return useQuery({
     queryKey: learningKeys.unitTest(courseKey, unitKey),
     queryFn: () => learningApi.fetchUnitTest(courseKey, unitKey),
-    retry: false,
+    ...TEST_QUERY,
   })
 }
 
@@ -98,7 +104,11 @@ function useInvalidateLearning() {
   const queryClient = useQueryClient()
   return () =>
     Promise.all([
-      queryClient.invalidateQueries({ queryKey: learningKeys.all }),
+      queryClient.invalidateQueries({
+        queryKey: learningKeys.all,
+        // The test just passed is still on screen: asking for it again is a 409 (D113).
+        predicate: ({ queryKey }) => queryKey[1] !== 'unit-test' && queryKey[1] !== 'course-test',
+      }),
       queryClient.invalidateQueries({ queryKey: reviewKeys.all }),
     ])
 }

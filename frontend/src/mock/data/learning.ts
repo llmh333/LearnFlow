@@ -394,17 +394,12 @@ export function mockCourseProgress(courseKey: string): CourseProgress {
   }
 }
 
-export function mockLesson(lessonKey: string): LessonDetail {
-  const { unit, lesson } = findLesson(lessonKey)
-  const courseKey = courseOf(lessonKey)
-  const state = lessonStates(courseKey).get(lessonKey) ?? 'LOCKED'
-  if (state === 'LOCKED') throw new ApiError(409, `Lesson is locked: ${lessonKey}`)
+function lessonContent(courseKey: string, unit: MockUnit, lesson: MockLesson) {
   return {
     key: lesson.key,
     title: lesson.title,
     unitKey: unit.key,
     courseKey,
-    state,
     kana: lesson.kana,
     words: lesson.words,
     characters: [],
@@ -412,6 +407,14 @@ export function mockLesson(lessonKey: string): LessonDetail {
     sentences: lesson.sentences ?? [],
     passage: lesson.passage ?? null,
   }
+}
+
+export function mockLesson(lessonKey: string): LessonDetail {
+  const { unit, lesson } = findLesson(lessonKey)
+  const courseKey = courseOf(lessonKey)
+  const state = lessonStates(courseKey).get(lessonKey) ?? 'LOCKED'
+  if (state === 'LOCKED') throw new ApiError(409, `Lesson is locked: ${lessonKey}`)
+  return { ...lessonContent(courseKey, unit, lesson), state }
 }
 
 export function mockCompleteLesson(
@@ -460,8 +463,8 @@ export function mockUnitTest(courseKey: string, unitKey: string): UnitTest {
     unitKey,
     title: unit.title,
     passScore: 80,
-    kana: unit.lessons.flatMap((l) => l.kana),
-    words: unit.lessons.flatMap((l) => l.words),
+    lessons: unit.lessons.map((l) => lessonContent(courseKey, unit, l)),
+    grammarQuestions: [],
   }
 }
 

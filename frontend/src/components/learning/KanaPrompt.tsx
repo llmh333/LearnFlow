@@ -147,3 +147,42 @@ export function MeaningPrompt({ meaning }: { meaning: string }) {
     </Flex>
   )
 }
+
+/** An example sentence with its grammar part hidden (D63); in a test the pattern is not given. */
+export function ClozePrompt({
+  pattern,
+  cloze,
+  translation,
+}: {
+  pattern?: string
+  cloze: { before: string; after: string }
+  translation: string
+}) {
+  const study = useStudyLanguage()
+  const lang = study.code || undefined
+  return (
+    <Flex vertical gap={8} align="center">
+      {pattern && (
+        <span lang={lang} className="text-sm font-bold text-sky-700 dark:text-sky-300">
+          {pattern}
+        </span>
+      )}
+      <span
+        lang={lang}
+        className="text-center text-2xl font-bold text-slate-800 dark:text-slate-100"
+      >
+        {cloze.before}
+        <span
+          className="mx-1 inline-block min-w-12 border-b-4 border-sky-400"
+          aria-label="chỗ trống"
+        >
+          {'\u00a0'}
+        </span>
+        {cloze.after}
+      </span>
+      <span lang="vi" className="text-center text-sm text-slate-500 dark:text-slate-400">
+        {translation}
+      </span>
+    </Flex>
+  )
+}

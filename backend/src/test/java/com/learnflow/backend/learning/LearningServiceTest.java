@@ -275,8 +275,9 @@ class LearningServiceTest {
     }
 
     @Test
-    void unitTest_listsEveryKanaOfTheUnit() {
-        assertThat(service().getUnitTest(1L, COURSE, "ja.kana.u01").kana())
+    void unitTest_listsWhatEveryLessonOfTheUnitTeaches() {
+        assertThat(service().getUnitTest(1L, COURSE, "ja.kana.u01").lessons())
+                .flatExtracting(LessonContentResponse::kana)
                 .extracting(KanaResponse::character)
                 .containsExactly("あ", "い", "か");
     }

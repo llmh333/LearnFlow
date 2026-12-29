@@ -30,7 +30,7 @@ export function SkillExerciseView({
       return (
         <ChoiceQuestion
           prompt={<PlayPrompt text={exercise.sentence.text} />}
-          instruction="Chọn câu bạn vừa nghe"
+          instruction="Chọn nghĩa của câu bạn vừa nghe"
           options={exercise.options}
           answer={exercise.answer}
           onAnswer={scored}

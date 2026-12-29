@@ -92,7 +92,9 @@ export function seededRandom(seed: string): () => number {
 }
 
 /** Every sentence the lesson shows, passage lines first, each once. */
-export function lessonSentences(lesson: LessonDetail): SentenceItem[] {
+export function lessonSentences(
+  lesson: Pick<LessonDetail, 'passage' | 'sentences' | 'grammar'>,
+): SentenceItem[] {
   const all = [
     ...(lesson.passage?.lines.map((l) => l.sentence) ?? []),
     ...lesson.sentences,
@@ -118,7 +120,8 @@ function meaningOptions(
   )
 }
 
-function canDictate(s: SentenceItem): boolean {
+/** Whether a sentence is short enough to type from hearing it. */
+export function canDictate(s: SentenceItem): boolean {
   if (isSpacedText(s.text)) return wordsOf(s.text).length <= MAX_DICTATION_WORDS
   const reading = normalizeJapanese(s.reading ?? s.text)
   return (
