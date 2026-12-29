@@ -112,51 +112,30 @@ public class GeminiAIProvider implements AIProvider {
                         "type", "OBJECT",
                         "properties",
                                 Map.of(
-                                        "corrected", Map.of("type", "STRING"),
-                                        "explanation", Map.of("type", "STRING")),
-                        "required", List.of("corrected", "explanation"));
-        Map<String, Object> result =
-                callStructured(AiOperation.SENTENCE_CORRECTION, system, request.text(), schema);
-        return new SentenceCorrection(
-                String.valueOf(result.get("corrected")), String.valueOf(result.get("explanation")));
-    }
-
-    @Override
-    public MistakeAnalysis analyzeMistake(MistakeAnalysisRequest request) {
-        String system = AIPrompts.analyzeMistake(request.languageCode());
-        String userMessage =
-                "Original: %s\nCorrected: %s\nExplanation: %s"
-                        .formatted(request.original(), request.corrected(), request.explanation());
-        Map<String, Object> schema =
-                Map.of(
-                        "type", "OBJECT",
-                        "properties",
-                                Map.of(
+                                        "corrected",
+                                        Map.of("type", "STRING"),
+                                        "explanation",
+                                        Map.of("type", "STRING"),
                                         "category",
                                         Map.of(
                                                 "type",
                                                 "STRING",
                                                 "enum",
-                                                List.of(
-                                                        "Vocabulary",
-                                                        "Grammar",
-                                                        "Word order",
-                                                        "Pronunciation",
-                                                        "Usage",
-                                                        "Spelling",
-                                                        "Tone",
-                                                        "Other")),
+                                                AIPrompts.MISTAKE_CATEGORIES),
                                         "topic",
                                         Map.of(
                                                 "type",
                                                 "STRING",
                                                 "description",
                                                 "Short label, 2-4 words")),
-                        "required", List.of("category", "topic"));
+                        "required", List.of("corrected", "explanation", "category", "topic"));
         Map<String, Object> result =
-                callStructured(AiOperation.MISTAKE_ANALYSIS, system, userMessage, schema);
-        return new MistakeAnalysis(
-                String.valueOf(result.get("category")), String.valueOf(result.get("topic")));
+                callStructured(AiOperation.SENTENCE_CORRECTION, system, request.text(), schema);
+        return new SentenceCorrection(
+                String.valueOf(result.get("corrected")),
+                String.valueOf(result.get("explanation")),
+                String.valueOf(result.get("category")),
+                String.valueOf(result.get("topic")));
     }
 
     @Override
@@ -203,15 +182,7 @@ public class GeminiAIProvider implements AIProvider {
                                                 "type",
                                                 "STRING",
                                                 "enum",
-                                                List.of(
-                                                        "Vocabulary",
-                                                        "Grammar",
-                                                        "Word order",
-                                                        "Pronunciation",
-                                                        "Usage",
-                                                        "Spelling",
-                                                        "Tone",
-                                                        "Other")),
+                                                AIPrompts.MISTAKE_CATEGORIES),
                                         "topic",
                                         Map.of("type", "STRING"),
                                         "original",

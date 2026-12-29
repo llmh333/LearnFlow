@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.learnflow.backend.ai.provider.AIProvider;
@@ -68,6 +69,37 @@ class AiQuotaIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void tooLongInput_isRejectedBeforeTheAiAndNotCounted() {
+        RestTestClient client = client();
+        String token = register(client);
+
+        for (var c :
+                List.of(
+                        List.of("/api/v1/ai/grammar/explain", "question", 500),
+                        List.of("/api/v1/ai/examples/generate", "word", 50),
+                        List.of("/api/v1/ai/sentence/correct", "text", 500),
+                        List.of("/api/v1/ai/conversation/message", "message", 300))) {
+            String tooLong = "水".repeat((int) c.get(2) + 1);
+            post(
+                    client,
+                    token,
+                    (String) c.get(0),
+                    Map.of("languageCode", "ja", (String) c.get(1), tooLong),
+                    400);
+        }
+        // Rejected before the conversation is even looked up.
+        client.get()
+                .uri("/api/v1/ai/conversation/1/stream?message={m}", "水".repeat(301))
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange()
+                .expectStatus()
+                .isBadRequest();
+
+        verifyNoInteractions(aiProvider);
+        expectUsage(client, token, 0);
+    }
+
+    @Test
     void failedOrInvalidAnswers_areNotCounted() {
         RestTestClient client = client();
         String token = register(client);
@@ -75,7 +107,8 @@ class AiQuotaIntegrationTest extends AbstractIntegrationTest {
                 .thenThrow(new AIProviderException("down"))
                 .thenReturn("", "");
         when(aiProvider.generateExamples(any())).thenReturn(List.of());
-        when(aiProvider.correctSentence(any())).thenReturn(new SentenceCorrection("null", "null"));
+        when(aiProvider.correctSentence(any()))
+                .thenReturn(new SentenceCorrection("null", "null", "null", "null"));
         when(aiProvider.continueConversation(any()))
                 .thenReturn("Hello!")
                 .thenThrow(new AIProviderException("down"));

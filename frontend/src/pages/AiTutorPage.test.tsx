@@ -163,6 +163,16 @@ describe('AiTutorPage', () => {
     expect(document.querySelector('.line-through')).toBeNull()
   })
 
+  it('does not send a text over the limit, and does not cut it either', async () => {
+    const { correctSentence } = await import('@/api/ai')
+    const input = await checkSentence('a'.repeat(501))
+
+    expect(input).toHaveValue('a'.repeat(501))
+    expect(screen.getByText('501 / 500')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Kiểm tra câu/ })).toBeDisabled()
+    expect(correctSentence).not.toHaveBeenCalled()
+  })
+
   it('shows the used / allowed AI requests and refreshes them after a call', async () => {
     const { explainGrammar, fetchAiUsage } = await import('@/api/ai')
     vi.mocked(explainGrammar).mockResolvedValueOnce({ explanation: 'は marks the topic.' })
