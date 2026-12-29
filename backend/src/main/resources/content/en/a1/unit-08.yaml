@@ -393,7 +393,7 @@ sentences:
     status: reviewed
     source: ai
     text: I am not running.
-    translationVi: Tôi đang không chạy.
+    translationVi: Lúc này tôi không chạy.
   - key: en.sentence.is-she-singing
     status: reviewed
     source: ai

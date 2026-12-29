@@ -128,10 +128,10 @@ grammar:
     pattern: S + be + good at + V-ing／N ・ S + be + not + good at + V-ing／N
     meaningVi: S giỏi V／N ・ S không giỏi V／N
     explanationVi: >-
-      Be good at + danh từ hoặc V-ing nói mình giỏi việc gì: He is good at swimming. She is good at
-      English. Giới từ at luôn đi sau good, và sau at động từ ở dạng V-ing (không dùng to + V). Phủ
-      định: I am not good at cooking. Lưu ý: không nói good in hay good on; tiếng Việt “giỏi về” nhưng
-      tiếng Anh dùng at.
+      Be good at + danh từ hoặc V-ing nói ai đó giỏi một kỹ năng: He is good at swimming. She is good at
+      English. Sau at động từ ở dạng V-ing (không dùng to + V). Phủ định: I am not good at cooking. Sau
+      good không phải lúc nào cũng là at: good for là tốt cho (Fruit is good for you), good with là khéo
+      với (She is good with children). Lưu ý: nói kỹ năng thì không dùng good in hay good on.
     level: a2
     examples:
       - en.sentence.he-is-good-at-swimming

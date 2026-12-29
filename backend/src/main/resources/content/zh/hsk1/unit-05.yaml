@@ -9,7 +9,7 @@ units:
       - 'Nói được về thời tiết: 今天天气很好。明天下雨。'
       - 'Nói được vị trí: 书在桌子上。医院在火车站前面。'
       - 'Hỏi được cách đi: 你怎么去医院？我坐出租车去。'
-      - 'Nói được việc đã làm và việc có thể làm: 昨天我看了一个电影。我明天能来。'
+      - 'Nói được việc đã làm và việc có thể làm: 昨天我看了一部电影。我明天能来。'
     status: reviewed
     lessons:
       - key: zh.hsk1.u05.l01
@@ -71,14 +71,32 @@ units:
           - zh.sentence.xianzai-wo-bu-neng-shuohua
           - zh.sentence.ni-neng-zuo-shenme
           - zh.sentence.wo-bu-neng-qu
+          - zh.grammar.le-done
           - zh.sentence.zuotian-wo-kan-le-dianying
           - zh.sentence.ta-qu-le-yiyuan
+          - zh.sentence.ta-mei-qu-yiyuan
           - zh.sentence.ni-kan-dianying-ma
           - zh.sentence.wo-xiang-kan-dianying
           - zh.sentence.jintian-xia-yu-wo-bu-neng-qu-shangdian
+          - zh.sentence.wo-hui-xie-zhe-ge-zi
           - zh.sentence.wo-zai-jia-he-cha-kan-shu
 
 grammar:
+  - key: zh.grammar.le-done
+    status: reviewed
+    source: ai
+    pattern: 'S + V + 了 + N ・ S + 没 + V + N'
+    meaningVi: 'S đã V N ・ S không／chưa V N'
+    explanationVi: >-
+      了 (le) ngay sau động từ cho biết việc đó đã xảy ra trọn vẹn: 他去了医院. Khi danh từ có số lượng, 了 đứng
+      trước số lượng: 我看了一部电影 = tôi đã xem một bộ phim (部 là lượng từ của phim). 了 không phải dấu của thì
+      quá khứ: động từ tiếng Trung không đổi theo thì, và 了 cũng dùng được cho việc tương lai. Phủ định
+      dùng 没 + động từ và bỏ 了: 他没去医院. Đừng nhầm với 了 trong 太多了 (nhiều quá), chỉ nói mức độ.
+    level: hsk1
+    examples:
+      - zh.sentence.zuotian-wo-kan-le-dianying
+      - zh.sentence.ta-qu-le-yiyuan
+      - zh.sentence.ta-mei-qu-yiyuan
   - key: zh.grammar.fangwei
     status: reviewed
     source: ai
@@ -111,20 +129,29 @@ grammar:
   - key: zh.grammar.neng-le
     status: reviewed
     source: ai
-    pattern: S + 能 + V ・ S + 不能 + V ・ S + V + 了
-    meaningVi: S có thể V ・ S không thể V ・ S đã V rồi
+    pattern: S + 能 + V ・ S + 不能 + V
+    meaningVi: S có thể V ・ S không thể V
     explanationVi: >-
-      能 (néng) + động từ = có thể làm (có khả năng hoặc được phép): 我明天能来。Phủ định: 不能. Khác 会: 会 là
-      biết làm nhờ đã học, 能 là có điều kiện để làm. Thêm 了 sau động từ báo hành động đã hoàn thành:
-      我看了一个电影 = tôi đã xem một bộ phim. Tiếng Trung không đổi động từ theo thì, 了 và từ chỉ thời gian là cách
-      đánh dấu.
+      能 (néng) + động từ = có thể làm, vì có điều kiện hoặc được phép: 我明天能来。Phủ định: 不能. Khác 会: 会 là
+      biết làm nhờ đã học (我会写这个字), 能 là lúc đó làm được.
     level: hsk1
     examples:
       - zh.sentence.ni-neng-lai-ma
-      - zh.sentence.zuotian-wo-kan-le-dianying
-      - zh.sentence.ta-qu-le-yiyuan
+      - zh.sentence.wo-mingtian-neng-lai
 
 sentences:
+  - key: zh.sentence.wo-hui-xie-zhe-ge-zi
+    status: reviewed
+    source: ai
+    text: '我会写这个字。'
+    reading: 'Wǒ huì xiě zhè gè zì.'
+    translationVi: 'Tôi biết viết chữ này.'
+  - key: zh.sentence.ta-mei-qu-yiyuan
+    status: reviewed
+    source: ai
+    text: '他没去医院。'
+    reading: 'Tā méi qù yīyuàn.'
+    translationVi: 'Anh ấy không đi bệnh viện (hôm đó).'
   - key: zh.sentence.jintian-tianqi-hen-hao
     status: reviewed
     source: ai
@@ -272,8 +299,8 @@ sentences:
   - key: zh.sentence.zuotian-wo-kan-le-dianying
     status: reviewed
     source: ai
-    text: '昨天我看了一个电影。'
-    reading: 'Zuótiān wǒ kàn le yī gè diànyǐng.'
+    text: '昨天我看了一部电影。'
+    reading: 'Zuótiān wǒ kàn le yī bù diànyǐng.'
     translationVi: 'Hôm qua tôi đã xem một bộ phim.'
   - key: zh.sentence.ta-qu-le-yiyuan
     status: reviewed

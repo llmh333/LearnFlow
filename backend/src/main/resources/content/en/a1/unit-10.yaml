@@ -119,15 +119,16 @@ grammar:
   - key: en.grammar.past-simple
     status: reviewed
     source: ai
-    pattern: S + Verb + yesterday／last + N ・ S + Verb + N + ago
-    meaningVi: S đã làm gì (hôm qua／tuần trước／… trước)
+    pattern: S + V-ed／V2 ・ S + did + not + V
+    meaningVi: S đã V ・ S đã không V
     explanationVi: >-
-      Thì quá khứ đơn nói việc đã xảy ra và xong rồi, thường đi với yesterday, last week, last year,
-      two days ago. Động từ có quy tắc thêm -ed: visit → visited, call → called, start → started. Động
-      từ tận cùng e chỉ thêm d: live → lived. Nhiều động từ thông dụng bất quy tắc, phải học thuộc: go
-      → went, see → saw, make → made, give → gave, say → said, think → thought, know → knew, eat →
-      ate, buy → bought, have → had, do → did. Dạng quá khứ giống nhau cho mọi chủ ngữ. Lưu ý: tiếng
-      Việt hay bỏ “đã”, còn tiếng Anh luôn đổi động từ để chỉ quá khứ.
+      Thì quá khứ đơn nói việc đã xảy ra và xong rồi, thường đi với yesterday, last week, two days ago.
+      Động từ có quy tắc thêm -ed: visit → visited, call → called; tận cùng e chỉ thêm d: live → lived.
+      Nhiều động từ thông dụng bất quy tắc có dạng quá khứ riêng (V2), phải học thuộc: go → went, see →
+      saw, make → made, give → gave, say → said, think → thought, know → knew, eat → ate, buy → bought,
+      have → had, do → did. Mọi chủ ngữ dùng chung một dạng. Chỉ câu khẳng định mới đổi động từ: She went
+      home; câu hỏi và câu phủ định dùng did với động từ gốc: Did she go home? She did not go home. Be có
+      dạng riêng là was／were.
     level: a1
     examples:
       - en.sentence.i-visited-my-grandmother-yesterday

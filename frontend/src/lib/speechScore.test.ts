@@ -18,6 +18,16 @@ describe('speechScore', () => {
     expect(scoreBand(result.score)).toBe('retry')
   })
 
+  it.each([
+    ['I am 21 years old', { text: 'I am twenty-one years old.', reading: null }, EN],
+    ['The book is 30 dollars', { text: 'The book is thirty dollars.', reading: null }, EN],
+    ['14是14 40是40', { text: '十四是十四，四十是四十。', reading: null }, ZH],
+    ['现在2点', { text: '现在两点。', reading: null }, ZH],
+    ['7時に起きます', { text: '七時に起きます。', reading: 'しちじにおきます。' }, JA],
+  ])('reads the digits of "%s" as words', (heard, sentence, language) => {
+    expect(speechScore(heard, sentence, language)).toMatchObject({ text: heard, score: 100 })
+  })
+
   it('is 100 for the sentence itself, contractions included', () => {
     expect(
       speechScore("I don't like summer", { text: 'I do not like summer.', reading: null }, EN),

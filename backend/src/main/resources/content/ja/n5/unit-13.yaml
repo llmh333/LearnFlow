@@ -176,6 +176,13 @@ units:
           - ja.sentence.fuyuyasumi-wa-juunigatsu-ni-hajimarimasu
           - ja.sentence.oshougatsu-wa-kazoku-to-uchi-ni-imasu
           - ja.sentence.natsu-ni-matsuri-ga-arimasu
+      - key: ja.n5.u13.l08
+        title: 'Ôn tập: Một năm ở Nhật'
+        status: reviewed
+        items:
+          - ja.sentence.review-u13-q1
+          - ja.sentence.review-u13-q2
+          - ja.sentence.review-u13-q3
 grammar:
   - key: ja.grammar.kara-made
     status: reviewed
@@ -208,6 +215,83 @@ grammar:
       - ja.sentence.shigatsu-ni-gakkou-ga-hajimarimasu
       - ja.sentence.gogatsu-ni-kuni-e-kaerimasu
 sentences:
+  - key: ja.sentence.review-u13-q3
+    status: reviewed
+    source: ai
+    text: 'いつ国へ帰りますか。'
+    reading: 'いつくにへかえりますか。'
+    furigana: 'いつ国[くに]へ帰[かえ]りますか。'
+    translationVi: 'Khi nào bạn ấy về nước?'
+  - key: ja.sentence.review-u13-q2
+    status: reviewed
+    source: ai
+    text: '毎晩、どこで宿題をしますか。'
+    reading: 'まいばん、どこでしゅくだいをしますか。'
+    furigana: '毎晩[まいばん]、どこで宿題[しゅくだい]をしますか。'
+    translationVi: 'Mỗi tối bạn ấy làm bài tập ở đâu?'
+  - key: ja.sentence.review-u13-q1
+    status: reviewed
+    source: ai
+    text: '授業は何時までですか。'
+    reading: 'じゅぎょうはなんじまでですか。'
+    furigana: '授業[じゅぎょう]は何時[なんじ]までですか。'
+    translationVi: 'Giờ học đến mấy giờ?'
+  - key: ja.sentence.review-u13-8
+    status: reviewed
+    source: ai
+    text: '来年の三月に国へ帰ります。'
+    reading: 'らいねんのさんがつにくにへかえります。'
+    furigana: '来年[らいねん]の三月[さんがつ]に国[くに]へ帰[かえ]ります。'
+    translationVi: 'Tháng Ba năm sau tôi về nước.'
+  - key: ja.sentence.review-u13-7
+    status: reviewed
+    source: ai
+    text: '私は春が好きです。'
+    reading: 'わたしははるがすきです。'
+    furigana: '私[わたし]は春[はる]が好[す]きです。'
+    translationVi: 'Tôi thích mùa xuân.'
+  - key: ja.sentence.review-u13-6
+    status: reviewed
+    source: ai
+    text: '日本の夏は暑いです。冬は寒いです。'
+    reading: 'にほんのなつはあついです。ふゆはさむいです。'
+    furigana: '日本[にほん]の夏[なつ]は暑[あつ]いです。冬[ふゆ]は寒[さむ]いです。'
+    translationVi: 'Mùa hè ở Nhật nóng. Mùa đông lạnh.'
+  - key: ja.sentence.review-u13-5
+    status: reviewed
+    source: ai
+    text: '週末は時々、友達に会います。'
+    reading: 'しゅうまつはときどき、ともだちにあいます。'
+    furigana: '週末[しゅうまつ]は時々[ときどき]、友達[ともだち]に会[あ]います。'
+    translationVi: 'Cuối tuần thỉnh thoảng tôi gặp bạn.'
+  - key: ja.sentence.review-u13-4
+    status: reviewed
+    source: ai
+    text: '毎晩、うちで宿題をします。'
+    reading: 'まいばん、うちでしゅくだいをします。'
+    furigana: '毎晩[まいばん]、うちで宿題[しゅくだい]をします。'
+    translationVi: 'Tối nào tôi cũng làm bài tập ở nhà.'
+  - key: ja.sentence.review-u13-3
+    status: reviewed
+    source: ai
+    text: '授業は九時から三時までです。'
+    reading: 'じゅぎょうはくじからさんじまでです。'
+    furigana: '授業[じゅぎょう]は九時[くじ]から三時[さんじ]までです。'
+    translationVi: 'Giờ học từ chín giờ đến ba giờ.'
+  - key: ja.sentence.review-u13-2
+    status: reviewed
+    source: ai
+    text: '四月に日本へ来ました。'
+    reading: 'しがつににほんへきました。'
+    furigana: '四月[しがつ]に日本[にほん]へ来[き]ました。'
+    translationVi: 'Tôi đến Nhật vào tháng Tư.'
+  - key: ja.sentence.review-u13-1
+    status: reviewed
+    source: ai
+    text: '私はベトナムの留学生です。'
+    reading: 'わたしはベトナムのりゅうがくせいです。'
+    furigana: '私[わたし]はベトナムの留学生[りゅうがくせい]です。'
+    translationVi: 'Tôi là du học sinh người Việt Nam.'
   - key: ja.sentence.jugyou-wa-kuji-kara-juu-ichi-ji-made-desu
     status: reviewed
     source: learnflow
@@ -796,3 +880,20 @@ sentences:
     reading: "あきはすずしいです。"
     furigana: "秋[あき]は涼[すず]しいです。"
     translationVi: "Mùa thu mát mẻ."
+
+passages:
+  - key: ja.passage.n5.u13.l08
+    lesson: ja.n5.u13.l08
+    kind: reading
+    title: 'Một năm ở Nhật'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.review-u13-1 }
+      - { sentence: ja.sentence.review-u13-2 }
+      - { sentence: ja.sentence.review-u13-3 }
+      - { sentence: ja.sentence.review-u13-4 }
+      - { sentence: ja.sentence.review-u13-5 }
+      - { sentence: ja.sentence.review-u13-6 }
+      - { sentence: ja.sentence.review-u13-7 }
+      - { sentence: ja.sentence.review-u13-8 }

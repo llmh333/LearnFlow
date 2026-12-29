@@ -122,7 +122,10 @@ grammar:
     pattern: 今日／明日は N曜日 です ・ 何曜日 ですか
     meaningVi: Hôm nay／ngày mai là thứ … ・ Thứ mấy?
     explanationVi: >-
-      曜日 (ようび) là "thứ trong tuần"; hỏi bằng 何曜日 (なんようび). Bảy thứ: 月 げつ (Hai), 火 か (Ba), 水 すい (Tư), 木 もく (Năm), 金 きん (Sáu), 土 ど (Bảy), 日 にち (Chủ nhật), thêm ようび. Cấu trúc: thời điểm (今日／明日／昨日) + は + thứ + です: 今日は月曜日です。Gợi nhớ: 月 mặt trăng, 火 lửa, 水 nước, 木 cây, 金 vàng/kim loại, 土 đất, 日 mặt trời.
+      曜日 (ようび) là "thứ trong tuần"; hỏi bằng 何曜日 (なんようび). Bảy thứ: 月 げつ (Hai), 火 か (Ba), 水 すい (Tư), 木 もく
+      (Năm), 金 きん (Sáu), 土 ど (Bảy), 日 にち (Chủ nhật), thêm ようび. Nói hôm nay hoặc ngày mai: 今日／明日 + は + thứ
+      + です, như 今日は月曜日です。 Nói hôm qua thì です đổi thành でした: 昨日は日曜日でした。 (xem điểm "N でした"). Gợi nhớ: 月 mặt
+      trăng, 火 lửa, 水 nước, 木 cây, 金 vàng/kim loại, 土 đất, 日 mặt trời.
     level: n5
     examples:
       - ja.sentence.kyou-nanyoubi

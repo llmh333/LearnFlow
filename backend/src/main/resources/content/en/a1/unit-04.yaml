@@ -10,7 +10,7 @@ units:
       - 'Đếm từ 1 đến 100 và nói được tuổi: "I am twenty years old."'
       - 'Hỏi và nói giờ: "What time is it?" – "It is half past seven."'
       - 'Nói được các thứ trong tuần và dùng on: "I work on Tuesday."'
-      - 'Nói được tháng và ngày sinh nhật: "My birthday is in May."'
+      - 'Nói được tháng và ngày sinh nhật: "My birthday is in May." "It is on March fifth."'
     status: reviewed
     lessons:
       - key: en.a1.u04.l01
@@ -46,6 +46,31 @@ units:
           - en.sentence.how-old-is-your-sister
           - en.sentence.she-is-twelve-years-old
           - en.sentence.the-book-is-a-hundred-years-old
+      - key: en.a1.u04.l05
+        title: 'Số từ 13 đến 99'
+        status: reviewed
+        items:
+          - en.word.thirteen
+          - en.word.fourteen
+          - en.word.fifteen
+          - en.word.sixteen
+          - en.word.seventeen
+          - en.word.eighteen
+          - en.word.nineteen
+          - en.word.forty
+          - en.word.fifty
+          - en.word.sixty
+          - en.word.seventy
+          - en.word.eighty
+          - en.word.ninety
+          - en.grammar.compound-numbers
+          - en.sentence.i-have-thirteen-books
+          - en.sentence.the-book-is-thirty-dollars
+          - en.sentence.he-is-fifteen-years-old
+          - en.sentence.his-father-is-fifty-years-old
+          - en.sentence.i-am-twenty-one-years-old
+          - en.sentence.the-bag-is-forty-seven-dollars
+          - en.sentence.my-grandmother-is-eighty-six-years-old
       - key: en.a1.u04.l02
         title: Mấy giờ rồi?
         status: reviewed
@@ -107,13 +132,10 @@ units:
           - en.sentence.the-party-is-on-saturday
           - en.sentence.the-weekend-is-saturday-and-sunday
       - key: en.a1.u04.l04
-        title: Tháng và sinh nhật
+        title: 'Các tháng trong năm'
         status: reviewed
         items:
           - en.word.month
-          - en.word.year
-          - en.word.birthday
-          - en.word.date
           - en.word.january
           - en.word.february
           - en.word.march
@@ -127,7 +149,23 @@ units:
           - en.word.november
           - en.word.december
           - en.word.in
+          - en.sentence.it-is-november-now
+          - en.sentence.it-is-cold-in-january
+          - en.sentence.the-party-is-in-december
+          - en.sentence.i-am-at-home-in-august
+      - key: en.a1.u04.l06
+        title: 'Ngày và sinh nhật'
+        status: reviewed
+        items:
+          - en.word.year
+          - en.word.birthday
+          - en.word.date
           - en.word.at
+          - en.word.first
+          - en.word.second
+          - en.word.third
+          - en.word.fourth
+          - en.word.fifth
           - en.grammar.birthday-in-on
           - en.sentence.my-birthday-is-in-may
           - en.sentence.my-birthday-is-on-march-fifth
@@ -135,7 +173,6 @@ units:
           - en.sentence.there-are-twelve-months-in-a-year
           - en.sentence.january-is-the-first-month
           - en.sentence.december-is-the-last-month
-          - en.sentence.it-is-cold-in-january
           - en.sentence.what-is-the-date-today
           - en.sentence.today-is-june-tenth
           - en.sentence.her-birthday-is-on-april-second
@@ -147,18 +184,34 @@ units:
           - en.sentence.i-am-twenty-today
           - en.sentence.the-party-is-on-saturday
           - en.sentence.see-you-on-saturday
+          - en.sentence.the-party-is-on-may-twenty-first
 
 grammar:
+  - key: en.grammar.compound-numbers
+    status: reviewed
+    source: ai
+    pattern: 'twenty／thirty／forty／fifty／sixty／seventy／eighty／ninety + - + N'
+    meaningVi: 'số có hai chữ số, như 21, 47'
+    explanationVi: >-
+      Từ 13 đến 19 có đuôi -teen, nhấn ở cuối: thirteen, fourteen. Số chục có đuôi -ty, nhấn ở đầu:
+      thirty, forty. Để phân biệt 13／30, 14／40, 15／50, nghe chỗ nhấn và âm n ở cuối -teen (đứng trước danh
+      từ, -teen có thể nhấn ở đầu: thirteen books). Ghép số chục với số đơn vị bằng dấu gạch nối:
+      twenty-one (21), forty-seven (47), eighty-six (86). Không thêm and ở giữa: nói twenty-one, không nói
+      twenty and one.
+    level: a1
+    examples:
+      - en.sentence.i-am-twenty-one-years-old
+      - en.sentence.the-bag-is-forty-seven-dollars
+      - en.sentence.my-grandmother-is-eighty-six-years-old
   - key: en.grammar.how-old
     status: reviewed
     source: ai
     pattern: how old + am／is／are + S ・ S + am／is／are + N + years old
     meaningVi: S bao nhiêu tuổi? ・ S N tuổi
     explanationVi: >-
-      Hỏi tuổi bằng How old + be + chủ ngữ: How old are you? Trả lời bằng số rồi years old, hoặc chỉ
-      nói số: I am twenty (years old). Tiếng Việt nói "hai mươi tuổi", tiếng Anh phải có động từ be: I
-      am twenty, không nói "I twenty". Từ 21 đến 99 ghép bằng dấu gạch: twenty-one. Cẩn thận thirteen
-      /θɝˈtin/ nhấn ở cuối và thirty /ˈθɝti/ nhấn ở đầu.
+      Hỏi tuổi bằng How old + be + chủ ngữ: How old are you? Trả lời bằng số rồi years old, hoặc chỉ nói
+      số: I am twenty (years old). Tiếng Việt nói "hai mươi tuổi", tiếng Anh phải có động từ be: I am
+      twenty, không nói "I twenty".
     level: a1
     examples:
       - en.sentence.how-old-are-you
@@ -199,10 +252,12 @@ grammar:
     pattern: my birthday is + in + Month ・ my birthday is + on + Month + N ・ when is + N
     meaningVi: Sinh nhật tôi vào tháng/ngày … ・ … khi nào?
     explanationVi: >-
-      Nói tháng dùng in: in May. Nói ngày cụ thể dùng on: on March fifth (ngày 5 tháng Ba, đọc số thứ
-      tự). Hỏi thời điểm bằng When is + danh từ: When is your birthday? Tên tháng viết hoa, tiếng Anh
-      nói tháng trước ngày: June tenth. Ngày dùng số thứ tự: first (1), second (2), third (3), fourth
-      (4), fifth (5), tenth (10); the last = cuối cùng.
+      Nói tháng dùng in: in May. Nói ngày cụ thể dùng on và số thứ tự: on March fifth (ngày 5 tháng Ba).
+      Đây là cách nói kiểu Mỹ, tháng trước ngày sau; người Anh thường nói the fifth of March. Số thứ tự:
+      first (1), second (2), third (3) học riêng; các số khác thêm -th: fourth, sixth, tenth; fifth đổi ve
+      thành f. Số chục đổi y thành ie rồi thêm -th: twentieth (20), thirtieth (30). Số ghép chỉ đổi phần
+      cuối: twenty-first (21), twenty-second (22). Hỏi thời điểm bằng When is + danh từ: When is your
+      birthday? Tên tháng viết hoa.
     level: a1
     examples:
       - en.sentence.my-birthday-is-in-may
@@ -210,6 +265,101 @@ grammar:
       - en.sentence.when-is-your-birthday
 
 sentences:
+  - key: en.sentence.it-is-in-december
+    status: reviewed
+    source: ai
+    text: 'It is in December.'
+    translationVi: 'Vào tháng Mười Hai.'
+  - key: en.sentence.it-is-november
+    status: reviewed
+    source: ai
+    text: 'It is November.'
+    translationVi: 'Tháng Mười Một.'
+  - key: en.sentence.what-month-is-it-now
+    status: reviewed
+    source: ai
+    text: 'What month is it now?'
+    translationVi: 'Bây giờ là tháng mấy?'
+  - key: en.sentence.the-party-is-on-may-twenty-first
+    status: reviewed
+    source: ai
+    text: 'The party is on May twenty-first.'
+    translationVi: 'Bữa tiệc vào ngày 21 tháng Năm.'
+  - key: en.sentence.i-am-at-home-in-august
+    status: reviewed
+    source: ai
+    text: 'I am at home in August.'
+    translationVi: 'Tôi ở nhà vào tháng Tám.'
+  - key: en.sentence.the-party-is-in-december
+    status: reviewed
+    source: ai
+    text: 'The party is in December.'
+    translationVi: 'Bữa tiệc vào tháng Mười Hai.'
+  - key: en.sentence.it-is-november-now
+    status: reviewed
+    source: ai
+    text: 'It is November now.'
+    translationVi: 'Bây giờ là tháng Mười Một.'
+  - key: en.sentence.i-am-twenty-three-too
+    status: reviewed
+    source: ai
+    text: 'I am twenty-three, too!'
+    translationVi: 'Mình cũng hai mươi ba tuổi!'
+  - key: en.sentence.he-is-twenty-three
+    status: reviewed
+    source: ai
+    text: 'He is twenty-three.'
+    translationVi: 'Anh ấy hai mươi ba tuổi.'
+  - key: en.sentence.how-old-is-your-brother
+    status: reviewed
+    source: ai
+    text: 'How old is your brother?'
+    translationVi: 'Anh trai bạn bao nhiêu tuổi?'
+  - key: en.sentence.she-is-eighty-six
+    status: reviewed
+    source: ai
+    text: 'She is eighty-six.'
+    translationVi: 'Bà tám mươi sáu tuổi.'
+  - key: en.sentence.how-old-is-your-grandmother
+    status: reviewed
+    source: ai
+    text: 'How old is your grandmother?'
+    translationVi: 'Bà bạn bao nhiêu tuổi?'
+  - key: en.sentence.his-father-is-fifty-years-old
+    status: reviewed
+    source: ai
+    text: 'His father is fifty years old.'
+    translationVi: 'Bố cậu ấy năm mươi tuổi.'
+  - key: en.sentence.he-is-fifteen-years-old
+    status: reviewed
+    source: ai
+    text: 'He is fifteen years old.'
+    translationVi: 'Cậu ấy mười lăm tuổi.'
+  - key: en.sentence.the-book-is-thirty-dollars
+    status: reviewed
+    source: ai
+    text: 'The book is thirty dollars.'
+    translationVi: 'Quyển sách giá ba mươi đô la.'
+  - key: en.sentence.i-have-thirteen-books
+    status: reviewed
+    source: ai
+    text: 'I have thirteen books.'
+    translationVi: 'Tôi có mười ba quyển sách.'
+  - key: en.sentence.my-grandmother-is-eighty-six-years-old
+    status: reviewed
+    source: ai
+    text: 'My grandmother is eighty-six years old.'
+    translationVi: 'Bà tôi tám mươi sáu tuổi.'
+  - key: en.sentence.the-bag-is-forty-seven-dollars
+    status: reviewed
+    source: ai
+    text: 'The bag is forty-seven dollars.'
+    translationVi: 'Cái túi giá bốn mươi bảy đô la.'
+  - key: en.sentence.i-am-twenty-one-years-old
+    status: reviewed
+    source: ai
+    text: 'I am twenty-one years old.'
+    translationVi: 'Tôi hai mươi mốt tuổi.'
   - key: en.sentence.one-two-three
     status: reviewed
     source: ai
@@ -482,6 +632,29 @@ sentences:
     translationVi: Bây giờ là mười một giờ.
 
 passages:
+  - key: en.passage.a1.u04.l04
+    lesson: en.a1.u04.l04
+    kind: dialogue
+    title: 'Bữa tiệc tháng nào?'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.what-month-is-it-now }
+      - { speaker: 'Lan', sentence: en.sentence.it-is-november }
+      - { speaker: 'Mark', sentence: en.sentence.when-is-the-party }
+      - { speaker: 'Lan', sentence: en.sentence.it-is-in-december }
+  - key: en.passage.a1.u04.l05
+    lesson: en.a1.u04.l05
+    kind: dialogue
+    title: 'Gia đình Lan'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Mark', sentence: en.sentence.how-old-is-your-grandmother }
+      - { speaker: 'Lan', sentence: en.sentence.she-is-eighty-six }
+      - { speaker: 'Mark', sentence: en.sentence.how-old-is-your-brother }
+      - { speaker: 'Lan', sentence: en.sentence.he-is-twenty-three }
+      - { speaker: 'Mark', sentence: en.sentence.i-am-twenty-three-too }
   - key: en.passage.a1.u04.l01
     lesson: en.a1.u04.l01
     kind: dialogue
@@ -515,8 +688,8 @@ passages:
       - { sentence: en.sentence.we-study-on-wednesday-and-thursday }
       - { sentence: en.sentence.i-am-at-home-on-sunday }
       - { sentence: en.sentence.the-weekend-is-saturday-and-sunday }
-  - key: en.passage.a1.u04.l04
-    lesson: en.a1.u04.l04
+  - key: en.passage.a1.u04.l06
+    lesson: en.a1.u04.l06
     kind: dialogue
     title: Sinh nhật của Lan
     status: reviewed

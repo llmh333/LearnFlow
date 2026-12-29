@@ -47,7 +47,8 @@ const START_OPTIONS: {
     value: 'KNOWS_KANA',
     code: 'N5',
     name: 'Đã đọc được Kana',
-    description: 'Làm bài kiểm tra 10 câu; đạt thì bỏ qua khoá Kana và vào thẳng N5.',
+    description:
+      'Làm bài kiểm tra đọc, nghe và viết chữ; đạt thì bỏ qua khoá Kana và vào thẳng N5.',
     pillColor:
       'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700',
   },
@@ -66,7 +67,8 @@ const KNOWS_N5_OPTION: (typeof START_OPTIONS)[number] = {
   value: 'KNOWS_N5',
   code: 'N4',
   name: 'Đã học N5',
-  description: 'Làm bài kiểm tra 15 câu; đạt thì bỏ qua khoá N5 và học tiếp N4.',
+  description:
+    'Làm bài kiểm tra 20 câu về từ, chữ Hán, ngữ pháp, nghe và đọc; đạt thì bỏ qua khoá N5 và học tiếp N4.',
   pillColor:
     'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-700',
 }

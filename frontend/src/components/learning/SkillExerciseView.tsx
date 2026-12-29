@@ -66,7 +66,7 @@ export function SkillExerciseView({
       return (
         <ChoiceQuestion
           prompt={<PlayPrompt text={spokenText(exercise.word, study.code)} />}
-          instruction={study.code === 'zh' ? 'Chọn thanh điệu bạn nghe' : 'Chọn từ bạn vừa nghe'}
+          instruction={study.code === 'zh' ? 'Chọn Pinyin bạn vừa nghe' : 'Chọn từ bạn vừa nghe'}
           options={exercise.options}
           answer={exercise.answer}
           optionLang={readingLang(study.code)}

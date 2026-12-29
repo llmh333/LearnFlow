@@ -104,6 +104,9 @@ units:
           - ja.sentence.sofu-to-sobo-wa-genki-desu
           - ja.sentence.ojiisan-wa-shinbun-wo-yomimasu
           - ja.sentence.ojisan-wa-eigo-no-sensei-desu
+          - ja.sentence.o-kaasan-wa-o-genki-desu-ka
+          - ja.sentence.haha-wa-genki-desu
+          - ja.sentence.o-shigoto-wa-nan-desu-ka
       - key: ja.n5.u11.l05
         title: "Vợ chồng và con cái"
         status: reviewed
@@ -130,6 +133,7 @@ units:
           - ja.sentence.goshujin-wa-o-genki-desu-ka
           - ja.sentence.okusan-wa-sensei-desu-ka
           - ja.sentence.o-toshi-wa-ikutsu-desu-ka
+          - ja.sentence.natsuyasumi-ni-ryokou-wo-shimasu
       - key: ja.n5.u11.l06
         title: "Đất nước và ngôn ngữ"
         status: reviewed
@@ -203,10 +207,12 @@ grammar:
     source: ai
     pattern: "お／ご N"
     meaningVi: "(cách nói lịch sự khi nói về người nghe)"
-    explanationVi: "Thêm お hoặc ご trước danh từ, tính từ khi nói về người nghe để lịch sự: ご両親 (bố mẹ bạn), お元気ですか (bạn có khoẻ không). Không dùng khi nói về mình: trả lời là 元気です. Mỗi từ đi với お hay ご thì học thuộc theo từ. Một số từ luôn có お, kể cả khi nói về mình: お茶, お母さん."
+    explanationVi: "Thêm お hoặc ご trước danh từ, tính từ khi nói về người nghe để lịch sự: ご両親 (bố mẹ bạn), お元気ですか (bạn có khoẻ không). Không dùng khi nói về mình: trả lời là 元気です. Mỗi từ đi với お hay ご thì học theo từ. Một số từ thường ngày hầu như luôn có お, như お茶. Riêng mẹ: nói về mẹ mình với người ngoài dùng 母; gọi mẹ, hoặc nói về mẹ người khác thì dùng お母さん."
     level: n5
     examples:
       - ja.sentence.go-ryoushin-wa-o-genki-desu-ka
+      - ja.sentence.o-kaasan-wa-o-genki-desu-ka
+      - ja.sentence.o-shigoto-wa-nan-desu-ka
   - key: ja.grammar.ga-nin-imasu
     status: reviewed
     source: ai
@@ -226,6 +232,7 @@ grammar:
     level: n5
     examples:
       - ja.sentence.kyonen-ane-ga-kekkon-shimashita
+      - ja.sentence.natsuyasumi-ni-ryokou-wo-shimasu
   - key: ja.grammar.kara-kimashita
     status: reviewed
     source: ai
@@ -237,6 +244,27 @@ grammar:
       - ja.sentence.watashi-wa-betonamu-kara-kimashita
       - ja.sentence.kare-wa-chuugoku-kara-kimashita
 sentences:
+  - key: ja.sentence.natsuyasumi-ni-ryokou-wo-shimasu
+    status: reviewed
+    source: ai
+    text: '夏休みに旅行をします。'
+    reading: 'なつやすみにりょこうをします。'
+    furigana: '夏休[なつやす]みに旅行[りょこう]をします。'
+    translationVi: 'Nghỉ hè tôi đi du lịch.'
+  - key: ja.sentence.o-kaasan-wa-o-genki-desu-ka
+    status: reviewed
+    source: ai
+    text: 'お母さんはお元気ですか。'
+    reading: 'おかあさんはおげんきですか。'
+    furigana: 'お母[かあ]さんはお元気[げんき]ですか。'
+    translationVi: 'Mẹ bạn có khoẻ không?'
+  - key: ja.sentence.haha-wa-genki-desu
+    status: reviewed
+    source: ai
+    text: '母は元気です。'
+    reading: 'はははげんきです。'
+    furigana: '母[はは]は元気[げんき]です。'
+    translationVi: 'Mẹ tôi khoẻ.'
   - key: ja.sentence.hai-onegaishimasu
     status: reviewed
     source: learnflow

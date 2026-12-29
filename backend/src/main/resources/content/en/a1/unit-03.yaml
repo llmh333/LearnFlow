@@ -65,6 +65,7 @@ units:
           - en.sentence.those-are-apples
           - en.sentence.tatoeba-5502211
           - en.sentence.tatoeba-2251141
+          - en.sentence.i-have-a-watch
       - key: en.a1.u03.l04
         title: Màu sắc và kích cỡ
         status: reviewed
@@ -94,8 +95,9 @@ grammar:
     pattern: what + is + this ・ it + is + a／an + N
     meaningVi: đây là cái gì? – nó là một N
     explanationVi: >-
-      Hỏi tên đồ vật ở gần: What is this? (nói nhanh: What's this?). Trả lời bằng it, không lặp lại
-      this: It is a book / It's a book. Nhớ thêm a hoặc an trước danh từ số ít.
+      Hỏi tên đồ vật ở gần: What is this? (nói nhanh: What's this?). Cách trả lời ngắn và tự nhiên là It's
+      a book, hoặc chỉ A book. Nói This is a book cũng đúng, chỉ là lặp lại this. Nhớ thêm a hoặc an trước
+      danh từ số ít.
     level: a1
     examples:
       - en.sentence.what-is-this
@@ -144,6 +146,11 @@ grammar:
       - en.sentence.this-is-a-new-phone
 
 sentences:
+  - key: en.sentence.i-have-a-watch
+    status: reviewed
+    source: ai
+    text: 'I have a watch.'
+    translationVi: 'Tôi có một cái đồng hồ đeo tay.'
   - key: en.sentence.what-is-this
     status: reviewed
     source: ai

@@ -109,9 +109,9 @@ grammar:
     pattern: 太 + Adj + 了 ・ 不太 + Adj
     meaningVi: … quá ・ không … lắm
     explanationVi: >-
-      太 + tính từ + 了 diễn tả mức độ quá cao, có thể khen hoặc chê: 太好了 (tốt quá),
-      太多了 (nhiều quá), 太少了 (ít quá). 了 ở đây là trợ từ cuối câu. Dạng phủ định nhẹ: 不太 + tính từ =
-      không … lắm: 这个不太大. Đừng đặt 很 và 太 cùng lúc.
+      太 + tính từ + 了 diễn tả mức độ quá cao, có thể khen hoặc chê: 太好了 (tốt quá), 太多了 (nhiều quá), 太少了
+      (ít quá). 了 ở đây đi cùng 太 ở cuối câu, chỉ mức độ, không có nghĩa "đã". Dạng phủ định nhẹ: 不太 +
+      tính từ = không … lắm: 这个不太大. Đừng đặt 很 và 太 cùng lúc.
     level: hsk1
     examples:
       - zh.sentence.tai-duo-le

@@ -45,6 +45,7 @@ units:
           - zh.sentence.jintian-xingqi-ji
           - zh.sentence.jintian-xingqi-wu-mingtian-xingqi-liu
           - zh.sentence.xiexie
+          - zh.sentence.xianzai-liang-dian
       - key: zh.hsk1.u03.l02
         title: Ở đâu, đi đâu
         status: reviewed
@@ -98,18 +99,36 @@ units:
           - zh.sentence.ni-hui-xie-ma
           - zh.sentence.wo-shi-xuesheng-wo-xiang-xuexi-hanyu
           - zh.sentence.wo-hui-du-wo-bu-hui-xie
+          - zh.grammar.duration
+          - zh.sentence.wo-ba-dian-xuexi
+          - zh.sentence.wo-xuexi-shi-fenzhong
+          - zh.sentence.wo-xiang-ting-liang-fenzhong
 
 grammar:
+  - key: zh.grammar.duration
+    status: reviewed
+    source: ai
+    pattern: 'S + V + Num + 分钟'
+    meaningVi: 'làm gì trong bao lâu'
+    explanationVi: >-
+      Thời lượng (bao lâu) đứng sau động từ: 我学习十分钟 = tôi học mười phút. Thời điểm (lúc nào) đứng trước
+      động từ: 我八点学习 = tôi học lúc tám giờ. 点 là giờ trên đồng hồ, 分钟 là số phút kéo dài: 两点 = lúc hai giờ
+      (2:00), không phải "hai tiếng"; 两分钟 = trong hai phút.
+    level: hsk1
+    examples:
+      - zh.sentence.wo-xuexi-shi-fenzhong
+      - zh.sentence.wo-xiang-ting-liang-fenzhong
   - key: zh.grammar.time-word
     status: reviewed
     source: ai
     pattern: 现在 + Num + 点 ・ S + Time + V + N
     meaningVi: bây giờ … giờ ・ S + lúc nào + làm gì
     explanationVi: >-
-      Giờ nói bằng số + 点 (diǎn): 现在八点。Hỏi giờ: 现在几点？ Từ chỉ thời gian đặt trước động từ (khác tiếng
-      Việt hay đặt cuối): 我八点睡觉 = tôi ngủ lúc tám giờ, 明天我去学校 = ngày mai tôi đi học. Từ chỉ thời gian
-      có thể đứng trước hoặc sau chủ ngữ nhưng không đứng sau động từ. Thứ trong tuần: 星期 + số: 星期一 (thứ Hai) …
-      星期六 (thứ Bảy); Chủ nhật là 星期天. Hai giờ nói 两点 (liǎng diǎn), không nói 二点. Ngày tháng nói theo thứ tự lớn → nhỏ: 十二月八日.
+      Giờ nói bằng số + 点 (diǎn): 现在八点。Hỏi giờ: 现在几点？ Hai giờ nói 两点 (liǎng diǎn), không nói 二点. Từ chỉ
+      thời điểm (lúc nào) đặt trước động từ, khác tiếng Việt hay đặt cuối: 我八点学习 = tôi học lúc tám giờ,
+      明天我去学校 = ngày mai tôi đi học; nó có thể đứng trước hoặc sau chủ ngữ. Thời lượng (bao lâu) thì đứng
+      sau động từ, học ở bài "Việc hằng ngày": 我学习十分钟. Thứ trong tuần: 星期 + số: 星期一 (thứ Hai) … 星期六 (thứ
+      Bảy); Chủ nhật là 星期天. Ngày tháng nói theo thứ tự lớn → nhỏ: 十二月八日.
     level: hsk1
     examples:
       - zh.sentence.xianzai-ji-dian
@@ -145,6 +164,30 @@ grammar:
       - zh.sentence.wo-bu-hui-xie
 
 sentences:
+  - key: zh.sentence.wo-xiang-ting-liang-fenzhong
+    status: reviewed
+    source: ai
+    text: '我想听两分钟。'
+    reading: 'Wǒ xiǎng tīng liǎng fēnzhōng.'
+    translationVi: 'Tôi muốn nghe hai phút.'
+  - key: zh.sentence.wo-xuexi-shi-fenzhong
+    status: reviewed
+    source: ai
+    text: '我学习十分钟。'
+    reading: 'Wǒ xuéxí shí fēnzhōng.'
+    translationVi: 'Tôi học mười phút.'
+  - key: zh.sentence.wo-ba-dian-xuexi
+    status: reviewed
+    source: ai
+    text: '我八点学习。'
+    reading: 'Wǒ bā diǎn xuéxí.'
+    translationVi: 'Tôi học lúc tám giờ.'
+  - key: zh.sentence.xianzai-liang-dian
+    status: reviewed
+    source: ai
+    text: '现在两点。'
+    reading: 'Xiànzài liǎng diǎn.'
+    translationVi: 'Bây giờ là hai giờ.'
   - key: zh.sentence.xianzai-ji-dian
     status: reviewed
     source: ai

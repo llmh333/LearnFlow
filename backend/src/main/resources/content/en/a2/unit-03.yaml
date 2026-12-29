@@ -163,11 +163,11 @@ grammar:
     pattern: S + be + the + Adj-est + (in／of + N) ・ S + be + the + most + Adj + (in／of + N)
     meaningVi: S … nhất
     explanationVi: >-
-      So sánh nhất nói về cái nổi bật nhất trong cả nhóm, luôn có the. Tính từ ngắn thêm -est (small →
-      the smallest, safe → the safest, big → the biggest, noisy → the noisiest); tính từ dài dùng the
-      most (the most popular, the most dangerous). Bất quy tắc: good → the best. Sau đó thường có in +
-      nơi chốn／nhóm (in the city, in my class) hoặc of + số nhiều (of all). Lưu ý: tiếng Việt chỉ cần
-      “nhất”, tiếng Anh cần the.
+      So sánh nhất nói về cái nổi bật nhất trong một nhóm và thường có the. Tính từ ngắn thêm -est (small
+      → the smallest, safe → the safest, big → the biggest, noisy → the noisiest); tính từ dài dùng the
+      most (the most popular, the most dangerous). Bất quy tắc: good → the best. Sau đó thường có in + nơi
+      chốn／nhóm (in the city, in my class) hoặc of + số nhiều (of all). Khi đã có từ sở hữu thì không dùng
+      the: my best friend. Lưu ý: tiếng Việt chỉ cần “nhất”, tiếng Anh cần the hoặc từ sở hữu.
     level: a2
     examples:
       - en.sentence.this-is-the-most-popular-restaurant-in-the-city

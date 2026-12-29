@@ -145,9 +145,11 @@ grammar:
     pattern: a／an + N
     meaningVi: một N (nói nghề, nói một vật)
     explanationVi: >-
-      Danh từ đếm được số ít cần a hoặc an đứng trước. Nói nghề nghiệp cũng phải có: I'm a student
-      (không nói "I'm student"). Dùng an khi từ sau bắt đầu bằng âm nguyên âm: an engineer, an apple;
-      còn lại dùng a: a doctor, a teacher. Chọn theo âm đọc, không theo chữ viết.
+      Khi giới thiệu một người hay một vật chưa xác định, dùng a hoặc an trước danh từ đếm được số ít. Nói
+      nghề nghiệp cũng vậy: I'm a student (không nói "I'm student"). Khi trước danh từ đã có my, this hoặc
+      the thì không thêm a／an nữa: my teacher, this book, the teacher. Dùng an khi từ đứng ngay sau bắt
+      đầu bằng âm nguyên âm: an engineer, an apple; còn lại dùng a: a doctor, a teacher. Chọn theo âm đọc,
+      không theo chữ viết.
     level: a1
     examples:
       - en.sentence.tatoeba-256018

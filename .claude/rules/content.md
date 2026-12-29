@@ -89,6 +89,13 @@ Câu chỉ có kana không cần `furigana`.
 `reviewed` vẫn chạy. Passage `reviewed` chỉ được trỏ tới bài và câu `reviewed`. Câu được lặp trong cùng passage
 (hai người cùng nói よろしくお願いします). Chỉ dùng từ và ngữ pháp đã dạy tới bài đó.
 
+**Câu một từ (D114):** trong bài phát âm (Kana, thanh điệu), mục `sentences` có thể là một từ, **không có dấu câu cuối**
+(`きょう`, `马`). App nhận ra nhờ dấu câu: hỏi nghe từ dễ nhầm, không bắt nói, không đưa vào trang Luyện tập, không tạo
+thẻ ôn hay mục từ điển. Câu thật luôn phải có dấu câu cuối.
+
+**Chuyển passage sang bài khác:** không đổi `lesson` của một passage đã import (mỗi bài một passage, DB kiểm ngay từng
+dòng nên app không khởi động được). Giữ `key` ở bài cũ và đổi `title`, `kind`, `lines`; bài mới dùng key mới.
+
 Mọi mục đều cần `key`, `status`, `source`. Course cần `language`; `level` để trống với khoá ngoài khung cấp
 (Kana). Unit có thể có `canDo`: danh sách câu tiếng Việt mô tả người học làm được gì sau unit (D34), hiện trên trang
 tiến độ khi mọi bài của unit đã xong; viết cụ thể, đo được, mở đầu bằng "<động từ> được", và ví dụ chỉ dùng

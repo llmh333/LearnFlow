@@ -145,7 +145,83 @@ units:
           - ja.sentence.mise-no-mae-ni-narabimashita
           - ja.sentence.hondana-kara-jisho-wo-torimashita
           - ja.sentence.nichiyoubi-wa-yukkuri-asagohan-wo-tabemasu
+      - key: ja.n5.u16.l07
+        title: 'Ôn tập: Sinh nhật em gái'
+        status: reviewed
+        items:
+          - ja.sentence.review-u16-q1
+          - ja.sentence.review-u16-q2
+          - ja.sentence.review-u16-q3
 sentences:
+  - key: ja.sentence.review-u16-q3
+    status: reviewed
+    source: ai
+    text: 'ケーキはどうでしたか。'
+    reading: 'ケーキはどうでしたか。'
+    translationVi: 'Bánh kem thế nào?'
+  - key: ja.sentence.review-u16-q2
+    status: reviewed
+    source: ai
+    text: '妹は友達に何をもらいましたか。'
+    reading: 'いもうとはともだちになにをもらいましたか。'
+    furigana: '妹[いもうと]は友達[ともだち]に何[なに]をもらいましたか。'
+    translationVi: 'Em gái được bạn tặng gì?'
+  - key: ja.sentence.review-u16-q1
+    status: reviewed
+    source: ai
+    text: '誰がケーキを作りましたか。'
+    reading: 'だれがケーキをつくりましたか。'
+    furigana: '誰[だれ]がケーキを作[つく]りましたか。'
+    translationVi: 'Ai đã làm bánh kem?'
+  - key: ja.sentence.review-u16-7
+    status: reviewed
+    source: ai
+    text: 'とても楽しい一日でした。'
+    reading: 'とてもたのしいいちにちでした。'
+    furigana: 'とても楽[たの]しい一日[いちにち]でした。'
+    translationVi: 'Đó là một ngày rất vui.'
+  - key: ja.sentence.review-u16-6
+    status: reviewed
+    source: ai
+    text: 'それから、一緒に写真を見ました。'
+    reading: 'それから、いっしょにしゃしんをみました。'
+    furigana: 'それから、一緒[いっしょ]に写真[しゃしん]を見[み]ました。'
+    translationVi: 'Sau đó chúng tôi cùng nhau xem ảnh.'
+  - key: ja.sentence.review-u16-5
+    status: reviewed
+    source: ai
+    text: '妹は友達に花をもらいました。'
+    reading: 'いもうとはともだちにはなをもらいました。'
+    furigana: '妹[いもうと]は友達[ともだち]に花[はな]をもらいました。'
+    translationVi: 'Em gái tôi được bạn tặng hoa.'
+  - key: ja.sentence.review-u16-4
+    status: reviewed
+    source: ai
+    text: '父は妹に新しいかばんをあげました。'
+    reading: 'ちちはいもうとにあたらしいかばんをあげました。'
+    furigana: '父[ちち]は妹[いもうと]に新[あたら]しいかばんをあげました。'
+    translationVi: 'Bố tặng em gái tôi một cái cặp mới.'
+  - key: ja.sentence.review-u16-3
+    status: reviewed
+    source: ai
+    text: 'ケーキは少し甘かったですが、おいしかったです。'
+    reading: 'ケーキはすこしあまかったですが、おいしかったです。'
+    furigana: 'ケーキは少[すこ]し甘[あま]かったですが、おいしかったです。'
+    translationVi: 'Bánh hơi ngọt nhưng ngon.'
+  - key: ja.sentence.review-u16-2
+    status: reviewed
+    source: ai
+    text: '母と私はケーキを作りました。'
+    reading: 'ははとわたしはケーキをつくりました。'
+    furigana: '母[はは]と私[わたし]はケーキを作[つく]りました。'
+    translationVi: 'Mẹ và tôi đã làm bánh kem.'
+  - key: ja.sentence.review-u16-1
+    status: reviewed
+    source: ai
+    text: '昨日は妹の誕生日でした。'
+    reading: 'きのうはいもうとのたんじょうびでした。'
+    furigana: '昨日[きのう]は妹[いもうと]の誕生日[たんじょうび]でした。'
+    translationVi: 'Hôm qua là sinh nhật em gái tôi.'
   - key: ja.sentence.asagohan-wa-pan-to-koohii-desu
     status: reviewed
     source: learnflow
@@ -629,3 +705,19 @@ sentences:
     reading: "カレーをひとつとこうちゃをひとつください。"
     furigana: "カレーを一[ひと]つと紅茶[こうちゃ]を一[ひと]つください。"
     translationVi: "Cho tôi một phần cà ri và một tách hồng trà."
+
+passages:
+  - key: ja.passage.n5.u16.l07
+    lesson: ja.n5.u16.l07
+    kind: reading
+    title: 'Sinh nhật em gái'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.review-u16-1 }
+      - { sentence: ja.sentence.review-u16-2 }
+      - { sentence: ja.sentence.review-u16-3 }
+      - { sentence: ja.sentence.review-u16-4 }
+      - { sentence: ja.sentence.review-u16-5 }
+      - { sentence: ja.sentence.review-u16-6 }
+      - { sentence: ja.sentence.review-u16-7 }

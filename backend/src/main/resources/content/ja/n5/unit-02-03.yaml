@@ -32,6 +32,7 @@ units:
           - ja.sentence.kore-wa-nan-desu-ka
           - ja.sentence.sore-wa-jisho-desu
           - ja.sentence.tatoeba-356396
+          - ja.sentence.sore-wa-hon-desu-ka
       - key: ja.n5.u02.l02
         title: Của ai?
         status: reviewed
@@ -56,6 +57,8 @@ units:
           - ja.sentence.tatoeba-164225
           - ja.sentence.tatoeba-229642
           - ja.sentence.tatoeba-8389362
+          - ja.sentence.kono-kasa-wa-watashi-no-desu
+          - ja.sentence.ano-kaban-wa-dare-no-desu-ka
       - key: ja.n5.u02.l03
         title: 'Chữ Hán: đồ vật và ngôn ngữ'
         status: reviewed
@@ -153,6 +156,7 @@ grammar:
     level: n5
     examples:
       - ja.sentence.kore-wa-nan-desu-ka
+      - ja.sentence.sore-wa-hon-desu-ka
   - key: ja.grammar.kono-n
     status: reviewed
     source: ai
@@ -164,6 +168,8 @@ grammar:
     level: n5
     examples:
       - ja.sentence.sono-tokei-wa-dare-no-desu-ka
+      - ja.sentence.kono-kasa-wa-watashi-no-desu
+      - ja.sentence.ano-kaban-wa-dare-no-desu-ka
   - key: ja.grammar.n-no-n
     status: reviewed
     source: ai

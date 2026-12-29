@@ -14,17 +14,12 @@ units:
     status: reviewed
     lessons:
       - key: en.a1.u06.l01
-        title: Đồ ăn và thức uống
+        title: 'Đồ ăn'
         status: reviewed
         items:
           - en.word.food
-          - en.word.water
           - en.word.rice
           - en.word.bread
-          - en.word.milk
-          - en.word.coffee
-          - en.word.tea
-          - en.word.juice
           - en.word.meat
           - en.word.chicken
           - en.word.fish
@@ -34,8 +29,20 @@ units:
           - en.word.orange
           - en.word.tomato
           - en.word.potato
-          - en.word.sugar
-          - en.word.salt
+          - en.sentence.i-like-rice-and-fish
+          - en.sentence.i-eat-bread-and-eggs-for-breakfast
+          - en.sentence.i-want-an-orange
+          - en.sentence.he-likes-chicken
+          - en.sentence.she-eats-a-banana-every-day
+      - key: en.a1.u06.l05
+        title: 'Đồ uống, món ăn và cảm giác'
+        status: reviewed
+        items:
+          - en.word.water
+          - en.word.milk
+          - en.word.coffee
+          - en.word.tea
+          - en.word.juice
           - en.word.cake
           - en.word.soup
           - en.word.hungry
@@ -44,19 +51,24 @@ units:
           - en.word.hot
           - en.word.cold
           - en.word.sweet
-          - en.grammar.some-any
-          - en.sentence.i-like-rice-and-fish
-          - en.sentence.i-eat-bread-and-eggs-for-breakfast
           - en.sentence.i-drink-water-every-day
           - en.sentence.she-drinks-milk-and-tea
           - en.sentence.he-likes-chicken-soup
-          - en.sentence.i-want-an-orange
           - en.sentence.this-cake-is-sweet
           - en.sentence.the-soup-is-hot
           - en.sentence.the-juice-is-cold
           - en.sentence.the-food-is-delicious
           - en.sentence.i-am-hungry
           - en.sentence.are-you-thirsty
+      - key: en.a1.u06.l06
+        title: 'Có một ít, không có'
+        status: reviewed
+        items:
+          - en.word.some
+          - en.word.any
+          - en.word.sugar
+          - en.word.salt
+          - en.grammar.some-any
           - en.sentence.i-have-some-bread
           - en.sentence.i-have-some-eggs-and-some-milk
           - en.sentence.i-do-not-have-any-sugar
@@ -91,13 +103,11 @@ units:
           - en.sentence.the-cake-is-five-dollars
           - en.sentence.the-potatoes-are-two-dollars
       - key: en.a1.u06.l03
-        title: Hỏi giá và số lượng
+        title: 'Hỏi giá và số lượng'
         status: reviewed
         items:
           - en.word.much
           - en.word.many
-          - en.word.some
-          - en.word.any
           - en.word.lot
           - en.grammar.how-much-many
           - en.sentence.how-much-is-the-bread
@@ -155,11 +165,11 @@ grammar:
     pattern: S + have／has + some + N ・ S + do／does + not + have + any + N ・ do／does + S + have + any + N
     meaningVi: có một ít N ・ không có N nào ・ có N nào không?
     explanationVi: >-
-      Some và any đứng trước danh từ số nhiều hoặc không đếm được. Some dùng trong câu khẳng định: I
-      have some bread. Some cũng giữ nguyên trong lời mời và đề nghị: Would you like some tea? Any
-      dùng trong câu phủ định và câu hỏi: I do not have any sugar. Do you have any rice? Danh từ không
-      đếm được (rice, water, milk, money) không thêm -s và không dùng a／an; muốn đếm thì dùng đơn vị:
-      a glass of water, a bowl of rice.
+      Some và any đứng trước danh từ số nhiều hoặc không đếm được. Some dùng trong câu khẳng định: I have
+      some bread. Any dùng trong câu phủ định và trong câu hỏi có hay không: I do not have any sugar. Do
+      you have any rice? Không phải câu hỏi nào cũng dùng any: khi mời hoặc đề nghị, ta giữ some: Would
+      you like some tea? Danh từ không đếm được (rice, water, milk, money) không thêm -s và không dùng
+      a／an; muốn đếm thì dùng đơn vị: a glass of water, a bowl of rice.
     level: a1
     examples:
       - en.sentence.i-have-some-bread
@@ -197,6 +207,51 @@ grammar:
       - en.sentence.i-would-like-a-bowl-of-rice
 
 sentences:
+  - key: en.sentence.we-eat-fruit-after-dinner
+    status: reviewed
+    source: ai
+    text: 'We eat fruit after dinner.'
+    translationVi: 'Chúng tôi ăn trái cây sau bữa tối.'
+  - key: en.sentence.my-brother-does-not-like-tomatoes
+    status: reviewed
+    source: ai
+    text: 'My brother does not like tomatoes.'
+    translationVi: 'Anh trai tôi không thích cà chua.'
+  - key: en.sentence.we-eat-rice-fish-and-vegetables
+    status: reviewed
+    source: ai
+    text: 'We eat rice, fish and vegetables.'
+    translationVi: 'Chúng tôi ăn cơm, cá và rau.'
+  - key: en.sentence.my-family-has-dinner-at-seven-o-clock
+    status: reviewed
+    source: ai
+    text: 'My family has dinner at seven o''clock.'
+    translationVi: 'Gia đình tôi ăn tối lúc bảy giờ.'
+  - key: en.sentence.this-cake-is-delicious
+    status: reviewed
+    source: ai
+    text: 'This cake is delicious.'
+    translationVi: 'Cái bánh này rất ngon.'
+  - key: en.sentence.here-is-your-water-it-is-cold
+    status: reviewed
+    source: ai
+    text: 'Here is your water. It is cold.'
+    translationVi: 'Nước của bạn đây. Nước lạnh đấy.'
+  - key: en.sentence.yes-i-am-i-want-water
+    status: reviewed
+    source: ai
+    text: 'Yes, I am. I want water.'
+    translationVi: 'Có. Mình muốn uống nước.'
+  - key: en.sentence.she-eats-a-banana-every-day
+    status: reviewed
+    source: ai
+    text: 'She eats a banana every day.'
+    translationVi: 'Ngày nào cô ấy cũng ăn một quả chuối.'
+  - key: en.sentence.he-likes-chicken
+    status: reviewed
+    source: ai
+    text: 'He likes chicken.'
+    translationVi: 'Anh ấy thích thịt gà.'
   - key: en.sentence.i-like-rice-and-fish
     status: reviewed
     source: ai
@@ -511,6 +566,29 @@ sentences:
 passages:
   - key: en.passage.a1.u06.l01
     lesson: en.a1.u06.l01
+    kind: reading
+    title: 'Bữa tối nhà Lan'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.my-family-has-dinner-at-seven-o-clock }
+      - { sentence: en.sentence.we-eat-rice-fish-and-vegetables }
+      - { sentence: en.sentence.my-brother-does-not-like-tomatoes }
+      - { sentence: en.sentence.we-eat-fruit-after-dinner }
+  - key: en.passage.a1.u06.l05
+    lesson: en.a1.u06.l05
+    kind: dialogue
+    title: 'Khát và đói'
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: 'Lan', sentence: en.sentence.are-you-thirsty }
+      - { speaker: 'Mark', sentence: en.sentence.yes-i-am-i-want-water }
+      - { speaker: 'Lan', sentence: en.sentence.here-is-your-water-it-is-cold }
+      - { speaker: 'Mark', sentence: en.sentence.i-am-hungry }
+      - { speaker: 'Lan', sentence: en.sentence.this-cake-is-delicious }
+  - key: en.passage.a1.u06.l06
+    lesson: en.a1.u06.l06
     kind: dialogue
     title: Trong bếp
     status: reviewed

@@ -63,7 +63,7 @@ class PracticeServiceTest {
     }
 
     private static SentenceItemResponse sentence(long id) {
-        return new SentenceItemResponse(id, "s" + id, "文" + id, "ぶん", null, "Câu " + id);
+        return new SentenceItemResponse(id, "s" + id, "文" + id + "。", "ぶん", null, "Câu " + id);
     }
 
     private static KanaResponse kana(long id) {
@@ -177,6 +177,26 @@ class PracticeServiceTest {
         PracticeResponse speaking = service().session(1L, Skill.SPEAKING, 5, null, null);
         assertThat(speaking.sentences()).isEmpty();
         assertThat(speaking.kana()).isEmpty();
+    }
+
+    @Test
+    void singleWords_neverTakeThePlaceOfKana_andComeBackOnlyAsMistakes() {
+        var word = new SentenceItemResponse(9L, "w", "おちゃ", "おちゃ", null, "trà");
+        PracticePoolResponse kana = kanaPool();
+        when(learningService.practicePool(1L))
+                .thenReturn(
+                        new PracticePoolResponse(
+                                kana.units(),
+                                List.of(new PoolSentenceResponse("k", word)),
+                                kana.kana(),
+                                List.of()));
+        when(mistakeService.openTargets(1L, Skill.LISTENING))
+                .thenReturn(new Targets(Set.of(9L), Set.of()));
+
+        assertThat(service().session(1L, Skill.LISTENING, 5, null, null).kana()).hasSize(3);
+        assertThat(service().session(1L, Skill.LISTENING, 5, "mistakes", null).sentences())
+                .containsExactly(word);
+        assertThat(service().overview(1L).skills().getFirst().open()).isFalse();
     }
 
     @Test

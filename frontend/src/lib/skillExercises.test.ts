@@ -309,6 +309,28 @@ describe('listening to single words (D114)', () => {
     expect(question.options).toContain('きて')
     expect(question.options).toHaveLength(4)
   })
+
+  it('sets a word of a sounds lesson against the sound it is mixed up with, and never has it spoken', () => {
+    const item = (id: number, text: string, reading: string) => ({
+      ...sentence(id, text, reading, `nghĩa ${id}`),
+      key: `zh.sentence.${id}`,
+    })
+    const sentences = [item(1, '早', 'zǎo'), item(2, '找', 'zhǎo'), item(3, '山', 'shān')]
+    const parts = buildSkillParts(lesson({ sentences, passage: null, words: [] }))
+    const heard = parts[0].exercises.flatMap((e) => (e.kind === 'wordListen' ? [e] : []))
+    expect(heard).toHaveLength(3)
+    expect(heard.find((e) => e.answer === 'zǎo')!.options).toContain('zhǎo')
+    expect(parts.map((p) => p.skill)).not.toContain('SPEAKING')
+  })
+
+  it('sets a number in -teen against its twin in -ty', () => {
+    const words = ['thirteen', 'thirty', 'forty', 'fifteen', 'ten'].map((w, i) =>
+      word(i, 'en', w, 'ˈtɛn'),
+    )
+    const questions = listen(words)
+    expect(questions.find((e) => e.answer === 'thirteen')!.options).toContain('thirty')
+    expect(questions.some((e) => e.options.includes('ten'))).toBe(false)
+  })
 })
 
 describe('passageChoice (D114)', () => {

@@ -5,7 +5,7 @@ units:
     course: ja.course.kana
     position: 1
     title: Hiragana cơ bản
-    description: 46 chữ Hiragana cơ bản, học theo từng hàng.
+    description: 46 chữ Hiragana cơ bản, học theo từng hàng. を gõ là wo, đọc là o, chỉ dùng làm trợ từ; ん một mình là một nhịp.
     canDo:
       - 'Đọc và viết được 46 chữ Hiragana cơ bản.'
       - 'Đọc được những từ ngắn viết bằng Hiragana, như さくら, ねこ.'
@@ -156,7 +156,7 @@ units:
     course: ja.course.kana
     position: 3
     title: Hiragana âm ghép
-    description: Âm ghép với ゃ・ゅ・ょ nhỏ của Hiragana.
+    description: Âm ghép với ゃ・ゅ・ょ nhỏ của Hiragana. きゃ là một nhịp, きや là hai nhịp.
     canDo:
       - 'Đọc được âm ghép Hiragana như きゃ, しゅ, ちょ.'
       - 'Đọc được những từ có âm ghép như おちゃ, じしょ.'
@@ -215,6 +215,20 @@ units:
           - ja.kana.hira.pya
           - ja.kana.hira.pyu
           - ja.kana.hira.pyo
+      - key: ja.kana.u03.l06
+        title: 'Đọc từ: chữ nhỏ và chữ lớn'
+        status: reviewed
+        items:
+          - ja.sentence.kana-word-ocha
+          - ja.sentence.kana-word-jisho
+          - ja.sentence.kana-word-kyou
+          - ja.sentence.kana-word-kiyou
+          - ja.sentence.kana-word-byouin
+          - ja.sentence.kana-word-biyouin
+          - ja.sentence.kana-word-juu
+          - ja.sentence.kana-word-jiyuu
+          - ja.sentence.kana-word-shashin
+          - ja.sentence.kana-word-hyaku
   - key: ja.kana.u04
     course: ja.course.kana
     position: 4
@@ -370,7 +384,7 @@ units:
     course: ja.course.kana
     position: 6
     title: Katakana âm ghép
-    description: Âm ghép với ャ・ュ・ョ nhỏ của Katakana.
+    description: Âm ghép với ャ・ュ・ョ nhỏ của Katakana. Dấu ー kéo dài nguyên âm đứng trước, tính là một nhịp.
     canDo:
       - 'Đọc được âm ghép Katakana như キャ, シュ, チョ.'
       - 'Đọc được từ mượn có âm ghép như シャツ, ジャム.'
@@ -429,3 +443,125 @@ units:
           - ja.kana.kata.pya
           - ja.kana.kata.pyu
           - ja.kana.kata.pyo
+      - key: ja.kana.u06.l06
+        title: 'Đọc từ mượn'
+        status: reviewed
+        items:
+          - ja.sentence.kana-word-shatsu
+          - ja.sentence.kana-word-jamu
+          - ja.sentence.kana-word-juusu
+          - ja.sentence.kana-word-nyuusu
+          - ja.sentence.kana-word-shawaa
+          - ja.sentence.kana-word-kyanpu
+          - ja.sentence.kana-word-chokoreeto
+          - ja.sentence.kana-word-konpyuuta
+
+sentences:
+  - key: ja.sentence.kana-word-konpyuuta
+    status: reviewed
+    source: ai
+    text: 'コンピューター'
+    reading: 'コンピューター'
+    translationVi: 'máy tính'
+  - key: ja.sentence.kana-word-chokoreeto
+    status: reviewed
+    source: ai
+    text: 'チョコレート'
+    reading: 'チョコレート'
+    translationVi: 'sô-cô-la'
+  - key: ja.sentence.kana-word-kyanpu
+    status: reviewed
+    source: ai
+    text: 'キャンプ'
+    reading: 'キャンプ'
+    translationVi: 'cắm trại'
+  - key: ja.sentence.kana-word-shawaa
+    status: reviewed
+    source: ai
+    text: 'シャワー'
+    reading: 'シャワー'
+    translationVi: 'vòi hoa sen'
+  - key: ja.sentence.kana-word-nyuusu
+    status: reviewed
+    source: ai
+    text: 'ニュース'
+    reading: 'ニュース'
+    translationVi: 'tin tức'
+  - key: ja.sentence.kana-word-juusu
+    status: reviewed
+    source: ai
+    text: 'ジュース'
+    reading: 'ジュース'
+    translationVi: 'nước ngọt, nước trái cây'
+  - key: ja.sentence.kana-word-jamu
+    status: reviewed
+    source: ai
+    text: 'ジャム'
+    reading: 'ジャム'
+    translationVi: 'mứt'
+  - key: ja.sentence.kana-word-shatsu
+    status: reviewed
+    source: ai
+    text: 'シャツ'
+    reading: 'シャツ'
+    translationVi: 'áo sơ mi'
+  - key: ja.sentence.kana-word-hyaku
+    status: reviewed
+    source: ai
+    text: 'ひゃく'
+    reading: 'ひゃく'
+    translationVi: 'một trăm'
+  - key: ja.sentence.kana-word-shashin
+    status: reviewed
+    source: ai
+    text: 'しゃしん'
+    reading: 'しゃしん'
+    translationVi: 'bức ảnh'
+  - key: ja.sentence.kana-word-jiyuu
+    status: reviewed
+    source: ai
+    text: 'じゆう'
+    reading: 'じゆう'
+    translationVi: 'tự do (3 nhịp: ji-yu-u)'
+  - key: ja.sentence.kana-word-juu
+    status: reviewed
+    source: ai
+    text: 'じゅう'
+    reading: 'じゅう'
+    translationVi: 'mười (2 nhịp: ju-u)'
+  - key: ja.sentence.kana-word-biyouin
+    status: reviewed
+    source: ai
+    text: 'びよういん'
+    reading: 'びよういん'
+    translationVi: 'tiệm làm tóc (5 nhịp)'
+  - key: ja.sentence.kana-word-byouin
+    status: reviewed
+    source: ai
+    text: 'びょういん'
+    reading: 'びょういん'
+    translationVi: 'bệnh viện (4 nhịp)'
+  - key: ja.sentence.kana-word-kiyou
+    status: reviewed
+    source: ai
+    text: 'きよう'
+    reading: 'きよう'
+    translationVi: 'khéo tay (3 nhịp: ki-yo-u)'
+  - key: ja.sentence.kana-word-kyou
+    status: reviewed
+    source: ai
+    text: 'きょう'
+    reading: 'きょう'
+    translationVi: 'hôm nay (2 nhịp: kyo-u)'
+  - key: ja.sentence.kana-word-jisho
+    status: reviewed
+    source: ai
+    text: 'じしょ'
+    reading: 'じしょ'
+    translationVi: 'từ điển'
+  - key: ja.sentence.kana-word-ocha
+    status: reviewed
+    source: ai
+    text: 'おちゃ'
+    reading: 'おちゃ'
+    translationVi: 'trà'

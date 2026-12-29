@@ -147,13 +147,14 @@ grammar:
   - key: en.grammar.who-which
     status: reviewed
     source: ai
-    pattern: N (người) + who + V ・ N (vật) + which + V
+    pattern: N (người) + who + V ・ N (vật) + which + V ・ N (vật) + which + S + V
     meaningVi: người mà … ・ vật mà …
     explanationVi: >-
-      Who và which nối thêm thông tin về danh từ đứng trước: who cho người, which cho vật. This is the
-      girl who lives here. This is the bag which I bought. Who／which thay cho người hay vật đó nên
-      không thêm he／it (không nói the bag which I bought it). Lưu ý: không dùng which cho người; tiếng
-      Việt chỉ dùng “mà”, tiếng Anh chọn who hoặc which.
+      Who và which nối thêm thông tin về danh từ đứng trước: who cho người, which cho vật. Có hai khung.
+      Khung 1: who／which làm chủ ngữ, động từ đứng ngay sau: the girl who lives here. Khung 2: sau
+      who／which đã có chủ ngữ khác: the bag which I bought. Ở khung 2, which thay cho cái túi nên không
+      thêm it (không nói the bag which I bought it); trong lời nói thường bỏ which: the bag I bought. Lưu
+      ý: không dùng which cho người; tiếng Việt chỉ dùng “mà”.
     level: a2
     examples:
       - en.sentence.this-is-the-girl-who-lives-here

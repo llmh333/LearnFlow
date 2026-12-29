@@ -70,6 +70,13 @@ units:
           - ja.sentence.ashita-toshokan-ni-hon-wo-kaeshimasu
           - ja.sentence.kyonen-inu-ga-shinimashita
           - ja.sentence.netsu-ga-arimasu-kara-gakkou-wo-yasumimasu
+      - key: ja.n5.u19.l04
+        title: 'Ôn tập: Lịch tập quần vợt'
+        status: reviewed
+        items:
+          - ja.sentence.review-u19-q1
+          - ja.sentence.review-u19-q2
+          - ja.sentence.review-u19-q3
 grammar:
   - key: ja.grammar.ga-dekimasu
     status: reviewed
@@ -82,6 +89,76 @@ grammar:
       - ja.sentence.ane-wa-piano-ga-dekimasu
       - ja.sentence.imouto-wa-ryouri-ga-dekimasen
 sentences:
+  - key: ja.sentence.review-u19-q3
+    status: reviewed
+    source: ai
+    text: '何が要りますか。'
+    reading: 'なにがいりますか。'
+    furigana: '何[なに]が要[い]りますか。'
+    translationVi: 'Cần những gì?'
+  - key: ja.sentence.review-u19-q2
+    status: reviewed
+    source: ai
+    text: '雨の日も練習をしますか。'
+    reading: 'あめのひもれんしゅうをしますか。'
+    furigana: '雨[あめ]の日[ひ]も練習[れんしゅう]をしますか。'
+    translationVi: 'Ngày mưa cũng tập à?'
+  - key: ja.sentence.review-u19-q1
+    status: reviewed
+    source: ai
+    text: '今週の練習は何時からですか。'
+    reading: 'こんしゅうのれんしゅうはなんじからですか。'
+    furigana: '今週[こんしゅう]の練習[れんしゅう]は何時[なんじ]からですか。'
+    translationVi: 'Tuần này tập từ mấy giờ?'
+  - key: ja.sentence.review-u19-7
+    status: reviewed
+    source: ai
+    text: 'だから、今週は練習に行きます。'
+    reading: 'だから、こんしゅうはれんしゅうにいきます。'
+    furigana: 'だから、今週[こんしゅう]は練習[れんしゅう]に行[い]きます。'
+    translationVi: 'Vì vậy tuần này tôi sẽ đi tập.'
+  - key: ja.sentence.review-u19-6
+    status: reviewed
+    source: ai
+    text: '土曜日は午前にアルバイトがありますが、午後は暇です。'
+    reading: 'どようびはごぜんにアルバイトがありますが、ごごはひまです。'
+    furigana: '土曜日[どようび]は午前[ごぜん]にアルバイトがありますが、午後[ごご]は暇[ひま]です。'
+    translationVi: 'Thứ Bảy, buổi sáng tôi có việc làm thêm nhưng buổi chiều thì rảnh.'
+  - key: ja.sentence.review-u19-5
+    status: reviewed
+    source: ai
+    text: '雨の日は練習をしません。'
+    reading: 'あめのひはれんしゅうをしません。'
+    furigana: '雨[あめ]の日[ひ]は練習[れんしゅう]をしません。'
+    translationVi: 'Ngày mưa thì không tập.'
+  - key: ja.sentence.review-u19-4
+    status: reviewed
+    source: ai
+    text: '白い靴と帽子が要ります。'
+    reading: 'しろいくつとぼうしがいります。'
+    furigana: '白[しろ]い靴[くつ]と帽子[ぼうし]が要[い]ります。'
+    translationVi: 'Cần giày trắng và mũ.'
+  - key: ja.sentence.review-u19-3
+    status: reviewed
+    source: ai
+    text: '練習は駅の近くの公園でします。'
+    reading: 'れんしゅうはえきのちかくのこうえんでします。'
+    furigana: '練習[れんしゅう]は駅[えき]の近[ちか]くの公園[こうえん]でします。'
+    translationVi: 'Tập ở công viên gần ga.'
+  - key: ja.sentence.review-u19-2
+    status: reviewed
+    source: ai
+    text: 'いつもは十時からですが、今週は二時からです。'
+    reading: 'いつもはじゅうじからですが、こんしゅうはにじからです。'
+    furigana: 'いつもは十時[じゅうじ]からですが、今週[こんしゅう]は二時[にじ]からです。'
+    translationVi: 'Mọi khi bắt đầu từ mười giờ, nhưng tuần này từ hai giờ.'
+  - key: ja.sentence.review-u19-1
+    status: reviewed
+    source: ai
+    text: '今週のテニスの練習は土曜日です。'
+    reading: 'こんしゅうのテニスのれんしゅうはどようびです。'
+    furigana: '今週[こんしゅう]のテニスの練習[れんしゅう]は土曜日[どようび]です。'
+    translationVi: 'Buổi tập quần vợt tuần này là thứ Bảy.'
   - key: ja.sentence.nihon-no-uta-wo-utaimasu
     status: reviewed
     source: learnflow
@@ -299,3 +376,19 @@ sentences:
     reading: "らいねんもにほんにすみたいです。"
     furigana: "来年[らいねん]も日本[にほん]に住[す]みたいです。"
     translationVi: "Năm sau tôi vẫn muốn sống ở Nhật."
+
+passages:
+  - key: ja.passage.n5.u19.l04
+    lesson: ja.n5.u19.l04
+    kind: reading
+    title: 'Lịch tập quần vợt'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.review-u19-1 }
+      - { sentence: ja.sentence.review-u19-2 }
+      - { sentence: ja.sentence.review-u19-3 }
+      - { sentence: ja.sentence.review-u19-4 }
+      - { sentence: ja.sentence.review-u19-5 }
+      - { sentence: ja.sentence.review-u19-6 }
+      - { sentence: ja.sentence.review-u19-7 }

@@ -196,11 +196,11 @@ words:
     sourceRef: "2261500"
     written: 伯母さん
     reading: おばさん
-    meaningsVi: ['cô, dì, bác (gái)', 'bà cô (người phụ nữ trung niên)']
+    meaningsVi: ['cô, dì, bác (gái)', 'cô, bác (gọi phụ nữ trung niên)']
     meaningsEn: ["aunt"]
     partOfSpeech: [noun]
     level: n5
-    note: 'Không có trường âm: o-ba-san. Cách viết khác: 叔母さん.'
+    note: 'Không có trường âm: o-ba-san; おばあさん (bà) kéo dài あ. 伯母さん là chị của bố hoặc mẹ (hay vợ của anh trai bố mẹ), 叔母さん là em gái của bố hoặc mẹ (hay vợ của em trai bố mẹ); bài này chỉ cần nhớ cách đọc. おばさん viết bằng kana còn gọi một phụ nữ trung niên không có họ hàng.'
   - key: ja.word.ookii
     status: reviewed
     source: jmdict

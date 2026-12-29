@@ -43,7 +43,7 @@ export type Exercise =
       options: string[]
       answer: string
     }
-  /** Hear a word, pick its tones (Chinese) or its spelling among look-alikes (kana) (D114). */
+  /** Hear a word, pick its tones (Chinese) or its spelling among look-alikes (D114). */
   | { kind: 'wordListen'; skill: 'LISTENING'; word: WordItem; options: string[]; answer: string }
   /** Read a sentence, pick its meaning. */
   | {
@@ -171,6 +171,24 @@ function meaningOptions(
   )
 }
 
+/** A single word to read or hear in a pronunciation lesson (D114): it has no end mark. */
+const isWord = (s: SentenceItem) => !/[。.!?！？][”」"]?$/u.test(s.text)
+
+const asWord = (s: SentenceItem): WordItem => {
+  const language = s.key.split('.')[0]
+  return {
+    id: s.id,
+    key: s.key,
+    language,
+    written: language === 'ja' ? null : s.text,
+    reading: s.reading ?? s.text,
+    meaningsVi: [s.translationVi],
+    partOfSpeech: [],
+    level: null,
+    note: null,
+  }
+}
+
 /** Whether a sentence is short enough to type from hearing it. */
 export function canDictate(s: SentenceItem): boolean {
   if (isSpacedText(s.text)) return wordsOf(s.text).length <= MAX_DICTATION_WORDS
@@ -256,7 +274,20 @@ const blurred = (kana: string) =>
     .replace(/([おこそとのほもよろごぞどぼぽょ])う/gu, '$1')
     .replace(/(.)\1/gu, '$1')
 
-/** A one-syllable Chinese word → its tones; a kana word → the most similar words of the lesson. */
+/** A Pinyin syllable without what a Vietnamese ear mixes up: zh/z, ch/c, sh/s, j/q/x, ü/u, tones. */
+const blurredPinyin = (syllable: string) =>
+  syllable
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/^([zcs])h/, '$1')
+    .replace(/^[jqx]/, 'j')
+
+const NUMBER_ENDING = /(?:teen|ty)$/
+
+/**
+ * A one-syllable Chinese word → its look-alikes in the lesson, then its tones; a kana word, or an English number in -teen or -ty → the
+ * most similar words of the lesson.
+ */
 export function wordListen(
   word: WordItem,
   words: WordItem[],
@@ -265,10 +296,23 @@ export function wordListen(
   let answer = word.reading
   let others: string[]
   if (word.language === 'zh') {
-    others = toneVariants(word.reading).filter((r) => r !== answer)
+    const tones = toneVariants(answer)
+    if (tones.length === 0) return null
+    const close = words
+      .map((w) => w.reading)
+      .filter((r) => toneVariants(r).length > 0 && blurredPinyin(r) === blurredPinyin(answer))
+    others = [...new Set([...shuffle(close, random), ...tones])].filter((r) => r !== answer)
+  } else if (word.language === 'en') {
+    // thirteen / thirty: only the stress and the ending tell them apart.
+    answer = word.written ?? ''
+    if (!NUMBER_ENDING.test(answer)) return null
+    const numbers = words.map((w) => w.written ?? '').filter((w) => NUMBER_ENDING.test(w))
+    const close = (w: string) => w.slice(0, 2) === answer.slice(0, 2)
+    others = shuffle(numbers, random)
+      .filter((w) => w !== answer)
+      .sort((a, b) => Number(close(b)) - Number(close(a)))
   } else {
     if (word.language !== 'ja' || word.written) return null
-    answer = word.reading
     const kana = words.filter((w) => !w.written && w.reading !== answer).map((w) => w.reading)
     const close = kana.filter((k) => blurred(k) === blurred(answer))
     others = [...new Set([...close, ...shuffle(kana, random)])]
@@ -289,19 +333,19 @@ export function wordListen(
  */
 export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
   const pool = lessonSentences(lesson)
+  const spoken = pool.filter((s) => !isWord(s))
   const rnd = (skill: Skill) => seededRandom(`${lesson.key}:${skill}`)
 
   const listening = (() => {
     const random = rnd('LISTENING')
     const order = shuffle(pool, random)
     const dictation = order.filter(canDictate).slice(0, PER_PART)
-    const rest = order.filter((s) => !dictation.includes(s))
-    const words = present(
-      shuffle(lesson.words, random).map((w) => wordListen(w, lesson.words, random)),
-    )
+    const rest = order.filter((s) => !dictation.includes(s) && !isWord(s))
+    const allWords = [...lesson.words, ...pool.filter(isWord).map(asWord)]
+    const words = present(shuffle(allWords, random).map((w) => wordListen(w, allWords, random)))
     return [
-      // A lesson of single words practises nothing else by ear.
-      ...words.slice(0, pool.length === 0 ? WORDS_ONLY_LISTENING : PER_PART),
+      // A lesson of single words practises little else by ear.
+      ...words.slice(0, spoken.length <= 1 ? WORDS_ONLY_LISTENING : PER_PART),
       ...dictation.map((sentence): Exercise => ({
         kind: 'dictation',
         skill: 'LISTENING',
@@ -331,7 +375,8 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
       : questions
   })()
 
-  const speaking = shuffle(pool, rnd('SPEAKING'))
+  // One word alone is recognised unreliably (homophones, other scripts).
+  const speaking = shuffle(spoken, rnd('SPEAKING'))
     .slice(0, SHADOWING_COUNT)
     .map((sentence): Exercise => ({ kind: 'shadowing', skill: 'SPEAKING', sentence }))
 

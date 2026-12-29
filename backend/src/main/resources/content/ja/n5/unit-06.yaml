@@ -112,7 +112,9 @@ grammar:
     pattern: Adj-い → ～くないです
     meaningVi: không … (phủ định tính từ い)
     explanationVi: >-
-      Phủ định tính từ い: bỏ い, thêm くないです: 高い → 高くないです, 難しい → 難しくないです. Dạng lịch sự hơn là くありません (高くありません). Không dùng じゃありません với tính từ い.
+      Phủ định tính từ い: bỏ い, thêm くないです: 高い → 高くないです, 難しい → 難しくないです. Ngoại lệ phải nhớ ngay: いい (tốt) →
+      よくないです, không nói いくないです. 綺麗 (きれい) tận cùng bằng い nhưng là tính từ な, nên phủ định là 綺麗じゃありません.
+      Dạng lịch sự hơn là くありません (高くありません). Không dùng じゃありません với tính từ い.
     level: n5
     examples:
       - ja.sentence.kono-hon-wa-takakunai

@@ -65,6 +65,13 @@ units:
           - ja.kanji.車
           - ja.kanji.電
           - ja.kanji.道
+      - key: ja.n5.u10.l04
+        title: 'Ôn tập: Ngày nghỉ của Mai'
+        status: reviewed
+        items:
+          - ja.sentence.review-u10-q1
+          - ja.sentence.review-u10-q2
+          - ja.sentence.review-u10-q3
 grammar:
   - key: ja.grammar.tai
     status: reviewed
@@ -114,6 +121,76 @@ grammar:
       - ja.sentence.issho-ni-tabemashou
       - ja.sentence.mimashou
 sentences:
+  - key: ja.sentence.review-u10-q3
+    status: reviewed
+    source: ai
+    text: '傘はいくらでしたか。'
+    reading: 'かさはいくらでしたか。'
+    furigana: '傘[かさ]はいくらでしたか。'
+    translationVi: 'Cái ô giá bao nhiêu?'
+  - key: ja.sentence.review-u10-q2
+    status: reviewed
+    source: ai
+    text: '友達は何を買いましたか。'
+    reading: 'ともだちはなにをかいましたか。'
+    furigana: '友達[ともだち]は何[なに]を買[か]いましたか。'
+    translationVi: 'Bạn của Mai đã mua gì?'
+  - key: ja.sentence.review-u10-q1
+    status: reviewed
+    source: ai
+    text: '駅の前に何がありますか。'
+    reading: 'えきのまえになにがありますか。'
+    furigana: '駅[えき]の前[まえ]に何[なに]がありますか。'
+    translationVi: 'Trước ga có gì?'
+  - key: ja.sentence.review-u10-7
+    status: reviewed
+    source: ai
+    text: '明日、友達と映画を見たいです。'
+    reading: 'あした、ともだちとえいがをみたいです。'
+    furigana: '明日[あした]、友達[ともだち]と映画[えいが]を見[み]たいです。'
+    translationVi: 'Ngày mai tôi muốn xem phim với bạn.'
+  - key: ja.sentence.review-u10-6
+    status: reviewed
+    source: ai
+    text: '私は買いませんでした。'
+    reading: 'わたしはかいませんでした。'
+    furigana: '私[わたし]は買[か]いませんでした。'
+    translationVi: 'Còn tôi thì không mua.'
+  - key: ja.sentence.review-u10-5
+    status: reviewed
+    source: ai
+    text: '友達は傘を買いました。三千円でした。'
+    reading: 'ともだちはかさをかいました。さんぜんえんでした。'
+    furigana: '友達[ともだち]は傘[かさ]を買[か]いました。三千円[さんぜんえん]でした。'
+    translationVi: 'Bạn tôi mua một cái ô. Giá ba nghìn yên.'
+  - key: ja.sentence.review-u10-4
+    status: reviewed
+    source: ai
+    text: '駅の前に新しい店があります。'
+    reading: 'えきのまえにあたらしいみせがあります。'
+    furigana: '駅[えき]の前[まえ]に新[あたら]しい店[みせ]があります。'
+    translationVi: 'Trước ga có một cửa hàng mới.'
+  - key: ja.sentence.review-u10-3
+    status: reviewed
+    source: ai
+    text: '午後、友達と町へ行きました。'
+    reading: 'ごご、ともだちとまちへいきました。'
+    furigana: '午後[ごご]、友達[ともだち]と町[まち]へ行[い]きました。'
+    translationVi: 'Buổi chiều, tôi đi vào thành phố với bạn.'
+  - key: ja.sentence.review-u10-2
+    status: reviewed
+    source: ai
+    text: '私は九時に起きました。'
+    reading: 'わたしはくじにおきました。'
+    furigana: '私[わたし]は九時[くじ]に起[お]きました。'
+    translationVi: 'Tôi dậy lúc chín giờ.'
+  - key: ja.sentence.review-u10-1
+    status: reviewed
+    source: ai
+    text: '昨日は休みでした。'
+    reading: 'きのうはやすみでした。'
+    furigana: '昨日[きのう]は休[やす]みでした。'
+    translationVi: 'Hôm qua là ngày nghỉ.'
   - key: ja.sentence.watashi-wa-ryokou-e-ikitai-desu
     status: reviewed
     source: learnflow
@@ -351,6 +428,20 @@ words:
     level: n5
     note: "Nhóm 1 (る → り + ます): 作ります. Chú ý: đuôi る nhưng không phải nhóm 2."
 passages:
+  - key: ja.passage.n5.u10.l04
+    lesson: ja.n5.u10.l04
+    kind: reading
+    title: 'Ngày nghỉ của Mai'
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.review-u10-1 }
+      - { sentence: ja.sentence.review-u10-2 }
+      - { sentence: ja.sentence.review-u10-3 }
+      - { sentence: ja.sentence.review-u10-4 }
+      - { sentence: ja.sentence.review-u10-5 }
+      - { sentence: ja.sentence.review-u10-6 }
+      - { sentence: ja.sentence.review-u10-7 }
   - key: ja.passage.n5.u10.l01
     lesson: ja.n5.u10.l01
     kind: dialogue

@@ -247,7 +247,7 @@ words:
     sourceRef: "wiktionary:clock"
     written: "clock"
     reading: "klɑk"
-    meaningsVi: ["đồng hồ (treo tường", "để bàn)"]
+    meaningsVi: ["đồng hồ (treo tường, để bàn)"]
     meaningsEn: ["clock"]
     partOfSpeech: ["noun"]
     level: "a1"
@@ -421,7 +421,7 @@ words:
     sourceRef: "wiktionary:on"
     written: "on"
     reading: "ɑn"
-    meaningsVi: ["vào (thứ", "ngày)", "trên"]
+    meaningsVi: ["vào (thứ, ngày)", "trên"]
     meaningsEn: ["on"]
     partOfSpeech: ["preposition"]
     level: "a1"
@@ -594,7 +594,7 @@ words:
     sourceRef: "wiktionary:in"
     written: "in"
     reading: "ɪn"
-    meaningsVi: ["trong", "vào (tháng", "năm", "buổi)"]
+    meaningsVi: ["trong", "vào (tháng, năm, buổi)"]
     meaningsEn: ["in"]
     partOfSpeech: ["preposition"]
     level: "a1"
@@ -849,7 +849,7 @@ words:
     meaningsEn: ["listen"]
     partOfSpeech: ["verb"]
     level: "a1"
-    note: "Luôn đi với to: listen to music."
+    note: "Nói nghe ai hay nghe gì thì dùng listen to: listen to music. Đứng một mình không cần to: Listen!"
   - key: "en.word.music"
     status: "reviewed"
     source: "wiktionary"
@@ -1596,3 +1596,176 @@ words:
     meaningsEn: ["sweet"]
     partOfSpeech: ["adjective"]
     level: "a1"
+  - key: "en.word.thirteen"
+    status: "reviewed"
+    source: "ai"
+    written: "thirteen"
+    reading: "θɝˈtin"
+    meaningsVi: ["mười ba"]
+    meaningsEn: ["thirteen"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Nhấn ở cuối: thirTEEN (13). Thirty (30) nhấn ở đầu."
+  - key: "en.word.fourteen"
+    status: "reviewed"
+    source: "ai"
+    written: "fourteen"
+    reading: "fɔɹˈtin"
+    meaningsVi: ["mười bốn"]
+    meaningsEn: ["fourteen"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Nhấn ở cuối: fourTEEN (14). Forty (40) nhấn ở đầu và viết không có u."
+  - key: "en.word.fifteen"
+    status: "reviewed"
+    source: "ai"
+    written: "fifteen"
+    reading: "fɪfˈtin"
+    meaningsVi: ["mười lăm"]
+    meaningsEn: ["fifteen"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Nhấn ở cuối: fifTEEN (15). Five đổi thành fif."
+  - key: "en.word.sixteen"
+    status: "reviewed"
+    source: "ai"
+    written: "sixteen"
+    reading: "sɪksˈtin"
+    meaningsVi: ["mười sáu"]
+    meaningsEn: ["sixteen"]
+    partOfSpeech: ["number"]
+    level: "a1"
+  - key: "en.word.seventeen"
+    status: "reviewed"
+    source: "ai"
+    written: "seventeen"
+    reading: "ˌsɛvənˈtin"
+    meaningsVi: ["mười bảy"]
+    meaningsEn: ["seventeen"]
+    partOfSpeech: ["number"]
+    level: "a1"
+  - key: "en.word.eighteen"
+    status: "reviewed"
+    source: "ai"
+    written: "eighteen"
+    reading: "eɪˈtin"
+    meaningsVi: ["mười tám"]
+    meaningsEn: ["eighteen"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Chỉ viết một chữ t: eight + een."
+  - key: "en.word.nineteen"
+    status: "reviewed"
+    source: "ai"
+    written: "nineteen"
+    reading: "naɪnˈtin"
+    meaningsVi: ["mười chín"]
+    meaningsEn: ["nineteen"]
+    partOfSpeech: ["number"]
+    level: "a1"
+  - key: "en.word.forty"
+    status: "reviewed"
+    source: "ai"
+    written: "forty"
+    reading: "ˈfɔɹti"
+    meaningsVi: ["bốn mươi"]
+    meaningsEn: ["forty"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Viết forty, không có u như four."
+  - key: "en.word.fifty"
+    status: "reviewed"
+    source: "ai"
+    written: "fifty"
+    reading: "ˈfɪfti"
+    meaningsVi: ["năm mươi"]
+    meaningsEn: ["fifty"]
+    partOfSpeech: ["number"]
+    level: "a1"
+  - key: "en.word.sixty"
+    status: "reviewed"
+    source: "ai"
+    written: "sixty"
+    reading: "ˈsɪksti"
+    meaningsVi: ["sáu mươi"]
+    meaningsEn: ["sixty"]
+    partOfSpeech: ["number"]
+    level: "a1"
+  - key: "en.word.seventy"
+    status: "reviewed"
+    source: "ai"
+    written: "seventy"
+    reading: "ˈsɛvənti"
+    meaningsVi: ["bảy mươi"]
+    meaningsEn: ["seventy"]
+    partOfSpeech: ["number"]
+    level: "a1"
+  - key: "en.word.eighty"
+    status: "reviewed"
+    source: "ai"
+    written: "eighty"
+    reading: "ˈeɪti"
+    meaningsVi: ["tám mươi"]
+    meaningsEn: ["eighty"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Chỉ viết một chữ t: eight + y."
+  - key: "en.word.ninety"
+    status: "reviewed"
+    source: "ai"
+    written: "ninety"
+    reading: "ˈnaɪnti"
+    meaningsVi: ["chín mươi"]
+    meaningsEn: ["ninety"]
+    partOfSpeech: ["number"]
+    level: "a1"
+  - key: "en.word.first"
+    status: "reviewed"
+    source: "ai"
+    written: "first"
+    reading: "fɝst"
+    meaningsVi: ["đầu tiên", "thứ nhất (số thứ tự)"]
+    meaningsEn: ["first"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Viết tắt 1st."
+  - key: "en.word.second"
+    status: "reviewed"
+    source: "ai"
+    written: "second"
+    reading: "ˈsɛkənd"
+    meaningsVi: ["thứ hai (số thứ tự)"]
+    meaningsEn: ["second"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Viết tắt 2nd."
+  - key: "en.word.third"
+    status: "reviewed"
+    source: "ai"
+    written: "third"
+    reading: "θɝd"
+    meaningsVi: ["thứ ba (số thứ tự)"]
+    meaningsEn: ["third"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Viết tắt 3rd."
+  - key: "en.word.fourth"
+    status: "reviewed"
+    source: "ai"
+    written: "fourth"
+    reading: "fɔɹθ"
+    meaningsVi: ["thứ tư (số thứ tự)"]
+    meaningsEn: ["fourth"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Viết tắt 4th; từ đây thêm -th."
+  - key: "en.word.fifth"
+    status: "reviewed"
+    source: "ai"
+    written: "fifth"
+    reading: "fɪfθ"
+    meaningsVi: ["thứ năm (số thứ tự)"]
+    meaningsEn: ["fifth"]
+    partOfSpeech: ["number"]
+    level: "a1"
+    note: "Viết tắt 5th; five đổi ve thành f."

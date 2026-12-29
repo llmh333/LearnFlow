@@ -148,6 +148,47 @@ describe('buildUnitTest', () => {
     // お and を sound the same, so neither is asked by ear.
     expect(JSON.stringify(sections[1])).not.toMatch(/"answer":"[おを]"/)
   })
+
+  it('asks a course of both scripts by ear and in writing too, one kana per sound by ear', () => {
+    const kana = ([...'あいうえアイウエ'] as string[]).map(
+      (character, i) =>
+        ({
+          id: i,
+          key: character,
+          character,
+          romaji: 'aiue'[i % 4],
+          script: i < 4 ? 'HIRAGANA' : 'KATAKANA',
+        }) as Kana,
+    )
+    const sections = buildUnitTest({
+      lessons: [{ ...lesson(1), kana, words: [], grammar: [], sentences: [], passage: null }],
+      grammarQuestions: [],
+    })
+    expect(sections.map((s) => [s.label, s.questions.length])).toEqual([
+      ['Đọc', 8],
+      ['Nghe', 4],
+      ['Viết', 8],
+    ])
+  })
+
+  it('has the words of a kana unit written down by ear', () => {
+    const kana = { id: 1, key: 'k', character: 'きゃ', romaji: 'kya' } as Kana
+    const words = ['おちゃ', 'きょう', 'しゃしん'].map((text, i) => ({
+      ...sentence(1, i),
+      key: `ja.sentence.${i}`,
+      text,
+      reading: text,
+    }))
+    const sections = buildUnitTest({
+      lessons: [
+        { ...lesson(1), kana: [kana], words: [], grammar: [], sentences: words, passage: null },
+      ],
+      grammarQuestions: [],
+    })
+    const byEar = sections.find((s) => s.label === 'Nghe từ')!.questions
+    expect(byEar).toHaveLength(3)
+    expect(byEar.every((q) => q.kind === 'exercise' && q.exercise.kind === 'dictation')).toBe(true)
+  })
 })
 
 describe('unitTestScore', () => {

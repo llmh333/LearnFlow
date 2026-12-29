@@ -128,8 +128,12 @@ public class PracticeService {
                         pool.sentences().stream()
                                 .filter(s -> unitFilter.test(s.unitKey()))
                                 .map(PoolSentenceResponse::sentence)
+                                // Single words come back only as mistakes, or they would take the
+                                // place of the kana (D114).
                                 .filter(s ->
-                                        mistakes == null || mistakes.sentenceIds().contains(s.id()))
+                                        mistakes == null
+                                                ? !s.isWord()
+                                                : mistakes.sentenceIds().contains(s.id()))
                                 .toList(),
                         SentenceItemResponse::id);
         if (!sentences.isEmpty()) {
