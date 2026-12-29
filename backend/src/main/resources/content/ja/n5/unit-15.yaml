@@ -1,0 +1,630 @@
+units:
+  - key: ja.n5.u15
+    course: ja.course.n5
+    position: 16
+    title: "Nhà cửa và đồ dùng"
+    description: "Tả nhà, đồ điện, đồ cá nhân; nói việc nhà và cho nhận quà."
+    canDo:
+      - "Tả được nhà mình và việc nhà: 「私の家は広いです」「掃除をします」."
+      - "Nói được ai cho ai cái gì: 「父に時計をもらいました」「姉が本をくれました」."
+    status: reviewed
+    lessons:
+      - key: ja.n5.u15.l01
+        title: "Trong nhà"
+        status: reviewed
+        items:
+          - ja.word.ie
+          - ja.word.apaato
+          - ja.word.daidokoro
+          - ja.word.genkan
+          - ja.word.niwa
+          - ja.word.mado
+          - ja.word.doa
+          - ja.word.mon
+          - ja.word.ofuro
+          - ja.word.akeru
+          - ja.word.shimeru
+          - ja.sentence.ani-no-apaato-wa-semai-desu
+          - ja.sentence.haha-wa-daidokoro-ni-imasu
+          - ja.sentence.genkan-ni-kasa-ga-arimasu
+          - ja.sentence.samui-desu-kara-doa-wo-shimemasu
+          - ja.sentence.mon-no-mae-ni-kuruma-ga-arimasu
+          - ja.sentence.kono-apaato-wa-ofuro-ga-ookii-desu
+      - key: ja.n5.u15.l02
+        title: "Đồ điện"
+        status: reviewed
+        items:
+          - ja.word.denki
+          - ja.word.pasokon
+          - ja.word.rajio
+          - ja.word.eakon
+          - ja.word.reizouko
+          - ja.word.sentakuki
+          - ja.word.sumaho
+          - ja.word.keitaidenwa
+          - ja.word.kamera
+          - ja.word.tsukeru
+          - ja.word.kesu
+          - ja.word.dai
+          - ja.sentence.heya-ga-kurai-desu-kara-denki-wo-tsukemasu
+          - ja.sentence.yoru-eakon-wo-keshimasu
+          - ja.sentence.sofu-wa-maiasa-rajio-wo-kikimasu
+          - ja.sentence.reizouko-no-naka-ni-mizu-ga-arimasu
+          - ja.sentence.sentakuki-wa-furui-desu-ga-joubu-desu
+          - ja.sentence.watashi-no-sumaho-wa-doko-ni-arimasu-ka
+          - ja.sentence.kore-wa-chichi-no-keitaidenwa-desu
+          - ja.sentence.kono-kamera-wa-karui-desu
+          - ja.sentence.uchi-ni-terebi-ga-ni-dai-arimasu
+      - key: ja.n5.u15.l03
+        title: "Đồ cá nhân"
+        status: reviewed
+        items:
+          - ja.word.saifu
+          - ja.word.megane
+          - ja.word.nimotsu
+          - ja.word.mono
+          - ja.word.okane
+          - ja.word.motsu
+          - ja.word.nakusu
+          - ja.word.oku
+          - ja.word.ireru
+          - ja.word.dasu
+          - ja.sentence.kinou-saifu-wo-nakushimashita
+          - ja.sentence.saifu-ni-okane-wo-iremasu
+          - ja.sentence.kaban-kara-megane-wo-dashimashita
+          - ja.sentence.nimotsu-wo-koko-ni-okimasu
+          - ja.sentence.watashi-ga-nimotsu-wo-mochimasu
+          - ja.sentence.kore-wa-taisetsuna-mono-desu
+      - key: ja.n5.u15.l04
+        title: "Tắm rửa và ngủ"
+        status: reviewed
+        items:
+          - ja.word.shawaa
+          - ja.word.beddo
+          - ja.word.futon
+          - ja.word.sekken
+          - ja.word.taoru
+          - ja.word.kagami
+          - ja.word.abiru
+          - ja.word.arau
+          - ja.word.migaku
+          - ja.word.ha
+          - ja.word.kao
+          - ja.word.te
+          - ja.grammar.dougu-de
+          - ja.sentence.sekken-de-te-wo-araimasu
+          - ja.sentence.kami-de-hako-wo-tsukurimasu
+          - ja.sentence.kono-taoru-wa-ookii-desu
+          - ja.sentence.haha-wa-maiban-shawaa-wo-abimasu
+          - ja.sentence.genkan-ni-kagami-ga-arimasu
+          - ja.sentence.watashi-no-heya-ni-beddo-ga-arimasu
+          - ja.sentence.sobo-no-futon-wa-atatakai-desu
+      - key: ja.n5.u15.l05
+        title: "Quà và thư"
+        status: reviewed
+        items:
+          - ja.word.omiyage
+          - ja.word.purezento
+          - ja.word.omocha
+          - ja.word.fuutou
+          - ja.word.hagaki
+          - ja.word.meeru
+          - ja.word.okuru
+          - ja.word.ageru
+          - ja.word.morau
+          - ja.word.kureru
+          - ja.word.shashin
+          - ja.grammar.ageru-morau
+          - ja.sentence.tomodachi-ni-hana-wo-agemashita
+          - ja.sentence.chichi-ni-tokei-wo-moraimashita
+          - ja.sentence.ane-ga-hon-wo-kuremashita
+          - ja.sentence.nihon-no-omiyage-wo-kaimashita
+          - ja.sentence.kodomo-ni-omocha-wo-agemasu
+          - ja.sentence.fuutou-ni-shashin-wo-iremasu
+          - ja.sentence.sobo-ni-hagaki-wo-kakimashita
+          - ja.sentence.sensei-ni-meeru-wo-okurimasu
+      - key: ja.n5.u15.l06
+        title: "Việc nhà"
+        status: reviewed
+        items:
+          - ja.word.souji
+          - ja.word.sentaku
+          - ja.word.gomi
+          - ja.word.tetsudau
+          - ja.word.aku
+          - ja.word.shimaru
+          - ja.word.tsuku
+          - ja.word.kieru
+          - ja.word.tanomu
+          - ja.word.isshoni
+          - ja.sentence.soto-ni-gomi-wo-dashimasu
+          - ja.sentence.mise-wa-juu-ji-ni-akimasu
+          - ja.sentence.ginkou-wa-san-ji-ni-shimarimasu
+          - ja.sentence.yoru-soto-no-denki-ga-tsukimasu
+          - ja.sentence.juu-ichi-ji-ni-denki-ga-kiemasu
+          - ja.sentence.otouto-ni-souji-wo-tanomimashita
+grammar:
+  - key: ja.grammar.dougu-de
+    status: reviewed
+    source: ai
+    pattern: "Dụng cụ で V ます"
+    meaningVi: "V bằng N"
+    explanationVi: "で đứng sau dụng cụ, phương tiện hay nguyên liệu: せっけんで手を洗います (rửa tay bằng xà phòng), 飛行機で日本へ行きます (đi Nhật bằng máy bay), 紙で箱を作ります (làm hộp bằng giấy). Khác で chỉ nơi diễn ra hành động (図書館で本を読みます)."
+    level: n5
+    examples:
+      - ja.sentence.sekken-de-te-wo-araimasu
+      - ja.sentence.kami-de-hako-wo-tsukurimasu
+  - key: ja.grammar.ageru-morau
+    status: reviewed
+    source: ai
+    pattern: "N1 に N2 を あげました／もらいました ・ N1 が N2 を くれました"
+    meaningVi: "cho ／ được cho ／ (ai) cho mình"
+    explanationVi: "あげます: mình (hoặc người khác) cho người khác, người nhận đi với に. もらいます: nhận, người cho đi với に. くれます: người khác cho mình (hoặc người nhà mình), người cho đi với が hoặc は. Không dùng あげます khi người nhận là mình."
+    level: n5
+    examples:
+      - ja.sentence.tomodachi-ni-hana-wo-agemashita
+      - ja.sentence.chichi-ni-tokei-wo-moraimashita
+      - ja.sentence.ane-ga-hon-wo-kuremashita
+sentences:
+  - key: ja.sentence.ani-no-apaato-wa-semai-desu
+    status: reviewed
+    source: learnflow
+    text: "兄のアパートは狭いです。"
+    reading: "あにのアパートはせまいです。"
+    furigana: "兄[あに]のアパートは狭[せま]いです。"
+    translationVi: "Căn hộ của anh trai tôi chật."
+  - key: ja.sentence.haha-wa-daidokoro-ni-imasu
+    status: reviewed
+    source: learnflow
+    text: "母は台所にいます。"
+    reading: "はははだいどころにいます。"
+    furigana: "母[はは]は台所[だいどころ]にいます。"
+    translationVi: "Mẹ tôi ở trong bếp."
+  - key: ja.sentence.genkan-ni-kasa-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "玄関に傘があります。"
+    reading: "げんかんにかさがあります。"
+    furigana: "玄関[げんかん]に傘[かさ]があります。"
+    translationVi: "Ở lối vào nhà có cái ô."
+  - key: ja.sentence.samui-desu-kara-doa-wo-shimemasu
+    status: reviewed
+    source: learnflow
+    text: "寒いですから、ドアを閉めます。"
+    reading: "さむいですから、ドアをしめます。"
+    furigana: "寒[さむ]いですから、ドアを閉[し]めます。"
+    translationVi: "Vì lạnh nên tôi đóng cửa."
+  - key: ja.sentence.mon-no-mae-ni-kuruma-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "門の前に車があります。"
+    reading: "もんのまえにくるまがあります。"
+    furigana: "門[もん]の前[まえ]に車[くるま]があります。"
+    translationVi: "Trước cổng có ô tô."
+  - key: ja.sentence.kono-apaato-wa-ofuro-ga-ookii-desu
+    status: reviewed
+    source: learnflow
+    text: "このアパートはお風呂が大きいです。"
+    reading: "このアパートはおふろがおおきいです。"
+    furigana: "このアパートはお風呂[ふろ]が大[おお]きいです。"
+    translationVi: "Căn hộ này có bồn tắm to."
+  - key: ja.sentence.watashi-no-ie-wa-furui-desu-ga-hiroi-desu
+    status: reviewed
+    source: learnflow
+    text: "私の家は古いですが、広いです。"
+    reading: "わたしのいえはふるいですが、ひろいです。"
+    furigana: "私[わたし]の家[いえ]は古[ふる]いですが、広[ひろ]いです。"
+    translationVi: "Nhà tôi cũ nhưng rộng."
+  - key: ja.sentence.mado-no-soto-ni-niwa-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "窓の外に庭があります。"
+    reading: "まどのそとににわがあります。"
+    furigana: "窓[まど]の外[そと]に庭[にわ]があります。"
+    translationVi: "Ngoài cửa sổ có vườn."
+  - key: ja.sentence.niwa-ni-ookii-ki-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "庭に大きい木があります。"
+    reading: "にわにおおきいきがあります。"
+    furigana: "庭[にわ]に大[おお]きい木[き]があります。"
+    translationVi: "Trong vườn có một cái cây to."
+  - key: ja.sentence.maiasa-mado-wo-akemasu
+    status: reviewed
+    source: learnflow
+    text: "毎朝、窓を開けます。"
+    reading: "まいあさ、まどをあけます。"
+    furigana: "毎朝[まいあさ]、窓[まど]を開[あ]けます。"
+    translationVi: "Mỗi sáng tôi mở cửa sổ."
+  - key: ja.sentence.heya-ga-kurai-desu-kara-denki-wo-tsukemasu
+    status: reviewed
+    source: learnflow
+    text: "部屋が暗いですから、電気をつけます。"
+    reading: "へやがくらいですから、でんきをつけます。"
+    furigana: "部屋[へや]が暗[くら]いですから、電気[でんき]をつけます。"
+    translationVi: "Vì phòng tối nên tôi bật đèn."
+  - key: ja.sentence.yoru-eakon-wo-keshimasu
+    status: reviewed
+    source: learnflow
+    text: "夜、エアコンを消します。"
+    reading: "よる、エアコンをけします。"
+    furigana: "夜[よる]、エアコンを消[け]します。"
+    translationVi: "Buổi tối tôi tắt điều hoà."
+  - key: ja.sentence.sofu-wa-maiasa-rajio-wo-kikimasu
+    status: reviewed
+    source: learnflow
+    text: "祖父は毎朝、ラジオを聞きます。"
+    reading: "そふはまいあさ、ラジオをききます。"
+    furigana: "祖父[そふ]は毎朝[まいあさ]、ラジオを聞[き]きます。"
+    translationVi: "Mỗi sáng ông tôi nghe đài."
+  - key: ja.sentence.reizouko-no-naka-ni-mizu-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "冷蔵庫の中に水があります。"
+    reading: "れいぞうこのなかにみずがあります。"
+    furigana: "冷蔵庫[れいぞうこ]の中[なか]に水[みず]があります。"
+    translationVi: "Trong tủ lạnh có nước."
+  - key: ja.sentence.sentakuki-wa-furui-desu-ga-joubu-desu
+    status: reviewed
+    source: learnflow
+    text: "洗濯機は古いですが、丈夫です。"
+    reading: "せんたくきはふるいですが、じょうぶです。"
+    furigana: "洗濯機[せんたくき]は古[ふる]いですが、丈夫[じょうぶ]です。"
+    translationVi: "Máy giặt cũ nhưng bền."
+  - key: ja.sentence.watashi-no-sumaho-wa-doko-ni-arimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "私のスマホはどこにありますか。"
+    reading: "わたしのスマホはどこにありますか。"
+    furigana: "私[わたし]のスマホはどこにありますか。"
+    translationVi: "Điện thoại thông minh của tôi ở đâu?"
+  - key: ja.sentence.kore-wa-chichi-no-keitaidenwa-desu
+    status: reviewed
+    source: learnflow
+    text: "これは父の携帯電話です。"
+    reading: "これはちちのけいたいでんわです。"
+    furigana: "これは父[ちち]の携帯電話[けいたいでんわ]です。"
+    translationVi: "Đây là điện thoại di động của bố tôi."
+  - key: ja.sentence.kono-kamera-wa-karui-desu
+    status: reviewed
+    source: learnflow
+    text: "このカメラは軽いです。"
+    reading: "このカメラはかるいです。"
+    furigana: "このカメラは軽[かる]いです。"
+    translationVi: "Cái máy ảnh này nhẹ."
+  - key: ja.sentence.uchi-ni-terebi-ga-ni-dai-arimasu
+    status: reviewed
+    source: learnflow
+    text: "うちにテレビが二台あります。"
+    reading: "うちにテレビがにだいあります。"
+    furigana: "うちにテレビが二台[にだい]あります。"
+    translationVi: "Nhà tôi có hai chiếc ti vi."
+  - key: ja.sentence.atarashii-pasokon-ga-hoshii-desu
+    status: reviewed
+    source: learnflow
+    text: "新しいパソコンが欲しいです。"
+    reading: "あたらしいパソコンがほしいです。"
+    furigana: "新[あたら]しいパソコンが欲[ほ]しいです。"
+    translationVi: "Tôi muốn có một chiếc máy tính mới."
+  - key: ja.sentence.kono-pasokon-wa-karui-desu-soshite-hayai-desu
+    status: reviewed
+    source: learnflow
+    text: "このパソコンは軽いです。そして、速いです。"
+    reading: "このパソコンはかるいです。そして、はやいです。"
+    furigana: "このパソコンは軽[かる]いです。そして、速[はや]いです。"
+    translationVi: "Máy tính này nhẹ. Và chạy nhanh nữa ạ."
+  - key: ja.sentence.kyuu-man-en-desu
+    status: reviewed
+    source: learnflow
+    text: "九万円です。"
+    reading: "きゅうまんえんです。"
+    furigana: "九万円[きゅうまんえん]です。"
+    translationVi: "Chín mươi nghìn yên ạ."
+  - key: ja.sentence.sukoshi-takai-desu-ga-sore-wo-kudasai
+    status: reviewed
+    source: learnflow
+    text: "少し高いですが、それをください。"
+    reading: "すこしたかいですが、それをください。"
+    furigana: "少[すこ]し高[たか]いですが、それをください。"
+    translationVi: "Hơi đắt nhưng cho tôi cái đó."
+  - key: ja.sentence.kinou-saifu-wo-nakushimashita
+    status: reviewed
+    source: learnflow
+    text: "昨日、財布をなくしました。"
+    reading: "きのう、さいふをなくしました。"
+    furigana: "昨日[きのう]、財布[さいふ]をなくしました。"
+    translationVi: "Hôm qua tôi làm mất ví."
+  - key: ja.sentence.saifu-ni-okane-wo-iremasu
+    status: reviewed
+    source: learnflow
+    text: "財布にお金を入れます。"
+    reading: "さいふにおかねをいれます。"
+    furigana: "財布[さいふ]にお金[かね]を入[い]れます。"
+    translationVi: "Tôi cho tiền vào ví."
+  - key: ja.sentence.kaban-kara-megane-wo-dashimashita
+    status: reviewed
+    source: learnflow
+    text: "かばんから眼鏡を出しました。"
+    reading: "かばんからめがねをだしました。"
+    furigana: "かばんから眼鏡[めがね]を出[だ]しました。"
+    translationVi: "Tôi lấy kính ra khỏi túi."
+  - key: ja.sentence.nimotsu-wo-koko-ni-okimasu
+    status: reviewed
+    source: learnflow
+    text: "荷物をここに置きます。"
+    reading: "にもつをここにおきます。"
+    furigana: "荷物[にもつ]をここに置[お]きます。"
+    translationVi: "Tôi đặt hành lý ở đây."
+  - key: ja.sentence.watashi-ga-nimotsu-wo-mochimasu
+    status: reviewed
+    source: learnflow
+    text: "私が荷物を持ちます。"
+    reading: "わたしがにもつをもちます。"
+    furigana: "私[わたし]が荷物[にもつ]を持[も]ちます。"
+    translationVi: "Để tôi cầm hành lý."
+  - key: ja.sentence.kore-wa-taisetsuna-mono-desu
+    status: reviewed
+    source: learnflow
+    text: "これは大切な物です。"
+    reading: "これはたいせつなものです。"
+    furigana: "これは大切[たいせつ]な物[もの]です。"
+    translationVi: "Đây là đồ quan trọng."
+  - key: ja.sentence.watashi-no-saifu-ga-arimasen
+    status: reviewed
+    source: learnflow
+    text: "私の財布がありません。"
+    reading: "わたしのさいふがありません。"
+    furigana: "私[わたし]の財布[さいふ]がありません。"
+    translationVi: "Tôi không thấy ví đâu cả."
+  - key: ja.sentence.kaban-no-naka-wa-mimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "かばんの中は見ましたか。"
+    reading: "かばんのなかはみましたか。"
+    furigana: "かばんの中[なか]は見[み]ましたか。"
+    translationVi: "Bạn đã xem trong túi chưa?"
+  - key: ja.sentence.hai-demo-arimasendeshita
+    status: reviewed
+    source: learnflow
+    text: "はい。でも、ありませんでした。"
+    reading: "はい。でも、ありませんでした。"
+    furigana: "はい。でも、ありませんでした。"
+    translationVi: "Rồi. Nhưng không có."
+  - key: ja.sentence.isu-no-shita-ni-nanika-arimasu
+    status: reviewed
+    source: learnflow
+    text: "椅子の下に何かあります。"
+    reading: "いすのしたになにかあります。"
+    furigana: "椅子[いす]の下[した]に何[なに]かあります。"
+    translationVi: "Dưới ghế có cái gì đó."
+  - key: ja.sentence.watashi-no-saifu-desu-arigatougozaimasu
+    status: reviewed
+    source: learnflow
+    text: "私の財布です。ありがとうございます。"
+    reading: "わたしのさいふです。ありがとうございます。"
+    furigana: "私[わたし]の財布[さいふ]です。ありがとうございます。"
+    translationVi: "Ví của tôi đây. Cảm ơn bạn."
+  - key: ja.sentence.sekken-de-te-wo-araimasu
+    status: reviewed
+    source: learnflow
+    text: "せっけんで手を洗います。"
+    reading: "せっけんでてをあらいます。"
+    furigana: "せっけんで手[て]を洗[あら]います。"
+    translationVi: "Tôi rửa tay bằng xà phòng."
+  - key: ja.sentence.kami-de-hako-wo-tsukurimasu
+    status: reviewed
+    source: learnflow
+    text: "紙で箱を作ります。"
+    reading: "かみではこをつくります。"
+    furigana: "紙[かみ]で箱[はこ]を作[つく]ります。"
+    translationVi: "Tôi làm hộp bằng giấy."
+  - key: ja.sentence.kono-taoru-wa-ookii-desu
+    status: reviewed
+    source: learnflow
+    text: "このタオルは大きいです。"
+    reading: "このタオルはおおきいです。"
+    furigana: "このタオルは大[おお]きいです。"
+    translationVi: "Cái khăn này to."
+  - key: ja.sentence.haha-wa-maiban-shawaa-wo-abimasu
+    status: reviewed
+    source: learnflow
+    text: "母は毎晩、シャワーを浴びます。"
+    reading: "はははまいばん、シャワーをあびます。"
+    furigana: "母[はは]は毎晩[まいばん]、シャワーを浴[あ]びます。"
+    translationVi: "Mẹ tôi tắm vòi sen mỗi tối."
+  - key: ja.sentence.genkan-ni-kagami-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "玄関に鏡があります。"
+    reading: "げんかんにかがみがあります。"
+    furigana: "玄関[げんかん]に鏡[かがみ]があります。"
+    translationVi: "Ở lối vào nhà có gương."
+  - key: ja.sentence.watashi-no-heya-ni-beddo-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "私の部屋にベッドがあります。"
+    reading: "わたしのへやにベッドがあります。"
+    furigana: "私[わたし]の部屋[へや]にベッドがあります。"
+    translationVi: "Trong phòng tôi có giường."
+  - key: ja.sentence.sobo-no-futon-wa-atatakai-desu
+    status: reviewed
+    source: learnflow
+    text: "祖母の布団は暖かいです。"
+    reading: "そぼのふとんはあたたかいです。"
+    furigana: "祖母[そぼ]の布団[ふとん]は暖[あたた]かいです。"
+    translationVi: "Chăn nệm của bà tôi ấm."
+  - key: ja.sentence.roku-ji-han-ni-okimasu
+    status: reviewed
+    source: learnflow
+    text: "六時半に起きます。"
+    reading: "ろくじはんにおきます。"
+    furigana: "六時半[ろくじはん]に起[お]きます。"
+    translationVi: "Tôi dậy lúc sáu giờ rưỡi."
+  - key: ja.sentence.kao-wo-araimasu-sorekara-ha-wo-migakimasu
+    status: reviewed
+    source: learnflow
+    text: "顔を洗います。それから、歯を磨きます。"
+    reading: "かおをあらいます。それから、はをみがきます。"
+    furigana: "顔[かお]を洗[あら]います。それから、歯[は]を磨[みが]きます。"
+    translationVi: "Tôi rửa mặt. Sau đó tôi đánh răng."
+  - key: ja.sentence.tokidoki-shawaa-wo-abimasu
+    status: reviewed
+    source: learnflow
+    text: "時々、シャワーを浴びます。"
+    reading: "ときどき、シャワーをあびます。"
+    furigana: "時々[ときどき]、シャワーを浴[あ]びます。"
+    translationVi: "Thỉnh thoảng tôi tắm vòi sen."
+  - key: ja.sentence.shichiji-han-ni-gohan-wo-tabemasu
+    status: reviewed
+    source: learnflow
+    text: "七時半にご飯を食べます。"
+    reading: "しちじはんにごはんをたべます。"
+    furigana: "七時半[しちじはん]にご飯[はん]を食[た]べます。"
+    translationVi: "Tôi ăn cơm lúc bảy giờ rưỡi."
+  - key: ja.sentence.tomodachi-ni-hana-wo-agemashita
+    status: reviewed
+    source: learnflow
+    text: "友達に花をあげました。"
+    reading: "ともだちにはなをあげました。"
+    furigana: "友達[ともだち]に花[はな]をあげました。"
+    translationVi: "Tôi đã tặng hoa cho một người bạn."
+  - key: ja.sentence.chichi-ni-tokei-wo-moraimashita
+    status: reviewed
+    source: learnflow
+    text: "父に時計をもらいました。"
+    reading: "ちちにとけいをもらいました。"
+    furigana: "父[ちち]に時計[とけい]をもらいました。"
+    translationVi: "Tôi được bố tặng đồng hồ."
+  - key: ja.sentence.ane-ga-hon-wo-kuremashita
+    status: reviewed
+    source: learnflow
+    text: "姉が本をくれました。"
+    reading: "あねがほんをくれました。"
+    furigana: "姉[あね]が本[ほん]をくれました。"
+    translationVi: "Chị gái đã tặng tôi quyển sách."
+  - key: ja.sentence.nihon-no-omiyage-wo-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "日本のお土産を買いました。"
+    reading: "にほんのおみやげをかいました。"
+    furigana: "日本[にほん]のお土産[みやげ]を買[か]いました。"
+    translationVi: "Tôi đã mua quà ở Nhật về."
+  - key: ja.sentence.kodomo-ni-omocha-wo-agemasu
+    status: reviewed
+    source: learnflow
+    text: "子供におもちゃをあげます。"
+    reading: "こどもにおもちゃをあげます。"
+    furigana: "子供[こども]におもちゃをあげます。"
+    translationVi: "Tôi tặng đồ chơi cho trẻ con."
+  - key: ja.sentence.fuutou-ni-shashin-wo-iremasu
+    status: reviewed
+    source: learnflow
+    text: "封筒に写真を入れます。"
+    reading: "ふうとうにしゃしんをいれます。"
+    furigana: "封筒[ふうとう]に写真[しゃしん]を入[い]れます。"
+    translationVi: "Tôi cho ảnh vào phong bì."
+  - key: ja.sentence.sobo-ni-hagaki-wo-kakimashita
+    status: reviewed
+    source: learnflow
+    text: "祖母にはがきを書きました。"
+    reading: "そぼにはがきをかきました。"
+    furigana: "祖母[そぼ]にはがきを書[か]きました。"
+    translationVi: "Tôi đã viết bưu thiếp cho bà."
+  - key: ja.sentence.sensei-ni-meeru-wo-okurimasu
+    status: reviewed
+    source: learnflow
+    text: "先生にメールを送ります。"
+    reading: "せんせいにメールをおくります。"
+    furigana: "先生[せんせい]にメールを送[おく]ります。"
+    translationVi: "Tôi gửi email cho thầy giáo."
+  - key: ja.sentence.sono-tokei-wa-atarashii-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "その時計は新しいですか。"
+    reading: "そのとけいはあたらしいですか。"
+    furigana: "その時計[とけい]は新[あたら]しいですか。"
+    translationVi: "Cái đồng hồ đó mới à?"
+  - key: ja.sentence.hai-tanjoubi-no-purezento-desu-ane-ga-kuremashita
+    status: reviewed
+    source: learnflow
+    text: "はい、誕生日のプレゼントです。姉がくれました。"
+    reading: "はい、たんじょうびのプレゼントです。あねがくれました。"
+    furigana: "はい、誕生日[たんじょうび]のプレゼントです。姉[あね]がくれました。"
+    translationVi: "Vâng, quà sinh nhật. Chị gái tặng tôi."
+  - key: ja.sentence.otousan-mo-nanika-kuremashita-ka
+    status: reviewed
+    source: learnflow
+    text: "お父さんも何かくれましたか。"
+    reading: "おとうさんもなにかくれましたか。"
+    furigana: "お父[とう]さんも何[なに]かくれましたか。"
+    translationVi: "Bố bạn cũng tặng gì à?"
+  - key: ja.sentence.hai-chichi-ni-kamera-wo-moraimashita
+    status: reviewed
+    source: learnflow
+    text: "はい、父にカメラをもらいました。"
+    reading: "はい、ちちにカメラをもらいました。"
+    furigana: "はい、父[ちち]にカメラをもらいました。"
+    translationVi: "Có, tôi được bố tặng máy ảnh."
+  - key: ja.sentence.soto-ni-gomi-wo-dashimasu
+    status: reviewed
+    source: learnflow
+    text: "外にごみを出します。"
+    reading: "そとにごみをだします。"
+    furigana: "外[そと]にごみを出[だ]します。"
+    translationVi: "Tôi mang rác ra ngoài."
+  - key: ja.sentence.mise-wa-juu-ji-ni-akimasu
+    status: reviewed
+    source: learnflow
+    text: "店は十時に開きます。"
+    reading: "みせはじゅうじにあきます。"
+    furigana: "店[みせ]は十時[じゅうじ]に開[あ]きます。"
+    translationVi: "Cửa hàng mở cửa lúc mười giờ."
+  - key: ja.sentence.ginkou-wa-san-ji-ni-shimarimasu
+    status: reviewed
+    source: learnflow
+    text: "銀行は三時に閉まります。"
+    reading: "ぎんこうはさんじにしまります。"
+    furigana: "銀行[ぎんこう]は三時[さんじ]に閉[し]まります。"
+    translationVi: "Ngân hàng đóng cửa lúc ba giờ."
+  - key: ja.sentence.yoru-soto-no-denki-ga-tsukimasu
+    status: reviewed
+    source: learnflow
+    text: "夜、外の電気がつきます。"
+    reading: "よる、そとのでんきがつきます。"
+    furigana: "夜[よる]、外[そと]の電気[でんき]がつきます。"
+    translationVi: "Buổi tối, đèn bên ngoài sáng lên."
+  - key: ja.sentence.juu-ichi-ji-ni-denki-ga-kiemasu
+    status: reviewed
+    source: learnflow
+    text: "十一時に電気が消えます。"
+    reading: "じゅういちじにでんきがきえます。"
+    furigana: "十一時[じゅういちじ]に電気[でんき]が消[き]えます。"
+    translationVi: "Mười một giờ đèn tắt."
+  - key: ja.sentence.otouto-ni-souji-wo-tanomimashita
+    status: reviewed
+    source: learnflow
+    text: "弟に掃除を頼みました。"
+    reading: "おとうとにそうじをたのみました。"
+    furigana: "弟[おとうと]に掃除[そうじ]を頼[たの]みました。"
+    translationVi: "Tôi đã nhờ em trai dọn dẹp."
+  - key: ja.sentence.doyoubi-wa-isogashii-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "土曜日は忙しいですか。"
+    reading: "どようびはいそがしいですか。"
+    furigana: "土曜日[どようび]は忙[いそが]しいですか。"
+    translationVi: "Thứ Bảy anh có bận không?"
+  - key: ja.sentence.hai-souji-to-sentaku-wo-shimasu
+    status: reviewed
+    source: learnflow
+    text: "はい、掃除と洗濯をします。"
+    reading: "はい、そうじとせんたくをします。"
+    furigana: "はい、掃除[そうじ]と洗濯[せんたく]をします。"
+    translationVi: "Có, tôi dọn dẹp và giặt giũ."
+  - key: ja.sentence.jaa-tetsudaimasu-isshoni-shimashou
+    status: reviewed
+    source: learnflow
+    text: "じゃあ、手伝います。一緒にしましょう。"
+    reading: "じゃあ、てつだいます。いっしょにしましょう。"
+    furigana: "じゃあ、手伝[てつだ]います。一緒[いっしょ]にしましょう。"
+    translationVi: "Vậy để tôi giúp. Cùng làm nhé."

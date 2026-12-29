@@ -49,10 +49,10 @@ class CurriculumIntegrationTest extends AbstractIntegrationTest {
         long passages = passageRepository.count();
         assertThat(words).isPositive();
         assertThat(kana).isEqualTo(208);
-        // Tests import drafts too, so the passages of N5 units 1–3 (6) and of English A1 units
-        // 1–10 (39, one per lesson), A2 units 1–10 (53) and of Chinese HSK 1 units 1–5 (14) are in
-        // (D44).
-        assertThat(passages).isEqualTo(129);
+        // Tests import drafts too, so the passages of N5 units 1–10 (21) and 11–19 (55, one per
+        // lesson), of English A1 units 1–10 (39, one per lesson), A2 units 1–10 (53) and of Chinese
+        // HSK 1 units 1–5 (14) and of N4 unit 1 (2) are in (D44).
+        assertThat(passages).isEqualTo(184);
 
         importer.importAll();
 

@@ -1,0 +1,902 @@
+units:
+  - key: ja.n5.u14
+    course: ja.course.n5
+    position: 15
+    title: "Miêu tả và nối ý"
+    description: "Tả đồ vật, con người, cảm xúc; so sánh, nêu lý do và nối các câu."
+    canDo:
+      - "Kể được cảm nhận về chuyện đã qua: 「旅行は楽しかったです」."
+      - "So sánh và nêu lý do được: 「駅は学校より近いです」「忙しいですから、行きません」."
+    status: reviewed
+    lessons:
+      - key: ja.n5.u14.l01
+        title: "Dài, ngắn, rộng, hẹp"
+        status: reviewed
+        items:
+          - ja.word.ii
+          - ja.word.warui
+          - ja.word.nagai
+          - ja.word.mijikai
+          - ja.word.hiroi
+          - ja.word.semai
+          - ja.word.akarui
+          - ja.word.kurai
+          - ja.word.hikui
+          - ja.word.totemo
+          - ja.word.amari
+          - ja.grammar.i-adj-katta
+          - ja.sentence.kinou-no-eiga-wa-yokatta-desu
+          - ja.sentence.natsuyasumi-wa-nagakatta-desu
+          - ja.sentence.fuyuyasumi-wa-mijikai-desu
+          - ja.sentence.sensei-no-heya-wa-hiroi-desu
+          - ja.sentence.kono-toire-wa-semai-desu
+          - ja.sentence.kyoushitsu-wa-akarui-desu
+          - ja.sentence.soto-wa-kurakatta-desu
+          - ja.sentence.kono-isu-wa-hikui-desu
+          - ja.sentence.kare-wa-warui-hito-jaarimasen
+          - ja.sentence.kono-jisho-wa-totemo-ii-desu
+      - key: ja.n5.u14.l02
+        title: "Nặng, nhẹ, dày, mỏng"
+        status: reviewed
+        items:
+          - ja.word.omoi
+          - ja.word.karui
+          - ja.word.hayai
+          - ja.word.hayai-2
+          - ja.word.osoi
+          - ja.word.futoi
+          - ja.word.hosoi
+          - ja.word.atsui
+          - ja.word.usui
+          - ja.word.marui
+          - ja.word.joubu
+          - ja.grammar.wa-ga-adj
+          - ja.sentence.kono-kaban-wa-omoi-desu
+          - ja.sentence.chichi-wa-asa-ga-hayai-desu
+          - ja.sentence.ane-wa-yoru-ga-osoi-desu
+          - ja.sentence.hikouki-wa-hayai-desu
+          - ja.sentence.kono-erebeetaa-wa-osoi-desu
+          - ja.sentence.futoi-pen-wo-kudasai
+          - ja.sentence.kono-enpitsu-wa-hosoi-desu
+          - ja.sentence.atsui-jisho-wo-kaimashita
+          - ja.sentence.kono-nooto-wa-usui-desu
+          - ja.sentence.marui-teeburu-ga-hoshii-desu
+      - key: ja.n5.u14.l03
+        title: "Nhiều, ít, gần, xa"
+        status: reviewed
+        items:
+          - ja.word.chikai
+          - ja.word.tooi
+          - ja.word.ooi
+          - ja.word.sukunai
+          - ja.word.tsuyoi
+          - ja.word.yowai
+          - ja.word.wakai
+          - ja.word.takusan
+          - ja.word.sukoshi
+          - ja.word.zenbu
+          - ja.word.hanbun
+          - ja.word.zenzen
+          - ja.grammar.yori
+          - ja.sentence.eki-wa-gakkou-yori-chikai-desu
+          - ja.sentence.kono-machi-wa-hito-ga-ooi-desu
+          - ja.sentence.kotoshi-wa-yasumi-ga-sukunai-desu
+          - ja.sentence.ani-wa-watashi-yori-tsuyoi-desu
+          - ja.sentence.kodomo-wa-otona-yori-yowai-desu
+          - ja.sentence.watashitachi-no-sensei-wa-wakai-desu
+          - ja.sentence.hondana-ni-hon-ga-takusan-arimasu
+          - ja.sentence.nihongo-ga-sukoshi-wakarimasu
+          - ja.sentence.shukudai-wa-zenbu-owarimashita
+          - ja.sentence.pan-wo-hanbun-tabemashita
+          - ja.sentence.kankokugo-wa-zenzen-wakarimasen
+      - key: ja.n5.u14.l04
+        title: "Cảm xúc"
+        status: reviewed
+        items:
+          - ja.word.tanoshii
+          - ja.word.ureshii
+          - ja.word.kanashii
+          - ja.word.tsumaranai
+          - ja.word.isogashii
+          - ja.word.nemui
+          - ja.word.hima
+          - ja.word.taihen
+          - ja.word.iya
+          - ja.word.daisuki
+          - ja.word.hontou
+          - ja.grammar.kara-riyuu
+          - ja.sentence.ryokou-wa-tanoshikatta-desu
+          - ja.sentence.nemui-desu-kara-nemasu
+          - ja.sentence.tomodachi-ni-aimashita-kara-ureshii-desu
+          - ja.sentence.sono-eiga-wa-kanashikatta-desu
+          - ja.sentence.kono-hon-wa-tsumaranai-desu
+          - ja.sentence.shigoto-wa-taihen-desu
+          - ja.sentence.watashi-wa-hana-ga-daisuki-desu
+          - ja.sentence.tesuto-wa-iya-desu
+          - ja.sentence.sore-wa-hontou-desu-ka
+      - key: ja.n5.u14.l05
+        title: "Tính cách và nơi ở"
+        status: reviewed
+        items:
+          - ja.word.yasashii-2
+          - ja.word.shinsetsu
+          - ja.word.kawaii
+          - ja.word.urusai
+          - ja.word.abunai
+          - ja.word.kitanai
+          - ja.word.taisetsu
+          - ja.word.iroiro
+          - ja.word.onaji
+          - ja.word.chigau
+          - ja.sentence.haha-wa-totemo-yasashii-desu
+          - ja.sentence.kono-kaidan-wa-abunai-desu
+          - ja.sentence.toire-ga-kitanakatta-desu
+          - ja.sentence.kazoku-wa-taisetsu-desu
+          - ja.sentence.mise-ni-iroirona-hana-ga-arimasu
+          - ja.sentence.watashitachi-wa-onaji-kurasu-desu
+          - ja.sentence.kono-kotae-wa-chigaimasu
+      - key: ja.n5.u14.l06
+        title: "Hỏi kỹ hơn"
+        status: reviewed
+        items:
+          - ja.word.dore
+          - ja.word.dono
+          - ja.word.dou
+          - ja.word.donna
+          - ja.word.doushite
+          - ja.word.naze
+          - ja.word.nanika
+          - ja.word.dareka
+          - ja.word.hoka
+          - ja.word.ichiban
+          - ja.sentence.tanaka-san-no-kaban-wa-dore-desu-ka
+          - ja.sentence.dono-jisho-ga-ii-desu-ka
+          - ja.sentence.doushite-kinou-gakkou-e-kimasendeshita-ka
+          - ja.sentence.naze-nihon-e-kimashita-ka
+          - ja.sentence.heya-ni-dareka-imasu
+          - ja.sentence.hoka-no-mise-e-ikimashou
+          - ja.sentence.watashi-wa-haru-ga-ichiban-suki-desu
+      - key: ja.n5.u14.l07
+        title: "Nối câu"
+        status: reviewed
+        items:
+          - ja.word.soshite
+          - ja.word.sorekara
+          - ja.word.demo
+          - ja.word.dakara
+          - ja.word.jaa
+          - ja.word.mou
+          - ja.word.mada
+          - ja.word.mata
+          - ja.word.sugu
+          - ja.word.tabun
+          - ja.word.nai
+          - ja.grammar.ga-kedo
+          - ja.sentence.pan-wo-tabemashita-sorekara-gakkou-e-ikimashita
+          - ja.sentence.kono-machi-wa-shizuka-desu-soshite-kirei-desu
+          - ja.sentence.nihongo-wa-muzukashii-desu-demo-omoshiroi-desu
+          - ja.sentence.ashita-wa-shiken-desu-dakara-kyou-wa-benkyou-shimasu
+          - ja.sentence.mata-ashita-aimashou
+          - ja.sentence.kare-wa-tabun-kimasen
+          - ja.sentence.kyou-wa-jikan-ga-nai-desu
+          - ja.sentence.kono-mise-wa-takai-desu-ga-oishii-desu
+          - ja.sentence.nihongo-wa-muzukashii-desu-ga-omoshiroi-desu
+grammar:
+  - key: ja.grammar.i-adj-katta
+    status: reviewed
+    source: ai
+    pattern: "Adj-い → ～かったです ・ ～くなかったです"
+    meaningVi: "(đã) … ／ (đã) không …"
+    explanationVi: "Quá khứ của tính từ い: bỏ い thêm かったです (長い → 長かったです); phủ định quá khứ: bỏ い thêm くなかったです (暑い → 暑くなかったです). いい chia từ よい: よかったです, よくなかったです. Không nói 長いでした. Tính từ な thì dùng でした: 簡単でした."
+    level: n5
+    examples:
+      - ja.sentence.kinou-no-eiga-wa-yokatta-desu
+      - ja.sentence.natsuyasumi-wa-nagakatta-desu
+      - ja.sentence.iie-amari-atsukunakatta-desu
+  - key: ja.grammar.wa-ga-adj
+    status: reviewed
+    source: ai
+    pattern: "N1 は N2 が Adj です"
+    meaningVi: "N1 thì N2 …"
+    explanationVi: "Tả một phần hay một mặt của N1: N1 là chủ đề (は), N2 là phần được tả (が). 父は朝が早いです (bố tôi dậy sớm), 姉は夜が遅いです (chị tôi thức khuya)."
+    level: n5
+    examples:
+      - ja.sentence.chichi-wa-asa-ga-hayai-desu
+      - ja.sentence.ane-wa-yoru-ga-osoi-desu
+  - key: ja.grammar.yori
+    status: reviewed
+    source: ai
+    pattern: "N1 は N2 より Adj です"
+    meaningVi: "N1 … hơn N2"
+    explanationVi: "より đứng sau vật đem ra so sánh: 駅は学校より近いです (nhà ga gần hơn trường học). Tính từ giữ nguyên, không đổi dạng. Với 好き: 私は日本語より英語が好きです (tôi thích tiếng Anh hơn tiếng Nhật)."
+    level: n5
+    examples:
+      - ja.sentence.eki-wa-gakkou-yori-chikai-desu
+      - ja.sentence.ani-wa-watashi-yori-tsuyoi-desu
+      - ja.sentence.kodomo-wa-otona-yori-yowai-desu
+  - key: ja.grammar.kara-riyuu
+    status: reviewed
+    source: ai
+    pattern: "S1 から S2"
+    meaningVi: "vì S1 nên S2"
+    explanationVi: "から đặt cuối câu nêu lý do, kết quả nói sau: 眠いですから、寝ます。 Chú ý thứ tự: lý do đứng trước から. Khác N から (từ N), から này đi sau cả câu (です／ます)."
+    level: n5
+    examples:
+      - ja.sentence.nemui-desu-kara-nemasu
+      - ja.sentence.tomodachi-ni-aimashita-kara-ureshii-desu
+  - key: ja.grammar.ga-kedo
+    status: reviewed
+    source: ai
+    pattern: "S1 が S2"
+    meaningVi: "S1 nhưng S2"
+    explanationVi: "が ở cuối câu thứ nhất nối hai ý trái nhau: この店は高いですが、おいしいです。 Khác が đứng sau danh từ. Nếu tách thành hai câu thì dùng でも ở đầu câu sau."
+    level: n5
+    examples:
+      - ja.sentence.kono-mise-wa-takai-desu-ga-oishii-desu
+      - ja.sentence.nihongo-wa-muzukashii-desu-ga-omoshiroi-desu
+sentences:
+  - key: ja.sentence.kinou-no-eiga-wa-yokatta-desu
+    status: reviewed
+    source: learnflow
+    text: "昨日の映画はよかったです。"
+    reading: "きのうのえいがはよかったです。"
+    furigana: "昨日[きのう]の映画[えいが]はよかったです。"
+    translationVi: "Bộ phim hôm qua hay."
+  - key: ja.sentence.natsuyasumi-wa-nagakatta-desu
+    status: reviewed
+    source: learnflow
+    text: "夏休みは長かったです。"
+    reading: "なつやすみはながかったです。"
+    furigana: "夏休[なつやす]みは長[なが]かったです。"
+    translationVi: "Kỳ nghỉ hè dài."
+  - key: ja.sentence.fuyuyasumi-wa-mijikai-desu
+    status: reviewed
+    source: learnflow
+    text: "冬休みは短いです。"
+    reading: "ふゆやすみはみじかいです。"
+    furigana: "冬休[ふゆやす]みは短[みじか]いです。"
+    translationVi: "Kỳ nghỉ đông ngắn."
+  - key: ja.sentence.sensei-no-heya-wa-hiroi-desu
+    status: reviewed
+    source: learnflow
+    text: "先生の部屋は広いです。"
+    reading: "せんせいのへやはひろいです。"
+    furigana: "先生[せんせい]の部屋[へや]は広[ひろ]いです。"
+    translationVi: "Phòng của thầy giáo rộng."
+  - key: ja.sentence.kono-toire-wa-semai-desu
+    status: reviewed
+    source: learnflow
+    text: "このトイレは狭いです。"
+    reading: "このトイレはせまいです。"
+    furigana: "このトイレは狭[せま]いです。"
+    translationVi: "Nhà vệ sinh này chật."
+  - key: ja.sentence.kyoushitsu-wa-akarui-desu
+    status: reviewed
+    source: learnflow
+    text: "教室は明るいです。"
+    reading: "きょうしつはあかるいです。"
+    furigana: "教室[きょうしつ]は明[あか]るいです。"
+    translationVi: "Lớp học sáng."
+  - key: ja.sentence.soto-wa-kurakatta-desu
+    status: reviewed
+    source: learnflow
+    text: "外は暗かったです。"
+    reading: "そとはくらかったです。"
+    furigana: "外[そと]は暗[くら]かったです。"
+    translationVi: "Bên ngoài tối."
+  - key: ja.sentence.kono-isu-wa-hikui-desu
+    status: reviewed
+    source: learnflow
+    text: "この椅子は低いです。"
+    reading: "このいすはひくいです。"
+    furigana: "この椅子[いす]は低[ひく]いです。"
+    translationVi: "Cái ghế này thấp."
+  - key: ja.sentence.kare-wa-warui-hito-jaarimasen
+    status: reviewed
+    source: learnflow
+    text: "彼は悪い人じゃありません。"
+    reading: "かれはわるいひとじゃありません。"
+    furigana: "彼[かれ]は悪[わる]い人[ひと]じゃありません。"
+    translationVi: "Anh ấy không phải người xấu."
+  - key: ja.sentence.kono-jisho-wa-totemo-ii-desu
+    status: reviewed
+    source: learnflow
+    text: "この辞書はとてもいいです。"
+    reading: "このじしょはとてもいいです。"
+    furigana: "この辞書[じしょ]はとてもいいです。"
+    translationVi: "Quyển từ điển này rất tốt."
+  - key: ja.sentence.ryokou-wa-yokatta-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "旅行はよかったですか。"
+    reading: "りょこうはよかったですか。"
+    furigana: "旅行[りょこう]はよかったですか。"
+    translationVi: "Chuyến du lịch có vui không?"
+  - key: ja.sentence.hai-totemo-yokatta-desu
+    status: reviewed
+    source: learnflow
+    text: "はい、とてもよかったです。"
+    reading: "はい、とてもよかったです。"
+    furigana: "はい、とてもよかったです。"
+    translationVi: "Có, rất vui."
+  - key: ja.sentence.machi-wa-atsukatta-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "町は暑かったですか。"
+    reading: "まちはあつかったですか。"
+    furigana: "町[まち]は暑[あつ]かったですか。"
+    translationVi: "Thị trấn ở đó có nóng không?"
+  - key: ja.sentence.iie-amari-atsukunakatta-desu
+    status: reviewed
+    source: learnflow
+    text: "いいえ、あまり暑くなかったです。"
+    reading: "いいえ、あまりあつくなかったです。"
+    furigana: "いいえ、あまり暑[あつ]くなかったです。"
+    translationVi: "Không, không nóng lắm."
+  - key: ja.sentence.kono-kaban-wa-omoi-desu
+    status: reviewed
+    source: learnflow
+    text: "このかばんは重いです。"
+    reading: "このかばんはおもいです。"
+    furigana: "このかばんは重[おも]いです。"
+    translationVi: "Cái túi này nặng."
+  - key: ja.sentence.chichi-wa-asa-ga-hayai-desu
+    status: reviewed
+    source: learnflow
+    text: "父は朝が早いです。"
+    reading: "ちちはあさがはやいです。"
+    furigana: "父[ちち]は朝[あさ]が早[はや]いです。"
+    translationVi: "Bố tôi dậy sớm."
+  - key: ja.sentence.ane-wa-yoru-ga-osoi-desu
+    status: reviewed
+    source: learnflow
+    text: "姉は夜が遅いです。"
+    reading: "あねはよるがおそいです。"
+    furigana: "姉[あね]は夜[よる]が遅[おそ]いです。"
+    translationVi: "Chị gái tôi thức khuya."
+  - key: ja.sentence.hikouki-wa-hayai-desu
+    status: reviewed
+    source: learnflow
+    text: "飛行機は速いです。"
+    reading: "ひこうきははやいです。"
+    furigana: "飛行機[ひこうき]は速[はや]いです。"
+    translationVi: "Máy bay nhanh."
+  - key: ja.sentence.kono-erebeetaa-wa-osoi-desu
+    status: reviewed
+    source: learnflow
+    text: "このエレベーターは遅いです。"
+    reading: "このエレベーターはおそいです。"
+    furigana: "このエレベーターは遅[おそ]いです。"
+    translationVi: "Cái thang máy này chậm."
+  - key: ja.sentence.futoi-pen-wo-kudasai
+    status: reviewed
+    source: learnflow
+    text: "太いペンをください。"
+    reading: "ふといペンをください。"
+    furigana: "太[ふと]いペンをください。"
+    translationVi: "Cho tôi cây bút nét to."
+  - key: ja.sentence.kono-enpitsu-wa-hosoi-desu
+    status: reviewed
+    source: learnflow
+    text: "この鉛筆は細いです。"
+    reading: "このえんぴつはほそいです。"
+    furigana: "この鉛筆[えんぴつ]は細[ほそ]いです。"
+    translationVi: "Cây bút chì này mảnh."
+  - key: ja.sentence.atsui-jisho-wo-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "厚い辞書を買いました。"
+    reading: "あついじしょをかいました。"
+    furigana: "厚[あつ]い辞書[じしょ]を買[か]いました。"
+    translationVi: "Tôi đã mua một quyển từ điển dày."
+  - key: ja.sentence.kono-nooto-wa-usui-desu
+    status: reviewed
+    source: learnflow
+    text: "このノートは薄いです。"
+    reading: "このノートはうすいです。"
+    furigana: "このノートは薄[うす]いです。"
+    translationVi: "Quyển vở này mỏng."
+  - key: ja.sentence.marui-teeburu-ga-hoshii-desu
+    status: reviewed
+    source: learnflow
+    text: "丸いテーブルが欲しいです。"
+    reading: "まるいテーブルがほしいです。"
+    furigana: "丸[まる]いテーブルが欲[ほ]しいです。"
+    translationVi: "Tôi muốn một cái bàn tròn."
+  - key: ja.sentence.kono-kaban-wa-karui-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "このかばんは軽いですか。"
+    reading: "このかばんはかるいですか。"
+    furigana: "このかばんは軽[かる]いですか。"
+    translationVi: "Cái túi này có nhẹ không?"
+  - key: ja.sentence.hai-totemo-karui-desu
+    status: reviewed
+    source: learnflow
+    text: "はい、とても軽いです。"
+    reading: "はい、とてもかるいです。"
+    furigana: "はい、とても軽[かる]いです。"
+    translationVi: "Vâng, rất nhẹ ạ."
+  - key: ja.sentence.joubu-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "丈夫ですか。"
+    reading: "じょうぶですか。"
+    furigana: "丈夫[じょうぶ]ですか。"
+    translationVi: "Có bền không?"
+  - key: ja.sentence.hai-joubu-desu-hassen-en-desu
+    status: reviewed
+    source: learnflow
+    text: "はい、丈夫です。八千円です。"
+    reading: "はい、じょうぶです。はっせんえんです。"
+    furigana: "はい、丈夫[じょうぶ]です。八千円[はっせんえん]です。"
+    translationVi: "Vâng, bền ạ. Giá tám nghìn yên."
+  - key: ja.sentence.eki-wa-gakkou-yori-chikai-desu
+    status: reviewed
+    source: learnflow
+    text: "駅は学校より近いです。"
+    reading: "えきはがっこうよりちかいです。"
+    furigana: "駅[えき]は学校[がっこう]より近[ちか]いです。"
+    translationVi: "Nhà ga gần hơn trường học."
+  - key: ja.sentence.kono-machi-wa-hito-ga-ooi-desu
+    status: reviewed
+    source: learnflow
+    text: "この町は人が多いです。"
+    reading: "このまちはひとがおおいです。"
+    furigana: "この町[まち]は人[ひと]が多[おお]いです。"
+    translationVi: "Thị trấn này đông người."
+  - key: ja.sentence.kotoshi-wa-yasumi-ga-sukunai-desu
+    status: reviewed
+    source: learnflow
+    text: "今年は休みが少ないです。"
+    reading: "ことしはやすみがすくないです。"
+    furigana: "今年[ことし]は休[やす]みが少[すく]ないです。"
+    translationVi: "Năm nay ít ngày nghỉ."
+  - key: ja.sentence.ani-wa-watashi-yori-tsuyoi-desu
+    status: reviewed
+    source: learnflow
+    text: "兄は私より強いです。"
+    reading: "あにはわたしよりつよいです。"
+    furigana: "兄[あに]は私[わたし]より強[つよ]いです。"
+    translationVi: "Anh trai mạnh hơn tôi."
+  - key: ja.sentence.kodomo-wa-otona-yori-yowai-desu
+    status: reviewed
+    source: learnflow
+    text: "子供は大人より弱いです。"
+    reading: "こどもはおとなよりよわいです。"
+    furigana: "子供[こども]は大人[おとな]より弱[よわ]いです。"
+    translationVi: "Trẻ con yếu hơn người lớn."
+  - key: ja.sentence.watashitachi-no-sensei-wa-wakai-desu
+    status: reviewed
+    source: learnflow
+    text: "私たちの先生は若いです。"
+    reading: "わたしたちのせんせいはわかいです。"
+    furigana: "私[わたし]たちの先生[せんせい]は若[わか]いです。"
+    translationVi: "Giáo viên của chúng tôi trẻ."
+  - key: ja.sentence.hondana-ni-hon-ga-takusan-arimasu
+    status: reviewed
+    source: learnflow
+    text: "本棚に本がたくさんあります。"
+    reading: "ほんだなにほんがたくさんあります。"
+    furigana: "本棚[ほんだな]に本[ほん]がたくさんあります。"
+    translationVi: "Trên giá có nhiều sách."
+  - key: ja.sentence.nihongo-ga-sukoshi-wakarimasu
+    status: reviewed
+    source: learnflow
+    text: "日本語が少し分かります。"
+    reading: "にほんごがすこしわかります。"
+    furigana: "日本語[にほんご]が少[すこ]し分[わ]かります。"
+    translationVi: "Tôi hiểu một chút tiếng Nhật."
+  - key: ja.sentence.shukudai-wa-zenbu-owarimashita
+    status: reviewed
+    source: learnflow
+    text: "宿題は全部終わりました。"
+    reading: "しゅくだいはぜんぶおわりました。"
+    furigana: "宿題[しゅくだい]は全部[ぜんぶ]終[お]わりました。"
+    translationVi: "Bài tập về nhà đã xong hết."
+  - key: ja.sentence.pan-wo-hanbun-tabemashita
+    status: reviewed
+    source: learnflow
+    text: "パンを半分食べました。"
+    reading: "パンをはんぶんたべました。"
+    furigana: "パンを半分[はんぶん]食[た]べました。"
+    translationVi: "Tôi đã ăn một nửa cái bánh mì."
+  - key: ja.sentence.kankokugo-wa-zenzen-wakarimasen
+    status: reviewed
+    source: learnflow
+    text: "韓国語は全然分かりません。"
+    reading: "かんこくごはぜんぜんわかりません。"
+    furigana: "韓国語[かんこくご]は全然[ぜんぜん]分[わ]かりません。"
+    translationVi: "Tôi hoàn toàn không hiểu tiếng Hàn."
+  - key: ja.sentence.kaisha-wa-uchi-kara-chikai-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "会社はうちから近いですか。"
+    reading: "かいしゃはうちからちかいですか。"
+    furigana: "会社[かいしゃ]はうちから近[ちか]いですか。"
+    translationVi: "Công ty có gần nhà không?"
+  - key: ja.sentence.iie-tooi-desu-ichi-jikan-kakarimasu
+    status: reviewed
+    source: learnflow
+    text: "いいえ、遠いです。一時間かかります。"
+    reading: "いいえ、とおいです。いちじかんかかります。"
+    furigana: "いいえ、遠[とお]いです。一時間[いちじかん]かかります。"
+    translationVi: "Không, xa. Mất một tiếng."
+  - key: ja.sentence.watashi-no-gakkou-wa-kaisha-yori-chikai-desu
+    status: reviewed
+    source: learnflow
+    text: "私の学校は会社より近いです。"
+    reading: "わたしのがっこうはかいしゃよりちかいです。"
+    furigana: "私[わたし]の学校[がっこう]は会社[かいしゃ]より近[ちか]いです。"
+    translationVi: "Trường tôi gần hơn công ty anh."
+  - key: ja.sentence.nanpun-kakarimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "何分かかりますか。"
+    reading: "なんぷんかかりますか。"
+    furigana: "何分[なんぷん]かかりますか。"
+    translationVi: "Mất mấy phút?"
+  - key: ja.sentence.juppun-kakarimasu
+    status: reviewed
+    source: learnflow
+    text: "十分かかります。"
+    reading: "じゅっぷんかかります。"
+    furigana: "十分[じゅっぷん]かかります。"
+    translationVi: "Mất mười phút."
+  - key: ja.sentence.ryokou-wa-tanoshikatta-desu
+    status: reviewed
+    source: learnflow
+    text: "旅行は楽しかったです。"
+    reading: "りょこうはたのしかったです。"
+    furigana: "旅行[りょこう]は楽[たの]しかったです。"
+    translationVi: "Chuyến du lịch rất vui."
+  - key: ja.sentence.nemui-desu-kara-nemasu
+    status: reviewed
+    source: learnflow
+    text: "眠いですから、寝ます。"
+    reading: "ねむいですから、ねます。"
+    furigana: "眠[ねむ]いですから、寝[ね]ます。"
+    translationVi: "Vì buồn ngủ nên tôi đi ngủ."
+  - key: ja.sentence.tomodachi-ni-aimashita-kara-ureshii-desu
+    status: reviewed
+    source: learnflow
+    text: "友達に会いましたから、うれしいです。"
+    reading: "ともだちにあいましたから、うれしいです。"
+    furigana: "友達[ともだち]に会[あ]いましたから、うれしいです。"
+    translationVi: "Vì đã gặp một người bạn nên tôi vui."
+  - key: ja.sentence.sono-eiga-wa-kanashikatta-desu
+    status: reviewed
+    source: learnflow
+    text: "その映画は悲しかったです。"
+    reading: "そのえいがはかなしかったです。"
+    furigana: "その映画[えいが]は悲[かな]しかったです。"
+    translationVi: "Bộ phim đó buồn."
+  - key: ja.sentence.kono-hon-wa-tsumaranai-desu
+    status: reviewed
+    source: learnflow
+    text: "この本はつまらないです。"
+    reading: "このほんはつまらないです。"
+    furigana: "この本[ほん]はつまらないです。"
+    translationVi: "Quyển sách này chán."
+  - key: ja.sentence.shigoto-wa-taihen-desu
+    status: reviewed
+    source: learnflow
+    text: "仕事は大変です。"
+    reading: "しごとはたいへんです。"
+    furigana: "仕事[しごと]は大変[たいへん]です。"
+    translationVi: "Công việc vất vả."
+  - key: ja.sentence.watashi-wa-hana-ga-daisuki-desu
+    status: reviewed
+    source: learnflow
+    text: "私は花が大好きです。"
+    reading: "わたしははながだいすきです。"
+    furigana: "私[わたし]は花[はな]が大好[だいす]きです。"
+    translationVi: "Tôi rất thích hoa."
+  - key: ja.sentence.tesuto-wa-iya-desu
+    status: reviewed
+    source: learnflow
+    text: "テストは嫌です。"
+    reading: "テストはいやです。"
+    furigana: "テストは嫌[いや]です。"
+    translationVi: "Tôi không muốn làm bài kiểm tra."
+  - key: ja.sentence.sore-wa-hontou-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "それは本当ですか。"
+    reading: "それはほんとうですか。"
+    furigana: "それは本当[ほんとう]ですか。"
+    translationVi: "Chuyện đó có thật không?"
+  - key: ja.sentence.konban-eiga-wo-mimasen-ka
+    status: reviewed
+    source: learnflow
+    text: "今晩、映画を見ませんか。"
+    reading: "こんばん、えいがをみませんか。"
+    furigana: "今晩[こんばん]、映画[えいが]を見[み]ませんか。"
+    translationVi: "Tối nay xem phim không?"
+  - key: ja.sentence.sumimasen-shukudai-ga-arimasu-kara-isogashii-desu
+    status: reviewed
+    source: learnflow
+    text: "すみません。宿題がありますから、忙しいです。"
+    reading: "すみません。しゅくだいがありますから、いそがしいです。"
+    furigana: "すみません。宿題[しゅくだい]がありますから、忙[いそが]しいです。"
+    translationVi: "Xin lỗi. Tôi có bài tập về nhà nên bận."
+  - key: ja.sentence.ashita-wa-hima-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "明日は暇ですか。"
+    reading: "あしたはひまですか。"
+    furigana: "明日[あした]は暇[ひま]ですか。"
+    translationVi: "Ngày mai bạn rảnh không?"
+  - key: ja.sentence.hai-hima-desu-ashita-mimashou
+    status: reviewed
+    source: learnflow
+    text: "はい、暇です。明日、見ましょう。"
+    reading: "はい、ひまです。あした、みましょう。"
+    furigana: "はい、暇[ひま]です。明日[あした]、見[み]ましょう。"
+    translationVi: "Vâng, tôi rảnh. Mai xem nhé."
+  - key: ja.sentence.haha-wa-totemo-yasashii-desu
+    status: reviewed
+    source: learnflow
+    text: "母はとても優しいです。"
+    reading: "はははとてもやさしいです。"
+    furigana: "母[はは]はとても優[やさ]しいです。"
+    translationVi: "Mẹ tôi rất hiền."
+  - key: ja.sentence.kono-kaidan-wa-abunai-desu
+    status: reviewed
+    source: learnflow
+    text: "この階段は危ないです。"
+    reading: "このかいだんはあぶないです。"
+    furigana: "この階段[かいだん]は危[あぶ]ないです。"
+    translationVi: "Cầu thang này nguy hiểm."
+  - key: ja.sentence.toire-ga-kitanakatta-desu
+    status: reviewed
+    source: learnflow
+    text: "トイレが汚かったです。"
+    reading: "トイレがきたなかったです。"
+    furigana: "トイレが汚[きたな]かったです。"
+    translationVi: "Nhà vệ sinh bẩn."
+  - key: ja.sentence.kazoku-wa-taisetsu-desu
+    status: reviewed
+    source: learnflow
+    text: "家族は大切です。"
+    reading: "かぞくはたいせつです。"
+    furigana: "家族[かぞく]は大切[たいせつ]です。"
+    translationVi: "Gia đình là quan trọng."
+  - key: ja.sentence.mise-ni-iroirona-hana-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "店にいろいろな花があります。"
+    reading: "みせにいろいろなはながあります。"
+    furigana: "店[みせ]にいろいろな花[はな]があります。"
+    translationVi: "Trong cửa hàng có nhiều loại hoa."
+  - key: ja.sentence.watashitachi-wa-onaji-kurasu-desu
+    status: reviewed
+    source: learnflow
+    text: "私たちは同じクラスです。"
+    reading: "わたしたちはおなじクラスです。"
+    furigana: "私[わたし]たちは同[おな]じクラスです。"
+    translationVi: "Chúng tôi cùng lớp."
+  - key: ja.sentence.kono-kotae-wa-chigaimasu
+    status: reviewed
+    source: learnflow
+    text: "この答えは違います。"
+    reading: "このこたえはちがいます。"
+    furigana: "この答[こた]えは違[ちが]います。"
+    translationVi: "Đáp án này sai."
+  - key: ja.sentence.atarashii-heya-wa-suki-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "新しい部屋は好きですか。"
+    reading: "あたらしいへやはすきですか。"
+    furigana: "新[あたら]しい部屋[へや]は好[す]きですか。"
+    translationVi: "Bạn có thích phòng mới không?"
+  - key: ja.sentence.hai-tonari-no-hito-wa-totemo-shinsetsu-desu
+    status: reviewed
+    source: learnflow
+    text: "はい。隣の人はとても親切です。"
+    reading: "はい。となりのひとはとてもしんせつです。"
+    furigana: "はい。隣[となり]の人[ひと]はとても親切[しんせつ]です。"
+    translationVi: "Có. Người phòng bên rất tử tế."
+  - key: ja.sentence.yoru-wa-shizuka-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "夜は静かですか。"
+    reading: "よるはしずかですか。"
+    furigana: "夜[よる]は静[しず]かですか。"
+    translationVi: "Ban đêm có yên tĩnh không?"
+  - key: ja.sentence.iie-inu-ga-imasu-kara-sukoshi-urusai-desu
+    status: reviewed
+    source: learnflow
+    text: "いいえ、犬がいますから、少しうるさいです。"
+    reading: "いいえ、いぬがいますから、すこしうるさいです。"
+    furigana: "いいえ、犬[いぬ]がいますから、少[すこ]しうるさいです。"
+    translationVi: "Không, vì có chó nên hơi ồn."
+  - key: ja.sentence.sono-inu-wa-kawaii-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "その犬はかわいいですか。"
+    reading: "そのいぬはかわいいですか。"
+    furigana: "その犬[いぬ]はかわいいですか。"
+    translationVi: "Con chó đó có dễ thương không?"
+  - key: ja.sentence.hai-totemo-kawaii-desu
+    status: reviewed
+    source: learnflow
+    text: "はい、とてもかわいいです。"
+    reading: "はい、とてもかわいいです。"
+    furigana: "はい、とてもかわいいです。"
+    translationVi: "Có, rất dễ thương."
+  - key: ja.sentence.tanaka-san-no-kaban-wa-dore-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "田中さんのかばんはどれですか。"
+    reading: "たなかさんのかばんはどれですか。"
+    furigana: "田中[たなか]さんのかばんはどれですか。"
+    translationVi: "Túi của anh Tanaka là cái nào?"
+  - key: ja.sentence.dono-jisho-ga-ii-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "どの辞書がいいですか。"
+    reading: "どのじしょがいいですか。"
+    furigana: "どの辞書[じしょ]がいいですか。"
+    translationVi: "Quyển từ điển nào tốt?"
+  - key: ja.sentence.doushite-kinou-gakkou-e-kimasendeshita-ka
+    status: reviewed
+    source: learnflow
+    text: "どうして昨日、学校へ来ませんでしたか。"
+    reading: "どうしてきのう、がっこうへきませんでしたか。"
+    furigana: "どうして昨日[きのう]、学校[がっこう]へ来[き]ませんでしたか。"
+    translationVi: "Tại sao hôm qua bạn không đến trường?"
+  - key: ja.sentence.naze-nihon-e-kimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "なぜ日本へ来ましたか。"
+    reading: "なぜにほんへきましたか。"
+    furigana: "なぜ日本[にほん]へ来[き]ましたか。"
+    translationVi: "Vì sao bạn đến Nhật?"
+  - key: ja.sentence.heya-ni-dareka-imasu
+    status: reviewed
+    source: learnflow
+    text: "部屋に誰かいます。"
+    reading: "へやにだれかいます。"
+    furigana: "部屋[へや]に誰[だれ]かいます。"
+    translationVi: "Có ai đó trong phòng."
+  - key: ja.sentence.hoka-no-mise-e-ikimashou
+    status: reviewed
+    source: learnflow
+    text: "ほかの店へ行きましょう。"
+    reading: "ほかのみせへいきましょう。"
+    furigana: "ほかの店[みせ]へ行[い]きましょう。"
+    translationVi: "Đến cửa hàng khác đi."
+  - key: ja.sentence.watashi-wa-haru-ga-ichiban-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "私は春が一番好きです。"
+    reading: "わたしははるがいちばんすきです。"
+    furigana: "私[わたし]は春[はる]が一番[いちばん]好[す]きです。"
+    translationVi: "Tôi thích mùa xuân nhất."
+  - key: ja.sentence.donna-eiga-ga-suki-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "どんな映画が好きですか。"
+    reading: "どんなえいががすきですか。"
+    furigana: "どんな映画[えいが]が好[す]きですか。"
+    translationVi: "Bạn thích phim như thế nào?"
+  - key: ja.sentence.omoshiroi-eiga-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "面白い映画が好きです。"
+    reading: "おもしろいえいががすきです。"
+    furigana: "面白[おもしろ]い映画[えいが]が好[す]きです。"
+    translationVi: "Tôi thích phim thú vị."
+  - key: ja.sentence.nihon-no-eiga-wa-dou-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "日本の映画はどうですか。"
+    reading: "にほんのえいがはどうですか。"
+    furigana: "日本[にほん]の映画[えいが]はどうですか。"
+    translationVi: "Phim Nhật thì sao?"
+  - key: ja.sentence.daisuki-desu
+    status: reviewed
+    source: learnflow
+    text: "大好きです。"
+    reading: "だいすきです。"
+    furigana: "大好[だいす]きです。"
+    translationVi: "Tôi rất thích."
+  - key: ja.sentence.konban-nanika-mimasen-ka
+    status: reviewed
+    source: learnflow
+    text: "今晩、何か見ませんか。"
+    reading: "こんばん、なにかみませんか。"
+    furigana: "今晩[こんばん]、何[なに]か見[み]ませんか。"
+    translationVi: "Tối nay xem phim gì đó không?"
+  - key: ja.sentence.pan-wo-tabemashita-sorekara-gakkou-e-ikimashita
+    status: reviewed
+    source: learnflow
+    text: "パンを食べました。それから、学校へ行きました。"
+    reading: "パンをたべました。それから、がっこうへいきました。"
+    furigana: "パンを食[た]べました。それから、学校[がっこう]へ行[い]きました。"
+    translationVi: "Tôi ăn bánh mì. Sau đó tôi đến trường."
+  - key: ja.sentence.kono-machi-wa-shizuka-desu-soshite-kirei-desu
+    status: reviewed
+    source: learnflow
+    text: "この町は静かです。そして、きれいです。"
+    reading: "このまちはしずかです。そして、きれいです。"
+    furigana: "この町[まち]は静[しず]かです。そして、きれいです。"
+    translationVi: "Thị trấn này yên tĩnh. Và đẹp nữa."
+  - key: ja.sentence.nihongo-wa-muzukashii-desu-demo-omoshiroi-desu
+    status: reviewed
+    source: learnflow
+    text: "日本語は難しいです。でも、面白いです。"
+    reading: "にほんごはむずかしいです。でも、おもしろいです。"
+    furigana: "日本語[にほんご]は難[むずか]しいです。でも、面白[おもしろ]いです。"
+    translationVi: "Tiếng Nhật khó. Nhưng thú vị."
+  - key: ja.sentence.ashita-wa-shiken-desu-dakara-kyou-wa-benkyou-shimasu
+    status: reviewed
+    source: learnflow
+    text: "明日は試験です。だから、今日は勉強します。"
+    reading: "あしたはしけんです。だから、きょうはべんきょうします。"
+    furigana: "明日[あした]は試験[しけん]です。だから、今日[きょう]は勉強[べんきょう]します。"
+    translationVi: "Ngày mai thi. Vì vậy hôm nay tôi học."
+  - key: ja.sentence.mata-ashita-aimashou
+    status: reviewed
+    source: learnflow
+    text: "また明日、会いましょう。"
+    reading: "またあした、あいましょう。"
+    furigana: "また明日[あした]、会[あ]いましょう。"
+    translationVi: "Mai lại gặp nhé."
+  - key: ja.sentence.kare-wa-tabun-kimasen
+    status: reviewed
+    source: learnflow
+    text: "彼は多分来ません。"
+    reading: "かれはたぶんきません。"
+    furigana: "彼[かれ]は多分[たぶん]来[き]ません。"
+    translationVi: "Có lẽ anh ấy không đến."
+  - key: ja.sentence.kyou-wa-jikan-ga-nai-desu
+    status: reviewed
+    source: learnflow
+    text: "今日は時間がないです。"
+    reading: "きょうはじかんがないです。"
+    furigana: "今日[きょう]は時間[じかん]がないです。"
+    translationVi: "Hôm nay tôi không có thời gian."
+  - key: ja.sentence.kono-mise-wa-takai-desu-ga-oishii-desu
+    status: reviewed
+    source: learnflow
+    text: "この店は高いですが、おいしいです。"
+    reading: "このみせはたかいですが、おいしいです。"
+    furigana: "この店[みせ]は高[たか]いですが、おいしいです。"
+    translationVi: "Quán này đắt nhưng ngon."
+  - key: ja.sentence.nihongo-wa-muzukashii-desu-ga-omoshiroi-desu
+    status: reviewed
+    source: learnflow
+    text: "日本語は難しいですが、面白いです。"
+    reading: "にほんごはむずかしいですが、おもしろいです。"
+    furigana: "日本語[にほんご]は難[むずか]しいですが、面白[おもしろ]いです。"
+    translationVi: "Tiếng Nhật khó nhưng thú vị."
+  - key: ja.sentence.shukudai-wa-mou-owarimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "宿題はもう終わりましたか。"
+    reading: "しゅくだいはもうおわりましたか。"
+    furigana: "宿題[しゅくだい]はもう終[お]わりましたか。"
+    translationVi: "Bạn làm xong bài tập chưa?"
+  - key: ja.sentence.iie-mada-desu
+    status: reviewed
+    source: learnflow
+    text: "いいえ、まだです。"
+    reading: "いいえ、まだです。"
+    furigana: "いいえ、まだです。"
+    translationVi: "Chưa."
+  - key: ja.sentence.jaa-toshokan-de-issho-ni-benkyou-shimashou
+    status: reviewed
+    source: learnflow
+    text: "じゃあ、図書館で一緒に勉強しましょう。"
+    reading: "じゃあ、としょかんでいっしょにべんきょうしましょう。"
+    furigana: "じゃあ、図書館[としょかん]で一緒[いっしょ]に勉強[べんきょう]しましょう。"
+    translationVi: "Vậy thì cùng học ở thư viện nhé."
+  - key: ja.sentence.hai-sugu-ikimasu
+    status: reviewed
+    source: learnflow
+    text: "はい、すぐ行きます。"
+    reading: "はい、すぐいきます。"
+    furigana: "はい、すぐ行[い]きます。"
+    translationVi: "Vâng, tôi đi ngay."
