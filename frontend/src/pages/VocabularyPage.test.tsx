@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { VocabularyPage } from './VocabularyPage'
+import { fetchWordDetail } from '@/api/dictionary'
 import { StudyLanguageProvider } from '@/hooks/useLanguages'
 
 const MOCK_LEVELS = [
@@ -130,6 +131,19 @@ describe('VocabularyPage', () => {
     expect(screen.getByText('先生')).toBeInTheDocument()
     expect(screen.getByText('học sinh, sinh viên')).toBeInTheDocument()
     expect(screen.getAllByText('N5').length).toBeGreaterThan(0)
+  })
+
+  it('says the Japanese levels are our estimate and names parts of speech in Vietnamese', async () => {
+    vi.mocked(fetchWordDetail).mockResolvedValueOnce({
+      ...MOCK_WORD_DETAIL,
+      partOfSpeech: ['noun'],
+    })
+    renderVocabularyPage()
+
+    expect(await screen.findByText(/Cấp độ do LearnFlow ước lượng/)).toBeInTheDocument()
+    fireEvent.click((await screen.findAllByText('学生'))[0])
+    expect((await screen.findAllByText('Danh từ')).length).toBeGreaterThan(0)
+    expect(screen.queryByText('noun')).not.toBeInTheDocument()
   })
 
   it('allows toggling between card view and table view', async () => {

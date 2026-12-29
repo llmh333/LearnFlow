@@ -1,0 +1,839 @@
+# N5 words chosen by LearnFlow by topic and everyday use, looked up in JMdict (D111). No exam list was
+# used, so the level is an estimate. They are for the dictionary and tap-to-look-up; no lesson teaches
+# them yet.
+words:
+  # home and objects
+  - key: ja.word.ie
+    status: reviewed
+    source: jmdict
+    sourceRef: "1191730"
+    written: 家
+    reading: いえ
+    meaningsVi: ["nhà", "ngôi nhà"]
+    meaningsEn: ["house", "residence", "dwelling"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "いえ chỉ ngôi nhà; うち hay dùng để nói nhà mình."
+  - key: ja.word.apaato
+    status: reviewed
+    source: jmdict
+    sourceRef: "1017760"
+    reading: アパート
+    meaningsVi: ["căn hộ cho thuê", "khu trọ"]
+    meaningsEn: ["apartment"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.daidokoro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1412640"
+    written: 台所
+    reading: だいどころ
+    meaningsVi: ["bếp", "nhà bếp"]
+    meaningsEn: ["kitchen"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.genkan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1263400"
+    written: 玄関
+    reading: げんかん
+    meaningsVi: ["lối vào nhà", "sảnh để giày"]
+    meaningsEn: ["entrance", "front door", "entryway"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.niwa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1436130"
+    written: 庭
+    reading: にわ
+    meaningsVi: ["vườn", "sân"]
+    meaningsEn: ["garden", "yard", "courtyard"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.mado
+    status: reviewed
+    source: jmdict
+    sourceRef: "1401400"
+    written: 窓
+    reading: まど
+    meaningsVi: ["cửa sổ"]
+    meaningsEn: ["window"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.doa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1087820"
+    reading: ドア
+    meaningsVi: ["cửa (mở ra vào)"]
+    meaningsEn: ["door"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.mon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1584800"
+    written: 門
+    reading: もん
+    meaningsVi: ["cổng"]
+    meaningsEn: ["gate"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ofuro
+    status: reviewed
+    source: jmdict
+    sourceRef: "2220600"
+    written: お風呂
+    reading: おふろ
+    meaningsVi: ["bồn tắm", "việc tắm bồn"]
+    meaningsEn: ["bath"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shawaa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1061820"
+    reading: シャワー
+    meaningsVi: ["vòi hoa sen", "tắm vòi hoa sen"]
+    meaningsEn: ["shower"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.denki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1443000"
+    written: 電気
+    reading: でんき
+    meaningsVi: ["điện", "đèn điện"]
+    meaningsEn: ["electricity", "(electric) light"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.denwa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1443840"
+    written: 電話
+    reading: でんわ
+    meaningsVi: ["điện thoại", "cuộc gọi"]
+    meaningsEn: ["telephone (device)", "phone", "telephone call", "phone call"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.keitaidenwa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1250690"
+    written: 携帯電話
+    reading: けいたいでんわ
+    meaningsVi: ["điện thoại di động"]
+    meaningsEn: ["mobile phone", "cell phone"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sumaho
+    status: reviewed
+    source: jmdict
+    sourceRef: "2641300"
+    reading: スマホ
+    meaningsVi: ["điện thoại thông minh"]
+    meaningsEn: ["smartphone", "smart phone"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.pasokon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1101570"
+    reading: パソコン
+    meaningsVi: ["máy tính", "máy tính cá nhân"]
+    meaningsEn: ["personal computer", "PC"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kamera
+    status: reviewed
+    source: jmdict
+    sourceRef: "1038350"
+    reading: カメラ
+    meaningsVi: ["máy ảnh"]
+    meaningsEn: ["camera"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.rajio
+    status: reviewed
+    source: jmdict
+    sourceRef: "1138860"
+    reading: ラジオ
+    meaningsVi: ["đài radio"]
+    meaningsEn: ["radio"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.eakon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1027180"
+    reading: エアコン
+    meaningsVi: ["máy điều hoà"]
+    meaningsEn: ["air conditioner", "air conditioning", "aircon"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.reizouko
+    status: reviewed
+    source: jmdict
+    sourceRef: "1557110"
+    written: 冷蔵庫
+    reading: れいぞうこ
+    meaningsVi: ["tủ lạnh"]
+    meaningsEn: ["refrigerator", "fridge"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sentakuki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1390990"
+    written: 洗濯機
+    reading: せんたくき
+    meaningsVi: ["máy giặt"]
+    meaningsEn: ["washing machine", "(clothes) washer"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.beddo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1119650"
+    reading: ベッド
+    meaningsVi: ["giường"]
+    meaningsEn: ["bed"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.futon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1496890"
+    written: 布団
+    reading: ふとん
+    meaningsVi: ["chăn nệm kiểu Nhật"]
+    meaningsEn: ["futon", "Japanese bedding consisting of a mattress and a duvet"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sekken
+    status: reviewed
+    source: jmdict
+    sourceRef: "1382590"
+    reading: せっけん
+    meaningsVi: ["xà phòng"]
+    meaningsEn: ["soap"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.taoru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1076170"
+    reading: タオル
+    meaningsVi: ["khăn bông", "khăn tắm"]
+    meaningsEn: ["towel"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kagami
+    status: reviewed
+    source: jmdict
+    sourceRef: "1238550"
+    written: 鏡
+    reading: かがみ
+    meaningsVi: ["gương"]
+    meaningsEn: ["mirror", "looking-glass"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shashin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1321900"
+    written: 写真
+    reading: しゃしん
+    meaningsVi: ["ảnh", "bức ảnh"]
+    meaningsEn: ["photograph", "photo", "picture"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.saifu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1296970"
+    written: 財布
+    reading: さいふ
+    meaningsVi: ["ví"]
+    meaningsEn: ["wallet", "purse", "coin purse"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.megane
+    status: reviewed
+    source: jmdict
+    sourceRef: "1577670"
+    written: 眼鏡
+    reading: めがね
+    meaningsVi: ["kính mắt"]
+    meaningsEn: ["glasses", "eyeglasses", "spectacles"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nimotsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1195430"
+    written: 荷物
+    reading: にもつ
+    meaningsVi: ["hành lý", "đồ đạc mang theo"]
+    meaningsEn: ["luggage", "baggage", "package"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.omiyage
+    status: reviewed
+    source: jmdict
+    sourceRef: "1002500"
+    written: お土産
+    reading: おみやげ
+    meaningsVi: ["quà (mua khi đi chơi, đi xa)"]
+    meaningsEn: ["local specialty or souvenir bought as a gift while traveling (travelling)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.purezento
+    status: reviewed
+    source: jmdict
+    sourceRef: "1116840"
+    reading: プレゼント
+    meaningsVi: ["quà tặng"]
+    meaningsEn: ["present", "gift"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.omocha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1217070"
+    reading: おもちゃ
+    meaningsVi: ["đồ chơi"]
+    meaningsEn: ["toy"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.gomi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1369900"
+    reading: ごみ
+    meaningsVi: ["rác"]
+    meaningsEn: ["rubbish", "trash", "garbage"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.osara
+    status: reviewed
+    source: jmdict
+    sourceRef: "1299685"
+    written: お皿
+    reading: おさら
+    meaningsVi: ["đĩa"]
+    meaningsEn: ["plate", "dish"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chawan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1597530"
+    written: 茶碗
+    reading: ちゃわん
+    meaningsVi: ["bát ăn cơm"]
+    meaningsEn: ["rice bowl", "tea cup", "teacup"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1476410"
+    written: 箸
+    reading: はし
+    meaningsVi: ["đũa"]
+    meaningsEn: ["chopsticks"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.naifu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1089890"
+    reading: ナイフ
+    meaningsVi: ["dao (dao ăn)"]
+    meaningsEn: ["knife"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kappu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1037670"
+    reading: カップ
+    meaningsVi: ["cốc có quai", "tách"]
+    meaningsEn: ["cup"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.bin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1491120"
+    written: 瓶
+    reading: びん
+    meaningsVi: ["chai", "lọ"]
+    meaningsEn: ["bottle", "jar", "decanter"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.fuutou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1499690"
+    written: 封筒
+    reading: ふうとう
+    meaningsVi: ["phong bì"]
+    meaningsEn: ["envelope"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hagaki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1546590"
+    reading: はがき
+    meaningsVi: ["bưu thiếp"]
+    meaningsEn: ["postcard"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.mono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1502390"
+    written: 物
+    reading: もの
+    meaningsVi: ["đồ vật", "thứ"]
+    meaningsEn: ["thing", "object", "article"]
+    partOfSpeech: [noun]
+    level: n5
+  # food and drink
+  - key: ja.word.asagohan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1586330"
+    written: 朝ご飯
+    reading: あさごはん
+    meaningsVi: ["bữa sáng"]
+    meaningsEn: ["breakfast"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hirugohan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1602340"
+    written: 昼ご飯
+    reading: ひるごはん
+    meaningsVi: ["bữa trưa"]
+    meaningsEn: ["lunch", "midday meal"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.bangohan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1601340"
+    written: 晩ご飯
+    reading: ばんごはん
+    meaningsVi: ["bữa tối"]
+    meaningsEn: ["dinner", "evening meal"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tabemono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1358340"
+    written: 食べ物
+    reading: たべもの
+    meaningsVi: ["đồ ăn"]
+    meaningsEn: ["food"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nomimono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1600430"
+    written: 飲み物
+    reading: のみもの
+    meaningsVi: ["đồ uống"]
+    meaningsEn: ["drink", "beverage"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ryouri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1554310"
+    written: 料理
+    reading: りょうり
+    meaningsVi: ["món ăn", "việc nấu ăn"]
+    meaningsEn: ["dish", "food", "cooking", "cuisine"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.obentou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1513065"
+    written: お弁当
+    reading: おべんとう
+    meaningsVi: ["cơm hộp"]
+    meaningsEn: ["bento", "Japanese box lunch"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.okome
+    status: reviewed
+    source: jmdict
+    sourceRef: "2423250"
+    written: お米
+    reading: おこめ
+    meaningsVi: ["gạo"]
+    meaningsEn: ["(husked grains of) rice"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.niku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1463520"
+    written: 肉
+    reading: にく
+    meaningsVi: ["thịt"]
+    meaningsEn: ["meat"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.gyuuniku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1231580"
+    written: 牛肉
+    reading: ぎゅうにく
+    meaningsVi: ["thịt bò"]
+    meaningsEn: ["beef"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.butaniku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1457440"
+    written: 豚肉
+    reading: ぶたにく
+    meaningsVi: ["thịt lợn"]
+    meaningsEn: ["pork"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.toriniku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1253020"
+    written: 鶏肉
+    reading: とりにく
+    meaningsVi: ["thịt gà"]
+    meaningsEn: ["chicken meat"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tamago
+    status: reviewed
+    source: jmdict
+    sourceRef: "1549140"
+    written: 卵
+    reading: たまご
+    meaningsVi: ["trứng"]
+    meaningsEn: ["(hen's) egg"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.yasai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1537370"
+    written: 野菜
+    reading: やさい
+    meaningsVi: ["rau"]
+    meaningsEn: ["vegetable"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kudamono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1193060"
+    written: 果物
+    reading: くだもの
+    meaningsVi: ["hoa quả"]
+    meaningsEn: ["fruit"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ringo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1555480"
+    reading: りんご
+    meaningsVi: ["táo"]
+    meaningsEn: ["apple (fruit)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.mikan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1528410"
+    reading: みかん
+    meaningsVi: ["quýt"]
+    meaningsEn: ["mandarin (esp. the satsuma mandarin (Citrus unshiu))", "mandarin orange", "tangerine"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ichigo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1571460"
+    reading: いちご
+    meaningsVi: ["dâu tây"]
+    meaningsEn: ["strawberry (esp. the garden strawberry, Fragaria x ananassa)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.banana
+    status: reviewed
+    source: jmdict
+    sourceRef: "1099420"
+    reading: バナナ
+    meaningsVi: ["chuối"]
+    meaningsEn: ["banana"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.gyuunyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1231590"
+    written: 牛乳
+    reading: ぎゅうにゅう
+    meaningsVi: ["sữa bò"]
+    meaningsEn: ["(cow's) milk"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.koucha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1280770"
+    written: 紅茶
+    reading: こうちゃ
+    meaningsVi: ["hồng trà", "trà đen"]
+    meaningsEn: ["black tea"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.juusu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1065950"
+    reading: ジュース
+    meaningsVi: ["nước trái cây", "nước ngọt"]
+    meaningsEn: ["juice", "soft drink (usu. fruit-based)", "sweetened drink"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.biiru
+    status: reviewed
+    source: jmdict
+    sourceRef: "2796520"
+    reading: ビール
+    meaningsVi: ["bia"]
+    meaningsEn: ["beer"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.wain
+    status: reviewed
+    source: jmdict
+    sourceRef: "1148850"
+    reading: ワイン
+    meaningsVi: ["rượu vang"]
+    meaningsEn: ["wine"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.osake
+    status: reviewed
+    source: jmdict
+    sourceRef: "1329015"
+    written: お酒
+    reading: おさけ
+    meaningsVi: ["rượu", "đồ uống có cồn"]
+    meaningsEn: ["alcohol", "sake"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.satou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1291600"
+    written: 砂糖
+    reading: さとう
+    meaningsVi: ["đường (gia vị)"]
+    meaningsEn: ["sugar"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shio
+    status: reviewed
+    source: jmdict
+    sourceRef: "1576630"
+    written: 塩
+    reading: しお
+    meaningsVi: ["muối"]
+    meaningsEn: ["salt", "common salt", "table salt"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shouyu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1595020"
+    reading: しょうゆ
+    meaningsVi: ["xì dầu", "nước tương"]
+    meaningsEn: ["soy sauce", "soya sauce", "shoyu"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.bataa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1098620"
+    reading: バター
+    meaningsVi: ["bơ"]
+    meaningsEn: ["butter"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.okashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001710"
+    written: お菓子
+    reading: おかし
+    meaningsVi: ["bánh kẹo"]
+    meaningsEn: ["confections", "sweets", "candy"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.keeki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1047860"
+    reading: ケーキ
+    meaningsVi: ["bánh ngọt", "bánh kem"]
+    meaningsEn: ["cake"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chokoreeto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1078270"
+    reading: チョコレート
+    meaningsVi: ["sô-cô-la"]
+    meaningsEn: ["chocolate"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.aisukuriimu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1013980"
+    reading: アイスクリーム
+    meaningsVi: ["kem"]
+    meaningsEn: ["ice cream"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.karee
+    status: reviewed
+    source: jmdict
+    sourceRef: "1039140"
+    reading: カレー
+    meaningsVi: ["cà ri"]
+    meaningsEn: ["curry (esp. Japanese curry)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.raamen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1137720"
+    reading: ラーメン
+    meaningsVi: ["mì ramen"]
+    meaningsEn: ["ramen", "Chinese-style noodles"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.udon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1574470"
+    reading: うどん
+    meaningsVi: ["mì udon"]
+    meaningsEn: ["udon", "thick Japanese wheat noodles"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.soba
+    status: reviewed
+    source: jmdict
+    sourceRef: "1238460"
+    reading: そば
+    meaningsVi: ["mì soba"]
+    meaningsEn: ["soba", "Japanese buckwheat noodles"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sushi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1595650"
+    written: 寿司
+    reading: すし
+    meaningsVi: ["sushi"]
+    meaningsEn: ["sushi", "range of dishes made with vinegared rice combined with fish, vegetables, egg, etc."]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tenpura
+    status: reviewed
+    source: jmdict
+    sourceRef: "1440590"
+    written: 天ぷら
+    reading: てんぷら
+    meaningsVi: ["tempura (món chiên bột)"]
+    meaningsEn: ["tempura", "deep-fried fish and vegetables in a light batter"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sarada
+    status: reviewed
+    source: jmdict
+    sourceRef: "1057850"
+    reading: サラダ
+    meaningsVi: ["salad", "rau trộn"]
+    meaningsEn: ["salad"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.suupu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1067040"
+    reading: スープ
+    meaningsVi: ["súp", "canh"]
+    meaningsEn: ["(Western) soup"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sandoitchi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1058580"
+    reading: サンドイッチ
+    meaningsVi: ["bánh mì kẹp", "sandwich"]
+    meaningsEn: ["sandwich"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.resutoran
+    status: reviewed
+    source: jmdict
+    sourceRef: "1145310"
+    reading: レストラン
+    meaningsVi: ["nhà hàng"]
+    meaningsEn: ["restaurant (esp. Western-style)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kissaten
+    status: reviewed
+    source: jmdict
+    sourceRef: "1226440"
+    written: 喫茶店
+    reading: きっさてん
+    meaningsVi: ["quán cà phê", "quán giải khát"]
+    meaningsEn: ["coffee shop", "tearoom", "coffee lounge"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.menyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1133790"
+    reading: メニュー
+    meaningsVi: ["thực đơn"]
+    meaningsEn: ["menu"]
+    partOfSpeech: [noun]
+    level: n5

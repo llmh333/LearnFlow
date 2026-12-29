@@ -1,0 +1,877 @@
+# N5 words chosen by LearnFlow by topic and everyday use, looked up in JMdict (D111). No exam list was
+# used, so the level is an estimate. They are for the dictionary and tap-to-look-up; no lesson teaches
+# them yet.
+words:
+  # verbs
+  - key: ja.word.suru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1157170"
+    reading: する
+    meaningsVi: ["làm"]
+    meaningsEn: ["to do", "to carry out", "to perform"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.iu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1587040"
+    written: 言う
+    reading: いう
+    meaningsVi: ["nói (điều gì, câu gì)", "nói rằng"]
+    meaningsEn: ["to say", "to utter", "to declare"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kotaeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1449540"
+    written: 答える
+    reading: こたえる
+    meaningsVi: ["trả lời"]
+    meaningsEn: ["to answer", "to reply"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.yobu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1266440"
+    written: 呼ぶ
+    reading: よぶ
+    meaningsVi: ["gọi (ai đó)"]
+    meaningsEn: ["to call out (to)", "to call", "to summon (a doctor, etc.)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.narau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1333070"
+    written: 習う
+    reading: ならう
+    meaningsVi: ["học (từ ai đó)"]
+    meaningsEn: ["to take lessons in", "to be taught", "to learn (from a teacher)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.oboeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1206050"
+    written: 覚える
+    reading: おぼえる
+    meaningsVi: ["ghi nhớ", "học thuộc"]
+    meaningsEn: ["to memorize", "to memorise", "to commit to memory"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nói \"tôi nhớ\" thì dùng 覚えています."
+  - key: ja.word.wasureru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1519210"
+    written: 忘れる
+    reading: わすれる
+    meaningsVi: ["quên"]
+    meaningsEn: ["to forget", "to forget about", "to fail to remember"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.wakaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1606560"
+    written: 分かる
+    reading: わかる
+    meaningsVi: ["hiểu"]
+    meaningsEn: ["to understand", "to comprehend", "to grasp"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.shiru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1420470"
+    written: 知る
+    reading: しる
+    meaningsVi: ["biết"]
+    meaningsEn: ["to know", "to be aware (of)", "to be conscious (of)"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 1: 知ります. Nói \"tôi biết\" thì dùng 知っています, \"tôi không biết\" thì dùng 知りません."
+  - key: ja.word.deru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1338240"
+    written: 出る
+    reading: でる
+    meaningsVi: ["ra khỏi (nhà, phòng)", "rời khỏi"]
+    meaningsEn: ["to leave", "to exit", "to go out"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.dasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1338180"
+    written: 出す
+    reading: だす
+    meaningsVi: ["lấy ra", "nộp", "gửi (thư)"]
+    meaningsEn: ["to take out", "to get out", "to submit (e.g. a thesis)", "to turn in", "to send (e.g. a letter)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.dekakeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1598550"
+    written: 出かける
+    reading: でかける
+    meaningsVi: ["đi ra ngoài (đi chơi, đi có việc)"]
+    meaningsEn: ["to go out (e.g. on an excursion or outing)", "to leave", "to depart"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.ireru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1465610"
+    written: 入れる
+    reading: いれる
+    meaningsVi: ["cho vào", "bỏ vào"]
+    meaningsEn: ["to put in", "to let in", "to take in"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.akeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1202450"
+    written: 開ける
+    reading: あける
+    meaningsVi: ["mở (cửa, hộp)"]
+    meaningsEn: ["to open (a door, etc.)", "to unwrap (e.g. parcel, package)", "to unlock"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Mình mở cửa: ドアを開ける. Cửa mở ra: ドアが開く."
+  - key: ja.word.aku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1586270"
+    written: 開く
+    reading: あく
+    meaningsVi: ["mở ra (cửa)", "mở cửa (cửa hàng)"]
+    meaningsEn: ["to open (e.g. doors)"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Cửa mở ra: ドアが開く. Mình mở cửa: ドアを開ける."
+  - key: ja.word.shimeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1508590"
+    written: 閉める
+    reading: しめる
+    meaningsVi: ["đóng (cửa, nắp)"]
+    meaningsEn: ["to close", "to shut"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.shimaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1436560"
+    written: 閉まる
+    reading: しまる
+    meaningsVi: ["đóng lại (cửa)", "đóng cửa (cửa hàng)"]
+    meaningsEn: ["to be shut", "to close", "to be closed"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Cửa đóng lại: ドアが閉まる. Mình đóng cửa: ドアを閉める."
+  - key: ja.word.tsukeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1610400"
+    reading: つける
+    meaningsVi: ["bật (đèn, máy)"]
+    meaningsEn: ["to turn on", "to switch on", "to light up"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.tsuku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1441400"
+    reading: つく
+    meaningsVi: ["sáng lên (đèn)", "được bật"]
+    meaningsEn: ["to be turned on (of a light, appliance, etc.)", "to come on"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Đèn sáng: 電気がつく. Mình bật đèn: 電気をつける."
+  - key: ja.word.kesu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1350110"
+    written: 消す
+    reading: けす
+    meaningsVi: ["tắt (đèn, máy)", "xoá"]
+    meaningsEn: ["to turn off (a light, TV, heater, etc.)", "to switch off", "to erase", "to rub out"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kieru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1350040"
+    written: 消える
+    reading: きえる
+    meaningsVi: ["tắt (đèn, lửa tự tắt)", "biến mất"]
+    meaningsEn: ["to go out (of a fire, light, etc.)", "to die", "to disappear", "to vanish"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Mình tắt: 電気を消す. Đèn tự tắt: 電気が消える."
+  - key: ja.word.hajimaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1307500"
+    written: 始まる
+    reading: はじまる
+    meaningsVi: ["bắt đầu (sự việc)"]
+    meaningsEn: ["to begin", "to start", "to commence"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.hajimeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1307550"
+    written: 始める
+    reading: はじめる
+    meaningsVi: ["bắt đầu (làm gì)"]
+    meaningsEn: ["to start", "to begin", "to commence"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.owaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1589600"
+    written: 終わる
+    reading: おわる
+    meaningsVi: ["kết thúc", "xong"]
+    meaningsEn: ["to end", "to come to an end", "to finish"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.aruku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1514320"
+    written: 歩く
+    reading: あるく
+    meaningsVi: ["đi bộ"]
+    meaningsEn: ["to walk"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.hashiru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1402540"
+    written: 走る
+    reading: はしる
+    meaningsVi: ["chạy"]
+    meaningsEn: ["to run"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 1 (đổi る → り + ます): 走ります."
+  - key: ja.word.noru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1355120"
+    written: 乗る
+    reading: のる
+    meaningsVi: ["lên (xe, tàu)", "đi (xe, tàu)"]
+    meaningsEn: ["to get on (train, plane, bus, ship, etc.)", "to get in", "to board"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.oriru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1589500"
+    written: 降りる
+    reading: おりる
+    meaningsVi: ["xuống (xe, tàu)"]
+    meaningsEn: ["to alight (e.g. from bus)", "to get off", "to disembark"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.magaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1239730"
+    written: 曲がる
+    reading: まがる
+    meaningsVi: ["rẽ", "quẹo"]
+    meaningsEn: ["to turn"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.wataru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1444680"
+    written: 渡る
+    reading: わたる
+    meaningsVi: ["đi qua (đường, cầu)"]
+    meaningsEn: ["to cross over", "to go across"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.tomaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1310620"
+    written: 止まる
+    reading: とまる
+    meaningsVi: ["dừng lại (xe, người tự dừng)"]
+    meaningsEn: ["to stop (moving)", "to come to a stop"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Xe dừng lại: 車が止まる. Mình dừng xe: 車を止める."
+  - key: ja.word.tomeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1310670"
+    written: 止める
+    reading: とめる
+    meaningsVi: ["dừng (xe, máy)", "đỗ (xe)"]
+    meaningsEn: ["to stop", "to turn off", "to park"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.tsuku-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1422970"
+    written: 着く
+    reading: つく
+    meaningsVi: ["đến nơi"]
+    meaningsEn: ["to arrive at", "to reach"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.tobu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1429700"
+    written: 飛ぶ
+    reading: とぶ
+    meaningsVi: ["bay"]
+    meaningsEn: ["to fly", "to soar"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.oyogu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1174340"
+    written: 泳ぐ
+    reading: およぐ
+    meaningsVi: ["bơi"]
+    meaningsEn: ["to swim"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.noboru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1352570"
+    written: 登る
+    reading: のぼる
+    meaningsVi: ["leo (núi)"]
+    meaningsEn: ["to ascend", "to go up", "to climb"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.isogu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1228650"
+    written: 急ぐ
+    reading: いそぐ
+    meaningsVi: ["vội, làm nhanh lên"]
+    meaningsEn: ["to hurry", "to rush", "to hasten"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.yasumu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1227560"
+    written: 休む
+    reading: やすむ
+    meaningsVi: ["nghỉ", "nghỉ ngơi"]
+    meaningsEn: ["to rest", "to have a break", "to be absent", "to take a day off"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.sumu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1334040"
+    written: 住む
+    reading: すむ
+    meaningsVi: ["sống", "ở"]
+    meaningsEn: ["to live (of humans)", "to reside", "to inhabit"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nói đang sống ở đâu: 〜に住んでいます."
+  - key: ja.word.tomaru-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1474850"
+    written: 泊まる
+    reading: とまる
+    meaningsVi: ["trọ lại", "ngủ lại"]
+    meaningsEn: ["to stay at (e.g. hotel)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1411160"
+    written: 貸す
+    reading: かす
+    meaningsVi: ["cho mượn", "cho vay"]
+    meaningsEn: ["to lend", "to loan"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kariru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1323560"
+    written: 借りる
+    reading: かりる
+    meaningsVi: ["mượn", "vay", "thuê"]
+    meaningsEn: ["to borrow", "to rent", "to hire"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kaesu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1512130"
+    written: 返す
+    reading: かえす
+    meaningsVi: ["trả lại"]
+    meaningsEn: ["to return (something)", "to restore", "to put back"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.ageru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1352320"
+    reading: あげる
+    meaningsVi: ["cho, tặng (người khác)"]
+    meaningsEn: ["to give"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Mình cho người khác: あげる. Người khác cho mình: くれる."
+  - key: ja.word.morau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1535910"
+    reading: もらう
+    meaningsVi: ["nhận", "được cho"]
+    meaningsEn: ["to receive", "to take", "to accept"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kureru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1269130"
+    reading: くれる
+    meaningsVi: ["cho, tặng (mình)"]
+    meaningsEn: ["to give", "to let (one) have"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Người khác cho mình: くれる. Mình cho người khác: あげる."
+  - key: ja.word.uru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1473950"
+    written: 売る
+    reading: うる
+    meaningsVi: ["bán"]
+    meaningsEn: ["to sell"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.harau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1501620"
+    written: 払う
+    reading: はらう
+    meaningsVi: ["trả tiền"]
+    meaningsEn: ["to pay (e.g. money, bill)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.okuru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1402730"
+    written: 送る
+    reading: おくる
+    meaningsVi: ["gửi"]
+    meaningsEn: ["to send", "to dispatch", "to forward"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.motsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1315720"
+    written: 持つ
+    reading: もつ
+    meaningsVi: ["cầm", "mang", "có"]
+    meaningsEn: ["to hold (in one's hand)", "to take", "to possess", "to have"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.toru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1326980"
+    written: 取る
+    reading: とる
+    meaningsVi: ["lấy", "cầm lấy"]
+    meaningsEn: ["to take", "to pick up", "to grab"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.toru-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1298790"
+    written: 撮る
+    reading: とる
+    meaningsVi: ["chụp (ảnh)", "quay (phim)"]
+    meaningsEn: ["to take (a photograph)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.oku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1421850"
+    written: 置く
+    reading: おく
+    meaningsVi: ["đặt", "để"]
+    meaningsEn: ["to put", "to place"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.osu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1180470"
+    written: 押す
+    reading: おす
+    meaningsVi: ["ấn", "đẩy"]
+    meaningsEn: ["to push", "to thrust", "to press (down)", "to push (e.g. a button)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.hiku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1169250"
+    written: 引く
+    reading: ひく
+    meaningsVi: ["kéo"]
+    meaningsEn: ["to pull", "to tug", "to lead (e.g. a horse)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kiru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1384830"
+    written: 切る
+    reading: きる
+    meaningsVi: ["cắt"]
+    meaningsEn: ["to cut", "to cut through", "to perform (surgery)"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 1 (đổi る → り + ます): 切ります. Khác 着る (mặc): 着ます."
+  - key: ja.word.arau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1390930"
+    written: 洗う
+    reading: あらう
+    meaningsVi: ["rửa", "giặt"]
+    meaningsEn: ["to wash", "to cleanse", "to rinse"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.migaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1523940"
+    written: 磨く
+    reading: みがく
+    meaningsVi: ["đánh (răng)", "đánh bóng"]
+    meaningsEn: ["to brush (teeth)", "to polish", "to shine"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.abiru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1547450"
+    written: 浴びる
+    reading: あびる
+    meaningsVi: ["tắm (vòi hoa sen)"]
+    meaningsEn: ["to dash over oneself (e.g. water)", "to take (e.g. shower)", "to bask in (e.g. the sun)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kiru-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1423000"
+    written: 着る
+    reading: きる
+    meaningsVi: ["mặc (áo, đồ liền thân)"]
+    meaningsEn: ["to wear (from the shoulders down)", "to put on"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 2 (bỏ る + ます): 着ます. Khác 切る (cắt): 切ります."
+  - key: ja.word.haku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1607260"
+    reading: はく
+    meaningsVi: ["mặc (quần, váy)", "đi (giày, tất)"]
+    meaningsEn: ["to put on (lower-body clothing, e.g. pants, skirt, footwear)", "to wear"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.nugu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1416400"
+    written: 脱ぐ
+    reading: ぬぐ
+    meaningsVi: ["cởi"]
+    meaningsEn: ["to take off (clothes, shoes, etc.)", "to undress"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kaburu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1484330"
+    reading: かぶる
+    meaningsVi: ["đội (mũ)"]
+    meaningsEn: ["to put on (one's head)", "to wear", "to have on"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kakeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1207610"
+    reading: かける
+    meaningsVi: ["treo", "đeo (kính)", "gọi (điện thoại)"]
+    meaningsEn: ["to hang up (e.g. a coat, a picture on the wall)", "to let hang", "to put on (glasses, etc.)", "to wear (a necklace, etc.)", "to make (a call)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.kakaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1207590"
+    reading: かかる
+    meaningsVi: ["mất, tốn (thời gian, tiền)"]
+    meaningsEn: ["to take (a resource, e.g. time or money)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.suu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1228260"
+    written: 吸う
+    reading: すう
+    meaningsVi: ["hút (thuốc)", "hít"]
+    meaningsEn: ["to breathe in", "to inhale", "to smoke (a cigarette, etc.)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.hiku-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1419370"
+    written: 弾く
+    reading: ひく
+    meaningsVi: ["chơi (đàn)"]
+    meaningsEn: ["to play (a stringed or keyboard instrument)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.utau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1588120"
+    written: 歌う
+    reading: うたう
+    meaningsVi: ["hát"]
+    meaningsEn: ["to sing"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.tetsudau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1328190"
+    written: 手伝う
+    reading: てつだう
+    meaningsVi: ["giúp đỡ"]
+    meaningsEn: ["to help", "to assist", "to aid"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.miseru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1259210"
+    written: 見せる
+    reading: みせる
+    meaningsVi: ["cho xem"]
+    meaningsEn: ["to show", "to display"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.narabu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1508380"
+    written: 並ぶ
+    reading: ならぶ
+    meaningsVi: ["xếp hàng", "được xếp cạnh nhau"]
+    meaningsEn: ["to line up", "to stand in a line"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.tanomu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1548370"
+    written: 頼む
+    reading: たのむ
+    meaningsVi: ["nhờ", "gọi món"]
+    meaningsEn: ["to request", "to ask", "to order"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.komaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1289590"
+    written: 困る
+    reading: こまる
+    meaningsVi: ["gặp khó khăn", "khó xử"]
+    meaningsEn: ["to be troubled", "to have difficulty", "to be in a fix"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.tsukareru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1483740"
+    written: 疲れる
+    reading: つかれる
+    meaningsVi: ["mệt"]
+    meaningsEn: ["to get tired", "to tire", "to get fatigued"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.warau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1351360"
+    written: 笑う
+    reading: わらう
+    meaningsVi: ["cười"]
+    meaningsEn: ["to laugh"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.naku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1229840"
+    written: 泣く
+    reading: なく
+    meaningsVi: ["khóc"]
+    meaningsEn: ["to cry", "to shed tears", "to weep"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.umareru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1378690"
+    written: 生まれる
+    reading: うまれる
+    meaningsVi: ["được sinh ra", "ra đời"]
+    meaningsEn: ["to be born"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.shinu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1310730"
+    written: 死ぬ
+    reading: しぬ
+    meaningsVi: ["chết"]
+    meaningsEn: ["to die", "to pass away"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.furu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1282790"
+    written: 降る
+    reading: ふる
+    meaningsVi: ["rơi (mưa, tuyết)"]
+    meaningsEn: ["to fall (of rain, snow, ash, etc.)", "to come down"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.hareru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1376470"
+    written: 晴れる
+    reading: はれる
+    meaningsVi: ["trời quang ra", "trời hửng nắng"]
+    meaningsEn: ["to clear up", "to clear away", "to be sunny"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.fuku-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1370760"
+    written: 吹く
+    reading: ふく
+    meaningsVi: ["thổi (gió)"]
+    meaningsEn: ["to blow (of the wind)"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.saku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1297210"
+    written: 咲く
+    reading: さく
+    meaningsVi: ["nở (hoa)"]
+    meaningsEn: ["to bloom", "to flower", "to blossom"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.naru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1375610"
+    reading: なる
+    meaningsVi: ["trở nên", "trở thành"]
+    meaningsEn: ["to become", "to get", "to grow"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.dekiru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1340450"
+    reading: できる
+    meaningsVi: ["có thể làm được", "biết (tiếng, môn thể thao)", "xong, hoàn thành"]
+    meaningsEn: ["to be able to do", "to be possible", "to be finished", "to be completed"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.iru-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1546640"
+    written: 要る
+    reading: いる
+    meaningsVi: ["cần"]
+    meaningsEn: ["to be needed", "to be necessary", "to be required"]
+    partOfSpeech: [verb]
+    level: n5
+    note: "Nhóm 1 (đổi る → り + ます): 要ります. Khác いる (có, ở): います."
+  - key: ja.word.chigau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1158880"
+    written: 違う
+    reading: ちがう
+    meaningsVi: ["khác", "sai, không phải"]
+    meaningsEn: ["to differ (from)", "to be different", "to be wrong", "to be incorrect"]
+    partOfSpeech: [verb]
+    level: n5
+  - key: ja.word.nakusu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1529530"
+    reading: なくす
+    meaningsVi: ["làm mất", "đánh mất"]
+    meaningsEn: ["to lose (something)"]
+    partOfSpeech: [verb]
+    level: n5

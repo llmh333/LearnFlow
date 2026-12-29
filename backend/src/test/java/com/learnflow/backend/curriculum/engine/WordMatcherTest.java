@@ -72,6 +72,15 @@ class WordMatcherTest {
     }
 
     @Test
+    void aOneCharacterReadingIsNotTheWord_butItsWrittenFormIs() {
+        Candidate tooth = new Candidate(7, "歯", "は");
+
+        assertThat(WordMatcher.wordAt("私は学生です。", 1, List.of(WATASHI, tooth))).isEmpty();
+        assertThat(WordMatcher.wordAt("歯が痛い。", 0, List.of(WATASHI, tooth)))
+                .contains(new Match(0, 1, 7));
+    }
+
+    @Test
     void startCharacters_coverEveryPositionAWordCouldStartFrom() {
         assertThat(WordMatcher.startCharacters("私は学生です。", 3)).containsExactly("私", "は", "学", "生");
     }

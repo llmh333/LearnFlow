@@ -88,9 +88,10 @@ class DictionaryIntegrationTest extends AbstractIntegrationTest {
                 .extracting(LevelCountResponse::level)
                 .startsWith("N5", "N4", "N3", "N2", "N1");
         long n5 = levels.getFirst().wordCount();
-        // The JLPT lists of V22/V23 (drafts, visible under the test profile).
+        // The course words plus LearnFlow's own N5 list.
         assertThat(n5).isGreaterThan(700);
-        assertThat(levels.get(1).wordCount()).isGreaterThan(600);
+        // V68 dropped the unlicensed N4 list and no word is marked N4 yet (D111).
+        assertThat(search("level=N4").totalElements()).isEqualTo(levels.get(1).wordCount());
 
         WordPage page = search("level=n5&size=50");
         assertThat(page.content()).hasSize(50);

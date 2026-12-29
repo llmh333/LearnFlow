@@ -1,0 +1,1407 @@
+# N5 words chosen by LearnFlow by topic and everyday use, looked up in JMdict (D111). No exam list was
+# used, so the level is an estimate. They are for the dictionary and tap-to-look-up; no lesson teaches
+# them yet.
+words:
+  # adjectives
+  - key: ja.word.ii
+    status: reviewed
+    source: jmdict
+    sourceRef: "2820690"
+    reading: いい
+    meaningsVi: ["tốt", "được"]
+    meaningsEn: ["good", "excellent", "OK", "all right"]
+    partOfSpeech: [i-adjective]
+    level: n5
+    note: "Phủ định và quá khứ chia từ よい: よくない, よかった."
+  - key: ja.word.warui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1151260"
+    written: 悪い
+    reading: わるい
+    meaningsVi: ["xấu", "tồi"]
+    meaningsEn: ["bad", "poor", "undesirable"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.nagai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1429750"
+    written: 長い
+    reading: ながい
+    meaningsVi: ["dài"]
+    meaningsEn: ["long (distance, length)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.mijikai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1418620"
+    written: 短い
+    reading: みじかい
+    meaningsVi: ["ngắn"]
+    meaningsEn: ["short"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.hiroi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1278410"
+    written: 広い
+    reading: ひろい
+    meaningsVi: ["rộng"]
+    meaningsEn: ["spacious", "vast", "wide"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.semai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1237680"
+    written: 狭い
+    reading: せまい
+    meaningsVi: ["hẹp", "chật"]
+    meaningsEn: ["narrow", "confined", "small"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.akarui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1532350"
+    written: 明るい
+    reading: あかるい
+    meaningsVi: ["sáng", "vui vẻ (tính cách)"]
+    meaningsEn: ["light", "bright", "cheerful"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.kurai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1154330"
+    written: 暗い
+    reading: くらい
+    meaningsVi: ["tối"]
+    meaningsEn: ["dark", "gloomy", "murky"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.omoi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1335750"
+    written: 重い
+    reading: おもい
+    meaningsVi: ["nặng"]
+    meaningsEn: ["heavy", "weighty"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.karui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1252560"
+    written: 軽い
+    reading: かるい
+    meaningsVi: ["nhẹ"]
+    meaningsEn: ["light (i.e. not heavy)", "feeling light (i.e. offering little resistance, moving easily)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.hayai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1404975"
+    written: 早い
+    reading: はやい
+    meaningsVi: ["sớm"]
+    meaningsEn: ["early", "soon", "earlier than usual"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.hayai-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1404975"
+    written: 速い
+    reading: はやい
+    meaningsVi: ["nhanh"]
+    meaningsEn: ["fast", "quick", "rapid"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.osoi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1421970"
+    written: 遅い
+    reading: おそい
+    meaningsVi: ["chậm", "muộn"]
+    meaningsEn: ["slow", "late"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.chikai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1242130"
+    written: 近い
+    reading: ちかい
+    meaningsVi: ["gần"]
+    meaningsEn: ["near", "close", "short (distance)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.tooi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1177800"
+    written: 遠い
+    reading: とおい
+    meaningsVi: ["xa"]
+    meaningsEn: ["far", "distant", "far away"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.ooi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1407460"
+    written: 多い
+    reading: おおい
+    meaningsVi: ["nhiều"]
+    meaningsEn: ["many", "numerous", "a lot"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.sukunai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1348910"
+    written: 少ない
+    reading: すくない
+    meaningsVi: ["ít"]
+    meaningsEn: ["few", "little", "small (amount)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.futoi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1408180"
+    written: 太い
+    reading: ふとい
+    meaningsVi: ["to, mập (vật dài, tròn)"]
+    meaningsEn: ["fat", "thick"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.hosoi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1295510"
+    written: 細い
+    reading: ほそい
+    meaningsVi: ["mảnh", "thon"]
+    meaningsEn: ["thin", "slender", "fine"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.atsui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1275320"
+    written: 厚い
+    reading: あつい
+    meaningsVi: ["dày"]
+    meaningsEn: ["thick", "deep", "heavy"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.usui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1475480"
+    written: 薄い
+    reading: うすい
+    meaningsVi: ["mỏng", "nhạt"]
+    meaningsEn: ["thin (of an object)", "watery", "thin"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.tsuyoi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1236070"
+    written: 強い
+    reading: つよい
+    meaningsVi: ["mạnh"]
+    meaningsEn: ["strong", "potent", "competent"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.yowai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1324520"
+    written: 弱い
+    reading: よわい
+    meaningsVi: ["yếu"]
+    meaningsEn: ["weak", "frail", "delicate"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.wakai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1324300"
+    written: 若い
+    reading: わかい
+    meaningsVi: ["trẻ"]
+    meaningsEn: ["young", "youthful"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.atsui-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1343460"
+    written: 暑い
+    reading: あつい
+    meaningsVi: ["nóng (thời tiết)"]
+    meaningsEn: ["hot", "warm", "sultry"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.atsui-3
+    status: reviewed
+    source: jmdict
+    sourceRef: "1467720"
+    written: 熱い
+    reading: あつい
+    meaningsVi: ["nóng (đồ vật, đồ ăn)"]
+    meaningsEn: ["hot (to the touch)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.atatakai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1586420"
+    written: 暖かい
+    reading: あたたかい
+    meaningsVi: ["ấm áp"]
+    meaningsEn: ["warm", "mild", "(pleasantly) hot"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.suzushii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1554370"
+    written: 涼しい
+    reading: すずしい
+    meaningsVi: ["mát mẻ"]
+    meaningsEn: ["cool", "refreshing"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.tsumetai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1556730"
+    written: 冷たい
+    reading: つめたい
+    meaningsVi: ["lạnh (đồ vật, đồ uống)"]
+    meaningsEn: ["cold (to the touch)", "chilly", "icy"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.amai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1213400"
+    written: 甘い
+    reading: あまい
+    meaningsVi: ["ngọt"]
+    meaningsEn: ["sweet-tasting", "sweet", "sugary"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.karai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1365850"
+    written: 辛い
+    reading: からい
+    meaningsVi: ["cay"]
+    meaningsEn: ["spicy", "hot"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.nigai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1244310"
+    written: 苦い
+    reading: にがい
+    meaningsVi: ["đắng"]
+    meaningsEn: ["bitter (taste)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.mazui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1495000"
+    reading: まずい
+    meaningsVi: ["dở", "không ngon"]
+    meaningsEn: ["bad(-tasting)", "unpalatable", "unsavoury"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.hikui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1434180"
+    written: 低い
+    reading: ひくい
+    meaningsVi: ["thấp"]
+    meaningsEn: ["low (position)", "low (rank, degree, value, etc.)", "short (height)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.marui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1604230"
+    written: 丸い
+    reading: まるい
+    meaningsVi: ["tròn"]
+    meaningsEn: ["round", "circular", "spherical"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.tanoshii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1207240"
+    written: 楽しい
+    reading: たのしい
+    meaningsVi: ["vui (chuyến đi, buổi tiệc…)"]
+    meaningsEn: ["enjoyable", "fun", "pleasant"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.ureshii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1219510"
+    reading: うれしい
+    meaningsVi: ["vui mừng (cảm xúc của mình)"]
+    meaningsEn: ["happy", "glad", "pleased"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.kanashii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1483190"
+    written: 悲しい
+    reading: かなしい
+    meaningsVi: ["buồn"]
+    meaningsEn: ["sad", "miserable", "unhappy"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.tsumaranai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1008190"
+    reading: つまらない
+    meaningsVi: ["chán", "nhạt nhẽo"]
+    meaningsEn: ["dull", "uninteresting", "boring"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.isogashii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1519290"
+    written: 忙しい
+    reading: いそがしい
+    meaningsVi: ["bận"]
+    meaningsEn: ["busy", "occupied", "hectic"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.nemui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1529330"
+    written: 眠い
+    reading: ねむい
+    meaningsVi: ["buồn ngủ"]
+    meaningsEn: ["sleepy", "drowsy", "somnolent"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.itai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1432680"
+    written: 痛い
+    reading: いたい
+    meaningsVi: ["đau"]
+    meaningsEn: ["painful", "sore"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.abunai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1218380"
+    written: 危ない
+    reading: あぶない
+    meaningsVi: ["nguy hiểm"]
+    meaningsEn: ["dangerous", "risky", "hazardous"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.kitanai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1178940"
+    written: 汚い
+    reading: きたない
+    meaningsVi: ["bẩn"]
+    meaningsEn: ["dirty", "filthy", "foul"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.kawaii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1577200"
+    reading: かわいい
+    meaningsVi: ["dễ thương", "đáng yêu"]
+    meaningsEn: ["cute", "adorable", "charming"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.yasashii-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1539040"
+    written: 優しい
+    reading: やさしい
+    meaningsVi: ["hiền", "tốt bụng", "dịu dàng"]
+    meaningsEn: ["tender", "kind", "gentle"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.urusai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1481920"
+    reading: うるさい
+    meaningsVi: ["ồn ào", "phiền"]
+    meaningsEn: ["noisy", "loud"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.akai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1383240"
+    written: 赤い
+    reading: あかい
+    meaningsVi: ["đỏ"]
+    meaningsEn: ["red", "crimson", "scarlet"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.aoi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1381390"
+    written: 青い
+    reading: あおい
+    meaningsVi: ["xanh dương", "xanh (đèn giao thông)"]
+    meaningsEn: ["blue", "azure", "green"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.shiroi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1474910"
+    written: 白い
+    reading: しろい
+    meaningsVi: ["trắng"]
+    meaningsEn: ["white"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.kuroi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1287420"
+    written: 黒い
+    reading: くろい
+    meaningsVi: ["đen"]
+    meaningsEn: ["black"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.kiiroi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1182030"
+    written: 黄色い
+    reading: きいろい
+    meaningsVi: ["vàng (màu)"]
+    meaningsEn: ["yellow"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.nai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1529520"
+    reading: ない
+    meaningsVi: ["không có"]
+    meaningsEn: ["nonexistent", "not being (there)"]
+    partOfSpeech: [i-adjective]
+    level: n5
+  - key: ja.word.jouzu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1353320"
+    written: 上手
+    reading: じょうず
+    meaningsVi: ["giỏi"]
+    meaningsEn: ["skillful", "skilled", "proficient"]
+    partOfSpeech: [na-adjective]
+    level: n5
+    note: "Không dùng để khen chính mình."
+  - key: ja.word.heta
+    status: reviewed
+    source: jmdict
+    sourceRef: "1185200"
+    written: 下手
+    reading: へた
+    meaningsVi: ["kém", "không giỏi"]
+    meaningsEn: ["unskillful", "poor", "awkward"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.daisuki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1413660"
+    written: 大好き
+    reading: だいすき
+    meaningsVi: ["rất thích"]
+    meaningsEn: ["liking very much", "loving (something or someone)", "adoring"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.taisetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1414340"
+    written: 大切
+    reading: たいせつ
+    meaningsVi: ["quan trọng", "quý giá"]
+    meaningsEn: ["important", "significant", "precious", "valuable"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.daijoubu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1414150"
+    written: 大丈夫
+    reading: だいじょうぶ
+    meaningsVi: ["không sao", "ổn"]
+    meaningsEn: ["all right", "OK", "problem-free"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.taihen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1415000"
+    written: 大変
+    reading: たいへん
+    meaningsVi: ["vất vả", "khó khăn"]
+    meaningsEn: ["serious", "grave", "difficult", "hard"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.kantan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1214330"
+    written: 簡単
+    reading: かんたん
+    meaningsVi: ["đơn giản", "dễ"]
+    meaningsEn: ["simple", "easy", "uncomplicated"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.shinsetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1365250"
+    written: 親切
+    reading: しんせつ
+    meaningsVi: ["tử tế", "tốt bụng"]
+    meaningsEn: ["kind", "gentle", "considerate"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.joubu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1580480"
+    written: 丈夫
+    reading: じょうぶ
+    meaningsVi: ["bền, chắc", "khoẻ mạnh"]
+    meaningsEn: ["strong", "solid", "durable", "healthy"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.hima
+    status: reviewed
+    source: jmdict
+    sourceRef: "1577280"
+    written: 暇
+    reading: ひま
+    meaningsVi: ["rảnh", "rảnh rỗi"]
+    meaningsEn: ["free", "not busy", "spare time", "free time"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.iya
+    status: reviewed
+    source: jmdict
+    sourceRef: "1587610"
+    written: 嫌
+    reading: いや
+    meaningsVi: ["không muốn", "khó chịu, ghét"]
+    meaningsEn: ["disliking", "not wanting", "unwilling (to do)"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.iroiro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1587850"
+    reading: いろいろ
+    meaningsVi: ["nhiều loại", "đủ thứ"]
+    meaningsEn: ["various", "a variety of", "all sorts of"]
+    partOfSpeech: [na-adjective]
+    level: n5
+  - key: ja.word.onaji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1451750"
+    written: 同じ
+    reading: おなじ
+    meaningsVi: ["giống nhau", "cùng"]
+    meaningsEn: ["same", "identical", "equal"]
+    partOfSpeech: [na-adjective]
+    level: n5
+    note: "Đứng trước danh từ thì không thêm な: 同じ本."
+  # adverbs, conjunctions, question words
+  - key: ja.word.totemo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1008630"
+    reading: とても
+    meaningsVi: ["rất"]
+    meaningsEn: ["very", "awfully", "exceedingly"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.amari
+    status: reviewed
+    source: jmdict
+    sourceRef: "1584930"
+    reading: あまり
+    meaningsVi: ["không … lắm (đi với phủ định)"]
+    meaningsEn: ["(not) very", "(not) much"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.zenzen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1395620"
+    written: 全然
+    reading: ぜんぜん
+    meaningsVi: ["hoàn toàn không (đi với phủ định)"]
+    meaningsEn: ["(not) at all", "(not) in the slightest"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.takusan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1415870"
+    reading: たくさん
+    meaningsVi: ["nhiều"]
+    meaningsEn: ["a lot", "lots", "plenty"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.sukoshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1348870"
+    written: 少し
+    reading: すこし
+    meaningsVi: ["một chút", "một ít"]
+    meaningsEn: ["a little", "a bit", "a small amount"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.yoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1605870"
+    reading: よく
+    meaningsVi: ["hay, thường", "kỹ, rõ"]
+    meaningsEn: ["frequently", "often", "nicely", "properly"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.mou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1012480"
+    reading: もう
+    meaningsVi: ["đã … rồi", "nữa (もう一つ)"]
+    meaningsEn: ["already", "yet", "further", "more"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.mada
+    status: reviewed
+    source: jmdict
+    sourceRef: "1527110"
+    reading: まだ
+    meaningsVi: ["vẫn còn", "chưa (đi với phủ định)"]
+    meaningsEn: ["still", "as yet", "(not) yet"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.mata
+    status: reviewed
+    source: jmdict
+    sourceRef: "1524930"
+    reading: また
+    meaningsVi: ["lại", "lần nữa"]
+    meaningsEn: ["again", "once more", "once again"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.sugu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1430610"
+    reading: すぐ
+    meaningsVi: ["ngay", "ngay lập tức"]
+    meaningsEn: ["immediately", "at once", "right away"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.yukkuri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1013050"
+    reading: ゆっくり
+    meaningsVi: ["chậm rãi", "thong thả"]
+    meaningsEn: ["slowly", "unhurriedly", "without haste"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.massugu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1580600"
+    reading: まっすぐ
+    meaningsVi: ["thẳng"]
+    meaningsEn: ["straight (ahead)", "direct", "upright"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.choudo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1427340"
+    reading: ちょうど
+    meaningsVi: ["vừa đúng", "vừa khít"]
+    meaningsEn: ["exactly", "precisely", "just"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.dandan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1597350"
+    reading: だんだん
+    meaningsVi: ["dần dần"]
+    meaningsEn: ["gradually", "by degrees", "little by little"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.tokidoki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1598680"
+    written: 時々
+    reading: ときどき
+    meaningsVi: ["thỉnh thoảng"]
+    meaningsEn: ["sometimes", "occasionally", "at times"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.itsumo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1188890"
+    reading: いつも
+    meaningsVi: ["luôn luôn", "lúc nào cũng"]
+    meaningsEn: ["always", "all the time", "at all times"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.tabun
+    status: reviewed
+    source: jmdict
+    sourceRef: "1407980"
+    written: 多分
+    reading: たぶん
+    meaningsVi: ["có lẽ"]
+    meaningsEn: ["probably", "likely", "perhaps"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.ichiban
+    status: reviewed
+    source: jmdict
+    sourceRef: "1165970"
+    written: 一番
+    reading: いちばん
+    meaningsVi: ["nhất", "số một"]
+    meaningsEn: ["best", "most", "number one", "first"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.hajimete
+    status: reviewed
+    source: jmdict
+    sourceRef: "1342550"
+    written: 初めて
+    reading: はじめて
+    meaningsVi: ["lần đầu tiên"]
+    meaningsEn: ["for the first time"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.atode
+    status: reviewed
+    source: jmdict
+    sourceRef: "1269350"
+    written: 後で
+    reading: あとで
+    meaningsVi: ["lát nữa", "sau đó"]
+    meaningsEn: ["later (on)", "afterwards"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.ato
+    status: reviewed
+    source: jmdict
+    sourceRef: "1269320"
+    written: 後
+    reading: あと
+    meaningsVi: ["sau", "phần còn lại"]
+    meaningsEn: ["after", "later", "remainder", "the rest"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hoka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1203260"
+    reading: ほか
+    meaningsVi: ["cái khác", "ngoài ra"]
+    meaningsEn: ["another (person or thing)", "other", "besides", "in addition to"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.isshoni
+    status: reviewed
+    source: jmdict
+    sourceRef: "1163420"
+    written: 一緒に
+    reading: いっしょに
+    meaningsVi: ["cùng nhau"]
+    meaningsEn: ["together (with)"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.mouichido
+    status: reviewed
+    source: jmdict
+    sourceRef: "2005860"
+    written: もう一度
+    reading: もういちど
+    meaningsVi: ["một lần nữa"]
+    meaningsEn: ["once more", "again"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.hontou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1523060"
+    written: 本当
+    reading: ほんとう
+    meaningsVi: ["thật", "sự thật"]
+    meaningsEn: ["truth", "reality", "actuality"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.zenbu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1396130"
+    written: 全部
+    reading: ぜんぶ
+    meaningsVi: ["tất cả", "toàn bộ"]
+    meaningsEn: ["all", "entire", "whole"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hanbun
+    status: reviewed
+    source: jmdict
+    sourceRef: "1479890"
+    written: 半分
+    reading: はんぶん
+    meaningsVi: ["một nửa"]
+    meaningsEn: ["half"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.minna
+    status: reviewed
+    source: jmdict
+    sourceRef: "1202150"
+    reading: みんな
+    meaningsVi: ["mọi người", "tất cả"]
+    meaningsEn: ["everyone", "everybody", "everything", "all"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.jibun
+    status: reviewed
+    source: jmdict
+    sourceRef: "1318610"
+    written: 自分
+    reading: じぶん
+    meaningsVi: ["bản thân", "tự mình"]
+    meaningsEn: ["myself", "yourself", "oneself"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.soshite
+    status: reviewed
+    source: jmdict
+    sourceRef: "1006730"
+    reading: そして
+    meaningsVi: ["và", "rồi"]
+    meaningsEn: ["and", "and then", "thus"]
+    partOfSpeech: [conjunction]
+    level: n5
+  - key: ja.word.sorekara
+    status: reviewed
+    source: jmdict
+    sourceRef: "1006980"
+    reading: それから
+    meaningsVi: ["sau đó", "và còn"]
+    meaningsEn: ["and then", "after that"]
+    partOfSpeech: [conjunction]
+    level: n5
+  - key: ja.word.demo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1008460"
+    reading: でも
+    meaningsVi: ["nhưng"]
+    meaningsEn: ["but", "however", "though"]
+    partOfSpeech: [conjunction]
+    level: n5
+  - key: ja.word.dakara
+    status: reviewed
+    source: jmdict
+    sourceRef: "1007310"
+    reading: だから
+    meaningsVi: ["vì vậy", "cho nên"]
+    meaningsEn: ["so", "therefore", "accordingly"]
+    partOfSpeech: [conjunction]
+    level: n5
+  - key: ja.word.jaa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1005900"
+    reading: じゃあ
+    meaningsVi: ["vậy thì"]
+    meaningsEn: ["then", "well", "so"]
+    partOfSpeech: [conjunction]
+    level: n5
+  - key: ja.word.dore
+    status: reviewed
+    source: jmdict
+    sourceRef: "1009290"
+    reading: どれ
+    meaningsVi: ["cái nào (trong ba cái trở lên)"]
+    meaningsEn: ["which (of three or more)"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.dono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1920240"
+    reading: どの
+    meaningsVi: ["… nào (đứng trước danh từ)"]
+    meaningsEn: ["which", "what (way)"]
+    partOfSpeech: [pre-noun adjectival]
+    level: n5
+  - key: ja.word.dou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1008910"
+    reading: どう
+    meaningsVi: ["như thế nào", "thế nào"]
+    meaningsEn: ["how", "in what way", "how about"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.donna
+    status: reviewed
+    source: jmdict
+    sourceRef: "1009330"
+    reading: どんな
+    meaningsVi: ["như thế nào (đứng trước danh từ)", "loại nào"]
+    meaningsEn: ["what kind of", "what sort of", "what"]
+    partOfSpeech: [pre-noun adjectival]
+    level: n5
+  - key: ja.word.doushite
+    status: reviewed
+    source: jmdict
+    sourceRef: "1466940"
+    reading: どうして
+    meaningsVi: ["tại sao"]
+    meaningsEn: ["why", "for what reason", "for what purpose"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.naze
+    status: reviewed
+    source: jmdict
+    sourceRef: "1577120"
+    reading: なぜ
+    meaningsVi: ["tại sao, vì sao"]
+    meaningsEn: ["why", "how", "for what reason"]
+    partOfSpeech: [adverb]
+    level: n5
+    note: "Trong hội thoại hay dùng どうして hơn."
+  - key: ja.word.nanika
+    status: reviewed
+    source: jmdict
+    sourceRef: "1188270"
+    written: 何か
+    reading: なにか
+    meaningsVi: ["cái gì đó"]
+    meaningsEn: ["something", "some", "any"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.dareka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1416840"
+    written: 誰か
+    reading: だれか
+    meaningsVi: ["ai đó"]
+    meaningsEn: ["someone", "somebody"]
+    partOfSpeech: [pronoun]
+    level: n5
+  # numbers and counters
+  - key: ja.word.zero
+    status: reviewed
+    source: jmdict
+    sourceRef: "2839962"
+    reading: ゼロ
+    meaningsVi: ["số không"]
+    meaningsEn: ["zero", "0", "nought"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ban-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "2022640"
+    written: ～番
+    reading: ばん
+    meaningsVi: ["số …", "thứ … (thứ tự)"]
+    meaningsEn: ["number (in a series)"]
+    partOfSpeech: [counter]
+    level: n5
+  - key: ja.word.kai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1199330"
+    written: ～回
+    reading: かい
+    meaningsVi: ["… lần"]
+    meaningsEn: ["counter for occurrences"]
+    partOfSpeech: [counter]
+    level: n5
+    note: "Đổi âm tuỳ số: いっかい, にかい, ろっかい."
+  - key: ja.word.kai-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1203020"
+    written: ～階
+    reading: かい
+    meaningsVi: ["tầng …"]
+    meaningsEn: ["storey", "story", "floor"]
+    partOfSpeech: [counter]
+    level: n5
+    note: "Đổi âm tuỳ số: いっかい, にかい, さんがい."
+  - key: ja.word.ko
+    status: reviewed
+    source: jmdict
+    sourceRef: "1264740"
+    written: ～個
+    reading: こ
+    meaningsVi: ["… cái, … viên (đếm vật nhỏ)"]
+    meaningsEn: ["counter for (small) things or pieces"]
+    partOfSpeech: [counter]
+    level: n5
+    note: "Đổi âm tuỳ số: いっこ, にこ, ろっこ."
+  - key: ja.word.mai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1524610"
+    written: ～枚
+    reading: まい
+    meaningsVi: ["… tờ, … tấm (đếm vật mỏng)"]
+    meaningsEn: ["counter for thin, flat objects (e.g. sheets of paper, plates, coins)"]
+    partOfSpeech: [counter]
+    level: n5
+  - key: ja.word.hon-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1522150"
+    written: ～本
+    reading: ほん
+    meaningsVi: ["… cái, … chai (đếm vật dài)"]
+    meaningsEn: ["counter for long, thin objects (sticks, tubes, strings, bottles, pillars, rivers, rail lines, etc.)"]
+    partOfSpeech: [counter]
+    level: n5
+    note: "Đổi âm tuỳ số: いっぽん, にほん, さんぼん."
+  - key: ja.word.hiki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1583370"
+    written: ～匹
+    reading: ひき
+    meaningsVi: ["… con (đếm con vật nhỏ)"]
+    meaningsEn: ["counter for small animals"]
+    partOfSpeech: [counter]
+    level: n5
+    note: "Đổi âm tuỳ số: いっぴき, にひき, さんびき."
+  - key: ja.word.dai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1412560"
+    written: ～台
+    reading: だい
+    meaningsVi: ["… chiếc (đếm xe, máy)"]
+    meaningsEn: ["counter for machines and vehicles"]
+    partOfSpeech: [counter]
+    level: n5
+  - key: ja.word.satsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1298520"
+    written: ～冊
+    reading: さつ
+    meaningsVi: ["… quyển (đếm sách)"]
+    meaningsEn: ["counter for books"]
+    partOfSpeech: [counter]
+    level: n5
+    note: "Đổi âm tuỳ số: いっさつ, にさつ, はっさつ."
+  - key: ja.word.hai
+    status: reviewed
+    source: jmdict
+    sourceRef: "2019640"
+    written: ～杯
+    reading: はい
+    meaningsVi: ["… cốc, … bát"]
+    meaningsEn: ["counter for cupfuls, bowlfuls, spoonfuls, etc."]
+    partOfSpeech: [counter]
+    level: n5
+    note: "Đổi âm tuỳ số: いっぱい, にはい, さんばい."
+  - key: ja.word.do
+    status: reviewed
+    source: jmdict
+    sourceRef: "1445160"
+    written: ～度
+    reading: ど
+    meaningsVi: ["… độ", "… lần"]
+    meaningsEn: ["degree (angle, temperature, scale, etc.)", "counter for occurrences"]
+    partOfSpeech: [counter]
+    level: n5
+  - key: ja.word.meetoru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1132570"
+    reading: メートル
+    meaningsVi: ["mét"]
+    meaningsEn: ["metre (unit of length)", "meter"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kiro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1042610"
+    reading: キロ
+    meaningsVi: ["ki-lô-gam", "ki-lô-mét"]
+    meaningsEn: ["kilogram", "kilogramme", "kilometre", "kilometer"]
+    partOfSpeech: [noun]
+    level: n5
+  # everyday phrases
+  - key: ja.word.hai-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1010080"
+    reading: はい
+    meaningsVi: ["vâng", "dạ", "có"]
+    meaningsEn: ["yes", "that is correct"]
+    partOfSpeech: [interjection]
+    level: n5
+  - key: ja.word.iie
+    status: reviewed
+    source: jmdict
+    sourceRef: "1583250"
+    reading: いいえ
+    meaningsVi: ["không"]
+    meaningsEn: ["no"]
+    partOfSpeech: [interjection]
+    level: n5
+  - key: ja.word.ee
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001140"
+    reading: ええ
+    meaningsVi: ["vâng", "đúng vậy"]
+    meaningsEn: ["yes", "that is correct", "right"]
+    partOfSpeech: [interjection]
+    level: n5
+  - key: ja.word.un
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001090"
+    reading: うん
+    meaningsVi: ["ừ"]
+    meaningsEn: ["yes", "yeah", "uh huh"]
+    partOfSpeech: [interjection]
+    level: n5
+    note: "Cách nói thân mật của はい."
+  - key: ja.word.ohayou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1612820"
+    reading: おはよう
+    meaningsVi: ["chào buổi sáng (thân mật)"]
+    meaningsEn: ["good morning"]
+    partOfSpeech: [interjection]
+    level: n5
+  - key: ja.word.arigatou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1586820"
+    reading: ありがとう
+    meaningsVi: ["cảm ơn (thân mật)"]
+    meaningsEn: ["thank you", "thanks"]
+    partOfSpeech: [interjection]
+    level: n5
+  - key: ja.word.oyasuminasai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001780"
+    reading: おやすみなさい
+    meaningsVi: ["chúc ngủ ngon"]
+    meaningsEn: ["good night"]
+    partOfSpeech: [expression]
+    level: n5
+  - key: ja.word.itadakimasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1410800"
+    reading: いただきます
+    meaningsVi: ["xin phép dùng bữa (nói trước khi ăn)", "mời cả nhà"]
+    meaningsEn: ["thank you (for the meal just served)", "I receive (this meal)"]
+    partOfSpeech: [expression]
+    level: n5
+  - key: ja.word.gochisousamadeshita
+    status: reviewed
+    source: jmdict
+    sourceRef: "1005080"
+    reading: ごちそうさまでした
+    meaningsVi: ["cảm ơn vì bữa ăn"]
+    meaningsEn: ["thank you for the meal", "that was a delicious meal", "what a wonderful meal"]
+    partOfSpeech: [expression]
+    level: n5
+    note: "Nói sau khi ăn xong."
+  - key: ja.word.ittekimasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "2020140"
+    reading: いってきます
+    meaningsVi: ["con đi đây", "tôi đi đây"]
+    meaningsEn: ["I'm off (and will be back later)", "see you later"]
+    partOfSpeech: [expression]
+    level: n5
+    note: "Người ra khỏi nhà nói; người ở nhà đáp いってらっしゃい."
+  - key: ja.word.itterasshai
+    status: reviewed
+    source: jmdict
+    sourceRef: "2088750"
+    reading: いってらっしゃい
+    meaningsVi: ["đi nhé", "đi cẩn thận nhé"]
+    meaningsEn: ["have a good day", "take care", "see you"]
+    partOfSpeech: [interjection]
+    level: n5
+  - key: ja.word.tadaima
+    status: reviewed
+    source: jmdict
+    sourceRef: "1538960"
+    reading: ただいま
+    meaningsVi: ["con về rồi", "tôi về rồi"]
+    meaningsEn: ["I'm home!", "I'm back!", "it's me!"]
+    partOfSpeech: [interjection]
+    level: n5
+  - key: ja.word.okaerinasai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001740"
+    reading: おかえりなさい
+    meaningsVi: ["bạn về rồi à (đón người về nhà)"]
+    meaningsEn: ["welcome home"]
+    partOfSpeech: [interjection]
+    level: n5
+    note: "Đáp lại ただいま."
+  - key: ja.word.gomennasai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1270680"
+    reading: ごめんなさい
+    meaningsVi: ["xin lỗi"]
+    meaningsEn: ["I'm sorry", "my apologies", "excuse me"]
+    partOfSpeech: [expression]
+    level: n5
+  - key: ja.word.onegaishimasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001720"
+    written: お願いします
+    reading: おねがいします
+    meaningsVi: ["làm ơn, nhờ bạn giúp", "cho tôi … (khi gọi món)"]
+    meaningsEn: ["please"]
+    partOfSpeech: [expression]
+    level: n5
+  - key: ja.word.shitsureishimasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "2276200"
+    written: 失礼します
+    reading: しつれいします
+    meaningsVi: ["xin phép (khi vào phòng, khi ra về)"]
+    meaningsEn: ["excuse me", "pardon me", "I beg your pardon"]
+    partOfSpeech: [expression]
+    level: n5
+  - key: ja.word.douitashimashite
+    status: reviewed
+    source: jmdict
+    sourceRef: "1009030"
+    reading: どういたしまして
+    meaningsVi: ["không có gì (đáp lời cảm ơn)"]
+    meaningsEn: ["you're welcome", "don't mention it", "not at all"]
+    partOfSpeech: [interjection]
+    level: n5
+  - key: ja.word.douzo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1189130"
+    reading: どうぞ
+    meaningsVi: ["xin mời"]
+    meaningsEn: ["please", "kindly", "pray"]
+    partOfSpeech: [adverb]
+    level: n5
+  - key: ja.word.doumo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1009000"
+    reading: どうも
+    meaningsVi: ["cảm ơn", "xin chào (thân mật)"]
+    meaningsEn: ["thank you", "thanks"]
+    partOfSpeech: [expression]
+    level: n5
+  - key: ja.word.moshimoshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1012550"
+    reading: もしもし
+    meaningsVi: ["a lô"]
+    meaningsEn: ["hello (e.g. on phone)"]
+    partOfSpeech: [interjection]
+    level: n5
+  - key: ja.word.irasshaimase
+    status: reviewed
+    source: jmdict
+    sourceRef: "1000930"
+    reading: いらっしゃいませ
+    meaningsVi: ["kính chào quý khách", "xin mời vào"]
+    meaningsEn: ["welcome"]
+    partOfSpeech: [expression]
+    level: n5
+    note: "Nhân viên cửa hàng nói khi khách vào."
+  - key: ja.word.omedetougozaimasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001540"
+    reading: おめでとうございます
+    meaningsVi: ["xin chúc mừng"]
+    meaningsEn: ["congratulations"]
+    partOfSpeech: [expression]
+    level: n5

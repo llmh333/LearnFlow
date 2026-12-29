@@ -1,0 +1,1225 @@
+# N5 words chosen by LearnFlow by topic and everyday use, looked up in JMdict (D111). No exam list was
+# used, so the level is an estimate. They are for the dictionary and tap-to-look-up; no lesson teaches
+# them yet.
+words:
+  # time
+  - key: ja.word.jikan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1315920"
+    written: 時間
+    reading: じかん
+    meaningsVi: ["thời gian", "tiếng (đồng hồ)"]
+    meaningsEn: ["time", "hour"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.fun
+    status: reviewed
+    source: jmdict
+    sourceRef: "1502840"
+    written: ～分
+    reading: ふん
+    meaningsVi: ["… phút"]
+    meaningsEn: ["minute (unit of time)"]
+    partOfSpeech: [counter]
+    level: n5
+    note: "Đổi âm tuỳ số: いっぷん, にふん, さんぷん, よんぷん."
+  - key: ja.word.toki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1315840"
+    written: 時
+    reading: とき
+    meaningsVi: ["lúc", "khi"]
+    meaningsEn: ["time", "hour", "occasion", "case"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1463770"
+    written: 日
+    reading: ひ
+    meaningsVi: ["ngày", "mặt trời"]
+    meaningsEn: ["day", "days", "sun", "sunshine"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ban
+    status: reviewed
+    source: jmdict
+    sourceRef: "1482110"
+    written: 晩
+    reading: ばん
+    meaningsVi: ["buổi tối"]
+    meaningsEn: ["evening", "night"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.konban
+    status: reviewed
+    source: jmdict
+    sourceRef: "1289470"
+    written: 今晩
+    reading: こんばん
+    meaningsVi: ["tối nay"]
+    meaningsEn: ["tonight", "this evening"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.maiasa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1524700"
+    written: 毎朝
+    reading: まいあさ
+    meaningsVi: ["mỗi sáng"]
+    meaningsEn: ["every morning"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.maiban
+    status: reviewed
+    source: jmdict
+    sourceRef: "1524730"
+    written: 毎晩
+    reading: まいばん
+    meaningsVi: ["mỗi tối"]
+    meaningsEn: ["every night"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.maishuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1524690"
+    written: 毎週
+    reading: まいしゅう
+    meaningsVi: ["mỗi tuần", "hằng tuần"]
+    meaningsEn: ["every week"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.maitsuki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1584350"
+    written: 毎月
+    reading: まいつき
+    meaningsVi: ["mỗi tháng", "hằng tháng"]
+    meaningsEn: ["every month", "each month", "monthly"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.maitoshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1584360"
+    written: 毎年
+    reading: まいとし
+    meaningsVi: ["mỗi năm", "hằng năm"]
+    meaningsEn: ["every year", "yearly", "annually"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.konshuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1289220"
+    written: 今週
+    reading: こんしゅう
+    meaningsVi: ["tuần này"]
+    meaningsEn: ["this week"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.raishuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1548010"
+    written: 来週
+    reading: らいしゅう
+    meaningsVi: ["tuần sau"]
+    meaningsEn: ["next week"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kongetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1289100"
+    written: 今月
+    reading: こんげつ
+    meaningsVi: ["tháng này"]
+    meaningsEn: ["this month"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sengetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1387500"
+    written: 先月
+    reading: せんげつ
+    meaningsVi: ["tháng trước"]
+    meaningsEn: ["last month"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.raigetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1547900"
+    written: 来月
+    reading: らいげつ
+    meaningsVi: ["tháng sau"]
+    meaningsEn: ["next month"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kotoshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1579130"
+    written: 今年
+    reading: ことし
+    meaningsVi: ["năm nay"]
+    meaningsEn: ["this year"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.rainen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1548220"
+    written: 来年
+    reading: らいねん
+    meaningsVi: ["năm sau"]
+    meaningsEn: ["next year"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ototoshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1576060"
+    reading: おととし
+    meaningsVi: ["năm kia"]
+    meaningsEn: ["year before last"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.asatte
+    status: reviewed
+    source: jmdict
+    sourceRef: "1584640"
+    reading: あさって
+    meaningsVi: ["ngày kia"]
+    meaningsEn: ["day after tomorrow"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ichinichi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1576260"
+    written: 一日
+    reading: いちにち
+    meaningsVi: ["một ngày", "cả ngày"]
+    meaningsEn: ["one day", "all day (long)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.isshuukan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1163270"
+    written: 一週間
+    reading: いっしゅうかん
+    meaningsVi: ["một tuần"]
+    meaningsEn: ["one week"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shuumatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1333520"
+    written: 週末
+    reading: しゅうまつ
+    meaningsVi: ["cuối tuần"]
+    meaningsEn: ["weekend"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nanji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1188770"
+    written: 何時
+    reading: なんじ
+    meaningsVi: ["mấy giờ"]
+    meaningsEn: ["what time", "which hour"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nanyoubi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1189400"
+    written: 何曜日
+    reading: なんようび
+    meaningsVi: ["thứ mấy"]
+    meaningsEn: ["what day?", "what day of the week?"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nangatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1188700"
+    written: 何月
+    reading: なんがつ
+    meaningsVi: ["tháng mấy"]
+    meaningsEn: ["what month"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nannichi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1189240"
+    written: 何日
+    reading: なんにち
+    meaningsVi: ["ngày mấy", "mấy ngày"]
+    meaningsEn: ["what day", "how many days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.itsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1188760"
+    reading: いつ
+    meaningsVi: ["khi nào", "bao giờ"]
+    meaningsEn: ["when", "at what time", "how soon"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.nen
+    status: reviewed
+    source: jmdict
+    sourceRef: "2084840"
+    written: ～年
+    reading: ねん
+    meaningsVi: ["năm …", "… năm"]
+    meaningsEn: ["year", "counter for years (e.g. of an era), grades (e.g. school)"]
+    partOfSpeech: [counter]
+    level: n5
+  - key: ja.word.nichi
+    status: reviewed
+    source: jmdict
+    sourceRef: "2083100"
+    written: ～日
+    reading: にち
+    meaningsVi: ["ngày …", "… ngày"]
+    meaningsEn: ["nth day (of the month)", "counter for days"]
+    partOfSpeech: [counter]
+    level: n5
+    note: "Ngày 1–10 và ngày 20 có cách đọc riêng: ついたち, ふつか, …, はつか."
+  - key: ja.word.kagetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1194480"
+    written: ～か月
+    reading: かげつ
+    meaningsVi: ["… tháng (khoảng thời gian)"]
+    meaningsEn: ["counter for months"]
+    partOfSpeech: [counter]
+    level: n5
+  - key: ja.word.ichigatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1162120"
+    written: 一月
+    reading: いちがつ
+    meaningsVi: ["tháng Một"]
+    meaningsEn: ["January"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nigatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1461560"
+    written: 二月
+    reading: にがつ
+    meaningsVi: ["tháng Hai"]
+    meaningsEn: ["February"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sangatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1300250"
+    written: 三月
+    reading: さんがつ
+    meaningsVi: ["tháng Ba"]
+    meaningsEn: ["March"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shigatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1307180"
+    written: 四月
+    reading: しがつ
+    meaningsVi: ["tháng Tư"]
+    meaningsEn: ["April"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Đọc là しがつ, không đọc よんがつ."
+  - key: ja.word.gogatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1268170"
+    written: 五月
+    reading: ごがつ
+    meaningsVi: ["tháng Năm"]
+    meaningsEn: ["May"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.rokugatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1561330"
+    written: 六月
+    reading: ろくがつ
+    meaningsVi: ["tháng Sáu"]
+    meaningsEn: ["June"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shichigatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1319280"
+    written: 七月
+    reading: しちがつ
+    meaningsVi: ["tháng Bảy"]
+    meaningsEn: ["July"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hachigatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1476730"
+    written: 八月
+    reading: はちがつ
+    meaningsVi: ["tháng Tám"]
+    meaningsEn: ["August"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kugatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1243660"
+    written: 九月
+    reading: くがつ
+    meaningsVi: ["tháng Chín"]
+    meaningsEn: ["September"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Đọc là くがつ, không đọc きゅうがつ."
+  - key: ja.word.juugatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1334570"
+    written: 十月
+    reading: じゅうがつ
+    meaningsVi: ["tháng Mười"]
+    meaningsEn: ["October"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.juuichigatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1334480"
+    written: 十一月
+    reading: じゅういちがつ
+    meaningsVi: ["tháng Mười một"]
+    meaningsEn: ["November"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.juunigatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1334910"
+    written: 十二月
+    reading: じゅうにがつ
+    meaningsVi: ["tháng Mười hai"]
+    meaningsEn: ["December"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tsuitachi
+    status: reviewed
+    source: jmdict
+    sourceRef: "2225040"
+    written: 一日
+    reading: ついたち
+    meaningsVi: ["ngày mùng 1"]
+    meaningsEn: ["first day of the month", "the first of the month"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.futsuka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1462900"
+    written: 二日
+    reading: ふつか
+    meaningsVi: ["ngày mùng 2", "hai ngày"]
+    meaningsEn: ["2nd day of the month", "two days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.mikka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1301330"
+    written: 三日
+    reading: みっか
+    meaningsVi: ["ngày mùng 3", "ba ngày"]
+    meaningsEn: ["3rd day of the month", "three days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.yokka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1307320"
+    written: 四日
+    reading: よっか
+    meaningsVi: ["ngày mùng 4", "bốn ngày"]
+    meaningsEn: ["4th day of the month", "four days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.itsuka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1268570"
+    written: 五日
+    reading: いつか
+    meaningsVi: ["ngày mùng 5", "năm ngày"]
+    meaningsEn: ["5th day of the month", "five days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.muika
+    status: reviewed
+    source: jmdict
+    sourceRef: "1561470"
+    written: 六日
+    reading: むいか
+    meaningsVi: ["ngày mùng 6", "sáu ngày"]
+    meaningsEn: ["6th day of the month", "six days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nanoka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1579630"
+    written: 七日
+    reading: なのか
+    meaningsVi: ["ngày mùng 7", "bảy ngày"]
+    meaningsEn: ["7th day of the month", "seven days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.youka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1476920"
+    written: 八日
+    reading: ようか
+    meaningsVi: ["ngày mùng 8", "tám ngày"]
+    meaningsEn: ["8th day of the month", "eight days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kokonoka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1243850"
+    written: 九日
+    reading: ここのか
+    meaningsVi: ["ngày mùng 9", "chín ngày"]
+    meaningsEn: ["9th day of the month", "nine days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tooka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1335000"
+    written: 十日
+    reading: とおか
+    meaningsVi: ["ngày mùng 10", "mười ngày"]
+    meaningsEn: ["10th day of the month", "ten days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hatsuka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1600850"
+    written: 二十日
+    reading: はつか
+    meaningsVi: ["ngày 20", "hai mươi ngày"]
+    meaningsEn: ["20th day of the month", "20 days"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.haru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1341000"
+    written: 春
+    reading: はる
+    meaningsVi: ["mùa xuân"]
+    meaningsEn: ["spring", "springtime"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.natsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1191320"
+    written: 夏
+    reading: なつ
+    meaningsVi: ["mùa hè"]
+    meaningsEn: ["summer"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.aki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1332650"
+    written: 秋
+    reading: あき
+    meaningsVi: ["mùa thu"]
+    meaningsEn: ["autumn", "fall"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.fuyu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1446070"
+    written: 冬
+    reading: ふゆ
+    meaningsVi: ["mùa đông"]
+    meaningsEn: ["winter"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kisetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1222840"
+    written: 季節
+    reading: きせつ
+    meaningsVi: ["mùa (trong năm)"]
+    meaningsEn: ["season", "time of year"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.fuyuyasumi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1446090"
+    written: 冬休み
+    reading: ふゆやすみ
+    meaningsVi: ["kỳ nghỉ đông"]
+    meaningsEn: ["winter vacation", "winter holidays"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.oshougatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "2826498"
+    written: お正月
+    reading: おしょうがつ
+    meaningsVi: ["năm mới (Tết Dương lịch)"]
+    meaningsEn: ["New Year (esp. first three days)"]
+    partOfSpeech: [noun]
+    level: n5
+    note: "Người Nhật đón năm mới theo dương lịch, nhất là ba ngày đầu tháng Một."
+  - key: ja.word.matsuri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1604130"
+    written: 祭り
+    reading: まつり
+    meaningsVi: ["lễ hội"]
+    meaningsEn: ["festival", "feast", "matsuri"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hajime
+    status: reviewed
+    source: jmdict
+    sourceRef: "1342540"
+    written: 初め
+    reading: はじめ
+    meaningsVi: ["lúc đầu", "phần đầu"]
+    meaningsEn: ["beginning", "start", "outset"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tsugi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1316380"
+    written: 次
+    reading: つぎ
+    meaningsVi: ["tiếp theo", "lần tới"]
+    meaningsEn: ["next", "following", "subsequent"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.owari
+    status: reviewed
+    source: jmdict
+    sourceRef: "1589590"
+    written: 終わり
+    reading: おわり
+    meaningsVi: ["kết thúc", "phần cuối"]
+    meaningsEn: ["end", "ending", "close"]
+    partOfSpeech: [noun]
+    level: n5
+  # places, directions, transport
+  - key: ja.word.higashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1447440"
+    written: 東
+    reading: ひがし
+    meaningsVi: ["phía đông"]
+    meaningsEn: ["east"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nishi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1380840"
+    written: 西
+    reading: にし
+    meaningsVi: ["phía tây"]
+    meaningsEn: ["west"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.minami
+    status: reviewed
+    source: jmdict
+    sourceRef: "1459870"
+    written: 南
+    reading: みなみ
+    meaningsVi: ["phía nam"]
+    meaningsEn: ["south"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kita
+    status: reviewed
+    source: jmdict
+    sourceRef: "1520670"
+    written: 北
+    reading: きた
+    meaningsVi: ["phía bắc"]
+    meaningsEn: ["north"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.migi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1171010"
+    written: 右
+    reading: みぎ
+    meaningsVi: ["bên phải"]
+    meaningsEn: ["right", "right-hand side"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hidari
+    status: reviewed
+    source: jmdict
+    sourceRef: "1290800"
+    written: 左
+    reading: ひだり
+    meaningsVi: ["bên trái"]
+    meaningsEn: ["left", "left-hand side"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.aida
+    status: reviewed
+    source: jmdict
+    sourceRef: "1215230"
+    written: 間
+    reading: あいだ
+    meaningsVi: ["ở giữa (hai thứ)", "khoảng thời gian"]
+    meaningsEn: ["between (two parties or things)", "period of time (during, while)", "duration"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.yoko
+    status: reviewed
+    source: jmdict
+    sourceRef: "1180570"
+    written: 横
+    reading: よこ
+    meaningsVi: ["bên cạnh", "chiều ngang"]
+    meaningsEn: ["beside", "aside", "side-to-side (as opposed to front-to-back)", "width"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chikaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1242160"
+    written: 近く
+    reading: ちかく
+    meaningsVi: ["chỗ gần", "gần đây (nơi chốn)"]
+    meaningsEn: ["near", "neighbourhood", "neighborhood"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.mukou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1277140"
+    written: 向こう
+    reading: むこう
+    meaningsVi: ["phía bên kia", "đằng kia"]
+    meaningsEn: ["opposite side", "other side"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kado
+    status: reviewed
+    source: jmdict
+    sourceRef: "1206110"
+    written: 角
+    reading: かど
+    meaningsVi: ["góc đường", "góc"]
+    meaningsEn: ["(street) corner", "turning", "corner", "edge"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tokoro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1343100"
+    written: 所
+    reading: ところ
+    meaningsVi: ["chỗ", "nơi"]
+    meaningsEn: ["place", "spot", "scene"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.iriguchi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1582820"
+    written: 入口
+    reading: いりぐち
+    meaningsVi: ["lối vào"]
+    meaningsEn: ["entrance", "entry", "gate"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.deguchi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1338850"
+    written: 出口
+    reading: でぐち
+    meaningsVi: ["lối ra"]
+    meaningsEn: ["exit", "way out"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.michi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1454080"
+    written: 道
+    reading: みち
+    meaningsVi: ["con đường"]
+    meaningsEn: ["road", "path", "street"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hashi-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1237410"
+    written: 橋
+    reading: はし
+    meaningsVi: ["cây cầu"]
+    meaningsEn: ["bridge"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kousaten
+    status: reviewed
+    source: jmdict
+    sourceRef: "1592970"
+    written: 交差点
+    reading: こうさてん
+    meaningsVi: ["ngã tư", "giao lộ"]
+    meaningsEn: ["crossing", "intersection"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shingou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1359240"
+    written: 信号
+    reading: しんごう
+    meaningsVi: ["đèn giao thông"]
+    meaningsEn: ["traffic light", "traffic signal"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tatemono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1257540"
+    written: 建物
+    reading: たてもの
+    meaningsVi: ["toà nhà"]
+    meaningsEn: ["building"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.biru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1106010"
+    reading: ビル
+    meaningsVi: ["toà nhà cao tầng"]
+    meaningsEn: ["multi-floor building", "multi-storey building"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.depaato
+    status: reviewed
+    source: jmdict
+    sourceRef: "1083590"
+    reading: デパート
+    meaningsVi: ["cửa hàng bách hoá", "trung tâm thương mại"]
+    meaningsEn: ["department store"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.suupaa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1066710"
+    reading: スーパー
+    meaningsVi: ["siêu thị"]
+    meaningsEn: ["supermarket"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.konbini
+    status: reviewed
+    source: jmdict
+    sourceRef: "1053280"
+    reading: コンビニ
+    meaningsVi: ["cửa hàng tiện lợi"]
+    meaningsEn: ["convenience store"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.honya
+    status: reviewed
+    source: jmdict
+    sourceRef: "1522240"
+    written: 本屋
+    reading: ほんや
+    meaningsVi: ["hiệu sách"]
+    meaningsEn: ["bookstore", "bookshop"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hanaya
+    status: reviewed
+    source: jmdict
+    sourceRef: "1194560"
+    written: 花屋
+    reading: はなや
+    meaningsVi: ["cửa hàng hoa"]
+    meaningsEn: ["florist", "flower shop"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.yaoya
+    status: reviewed
+    source: jmdict
+    sourceRef: "1476960"
+    written: 八百屋
+    reading: やおや
+    meaningsVi: ["cửa hàng rau quả"]
+    meaningsEn: ["greengrocer", "fruit and vegetable shop"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.yakkyoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1538200"
+    written: 薬局
+    reading: やっきょく
+    meaningsVi: ["hiệu thuốc"]
+    meaningsEn: ["pharmacy", "drugstore", "chemist's (shop)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kouen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1273270"
+    written: 公園
+    reading: こうえん
+    meaningsVi: ["công viên"]
+    meaningsEn: ["(public) park"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.doubutsuen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1451490"
+    written: 動物園
+    reading: どうぶつえん
+    meaningsVi: ["sở thú"]
+    meaningsEn: ["zoo", "zoological gardens"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.bijutsukan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1486460"
+    written: 美術館
+    reading: びじゅつかん
+    meaningsVi: ["bảo tàng mỹ thuật"]
+    meaningsEn: ["art museum", "art gallery"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.eigakan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1173750"
+    written: 映画館
+    reading: えいがかん
+    meaningsVi: ["rạp chiếu phim"]
+    meaningsEn: ["movie theatre", "movie theater", "cinema"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hoteru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1122650"
+    reading: ホテル
+    meaningsVi: ["khách sạn"]
+    meaningsEn: ["hotel"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kuukou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1245570"
+    written: 空港
+    reading: くうこう
+    meaningsVi: ["sân bay"]
+    meaningsEn: ["airport"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.taishikan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1413890"
+    written: 大使館
+    reading: たいしかん
+    meaningsVi: ["đại sứ quán"]
+    meaningsEn: ["embassy"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kouban
+    status: reviewed
+    source: jmdict
+    sourceRef: "1272500"
+    written: 交番
+    reading: こうばん
+    meaningsVi: ["bốt cảnh sát"]
+    meaningsEn: ["police box", "koban", "small neighborhood police station"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.keisatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1252390"
+    written: 警察
+    reading: けいさつ
+    meaningsVi: ["cảnh sát (cơ quan)"]
+    meaningsEn: ["police"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.koujou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1578700"
+    written: 工場
+    reading: こうじょう
+    meaningsVi: ["nhà máy"]
+    meaningsEn: ["factory", "plant", "mill"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.puuru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1115150"
+    reading: プール
+    meaningsVi: ["bể bơi"]
+    meaningsEn: ["(swimming) pool"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chuushajou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1426920"
+    written: 駐車場
+    reading: ちゅうしゃじょう
+    meaningsVi: ["bãi đỗ xe"]
+    meaningsEn: ["parking lot", "car park", "carpark"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.uketsuke
+    status: reviewed
+    source: jmdict
+    sourceRef: "1588060"
+    written: 受付
+    reading: うけつけ
+    meaningsVi: ["quầy lễ tân", "quầy tiếp nhận"]
+    meaningsEn: ["reception (desk)", "information desk", "receptionist"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.densha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1443530"
+    written: 電車
+    reading: でんしゃ
+    meaningsVi: ["tàu điện"]
+    meaningsEn: ["train", "electric train"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chikatetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1420900"
+    written: 地下鉄
+    reading: ちかてつ
+    meaningsVi: ["tàu điện ngầm"]
+    meaningsEn: ["subway", "metro", "underground (railway)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shinkansen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1361590"
+    written: 新幹線
+    reading: しんかんせん
+    meaningsVi: ["tàu cao tốc Shinkansen"]
+    meaningsEn: ["Shinkansen", "bullet train"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.basu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1098390"
+    reading: バス
+    meaningsVi: ["xe buýt"]
+    meaningsEn: ["bus"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.basutei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1098580"
+    written: バス停
+    reading: バスてい
+    meaningsVi: ["trạm xe buýt"]
+    meaningsEn: ["bus stop"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.takushii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1076190"
+    reading: タクシー
+    meaningsVi: ["taxi"]
+    meaningsEn: ["taxi"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.jitensha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1318290"
+    written: 自転車
+    reading: じてんしゃ
+    meaningsVi: ["xe đạp"]
+    meaningsEn: ["bicycle", "bike"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.baiku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1097810"
+    reading: バイク
+    meaningsVi: ["xe máy"]
+    meaningsEn: ["motorcycle", "motorbike", "bike"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.fune
+    status: reviewed
+    source: jmdict
+    sourceRef: "1602800"
+    written: 船
+    reading: ふね
+    meaningsVi: ["tàu thuỷ", "thuyền"]
+    meaningsEn: ["ship", "boat", "watercraft"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.umi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1201190"
+    written: 海
+    reading: うみ
+    meaningsVi: ["biển"]
+    meaningsEn: ["sea", "ocean", "waters"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.yama
+    status: reviewed
+    source: jmdict
+    sourceRef: "1302680"
+    written: 山
+    reading: やま
+    meaningsVi: ["núi"]
+    meaningsEn: ["mountain", "hill"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kawa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1390020"
+    written: 川
+    reading: かわ
+    meaningsVi: ["sông"]
+    meaningsEn: ["river", "stream"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ike
+    status: reviewed
+    source: jmdict
+    sourceRef: "1421700"
+    written: 池
+    reading: いけ
+    meaningsVi: ["ao"]
+    meaningsEn: ["pond"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.mura
+    status: reviewed
+    source: jmdict
+    sourceRef: "1406820"
+    written: 村
+    reading: むら
+    meaningsVi: ["làng"]
+    meaningsEn: ["village"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kochira
+    status: reviewed
+    source: jmdict
+    sourceRef: "1004500"
+    reading: こちら
+    meaningsVi: ["phía này", "ở đây (lịch sự)"]
+    meaningsEn: ["this way", "this direction", "here"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.sochira
+    status: reviewed
+    source: jmdict
+    sourceRef: "1006780"
+    reading: そちら
+    meaningsVi: ["phía đó", "ở đó (lịch sự)"]
+    meaningsEn: ["that way", "that direction", "there"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.achira
+    status: reviewed
+    source: jmdict
+    sourceRef: "1483185"
+    reading: あちら
+    meaningsVi: ["phía kia", "ở kia (lịch sự)"]
+    meaningsEn: ["that way", "that direction", "there", "over there"]
+    partOfSpeech: [pronoun]
+    level: n5
+  - key: ja.word.dochira
+    status: reviewed
+    source: jmdict
+    sourceRef: "1189360"
+    reading: どちら
+    meaningsVi: ["phía nào", "ở đâu (lịch sự)", "cái nào (trong hai cái)"]
+    meaningsEn: ["which way", "which direction", "where", "which one (esp. of two alternatives)"]
+    partOfSpeech: [pronoun]
+    level: n5
