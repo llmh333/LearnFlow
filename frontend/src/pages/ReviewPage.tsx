@@ -5,6 +5,7 @@ import { ArrowLeftOutlined } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
 import { ChoiceQuestion } from '@/components/learning/ChoiceQuestion'
 import {
+  ClozePrompt,
   KanaPrompt,
   ListenPrompt,
   MeaningPrompt,
@@ -71,7 +72,6 @@ function CardQuestion({
   onAnswer: (answer: ReviewAnswer) => void
 }) {
   const study = useStudyLanguage()
-  const lang = study.code || undefined
   const choice = (
     prompt: ReactNode,
     instruction: string,
@@ -171,27 +171,11 @@ function CardQuestion({
       )
     case 'GRAMMAR_CLOZE':
       return choice(
-        <Flex vertical gap={8} align="center">
-          <span lang={lang} className="text-sm font-bold text-sky-700 dark:text-sky-300">
-            {card.grammar!.pattern}
-          </span>
-          <span
-            lang={lang}
-            className="text-center text-2xl font-bold text-slate-800 dark:text-slate-100"
-          >
-            {card.cloze!.before}
-            <span
-              className="mx-1 inline-block min-w-12 border-b-4 border-sky-400"
-              aria-label="chỗ trống"
-            >
-              {'\u00a0'}
-            </span>
-            {card.cloze!.after}
-          </span>
-          <span lang="vi" className="text-center text-sm text-slate-500 dark:text-slate-400">
-            {card.sentence!.translationVi}
-          </span>
-        </Flex>,
+        <ClozePrompt
+          pattern={card.grammar!.pattern}
+          cloze={card.cloze!}
+          translation={card.sentence!.translationVi}
+        />,
         'Chọn phần còn thiếu',
       )
     case 'GRAMMAR_BUILD':

@@ -268,7 +268,9 @@ public class LearningService {
                 course.nextLessonKey());
     }
 
-    /** The unit's kana for its placement test; 409 unless the unit can be tested out. */
+    /**
+     * What the unit teaches, for its placement test (D113); 409 unless the unit can be tested out.
+     */
     @Transactional(readOnly = true)
     public UnitTestResponse getUnitTest(Long userId, String courseKey, String unitKey) {
         Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
@@ -282,8 +284,9 @@ public class LearningService {
                 unitKey,
                 unit.title(),
                 TEST_OUT_PASS_SCORE,
-                lessons.stream().flatMap(l -> l.kana().stream()).toList(),
-                lessons.stream().flatMap(l -> l.words().stream()).toList());
+                lessons,
+                srsService.grammarQuestions(
+                        lessons.stream().flatMap(l -> l.grammar().stream()).toList()));
     }
 
     /**

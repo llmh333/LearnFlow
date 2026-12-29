@@ -19,7 +19,7 @@ export interface QuizItem {
 export const MAX_QUESTIONS = 10
 
 /** Whether two meanings overlap, e.g. "sách" and "sách, gốc": never offer both. */
-function overlaps(a: string, b: string): boolean {
+export function overlaps(a: string, b: string): boolean {
   const x = a.toLowerCase()
   const y = b.toLowerCase()
   return x.includes(y) || y.includes(x)

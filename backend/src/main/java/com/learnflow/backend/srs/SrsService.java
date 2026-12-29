@@ -21,6 +21,7 @@ import com.learnflow.backend.srs.dto.response.AnswerCountResponse;
 import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import com.learnflow.backend.srs.dto.response.CardSummaryResponse;
 import com.learnflow.backend.srs.dto.response.DueCardsResponse;
+import com.learnflow.backend.srs.dto.response.GrammarQuestionResponse;
 import com.learnflow.backend.srs.dto.response.ReviewCardResponse;
 import com.learnflow.backend.srs.dto.response.ReviewCardResponse.ClozeResponse;
 import com.learnflow.backend.srs.dto.response.ReviewResultResponse;
@@ -34,6 +35,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -309,6 +311,44 @@ public class SrsService {
                 card.getId(), rating, card.getState(), card.getIntervalDays(), card.getDueAt());
     }
 
+    /**
+     * A cloze of every example of these grammar points, for a unit's placement test (D113); an
+     * example with nothing to hide is left out.
+     */
+    @Transactional(readOnly = true)
+    public List<GrammarQuestionResponse> grammarQuestions(List<GrammarItemResponse> points) {
+        List<GrammarQuestionResponse> questions = new ArrayList<>();
+        for (GrammarItemResponse g : points) {
+            for (SentenceItemResponse s : g.examples()) {
+                GrammarCloze.Cloze c = clozeOf(g, s, s.id(), new Random(s.id()));
+                if (c != null) {
+                    questions.add(
+                            new GrammarQuestionResponse(
+                                    g.key(),
+                                    s,
+                                    new ClozeResponse(c.before(), c.after()),
+                                    c.answer(),
+                                    c.options()));
+                }
+            }
+        }
+        return questions;
+    }
+
+    /** Hides one part of an example; null when the pattern has no part to hide in it. */
+    private GrammarCloze.Cloze clozeOf(
+            GrammarItemResponse g, SentenceItemResponse sentence, long variant, Random random) {
+        String language = curriculumService.languageOfKey(g.key());
+        return GrammarCloze.of(
+                g.pattern(),
+                sentence.text(),
+                curriculumService.grammarClozeClasses(language),
+                curriculumService.grammarClozeExclusions(language),
+                curriculumService.separatesWords(language),
+                variant,
+                random);
+    }
+
     /** Builds each due card's question; distractor pools are loaded once per script or level. */
     private final class Questions {
         private final Map<Long, KanaResponse> kana;
@@ -354,16 +394,7 @@ public class SrsService {
             long variant = card.getId() + epochDay;
             SentenceItemResponse sentence =
                     g.examples().get((int) Math.floorMod(variant, g.examples().size()));
-            String language = curriculumService.languageOfKey(g.key());
-            GrammarCloze.Cloze cloze =
-                    GrammarCloze.of(
-                            g.pattern(),
-                            sentence.text(),
-                            curriculumService.grammarClozeClasses(language),
-                            curriculumService.grammarClozeExclusions(language),
-                            curriculumService.separatesWords(language),
-                            variant / 2,
-                            random);
+            GrammarCloze.Cloze cloze = clozeOf(g, sentence, variant / 2, random);
             QuestionType type = QuestionPicker.forGrammar(scheduleOf(card), cloze != null, variant);
             if (type == QuestionType.GRAMMAR_CLOZE) {
                 return new ReviewCardResponse(
