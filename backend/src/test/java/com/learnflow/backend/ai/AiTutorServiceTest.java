@@ -21,7 +21,6 @@ import com.learnflow.backend.ai.provider.ConversationMistake;
 import com.learnflow.backend.ai.provider.ConversationRequest;
 import com.learnflow.backend.ai.provider.ConversationSummary;
 import com.learnflow.backend.ai.provider.ConversationTurn;
-import com.learnflow.backend.ai.provider.MistakeAnalysis;
 import com.learnflow.backend.ai.provider.SentenceCorrection;
 import com.learnflow.backend.ai.provider.SuggestedVocabulary;
 import com.learnflow.backend.common.error.BadRequestException;
@@ -110,9 +109,9 @@ class AiTutorServiceTest {
     void correctSentence_whenTextChanges_alsoSuggestsCategoryAndTopic() {
         when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A2"));
         when(aiProvider.correctSentence(any()))
-                .thenReturn(new SentenceCorrection("I went home.", "Past tense needed."));
-        when(aiProvider.analyzeMistake(any()))
-                .thenReturn(new MistakeAnalysis("Grammar", "Past tense"));
+                .thenReturn(
+                        new SentenceCorrection(
+                                "I went home.", "Past tense needed.", "Grammar", "Past tense"));
 
         SentenceCorrectionApiResponse result =
                 service.correctSentence(USER_ID, "en", "I go home yesterday.");
@@ -127,13 +126,12 @@ class AiTutorServiceTest {
     void correctSentence_whenTextUnchanged_doesNotSuggestAMistake() {
         when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A2"));
         when(aiProvider.correctSentence(any()))
-                .thenReturn(new SentenceCorrection("I am fine.", "Already correct."));
+                .thenReturn(new SentenceCorrection("I am fine.", "Already correct.", "Other", ""));
 
         SentenceCorrectionApiResponse result = service.correctSentence(USER_ID, "en", "I am fine.");
 
         assertThat(result.suggestedCategory()).isNull();
         assertThat(result.suggestedTopic()).isNull();
-        verify(aiProvider, never()).analyzeMistake(any());
     }
 
     @ParameterizedTest
@@ -148,22 +146,36 @@ class AiTutorServiceTest {
     void correctSentence_typographyOnly_isNotAMistake(String written, String corrected) {
         when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A2"));
         when(aiProvider.correctSentence(any()))
-                .thenReturn(new SentenceCorrection(corrected, "Câu đúng rồi."));
+                .thenReturn(new SentenceCorrection(corrected, "Câu đúng rồi.", "Other", ""));
 
         assertThat(service.correctSentence(USER_ID, "en", written).suggestedCategory()).isNull();
-        verify(aiProvider, never()).analyzeMistake(any());
     }
 
     @Test
     void correctSentence_missingApostrophe_isAMistake() {
         when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A2"));
         when(aiProvider.correctSentence(any()))
-                .thenReturn(new SentenceCorrection("It's cold.", "Thiếu dấu nháy."));
-        when(aiProvider.analyzeMistake(any()))
-                .thenReturn(new MistakeAnalysis("Spelling", "Dấu nháy"));
+                .thenReturn(
+                        new SentenceCorrection(
+                                "It's cold.", "Thiếu dấu nháy.", "Spelling", "Dấu nháy"));
 
         assertThat(service.correctSentence(USER_ID, "en", "Its cold.").suggestedCategory())
                 .isEqualTo("Spelling");
+    }
+
+    @Test
+    void recent_keepsTheLatestTurnsWithinTheCapAndStartsWithTheLearner() {
+        ConversationTurn old = new ConversationTurn("user", "old");
+        ConversationTurn oldReply = new ConversationTurn("assistant", "b".repeat(1000));
+        ConversationTurn asked = new ConversationTurn("user", "c".repeat(1000));
+        ConversationTurn reply = new ConversationTurn("assistant", "d".repeat(1000));
+
+        // Exactly 3000 characters fit, but a history may not open with the assistant.
+        assertThat(AiTutorService.recent(List.of(old, oldReply, asked, reply)))
+                .containsExactly(asked, reply);
+        assertThat(AiTutorService.recent(List.of(old, asked, reply)))
+                .containsExactly(old, asked, reply);
+        assertThat(AiTutorService.recent(List.of())).isEmpty();
     }
 
     @Test

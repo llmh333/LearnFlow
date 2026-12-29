@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
  * own mistake the question is about.
  */
 public record GrammarExplainApiRequest(
-        @NotBlank String languageCode,
-        @NotBlank String question,
+        @NotBlank @Size(max = 10) String languageCode,
+        @NotBlank @Size(max = 500) String question,
         @Size(max = 100) String grammarKey,
         Long mistakeId) {}

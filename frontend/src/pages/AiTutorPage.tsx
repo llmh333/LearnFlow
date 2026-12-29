@@ -82,11 +82,13 @@ function AskTab({ languageCode }: { languageCode: string }) {
           </div>
         </Flex>
 
-        <Form form={form} onFinish={handleFinish} className="flex flex-col gap-3">
+        <Form form={form} onFinish={handleFinish} className="flex flex-col gap-7">
           <Form.Item name="question" noStyle>
             <Input.TextArea
               rows={3}
               placeholder={askPlaceholder}
+              maxLength={500}
+              showCount
               className="!rounded-2xl !border-2 text-sm !bg-slate-50 dark:!bg-[#131F24]"
             />
           </Form.Item>
@@ -169,6 +171,8 @@ function ExamplesTab({ languageCode }: { languageCode: string }) {
             <Input
               size="large"
               placeholder={placeholder}
+              maxLength={50}
+              showCount
               className="flex-1 !rounded-2xl !border-2 text-sm !bg-slate-50 dark:!bg-[#131F24]"
             />
           </Form.Item>
@@ -214,6 +218,8 @@ function ExamplesTab({ languageCode }: { languageCode: string }) {
     </Flex>
   )
 }
+
+const MAX_CORRECT_CHARS = 500
 
 /** Categories are fixed English keys from the API; anything else is shown as it came. */
 const MISTAKE_CATEGORY: Record<string, string> = {
@@ -268,11 +274,13 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
           </div>
         </Flex>
 
-        <Form form={form} onFinish={handleFinish} className="flex flex-col gap-3">
+        <Form form={form} onFinish={handleFinish} className="flex flex-col gap-7">
           <Form.Item name="text" noStyle>
             <Input.TextArea
               rows={3}
               placeholder={correctPlaceholder}
+              // No maxLength: it would silently cut a pasted text, and the AI would "fix" the cut end.
+              count={{ show: true, max: MAX_CORRECT_CHARS }}
               className="!rounded-2xl !border-2 text-sm !bg-slate-50 dark:!bg-[#131F24]"
             />
           </Form.Item>
@@ -281,7 +289,9 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
               type="primary"
               htmlType="submit"
               loading={correctSentence.isPending}
-              disabled={correctSentence.isPending || !text.trim()}
+              disabled={
+                correctSentence.isPending || !text.trim() || text.length > MAX_CORRECT_CHARS
+              }
               icon={<CheckCircleOutlined />}
               className="!rounded-2xl !bg-[#1cb0f6] hover:!bg-[#34bdff] !border-b-4 !border-[#1899d6] active:!border-b-2 active:!translate-y-[2px] !text-white !font-black shadow-xs"
             >

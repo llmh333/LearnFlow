@@ -5,6 +5,7 @@ public enum AiOperation {
     GRAMMAR_EXPLAIN,
     EXAMPLES,
     SENTENCE_CORRECTION,
+    /** No longer called (D117); kept for the rows already stored. */
     MISTAKE_ANALYSIS,
     CONVERSATION,
     CONVERSATION_SUMMARY

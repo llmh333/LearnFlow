@@ -5,6 +5,7 @@ import com.learnflow.backend.ai.context.LearnerContext;
 import com.learnflow.backend.ai.domain.AIConversation;
 import com.learnflow.backend.ai.domain.AIMessage;
 import com.learnflow.backend.ai.domain.AiFeature;
+import com.learnflow.backend.ai.dto.request.ConversationMessageRequest;
 import com.learnflow.backend.ai.dto.response.ConversationDetailResponse;
 import com.learnflow.backend.ai.dto.response.ConversationListItemResponse;
 import com.learnflow.backend.ai.dto.response.ConversationMessageItem;
@@ -21,8 +22,6 @@ import com.learnflow.backend.ai.provider.ConversationSummaryRequest;
 import com.learnflow.backend.ai.provider.ConversationTurn;
 import com.learnflow.backend.ai.provider.ExampleGenerationRequest;
 import com.learnflow.backend.ai.provider.GrammarExplainRequest;
-import com.learnflow.backend.ai.provider.MistakeAnalysis;
-import com.learnflow.backend.ai.provider.MistakeAnalysisRequest;
 import com.learnflow.backend.ai.provider.SentenceCorrection;
 import com.learnflow.backend.ai.provider.SentenceCorrectionRequest;
 import com.learnflow.backend.auth.domain.User;
@@ -73,6 +72,10 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class AiTutorService {
 
     private static final Logger log = LoggerFactory.getLogger(AiTutorService.class);
+
+    /** Every reply resends the history, so it is what a long conversation costs most. */
+    static final int MAX_HISTORY_CHARS = 3000;
+
     private static final String CONVERSATION_MODE = "CONVERSATION";
 
     /** Scenario code of a conversation about a finished unit (D67). */
@@ -211,7 +214,6 @@ public class AiTutorService {
                 });
     }
 
-    /** One user action, so one quota unit, even though it may take two AI calls. */
     public SentenceCorrectionApiResponse correctSentence(
             Long userId, String languageCode, String text) {
         return countedCall(
@@ -229,25 +231,12 @@ public class AiTutorService {
 
         requireText(correction.corrected());
 
-        String suggestedCategory = null;
-        String suggestedTopic = null;
-        if (!comparable(correction.corrected()).equals(comparable(text))) {
-            MistakeAnalysis analysis =
-                    aiProvider.analyzeMistake(
-                            new MistakeAnalysisRequest(
-                                    languageCode,
-                                    text,
-                                    correction.corrected(),
-                                    correction.explanation()));
-            suggestedCategory = analysis.category();
-            suggestedTopic = analysis.topic();
-        }
-
+        boolean mistake = !comparable(correction.corrected()).equals(comparable(text));
         return new SentenceCorrectionApiResponse(
                 correction.corrected(),
                 correction.explanation(),
-                suggestedCategory,
-                suggestedTopic);
+                mistake ? correction.category() : null,
+                mistake ? correction.topic() : null);
     }
 
     /**
@@ -329,6 +318,12 @@ public class AiTutorService {
      * through {@link #sendMessage} to establish the conversation id.
      */
     public PreparedStream prepareStream(Long userId, Long conversationId, String message) {
+        if (message.length() > ConversationMessageRequest.MAX_MESSAGE) {
+            throw new BadRequestException(
+                    "message",
+                    "Must be at most %d characters"
+                            .formatted(ConversationMessageRequest.MAX_MESSAGE));
+        }
         usageService.reserve(userId);
         Turn turn;
         try {
@@ -498,7 +493,7 @@ public class AiTutorService {
 
     private Turn beginTurn(Long userId, AIConversation conversation, String message) {
         // Read before saving: the providers add the new message themselves.
-        List<ConversationTurn> history = historyOf(conversation);
+        List<ConversationTurn> history = recent(historyOf(conversation));
         appendUserMessage(conversation, message);
         String language = languageOf(conversation);
         LearnerContext context = contextBuilder.build(userId, language);
@@ -610,6 +605,25 @@ public class AiTutorService {
                 .map(m ->
                         new ConversationTurn(m.getRole().toLowerCase(Locale.ROOT), m.getContent()))
                 .toList();
+    }
+
+    /**
+     * The latest turns within {@value #MAX_HISTORY_CHARS} characters, oldest first (D117). Starts
+     * with the learner, which Claude and Gemini require.
+     */
+    static List<ConversationTurn> recent(List<ConversationTurn> history) {
+        int from = history.size();
+        int chars = 0;
+        for (int i = history.size() - 1; i >= 0; i--) {
+            chars += history.get(i).content().length();
+            if (chars > MAX_HISTORY_CHARS) {
+                break;
+            }
+            if ("user".equals(history.get(i).role())) {
+                from = i;
+            }
+        }
+        return history.subList(from, history.size());
     }
 
     /** Skips the empty replies that were saved before {@link #nonBlankReply} existed. */

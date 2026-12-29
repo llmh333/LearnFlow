@@ -117,9 +117,23 @@ public class ClaudeAIProvider implements AIProvider {
                         "type", "object",
                         "properties",
                                 Map.of(
-                                        "corrected", Map.of("type", "string"),
-                                        "explanation", Map.of("type", "string")),
-                        "required", List.of("corrected", "explanation"));
+                                        "corrected",
+                                        Map.of("type", "string"),
+                                        "explanation",
+                                        Map.of("type", "string"),
+                                        "category",
+                                        Map.of(
+                                                "type",
+                                                "string",
+                                                "enum",
+                                                AIPrompts.MISTAKE_CATEGORIES),
+                                        "topic",
+                                        Map.of(
+                                                "type",
+                                                "string",
+                                                "description",
+                                                "Short label, 2-4 words")),
+                        "required", List.of("corrected", "explanation", "category", "topic"));
         Map<String, Object> input =
                 callTool(
                         AiOperation.SENTENCE_CORRECTION,
@@ -130,52 +144,10 @@ public class ClaudeAIProvider implements AIProvider {
                                 "Return the corrected sentence and explanation",
                                 schema));
         return new SentenceCorrection(
-                String.valueOf(input.get("corrected")), String.valueOf(input.get("explanation")));
-    }
-
-    @Override
-    public MistakeAnalysis analyzeMistake(MistakeAnalysisRequest request) {
-        String system = AIPrompts.analyzeMistake(request.languageCode());
-        String userMessage =
-                "Original: %s\nCorrected: %s\nExplanation: %s"
-                        .formatted(request.original(), request.corrected(), request.explanation());
-        Map<String, Object> schema =
-                Map.of(
-                        "type", "object",
-                        "properties",
-                                Map.of(
-                                        "category",
-                                        Map.of(
-                                                "type",
-                                                "string",
-                                                "enum",
-                                                List.of(
-                                                        "Vocabulary",
-                                                        "Grammar",
-                                                        "Word order",
-                                                        "Pronunciation",
-                                                        "Usage",
-                                                        "Spelling",
-                                                        "Tone",
-                                                        "Other")),
-                                        "topic",
-                                        Map.of(
-                                                "type",
-                                                "string",
-                                                "description",
-                                                "Short label, 2-4 words")),
-                        "required", List.of("category", "topic"));
-        Map<String, Object> input =
-                callTool(
-                        AiOperation.MISTAKE_ANALYSIS,
-                        system,
-                        userMessage,
-                        toolSpec(
-                                "analyze_mistake",
-                                "Classify the mistake's category and topic",
-                                schema));
-        return new MistakeAnalysis(
-                String.valueOf(input.get("category")), String.valueOf(input.get("topic")));
+                String.valueOf(input.get("corrected")),
+                String.valueOf(input.get("explanation")),
+                String.valueOf(input.get("category")),
+                String.valueOf(input.get("topic")));
     }
 
     @Override
@@ -225,15 +197,7 @@ public class ClaudeAIProvider implements AIProvider {
                                                 "type",
                                                 "string",
                                                 "enum",
-                                                List.of(
-                                                        "Vocabulary",
-                                                        "Grammar",
-                                                        "Word order",
-                                                        "Pronunciation",
-                                                        "Usage",
-                                                        "Spelling",
-                                                        "Tone",
-                                                        "Other")),
+                                                AIPrompts.MISTAKE_CATEGORIES),
                                         "topic",
                                         Map.of("type", "string"),
                                         "original",

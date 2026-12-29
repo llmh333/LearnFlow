@@ -31,6 +31,15 @@ class AIPromptsTest {
     }
 
     @Test
+    void conversation_isNotAnInterviewAndFollowsTheLearnersRealLevel() {
+        assertThat(prompt)
+                .contains("do not interview them")
+                .contains("job and tastes")
+                .contains("answer at the level they write")
+                .contains("give two or three useful ones");
+    }
+
+    @Test
     void conversation_declinesRequestsOutsideThePractice() {
         assertThat(prompt)
                 .contains("politely decline")
@@ -77,9 +86,9 @@ class AIPromptsTest {
         for (String language : List.of("en", "ja", "zh")) {
             assertThat(AIPrompts.correctSentence(language, "A1"))
                     .contains("copy it exactly as written")
-                    .contains("always in Vietnamese");
+                    .contains("always in Vietnamese")
+                    .contains("\"topic\" in Vietnamese");
         }
-        assertThat(AIPrompts.analyzeMistake("en")).contains("\"topic\" in Vietnamese");
     }
 
     @Test
