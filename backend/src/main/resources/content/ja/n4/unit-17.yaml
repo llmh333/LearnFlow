@@ -1,0 +1,917 @@
+# N4 unit 17. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u17
+    course: ja.course.n4
+    position: 17
+    title: "Mệnh lệnh và sai khiến"
+    description: "Hiểu mệnh lệnh, biển báo; truyền lại lời dặn; nói cho phép hoặc bắt ai làm gì."
+    canDo:
+      - "Hiểu được mệnh lệnh và biển cấm: 「止まれ」「入るな」."
+      - "Truyền lại được lời dặn: 「早く寝るように言われました」."
+      - "Xin phép được một cách lịch sự: 「早く帰らせてください」."
+    task:
+      steps:
+        - "Giải thích cho bạn biển báo 「入るな」 nghĩa là gì."
+        - "Kể rằng bác sĩ dặn bạn uống nhiều nước."
+        - "Xin trưởng phòng cho bạn nghỉ ngày mai."
+      model:
+        - ja.sentence.task.n4.u17.1
+        - ja.sentence.task.n4.u17.2
+        - ja.sentence.task.n4.u17.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u17.l01
+        title: "Dừng lại!"
+        status: reviewed
+        items:
+          - ja.word.hyoushiki
+          - ja.word.tobidasu
+          - ja.word.basho
+          - ja.word.nageru
+          - ja.word.tachiirikinshi
+          - ja.word.damaru
+          - ja.word.ijou
+          - ja.word.ika
+          - ja.kanji.以
+          - ja.kanji.止
+          - ja.grammar.meirei
+          - ja.grammar.kinshi
+          - ja.sentence.n4.u17.l01.1
+          - ja.sentence.n4.u17.l01.2
+          - ja.sentence.n4.u17.l01.3
+          - ja.sentence.n4.u17.l01.4
+          - ja.sentence.n4.u17.l01.5
+          - ja.sentence.n4.u17.l01.6
+          - ja.sentence.n4.u17.l01.7
+      - key: ja.n4.u17.l02
+        title: "Mẹ dặn phải"
+        status: reviewed
+        items:
+          - ja.word.okosu
+          - ja.word.hikiukeru
+          - ja.word.chuumon
+          - ja.word.shiji
+          - ja.word.yofukashi
+          - ja.kanji.答
+          - ja.kanji.質
+          - ja.grammar.nasai
+          - ja.grammar.you-ni-iimasu
+          - ja.sentence.n4.u17.l02.1
+          - ja.sentence.n4.u17.l02.2
+          - ja.sentence.n4.u17.l02.3
+          - ja.sentence.n4.u17.l02.4
+          - ja.sentence.n4.u17.l02.5
+          - ja.sentence.n4.u17.l02.6
+          - ja.sentence.n4.u17.l02.7
+          - ja.sentence.n4.u17.l02.8
+      - key: ja.n4.u17.l03
+        title: "Cho con học đàn"
+        status: reviewed
+        items:
+          - ja.word.okosan
+          - ja.word.yaru
+          - ja.word.naraigoto
+          - ja.word.shougi
+          - ja.word.suiei
+          - ja.word.iyagaru
+          - ja.word.kyouiku
+          - ja.word.jishin-2
+          - ja.word.kawarini
+          - ja.kanji.教
+          - ja.kanji.妹
+          - ja.grammar.shieki
+          - ja.grammar.garu
+          - ja.sentence.n4.u17.l03.1
+          - ja.sentence.n4.u17.l03.2
+          - ja.sentence.n4.u17.l03.3
+          - ja.sentence.n4.u17.l03.4
+          - ja.sentence.n4.u17.l03.5
+          - ja.sentence.n4.u17.l03.6
+          - ja.sentence.n4.u17.l03.7
+          - ja.sentence.n4.u17.l03.8
+      - key: ja.n4.u17.l04
+        title: "Cho tôi nghỉ ạ"
+        status: reviewed
+        items:
+          - ja.word.kyuuka
+          - ja.word.tantou
+          - ja.word.aisatsu
+          - ja.word.jikoshoukai
+          - ja.word.makaseru
+          - ja.word.kikai-2
+          - ja.word.kansha
+          - ja.kanji.仕
+          - ja.kanji.自
+          - ja.grammar.sasete-kudasai
+          - ja.sentence.n4.u17.l04.1
+          - ja.sentence.n4.u17.l04.2
+          - ja.sentence.n4.u17.l04.3
+          - ja.sentence.n4.u17.l04.4
+          - ja.sentence.n4.u17.l04.5
+          - ja.sentence.n4.u17.l04.6
+          - ja.sentence.n4.u17.l04.7
+grammar:
+  - key: ja.grammar.meirei
+    status: reviewed
+    source: ai
+    pattern: "V れ／V ろ (thể mệnh lệnh)"
+    meaningVi: "V đi! ／ V ngay!"
+    explanationVi: "Nhóm 1: u → e (止まる → 止まれ); nhóm 2: ろ (起きろ); しろ, 来い (こい). Rất mạnh, chỉ thấy ở biển báo, cổ vũ, tình huống khẩn hoặc bố mắng con. Học để hiểu, ít dùng để nói."
+    level: n4
+    examples:
+      - ja.sentence.n4.u17.l01.1
+      - ja.sentence.n4.u17.l01.2
+  - key: ja.grammar.kinshi
+    status: reviewed
+    source: ai
+    pattern: "V る な"
+    meaningVi: "cấm V!"
+    explanationVi: "Thể từ điển + な: 入るな, 触るな. Mạnh như thể mệnh lệnh; khi nói thường ngày dùng 〜ないでください."
+    level: n4
+    examples:
+      - ja.sentence.n4.u17.l01.3
+      - ja.sentence.n4.u17.l01.4
+  - key: ja.grammar.nasai
+    status: reviewed
+    source: ai
+    pattern: "V ます-bỏ + なさい"
+    meaningVi: "V đi (con, em)"
+    explanationVi: "Bố mẹ nói với con, thầy cô với học trò, và trong đề bài: 早く寝なさい, 答えを書きなさい. Không nói với người ngang hàng hay người trên."
+    level: n4
+    examples:
+      - ja.sentence.n4.u17.l02.1
+      - ja.sentence.n4.u17.l02.2
+  - key: ja.grammar.you-ni-iimasu
+    status: reviewed
+    source: ai
+    pattern: "N に V る／V ない ように 言います"
+    meaningVi: "bảo, dặn N V ／ đừng V"
+    explanationVi: "Truyền lại lời dặn mà không trích nguyên văn: 早く寝るように言いました. Bị dặn: 〜ように言われました. Nhờ: 〜ように頼みました."
+    level: n4
+    examples:
+      - ja.sentence.n4.u17.l02.3
+      - ja.sentence.n4.u17.l02.4
+  - key: ja.grammar.shieki
+    status: reviewed
+    source: ai
+    pattern: "N に ～を V させます／V せます (thể sai khiến)"
+    meaningVi: "bắt N V ／ cho N V"
+    explanationVi: "Nhóm 1: âm a + せる (飲む → 飲ませる); nhóm 2: させる (食べさせる); する → させる, 来る → 来させる. \"Bắt\" hay \"cho phép\" tuỳ ngữ cảnh. Người bị sai đi với に nếu câu đã có を, đi với を nếu động từ không có tân ngữ: 子供を遊ばせます."
+    level: n4
+    examples:
+      - ja.sentence.n4.u17.l03.1
+      - ja.sentence.n4.u17.l03.2
+      - ja.sentence.n4.u17.l03.3
+  - key: ja.grammar.garu
+    status: reviewed
+    source: ai
+    pattern: "Adj-い → ～がる ・ Adj-な → ～がる"
+    meaningVi: "tỏ ra …"
+    explanationVi: "Cảm xúc của người khác nhìn từ ngoài: 怖がる, 嫌がる, 寒がる, 欲しがる. Của mình thì nói 怖いです, 欲しいです. Muốn làm gì: V ます-bỏ + たがる (やりたがる)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u17.l03.4
+      - ja.sentence.n4.u17.l03.5
+  - key: ja.grammar.sasete-kudasai
+    status: reviewed
+    source: ai
+    pattern: "V させて／V せて ください ・ V させて／V せて いただけませんか"
+    meaningVi: "cho tôi V ạ"
+    explanationVi: "Xin phép để chính mình làm: thể sai khiến dạng て + ください. 私にやらせてください (hãy để tôi làm). Khác 〜てください (nhờ người khác làm)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u17.l04.1
+      - ja.sentence.n4.u17.l04.2
+      - ja.sentence.n4.u17.l04.3
+sentences:
+  - key: ja.sentence.task.n4.u17.1
+    status: reviewed
+    source: ai
+    text: "「入るな」は、入ってはいけないという意味です。"
+    reading: "「はいるな」は、はいってはいけないといういみです。"
+    furigana: "「入[はい]るな」は、入[はい]ってはいけないという意味[いみ]です。"
+    translationVi: "\"入るな\" nghĩa là không được vào."
+  - key: ja.sentence.task.n4.u17.2
+    status: reviewed
+    source: ai
+    text: "医者に水をたくさん飲むように言われました。"
+    reading: "いしゃにみずをたくさんのむようにいわれました。"
+    furigana: "医者[いしゃ]に水[みず]をたくさん飲[の]むように言[い]われました。"
+    translationVi: "Tôi được bác sĩ dặn uống nhiều nước."
+  - key: ja.sentence.task.n4.u17.3
+    status: reviewed
+    source: ai
+    text: "すみませんが、明日休ませてください。"
+    reading: "すみませんが、あしたやすませてください。"
+    furigana: "すみませんが、明日[あした]休[やす]ませてください。"
+    translationVi: "Xin lỗi, cho tôi nghỉ ngày mai ạ."
+  - key: ja.sentence.n4.u17.l01.1
+    status: reviewed
+    source: ai
+    text: "危ない！逃げろ！"
+    reading: "あぶない！にげろ！"
+    furigana: "危[あぶ]ない！逃[に]げろ！"
+    translationVi: "Nguy hiểm! Chạy đi!"
+  - key: ja.sentence.n4.u17.l01.2
+    status: reviewed
+    source: ai
+    text: "この標識は「止まれ」という意味です。"
+    reading: "このひょうしきは「とまれ」といういみです。"
+    furigana: "この標識[ひょうしき]は「止[と]まれ」という意味[いみ]です。"
+    translationVi: "Biển báo này nghĩa là \"Dừng lại\"."
+  - key: ja.sentence.n4.u17.l01.3
+    status: reviewed
+    source: ai
+    text: "ここにごみを捨てるな。"
+    reading: "ここにごみをすてるな。"
+    furigana: "ここにごみを捨[す]てるな。"
+    translationVi: "Cấm vứt rác ở đây."
+  - key: ja.sentence.n4.u17.l01.4
+    status: reviewed
+    source: ai
+    text: "池に石を投げるな。"
+    reading: "いけにいしをなげるな。"
+    furigana: "池[いけ]に石[いし]を投[な]げるな。"
+    translationVi: "Cấm ném đá xuống ao."
+  - key: ja.sentence.n4.u17.l01.5
+    status: reviewed
+    source: ai
+    text: "二十歳以上の人はお酒が飲めます。"
+    reading: "はたちいじょうのひとはおさけがのめます。"
+    furigana: "二十歳[はたち]以上[いじょう]の人[ひと]はお酒[さけ]が飲[の]めます。"
+    translationVi: "Người từ hai mươi tuổi trở lên được uống rượu."
+  - key: ja.sentence.n4.u17.l01.6
+    status: reviewed
+    source: ai
+    text: "子供が道に飛び出しました。"
+    reading: "こどもがみちにとびだしました。"
+    furigana: "子供[こども]が道[みち]に飛[と]び出[だ]しました。"
+    translationVi: "Đứa trẻ lao ra đường."
+  - key: ja.sentence.n4.u17.l01.7
+    status: reviewed
+    source: ai
+    text: "父はずっと黙っていました。"
+    reading: "ちちはずっとだまっていました。"
+    furigana: "父[ちち]はずっと黙[だま]っていました。"
+    translationVi: "Bố tôi im lặng suốt."
+  - key: ja.sentence.n4.u17.l01.p1
+    status: reviewed
+    source: ai
+    text: "あの標識の意味は何ですか。"
+    reading: "あのひょうしきのいみはなんですか。"
+    furigana: "あの標識[ひょうしき]の意味[いみ]は何[なん]ですか。"
+    translationVi: "Biển báo kia nghĩa là gì?"
+  - key: ja.sentence.n4.u17.l01.p2
+    status: reviewed
+    source: ai
+    text: "「入るな」という意味です。立入禁止の場所ですよ。"
+    reading: "「はいるな」といういみです。たちいりきんしのばしょですよ。"
+    furigana: "「入[はい]るな」という意味[いみ]です。立入禁止[たちいりきんし]の場所[ばしょ]ですよ。"
+    translationVi: "Nghĩa là \"Cấm vào\". Đó là khu vực cấm vào đấy."
+  - key: ja.sentence.n4.u17.l01.p3
+    status: reviewed
+    source: ai
+    text: "じゃあ、あれは？「四十」と書いてあります。"
+    reading: "じゃあ、あれは？「よんじゅう」とかいてあります。"
+    furigana: "じゃあ、あれは？「四十[よんじゅう]」と書[か]いてあります。"
+    translationVi: "Vậy còn cái kia? Có ghi \"40\"."
+  - key: ja.sentence.n4.u17.l01.p4
+    status: reviewed
+    source: ai
+    text: "四十キロ以下で運転しろ、という意味です。"
+    reading: "よんじゅうキロいかでうんてんしろ、といういみです。"
+    furigana: "四十[よんじゅう]キロ以下[いか]で運転[うんてん]しろ、という意味[いみ]です。"
+    translationVi: "Nghĩa là \"Hãy lái xe từ 40 km trở xuống\"."
+  - key: ja.sentence.n4.u17.l02.1
+    status: reviewed
+    source: ai
+    text: "早く起きなさい。"
+    reading: "はやくおきなさい。"
+    furigana: "早[はや]く起[お]きなさい。"
+    translationVi: "Dậy nhanh đi con."
+  - key: ja.sentence.n4.u17.l02.2
+    status: reviewed
+    source: ai
+    text: "次の質問に答えなさい。"
+    reading: "つぎのしつもんにこたえなさい。"
+    furigana: "次[つぎ]の質問[しつもん]に答[こた]えなさい。"
+    translationVi: "Hãy trả lời câu hỏi sau."
+  - key: ja.sentence.n4.u17.l02.3
+    status: reviewed
+    source: ai
+    text: "弟に部屋を片付けるように言いました。"
+    reading: "おとうとにへやをかたづけるようにいいました。"
+    furigana: "弟[おとうと]に部屋[へや]を片付[かたづ]けるように言[い]いました。"
+    translationVi: "Tôi bảo em trai dọn phòng."
+  - key: ja.sentence.n4.u17.l02.4
+    status: reviewed
+    source: ai
+    text: "医者にたばこを吸わないように言われました。"
+    reading: "いしゃにたばこをすわないようにいわれました。"
+    furigana: "医者[いしゃ]にたばこを吸[す]わないように言[い]われました。"
+    translationVi: "Tôi được bác sĩ dặn đừng hút thuốc."
+  - key: ja.sentence.n4.u17.l02.5
+    status: reviewed
+    source: ai
+    text: "明日、六時に起こしてください。"
+    reading: "あした、ろくじにおこしてください。"
+    furigana: "明日[あした]、六時[ろくじ]に起[お]こしてください。"
+    translationVi: "Ngày mai hãy gọi tôi dậy lúc sáu giờ."
+  - key: ja.sentence.n4.u17.l02.6
+    status: reviewed
+    source: ai
+    text: "カレーを二つ注文しました。"
+    reading: "カレーをふたつちゅうもんしました。"
+    furigana: "カレーを二[ふた]つ注文[ちゅうもん]しました。"
+    translationVi: "Tôi đã gọi hai đĩa cà ri."
+  - key: ja.sentence.n4.u17.l02.7
+    status: reviewed
+    source: ai
+    text: "部長の指示を聞いてください。"
+    reading: "ぶちょうのしじをきいてください。"
+    furigana: "部長[ぶちょう]の指示[しじ]を聞[き]いてください。"
+    translationVi: "Hãy nghe chỉ thị của trưởng phòng."
+  - key: ja.sentence.n4.u17.l02.8
+    status: reviewed
+    source: ai
+    text: "この仕事は私が引き受けます。"
+    reading: "このしごとはわたしがひきうけます。"
+    furigana: "この仕事[しごと]は私[わたし]が引[ひ]き受[う]けます。"
+    translationVi: "Việc này để tôi nhận."
+  - key: ja.sentence.n4.u17.l02.p1
+    status: reviewed
+    source: ai
+    text: "もう十一時ですよ。夜更かししないで、早く寝なさい。"
+    reading: "もうじゅういちじですよ。よふかししないで、はやくねなさい。"
+    furigana: "もう十一時[じゅういちじ]ですよ。夜更[よふ]かししないで、早[はや]く寝[ね]なさい。"
+    translationVi: "Mười một giờ rồi đấy. Đừng thức khuya, đi ngủ sớm đi."
+  - key: ja.sentence.n4.u17.l02.p2
+    status: reviewed
+    source: ai
+    text: "明日、テストがあるから、もう少し勉強するよ。"
+    reading: "あした、テストがあるから、もうすこしべんきょうするよ。"
+    furigana: "明日[あした]、テストがあるから、もう少[すこ]し勉強[べんきょう]するよ。"
+    translationVi: "Mai con có bài kiểm tra nên con học thêm chút nữa."
+  - key: ja.sentence.n4.u17.l02.p3
+    status: reviewed
+    source: ai
+    text: "先生にも、よく寝るように言われたでしょう。"
+    reading: "せんせいにも、よくねるようにいわれたでしょう。"
+    furigana: "先生[せんせい]にも、よく寝[ね]るように言[い]われたでしょう。"
+    translationVi: "Thầy cũng dặn phải ngủ đủ còn gì."
+  - key: ja.sentence.n4.u17.l02.p4
+    status: reviewed
+    source: ai
+    text: "分かった。じゃあ、明日、六時に起こして。"
+    reading: "わかった。じゃあ、あした、ろくじにおこして。"
+    furigana: "分[わ]かった。じゃあ、明日[あした]、六時[ろくじ]に起[お]こして。"
+    translationVi: "Con biết rồi. Vậy mai mẹ gọi con dậy lúc sáu giờ nhé."
+  - key: ja.sentence.n4.u17.l03.1
+    status: reviewed
+    source: ai
+    text: "母は弟に野菜を食べさせます。"
+    reading: "はははおとうとにやさいをたべさせます。"
+    furigana: "母[はは]は弟[おとうと]に野菜[やさい]を食[た]べさせます。"
+    translationVi: "Mẹ bắt em trai ăn rau."
+  - key: ja.sentence.n4.u17.l03.2
+    status: reviewed
+    source: ai
+    text: "娘にピアノを習わせています。"
+    reading: "むすめにピアノをならわせています。"
+    furigana: "娘[むすめ]にピアノを習[なら]わせています。"
+    translationVi: "Tôi cho con gái học piano."
+  - key: ja.sentence.n4.u17.l03.3
+    status: reviewed
+    source: ai
+    text: "子供を公園で遊ばせました。"
+    reading: "こどもをこうえんであそばせました。"
+    furigana: "子供[こども]を公園[こうえん]で遊[あそ]ばせました。"
+    translationVi: "Tôi cho con chơi ở công viên."
+  - key: ja.sentence.n4.u17.l03.4
+    status: reviewed
+    source: ai
+    text: "妹は犬を怖がります。"
+    reading: "いもうとはいぬをこわがります。"
+    furigana: "妹[いもうと]は犬[いぬ]を怖[こわ]がります。"
+    translationVi: "Em gái tôi sợ chó."
+  - key: ja.sentence.n4.u17.l03.5
+    status: reviewed
+    source: ai
+    text: "息子は新しいゲームを欲しがっています。"
+    reading: "むすこはあたらしいゲームをほしがっています。"
+    furigana: "息子[むすこ]は新[あたら]しいゲームを欲[ほ]しがっています。"
+    translationVi: "Con trai tôi đang đòi trò chơi mới."
+  - key: ja.sentence.n4.u17.l03.6
+    status: reviewed
+    source: ai
+    text: "部長の代わりに、私が会議に出ます。"
+    reading: "ぶちょうのかわりに、わたしがかいぎにでます。"
+    furigana: "部長[ぶちょう]の代[か]わりに、私[わたし]が会議[かいぎ]に出[で]ます。"
+    translationVi: "Tôi dự họp thay trưởng phòng."
+  - key: ja.sentence.n4.u17.l03.7
+    status: reviewed
+    source: ai
+    text: "日本の教育について話しましょう。"
+    reading: "にほんのきょういくについてはなしましょう。"
+    furigana: "日本[にほん]の教育[きょういく]について話[はな]しましょう。"
+    translationVi: "Hãy nói về giáo dục Nhật Bản."
+  - key: ja.sentence.n4.u17.l03.8
+    status: reviewed
+    source: ai
+    text: "練習して、自信ができました。"
+    reading: "れんしゅうして、じしんができました。"
+    furigana: "練習[れんしゅう]して、自信[じしん]ができました。"
+    translationVi: "Luyện tập xong tôi đã có tự tin."
+  - key: ja.sentence.n4.u17.l03.p1
+    status: reviewed
+    source: ai
+    text: "お子さんに何か習い事をさせていますか。"
+    reading: "おこさんになにかならいごとをさせていますか。"
+    furigana: "お子[こ]さんに何[なに]か習[なら]い事[ごと]をさせていますか。"
+    translationVi: "Chị có cho bé học môn gì ngoài giờ không?"
+  - key: ja.sentence.n4.u17.l03.p2
+    status: reviewed
+    source: ai
+    text: "ええ、水泳を習わせています。最初は嫌がりましたが、今は大好きです。"
+    reading: "ええ、すいえいをならわせています。さいしょはいやがりましたが、いまはだいすきです。"
+    furigana: "ええ、水泳[すいえい]を習[なら]わせています。最初[さいしょ]は嫌[いや]がりましたが、今[いま]は大好[だいす]きです。"
+    translationVi: "Có, tôi cho cháu học bơi. Lúc đầu cháu không thích, giờ thì mê lắm."
+  - key: ja.sentence.n4.u17.l03.p3
+    status: reviewed
+    source: ai
+    text: "うちの息子は将棋をやりたがっています。"
+    reading: "うちのむすこはしょうぎをやりたがっています。"
+    furigana: "うちの息子[むすこ]は将棋[しょうぎ]をやりたがっています。"
+    translationVi: "Con trai tôi thì đòi chơi cờ shogi."
+  - key: ja.sentence.n4.u17.l03.p4
+    status: reviewed
+    source: ai
+    text: "いいですね。好きなことをさせるのが一番ですよ。"
+    reading: "いいですね。すきなことをさせるのがいちばんですよ。"
+    furigana: "いいですね。好[す]きなことをさせるのが一番[いちばん]ですよ。"
+    translationVi: "Hay đấy. Cho con làm điều nó thích là tốt nhất."
+  - key: ja.sentence.n4.u17.l04.1
+    status: reviewed
+    source: ai
+    text: "自己紹介をさせてください。"
+    reading: "じこしょうかいをさせてください。"
+    furigana: "自己紹介[じこしょうかい]をさせてください。"
+    translationVi: "Cho tôi xin tự giới thiệu."
+  - key: ja.sentence.n4.u17.l04.2
+    status: reviewed
+    source: ai
+    text: "この仕事は私にやらせてください。"
+    reading: "このしごとはわたしにやらせてください。"
+    furigana: "この仕事[しごと]は私[わたし]にやらせてください。"
+    translationVi: "Hãy để tôi làm việc này."
+  - key: ja.sentence.n4.u17.l04.3
+    status: reviewed
+    source: ai
+    text: "明日、休ませていただけませんか。"
+    reading: "あした、やすませていただけませんか。"
+    furigana: "明日[あした]、休[やす]ませていただけませんか。"
+    translationVi: "Ngày mai cho tôi nghỉ được không ạ?"
+  - key: ja.sentence.n4.u17.l04.4
+    status: reviewed
+    source: ai
+    text: "来週、休暇を取ります。"
+    reading: "らいしゅう、きゅうかをとります。"
+    furigana: "来週[らいしゅう]、休暇[きゅうか]を取[と]ります。"
+    translationVi: "Tuần sau tôi nghỉ phép."
+  - key: ja.sentence.n4.u17.l04.5
+    status: reviewed
+    source: ai
+    text: "この仕事は田中さんに任せましょう。"
+    reading: "このしごとはたなかさんにまかせましょう。"
+    furigana: "この仕事[しごと]は田中[たなか]さんに任[まか]せましょう。"
+    translationVi: "Việc này hãy giao cho Tanaka."
+  - key: ja.sentence.n4.u17.l04.6
+    status: reviewed
+    source: ai
+    text: "日本人と話す機会がありません。"
+    reading: "にほんじんとはなすきかいがありません。"
+    furigana: "日本人[にほんじん]と話[はな]す機会[きかい]がありません。"
+    translationVi: "Tôi không có cơ hội nói chuyện với người Nhật."
+  - key: ja.sentence.n4.u17.l04.7
+    status: reviewed
+    source: ai
+    text: "先生に感謝しています。"
+    reading: "せんせいにかんしゃしています。"
+    furigana: "先生[せんせい]に感謝[かんしゃ]しています。"
+    translationVi: "Tôi biết ơn thầy cô."
+  - key: ja.sentence.n4.u17.l04.p1
+    status: reviewed
+    source: ai
+    text: "来月の発表は誰が担当しますか。"
+    reading: "らいげつのはっぴょうはだれがたんとうしますか。"
+    furigana: "来月[らいげつ]の発表[はっぴょう]は誰[だれ]が担当[たんとう]しますか。"
+    translationVi: "Ai phụ trách bài thuyết trình tháng sau?"
+  - key: ja.sentence.n4.u17.l04.p2
+    status: reviewed
+    source: ai
+    text: "私にやらせていただけませんか。"
+    reading: "わたしにやらせていただけませんか。"
+    furigana: "私[わたし]にやらせていただけませんか。"
+    translationVi: "Cho tôi làm được không ạ?"
+  - key: ja.sentence.n4.u17.l04.p3
+    status: reviewed
+    source: ai
+    text: "いいですね。日本語で挨拶もしますか。"
+    reading: "いいですね。にほんごであいさつもしますか。"
+    furigana: "いいですね。日本語[にほんご]で挨拶[あいさつ]もしますか。"
+    translationVi: "Tốt lắm. Bạn chào hỏi bằng tiếng Nhật luôn chứ?"
+  - key: ja.sentence.n4.u17.l04.p4
+    status: reviewed
+    source: ai
+    text: "はい。いい機会なので、頑張ります。"
+    reading: "はい。いいきかいなので、がんばります。"
+    furigana: "はい。いい機会[きかい]なので、頑張[がんば]ります。"
+    translationVi: "Vâng. Đây là cơ hội tốt nên tôi sẽ cố gắng."
+  - key: ja.sentence.n4.u17.l04.p5
+    status: reviewed
+    source: ai
+    text: "じゃあ、マイさんに任せます。"
+    reading: "じゃあ、マイさんにまかせます。"
+    furigana: "じゃあ、マイさんに任[まか]せます。"
+    translationVi: "Vậy tôi giao cho Mai."
+words:
+  - key: ja.word.hyoushiki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1488700"
+    written: 標識
+    reading: ひょうしき
+    meaningsVi: ["biển báo"]
+    meaningsEn: ["sign", "mark", "marker"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tobidasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1485350"
+    written: 飛び出す
+    reading: とびだす
+    meaningsVi: ["lao ra"]
+    meaningsEn: ["to rush out", "to jump out", "to leap out"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 飛び出して)."
+  - key: ja.word.basho
+    status: reviewed
+    source: jmdict
+    sourceRef: "1355850"
+    written: 場所
+    reading: ばしょ
+    meaningsVi: ["nơi", "chỗ"]
+    meaningsEn: ["place", "location", "spot"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.nageru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1447000"
+    written: 投げる
+    reading: なげる
+    meaningsVi: ["ném"]
+    meaningsEn: ["to throw", "to hurl", "to fling"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 投げて)."
+  - key: ja.word.tachiirikinshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1597010"
+    written: 立入禁止
+    reading: たちいりきんし
+    meaningsVi: ["cấm vào"]
+    meaningsEn: ["No Entry", "No Trespassing", "No Admittance"]
+    partOfSpeech: [expression]
+    level: n4
+  - key: ja.word.damaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1534930"
+    written: 黙る
+    reading: だまる
+    meaningsVi: ["im lặng"]
+    meaningsEn: ["to be silent", "to say nothing"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 黙って)."
+  - key: ja.word.ijou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1155120"
+    written: 以上
+    reading: いじょう
+    meaningsVi: ["trở lên"]
+    meaningsEn: ["not less than ...", "... and over", "... and above"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ika
+    status: reviewed
+    source: jmdict
+    sourceRef: "1155060"
+    written: 以下
+    reading: いか
+    meaningsVi: ["trở xuống"]
+    meaningsEn: ["not exceeding ...", "not more than ...", "... and under"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.okosu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1223660"
+    written: 起こす
+    reading: おこす
+    meaningsVi: ["đánh thức"]
+    meaningsEn: ["to wake", "to wake up", "to waken"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 起こして)."
+  - key: ja.word.hikiukeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1601520"
+    written: 引き受ける
+    reading: ひきうける
+    meaningsVi: ["nhận làm"]
+    meaningsEn: ["to take on", "to undertake", "to accept"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 引き受けて)."
+  - key: ja.word.chuumon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1426650"
+    written: 注文
+    reading: ちゅうもん
+    meaningsVi: ["việc gọi món", "việc đặt hàng"]
+    meaningsEn: ["order (for an item)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shiji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1309800"
+    written: 指示
+    reading: しじ
+    meaningsVi: ["chỉ thị"]
+    meaningsEn: ["instructions", "directions"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yofukashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1606000"
+    written: 夜更かし
+    reading: よふかし
+    meaningsVi: ["việc thức khuya"]
+    meaningsEn: ["staying up late", "sitting up late at night", "keeping late hours"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.okosan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1002000"
+    written: お子さん
+    reading: おこさん
+    meaningsVi: ["con (của người khác)"]
+    meaningsEn: ["child"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1012980"
+    reading: やる
+    meaningsVi: ["làm"]
+    meaningsEn: ["to do", "to undertake", "to perform"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: やって)."
+  - key: ja.word.naraigoto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1642710"
+    written: 習い事
+    reading: ならいごと
+    meaningsVi: ["môn học ngoài giờ"]
+    meaningsEn: ["accomplishment", "lessons (in an art, skill, etc.)", "practice"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shougi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1347640"
+    written: 将棋
+    reading: しょうぎ
+    meaningsVi: ["cờ shogi"]
+    meaningsEn: ["shogi", "Japanese chess"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.suiei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1371320"
+    written: 水泳
+    reading: すいえい
+    meaningsVi: ["môn bơi"]
+    meaningsEn: ["swimming"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.iyagaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1609260"
+    written: 嫌がる
+    reading: いやがる
+    meaningsVi: ["tỏ ra không thích"]
+    meaningsEn: ["to appear uncomfortable (with)", "to seem to hate", "to express dislike"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 嫌がって)."
+  - key: ja.word.kyouiku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1236950"
+    written: 教育
+    reading: きょういく
+    meaningsVi: ["giáo dục"]
+    meaningsEn: ["education", "schooling", "training"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.jishin-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1317970"
+    written: 自信
+    reading: じしん
+    meaningsVi: ["sự tự tin"]
+    meaningsEn: ["self-confidence", "confidence (in oneself)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kawarini
+    status: reviewed
+    source: jmdict
+    sourceRef: "1590790"
+    written: 代わりに
+    reading: かわりに
+    meaningsVi: ["thay cho", "thay vào đó"]
+    meaningsEn: ["instead of", "in place of", "as a substitute for"]
+    partOfSpeech: [expression]
+    level: n4
+  - key: ja.word.kyuuka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1227610"
+    written: 休暇
+    reading: きゅうか
+    meaningsVi: ["kỳ nghỉ phép"]
+    meaningsEn: ["holiday", "vacation", "day off"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tantou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1418160"
+    written: 担当
+    reading: たんとう
+    meaningsVi: ["việc phụ trách", "người phụ trách"]
+    meaningsEn: ["being in charge (of an area of responsibility)", "being responsible (e.g. for a work role)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.aisatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1151120"
+    written: 挨拶
+    reading: あいさつ
+    meaningsVi: ["lời chào", "việc chào hỏi"]
+    meaningsEn: ["greeting", "greetings", "salutation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.jikoshoukai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1317650"
+    written: 自己紹介
+    reading: じこしょうかい
+    meaningsVi: ["việc tự giới thiệu"]
+    meaningsEn: ["self-introduction"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.makaseru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1467150"
+    written: 任せる
+    reading: まかせる
+    meaningsVi: ["giao phó"]
+    meaningsEn: ["to leave (a matter, decision, etc. to someone)", "to entrust (to someone)", "to entrust (someone) with"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 任せて)."
+  - key: ja.word.kikai-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1220800"
+    written: 機会
+    reading: きかい
+    meaningsVi: ["cơ hội"]
+    meaningsEn: ["chance", "opportunity", "occasion"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kansha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1212380"
+    written: 感謝
+    reading: かんしゃ
+    meaningsVi: ["sự biết ơn"]
+    meaningsEn: ["thanks", "gratitude", "appreciation"]
+    partOfSpeech: [noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u17.l01
+    lesson: ja.n4.u17.l01
+    kind: dialogue
+    title: "Biển báo này nghĩa là gì?"
+    gist:
+      - "Tanaka giải thích các biển báo"
+      - "Tanaka dạy Mai lái xe"
+      - "Mai bị phạt vì chạy nhanh"
+    question: "Biển ghi \"40\" nghĩa là gì?"
+    answers:
+      - "Chạy từ 40 km trở xuống"
+      - "Cấm vào"
+      - "Còn 40 km nữa là đến"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u17.l01.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u17.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u17.l01.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u17.l01.p4 }
+  - key: ja.passage.n4.u17.l02
+    lesson: ja.n4.u17.l02
+    kind: dialogue
+    title: "Buổi tối ở nhà"
+    gist:
+      - "Mẹ nhắc Tanaka đi ngủ"
+      - "Mẹ gọi Tanaka dậy"
+      - "Mẹ giúp Tanaka học bài"
+    question: "Vì sao Tanaka chưa ngủ?"
+    answers:
+      - "Mai có bài kiểm tra"
+      - "Đang xem ti vi"
+      - "Đang đợi bố"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mẹ", sentence: ja.sentence.n4.u17.l02.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u17.l02.p2 }
+      - { speaker: "Mẹ", sentence: ja.sentence.n4.u17.l02.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u17.l02.p4 }
+  - key: ja.passage.n4.u17.l03
+    lesson: ja.n4.u17.l03
+    kind: dialogue
+    title: "Môn học ngoài giờ"
+    gist:
+      - "Hai phụ huynh nói về việc học thêm của con"
+      - "Hai phụ huynh đi bơi cùng nhau"
+      - "Hai phụ huynh chọn trường cho con"
+    question: "Con của Sato lúc đầu thấy môn bơi thế nào?"
+    answers:
+      - "Không thích"
+      - "Rất thích"
+      - "Quá dễ"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u17.l03.p1 }
+      - { speaker: "Sato", sentence: ja.sentence.n4.u17.l03.p2 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u17.l03.p3 }
+      - { speaker: "Sato", sentence: ja.sentence.n4.u17.l03.p4 }
+  - key: ja.passage.n4.u17.l04
+    lesson: ja.n4.u17.l04
+    kind: dialogue
+    title: "Để tôi làm ạ"
+    gist:
+      - "Mai xin nhận bài thuyết trình"
+      - "Mai xin nghỉ buổi thuyết trình"
+      - "Suzuki tìm người dịch"
+    question: "Khi nào có bài thuyết trình?"
+    answers:
+      - "Tháng sau"
+      - "Tuần sau"
+      - "Ngày mai"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u17.l04.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u17.l04.p2 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u17.l04.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u17.l04.p4 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u17.l04.p5 }

@@ -1,0 +1,1120 @@
+# N4 unit 15. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u15
+    course: ja.course.n4
+    position: 15
+    title: "Lý do và mục đích"
+    description: "Nói lý do lịch sự, điều trái với mong đợi, mục đích và thói quen cố giữ."
+    canDo:
+      - "Nêu lý do một cách mềm mỏng: 「熱があるので、休みます」."
+      - "Nói được điều trái mong đợi: 「薬を飲んだのに、治りません」."
+      - "Nói được mục đích: 「日本で働くために、日本語を勉強しています」."
+    task:
+      steps:
+        - "Xin về sớm vì bạn có việc. Dùng cách nói mềm."
+        - "Than với bạn: đã học nhiều mà vẫn trượt."
+        - "Nói mục đích bạn để dành tiền: để mua nhà."
+      model:
+        - ja.sentence.task.n4.u15.1
+        - ja.sentence.task.n4.u15.2
+        - ja.sentence.task.n4.u15.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u15.l01
+        title: "Vì tôi bị sốt"
+        status: reviewed
+        items:
+          - ja.word.soutai
+          - ja.word.juutai
+          - ja.word.sumu-2
+          - ja.word.kyuuyou
+          - ja.word.kyuukou-2
+          - ja.word.itami
+          - ja.word.miru-2
+          - ja.kanji.医
+          - ja.kanji.者
+          - ja.grammar.node
+          - ja.sentence.n4.u15.l01.1
+          - ja.sentence.n4.u15.l01.2
+          - ja.sentence.n4.u15.l01.3
+          - ja.sentence.n4.u15.l01.4
+          - ja.sentence.n4.u15.l01.5
+          - ja.sentence.n4.u15.l01.6
+      - key: ja.n4.u15.l02
+        title: "Thế mà…"
+        status: reviewed
+        items:
+          - ja.word.sekkaku
+          - ja.word.isshoukenmei
+          - ja.word.gakkari
+          - ja.word.sameru
+          - ja.word.yatto
+          - ja.word.kiku-2
+          - ja.kanji.習
+          - ja.kanji.急
+          - ja.grammar.noni
+          - ja.sentence.n4.u15.l02.1
+          - ja.sentence.n4.u15.l02.2
+          - ja.sentence.n4.u15.l02.3
+          - ja.sentence.n4.u15.l02.4
+          - ja.sentence.n4.u15.l02.5
+          - ja.sentence.n4.u15.l02.6
+      - key: ja.n4.u15.l03
+        title: "Vì mục đích gì?"
+        status: reviewed
+        items:
+          - ja.word.sorede
+          - ja.word.nitsuite
+          - ja.word.mokuteki
+          - ja.word.heiwa
+          - ja.word.kankyou
+          - ja.word.setsuyaku
+          - ja.word.kayou
+          - ja.word.juku
+          - ja.word.tateru
+          - ja.word.happyou
+          - ja.word.chikyuu
+          - ja.kanji.界
+          - ja.kanji.世
+          - ja.grammar.tame-ni
+          - ja.sentence.n4.u15.l03.1
+          - ja.sentence.n4.u15.l03.2
+          - ja.sentence.n4.u15.l03.3
+          - ja.sentence.n4.u15.l03.4
+          - ja.sentence.n4.u15.l03.5
+          - ja.sentence.n4.u15.l03.6
+      - key: ja.n4.u15.l04
+        title: "Để không quên"
+        status: reviewed
+        items:
+          - ja.word.memo
+          - ja.word.mezamashidokei
+          - ja.word.au-2
+          - ja.word.kiwotsukeru
+          - ja.word.kanarazu
+          - ja.word.dekirudake
+          - ja.word.eiyou
+          - ja.word.shuukan
+          - ja.kanji.菜
+          - ja.kanji.野
+          - ja.grammar.you-ni
+          - ja.grammar.you-ni-shimasu
+          - ja.sentence.n4.u15.l04.1
+          - ja.sentence.n4.u15.l04.2
+          - ja.sentence.n4.u15.l04.3
+          - ja.sentence.n4.u15.l04.4
+          - ja.sentence.n4.u15.l04.5
+          - ja.sentence.n4.u15.l04.6
+          - ja.sentence.n4.u15.l04.7
+      - key: ja.n4.u15.l05
+        title: "Nghe tin mà vui"
+        status: reviewed
+        items:
+          - ja.word.anshin
+          - ja.word.bikkuri
+          - ja.word.nakunaru
+          - ja.word.yorokobu
+          - ja.word.soreni
+          - ja.word.kyuuryou
+          - ja.word.naka-2
+          - ja.word.funiki
+          - ja.kanji.去
+          - ja.kanji.声
+          - ja.grammar.te-riyuu
+          - ja.grammar.shi
+          - ja.sentence.n4.u15.l05.1
+          - ja.sentence.n4.u15.l05.2
+          - ja.sentence.n4.u15.l05.3
+          - ja.sentence.n4.u15.l05.4
+          - ja.sentence.n4.u15.l05.5
+          - ja.sentence.n4.u15.l05.6
+          - ja.sentence.n4.u15.l05.7
+          - ja.sentence.n4.u15.l05.8
+grammar:
+  - key: ja.grammar.node
+    status: reviewed
+    source: ai
+    pattern: "S ので、～"
+    meaningVi: "vì S nên"
+    explanationVi: "Nêu lý do nhẹ nhàng, khách quan, hợp khi xin phép, xin lỗi. Trước ので là thể thường; tính từ な／danh từ thêm な: 病気なので. Khác から: から nhấn ý chủ quan, nghe mạnh hơn."
+    level: n4
+    examples:
+      - ja.sentence.n4.u15.l01.1
+      - ja.sentence.n4.u15.l01.2
+      - ja.sentence.n4.u15.l01.3
+  - key: ja.grammar.noni
+    status: reviewed
+    source: ai
+    pattern: "S のに、～"
+    meaningVi: "S thế mà"
+    explanationVi: "Kết quả trái mong đợi, có ý tiếc hoặc trách: 薬を飲んだのに、治りません。 Trước のに là thể thường; tính từ な／danh từ thêm な: 日曜日なのに. Vế sau không dùng nhờ vả, rủ rê (khi đó dùng けど／ても)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u15.l02.1
+      - ja.sentence.n4.u15.l02.2
+      - ja.sentence.n4.u15.l02.3
+  - key: ja.grammar.tame-ni
+    status: reviewed
+    source: ai
+    pattern: "V る ために ・ N の ために"
+    meaningVi: "để V ／ vì N"
+    explanationVi: "Mục đích do mình chủ động thực hiện: 家を買うために、貯金しています. Danh từ: 健康のために. Hai vế cùng một chủ ngữ. Với động từ khả năng hoặc 見える, 治る… thì dùng ように (bài sau)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u15.l03.1
+      - ja.sentence.n4.u15.l03.2
+      - ja.sentence.n4.u15.l03.3
+  - key: ja.grammar.you-ni
+    status: reviewed
+    source: ai
+    pattern: "V る／V ない ように、～"
+    meaningVi: "để (có thể) V ／ để không V"
+    explanationVi: "Mong đạt tới trạng thái, hay đi với thể khả năng, thể ない, hoặc động từ không điều khiển được: 忘れないように、メモします. Khác ために: việc mình chủ động làm."
+    level: n4
+    examples:
+      - ja.sentence.n4.u15.l04.1
+      - ja.sentence.n4.u15.l04.2
+  - key: ja.grammar.you-ni-shimasu
+    status: reviewed
+    source: ai
+    pattern: "V る／V ない ように して います"
+    meaningVi: "cố gắng (giữ thói quen) V"
+    explanationVi: "Cố duy trì: 毎日歩くようにしています. Yêu cầu nhẹ: 遅れないようにしてください."
+    level: n4
+    examples:
+      - ja.sentence.n4.u15.l04.3
+      - ja.sentence.n4.u15.l04.4
+  - key: ja.grammar.te-riyuu
+    status: reviewed
+    source: ai
+    pattern: "V て、～ ・ N で、～"
+    meaningVi: "vì V ／ vì N nên (cảm thấy, không thể)"
+    explanationVi: "Lý do dẫn đến cảm xúc hoặc điều không làm được: ニュースを聞いて、びっくりしました. Danh từ: 地震で電車が止まりました. Vế sau không dùng nhờ vả, rủ rê, ý muốn."
+    level: n4
+    examples:
+      - ja.sentence.n4.u15.l05.1
+      - ja.sentence.n4.u15.l05.2
+      - ja.sentence.n4.u15.l05.3
+  - key: ja.grammar.shi
+    status: reviewed
+    source: ai
+    pattern: "S1 し、S2 し、～"
+    meaningVi: "vừa S1, vừa S2, (nên) …"
+    explanationVi: "Kể từ hai lý do trở lên, ngụ ý còn nữa. Trước し là thể thường; tính từ な／danh từ thêm だ: 静かだし. Hay đi với それに."
+    level: n4
+    examples:
+      - ja.sentence.n4.u15.l05.4
+      - ja.sentence.n4.u15.l05.5
+sentences:
+  - key: ja.sentence.task.n4.u15.1
+    status: reviewed
+    source: ai
+    text: "用事があるので、早く帰ってもいいですか。"
+    reading: "ようじがあるので、はやくかえってもいいですか。"
+    furigana: "用事[ようじ]があるので、早[はや]く帰[かえ]ってもいいですか。"
+    translationVi: "Vì có việc nên tôi về sớm được không ạ?"
+  - key: ja.sentence.task.n4.u15.2
+    status: reviewed
+    source: ai
+    text: "たくさん勉強したのに、試験に落ちました。"
+    reading: "たくさんべんきょうしたのに、しけんにおちました。"
+    furigana: "たくさん勉強[べんきょう]したのに、試験[しけん]に落[お]ちました。"
+    translationVi: "Học nhiều thế mà vẫn trượt."
+  - key: ja.sentence.task.n4.u15.3
+    status: reviewed
+    source: ai
+    text: "家を買うために、貯金しています。"
+    reading: "いえをかうために、ちょきんしています。"
+    furigana: "家[いえ]を買[か]うために、貯金[ちょきん]しています。"
+    translationVi: "Tôi để dành tiền để mua nhà."
+  - key: ja.sentence.n4.u15.l01.1
+    status: reviewed
+    source: ai
+    text: "熱があるので、今日は休みます。"
+    reading: "ねつがあるので、きょうはやすみます。"
+    furigana: "熱[ねつ]があるので、今日[きょう]は休[やす]みます。"
+    translationVi: "Vì bị sốt nên hôm nay tôi nghỉ."
+  - key: ja.sentence.n4.u15.l01.2
+    status: reviewed
+    source: ai
+    text: "道が渋滞しているので、少し遅れます。"
+    reading: "みちがじゅうたいしているので、すこしおくれます。"
+    furigana: "道[みち]が渋滞[じゅうたい]しているので、少[すこ]し遅[おく]れます。"
+    translationVi: "Vì tắc đường nên tôi đến muộn một chút."
+  - key: ja.sentence.n4.u15.l01.3
+    status: reviewed
+    source: ai
+    text: "日曜日なので、銀行は休みです。"
+    reading: "にちようびなので、ぎんこうはやすみです。"
+    furigana: "日曜日[にちようび]なので、銀行[ぎんこう]は休[やす]みです。"
+    translationVi: "Vì là Chủ nhật nên ngân hàng nghỉ."
+  - key: ja.sentence.n4.u15.l01.4
+    status: reviewed
+    source: ai
+    text: "仕事が済んだら、電話します。"
+    reading: "しごとがすんだら、でんわします。"
+    furigana: "仕事[しごと]が済[す]んだら、電話[でんわ]します。"
+    translationVi: "Xong việc tôi sẽ gọi."
+  - key: ja.sentence.n4.u15.l01.5
+    status: reviewed
+    source: ai
+    text: "先生が病気なので、授業は休講です。"
+    reading: "せんせいがびょうきなので、じゅぎょうはきゅうこうです。"
+    furigana: "先生[せんせい]が病気[びょうき]なので、授業[じゅぎょう]は休講[きゅうこう]です。"
+    translationVi: "Vì thầy ốm nên lớp được nghỉ."
+  - key: ja.sentence.n4.u15.l01.6
+    status: reviewed
+    source: ai
+    text: "医者に目を診てもらいました。"
+    reading: "いしゃにめをみてもらいました。"
+    furigana: "医者[いしゃ]に目[め]を診[み]てもらいました。"
+    translationVi: "Tôi đã nhờ bác sĩ khám mắt."
+  - key: ja.sentence.n4.u15.l01.p1
+    status: reviewed
+    source: ai
+    text: "部長、急用ができたので、早退してもいいでしょうか。"
+    reading: "ぶちょう、きゅうようができたので、そうたいしてもいいでしょうか。"
+    furigana: "部長[ぶちょう]、急用[きゅうよう]ができたので、早退[そうたい]してもいいでしょうか。"
+    translationVi: "Trưởng phòng ơi, tôi có việc gấp nên xin về sớm được không ạ?"
+  - key: ja.sentence.n4.u15.l01.p2
+    status: reviewed
+    source: ai
+    text: "どうしたんですか。"
+    reading: "どうしたんですか。"
+    translationVi: "Có chuyện gì thế?"
+  - key: ja.sentence.n4.u15.l01.p3
+    status: reviewed
+    source: ai
+    text: "歯の痛みがひどいので、歯医者に診てもらいたいんです。"
+    reading: "はのいたみがひどいので、はいしゃにみてもらいたいんです。"
+    furigana: "歯[は]の痛[いた]みがひどいので、歯医者[はいしゃ]に診[み]てもらいたいんです。"
+    translationVi: "Răng tôi đau quá nên muốn đến nha sĩ khám."
+  - key: ja.sentence.n4.u15.l01.p4
+    status: reviewed
+    source: ai
+    text: "それはいけませんね。すぐに行ってください。"
+    reading: "それはいけませんね。すぐにいってください。"
+    furigana: "それはいけませんね。すぐに行[い]ってください。"
+    translationVi: "Thế thì không ổn rồi. Bạn đi ngay đi."
+  - key: ja.sentence.n4.u15.l02.1
+    status: reviewed
+    source: ai
+    text: "薬を飲んだのに、熱が下がりません。"
+    reading: "くすりをのんだのに、ねつがさがりません。"
+    furigana: "薬[くすり]を飲[の]んだのに、熱[ねつ]が下[さ]がりません。"
+    translationVi: "Đã uống thuốc mà không hạ sốt."
+  - key: ja.sentence.n4.u15.l02.2
+    status: reviewed
+    source: ai
+    text: "日曜日なのに、仕事があります。"
+    reading: "にちようびなのに、しごとがあります。"
+    furigana: "日曜日[にちようび]なのに、仕事[しごと]があります。"
+    translationVi: "Chủ nhật mà vẫn có việc."
+  - key: ja.sentence.n4.u15.l02.3
+    status: reviewed
+    source: ai
+    text: "一生懸命練習したのに、負けました。"
+    reading: "いっしょうけんめいれんしゅうしたのに、まけました。"
+    furigana: "一生懸命[いっしょうけんめい]練習[れんしゅう]したのに、負[ま]けました。"
+    translationVi: "Luyện tập hết sức mà vẫn thua."
+  - key: ja.sentence.n4.u15.l02.4
+    status: reviewed
+    source: ai
+    text: "早く食べないと、スープが冷めますよ。"
+    reading: "はやくたべないと、スープがさめますよ。"
+    furigana: "早[はや]く食[た]べないと、スープが冷[さ]めますよ。"
+    translationVi: "Không ăn nhanh là súp nguội đấy."
+  - key: ja.sentence.n4.u15.l02.5
+    status: reviewed
+    source: ai
+    text: "この薬はよく効きます。"
+    reading: "このくすりはよくききます。"
+    furigana: "この薬[くすり]はよく効[き]きます。"
+    translationVi: "Thuốc này rất hiệu quả."
+  - key: ja.sentence.n4.u15.l02.6
+    status: reviewed
+    source: ai
+    text: "やっと宿題が終わりました。"
+    reading: "やっとしゅくだいがおわりました。"
+    furigana: "やっと宿題[しゅくだい]が終[お]わりました。"
+    translationVi: "Cuối cùng cũng làm xong bài tập."
+  - key: ja.sentence.n4.u15.l02.p1
+    status: reviewed
+    source: ai
+    text: "鈴木さん、がっかりした顔ですね。"
+    reading: "すずきさん、がっかりしたかおですね。"
+    furigana: "鈴木[すずき]さん、がっかりした顔[かお]ですね。"
+    translationVi: "Suzuki trông thất vọng thế."
+  - key: ja.sentence.n4.u15.l02.p2
+    status: reviewed
+    source: ai
+    text: "せっかく料理を作ったのに、友達が来ないんです。"
+    reading: "せっかくりょうりをつくったのに、ともだちがこないんです。"
+    furigana: "せっかく料理[りょうり]を作[つく]ったのに、友達[ともだち]が来[こ]ないんです。"
+    translationVi: "Mất công nấu ăn thế mà bạn tôi lại không đến."
+  - key: ja.sentence.n4.u15.l02.p3
+    status: reviewed
+    source: ai
+    text: "え、約束したのに？"
+    reading: "え、やくそくしたのに？"
+    furigana: "え、約束[やくそく]したのに？"
+    translationVi: "Ơ, đã hẹn rồi mà?"
+  - key: ja.sentence.n4.u15.l02.p4
+    status: reviewed
+    source: ai
+    text: "急に仕事が入ったそうです。マイさん、一緒に食べませんか。"
+    reading: "きゅうにしごとがはいったそうです。マイさん、いっしょにたべませんか。"
+    furigana: "急[きゅう]に仕事[しごと]が入[はい]ったそうです。マイさん、一緒[いっしょ]に食[た]べませんか。"
+    translationVi: "Nghe nói đột nhiên có việc. Mai ăn cùng tôi không?"
+  - key: ja.sentence.n4.u15.l02.p5
+    status: reviewed
+    source: ai
+    text: "いいんですか。おいしそうですね。冷める前に、食べましょう。"
+    reading: "いいんですか。おいしそうですね。さめるまえに、たべましょう。"
+    furigana: "いいんですか。おいしそうですね。冷[さ]める前[まえ]に、食[た]べましょう。"
+    translationVi: "Được ạ? Trông ngon quá. Ăn trước khi nguội nào."
+  - key: ja.sentence.n4.u15.l03.1
+    status: reviewed
+    source: ai
+    text: "日本で働くために、日本語を勉強しています。"
+    reading: "にほんではたらくために、にほんごをべんきょうしています。"
+    furigana: "日本[にほん]で働[はたら]くために、日本語[にほんご]を勉強[べんきょう]しています。"
+    translationVi: "Tôi học tiếng Nhật để làm việc ở Nhật."
+  - key: ja.sentence.n4.u15.l03.2
+    status: reviewed
+    source: ai
+    text: "健康のために、毎日歩いています。"
+    reading: "けんこうのために、まいにちあるいています。"
+    furigana: "健康[けんこう]のために、毎日[まいにち]歩[ある]いています。"
+    translationVi: "Tôi đi bộ mỗi ngày vì sức khoẻ."
+  - key: ja.sentence.n4.u15.l03.3
+    status: reviewed
+    source: ai
+    text: "家を建てるために、節約しています。"
+    reading: "いえをたてるために、せつやくしています。"
+    furigana: "家[いえ]を建[た]てるために、節約[せつやく]しています。"
+    translationVi: "Tôi tiết kiệm để xây nhà."
+  - key: ja.sentence.n4.u15.l03.4
+    status: reviewed
+    source: ai
+    text: "妹は塾に通っています。"
+    reading: "いもうとはじゅくにかよっています。"
+    furigana: "妹[いもうと]は塾[じゅく]に通[かよ]っています。"
+    translationVi: "Em gái tôi đang đi học thêm."
+  - key: ja.sentence.n4.u15.l03.5
+    status: reviewed
+    source: ai
+    text: "地球の環境を守りましょう。"
+    reading: "ちきゅうのかんきょうをまもりましょう。"
+    furigana: "地球[ちきゅう]の環境[かんきょう]を守[まも]りましょう。"
+    translationVi: "Hãy bảo vệ môi trường trái đất."
+  - key: ja.sentence.n4.u15.l03.6
+    status: reviewed
+    source: ai
+    text: "世界の平和について話しました。"
+    reading: "せかいのへいわについてはなしました。"
+    furigana: "世界[せかい]の平和[へいわ]について話[はな]しました。"
+    translationVi: "Chúng tôi nói chuyện về hoà bình thế giới."
+  - key: ja.sentence.n4.u15.l03.p1
+    status: reviewed
+    source: ai
+    text: "マイさんが日本語を勉強する目的は何ですか。"
+    reading: "マイさんがにほんごをべんきょうするもくてきはなんですか。"
+    furigana: "マイさんが日本語[にほんご]を勉強[べんきょう]する目的[もくてき]は何[なん]ですか。"
+    translationVi: "Mục đích học tiếng Nhật của Mai là gì?"
+  - key: ja.sentence.n4.u15.l03.p2
+    status: reviewed
+    source: ai
+    text: "日本の大学に入るために、勉強しています。"
+    reading: "にほんのだいがくにはいるために、べんきょうしています。"
+    furigana: "日本[にほん]の大学[だいがく]に入[はい]るために、勉強[べんきょう]しています。"
+    translationVi: "Tôi học để vào đại học ở Nhật."
+  - key: ja.sentence.n4.u15.l03.p3
+    status: reviewed
+    source: ai
+    text: "それで、毎日図書館に通っているんですね。"
+    reading: "それで、まいにちとしょかんにかよっているんですね。"
+    furigana: "それで、毎日[まいにち]図書館[としょかん]に通[かよ]っているんですね。"
+    translationVi: "Vì thế nên ngày nào bạn cũng đến thư viện nhỉ."
+  - key: ja.sentence.n4.u15.l03.p4
+    status: reviewed
+    source: ai
+    text: "ええ。来週は発表もあるので、忙しいです。"
+    reading: "ええ。らいしゅうははっぴょうもあるので、いそがしいです。"
+    furigana: "ええ。来週[らいしゅう]は発表[はっぴょう]もあるので、忙[いそが]しいです。"
+    translationVi: "Vâng. Tuần sau còn có bài thuyết trình nên tôi bận lắm."
+  - key: ja.sentence.n4.u15.l04.1
+    status: reviewed
+    source: ai
+    text: "忘れないように、メモします。"
+    reading: "わすれないように、メモします。"
+    furigana: "忘[わす]れないように、メモします。"
+    translationVi: "Tôi ghi lại để không quên."
+  - key: ja.sentence.n4.u15.l04.2
+    status: reviewed
+    source: ai
+    text: "よく聞こえるように、大きい声で話してください。"
+    reading: "よくきこえるように、おおきいこえではなしてください。"
+    furigana: "よく聞[き]こえるように、大[おお]きい声[こえ]で話[はな]してください。"
+    translationVi: "Hãy nói to để nghe rõ."
+  - key: ja.sentence.n4.u15.l04.3
+    status: reviewed
+    source: ai
+    text: "できるだけ野菜を食べるようにしています。"
+    reading: "できるだけやさいをたべるようにしています。"
+    furigana: "できるだけ野菜[やさい]を食[た]べるようにしています。"
+    translationVi: "Tôi cố ăn rau nhiều nhất có thể."
+  - key: ja.sentence.n4.u15.l04.4
+    status: reviewed
+    source: ai
+    text: "授業に遅れないようにしてください。"
+    reading: "じゅぎょうにおくれないようにしてください。"
+    furigana: "授業[じゅぎょう]に遅[おく]れないようにしてください。"
+    translationVi: "Hãy cố đừng đến muộn giờ học."
+  - key: ja.sentence.n4.u15.l04.5
+    status: reviewed
+    source: ai
+    text: "車に気をつけてください。"
+    reading: "くるまにきをつけてください。"
+    furigana: "車[くるま]に気[き]をつけてください。"
+    translationVi: "Hãy cẩn thận xe cộ."
+  - key: ja.sentence.n4.u15.l04.6
+    status: reviewed
+    source: ai
+    text: "寝る前に、必ず歯を磨きます。"
+    reading: "ねるまえに、かならずはをみがきます。"
+    furigana: "寝[ね]る前[まえ]に、必[かなら]ず歯[は]を磨[みが]きます。"
+    translationVi: "Trước khi ngủ tôi luôn đánh răng."
+  - key: ja.sentence.n4.u15.l04.7
+    status: reviewed
+    source: ai
+    text: "この靴は足に合いません。"
+    reading: "このくつはあしにあいません。"
+    furigana: "この靴[くつ]は足[あし]に合[あ]いません。"
+    translationVi: "Đôi giày này không vừa chân."
+  - key: ja.sentence.n4.u15.l04.p1
+    status: reviewed
+    source: ai
+    text: "私は朝起きられるように、目覚まし時計を二つ使っています。"
+    reading: "わたしはあさおきられるように、めざましどけいをふたつつかっています。"
+    furigana: "私[わたし]は朝[あさ]起[お]きられるように、目覚[めざ]まし時計[どけい]を二[ふた]つ使[つか]っています。"
+    translationVi: "Để dậy được buổi sáng, tôi dùng hai cái đồng hồ báo thức."
+  - key: ja.sentence.n4.u15.l04.p2
+    status: reviewed
+    source: ai
+    text: "朝ご飯は必ず食べるようにしています。"
+    reading: "あさごはんはかならずたべるようにしています。"
+    furigana: "朝[あさ]ご飯[はん]は必[かなら]ず食[た]べるようにしています。"
+    translationVi: "Tôi luôn cố ăn sáng."
+  - key: ja.sentence.n4.u15.l04.p3
+    status: reviewed
+    source: ai
+    text: "栄養がある物を選ぶ習慣もできました。"
+    reading: "えいようがあるものをえらぶしゅうかんもできました。"
+    furigana: "栄養[えいよう]がある物[もの]を選[えら]ぶ習慣[しゅうかん]もできました。"
+    translationVi: "Tôi cũng đã có thói quen chọn đồ có dinh dưỡng."
+  - key: ja.sentence.n4.u15.l04.p4
+    status: reviewed
+    source: ai
+    text: "夜は、よく眠れるように、スマホを見ないようにしています。"
+    reading: "よるは、よくねむれるように、スマホをみないようにしています。"
+    furigana: "夜[よる]は、よく眠[ねむ]れるように、スマホを見[み]ないようにしています。"
+    translationVi: "Buổi tối, để ngủ ngon, tôi cố không xem điện thoại."
+  - key: ja.sentence.n4.u15.l05.1
+    status: reviewed
+    source: ai
+    text: "ニュースを聞いて、びっくりしました。"
+    reading: "ニュースをきいて、びっくりしました。"
+    furigana: "ニュースを聞[き]いて、びっくりしました。"
+    translationVi: "Nghe tin tôi giật mình."
+  - key: ja.sentence.n4.u15.l05.2
+    status: reviewed
+    source: ai
+    text: "母の声を聞いて、安心しました。"
+    reading: "ははのこえをきいて、あんしんしました。"
+    furigana: "母[はは]の声[こえ]を聞[き]いて、安心[あんしん]しました。"
+    translationVi: "Nghe giọng mẹ tôi yên tâm."
+  - key: ja.sentence.n4.u15.l05.3
+    status: reviewed
+    source: ai
+    text: "台風で電車が止まりました。"
+    reading: "たいふうででんしゃがとまりました。"
+    furigana: "台風[たいふう]で電車[でんしゃ]が止[と]まりました。"
+    translationVi: "Vì bão nên tàu điện ngừng chạy."
+  - key: ja.sentence.n4.u15.l05.4
+    status: reviewed
+    source: ai
+    text: "この店は安いし、おいしいし、よく来ます。"
+    reading: "このみせはやすいし、おいしいし、よくきます。"
+    furigana: "この店[みせ]は安[やす]いし、おいしいし、よく来[き]ます。"
+    translationVi: "Quán này vừa rẻ vừa ngon nên tôi hay đến."
+  - key: ja.sentence.n4.u15.l05.5
+    status: reviewed
+    source: ai
+    text: "もう遅いし、雨も降っているし、帰りましょう。"
+    reading: "もうおそいし、あめもふっているし、かえりましょう。"
+    furigana: "もう遅[おそ]いし、雨[あめ]も降[ふ]っているし、帰[かえ]りましょう。"
+    translationVi: "Muộn rồi, trời lại đang mưa nữa, về thôi."
+  - key: ja.sentence.n4.u15.l05.6
+    status: reviewed
+    source: ai
+    text: "祖父は去年亡くなりました。"
+    reading: "そふはきょねんなくなりました。"
+    furigana: "祖父[そふ]は去年[きょねん]亡[な]くなりました。"
+    translationVi: "Ông tôi mất năm ngoái."
+  - key: ja.sentence.n4.u15.l05.7
+    status: reviewed
+    source: ai
+    text: "あの二人は仲がいいです。"
+    reading: "あのふたりはなかがいいです。"
+    furigana: "あの二人[ふたり]は仲[なか]がいいです。"
+    translationVi: "Hai người đó thân nhau."
+  - key: ja.sentence.n4.u15.l05.8
+    status: reviewed
+    source: ai
+    text: "プレゼントをもらって、子供は喜びました。"
+    reading: "プレゼントをもらって、こどもはよろこびました。"
+    furigana: "プレゼントをもらって、子供[こども]は喜[よろこ]びました。"
+    translationVi: "Được tặng quà, đứa bé rất vui."
+  - key: ja.sentence.n4.u15.l05.p1
+    status: reviewed
+    source: ai
+    text: "新しい会社はどうですか。"
+    reading: "あたらしいかいしゃはどうですか。"
+    furigana: "新[あたら]しい会社[かいしゃ]はどうですか。"
+    translationVi: "Công ty mới thế nào?"
+  - key: ja.sentence.n4.u15.l05.p2
+    status: reviewed
+    source: ai
+    text: "給料もいいし、休みも多いし、とてもいいです。"
+    reading: "きゅうりょうもいいし、やすみもおおいし、とてもいいです。"
+    furigana: "給料[きゅうりょう]もいいし、休[やす]みも多[おお]いし、とてもいいです。"
+    translationVi: "Lương tốt, ngày nghỉ cũng nhiều, rất ổn."
+  - key: ja.sentence.n4.u15.l05.p3
+    status: reviewed
+    source: ai
+    text: "それはよかったですね。雰囲気は？"
+    reading: "それはよかったですね。ふんいきは？"
+    furigana: "それはよかったですね。雰囲気[ふんいき]は？"
+    translationVi: "Thế thì tốt quá. Còn không khí làm việc?"
+  - key: ja.sentence.n4.u15.l05.p4
+    status: reviewed
+    source: ai
+    text: "みんな仲がいいです。それに、駅からも近いんですよ。"
+    reading: "みんななかがいいです。それに、えきからもちかいんですよ。"
+    furigana: "みんな仲[なか]がいいです。それに、駅[えき]からも近[ちか]いんですよ。"
+    translationVi: "Mọi người đều thân nhau. Hơn nữa lại gần ga."
+  - key: ja.sentence.n4.u15.l05.p5
+    status: reviewed
+    source: ai
+    text: "話を聞いて、安心しました。"
+    reading: "はなしをきいて、あんしんしました。"
+    furigana: "話[はなし]を聞[き]いて、安心[あんしん]しました。"
+    translationVi: "Nghe bạn kể tôi yên tâm rồi."
+words:
+  - key: ja.word.soutai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1400310"
+    written: 早退
+    reading: そうたい
+    meaningsVi: ["việc về sớm (trước giờ)"]
+    meaningsEn: ["leaving early"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.juutai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1335570"
+    written: 渋滞
+    reading: じゅうたい
+    meaningsVi: ["tắc đường"]
+    meaningsEn: ["(traffic) congestion", "traffic jam", "gridlock"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sumu-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1295070"
+    written: 済む
+    reading: すむ
+    meaningsVi: ["xong", "ổn thoả"]
+    meaningsEn: ["to finish", "to end", "to be completed"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 済んで)."
+  - key: ja.word.kyuuyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1228990"
+    written: 急用
+    reading: きゅうよう
+    meaningsVi: ["việc gấp"]
+    meaningsEn: ["urgent business"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kyuukou-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1227780"
+    written: 休講
+    reading: きゅうこう
+    meaningsVi: ["việc nghỉ dạy"]
+    meaningsEn: ["cancellation (of a lecture, class, etc.)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.itami
+    status: reviewed
+    source: jmdict
+    sourceRef: "1587300"
+    written: 痛み
+    reading: いたみ
+    meaningsVi: ["cơn đau"]
+    meaningsEn: ["pain", "ache", "soreness"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.miru-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1365450"
+    written: 診る
+    reading: みる
+    meaningsVi: ["khám (bệnh)"]
+    meaningsEn: ["to examine (medically)", "to have a look at", "to check (a patient's pulse)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 診て)."
+  - key: ja.word.sekkaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1596090"
+    reading: せっかく
+    meaningsVi: ["mất công", "có dịp hiếm"]
+    meaningsEn: ["with trouble", "at great pains"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.isshoukenmei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1164010"
+    written: 一生懸命
+    reading: いっしょうけんめい
+    meaningsVi: ["hết sức mình"]
+    meaningsEn: ["very hard", "with utmost effort", "as hard as one can"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.gakkari
+    status: reviewed
+    source: jmdict
+    sourceRef: "1003170"
+    reading: がっかり
+    meaningsVi: ["thất vọng"]
+    meaningsEn: ["to be disappointed", "to be dejected", "to be downhearted"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.sameru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1556750"
+    written: 冷める
+    reading: さめる
+    meaningsVi: ["nguội"]
+    meaningsEn: ["to cool down", "to get cold"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 冷めて)."
+  - key: ja.word.yatto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1012800"
+    reading: やっと
+    meaningsVi: ["cuối cùng cũng", "mãi mới"]
+    meaningsEn: ["at last", "finally"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.kiku-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1591100"
+    written: 効く
+    reading: きく
+    meaningsVi: ["có tác dụng", "công hiệu"]
+    meaningsEn: ["to be effective", "to take effect", "to be good (for)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 効いて)."
+  - key: ja.word.sorede
+    status: reviewed
+    source: jmdict
+    sourceRef: "1007000"
+    reading: それで
+    meaningsVi: ["vì thế"]
+    meaningsEn: ["so", "therefore", "and"]
+    partOfSpeech: [conjunction]
+    level: n4
+  - key: ja.word.nitsuite
+    status: reviewed
+    source: jmdict
+    sourceRef: "1009780"
+    reading: について
+    meaningsVi: ["về (chủ đề)"]
+    meaningsEn: ["about", "on", "regarding"]
+    partOfSpeech: [expression]
+    level: n4
+  - key: ja.word.mokuteki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1535560"
+    written: 目的
+    reading: もくてき
+    meaningsVi: ["mục đích"]
+    meaningsEn: ["purpose", "goal", "aim"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.heiwa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1508070"
+    written: 平和
+    reading: へいわ
+    meaningsVi: ["hoà bình"]
+    meaningsEn: ["peace", "harmony"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.kankyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1213280"
+    written: 環境
+    reading: かんきょう
+    meaningsVi: ["môi trường"]
+    meaningsEn: ["environment", "surroundings", "circumstances"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.setsuyaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1386350"
+    written: 節約
+    reading: せつやく
+    meaningsVi: ["việc tiết kiệm"]
+    meaningsEn: ["saving (e.g. time, money, resources)", "economising", "economizing"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kayou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1432850"
+    written: 通う
+    reading: かよう
+    meaningsVi: ["đi (học, làm) đều đặn"]
+    meaningsEn: ["to go to and from (a place)", "to go back and forth between", "to run between (e.g. bus, train, etc.)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 通って)."
+  - key: ja.word.juku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1337780"
+    written: 塾
+    reading: じゅく
+    meaningsVi: ["lớp học thêm"]
+    meaningsEn: ["cram school", "private tutoring school", "juku"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tateru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1257330"
+    written: 建てる
+    reading: たてる
+    meaningsVi: ["xây"]
+    meaningsEn: ["to build", "to construct"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 建てて)."
+  - key: ja.word.happyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1477840"
+    written: 発表
+    reading: はっぴょう
+    meaningsVi: ["việc phát biểu", "thuyết trình"]
+    meaningsEn: ["announcement", "publication", "presenting"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.chikyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1420970"
+    written: 地球
+    reading: ちきゅう
+    meaningsVi: ["trái đất"]
+    meaningsEn: ["Earth", "the globe"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.memo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1133830"
+    reading: メモ
+    meaningsVi: ["ghi chú"]
+    meaningsEn: ["note", "memo", "memorandum"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mezamashidokei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1604940"
+    written: 目覚まし時計
+    reading: めざましどけい
+    meaningsVi: ["đồng hồ báo thức"]
+    meaningsEn: ["alarm clock"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.au-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1284430"
+    written: 合う
+    reading: あう
+    meaningsVi: ["hợp", "khớp"]
+    meaningsEn: ["to fit", "to match", "to suit"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 合って)."
+  - key: ja.word.kiwotsukeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1591990"
+    written: 気をつける
+    reading: きをつける
+    meaningsVi: ["cẩn thận", "để ý"]
+    meaningsEn: ["to be careful", "to pay attention", "to take care"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 気をつけて)."
+  - key: ja.word.kanarazu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1487400"
+    written: 必ず
+    reading: かならず
+    meaningsVi: ["nhất định", "luôn luôn"]
+    meaningsEn: ["always", "without exception", "necessarily"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.dekirudake
+    status: reviewed
+    source: jmdict
+    sourceRef: "1340460"
+    reading: できるだけ
+    meaningsVi: ["càng … càng tốt", "hết mức có thể"]
+    meaningsEn: ["as much as one can", "as much as possible", "if at all possible"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.eiyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1173990"
+    written: 栄養
+    reading: えいよう
+    meaningsVi: ["dinh dưỡng"]
+    meaningsEn: ["nutrition", "nourishment"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shuukan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1333090"
+    written: 習慣
+    reading: しゅうかん
+    meaningsVi: ["thói quen", "tập quán"]
+    meaningsEn: ["habit"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.anshin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1153890"
+    written: 安心
+    reading: あんしん
+    meaningsVi: ["sự yên tâm"]
+    meaningsEn: ["peace of mind", "relief", "(sense of) security"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.bikkuri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1226360"
+    reading: びっくり
+    meaningsVi: ["sự giật mình", "sự ngạc nhiên"]
+    meaningsEn: ["to be surprised", "to be amazed", "to be frightened"]
+    partOfSpeech: [noun]
+    level: n4
+    note: "Dùng với する: びっくりしました (tôi giật mình)."
+  - key: ja.word.nakunaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1518540"
+    written: 亡くなる
+    reading: なくなる
+    meaningsVi: ["qua đời"]
+    meaningsEn: ["to die", "to pass away"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 亡くなって)."
+  - key: ja.word.yorokobu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1218760"
+    written: 喜ぶ
+    reading: よろこぶ
+    meaningsVi: ["vui mừng"]
+    meaningsEn: ["to be delighted", "to be glad", "to be pleased"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 喜んで)."
+  - key: ja.word.soreni
+    status: reviewed
+    source: jmdict
+    sourceRef: "1007040"
+    reading: それに
+    meaningsVi: ["hơn nữa"]
+    meaningsEn: ["besides", "in addition", "also"]
+    partOfSpeech: [conjunction]
+    level: n4
+  - key: ja.word.kyuuryou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1230360"
+    written: 給料
+    reading: きゅうりょう
+    meaningsVi: ["tiền lương"]
+    meaningsEn: ["salary", "wages", "pay"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.naka-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1425710"
+    written: 仲
+    reading: なか
+    meaningsVi: ["quan hệ (thân hay không)"]
+    meaningsEn: ["relation", "relationship"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.funiki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1505070"
+    written: 雰囲気
+    reading: ふんいき
+    meaningsVi: ["bầu không khí"]
+    meaningsEn: ["atmosphere", "mood", "ambience"]
+    partOfSpeech: [noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u15.l01
+    lesson: ja.n4.u15.l01
+    kind: dialogue
+    title: "Xin về sớm"
+    gist:
+      - "Mai xin về sớm để đi khám răng"
+      - "Mai xin nghỉ phép đi du lịch"
+      - "Suzuki bị đau răng"
+    question: "Mai bị làm sao?"
+    answers:
+      - "Đau răng"
+      - "Sốt"
+      - "Đau mắt"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u15.l01.p1 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u15.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u15.l01.p3 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u15.l01.p4 }
+  - key: ja.passage.n4.u15.l02
+    lesson: ja.n4.u15.l02
+    kind: dialogue
+    title: "Bạn không đến"
+    gist:
+      - "Bạn của Suzuki lỡ hẹn"
+      - "Suzuki nấu ăn bị hỏng"
+      - "Mai quên cuộc hẹn"
+    question: "Vì sao bạn của Suzuki không đến?"
+    answers:
+      - "Đột nhiên có việc"
+      - "Bị ốm"
+      - "Quên cuộc hẹn"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u15.l02.p1 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u15.l02.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u15.l02.p3 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u15.l02.p4 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u15.l02.p5 }
+  - key: ja.passage.n4.u15.l03
+    lesson: ja.n4.u15.l03
+    kind: dialogue
+    title: "Học để làm gì?"
+    gist:
+      - "Mai nói về mục đích học tiếng Nhật"
+      - "Mai giới thiệu thư viện"
+      - "Tanaka chuẩn bị thuyết trình"
+    question: "Mai học tiếng Nhật để làm gì?"
+    answers:
+      - "Vào đại học ở Nhật"
+      - "Đi du lịch Nhật"
+      - "Dịch sách"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u15.l03.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u15.l03.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u15.l03.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u15.l03.p4 }
+  - key: ja.passage.n4.u15.l04
+    lesson: ja.n4.u15.l04
+    kind: reading
+    title: "Thói quen của tôi"
+    gist:
+      - "Một người kể các thói quen tốt của mình"
+      - "Một người than bị mất ngủ"
+      - "Một người chọn mua đồng hồ"
+    question: "Vì sao người này không xem điện thoại buổi tối?"
+    answers:
+      - "Để ngủ ngon"
+      - "Để tiết kiệm tiền"
+      - "Để dậy sớm học bài"
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.n4.u15.l04.p1 }
+      - { sentence: ja.sentence.n4.u15.l04.p2 }
+      - { sentence: ja.sentence.n4.u15.l04.p3 }
+      - { sentence: ja.sentence.n4.u15.l04.p4 }
+  - key: ja.passage.n4.u15.l05
+    lesson: ja.n4.u15.l05
+    kind: dialogue
+    title: "Công ty mới thế nào?"
+    gist:
+      - "Sato kể về công ty mới"
+      - "Sato muốn đổi việc"
+      - "Tanaka giới thiệu việc làm cho Sato"
+    question: "Điều nào Sato không nhắc tới?"
+    answers:
+      - "Đồ ăn ở công ty"
+      - "Tiền lương"
+      - "Khoảng cách đến ga"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u15.l05.p1 }
+      - { speaker: "Sato", sentence: ja.sentence.n4.u15.l05.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u15.l05.p3 }
+      - { speaker: "Sato", sentence: ja.sentence.n4.u15.l05.p4 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u15.l05.p5 }

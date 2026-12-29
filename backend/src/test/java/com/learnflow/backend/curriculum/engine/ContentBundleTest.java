@@ -572,7 +572,7 @@ class ContentBundleTest {
 
         ContentBundle bundle = ContentBundle.load(files, true);
         assertThat(bundle.kana()).hasSize(208);
-        assertThat(bundle.characters()).hasSize(103);
+        assertThat(bundle.characters()).hasSize(284);
         // Every unit closes with a task, every passage asks its main idea and a detail (D115).
         assertThat(bundle.units()).allSatisfy(u -> assertThat(u.task()).as(u.key()).isNotNull());
         assertThat(bundle.passages())

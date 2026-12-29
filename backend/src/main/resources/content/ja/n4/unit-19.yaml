@@ -1,0 +1,1082 @@
+# N4 unit 19. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u19
+    course: ja.course.n4
+    position: 19
+    title: "Vừa xong, sắp đến"
+    description: "Nói việc vừa làm, sắp làm, bắt đầu và tiếp diễn; câu hỏi lồng trong câu."
+    canDo:
+      - "Nói được việc đang ở giai đoạn nào: 「今から出かけるところです」「今来たばかりです」."
+      - "Nói được sự thay đổi theo thời gian: 「人口が増えてきました」."
+      - "Hỏi gián tiếp được: 「何時に始まるか、教えてください」."
+    task:
+      steps:
+        - "Một người bạn gọi điện hỏi bạn đang ở đâu. Nói rằng bạn vừa mới đến ga."
+        - "Bạn không chắc Tanaka có đến không. Nói ra điều đó."
+        - "Hỏi nhân viên giúp: chuyến tàu cuối đi lúc mấy giờ."
+      model:
+        - ja.sentence.task.n4.u19.1
+        - ja.sentence.task.n4.u19.2
+        - ja.sentence.task.n4.u19.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u19.l01
+        title: "Đang chuẩn bị đi"
+        status: reviewed
+        items:
+          - ja.word.tochuu
+          - ja.word.kaisatsu
+          - ja.word.yoru-2
+          - ja.word.shitaku
+          - ja.word.mousugu
+          - ja.word.ku
+          - ja.word.ura
+          - ja.word.omote
+          - ja.kanji.借
+          - ja.kanji.区
+          - ja.grammar.tokoro
+          - ja.sentence.n4.u19.l01.1
+          - ja.sentence.n4.u19.l01.2
+          - ja.sentence.n4.u19.l01.3
+          - ja.sentence.n4.u19.l01.4
+          - ja.sentence.n4.u19.l01.5
+          - ja.sentence.n4.u19.l01.6
+          - ja.sentence.n4.u19.l01.7
+      - key: ja.n4.u19.l02
+        title: "Vừa mới đến"
+        status: reviewed
+        items:
+          - ja.word.shinnyuushain
+          - ja.word.nyuusha
+          - ja.word.shinjin
+          - ja.word.madamada
+          - ja.word.kouji
+          - ja.word.kansei
+          - ja.word.shinsen
+          - ja.kanji.私
+          - ja.kanji.弱
+          - ja.grammar.ta-bakari
+          - ja.sentence.n4.u19.l02.1
+          - ja.sentence.n4.u19.l02.2
+          - ja.sentence.n4.u19.l02.3
+          - ja.sentence.n4.u19.l02.4
+          - ja.sentence.n4.u19.l02.5
+          - ja.sentence.n4.u19.l02.6
+      - key: ja.n4.u19.l03
+        title: "Bắt đầu đọc"
+        status: reviewed
+        items:
+          - ja.word.kazu
+          - ja.word.fueru
+          - ja.word.heru
+          - ja.word.kawaru
+          - ja.word.kaeru-2
+          - ja.word.waku
+          - ja.kanji.始
+          - ja.kanji.林
+          - ja.grammar.hajimeru-owaru
+          - ja.grammar.te-iku-kuru
+          - ja.sentence.n4.u19.l03.1
+          - ja.sentence.n4.u19.l03.2
+          - ja.sentence.n4.u19.l03.3
+          - ja.sentence.n4.u19.l03.4
+          - ja.sentence.n4.u19.l03.5
+          - ja.sentence.n4.u19.l03.6
+          - ja.sentence.n4.u19.l03.7
+          - ja.sentence.n4.u19.l03.8
+      - key: ja.n4.u19.l04
+        title: "Có hay không?"
+        status: reviewed
+        items:
+          - ja.word.baai
+          - ja.word.hijouguchi
+          - ja.word.urikire
+          - ja.word.hiduke
+          - ja.word.tashikameru
+          - ja.word.kyuukyuusha
+          - ja.kanji.切
+          - ja.kanji.合
+          - ja.grammar.ka-douka
+          - ja.grammar.gimonshi-ka
+          - ja.grammar.baai
+          - ja.sentence.task.n4.u19.2
+          - ja.sentence.n4.u19.l04.2
+          - ja.sentence.n4.u19.l04.3
+          - ja.sentence.n4.u19.l04.4
+          - ja.sentence.n4.u19.l04.5
+          - ja.sentence.n4.u19.l04.6
+          - ja.sentence.n4.u19.l04.7
+          - ja.sentence.n4.u19.l04.8
+      - key: ja.n4.u19.l05
+        title: "Chặng cuối của N4"
+        status: reviewed
+        items:
+          - ja.word.ukeru
+          - ja.word.kekka
+          - ja.word.chuukyuu
+          - ja.word.mokuhyou
+          - ja.word.jibunde
+          - ja.word.doryoku
+          - ja.word.muchuu
+          - ja.kanji.弟
+          - ja.kanji.村
+          - ja.grammar.aida-ni
+          - ja.grammar.demo-gimonshi
+          - ja.sentence.n4.u19.l05.1
+          - ja.sentence.n4.u19.l05.2
+          - ja.sentence.n4.u19.l05.3
+          - ja.sentence.n4.u19.l05.4
+          - ja.sentence.n4.u19.l05.5
+          - ja.sentence.n4.u19.l05.6
+          - ja.sentence.n4.u19.l05.7
+grammar:
+  - key: ja.grammar.tokoro
+    status: reviewed
+    source: ai
+    pattern: "V る／V て いる／V た ところ です"
+    meaningVi: "sắp V ／ đang V ／ vừa V xong"
+    explanationVi: "Ba giai đoạn: 食べるところ (sắp ăn), 食べているところ (đang ăn), 食べたところ (vừa ăn xong). Hay dùng khi trả lời điện thoại."
+    level: n4
+    examples:
+      - ja.sentence.n4.u19.l01.1
+      - ja.sentence.n4.u19.l01.2
+      - ja.sentence.n4.u19.l01.3
+  - key: ja.grammar.ta-bakari
+    status: reviewed
+    source: ai
+    pattern: "V た ばかり です"
+    meaningVi: "vừa mới V"
+    explanationVi: "Người nói thấy việc xảy ra chưa lâu, có thể là vài tháng: 日本へ来たばかりです. Khác 〜たところ (vừa xong ngay lúc này). Trước danh từ thêm の: 買ったばかりのカメラ."
+    level: n4
+    examples:
+      - ja.sentence.n4.u19.l02.1
+      - ja.sentence.n4.u19.l02.2
+      - ja.sentence.n4.u19.l02.3
+  - key: ja.grammar.hajimeru-owaru
+    status: reviewed
+    source: ai
+    pattern: "V ます-bỏ + 始めます／終わります／続けます"
+    meaningVi: "bắt đầu V ／ V xong ／ tiếp tục V"
+    explanationVi: "Bỏ ます rồi ghép: 読み始めます (bắt đầu đọc), 書き終わりました (viết xong), 歩き続けます (đi tiếp). Riêng mưa, tiếng khóc bất chợt hay dùng 出す: 降り出す, 泣き出す."
+    level: n4
+    examples:
+      - ja.sentence.n4.u19.l03.1
+      - ja.sentence.n4.u19.l03.2
+      - ja.sentence.n4.u19.l03.3
+  - key: ja.grammar.te-iku-kuru
+    status: reviewed
+    source: ai
+    pattern: "V て いきます／V て きました"
+    meaningVi: "(từ nay) sẽ dần V ／ (đến nay) đã dần V"
+    explanationVi: "てきました: thay đổi từ trước tới giờ; ていきます: từ giờ về sau: 人口が増えてきました, これからも増えていくでしょう. Nghĩa gốc: 買ってきます (đi mua rồi về), 持っていきます (mang đi)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u19.l03.4
+      - ja.sentence.n4.u19.l03.5
+      - ja.sentence.n4.u19.l03.6
+  - key: ja.grammar.ka-douka
+    status: reviewed
+    source: ai
+    pattern: "S か どうか、～"
+    meaningVi: "(không biết) có S hay không"
+    explanationVi: "Lồng câu hỏi có／không vào câu khác. Trước かどうか là thể thường, tính từ な／danh từ bỏ だ: 本当かどうか、分かりません。"
+    level: n4
+    examples:
+      - ja.sentence.task.n4.u19.2
+      - ja.sentence.n4.u19.l04.2
+  - key: ja.grammar.gimonshi-ka
+    status: reviewed
+    source: ai
+    pattern: "Từ hỏi + S か、～"
+    meaningVi: "(không biết) S thế nào, khi nào, ở đâu …"
+    explanationVi: "Lồng câu có từ để hỏi: 何時に始まるか、教えてください. Trước か là thể thường."
+    level: n4
+    examples:
+      - ja.sentence.n4.u19.l04.3
+      - ja.sentence.n4.u19.l04.4
+  - key: ja.grammar.baai
+    status: reviewed
+    source: ai
+    pattern: "S 場合は、～ ・ N の 場合は、～"
+    meaningVi: "trong trường hợp S"
+    explanationVi: "Giả định một tình huống và cách xử lý, hay gặp trong hướng dẫn: 火事の場合は、階段を使ってください。 Tính từ な: 必要な場合."
+    level: n4
+    examples:
+      - ja.sentence.n4.u19.l04.5
+      - ja.sentence.n4.u19.l04.6
+  - key: ja.grammar.aida-ni
+    status: reviewed
+    source: ai
+    pattern: "S 間に、～ ・ N の 間に、～"
+    meaningVi: "trong lúc S (thì xong việc khác)"
+    explanationVi: "Việc sau xảy ra gọn trong khoảng đó: 夏休みの間に、免許を取ります. Không có に (間、～) là việc kéo dài suốt khoảng đó: 夏休みの間、ずっと働きました。"
+    level: n4
+    examples:
+      - ja.sentence.n4.u19.l05.1
+      - ja.sentence.n4.u19.l05.2
+  - key: ja.grammar.demo-gimonshi
+    status: reviewed
+    source: ai
+    pattern: "いつ／どこ／誰／何 でも"
+    meaningVi: "lúc nào ／ đâu ／ ai ／ gì cũng"
+    explanationVi: "Từ hỏi + でも + khẳng định: いつでもいいです. Từ hỏi + も + phủ định: 何もありません, 誰もいません."
+    level: n4
+    examples:
+      - ja.sentence.n4.u19.l05.3
+      - ja.sentence.n4.u19.l05.4
+sentences:
+  - key: ja.sentence.task.n4.u19.1
+    status: reviewed
+    source: ai
+    text: "駅に着いたばかりです。"
+    reading: "えきについたばかりです。"
+    furigana: "駅[えき]に着[つ]いたばかりです。"
+    translationVi: "Tôi vừa mới đến ga."
+  - key: ja.sentence.task.n4.u19.2
+    status: reviewed
+    source: ai
+    text: "田中さんが来るかどうか、分かりません。"
+    reading: "たなかさんがくるかどうか、わかりません。"
+    furigana: "田中[たなか]さんが来[く]るかどうか、分[わ]かりません。"
+    translationVi: "Tôi không biết Tanaka có đến không."
+  - key: ja.sentence.task.n4.u19.3
+    status: reviewed
+    source: ai
+    text: "最後の電車は何時に出るか、教えてください。"
+    reading: "さいごのでんしゃはなんじにでるか、おしえてください。"
+    furigana: "最後[さいご]の電車[でんしゃ]は何時[なんじ]に出[で]るか、教[おし]えてください。"
+    translationVi: "Hãy cho tôi biết chuyến tàu cuối chạy lúc mấy giờ."
+  - key: ja.sentence.n4.u19.l01.1
+    status: reviewed
+    source: ai
+    text: "今から出かけるところです。"
+    reading: "いまからでかけるところです。"
+    furigana: "今[いま]から出[で]かけるところです。"
+    translationVi: "Bây giờ tôi sắp ra ngoài."
+  - key: ja.sentence.n4.u19.l01.2
+    status: reviewed
+    source: ai
+    text: "今、支度をしているところです。"
+    reading: "いま、したくをしているところです。"
+    furigana: "今[いま]、支度[したく]をしているところです。"
+    translationVi: "Bây giờ tôi đang sửa soạn."
+  - key: ja.sentence.n4.u19.l01.3
+    status: reviewed
+    source: ai
+    text: "今、改札を出たところです。"
+    reading: "いま、かいさつをでたところです。"
+    furigana: "今[いま]、改札[かいさつ]を出[で]たところです。"
+    translationVi: "Tôi vừa ra khỏi cửa soát vé."
+  - key: ja.sentence.n4.u19.l01.4
+    status: reviewed
+    source: ai
+    text: "もうすぐ電車が来ます。"
+    reading: "もうすぐでんしゃがきます。"
+    furigana: "もうすぐ電車[でんしゃ]が来[き]ます。"
+    translationVi: "Tàu sắp đến rồi."
+  - key: ja.sentence.n4.u19.l01.5
+    status: reviewed
+    source: ai
+    text: "途中でコンビニに寄りました。"
+    reading: "とちゅうでコンビニによりました。"
+    furigana: "途中[とちゅう]でコンビニに寄[よ]りました。"
+    translationVi: "Giữa đường tôi ghé cửa hàng tiện lợi."
+  - key: ja.sentence.n4.u19.l01.6
+    status: reviewed
+    source: ai
+    text: "建物の裏に駐車場があります。"
+    reading: "たてもののうらにちゅうしゃじょうがあります。"
+    furigana: "建物[たてもの]の裏[うら]に駐車場[ちゅうしゃじょう]があります。"
+    translationVi: "Phía sau toà nhà có bãi đỗ xe."
+  - key: ja.sentence.n4.u19.l01.7
+    status: reviewed
+    source: ai
+    text: "区の図書館で本を借りました。"
+    reading: "くのとしょかんでほんをかりました。"
+    furigana: "区[く]の図書館[としょかん]で本[ほん]を借[か]りました。"
+    translationVi: "Tôi đã mượn sách ở thư viện quận."
+  - key: ja.sentence.n4.u19.l01.p1
+    status: reviewed
+    source: ai
+    text: "もしもし、マイさん、今どこですか。"
+    reading: "もしもし、マイさん、いまどこですか。"
+    furigana: "もしもし、マイさん、今[いま]どこですか。"
+    translationVi: "A lô, Mai, bạn đang ở đâu?"
+  - key: ja.sentence.n4.u19.l01.p2
+    status: reviewed
+    source: ai
+    text: "今、うちを出るところです。すみません。"
+    reading: "いま、うちをでるところです。すみません。"
+    furigana: "今[いま]、うちを出[で]るところです。すみません。"
+    translationVi: "Tôi sắp ra khỏi nhà. Xin lỗi nhé."
+  - key: ja.sentence.n4.u19.l01.p3
+    status: reviewed
+    source: ai
+    text: "大丈夫です。私も今、駅に着いたところです。表の入口で待っています。"
+    reading: "だいじょうぶです。わたしもいま、えきについたところです。おもてのいりぐちでまっています。"
+    furigana: "大丈夫[だいじょうぶ]です。私[わたし]も今[いま]、駅[えき]に着[つ]いたところです。表[おもて]の入口[いりぐち]で待[ま]っています。"
+    translationVi: "Không sao. Tôi cũng vừa đến ga. Tôi đợi ở cửa trước."
+  - key: ja.sentence.n4.u19.l01.p4
+    status: reviewed
+    source: ai
+    text: "分かりました。すぐ行きます。"
+    reading: "わかりました。すぐいきます。"
+    furigana: "分[わ]かりました。すぐ行[い]きます。"
+    translationVi: "Tôi biết rồi. Tôi đến ngay đây."
+  - key: ja.sentence.n4.u19.l02.1
+    status: reviewed
+    source: ai
+    text: "私は先月、入社したばかりです。"
+    reading: "わたしはせんげつ、にゅうしゃしたばかりです。"
+    furigana: "私[わたし]は先月[せんげつ]、入社[にゅうしゃ]したばかりです。"
+    translationVi: "Tôi mới vào công ty tháng trước."
+  - key: ja.sentence.n4.u19.l02.2
+    status: reviewed
+    source: ai
+    text: "買ったばかりのカメラが壊れました。"
+    reading: "かったばかりのカメラがこわれました。"
+    furigana: "買[か]ったばかりのカメラが壊[こわ]れました。"
+    translationVi: "Cái máy ảnh vừa mới mua đã hỏng."
+  - key: ja.sentence.n4.u19.l02.3
+    status: reviewed
+    source: ai
+    text: "さっき食べたばかりなので、お腹が空いていません。"
+    reading: "さっきたべたばかりなので、おなかがすいていません。"
+    furigana: "さっき食[た]べたばかりなので、お腹[なか]が空[す]いていません。"
+    translationVi: "Tôi vừa ăn xong nên chưa đói."
+  - key: ja.sentence.n4.u19.l02.4
+    status: reviewed
+    source: ai
+    text: "工事が終わって、新しい駅が完成しました。"
+    reading: "こうじがおわって、あたらしいえきがかんせいしました。"
+    furigana: "工事[こうじ]が終[お]わって、新[あたら]しい駅[えき]が完成[かんせい]しました。"
+    translationVi: "Việc thi công đã xong, ga mới đã hoàn thành."
+  - key: ja.sentence.n4.u19.l02.5
+    status: reviewed
+    source: ai
+    text: "この魚は新鮮です。"
+    reading: "このさかなはしんせんです。"
+    furigana: "この魚[さかな]は新鮮[しんせん]です。"
+    translationVi: "Cá này tươi."
+  - key: ja.sentence.n4.u19.l02.6
+    status: reviewed
+    source: ai
+    text: "今年の新入社員は五名です。"
+    reading: "ことしのしんにゅうしゃいんはごめいです。"
+    furigana: "今年[ことし]の新入社員[しんにゅうしゃいん]は五名[ごめい]です。"
+    translationVi: "Năm nay có năm nhân viên mới."
+  - key: ja.sentence.n4.u19.l02.p1
+    status: reviewed
+    source: ai
+    text: "仕事にはもう慣れましたか。"
+    reading: "しごとにはもうなれましたか。"
+    furigana: "仕事[しごと]にはもう慣[な]れましたか。"
+    translationVi: "Bạn đã quen việc chưa?"
+  - key: ja.sentence.n4.u19.l02.p2
+    status: reviewed
+    source: ai
+    text: "いいえ、入社したばかりなので、まだまだです。"
+    reading: "いいえ、にゅうしゃしたばかりなので、まだまだです。"
+    furigana: "いいえ、入社[にゅうしゃ]したばかりなので、まだまだです。"
+    translationVi: "Chưa, tôi mới vào công ty nên còn nhiều điều chưa quen."
+  - key: ja.sentence.n4.u19.l02.p3
+    status: reviewed
+    source: ai
+    text: "新人の時は大変ですよね。分からない時は、何でも聞いてください。"
+    reading: "しんじんのときはたいへんですよね。わからないときは、なんでもきいてください。"
+    furigana: "新人[しんじん]の時[とき]は大変[たいへん]ですよね。分[わ]からない時[とき]は、何[なん]でも聞[き]いてください。"
+    translationVi: "Lúc mới vào vất vả nhỉ. Khi nào không hiểu cứ hỏi tôi bất cứ điều gì nhé."
+  - key: ja.sentence.n4.u19.l02.p4
+    status: reviewed
+    source: ai
+    text: "ありがとうございます。田中さんがいて、安心です。"
+    reading: "ありがとうございます。たなかさんがいて、あんしんです。"
+    furigana: "ありがとうございます。田中[たなか]さんがいて、安心[あんしん]です。"
+    translationVi: "Cảm ơn bạn. Có Tanaka nên tôi yên tâm."
+  - key: ja.sentence.n4.u19.l03.1
+    status: reviewed
+    source: ai
+    text: "昨日、この小説を読み始めました。"
+    reading: "きのう、このしょうせつをよみはじめました。"
+    furigana: "昨日[きのう]、この小説[しょうせつ]を読[よ]み始[はじ]めました。"
+    translationVi: "Hôm qua tôi bắt đầu đọc cuốn tiểu thuyết này."
+  - key: ja.sentence.n4.u19.l03.2
+    status: reviewed
+    source: ai
+    text: "レポートを書き終わりました。"
+    reading: "レポートをかきおわりました。"
+    furigana: "レポートを書[か]き終[お]わりました。"
+    translationVi: "Tôi đã viết xong báo cáo."
+  - key: ja.sentence.n4.u19.l03.3
+    status: reviewed
+    source: ai
+    text: "山道を三時間歩き続けました。"
+    reading: "やまみちをさんじかんあるきつづけました。"
+    furigana: "山道[やまみち]を三時間[さんじかん]歩[ある]き続[つづ]けました。"
+    translationVi: "Chúng tôi đi đường núi suốt ba tiếng."
+  - key: ja.sentence.n4.u19.l03.4
+    status: reviewed
+    source: ai
+    text: "町の人口が増えてきました。"
+    reading: "まちのじんこうがふえてきました。"
+    furigana: "町[まち]の人口[じんこう]が増[ふ]えてきました。"
+    translationVi: "Dân số thành phố đã tăng dần."
+  - key: ja.sentence.n4.u19.l03.5
+    status: reviewed
+    source: ai
+    text: "子供の数は減っていくでしょう。"
+    reading: "こどものかずはへっていくでしょう。"
+    furigana: "子供[こども]の数[かず]は減[へ]っていくでしょう。"
+    translationVi: "Số trẻ em chắc sẽ giảm dần."
+  - key: ja.sentence.n4.u19.l03.6
+    status: reviewed
+    source: ai
+    text: "ちょっと飲み物を買ってきます。"
+    reading: "ちょっとのみものをかってきます。"
+    furigana: "ちょっと飲[の]み物[もの]を買[か]ってきます。"
+    translationVi: "Tôi đi mua đồ uống rồi về ngay."
+  - key: ja.sentence.n4.u19.l03.7
+    status: reviewed
+    source: ai
+    text: "お湯が沸きました。"
+    reading: "おゆがわきました。"
+    furigana: "お湯[ゆ]が沸[わ]きました。"
+    translationVi: "Nước đã sôi."
+  - key: ja.sentence.n4.u19.l03.8
+    status: reviewed
+    source: ai
+    text: "予定が変わりました。時間も変えましょう。"
+    reading: "よていがかわりました。じかんもかえましょう。"
+    furigana: "予定[よてい]が変[か]わりました。時間[じかん]も変[か]えましょう。"
+    translationVi: "Lịch đã thay đổi. Hãy đổi cả giờ nữa."
+  - key: ja.sentence.n4.u19.l03.p1
+    status: reviewed
+    source: ai
+    text: "私の町は十年前から変わってきました。"
+    reading: "わたしのまちはじゅうねんまえからかわってきました。"
+    furigana: "私[わたし]の町[まち]は十年[じゅうねん]前[まえ]から変[か]わってきました。"
+    translationVi: "Thành phố của tôi đã thay đổi dần từ mười năm trước."
+  - key: ja.sentence.n4.u19.l03.p2
+    status: reviewed
+    source: ai
+    text: "新しい駅ができて、人が増え始めました。"
+    reading: "あたらしいえきができて、ひとがふえはじめました。"
+    furigana: "新[あたら]しい駅[えき]ができて、人[ひと]が増[ふ]え始[はじ]めました。"
+    translationVi: "Có ga mới, người bắt đầu đông lên."
+  - key: ja.sentence.n4.u19.l03.p3
+    status: reviewed
+    source: ai
+    text: "店の数も増えましたが、林は減りました。"
+    reading: "みせのかずもふえましたが、はやしはへりました。"
+    furigana: "店[みせ]の数[かず]も増[ふ]えましたが、林[はやし]は減[へ]りました。"
+    translationVi: "Số cửa hàng cũng tăng, nhưng rừng thì giảm."
+  - key: ja.sentence.n4.u19.l03.p4
+    status: reviewed
+    source: ai
+    text: "町はこれからも大きくなっていくでしょう。"
+    reading: "まちはこれからもおおきくなっていくでしょう。"
+    furigana: "町[まち]はこれからも大[おお]きくなっていくでしょう。"
+    translationVi: "Từ nay thành phố chắc sẽ còn lớn dần lên."
+  - key: ja.sentence.n4.u19.l04.2
+    status: reviewed
+    source: ai
+    text: "サイズが合うかどうか、着てみてください。"
+    reading: "サイズがあうかどうか、きてみてください。"
+    furigana: "サイズが合[あ]うかどうか、着[き]てみてください。"
+    translationVi: "Hãy mặc thử xem cỡ có vừa không."
+  - key: ja.sentence.n4.u19.l04.3
+    status: reviewed
+    source: ai
+    text: "会議は何時に始まるか、教えてください。"
+    reading: "かいぎはなんじにはじまるか、おしえてください。"
+    furigana: "会議[かいぎ]は何時[なんじ]に始[はじ]まるか、教[おし]えてください。"
+    translationVi: "Hãy cho tôi biết cuộc họp bắt đầu lúc mấy giờ."
+  - key: ja.sentence.n4.u19.l04.4
+    status: reviewed
+    source: ai
+    text: "どこに置いたか、忘れました。"
+    reading: "どこにおいたか、わすれました。"
+    furigana: "どこに置[お]いたか、忘[わす]れました。"
+    translationVi: "Tôi quên mất đã để ở đâu."
+  - key: ja.sentence.n4.u19.l04.5
+    status: reviewed
+    source: ai
+    text: "火事の場合は、非常口から逃げてください。"
+    reading: "かじのばあいは、ひじょうぐちからにげてください。"
+    furigana: "火事[かじ]の場合[ばあい]は、非常口[ひじょうぐち]から逃[に]げてください。"
+    translationVi: "Trong trường hợp có hoả hoạn, hãy thoát ra bằng cửa thoát hiểm."
+  - key: ja.sentence.n4.u19.l04.6
+    status: reviewed
+    source: ai
+    text: "けがをした場合は、救急車を呼びます。"
+    reading: "けがをしたばあいは、きゅうきゅうしゃをよびます。"
+    furigana: "けがをした場合[ばあい]は、救急車[きゅうきゅうしゃ]を呼[よ]びます。"
+    translationVi: "Trong trường hợp bị thương thì gọi xe cứu thương."
+  - key: ja.sentence.n4.u19.l04.7
+    status: reviewed
+    source: ai
+    text: "この商品は売り切れです。"
+    reading: "このしょうひんはうりきれです。"
+    furigana: "この商品[しょうひん]は売[う]り切[き]れです。"
+    translationVi: "Hàng này đã bán hết."
+  - key: ja.sentence.n4.u19.l04.8
+    status: reviewed
+    source: ai
+    text: "書類の日付を確かめてください。"
+    reading: "しょるいのひづけをたしかめてください。"
+    furigana: "書類[しょるい]の日付[ひづけ]を確[たし]かめてください。"
+    translationVi: "Hãy kiểm tra lại ngày tháng trên giấy tờ."
+  - key: ja.sentence.n4.u19.l04.p1
+    status: reviewed
+    source: ai
+    text: "すみません、この本がまだあるかどうか、調べていただけませんか。"
+    reading: "すみません、このほんがまだあるかどうか、しらべていただけませんか。"
+    furigana: "すみません、この本[ほん]がまだあるかどうか、調[しら]べていただけませんか。"
+    translationVi: "Xin lỗi, anh chị tra giúp tôi xem quyển này còn hàng không ạ?"
+  - key: ja.sentence.n4.u19.l04.p2
+    status: reviewed
+    source: ai
+    text: "申し訳ありません。今は売り切れです。"
+    reading: "もうしわけありません。いまはうりきれです。"
+    furigana: "申[もう]し訳[わけ]ありません。今[いま]は売[う]り切[き]れです。"
+    translationVi: "Thành thật xin lỗi. Hiện đã bán hết ạ."
+  - key: ja.sentence.n4.u19.l04.p3
+    status: reviewed
+    source: ai
+    text: "いつ届くか、分かりますか。"
+    reading: "いつとどくか、わかりますか。"
+    furigana: "いつ届[とど]くか、分[わ]かりますか。"
+    translationVi: "Có biết khi nào hàng về không?"
+  - key: ja.sentence.n4.u19.l04.p4
+    status: reviewed
+    source: ai
+    text: "来週の予定ですが、遅れる場合はお電話します。"
+    reading: "らいしゅうのよていですが、おくれるばあいはおでんわします。"
+    furigana: "来週[らいしゅう]の予定[よてい]ですが、遅[おく]れる場合[ばあい]はお電話[でんわ]します。"
+    translationVi: "Dự kiến tuần sau ạ, trường hợp chậm tôi sẽ gọi điện."
+  - key: ja.sentence.n4.u19.l05.1
+    status: reviewed
+    source: ai
+    text: "日本にいる間に、富士山に登りたいです。"
+    reading: "にほんにいるあいだに、ふじさんにのぼりたいです。"
+    furigana: "日本[にほん]にいる間[あいだ]に、富士山[ふじさん]に登[のぼ]りたいです。"
+    translationVi: "Trong thời gian ở Nhật tôi muốn leo núi Phú Sĩ."
+  - key: ja.sentence.n4.u19.l05.2
+    status: reviewed
+    source: ai
+    text: "夏休みの間に、レポートを書きました。"
+    reading: "なつやすみのあいだに、レポートをかきました。"
+    furigana: "夏休[なつやす]みの間[あいだ]に、レポートを書[か]きました。"
+    translationVi: "Trong kỳ nghỉ hè tôi đã viết báo cáo."
+  - key: ja.sentence.n4.u19.l05.3
+    status: reviewed
+    source: ai
+    text: "いつでも電話してください。"
+    reading: "いつでもでんわしてください。"
+    furigana: "いつでも電話[でんわ]してください。"
+    translationVi: "Cứ gọi cho tôi lúc nào cũng được."
+  - key: ja.sentence.n4.u19.l05.4
+    status: reviewed
+    source: ai
+    text: "この店には何でもあります。"
+    reading: "このみせにはなんでもあります。"
+    furigana: "この店[みせ]には何[なん]でもあります。"
+    translationVi: "Cửa hàng này cái gì cũng có."
+  - key: ja.sentence.n4.u19.l05.5
+    status: reviewed
+    source: ai
+    text: "自分で目標を決めました。"
+    reading: "じぶんでもくひょうをきめました。"
+    furigana: "自分[じぶん]で目標[もくひょう]を決[き]めました。"
+    translationVi: "Tôi đã tự đặt mục tiêu."
+  - key: ja.sentence.n4.u19.l05.6
+    status: reviewed
+    source: ai
+    text: "試験の結果は八十点でした。"
+    reading: "しけんのけっかははちじゅってんでした。"
+    furigana: "試験[しけん]の結果[けっか]は八十点[はちじゅってん]でした。"
+    translationVi: "Kết quả bài thi là tám mươi điểm."
+  - key: ja.sentence.n4.u19.l05.7
+    status: reviewed
+    source: ai
+    text: "弟はゲームに夢中です。"
+    reading: "おとうとはゲームにむちゅうです。"
+    furigana: "弟[おとうと]はゲームに夢中[むちゅう]です。"
+    translationVi: "Em trai tôi mải mê trò chơi."
+  - key: ja.sentence.n4.u19.l05.p1
+    status: reviewed
+    source: ai
+    text: "日本語の試験を受けたそうですね。結果はどうでしたか。"
+    reading: "にほんごのしけんをうけたそうですね。けっかはどうでしたか。"
+    furigana: "日本語[にほんご]の試験[しけん]を受[う]けたそうですね。結果[けっか]はどうでしたか。"
+    translationVi: "Nghe nói bạn đã dự kỳ thi tiếng Nhật. Kết quả thế nào?"
+  - key: ja.sentence.n4.u19.l05.p2
+    status: reviewed
+    source: ai
+    text: "合格しました！毎日の努力が大切ですね。"
+    reading: "ごうかくしました！まいにちのどりょくがたいせつですね。"
+    furigana: "合格[ごうかく]しました！毎日[まいにち]の努力[どりょく]が大切[たいせつ]ですね。"
+    translationVi: "Tôi đỗ rồi! Nỗ lực mỗi ngày thật quan trọng."
+  - key: ja.sentence.n4.u19.l05.p3
+    status: reviewed
+    source: ai
+    text: "おめでとうございます。次の目標は何ですか。"
+    reading: "おめでとうございます。つぎのもくひょうはなんですか。"
+    furigana: "おめでとうございます。次[つぎ]の目標[もくひょう]は何[なん]ですか。"
+    translationVi: "Chúc mừng bạn. Mục tiêu tiếp theo là gì?"
+  - key: ja.sentence.n4.u19.l05.p4
+    status: reviewed
+    source: ai
+    text: "日本にいる間に、中級の本を全部読もうと思っています。"
+    reading: "にほんにいるあいだに、ちゅうきゅうのほんをぜんぶよもうとおもっています。"
+    furigana: "日本[にほん]にいる間[あいだ]に、中級[ちゅうきゅう]の本[ほん]を全部[ぜんぶ]読[よ]もうと思[おも]っています。"
+    translationVi: "Tôi định đọc hết sách trung cấp trong thời gian ở Nhật."
+words:
+  - key: ja.word.tochuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1582200"
+    written: 途中
+    reading: とちゅう
+    meaningsVi: ["giữa đường", "giữa chừng"]
+    meaningsEn: ["on the way", "en route"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kaisatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1200840"
+    written: 改札
+    reading: かいさつ
+    meaningsVi: ["cửa soát vé"]
+    meaningsEn: ["ticket gate", "ticket barrier"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yoru-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1219680"
+    written: 寄る
+    reading: よる
+    meaningsVi: ["ghé vào"]
+    meaningsEn: ["to drop by", "to stop by (while on one's way to another place)", "to make a short visit"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 寄って)."
+  - key: ja.word.shitaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1310260"
+    written: 支度
+    reading: したく
+    meaningsVi: ["việc sửa soạn"]
+    meaningsEn: ["preparation", "arrangements"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mousugu
+    status: reviewed
+    source: jmdict
+    sourceRef: "2015610"
+    reading: もうすぐ
+    meaningsVi: ["sắp", "sắp sửa"]
+    meaningsEn: ["soon", "shortly", "before long"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.ku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1244080"
+    written: 区
+    reading: く
+    meaningsVi: ["quận"]
+    meaningsEn: ["ward", "borough", "city (in Tokyo)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ura
+    status: reviewed
+    source: jmdict
+    sourceRef: "1550190"
+    written: 裏
+    reading: うら
+    meaningsVi: ["mặt sau", "phía sau"]
+    meaningsEn: ["back", "rear", "behind"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.omote
+    status: reviewed
+    source: jmdict
+    sourceRef: "1489340"
+    written: 表
+    reading: おもて
+    meaningsVi: ["mặt trước", "phía trước"]
+    meaningsEn: ["front (of a building, etc.)", "obverse side (i.e. \"head\") of a coin"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shinnyuushain
+    status: reviewed
+    source: jmdict
+    sourceRef: "1362250"
+    written: 新入社員
+    reading: しんにゅうしゃいん
+    meaningsVi: ["nhân viên mới"]
+    meaningsEn: ["new employee", "freshman employee", "new hire"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.nyuusha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1466260"
+    written: 入社
+    reading: にゅうしゃ
+    meaningsVi: ["việc vào công ty"]
+    meaningsEn: ["joining a company", "getting a job with a company", "starting work at a company"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shinjin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1361960"
+    written: 新人
+    reading: しんじん
+    meaningsVi: ["người mới"]
+    meaningsEn: ["newcomer", "new figure", "new member"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.madamada
+    status: reviewed
+    source: jmdict
+    sourceRef: "1527150"
+    reading: まだまだ
+    meaningsVi: ["vẫn còn (nhiều)"]
+    meaningsEn: ["still", "much more", "(not) yet"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.kouji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1278130"
+    written: 工事
+    reading: こうじ
+    meaningsVi: ["công trình", "việc thi công"]
+    meaningsEn: ["construction work"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kansei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1211490"
+    written: 完成
+    reading: かんせい
+    meaningsVi: ["việc hoàn thành"]
+    meaningsEn: ["completion", "perfection", "accomplishment"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shinsen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1362100"
+    written: 新鮮
+    reading: しんせん
+    meaningsVi: ["tươi"]
+    meaningsEn: ["fresh", "new"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.kazu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1580820"
+    written: 数
+    reading: かず
+    meaningsVi: ["số lượng"]
+    meaningsEn: ["number", "amount"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.fueru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1602440"
+    written: 増える
+    reading: ふえる
+    meaningsVi: ["tăng lên"]
+    meaningsEn: ["to increase", "to multiply"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 増えて)."
+  - key: ja.word.heru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1263120"
+    written: 減る
+    reading: へる
+    meaningsVi: ["giảm đi"]
+    meaningsEn: ["to decrease (in size or number)", "to diminish", "to abate"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 dù đuôi る (thể て: 減って)."
+  - key: ja.word.kawaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1510790"
+    written: 変わる
+    reading: かわる
+    meaningsVi: ["thay đổi"]
+    meaningsEn: ["to change", "to be transformed", "to be altered"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 変わって)."
+  - key: ja.word.kaeru-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1510650"
+    written: 変える
+    reading: かえる
+    meaningsVi: ["đổi", "làm thay đổi"]
+    meaningsEn: ["to change", "to alter", "to transform"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 変えて)."
+  - key: ja.word.waku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1606680"
+    written: 沸く
+    reading: わく
+    meaningsVi: ["sôi"]
+    meaningsEn: ["to grow hot (e.g. water)", "to boil"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 沸いて)."
+  - key: ja.word.baai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1355810"
+    written: 場合
+    reading: ばあい
+    meaningsVi: ["trường hợp"]
+    meaningsEn: ["case", "occasion", "situation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hijouguchi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1484950"
+    written: 非常口
+    reading: ひじょうぐち
+    meaningsVi: ["cửa thoát hiểm"]
+    meaningsEn: ["emergency exit"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.urikire
+    status: reviewed
+    source: jmdict
+    sourceRef: "1473870"
+    written: 売り切れ
+    reading: うりきれ
+    meaningsVi: ["bán hết"]
+    meaningsEn: ["sold-out"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hiduke
+    status: reviewed
+    source: jmdict
+    sourceRef: "1464340"
+    written: 日付
+    reading: ひづけ
+    meaningsVi: ["ngày tháng (ghi trên giấy)"]
+    meaningsEn: ["date", "dating"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tashikameru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1205780"
+    written: 確かめる
+    reading: たしかめる
+    meaningsVi: ["kiểm tra cho chắc"]
+    meaningsEn: ["to make sure", "to check", "to ascertain"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 確かめて)."
+  - key: ja.word.kyuukyuusha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1229100"
+    written: 救急車
+    reading: きゅうきゅうしゃ
+    meaningsVi: ["xe cứu thương"]
+    meaningsEn: ["ambulance"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ukeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1329590"
+    written: 受ける
+    reading: うける
+    meaningsVi: ["dự (thi)", "nhận"]
+    meaningsEn: ["to undergo (e.g. surgery)", "to take (a test, an order, etc.)", "to accept (a request, challenge, offer, etc.)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 受けて)."
+  - key: ja.word.kekka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1254690"
+    written: 結果
+    reading: けっか
+    meaningsVi: ["kết quả"]
+    meaningsEn: ["result", "consequence", "outcome"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.chuukyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1423870"
+    written: 中級
+    reading: ちゅうきゅう
+    meaningsVi: ["trung cấp"]
+    meaningsEn: ["intermediate level"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mokuhyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1535650"
+    written: 目標
+    reading: もくひょう
+    meaningsVi: ["mục tiêu"]
+    meaningsEn: ["goal", "target", "aim"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.jibunde
+    status: reviewed
+    source: jmdict
+    sourceRef: "2830519"
+    written: 自分で
+    reading: じぶんで
+    meaningsVi: ["tự mình"]
+    meaningsEn: ["by myself", "in person", "by oneself"]
+    partOfSpeech: [expression]
+    level: n4
+  - key: ja.word.doryoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1445130"
+    written: 努力
+    reading: どりょく
+    meaningsVi: ["sự nỗ lực"]
+    meaningsEn: ["effort", "exertion", "endeavour"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.muchuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1529500"
+    written: 夢中
+    reading: むちゅう
+    meaningsVi: ["mải mê", "say mê"]
+    meaningsEn: ["absorbed in", "immersed in", "crazy about"]
+    partOfSpeech: [na-adjective]
+    level: n4
+passages:
+  - key: ja.passage.n4.u19.l01
+    lesson: ja.n4.u19.l01
+    kind: dialogue
+    title: "Bạn đang ở đâu?"
+    gist:
+      - "Hai người gọi điện trước lúc gặp nhau"
+      - "Hai người lạc nhau trong ga"
+      - "Hai người huỷ buổi hẹn"
+    question: "Tanaka đang ở đâu?"
+    answers:
+      - "Ở ga"
+      - "Ở nhà"
+      - "Trên tàu"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u19.l01.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u19.l01.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u19.l01.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u19.l01.p4 }
+  - key: ja.passage.n4.u19.l02
+    lesson: ja.n4.u19.l02
+    kind: dialogue
+    title: "Nhân viên mới"
+    gist:
+      - "Tanaka động viên nhân viên mới"
+      - "Tanaka dạy Sato lái xe"
+      - "Sato xin nghỉ việc"
+    question: "Vì sao Sato chưa quen việc?"
+    answers:
+      - "Vì mới vào công ty"
+      - "Vì công việc quá khó"
+      - "Vì Tanaka đi vắng"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u19.l02.p1 }
+      - { speaker: "Sato", sentence: ja.sentence.n4.u19.l02.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u19.l02.p3 }
+      - { speaker: "Sato", sentence: ja.sentence.n4.u19.l02.p4 }
+  - key: ja.passage.n4.u19.l03
+    lesson: ja.n4.u19.l03
+    kind: reading
+    title: "Thành phố đang thay đổi"
+    gist:
+      - "Thành phố thay đổi trong mười năm"
+      - "Kế hoạch xây ga mới"
+      - "Cuộc sống trong rừng"
+    question: "Cái gì giảm đi?"
+    answers:
+      - "Rừng"
+      - "Cửa hàng"
+      - "Số người"
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.n4.u19.l03.p1 }
+      - { sentence: ja.sentence.n4.u19.l03.p2 }
+      - { sentence: ja.sentence.n4.u19.l03.p3 }
+      - { sentence: ja.sentence.n4.u19.l03.p4 }
+  - key: ja.passage.n4.u19.l04
+    lesson: ja.n4.u19.l04
+    kind: dialogue
+    title: "Còn hàng không?"
+    gist:
+      - "Mai hỏi mua một quyển sách đã hết"
+      - "Mai trả lại một quyển sách"
+      - "Mai làm thêm ở hiệu sách"
+    question: "Khi nào dự kiến có hàng?"
+    answers:
+      - "Tuần sau"
+      - "Ngày mai"
+      - "Tháng sau"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u19.l04.p1 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u19.l04.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u19.l04.p3 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u19.l04.p4 }
+  - key: ja.passage.n4.u19.l05
+    lesson: ja.n4.u19.l05
+    kind: dialogue
+    title: "Thi xong rồi"
+    gist:
+      - "Mai báo tin đỗ kỳ thi"
+      - "Mai chuẩn bị đi thi"
+      - "Tanaka đăng ký thi tiếng Nhật"
+    question: "Mục tiêu tiếp theo của Mai là gì?"
+    answers:
+      - "Đọc hết sách trung cấp"
+      - "Về nước dạy tiếng Nhật"
+      - "Thi lại lần nữa"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u19.l05.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u19.l05.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u19.l05.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u19.l05.p4 }

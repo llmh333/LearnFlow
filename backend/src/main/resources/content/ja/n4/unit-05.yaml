@@ -1,0 +1,852 @@
+# N4 unit 5. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u05
+    course: ja.course.n4
+    position: 5
+    title: "Kinh nghiệm và lời khuyên"
+    description: "Thể た: kể việc đã từng làm, liệt kê việc, nói \"sau khi\" và khuyên người khác."
+    canDo:
+      - "Kể được việc đã từng làm: 「富士山に登ったことがあります」."
+      - "Kể được vài việc tiêu biểu trong ngày nghỉ: 「本を読んだり、散歩したりします」."
+      - "Khuyên được người khác: 「早く寝たほうがいいです」."
+    task:
+      steps:
+        - "Bạn của bạn nói đang đau đầu. Khuyên bạn ấy nên nghỉ hôm nay."
+        - "Hỏi bạn ấy đã từng đến bệnh viện của thành phố này chưa."
+        - "Kể hai việc bạn đã làm cuối tuần trước: dọn phòng, xem phim (và những việc khác nữa)."
+      model:
+        - ja.sentence.task.n4.u05.1
+        - ja.sentence.task.n4.u05.2
+        - ja.sentence.task.n4.u05.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u05.l01
+        title: "Đã từng"
+        status: reviewed
+        items:
+          - ja.word.keiken
+          - ja.word.kabuki
+          - ja.word.sumou
+          - ja.word.fujisan
+          - ja.word.zehi
+          - ja.word.shima
+          - ja.word.bunka
+          - ja.word.mezurashii
+          - ja.kanji.験
+          - ja.kanji.文
+          - ja.kanji.低
+          - ja.grammar.ta-form
+          - ja.grammar.ta-koto-ga-arimasu
+          - ja.sentence.n4.u05.l01.1
+          - ja.sentence.n4.u05.l01.2
+          - ja.sentence.n4.u05.l01.3
+          - ja.sentence.n4.u05.l01.4
+          - ja.sentence.n4.u05.l01.5
+          - ja.sentence.n4.u05.l01.6
+      - key: ja.n4.u05.l02
+        title: "Lúc thì, khi thì"
+        status: reviewed
+        items:
+          - ja.word.kaigan
+          - ja.word.hanami
+          - ja.word.biyouin
+          - ja.word.hakubutsukan
+          - ja.word.sugosu
+          - ja.word.nonbiri
+          - ja.word.jogingu
+          - ja.kanji.春
+          - ja.kanji.院
+          - ja.kanji.海
+          - ja.grammar.tari-tari
+          - ja.sentence.n4.u05.l02.1
+          - ja.sentence.n4.u05.l02.2
+          - ja.sentence.n4.u05.l02.3
+          - ja.sentence.n4.u05.l02.4
+          - ja.sentence.n4.u05.l02.5
+      - key: ja.n4.u05.l03
+        title: "Sau khi làm"
+        status: reviewed
+        items:
+          - ja.word.sotsugyou
+          - ja.word.nyuugaku
+          - ja.word.shiki
+          - ja.word.furaipan
+          - ja.word.hakobu
+          - ja.word.yaku
+          - ja.word.mazeru
+          - ja.word.oyu
+          - ja.kanji.茶
+          - ja.kanji.薬
+          - ja.kanji.頭
+          - ja.grammar.ta-ato-de
+          - ja.sentence.n4.u05.l03.1
+          - ja.sentence.n4.u05.l03.2
+          - ja.sentence.n4.u05.l03.3
+          - ja.sentence.n4.u05.l03.4
+          - ja.sentence.n4.u05.l03.5
+      - key: ja.n4.u05.l04
+        title: "Bạn nên…"
+        status: reviewed
+        items:
+          - ja.word.seki-2
+          - ja.word.hakaru
+          - ja.word.kibun
+          - ja.word.kyuukei
+          - ja.word.taionkei
+          - ja.word.kenkou
+          - ja.word.yaseru
+          - ja.word.futoru
+          - ja.kanji.太
+          - ja.kanji.悪
+          - ja.kanji.度
+          - ja.grammar.ta-hou-ga-ii
+          - ja.sentence.n4.u05.l04.1
+          - ja.sentence.n4.u05.l04.2
+          - ja.sentence.n4.u05.l04.3
+          - ja.sentence.n4.u05.l04.4
+          - ja.sentence.n4.u05.l04.5
+          - ja.sentence.n4.u05.l04.6
+grammar:
+  - key: ja.grammar.ta-form
+    status: reviewed
+    source: ai
+    pattern: "V た (cách chia thể た)"
+    meaningVi: "thể た của động từ"
+    explanationVi: "Chia giống hệt thể て, chỉ đổi て thành た, で thành だ: 行って → 行った, 飲んで → 飲んだ, 食べて → 食べた, して → した, 来て → 来た (きた)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u05.l01.1
+      - ja.sentence.n4.u05.l01.2
+  - key: ja.grammar.ta-koto-ga-arimasu
+    status: reviewed
+    source: ai
+    pattern: "V た こと が あります／ありません"
+    meaningVi: "đã từng ／ chưa từng V"
+    explanationVi: "Nói kinh nghiệm trong đời. Không đi với thời điểm cụ thể gần đây: 昨日行ったことがあります là sai, phải nói 昨日行きました."
+    level: n4
+    examples:
+      - ja.sentence.n4.u05.l01.1
+      - ja.sentence.n4.u05.l01.2
+      - ja.sentence.n4.u05.l01.3
+  - key: ja.grammar.tari-tari
+    status: reviewed
+    source: ai
+    pattern: "V1 た り、V2 た り します"
+    meaningVi: "khi thì V1, khi thì V2; nào là V1, V2"
+    explanationVi: "Nêu vài việc tiêu biểu, không theo thứ tự; còn việc khác không kể. Cuối câu luôn có します／しました. Kể đủ và theo thứ tự thì dùng 〜て、〜て."
+    level: n4
+    examples:
+      - ja.sentence.n4.u05.l02.1
+      - ja.sentence.n4.u05.l02.2
+      - ja.sentence.n4.u05.l02.3
+  - key: ja.grammar.ta-ato-de
+    status: reviewed
+    source: ai
+    pattern: "V た 後で ・ N の 後で"
+    meaningVi: "sau khi V ／ sau N"
+    explanationVi: "Trước 後で luôn là thể た, kể cả khi nói việc tương lai: 食べた後で、薬を飲みます。 Danh từ thêm の: 仕事の後で. Gần nghĩa với 〜てから."
+    level: n4
+    examples:
+      - ja.sentence.n4.u05.l03.1
+      - ja.sentence.n4.u05.l03.2
+      - ja.sentence.n4.u05.l03.3
+  - key: ja.grammar.ta-hou-ga-ii
+    status: reviewed
+    source: ai
+    pattern: "V た ほうが いいです ・ V ない ほうが いいです"
+    meaningVi: "nên V ／ không nên V"
+    explanationVi: "Lời khuyên. Khuyên làm: thể た (早く寝たほうがいいです). Khuyên đừng: thể ない (お酒を飲まないほうがいいです). Nói với người trên thì hơi mạnh, nên thêm と思います (học ở chương sau)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u05.l04.1
+      - ja.sentence.n4.u05.l04.2
+      - ja.sentence.n4.u05.l04.3
+sentences:
+  - key: ja.sentence.task.n4.u05.1
+    status: reviewed
+    source: ai
+    text: "今日は休んだほうがいいです。"
+    reading: "きょうはやすんだほうがいいです。"
+    furigana: "今日[きょう]は休[やす]んだほうがいいです。"
+    translationVi: "Hôm nay bạn nên nghỉ."
+  - key: ja.sentence.task.n4.u05.2
+    status: reviewed
+    source: ai
+    text: "この町の病院へ行ったことがありますか。"
+    reading: "このまちのびょういんへいったことがありますか。"
+    furigana: "この町[まち]の病院[びょういん]へ行[い]ったことがありますか。"
+    translationVi: "Bạn đã từng đến bệnh viện của thành phố này chưa?"
+  - key: ja.sentence.task.n4.u05.3
+    status: reviewed
+    source: ai
+    text: "先週の週末は、部屋を片付けたり、映画を見たりしました。"
+    reading: "せんしゅうのしゅうまつは、へやをかたづけたり、えいがをみたりしました。"
+    furigana: "先週[せんしゅう]の週末[しゅうまつ]は、部屋[へや]を片付[かたづ]けたり、映画[えいが]を見[み]たりしました。"
+    translationVi: "Cuối tuần trước tôi dọn phòng, xem phim, đại loại vậy."
+  - key: ja.sentence.n4.u05.l01.1
+    status: reviewed
+    source: ai
+    text: "富士山に登ったことがあります。"
+    reading: "ふじさんにのぼったことがあります。"
+    furigana: "富士山[ふじさん]に登[のぼ]ったことがあります。"
+    translationVi: "Tôi đã từng leo núi Phú Sĩ."
+  - key: ja.sentence.n4.u05.l01.2
+    status: reviewed
+    source: ai
+    text: "歌舞伎を見たことがありますか。"
+    reading: "かぶきをみたことがありますか。"
+    furigana: "歌舞伎[かぶき]を見[み]たことがありますか。"
+    translationVi: "Bạn đã từng xem kabuki chưa?"
+  - key: ja.sentence.n4.u05.l01.3
+    status: reviewed
+    source: ai
+    text: "私は馬に乗ったことがありません。"
+    reading: "わたしはうまにのったことがありません。"
+    furigana: "私[わたし]は馬[うま]に乗[の]ったことがありません。"
+    translationVi: "Tôi chưa từng cưỡi ngựa."
+  - key: ja.sentence.n4.u05.l01.4
+    status: reviewed
+    source: ai
+    text: "日本の文化は面白いです。"
+    reading: "にほんのぶんかはおもしろいです。"
+    furigana: "日本[にほん]の文化[ぶんか]は面白[おもしろ]いです。"
+    translationVi: "Văn hoá Nhật Bản rất thú vị."
+  - key: ja.sentence.n4.u05.l01.5
+    status: reviewed
+    source: ai
+    text: "この島に来たことがありますか。"
+    reading: "このしまにきたことがありますか。"
+    furigana: "この島[しま]に来[き]たことがありますか。"
+    translationVi: "Bạn đã từng đến hòn đảo này chưa?"
+  - key: ja.sentence.n4.u05.l01.6
+    status: reviewed
+    source: ai
+    text: "珍しい魚を食べました。"
+    reading: "めずらしいさかなをたべました。"
+    furigana: "珍[めずら]しい魚[さかな]を食[た]べました。"
+    translationVi: "Tôi đã ăn một loại cá lạ."
+  - key: ja.sentence.n4.u05.l01.p1
+    status: reviewed
+    source: ai
+    text: "マイさんは相撲を見たことがありますか。"
+    reading: "マイさんはすもうをみたことがありますか。"
+    furigana: "マイさんは相撲[すもう]を見[み]たことがありますか。"
+    translationVi: "Mai đã từng xem sumo chưa?"
+  - key: ja.sentence.n4.u05.l01.p2
+    status: reviewed
+    source: ai
+    text: "テレビで見たことがあります。でも、会場へ行ったことはありません。"
+    reading: "テレビでみたことがあります。でも、かいじょうへいったことはありません。"
+    furigana: "テレビで見[み]たことがあります。でも、会場[かいじょう]へ行[い]ったことはありません。"
+    translationVi: "Tôi từng xem trên ti vi. Nhưng chưa từng đến nơi thi đấu."
+  - key: ja.sentence.n4.u05.l01.p3
+    status: reviewed
+    source: ai
+    text: "来月、一緒に行きませんか。"
+    reading: "らいげつ、いっしょにいきませんか。"
+    furigana: "来月[らいげつ]、一緒[いっしょ]に行[い]きませんか。"
+    translationVi: "Tháng sau đi cùng tôi không?"
+  - key: ja.sentence.n4.u05.l01.p4
+    status: reviewed
+    source: ai
+    text: "はい、ぜひ行きたいです。いい経験になりますね。"
+    reading: "はい、ぜひいきたいです。いいけいけんになりますね。"
+    furigana: "はい、ぜひ行[い]きたいです。いい経験[けいけん]になりますね。"
+    translationVi: "Vâng, tôi rất muốn đi. Sẽ là một trải nghiệm hay."
+  - key: ja.sentence.n4.u05.l02.1
+    status: reviewed
+    source: ai
+    text: "週末は本を読んだり、散歩したりします。"
+    reading: "しゅうまつはほんをよんだり、さんぽしたりします。"
+    furigana: "週末[しゅうまつ]は本[ほん]を読[よ]んだり、散歩[さんぽ]したりします。"
+    translationVi: "Cuối tuần tôi đọc sách, đi dạo, đại loại vậy."
+  - key: ja.sentence.n4.u05.l02.2
+    status: reviewed
+    source: ai
+    text: "海岸で泳いだり、写真を撮ったりしました。"
+    reading: "かいがんでおよいだり、しゃしんをとったりしました。"
+    furigana: "海岸[かいがん]で泳[およ]いだり、写真[しゃしん]を撮[と]ったりしました。"
+    translationVi: "Ở bờ biển chúng tôi bơi, chụp ảnh, vân vân."
+  - key: ja.sentence.n4.u05.l02.3
+    status: reviewed
+    source: ai
+    text: "毎朝、公園で歩いたり走ったりします。"
+    reading: "まいあさ、こうえんであるいたりはしったりします。"
+    furigana: "毎朝[まいあさ]、公園[こうえん]で歩[ある]いたり走[はし]ったりします。"
+    translationVi: "Mỗi sáng tôi đi bộ rồi lại chạy ở công viên."
+  - key: ja.sentence.n4.u05.l02.4
+    status: reviewed
+    source: ai
+    text: "昨日、美容院へ行きました。"
+    reading: "きのう、びよういんへいきました。"
+    furigana: "昨日[きのう]、美容院[びよういん]へ行[い]きました。"
+    translationVi: "Hôm qua tôi đi làm tóc."
+  - key: ja.sentence.n4.u05.l02.5
+    status: reviewed
+    source: ai
+    text: "春に友達と花見をします。"
+    reading: "はるにともだちとはなみをします。"
+    furigana: "春[はる]に友達[ともだち]と花見[はなみ]をします。"
+    translationVi: "Mùa xuân tôi đi ngắm hoa anh đào cùng bạn."
+  - key: ja.sentence.n4.u05.l02.p1
+    status: reviewed
+    source: ai
+    text: "田中さんは休みの日に何をしますか。"
+    reading: "たなかさんはやすみのひになにをしますか。"
+    furigana: "田中[たなか]さんは休[やす]みの日[ひ]に何[なに]をしますか。"
+    translationVi: "Ngày nghỉ Tanaka làm gì?"
+  - key: ja.sentence.n4.u05.l02.p2
+    status: reviewed
+    source: ai
+    text: "ジョギングをしたり、博物館へ行ったりします。マイさんは？"
+    reading: "ジョギングをしたり、はくぶつかんへいったりします。マイさんは？"
+    furigana: "ジョギングをしたり、博物館[はくぶつかん]へ行[い]ったりします。マイさんは？"
+    translationVi: "Tôi chạy bộ, đi bảo tàng, đại loại vậy. Còn Mai?"
+  - key: ja.sentence.n4.u05.l02.p3
+    status: reviewed
+    source: ai
+    text: "私はうちでのんびり過ごします。音楽を聞いたり、料理を作ったりします。"
+    reading: "わたしはうちでのんびりすごします。おんがくをきいたり、りょうりをつくったりします。"
+    furigana: "私[わたし]はうちでのんびり過[す]ごします。音楽[おんがく]を聞[き]いたり、料理[りょうり]を作[つく]ったりします。"
+    translationVi: "Tôi ở nhà thảnh thơi. Tôi nghe nhạc, nấu ăn."
+  - key: ja.sentence.n4.u05.l02.p4
+    status: reviewed
+    source: ai
+    text: "それもいいですね。"
+    reading: "それもいいですね。"
+    translationVi: "Thế cũng hay nhỉ."
+  - key: ja.sentence.n4.u05.l03.1
+    status: reviewed
+    source: ai
+    text: "ご飯を食べた後で、薬を飲んでください。"
+    reading: "ごはんをたべたあとで、くすりをのんでください。"
+    furigana: "ご飯[はん]を食[た]べた後[あと]で、薬[くすり]を飲[の]んでください。"
+    translationVi: "Hãy uống thuốc sau khi ăn cơm."
+  - key: ja.sentence.n4.u05.l03.2
+    status: reviewed
+    source: ai
+    text: "仕事の後で、友達に会います。"
+    reading: "しごとのあとで、ともだちにあいます。"
+    furigana: "仕事[しごと]の後[あと]で、友達[ともだち]に会[あ]います。"
+    translationVi: "Sau giờ làm tôi gặp bạn."
+  - key: ja.sentence.n4.u05.l03.3
+    status: reviewed
+    source: ai
+    text: "大学を卒業した後で、日本へ来ました。"
+    reading: "だいがくをそつぎょうしたあとで、にほんへきました。"
+    furigana: "大学[だいがく]を卒業[そつぎょう]した後[あと]で、日本[にほん]へ来[き]ました。"
+    translationVi: "Sau khi tốt nghiệp đại học tôi đến Nhật."
+  - key: ja.sentence.n4.u05.l03.4
+    status: reviewed
+    source: ai
+    text: "荷物を部屋に運びました。"
+    reading: "にもつをへやにはこびました。"
+    furigana: "荷物[にもつ]を部屋[へや]に運[はこ]びました。"
+    translationVi: "Tôi đã mang hành lý vào phòng."
+  - key: ja.sentence.n4.u05.l03.5
+    status: reviewed
+    source: ai
+    text: "明日は大学の入学式です。"
+    reading: "あしたはだいがくのにゅうがくしきです。"
+    furigana: "明日[あした]は大学[だいがく]の入学[にゅうがく]式[しき]です。"
+    translationVi: "Ngày mai là lễ nhập học của trường đại học."
+  - key: ja.sentence.n4.u05.l03.p1
+    status: reviewed
+    source: ai
+    text: "まず、卵に砂糖と塩を入れて、混ぜます。"
+    reading: "まず、たまごにさとうとしおをいれて、まぜます。"
+    furigana: "まず、卵[たまご]に砂糖[さとう]と塩[しお]を入[い]れて、混[ま]ぜます。"
+    translationVi: "Trước tiên cho đường và muối vào trứng rồi trộn."
+  - key: ja.sentence.n4.u05.l03.p2
+    status: reviewed
+    source: ai
+    text: "混ぜた後で、フライパンで焼きます。"
+    reading: "まぜたあとで、フライパンでやきます。"
+    furigana: "混[ま]ぜた後[あと]で、フライパンで焼[や]きます。"
+    translationVi: "Trộn xong thì rán bằng chảo."
+  - key: ja.sentence.n4.u05.l03.p3
+    status: reviewed
+    source: ai
+    text: "焼いた後で、お皿に出します。"
+    reading: "やいたあとで、おさらにだします。"
+    furigana: "焼[や]いた後[あと]で、お皿[さら]に出[だ]します。"
+    translationVi: "Rán xong thì cho ra đĩa."
+  - key: ja.sentence.n4.u05.l03.p4
+    status: reviewed
+    source: ai
+    text: "それから、お湯でお茶を入れます。"
+    reading: "それから、おゆでおちゃをいれます。"
+    furigana: "それから、お湯[ゆ]でお茶[ちゃ]を入[い]れます。"
+    translationVi: "Sau đó pha trà bằng nước nóng."
+  - key: ja.sentence.n4.u05.l04.1
+    status: reviewed
+    source: ai
+    text: "早く寝たほうがいいです。"
+    reading: "はやくねたほうがいいです。"
+    furigana: "早[はや]く寝[ね]たほうがいいです。"
+    translationVi: "Bạn nên ngủ sớm."
+  - key: ja.sentence.n4.u05.l04.2
+    status: reviewed
+    source: ai
+    text: "薬を飲んだほうがいいです。"
+    reading: "くすりをのんだほうがいいです。"
+    furigana: "薬[くすり]を飲[の]んだほうがいいです。"
+    translationVi: "Bạn nên uống thuốc."
+  - key: ja.sentence.n4.u05.l04.3
+    status: reviewed
+    source: ai
+    text: "甘い物をたくさん食べないほうがいいです。"
+    reading: "あまいものをたくさんたべないほうがいいです。"
+    furigana: "甘[あま]い物[もの]をたくさん食[た]べないほうがいいです。"
+    translationVi: "Không nên ăn nhiều đồ ngọt."
+  - key: ja.sentence.n4.u05.l04.4
+    status: reviewed
+    source: ai
+    text: "疲れましたね。少し休憩しましょう。"
+    reading: "つかれましたね。すこしきゅうけいしましょう。"
+    furigana: "疲[つか]れましたね。少[すこ]し休憩[きゅうけい]しましょう。"
+    translationVi: "Mệt rồi nhỉ. Nghỉ giải lao một chút nào."
+  - key: ja.sentence.n4.u05.l04.5
+    status: reviewed
+    source: ai
+    text: "運動は健康にいいです。"
+    reading: "うんどうはけんこうにいいです。"
+    furigana: "運動[うんどう]は健康[けんこう]にいいです。"
+    translationVi: "Vận động tốt cho sức khoẻ."
+  - key: ja.sentence.n4.u05.l04.6
+    status: reviewed
+    source: ai
+    text: "兄は少し太りましたが、弟はやせました。"
+    reading: "あにはすこしふとりましたが、おとうとはやせました。"
+    furigana: "兄[あに]は少[すこ]し太[ふと]りましたが、弟[おとうと]はやせました。"
+    translationVi: "Anh trai tôi béo lên một chút, còn em trai thì gầy đi."
+  - key: ja.sentence.n4.u05.l04.p1
+    status: reviewed
+    source: ai
+    text: "マイさん、せきが出ますね。大丈夫ですか。"
+    reading: "マイさん、せきがでますね。だいじょうぶですか。"
+    furigana: "マイさん、せきが出[で]ますね。大丈夫[だいじょうぶ]ですか。"
+    translationVi: "Mai ơi, bạn ho nhỉ. Có sao không?"
+  - key: ja.sentence.n4.u05.l04.p2
+    status: reviewed
+    source: ai
+    text: "朝から気分が悪いです。"
+    reading: "あさからきぶんがわるいです。"
+    furigana: "朝[あさ]から気分[きぶん]が悪[わる]いです。"
+    translationVi: "Tôi thấy khó chịu từ sáng."
+  - key: ja.sentence.n4.u05.l04.p3
+    status: reviewed
+    source: ai
+    text: "体温計で熱を測りましたか。"
+    reading: "たいおんけいでねつをはかりましたか。"
+    furigana: "体温計[たいおんけい]で熱[ねつ]を測[はか]りましたか。"
+    translationVi: "Bạn đo nhiệt độ bằng nhiệt kế chưa?"
+  - key: ja.sentence.n4.u05.l04.p4
+    status: reviewed
+    source: ai
+    text: "はい、三十八度でした。"
+    reading: "はい、さんじゅうはちどでした。"
+    furigana: "はい、三十八度[さんじゅうはちど]でした。"
+    translationVi: "Rồi, ba mươi tám độ."
+  - key: ja.sentence.n4.u05.l04.p5
+    status: reviewed
+    source: ai
+    text: "じゃあ、今日は帰って、休んだほうがいいですよ。"
+    reading: "じゃあ、きょうはかえって、やすんだほうがいいですよ。"
+    furigana: "じゃあ、今日[きょう]は帰[かえ]って、休[やす]んだほうがいいですよ。"
+    translationVi: "Vậy hôm nay bạn nên về nghỉ đi."
+words:
+  - key: ja.word.keiken
+    status: reviewed
+    source: jmdict
+    sourceRef: "1251270"
+    written: 経験
+    reading: けいけん
+    meaningsVi: ["kinh nghiệm", "trải nghiệm"]
+    meaningsEn: ["experience"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kabuki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1193420"
+    written: 歌舞伎
+    reading: かぶき
+    meaningsVi: ["kịch kabuki"]
+    meaningsEn: ["kabuki", "traditional form of drama and music performed by male actors wearing makeup mainly in white and red"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sumou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1401360"
+    written: 相撲
+    reading: すもう
+    meaningsVi: ["sumo"]
+    meaningsEn: ["sumo (wrestling)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.fujisan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1496800"
+    written: 富士山
+    reading: ふじさん
+    meaningsVi: ["núi Phú Sĩ"]
+    meaningsEn: ["Mount Fuji", "Mt. Fuji", "Fujiyama"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.zehi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1374530"
+    reading: ぜひ
+    meaningsVi: ["nhất định", "rất (mong)"]
+    meaningsEn: ["certainly", "without fail"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.shima
+    status: reviewed
+    source: jmdict
+    sourceRef: "1446760"
+    written: 島
+    reading: しま
+    meaningsVi: ["hòn đảo"]
+    meaningsEn: ["island"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.bunka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1505120"
+    written: 文化
+    reading: ぶんか
+    meaningsVi: ["văn hoá"]
+    meaningsEn: ["culture", "civilization", "civilisation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mezurashii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1431850"
+    written: 珍しい
+    reading: めずらしい
+    meaningsVi: ["hiếm", "lạ"]
+    meaningsEn: ["rare", "uncommon", "unusual"]
+    partOfSpeech: [i-adjective]
+    level: n4
+  - key: ja.word.kaigan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1201280"
+    written: 海岸
+    reading: かいがん
+    meaningsVi: ["bờ biển"]
+    meaningsEn: ["seashore", "coast", "seaside"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hanami
+    status: reviewed
+    source: jmdict
+    sourceRef: "1194660"
+    written: 花見
+    reading: はなみ
+    meaningsVi: ["việc ngắm hoa anh đào"]
+    meaningsEn: ["cherry blossom viewing", "flower viewing"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.biyouin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1486680"
+    written: 美容院
+    reading: びよういん
+    meaningsVi: ["tiệm làm tóc"]
+    meaningsEn: ["beauty parlour", "beauty parlor", "beauty salon"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hakubutsukan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1474720"
+    written: 博物館
+    reading: はくぶつかん
+    meaningsVi: ["viện bảo tàng"]
+    meaningsEn: ["museum"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sugosu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1196000"
+    written: 過ごす
+    reading: すごす
+    meaningsVi: ["trải qua (thời gian)"]
+    meaningsEn: ["to spend (time)", "to pass", "to lead (a life)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 過ごして)."
+  - key: ja.word.nonbiri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1010050"
+    reading: のんびり
+    meaningsVi: ["thong thả", "thảnh thơi"]
+    meaningsEn: ["at leisure", "in a relaxed manner", "in a carefree manner"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.jogingu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1066360"
+    reading: ジョギング
+    meaningsVi: ["việc chạy bộ"]
+    meaningsEn: ["jogging"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sotsugyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1405890"
+    written: 卒業
+    reading: そつぎょう
+    meaningsVi: ["việc tốt nghiệp"]
+    meaningsEn: ["graduation", "completion (of a course)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.nyuugaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1465850"
+    written: 入学
+    reading: にゅうがく
+    meaningsVi: ["việc nhập học"]
+    meaningsEn: ["admission (to a school or university)", "entrance", "enrolment"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shiki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1319060"
+    written: 式
+    reading: しき
+    meaningsVi: ["buổi lễ"]
+    meaningsEn: ["ceremony", "rite", "ritual"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.furaipan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1111160"
+    reading: フライパン
+    meaningsVi: ["chảo rán"]
+    meaningsEn: ["fry pan", "frying pan"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hakobu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1172660"
+    written: 運ぶ
+    reading: はこぶ
+    meaningsVi: ["chở", "khuân", "mang đi"]
+    meaningsEn: ["to carry", "to transport", "to move"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 運んで)."
+  - key: ja.word.yaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1350600"
+    written: 焼く
+    reading: やく
+    meaningsVi: ["nướng", "rán", "đốt"]
+    meaningsEn: ["to roast", "to broil", "to grill"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 焼いて)."
+  - key: ja.word.mazeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1290310"
+    written: 混ぜる
+    reading: まぜる
+    meaningsVi: ["trộn"]
+    meaningsEn: ["to mix", "to stir", "to blend"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 混ぜて)."
+  - key: ja.word.oyu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1002510"
+    written: お湯
+    reading: おゆ
+    meaningsVi: ["nước nóng"]
+    meaningsEn: ["hot water"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.seki-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1204300"
+    reading: せき
+    meaningsVi: ["cơn ho"]
+    meaningsEn: ["cough", "coughing", "tussis"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hakaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1600650"
+    written: 測る
+    reading: はかる
+    meaningsVi: ["đo"]
+    meaningsEn: ["to measure"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 測って)."
+  - key: ja.word.kibun
+    status: reviewed
+    source: jmdict
+    sourceRef: "1222590"
+    written: 気分
+    reading: きぶん
+    meaningsVi: ["tâm trạng", "cảm giác trong người"]
+    meaningsEn: ["feeling", "mood", "frame of mind"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kyuukei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1227720"
+    written: 休憩
+    reading: きゅうけい
+    meaningsVi: ["nghỉ giải lao"]
+    meaningsEn: ["rest", "break", "recess"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.taionkei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1409270"
+    written: 体温計
+    reading: たいおんけい
+    meaningsVi: ["nhiệt kế"]
+    meaningsEn: ["(clinical) thermometer"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kenkou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1256170"
+    written: 健康
+    reading: けんこう
+    meaningsVi: ["sức khoẻ", "khoẻ mạnh"]
+    meaningsEn: ["health", "healthy"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.yaseru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1605510"
+    reading: やせる
+    meaningsVi: ["gầy đi"]
+    meaningsEn: ["to become thin", "to lose weight", "to slim"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: やせて)."
+  - key: ja.word.futoru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1408220"
+    written: 太る
+    reading: ふとる
+    meaningsVi: ["béo lên"]
+    meaningsEn: ["to put on weight", "to gain weight", "to grow fat"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 太って)."
+passages:
+  - key: ja.passage.n4.u05.l01
+    lesson: ja.n4.u05.l01
+    kind: dialogue
+    title: "Bạn đã xem sumo chưa?"
+    gist:
+      - "Tanaka rủ Mai đi xem sumo"
+      - "Mai học sumo"
+      - "Hai người xem ti vi cùng nhau"
+    question: "Mai đã xem sumo ở đâu?"
+    answers:
+      - "Trên ti vi"
+      - "Ở nơi thi đấu"
+      - "Chưa xem bao giờ"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u05.l01.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u05.l01.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u05.l01.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u05.l01.p4 }
+  - key: ja.passage.n4.u05.l02
+    lesson: ja.n4.u05.l02
+    kind: dialogue
+    title: "Cuối tuần của bạn"
+    gist:
+      - "Hai người kể cách mình nghỉ cuối tuần"
+      - "Hai người hẹn nhau đi bảo tàng"
+      - "Hai người học nấu ăn"
+    question: "Ngày nghỉ Mai ở đâu?"
+    answers:
+      - "Ở nhà"
+      - "Ở công viên"
+      - "Ở bảo tàng"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u05.l02.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u05.l02.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u05.l02.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u05.l02.p4 }
+  - key: ja.passage.n4.u05.l03
+    lesson: ja.n4.u05.l03
+    kind: reading
+    title: "Cách làm món trứng rán"
+    gist:
+      - "Cách làm một món đơn giản"
+      - "Cách chọn trứng ngon"
+      - "Bữa sáng ở quán ăn"
+    question: "Khi nào thì rán trứng?"
+    answers:
+      - "Sau khi trộn với đường và muối"
+      - "Trước khi cho muối"
+      - "Sau khi pha trà"
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.n4.u05.l03.p1 }
+      - { sentence: ja.sentence.n4.u05.l03.p2 }
+      - { sentence: ja.sentence.n4.u05.l03.p3 }
+      - { sentence: ja.sentence.n4.u05.l03.p4 }
+  - key: ja.passage.n4.u05.l04
+    lesson: ja.n4.u05.l04
+    kind: dialogue
+    title: "Bạn bị ho"
+    gist:
+      - "Tanaka khuyên Mai về nghỉ"
+      - "Mai đi mua nhiệt kế"
+      - "Tanaka bị sốt"
+    question: "Mai sốt bao nhiêu độ?"
+    answers:
+      - "Ba mươi tám"
+      - "Ba mươi bảy"
+      - "Ba mươi chín"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u05.l04.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u05.l04.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u05.l04.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u05.l04.p4 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u05.l04.p5 }

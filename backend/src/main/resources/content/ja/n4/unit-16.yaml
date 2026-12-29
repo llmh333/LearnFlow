@@ -1,0 +1,889 @@
+# N4 unit 16. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u16
+    course: ja.course.n4
+    position: 16
+    title: "Bị và được"
+    description: "Thể bị động: được khen, bị mất trộm, đồ vật được làm ra; cách gọi \"N tên là\"."
+    canDo:
+      - "Kể được việc mình được khen hay bị mắng: 「先生に褒められました」."
+      - "Kể được chuyện không may: 「電車で足を踏まれました」."
+      - "Giới thiệu được đồ vật, công trình: 「このお寺は五百年前に建てられました」."
+    task:
+      steps:
+        - "Bạn bị ai đó lấy mất xe đạp. Kể với cảnh sát."
+        - "Giới thiệu với bạn: quyển sách này được đọc ở nhiều nước."
+        - "Kể rằng hôm qua bạn được thầy khen."
+      model:
+        - ja.sentence.task.n4.u16.1
+        - ja.sentence.task.n4.u16.2
+        - ja.sentence.task.n4.u16.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u16.l01
+        title: "Được khen, bị mắng"
+        status: reviewed
+        items:
+          - ja.word.shikaru
+          - ja.word.itazura
+          - ja.word.ijimeru
+          - ja.word.tazuneru
+          - ja.word.kyoushi
+          - ja.word.shitsurei
+          - ja.word.kangaeru
+          - ja.kanji.考
+          - ja.kanji.問
+          - ja.grammar.ukemi
+          - ja.sentence.n4.u16.l01.1
+          - ja.sentence.n4.u16.l01.2
+          - ja.sentence.n4.u16.l01.3
+          - ja.sentence.n4.u16.l01.4
+          - ja.sentence.n4.u16.l01.5
+          - ja.sentence.n4.u16.l01.6
+          - ja.sentence.n4.u16.l01.7
+      - key: ja.n4.u16.l02
+        title: "Bị mất trộm"
+        status: reviewed
+        items:
+          - ja.word.nusumu
+          - ja.word.kamu
+          - ja.word.suri
+          - ja.word.akanbou
+          - ja.word.ka
+          - ja.word.sasu
+          - ja.word.meiwaku
+          - ja.word.nureru
+          - ja.kanji.帰
+          - ja.kanji.朝
+          - ja.grammar.ukemi-meiwaku
+          - ja.sentence.n4.u16.l02.1
+          - ja.sentence.n4.u16.l02.2
+          - ja.sentence.n4.u16.l02.3
+          - ja.sentence.n4.u16.l02.4
+          - ja.sentence.n4.u16.l02.5
+          - ja.sentence.n4.u16.l02.6
+      - key: ja.n4.u16.l03
+        title: "Được xây năm trăm năm trước"
+        status: reviewed
+        items:
+          - ja.word.hatsumei
+          - ja.word.hakken
+          - ja.word.yushutsu
+          - ja.word.yunyuu
+          - ja.word.sekiyu
+          - ja.word.ishi
+          - ja.word.kenchiku
+          - ja.word.seisan
+          - ja.word.okonau
+          - ja.kanji.産
+          - ja.kanji.町
+          - ja.grammar.ukemi-mono
+          - ja.sentence.n4.u16.l03.1
+          - ja.sentence.n4.u16.l03.2
+          - ja.sentence.n4.u16.l03.3
+          - ja.sentence.n4.u16.l03.4
+          - ja.sentence.n4.u16.l03.5
+          - ja.sentence.n4.u16.l03.6
+          - ja.sentence.n4.u16.l03.7
+      - key: ja.n4.u16.l04
+        title: "Một loài hoa tên là…"
+        status: reviewed
+        items:
+          - ja.word.sakka
+          - ja.word.monogatari
+          - ja.word.kaiga
+          - ja.word.dai-2
+          - ja.word.shujinkou
+          - ja.word.bamen
+          - ja.word.kandou
+          - ja.word.tenrankai
+          - ja.kanji.主
+          - ja.kanji.有
+          - ja.grammar.to-iu-n
+          - ja.grammar.ni-tsuite
+          - ja.sentence.n4.u16.l04.1
+          - ja.sentence.n4.u16.l04.2
+          - ja.sentence.n4.u16.l04.3
+          - ja.sentence.n4.u16.l04.4
+          - ja.sentence.n4.u16.l04.5
+          - ja.sentence.n4.u16.l04.6
+grammar:
+  - key: ja.grammar.ukemi
+    status: reviewed
+    source: ai
+    pattern: "N に V られます／V れます (thể bị động)"
+    meaningVi: "bị ／ được N V"
+    explanationVi: "Nhóm 1: âm a + れる (叱る → 叱られる, 言う → 言われる); nhóm 2: られる (褒められる); する → される, 来る → 来られる. Người làm đi với に. Tiếng Việt dùng \"được\" khi vui, \"bị\" khi không vui; tiếng Nhật dùng một dạng cho cả hai."
+    level: n4
+    examples:
+      - ja.sentence.n4.u16.l01.1
+      - ja.sentence.n4.u16.l01.2
+      - ja.sentence.n4.u16.l01.3
+  - key: ja.grammar.ukemi-meiwaku
+    status: reviewed
+    source: ai
+    pattern: "N1 に N2 を V られます ・ N に V られます"
+    meaningVi: "bị N1 V mất N2 ／ khổ vì N V"
+    explanationVi: "Người bị hại là chủ ngữ, đồ vật vẫn đi với を: すりに財布を盗まれました (câu 私の財布が盗まれました nghe không tự nhiên khi kể chuyện của mình). Kể cả nội động từ: 雨に降られました (bị mưa)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u16.l02.1
+      - ja.sentence.n4.u16.l02.2
+      - ja.sentence.n4.u16.l02.3
+  - key: ja.grammar.ukemi-mono
+    status: reviewed
+    source: ai
+    pattern: "N は／が V られます"
+    meaningVi: "N được V"
+    explanationVi: "Nói về đồ vật, sự kiện khi không cần nêu người làm: 会議は三時に開かれます. Khi người làm là tác giả, người phát minh thì dùng によって: この本は有名な作家によって書かれました."
+    level: n4
+    examples:
+      - ja.sentence.n4.u16.l03.1
+      - ja.sentence.n4.u16.l03.2
+      - ja.sentence.n4.u16.l03.3
+  - key: ja.grammar.to-iu-n
+    status: reviewed
+    source: ai
+    pattern: "N1 と いう N2"
+    meaningVi: "N2 tên là N1"
+    explanationVi: "Nêu tên thứ mà người nghe có thể chưa biết: 「さくら」という店. Hỏi tên: 何という花ですか. Khi thân mật: 〜っていう."
+    level: n4
+    examples:
+      - ja.sentence.n4.u16.l04.1
+      - ja.sentence.n4.u16.l04.2
+      - ja.sentence.n4.u16.l04.3
+  - key: ja.grammar.ni-tsuite
+    status: reviewed
+    source: ai
+    pattern: "N に ついて"
+    meaningVi: "về N"
+    explanationVi: "Đề tài của việc nói, viết, nghĩ, tìm hiểu: 日本の歴史について調べます."
+    level: n4
+    examples:
+      - ja.sentence.n4.u16.l04.4
+sentences:
+  - key: ja.sentence.task.n4.u16.1
+    status: reviewed
+    source: ai
+    text: "自転車を盗まれました。"
+    reading: "じてんしゃをぬすまれました。"
+    furigana: "自転車[じてんしゃ]を盗[ぬす]まれました。"
+    translationVi: "Tôi bị mất trộm xe đạp."
+  - key: ja.sentence.task.n4.u16.2
+    status: reviewed
+    source: ai
+    text: "この本はいろいろな国で読まれています。"
+    reading: "このほんはいろいろなくにでよまれています。"
+    furigana: "この本[ほん]はいろいろな国[くに]で読[よ]まれています。"
+    translationVi: "Quyển sách này được đọc ở nhiều nước."
+  - key: ja.sentence.task.n4.u16.3
+    status: reviewed
+    source: ai
+    text: "昨日、先生に褒められました。"
+    reading: "きのう、せんせいにほめられました。"
+    furigana: "昨日[きのう]、先生[せんせい]に褒[ほ]められました。"
+    translationVi: "Hôm qua tôi được thầy khen."
+  - key: ja.sentence.n4.u16.l01.1
+    status: reviewed
+    source: ai
+    text: "先生に褒められました。"
+    reading: "せんせいにほめられました。"
+    furigana: "先生[せんせい]に褒[ほ]められました。"
+    translationVi: "Tôi được thầy khen."
+  - key: ja.sentence.n4.u16.l01.2
+    status: reviewed
+    source: ai
+    text: "弟はいたずらをして、母に叱られました。"
+    reading: "おとうとはいたずらをして、ははにしかられました。"
+    furigana: "弟[おとうと]はいたずらをして、母[はは]に叱[しか]られました。"
+    translationVi: "Em trai tôi nghịch nên bị mẹ mắng."
+  - key: ja.sentence.n4.u16.l01.3
+    status: reviewed
+    source: ai
+    text: "知らない人に道を尋ねられました。"
+    reading: "しらないひとにみちをたずねられました。"
+    furigana: "知[し]らない人[ひと]に道[みち]を尋[たず]ねられました。"
+    translationVi: "Tôi được một người lạ hỏi đường."
+  - key: ja.sentence.n4.u16.l01.4
+    status: reviewed
+    source: ai
+    text: "友達をいじめてはいけません。"
+    reading: "ともだちをいじめてはいけません。"
+    furigana: "友達[ともだち]をいじめてはいけません。"
+    translationVi: "Không được bắt nạt bạn bè."
+  - key: ja.sentence.n4.u16.l01.5
+    status: reviewed
+    source: ai
+    text: "よく考えてから、答えてください。"
+    reading: "よくかんがえてから、こたえてください。"
+    furigana: "よく考[かんが]えてから、答[こた]えてください。"
+    translationVi: "Hãy nghĩ kỹ rồi trả lời."
+  - key: ja.sentence.n4.u16.l01.6
+    status: reviewed
+    source: ai
+    text: "それは失礼な質問です。"
+    reading: "それはしつれいなしつもんです。"
+    furigana: "それは失礼[しつれい]な質問[しつもん]です。"
+    translationVi: "Đó là câu hỏi bất lịch sự."
+  - key: ja.sentence.n4.u16.l01.7
+    status: reviewed
+    source: ai
+    text: "姉は高校の教師です。"
+    reading: "あねはこうこうのきょうしです。"
+    furigana: "姉[あね]は高校[こうこう]の教師[きょうし]です。"
+    translationVi: "Chị tôi là giáo viên cấp ba."
+  - key: ja.sentence.n4.u16.l01.p1
+    status: reviewed
+    source: ai
+    text: "今日、部長に呼ばれました。"
+    reading: "きょう、ぶちょうによばれました。"
+    furigana: "今日[きょう]、部長[ぶちょう]に呼[よ]ばれました。"
+    translationVi: "Hôm nay tôi bị trưởng phòng gọi."
+  - key: ja.sentence.n4.u16.l01.p2
+    status: reviewed
+    source: ai
+    text: "え、叱られたんですか。"
+    reading: "え、しかられたんですか。"
+    furigana: "え、叱[しか]られたんですか。"
+    translationVi: "Ơ, bạn bị mắng à?"
+  - key: ja.sentence.n4.u16.l01.p3
+    status: reviewed
+    source: ai
+    text: "いいえ、褒められたんです。仕事が丁寧だと言われました。"
+    reading: "いいえ、ほめられたんです。しごとがていねいだといわれました。"
+    furigana: "いいえ、褒[ほ]められたんです。仕事[しごと]が丁寧[ていねい]だと言[い]われました。"
+    translationVi: "Không, tôi được khen. Trưởng phòng nói là tôi làm việc rất cẩn thận."
+  - key: ja.sentence.n4.u16.l01.p4
+    status: reviewed
+    source: ai
+    text: "よかったですね。私は昨日、遅刻して叱られましたよ。"
+    reading: "よかったですね。わたしはきのう、ちこくしてしかられましたよ。"
+    furigana: "よかったですね。私[わたし]は昨日[きのう]、遅刻[ちこく]して叱[しか]られましたよ。"
+    translationVi: "Tốt quá. Hôm qua tôi đi muộn nên bị mắng đấy."
+  - key: ja.sentence.n4.u16.l02.1
+    status: reviewed
+    source: ai
+    text: "電車ですりに財布を盗まれました。"
+    reading: "でんしゃですりにさいふをぬすまれました。"
+    furigana: "電車[でんしゃ]ですりに財布[さいふ]を盗[ぬす]まれました。"
+    translationVi: "Trên tàu tôi bị kẻ móc túi lấy mất ví."
+  - key: ja.sentence.n4.u16.l02.2
+    status: reviewed
+    source: ai
+    text: "犬に手を噛まれました。"
+    reading: "いぬにてをかまれました。"
+    furigana: "犬[いぬ]に手[て]を噛[か]まれました。"
+    translationVi: "Tôi bị chó cắn vào tay."
+  - key: ja.sentence.n4.u16.l02.3
+    status: reviewed
+    source: ai
+    text: "雨に降られて、服が濡れました。"
+    reading: "あめにふられて、ふくがぬれました。"
+    furigana: "雨[あめ]に降[ふ]られて、服[ふく]が濡[ぬ]れました。"
+    translationVi: "Tôi bị mưa nên ướt hết quần áo."
+  - key: ja.sentence.n4.u16.l02.4
+    status: reviewed
+    source: ai
+    text: "夜、赤ん坊に泣かれて、眠れませんでした。"
+    reading: "よる、あかんぼうになかれて、ねむれませんでした。"
+    furigana: "夜[よる]、赤[あか]ん坊[ぼう]に泣[な]かれて、眠[ねむ]れませんでした。"
+    translationVi: "Buổi tối em bé khóc nên tôi không ngủ được."
+  - key: ja.sentence.n4.u16.l02.5
+    status: reviewed
+    source: ai
+    text: "蚊に刺されました。"
+    reading: "かにさされました。"
+    furigana: "蚊[か]に刺[さ]されました。"
+    translationVi: "Tôi bị muỗi đốt."
+  - key: ja.sentence.n4.u16.l02.6
+    status: reviewed
+    source: ai
+    text: "人に迷惑をかけないようにしましょう。"
+    reading: "ひとにめいわくをかけないようにしましょう。"
+    furigana: "人[ひと]に迷惑[めいわく]をかけないようにしましょう。"
+    translationVi: "Chúng ta cố đừng làm phiền người khác nhé."
+  - key: ja.sentence.n4.u16.l02.p1
+    status: reviewed
+    source: ai
+    text: "昨日はひどい一日でした。"
+    reading: "きのうはひどいいちにちでした。"
+    furigana: "昨日[きのう]はひどい一日[いちにち]でした。"
+    translationVi: "Hôm qua đúng là một ngày tệ."
+  - key: ja.sentence.n4.u16.l02.p3
+    status: reviewed
+    source: ai
+    text: "朝、電車で足を踏まれて、帰りに雨に降られました。"
+    reading: "あさ、でんしゃであしをふまれて、かえりにあめにふられました。"
+    furigana: "朝[あさ]、電車[でんしゃ]で足[あし]を踏[ふ]まれて、帰[かえ]りに雨[あめ]に降[ふ]られました。"
+    translationVi: "Buổi sáng trên tàu tôi bị giẫm vào chân, lúc về thì bị mưa."
+  - key: ja.sentence.n4.u16.l02.p4
+    status: reviewed
+    source: ai
+    text: "それは大変でしたね。"
+    reading: "それはたいへんでしたね。"
+    furigana: "それは大変[たいへん]でしたね。"
+    translationVi: "Vất vả quá."
+  - key: ja.sentence.n4.u16.l02.p5
+    status: reviewed
+    source: ai
+    text: "それに、弟にケーキを食べられてしまったんです。"
+    reading: "それに、おとうとにケーキをたべられてしまったんです。"
+    furigana: "それに、弟[おとうと]にケーキを食[た]べられてしまったんです。"
+    translationVi: "Đã thế lại bị em trai ăn mất cái bánh."
+  - key: ja.sentence.n4.u16.l03.1
+    status: reviewed
+    source: ai
+    text: "このお寺は五百年前に建てられました。"
+    reading: "このおてらはごひゃくねんまえにたてられました。"
+    furigana: "このお寺[てら]は五百年[ごひゃくねん]前[まえ]に建[た]てられました。"
+    translationVi: "Ngôi chùa này được xây năm trăm năm trước."
+  - key: ja.sentence.n4.u16.l03.2
+    status: reviewed
+    source: ai
+    text: "会議は毎週月曜日に行われます。"
+    reading: "かいぎはまいしゅうげつようびにおこなわれます。"
+    furigana: "会議[かいぎ]は毎週[まいしゅう]月曜日[げつようび]に行[おこな]われます。"
+    translationVi: "Cuộc họp được tổ chức vào thứ Hai hằng tuần."
+  - key: ja.sentence.n4.u16.l03.3
+    status: reviewed
+    source: ai
+    text: "日本の車は世界中に輸出されています。"
+    reading: "にほんのくるまはせかいじゅうにゆしゅつされています。"
+    furigana: "日本[にほん]の車[くるま]は世界中[せかいじゅう]に輸出[ゆしゅつ]されています。"
+    translationVi: "Ô tô Nhật được xuất khẩu đi khắp thế giới."
+  - key: ja.sentence.n4.u16.l03.4
+    status: reviewed
+    source: ai
+    text: "この機械は百年前に発明されました。"
+    reading: "このきかいはひゃくねんまえにはつめいされました。"
+    furigana: "この機械[きかい]は百年[ひゃくねん]前[まえ]に発明[はつめい]されました。"
+    translationVi: "Cỗ máy này được phát minh cách đây một trăm năm."
+  - key: ja.sentence.n4.u16.l03.5
+    status: reviewed
+    source: ai
+    text: "この国は石油を輸入しています。"
+    reading: "このくにはせきゆをゆにゅうしています。"
+    furigana: "この国[くに]は石油[せきゆ]を輸入[ゆにゅう]しています。"
+    translationVi: "Nước này nhập khẩu dầu mỏ."
+  - key: ja.sentence.n4.u16.l03.6
+    status: reviewed
+    source: ai
+    text: "石の橋が見えます。"
+    reading: "いしのはしがみえます。"
+    furigana: "石[いし]の橋[はし]が見[み]えます。"
+    translationVi: "Nhìn thấy cây cầu đá."
+  - key: ja.sentence.n4.u16.l03.7
+    status: reviewed
+    source: ai
+    text: "この町では紙が生産されています。"
+    reading: "このまちではかみがせいさんされています。"
+    furigana: "この町[まち]では紙[かみ]が生産[せいさん]されています。"
+    translationVi: "Ở thị trấn này người ta sản xuất giấy."
+  - key: ja.sentence.n4.u16.l03.p1
+    status: reviewed
+    source: ai
+    text: "このお寺は四百年ぐらい前に、山の上に建てられました。"
+    reading: "このおてらはよんひゃくねんぐらいまえに、やまのうえにたてられました。"
+    furigana: "このお寺[てら]は四百年[よんひゃくねん]ぐらい前[まえ]に、山[やま]の上[うえ]に建[た]てられました。"
+    translationVi: "Ngôi chùa này được xây trên núi khoảng bốn trăm năm trước."
+  - key: ja.sentence.n4.u16.l03.p2
+    status: reviewed
+    source: ai
+    text: "建築には、近くの山の木と石が使われました。"
+    reading: "けんちくには、ちかくのやまのきといしがつかわれました。"
+    furigana: "建築[けんちく]には、近[ちか]くの山[やま]の木[き]と石[いし]が使[つか]われました。"
+    translationVi: "Khi xây người ta dùng gỗ và đá của ngọn núi gần đó."
+  - key: ja.sentence.n4.u16.l03.p3
+    status: reviewed
+    source: ai
+    text: "庭の古い池は、二十年前に発見されました。"
+    reading: "にわのふるいいけは、にじゅうねんまえにはっけんされました。"
+    furigana: "庭[にわ]の古[ふる]い池[いけ]は、二十年[にじゅうねん]前[まえ]に発見[はっけん]されました。"
+    translationVi: "Cái ao cổ trong vườn được phát hiện hai mươi năm trước."
+  - key: ja.sentence.n4.u16.l03.p4
+    status: reviewed
+    source: ai
+    text: "毎年、秋に大きいお祭りが行われます。"
+    reading: "まいとし、あきにおおきいおまつりがおこなわれます。"
+    furigana: "毎年[まいとし]、秋[あき]に大[おお]きいお祭[まつ]りが行[おこな]われます。"
+    translationVi: "Hằng năm vào mùa thu ở đây tổ chức lễ hội lớn."
+  - key: ja.sentence.n4.u16.l04.1
+    status: reviewed
+    source: ai
+    text: "「さくら」という店を知っていますか。"
+    reading: "「さくら」というみせをしっていますか。"
+    furigana: "「さくら」という店[みせ]を知[し]っていますか。"
+    translationVi: "Bạn có biết quán tên là \"Sakura\" không?"
+  - key: ja.sentence.n4.u16.l04.2
+    status: reviewed
+    source: ai
+    text: "これは何という花ですか。"
+    reading: "これはなんというはなですか。"
+    furigana: "これは何[なん]という花[はな]ですか。"
+    translationVi: "Đây là hoa tên là gì?"
+  - key: ja.sentence.n4.u16.l04.3
+    status: reviewed
+    source: ai
+    text: "リンさんという人から電話がありました。"
+    reading: "リンさんというひとからでんわがありました。"
+    furigana: "リンさんという人[ひと]から電話[でんわ]がありました。"
+    translationVi: "Có người tên là Linh gọi điện đến."
+  - key: ja.sentence.n4.u16.l04.4
+    status: reviewed
+    source: ai
+    text: "日本の絵画について調べています。"
+    reading: "にほんのかいがについてしらべています。"
+    furigana: "日本[にほん]の絵画[かいが]について調[しら]べています。"
+    translationVi: "Tôi đang tìm hiểu về hội hoạ Nhật Bản."
+  - key: ja.sentence.n4.u16.l04.5
+    status: reviewed
+    source: ai
+    text: "この作家の物語は世界中で読まれています。"
+    reading: "このさっかのものがたりはせかいじゅうでよまれています。"
+    furigana: "この作家[さっか]の物語[ものがたり]は世界中[せかいじゅう]で読[よ]まれています。"
+    translationVi: "Truyện của nhà văn này được đọc khắp thế giới."
+  - key: ja.sentence.n4.u16.l04.6
+    status: reviewed
+    source: ai
+    text: "最後の場面に感動しました。"
+    reading: "さいごのばめんにかんどうしました。"
+    furigana: "最後[さいご]の場面[ばめん]に感動[かんどう]しました。"
+    translationVi: "Tôi xúc động ở cảnh cuối."
+  - key: ja.sentence.n4.u16.l04.p1
+    status: reviewed
+    source: ai
+    text: "その本は何という題ですか。"
+    reading: "そのほんはなんというだいですか。"
+    furigana: "その本[ほん]は何[なん]という題[だい]ですか。"
+    translationVi: "Quyển sách đó tựa đề là gì?"
+  - key: ja.sentence.n4.u16.l04.p2
+    status: reviewed
+    source: ai
+    text: "「海の島」という物語です。主人公は小さい女の子です。"
+    reading: "「うみのしま」というものがたりです。しゅじんこうはちいさいおんなのこです。"
+    furigana: "「海[うみ]の島[しま]」という物語[ものがたり]です。主人公[しゅじんこう]は小[ちい]さい女[おんな]の子[こ]です。"
+    translationVi: "Truyện tên là \"Hòn đảo trên biển\". Nhân vật chính là một cô bé."
+  - key: ja.sentence.n4.u16.l04.p3
+    status: reviewed
+    source: ai
+    text: "誰によって書かれたんですか。"
+    reading: "だれによってかかれたんですか。"
+    furigana: "誰[だれ]によって書[か]かれたんですか。"
+    translationVi: "Ai viết vậy?"
+  - key: ja.sentence.n4.u16.l04.p4
+    status: reviewed
+    source: ai
+    text: "有名な作家です。来週、この本の絵の展覧会がありますよ。"
+    reading: "ゆうめいなさっかです。らいしゅう、このほんのえのてんらんかいがありますよ。"
+    furigana: "有名[ゆうめい]な作家[さっか]です。来週[らいしゅう]、この本[ほん]の絵[え]の展覧会[てんらんかい]がありますよ。"
+    translationVi: "Một nhà văn nổi tiếng. Tuần sau có triển lãm tranh của quyển này đấy."
+words:
+  - key: ja.word.shikaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1319580"
+    written: 叱る
+    reading: しかる
+    meaningsVi: ["mắng"]
+    meaningsEn: ["to scold", "to chide", "to rebuke"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 叱って)."
+  - key: ja.word.itazura
+    status: reviewed
+    source: jmdict
+    sourceRef: "1151580"
+    reading: いたずら
+    meaningsVi: ["trò nghịch"]
+    meaningsEn: ["mischief", "prank", "trick"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ijimeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1195140"
+    reading: いじめる
+    meaningsVi: ["bắt nạt"]
+    meaningsEn: ["to ill-treat", "to bully", "to torment"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: いじめて)."
+  - key: ja.word.tazuneru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1369940"
+    written: 尋ねる
+    reading: たずねる
+    meaningsVi: ["hỏi"]
+    meaningsEn: ["to ask", "to enquire", "to inquire"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 尋ねて)."
+  - key: ja.word.kyoushi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1237130"
+    written: 教師
+    reading: きょうし
+    meaningsVi: ["giáo viên"]
+    meaningsEn: ["teacher", "instructor"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shitsurei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1320230"
+    written: 失礼
+    reading: しつれい
+    meaningsVi: ["thất lễ", "bất lịch sự"]
+    meaningsEn: ["discourtesy", "impoliteness"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.kangaeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1281020"
+    written: 考える
+    reading: かんがえる
+    meaningsVi: ["suy nghĩ"]
+    meaningsEn: ["to think (about, of)", "to think over", "to ponder"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 考えて)."
+  - key: ja.word.nusumu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1448440"
+    written: 盗む
+    reading: ぬすむ
+    meaningsVi: ["lấy trộm"]
+    meaningsEn: ["to steal"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 盗んで)."
+  - key: ja.word.kamu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1209240"
+    written: 噛む
+    reading: かむ
+    meaningsVi: ["cắn", "nhai"]
+    meaningsEn: ["to bite"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 噛んで)."
+  - key: ja.word.suri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1567450"
+    reading: すり
+    meaningsVi: ["kẻ móc túi"]
+    meaningsEn: ["pickpocket"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.akanbou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1383310"
+    written: 赤ん坊
+    reading: あかんぼう
+    meaningsVi: ["em bé"]
+    meaningsEn: ["baby", "infant"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1196540"
+    written: 蚊
+    reading: か
+    meaningsVi: ["con muỗi"]
+    meaningsEn: ["mosquito"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1306470"
+    written: 刺す
+    reading: さす
+    meaningsVi: ["đâm", "đốt (muỗi)"]
+    meaningsEn: ["to pierce", "to stab", "to prick"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 刺して)."
+  - key: ja.word.meiwaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1532800"
+    written: 迷惑
+    reading: めいわく
+    meaningsVi: ["sự phiền phức"]
+    meaningsEn: ["trouble", "bother", "annoyance"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.nureru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1467620"
+    written: 濡れる
+    reading: ぬれる
+    meaningsVi: ["bị ướt"]
+    meaningsEn: ["to get wet"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 濡れて)."
+  - key: ja.word.hatsumei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1477910"
+    written: 発明
+    reading: はつめい
+    meaningsVi: ["việc phát minh"]
+    meaningsEn: ["invention"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hakken
+    status: reviewed
+    source: jmdict
+    sourceRef: "1477310"
+    written: 発見
+    reading: はっけん
+    meaningsVi: ["việc phát hiện"]
+    meaningsEn: ["discovery", "detection", "finding"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yushutsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1538820"
+    written: 輸出
+    reading: ゆしゅつ
+    meaningsVi: ["việc xuất khẩu"]
+    meaningsEn: ["export", "exportation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yunyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1538870"
+    written: 輸入
+    reading: ゆにゅう
+    meaningsVi: ["việc nhập khẩu"]
+    meaningsEn: ["import", "importation", "introduction"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sekiyu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1382830"
+    written: 石油
+    reading: せきゆ
+    meaningsVi: ["dầu mỏ"]
+    meaningsEn: ["oil", "petroleum"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ishi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1382440"
+    written: 石
+    reading: いし
+    meaningsVi: ["đá"]
+    meaningsEn: ["stone", "rock", "pebble"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kenchiku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1257500"
+    written: 建築
+    reading: けんちく
+    meaningsVi: ["kiến trúc", "việc xây dựng"]
+    meaningsEn: ["construction", "architecture (of buildings)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.seisan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1378990"
+    written: 生産
+    reading: せいさん
+    meaningsVi: ["việc sản xuất"]
+    meaningsEn: ["production", "manufacture"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.okonau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1589060"
+    written: 行う
+    reading: おこなう
+    meaningsVi: ["tiến hành", "tổ chức"]
+    meaningsEn: ["to perform", "to carry out", "to hold (an event)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: おこなって)."
+  - key: ja.word.sakka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1297510"
+    written: 作家
+    reading: さっか
+    meaningsVi: ["nhà văn"]
+    meaningsEn: ["author", "writer", "novelist"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.monogatari
+    status: reviewed
+    source: jmdict
+    sourceRef: "1502480"
+    written: 物語
+    reading: ものがたり
+    meaningsVi: ["câu chuyện", "truyện"]
+    meaningsEn: ["story", "tale", "narrative"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kaiga
+    status: reviewed
+    source: jmdict
+    sourceRef: "1202300"
+    written: 絵画
+    reading: かいが
+    meaningsVi: ["hội hoạ", "tranh vẽ"]
+    meaningsEn: ["painting", "picture"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.dai-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1415470"
+    written: 題
+    reading: だい
+    meaningsVi: ["tựa đề", "đề tài"]
+    meaningsEn: ["title", "subject", "theme"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shujinkou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1325680"
+    written: 主人公
+    reading: しゅじんこう
+    meaningsVi: ["nhân vật chính"]
+    meaningsEn: ["protagonist", "main character", "hero"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.bamen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1355910"
+    written: 場面
+    reading: ばめん
+    meaningsVi: ["cảnh (phim, truyện)"]
+    meaningsEn: ["scene", "setting", "place (where something happens)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kandou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1212570"
+    written: 感動
+    reading: かんどう
+    meaningsVi: ["sự xúc động"]
+    meaningsEn: ["being deeply moved emotionally", "excitement", "passion"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tenrankai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1440660"
+    written: 展覧会
+    reading: てんらんかい
+    meaningsVi: ["triển lãm"]
+    meaningsEn: ["exhibition"]
+    partOfSpeech: [noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u16.l01
+    lesson: ja.n4.u16.l01
+    kind: dialogue
+    title: "Chuyện ở công ty"
+    gist:
+      - "Mai được trưởng phòng khen"
+      - "Mai bị mắng vì đi muộn"
+      - "Tanaka được khen"
+    question: "Vì sao Tanaka bị mắng?"
+    answers:
+      - "Đi muộn"
+      - "Làm việc ẩu"
+      - "Quên cuộc họp"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u16.l01.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u16.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u16.l01.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u16.l01.p4 }
+  - key: ja.passage.n4.u16.l02
+    lesson: ja.n4.u16.l02
+    kind: dialogue
+    title: "Một ngày xui xẻo"
+    gist:
+      - "Mai kể những chuyện không may trong một ngày"
+      - "Mai bị mất trộm trên tàu"
+      - "Mai cãi nhau với em trai"
+    question: "Chuyện gì xảy ra lúc Mai về?"
+    answers:
+      - "Bị mưa"
+      - "Bị giẫm vào chân"
+      - "Bị mất ví"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u16.l02.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u15.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u16.l02.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u16.l02.p4 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u16.l02.p5 }
+  - key: ja.passage.n4.u16.l03
+    lesson: ja.n4.u16.l03
+    kind: reading
+    title: "Ngôi chùa trên núi"
+    gist:
+      - "Giới thiệu một ngôi chùa cổ"
+      - "Cách xây một ngôi nhà gỗ"
+      - "Một chuyến leo núi mùa thu"
+    question: "Cái gì được phát hiện hai mươi năm trước?"
+    answers:
+      - "Cái ao"
+      - "Ngôi chùa"
+      - "Cây cầu đá"
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.n4.u16.l03.p1 }
+      - { sentence: ja.sentence.n4.u16.l03.p2 }
+      - { sentence: ja.sentence.n4.u16.l03.p3 }
+      - { sentence: ja.sentence.n4.u16.l03.p4 }
+  - key: ja.passage.n4.u16.l04
+    lesson: ja.n4.u16.l04
+    kind: dialogue
+    title: "Quyển sách hay"
+    gist:
+      - "Tanaka giới thiệu một quyển sách"
+      - "Tanaka viết một câu chuyện"
+      - "Hai người đi xem triển lãm về"
+    question: "Nhân vật chính là ai?"
+    answers:
+      - "Một cô bé"
+      - "Một nhà văn"
+      - "Một hoạ sĩ"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u16.l04.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u16.l04.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u16.l04.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u16.l04.p4 }

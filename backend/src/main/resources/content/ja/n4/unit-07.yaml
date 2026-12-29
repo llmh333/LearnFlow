@@ -1,0 +1,867 @@
+# N4 unit 7. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u07
+    course: ja.course.n4
+    position: 7
+    title: "Tả người và đồ vật"
+    description: "Dùng cả câu để bổ nghĩa cho danh từ, nói \"khi…\", nói về việc đã xong hay chưa."
+    canDo:
+      - "Tả được người hoặc vật bằng cả câu: 「眼鏡をかけている人」「昨日買った本」."
+      - "Nói được \"khi…\": 「子供の時」「暇な時、本を読みます」."
+      - "Nói được việc đã xong hay chưa: 「まだ食べていません」."
+    task:
+      steps:
+        - "Bạn để quên ô ở quán. Tả với nhân viên: chiếc ô bạn mua ở Kyoto."
+        - "Nhân viên hỏi bạn ăn trưa chưa. Nói là chưa."
+        - "Nói rằng khi rảnh bạn hay đến quán này."
+      model:
+        - ja.sentence.task.n4.u07.1
+        - ja.sentence.task.n4.u07.2
+        - ja.sentence.task.n4.u07.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u07.l01
+        title: "Người đeo kính"
+        status: reviewed
+        items:
+          - ja.word.kyouto
+          - ja.word.yubiwa
+          - ja.word.hige
+          - ja.word.sebiro
+          - ja.word.musume
+          - ja.word.musuko
+          - ja.word.yubi
+          - ja.word.seinen
+          - ja.kanji.広
+          - ja.kanji.青
+          - ja.grammar.rentai-shuushoku
+          - ja.sentence.n4.u07.l01.1
+          - ja.sentence.n4.u07.l01.2
+          - ja.sentence.n4.u07.l01.3
+          - ja.sentence.n4.u07.l01.4
+          - ja.sentence.n4.u07.l01.5
+      - key: ja.n4.u07.l02
+        title: "Khi còn nhỏ"
+        status: reviewed
+        items:
+          - ja.word.jidai
+          - ja.word.mukashi
+          - ja.word.omoidasu
+          - ja.word.utsusu
+          - ja.word.kuraberu
+          - ja.word.sodateru
+          - ja.word.ueru
+          - ja.word.shougakusei
+          - ja.kanji.代
+          - ja.kanji.住
+          - ja.grammar.toki
+          - ja.sentence.n4.u07.l02.1
+          - ja.sentence.n4.u07.l02.2
+          - ja.sentence.n4.u07.l02.3
+          - ja.sentence.n4.u07.l02.4
+          - ja.sentence.n4.u07.l02.5
+          - ja.sentence.n4.u07.l02.6
+      - key: ja.n4.u07.l03
+        title: "Tôi thích đi bộ"
+        status: reviewed
+        items:
+          - ja.word.chiru
+          - ja.word.ha-2
+          - ja.word.hoshizora
+          - ja.word.nagameru
+          - ja.word.wasuremono
+          - ja.word.mitsukeru
+          - ja.word.niru
+          - ja.kanji.赤
+          - ja.kanji.姉
+          - ja.kanji.好
+          - ja.grammar.no-ga
+          - ja.grammar.no-wo
+          - ja.sentence.n4.u07.l03.1
+          - ja.sentence.n4.u07.l03.2
+          - ja.sentence.n4.u07.l03.3
+          - ja.sentence.n4.u07.l03.4
+          - ja.sentence.n4.u07.l03.5
+          - ja.sentence.n4.u07.l03.6
+          - ja.sentence.n4.u07.l03.7
+      - key: ja.n4.u07.l04
+        title: "Xong chưa?"
+        status: reviewed
+        items:
+          - ja.word.tetsuduki
+          - ja.word.moushikomu
+          - ja.word.soubetsukai
+          - ja.word.todoku
+          - ja.word.todokeru
+          - ja.word.atsumaru
+          - ja.word.sanka
+          - ja.word.sakki
+          - ja.kanji.送
+          - ja.kanji.終
+          - ja.grammar.mou-mada
+          - ja.sentence.n4.u07.l04.1
+          - ja.sentence.n4.u07.l04.2
+          - ja.sentence.n4.u07.l04.3
+          - ja.sentence.n4.u07.l04.4
+          - ja.sentence.n4.u07.l04.5
+          - ja.sentence.n4.u07.l04.6
+grammar:
+  - key: ja.grammar.rentai-shuushoku
+    status: reviewed
+    source: ai
+    pattern: "S (thể thường) + N"
+    meaningVi: "N mà S"
+    explanationVi: "Cả câu đứng trước danh từ, động từ ở thể thường, không có từ nối \"mà\": 私が買った本 (quyển sách tôi mua). Ngược thứ tự tiếng Việt. Chủ ngữ trong phần bổ nghĩa đi với が, không dùng は."
+    level: n4
+    examples:
+      - ja.sentence.n4.u07.l01.1
+      - ja.sentence.n4.u07.l01.2
+      - ja.sentence.n4.u07.l01.3
+  - key: ja.grammar.toki
+    status: reviewed
+    source: ai
+    pattern: "S 時、～ ・ N の 時 ・ Adj-な 時"
+    meaningVi: "khi …"
+    explanationVi: "Trước 時 là thể thường: 暇な時, 子供の時, 寒い時. Với động từ chuyển động, thể nào cũng có nghĩa: 日本へ行く時、買った (mua trước khi tới); 日本へ行った時、買った (mua khi đã ở Nhật)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u07.l02.1
+      - ja.sentence.n4.u07.l02.2
+      - ja.sentence.n4.u07.l02.3
+  - key: ja.grammar.no-ga
+    status: reviewed
+    source: ai
+    pattern: "V る の が 好き／上手／速い です"
+    meaningVi: "thích ／ giỏi ／ nhanh trong việc V"
+    explanationVi: "の biến động từ thành danh từ: 歩くのが好きです (thích việc đi bộ). Dùng の trước 好き, 嫌い, 上手, 下手, 速い, 遅い. Sau 趣味は〜 thì dùng こと."
+    level: n4
+    examples:
+      - ja.sentence.n4.u07.l03.1
+      - ja.sentence.n4.u07.l03.2
+  - key: ja.grammar.no-wo
+    status: reviewed
+    source: ai
+    pattern: "V る／V た の を 忘れました／知っています"
+    meaningVi: "quên ／ biết việc V"
+    explanationVi: "の + を khi việc đó là đối tượng của 忘れる, 知る, 見る, 聞く: 鍵を閉めるのを忘れました。"
+    level: n4
+    examples:
+      - ja.sentence.n4.u07.l03.3
+      - ja.sentence.n4.u07.l03.4
+  - key: ja.grammar.mou-mada
+    status: reviewed
+    source: ai
+    pattern: "もう V ました ・ まだ V て いません"
+    meaningVi: "đã V rồi ・ vẫn chưa V"
+    explanationVi: "Hỏi もう食べましたか (ăn chưa?). Đã xong: はい、もう食べました。 Chưa: いいえ、まだ食べていません hoặc いいえ、まだです。 Không trả lời 食べませんでした vì câu đó nghĩa là \"đã không ăn\"."
+    level: n4
+    examples:
+      - ja.sentence.n4.u07.l04.1
+      - ja.sentence.n4.u07.l04.2
+      - ja.sentence.n4.u07.l04.3
+sentences:
+  - key: ja.sentence.task.n4.u07.1
+    status: reviewed
+    source: ai
+    text: "京都で買った傘です。"
+    reading: "きょうとでかったかさです。"
+    furigana: "京都[きょうと]で買[か]った傘[かさ]です。"
+    translationVi: "Là chiếc ô tôi mua ở Kyoto."
+  - key: ja.sentence.task.n4.u07.2
+    status: reviewed
+    source: ai
+    text: "いいえ、まだ食べていません。"
+    reading: "いいえ、まだたべていません。"
+    furigana: "いいえ、まだ食[た]べていません。"
+    translationVi: "Chưa, tôi chưa ăn."
+  - key: ja.sentence.task.n4.u07.3
+    status: reviewed
+    source: ai
+    text: "暇な時、よくこの店に来ます。"
+    reading: "ひまなとき、よくこのみせにきます。"
+    furigana: "暇[ひま]な時[とき]、よくこの店[みせ]に来[き]ます。"
+    translationVi: "Khi rảnh tôi hay đến quán này."
+  - key: ja.sentence.n4.u07.l01.1
+    status: reviewed
+    source: ai
+    text: "背広を着ている人は部長です。"
+    reading: "せびろをきているひとはぶちょうです。"
+    furigana: "背広[せびろ]を着[き]ている人[ひと]は部長[ぶちょう]です。"
+    translationVi: "Người mặc com lê là trưởng phòng."
+  - key: ja.sentence.n4.u07.l01.2
+    status: reviewed
+    source: ai
+    text: "これは母が作ったケーキです。"
+    reading: "これはははがつくったケーキです。"
+    furigana: "これは母[はは]が作[つく]ったケーキです。"
+    translationVi: "Đây là bánh mẹ tôi làm."
+  - key: ja.sentence.n4.u07.l01.3
+    status: reviewed
+    source: ai
+    text: "京都で撮った写真を見せてください。"
+    reading: "きょうとでとったしゃしんをみせてください。"
+    furigana: "京都[きょうと]で撮[と]った写真[しゃしん]を見[み]せてください。"
+    translationVi: "Cho tôi xem ảnh chụp ở Kyoto đi."
+  - key: ja.sentence.n4.u07.l01.4
+    status: reviewed
+    source: ai
+    text: "娘は指にけがをしました。"
+    reading: "むすめはゆびにけがをしました。"
+    furigana: "娘[むすめ]は指[ゆび]にけがをしました。"
+    translationVi: "Con gái tôi bị thương ở ngón tay."
+  - key: ja.sentence.n4.u07.l01.5
+    status: reviewed
+    source: ai
+    text: "これは私が欲しい指輪です。"
+    reading: "これはわたしがほしいゆびわです。"
+    furigana: "これは私[わたし]が欲[ほ]しい指輪[ゆびわ]です。"
+    translationVi: "Đây là chiếc nhẫn tôi muốn có."
+  - key: ja.sentence.n4.u07.l01.p1
+    status: reviewed
+    source: ai
+    text: "部長の息子さんはどの人ですか。"
+    reading: "ぶちょうのむすこさんはどのひとですか。"
+    furigana: "部長[ぶちょう]の息子[むすこ]さんはどの人[ひと]ですか。"
+    translationVi: "Con trai trưởng phòng là người nào?"
+  - key: ja.sentence.n4.u07.l01.p2
+    status: reviewed
+    source: ai
+    text: "あそこで本を読んでいる青年です。"
+    reading: "あそこでほんをよんでいるせいねんです。"
+    furigana: "あそこで本[ほん]を読[よ]んでいる青年[せいねん]です。"
+    translationVi: "Là cậu thanh niên đang đọc sách ở đằng kia."
+  - key: ja.sentence.n4.u07.l01.p3
+    status: reviewed
+    source: ai
+    text: "眼鏡をかけている人ですか。"
+    reading: "めがねをかけているひとですか。"
+    furigana: "眼鏡[めがね]をかけている人[ひと]ですか。"
+    translationVi: "Người đeo kính à?"
+  - key: ja.sentence.n4.u07.l01.p4
+    status: reviewed
+    source: ai
+    text: "いいえ、眼鏡の人の隣です。ひげがある人ですよ。"
+    reading: "いいえ、めがねのひとのとなりです。ひげがあるひとですよ。"
+    furigana: "いいえ、眼鏡[めがね]の人[ひと]の隣[となり]です。ひげがある人[ひと]ですよ。"
+    translationVi: "Không, bên cạnh người đeo kính. Người có râu ấy."
+  - key: ja.sentence.n4.u07.l02.1
+    status: reviewed
+    source: ai
+    text: "子供の時、田舎に住んでいました。"
+    reading: "こどものとき、いなかにすんでいました。"
+    furigana: "子供[こども]の時[とき]、田舎[いなか]に住[す]んでいました。"
+    translationVi: "Khi còn nhỏ tôi sống ở quê."
+  - key: ja.sentence.n4.u07.l02.2
+    status: reviewed
+    source: ai
+    text: "道が分からない時、交番で聞きます。"
+    reading: "みちがわからないとき、こうばんでききます。"
+    furigana: "道[みち]が分[わ]からない時[とき]、交番[こうばん]で聞[き]きます。"
+    translationVi: "Khi không biết đường tôi hỏi ở đồn cảnh sát."
+  - key: ja.sentence.n4.u07.l02.3
+    status: reviewed
+    source: ai
+    text: "日本へ行った時、時計を買いました。"
+    reading: "にほんへいったとき、とけいをかいました。"
+    furigana: "日本[にほん]へ行[い]った時[とき]、時計[とけい]を買[か]いました。"
+    translationVi: "Khi sang Nhật tôi đã mua một chiếc đồng hồ."
+  - key: ja.sentence.n4.u07.l02.4
+    status: reviewed
+    source: ai
+    text: "昔の友達を思い出しました。"
+    reading: "むかしのともだちをおもいだしました。"
+    furigana: "昔[むかし]の友達[ともだち]を思[おも]い出[だ]しました。"
+    translationVi: "Tôi nhớ lại người bạn ngày xưa."
+  - key: ja.sentence.n4.u07.l02.5
+    status: reviewed
+    source: ai
+    text: "学生時代のノートを写しました。"
+    reading: "がくせいじだいのノートをうつしました。"
+    furigana: "学生[がくせい]時代[じだい]のノートを写[うつ]しました。"
+    translationVi: "Tôi chép lại vở thời sinh viên."
+  - key: ja.sentence.n4.u07.l02.6
+    status: reviewed
+    source: ai
+    text: "二つの地図を比べてください。"
+    reading: "ふたつのちずをくらべてください。"
+    furigana: "二[ふた]つの地図[ちず]を比[くら]べてください。"
+    translationVi: "Hãy so sánh hai tấm bản đồ."
+  - key: ja.sentence.n4.u07.l02.p1
+    status: reviewed
+    source: ai
+    text: "小学生の時、祖父と庭に木を植えました。"
+    reading: "しょうがくせいのとき、そふとにわにきをうえました。"
+    furigana: "小学生[しょうがくせい]の時[とき]、祖父[そふ]と庭[にわ]に木[き]を植[う]えました。"
+    translationVi: "Khi học tiểu học, tôi cùng ông trồng một cái cây trong vườn."
+  - key: ja.sentence.n4.u07.l02.p2
+    status: reviewed
+    source: ai
+    text: "小さい木でしたが、祖父は毎日水をあげて、育てました。"
+    reading: "ちいさいきでしたが、そふはまいにちみずをあげて、そだてました。"
+    furigana: "小[ちい]さい木[き]でしたが、祖父[そふ]は毎日[まいにち]水[みず]をあげて、育[そだ]てました。"
+    translationVi: "Cây nhỏ, nhưng ngày nào ông cũng tưới nước chăm cây."
+  - key: ja.sentence.n4.u07.l02.p3
+    status: reviewed
+    source: ai
+    text: "今、木は家より高いです。"
+    reading: "いま、きはいえよりたかいです。"
+    furigana: "今[いま]、木[き]は家[いえ]より高[たか]いです。"
+    translationVi: "Bây giờ cây cao hơn cả nhà."
+  - key: ja.sentence.n4.u07.l02.p4
+    status: reviewed
+    source: ai
+    text: "木を見る時、いつも祖父を思い出します。"
+    reading: "きをみるとき、いつもそふをおもいだします。"
+    furigana: "木[き]を見[み]る時[とき]、いつも祖父[そふ]を思[おも]い出[だ]します。"
+    translationVi: "Mỗi khi nhìn cây, tôi lại nhớ đến ông."
+  - key: ja.sentence.n4.u07.l03.1
+    status: reviewed
+    source: ai
+    text: "私は歩くのが好きです。"
+    reading: "わたしはあるくのがすきです。"
+    furigana: "私[わたし]は歩[ある]くのが好[す]きです。"
+    translationVi: "Tôi thích đi bộ."
+  - key: ja.sentence.n4.u07.l03.2
+    status: reviewed
+    source: ai
+    text: "姉は歌うのが上手です。"
+    reading: "あねはうたうのがじょうずです。"
+    furigana: "姉[あね]は歌[うた]うのが上手[じょうず]です。"
+    translationVi: "Chị tôi hát giỏi."
+  - key: ja.sentence.n4.u07.l03.3
+    status: reviewed
+    source: ai
+    text: "電気を消すのを忘れました。"
+    reading: "でんきをけすのをわすれました。"
+    furigana: "電気[でんき]を消[け]すのを忘[わす]れました。"
+    translationVi: "Tôi quên tắt đèn."
+  - key: ja.sentence.n4.u07.l03.4
+    status: reviewed
+    source: ai
+    text: "花が散るのを見ました。"
+    reading: "はながちるのをみました。"
+    furigana: "花[はな]が散[ち]るのを見[み]ました。"
+    translationVi: "Tôi đã nhìn thấy hoa rụng."
+  - key: ja.sentence.n4.u07.l03.5
+    status: reviewed
+    source: ai
+    text: "妹は母に似ています。"
+    reading: "いもうとはははににています。"
+    furigana: "妹[いもうと]は母[はは]に似[に]ています。"
+    translationVi: "Em gái tôi giống mẹ."
+  - key: ja.sentence.n4.u07.l03.6
+    status: reviewed
+    source: ai
+    text: "電車の中で忘れ物を見つけました。"
+    reading: "でんしゃのなかでわすれものをみつけました。"
+    furigana: "電車[でんしゃ]の中[なか]で忘[わす]れ物[もの]を見[み]つけました。"
+    translationVi: "Tôi tìm thấy đồ ai để quên trên tàu."
+  - key: ja.sentence.n4.u07.l03.7
+    status: reviewed
+    source: ai
+    text: "木の葉が赤くなりました。"
+    reading: "きのはがあかくなりました。"
+    furigana: "木[き]の葉[は]が赤[あか]くなりました。"
+    translationVi: "Lá cây đã chuyển đỏ."
+  - key: ja.sentence.n4.u07.l03.p1
+    status: reviewed
+    source: ai
+    text: "マイさんは夜、外で何をしているんですか。"
+    reading: "マイさんはよる、そとでなにをしているんですか。"
+    furigana: "マイさんは夜[よる]、外[そと]で何[なに]をしているんですか。"
+    translationVi: "Buổi tối Mai làm gì ở ngoài thế?"
+  - key: ja.sentence.n4.u07.l03.p2
+    status: reviewed
+    source: ai
+    text: "星空を眺めるのが好きなんです。"
+    reading: "ほしぞらをながめるのがすきなんです。"
+    furigana: "星空[ほしぞら]を眺[なが]めるのが好[す]きなんです。"
+    translationVi: "Tôi thích ngắm bầu trời sao."
+  - key: ja.sentence.n4.u07.l03.p3
+    status: reviewed
+    source: ai
+    text: "いいですね。僕は写真を撮るのが好きですが、星はまだ下手です。"
+    reading: "いいですね。ぼくはしゃしんをとるのがすきですが、ほしはまだへたです。"
+    furigana: "いいですね。僕[ぼく]は写真[しゃしん]を撮[と]るのが好[す]きですが、星[ほし]はまだ下手[へた]です。"
+    translationVi: "Hay nhỉ. Tôi thích chụp ảnh nhưng chụp sao còn kém."
+  - key: ja.sentence.n4.u07.l03.p4
+    status: reviewed
+    source: ai
+    text: "じゃあ、今度、一緒に山へ撮りに行きましょう。"
+    reading: "じゃあ、こんど、いっしょにやまへとりにいきましょう。"
+    furigana: "じゃあ、今度[こんど]、一緒[いっしょ]に山[やま]へ撮[と]りに行[い]きましょう。"
+    translationVi: "Vậy lần tới cùng lên núi chụp nhé."
+  - key: ja.sentence.n4.u07.l04.1
+    status: reviewed
+    source: ai
+    text: "もう申し込みましたか。"
+    reading: "もうもうしこみましたか。"
+    furigana: "もう申[もう]し込[こ]みましたか。"
+    translationVi: "Bạn đã đăng ký chưa?"
+  - key: ja.sentence.n4.u07.l04.2
+    status: reviewed
+    source: ai
+    text: "荷物はまだ届いていません。"
+    reading: "にもつはまだとどいていません。"
+    furigana: "荷物[にもつ]はまだ届[とど]いていません。"
+    translationVi: "Hàng vẫn chưa đến."
+  - key: ja.sentence.n4.u07.l04.3
+    status: reviewed
+    source: ai
+    text: "大学の手続きはもう終わりました。"
+    reading: "だいがくのてつづきはもうおわりました。"
+    furigana: "大学[だいがく]の手続[てつづ]きはもう終[お]わりました。"
+    translationVi: "Thủ tục ở trường đại học đã xong rồi."
+  - key: ja.sentence.n4.u07.l04.4
+    status: reviewed
+    source: ai
+    text: "駅の前に集まってください。"
+    reading: "えきのまえにあつまってください。"
+    furigana: "駅[えき]の前[まえ]に集[あつ]まってください。"
+    translationVi: "Hãy tập trung trước ga."
+  - key: ja.sentence.n4.u07.l04.5
+    status: reviewed
+    source: ai
+    text: "忘れ物を交番に届けました。"
+    reading: "わすれものをこうばんにとどけました。"
+    furigana: "忘[わす]れ物[もの]を交番[こうばん]に届[とど]けました。"
+    translationVi: "Tôi đã đem đồ nhặt được đến đồn cảnh sát."
+  - key: ja.sentence.n4.u07.l04.6
+    status: reviewed
+    source: ai
+    text: "田中さんはさっき帰りました。"
+    reading: "たなかさんはさっきかえりました。"
+    furigana: "田中[たなか]さんはさっき帰[かえ]りました。"
+    translationVi: "Tanaka vừa về lúc nãy."
+  - key: ja.sentence.n4.u07.l04.p1
+    status: reviewed
+    source: ai
+    text: "送別会の店はもう予約しましたか。"
+    reading: "そうべつかいのみせはもうよやくしましたか。"
+    furigana: "送別会[そうべつかい]の店[みせ]はもう予約[よやく]しましたか。"
+    translationVi: "Bạn đặt quán cho tiệc chia tay chưa?"
+  - key: ja.sentence.n4.u07.l04.p2
+    status: reviewed
+    source: ai
+    text: "いいえ、まだ予約していません。何人参加しますか。"
+    reading: "いいえ、まだよやくしていません。なんにんさんかしますか。"
+    furigana: "いいえ、まだ予約[よやく]していません。何人[なんにん]参加[さんか]しますか。"
+    translationVi: "Chưa, tôi chưa đặt. Có mấy người tham gia?"
+  - key: ja.sentence.n4.u07.l04.p3
+    status: reviewed
+    source: ai
+    text: "さっき、佐藤さんが十人だと言っていました。"
+    reading: "さっき、さとうさんがじゅうにんだといっていました。"
+    furigana: "さっき、佐藤[さとう]さんが十人[じゅうにん]だと言[い]っていました。"
+    translationVi: "Vừa nãy Sato nói là mười người."
+  - key: ja.sentence.n4.u07.l04.p4
+    status: reviewed
+    source: ai
+    text: "分かりました。今、電話します。"
+    reading: "わかりました。いま、でんわします。"
+    furigana: "分[わ]かりました。今[いま]、電話[でんわ]します。"
+    translationVi: "Tôi hiểu rồi. Tôi gọi ngay đây."
+words:
+  - key: ja.word.kyouto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1652350"
+    written: 京都
+    reading: きょうと
+    meaningsVi: ["Kyoto"]
+    meaningsEn: ["Kyoto (city, prefecture)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yubiwa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1310050"
+    written: 指輪
+    reading: ゆびわ
+    meaningsVi: ["nhẫn"]
+    meaningsEn: ["(finger) ring"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hige
+    status: reviewed
+    source: jmdict
+    sourceRef: "1601810"
+    reading: ひげ
+    meaningsVi: ["râu"]
+    meaningsEn: ["moustache", "mustache", "beard"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sebiro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1472740"
+    written: 背広
+    reading: せびろ
+    meaningsVi: ["bộ com lê"]
+    meaningsEn: ["business suit"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.musume
+    status: reviewed
+    source: jmdict
+    sourceRef: "1531190"
+    written: 娘
+    reading: むすめ
+    meaningsVi: ["con gái (của mình)"]
+    meaningsEn: ["daughter"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.musuko
+    status: reviewed
+    source: jmdict
+    sourceRef: "1404390"
+    written: 息子
+    reading: むすこ
+    meaningsVi: ["con trai (của mình)"]
+    meaningsEn: ["son"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yubi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1309650"
+    written: 指
+    reading: ゆび
+    meaningsVi: ["ngón tay"]
+    meaningsEn: ["finger", "toe", "digit"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.seinen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1381750"
+    written: 青年
+    reading: せいねん
+    meaningsVi: ["thanh niên"]
+    meaningsEn: ["youth", "young man"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.jidai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1316300"
+    written: 時代
+    reading: じだい
+    meaningsVi: ["thời đại", "thời"]
+    meaningsEn: ["period", "epoch", "era"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mukashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1382370"
+    written: 昔
+    reading: むかし
+    meaningsVi: ["ngày xưa"]
+    meaningsEn: ["the old days", "the past", "former times"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.omoidasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1309260"
+    written: 思い出す
+    reading: おもいだす
+    meaningsVi: ["nhớ ra", "nhớ lại"]
+    meaningsEn: ["to recall", "to remember", "to recollect"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 思い出して)."
+  - key: ja.word.utsusu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1588320"
+    written: 写す
+    reading: うつす
+    meaningsVi: ["chép lại", "chụp"]
+    meaningsEn: ["to copy", "to duplicate", "to reproduce"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 写して)."
+  - key: ja.word.kuraberu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1483540"
+    written: 比べる
+    reading: くらべる
+    meaningsVi: ["so sánh"]
+    meaningsEn: ["to compare", "to make a comparison (between)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 比べて)."
+  - key: ja.word.sodateru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1160570"
+    written: 育てる
+    reading: そだてる
+    meaningsVi: ["nuôi", "trồng"]
+    meaningsEn: ["to raise", "to rear", "to bring up"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 育てて)."
+  - key: ja.word.ueru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1357250"
+    written: 植える
+    reading: うえる
+    meaningsVi: ["trồng (cây)"]
+    meaningsEn: ["to plant", "to grow", "to raise"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 植えて)."
+  - key: ja.word.shougakusei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1347880"
+    written: 小学生
+    reading: しょうがくせい
+    meaningsVi: ["học sinh tiểu học"]
+    meaningsEn: ["elementary school student", "primary school student", "grade school student"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.chiru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1303490"
+    written: 散る
+    reading: ちる
+    meaningsVi: ["rụng", "rơi (hoa, lá)"]
+    meaningsEn: ["to fall (e.g. blossoms, leaves)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 dù đuôi る (thể て: 散って)."
+  - key: ja.word.ha-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1546550"
+    written: 葉
+    reading: は
+    meaningsVi: ["lá cây"]
+    meaningsEn: ["leaf", "blade (of grass)", "(pine) needle"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hoshizora
+    status: reviewed
+    source: jmdict
+    sourceRef: "1376340"
+    written: 星空
+    reading: ほしぞら
+    meaningsVi: ["bầu trời sao"]
+    meaningsEn: ["starry sky"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.nagameru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1428830"
+    written: 眺める
+    reading: ながめる
+    meaningsVi: ["ngắm"]
+    meaningsEn: ["to look at", "to gaze at", "to watch"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 眺めて)."
+  - key: ja.word.wasuremono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1519230"
+    written: 忘れ物
+    reading: わすれもの
+    meaningsVi: ["đồ để quên"]
+    meaningsEn: ["lost article", "thing left behind"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mitsukeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1604570"
+    written: 見つける
+    reading: みつける
+    meaningsVi: ["tìm thấy"]
+    meaningsEn: ["to find", "to discover", "to come across"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 見つけて)."
+  - key: ja.word.niru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1314600"
+    written: 似る
+    reading: にる
+    meaningsVi: ["giống"]
+    meaningsEn: ["to resemble", "to look like", "to be like"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 似て). Hay dùng 似ています, đi với に: 父に似ています (giống bố)."
+  - key: ja.word.tetsuduki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1598350"
+    written: 手続き
+    reading: てつづき
+    meaningsVi: ["thủ tục"]
+    meaningsEn: ["procedure", "process", "proceedings"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.moushikomu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1362890"
+    written: 申し込む
+    reading: もうしこむ
+    meaningsVi: ["đăng ký", "nộp đơn"]
+    meaningsEn: ["to apply for", "to make an application", "to propose (marriage)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 申し込んで)."
+  - key: ja.word.soubetsukai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1402860"
+    written: 送別会
+    reading: そうべつかい
+    meaningsVi: ["tiệc chia tay"]
+    meaningsEn: ["farewell party"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.todoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1457200"
+    written: 届く
+    reading: とどく
+    meaningsVi: ["(đồ) đến nơi", "tới tay"]
+    meaningsEn: ["to arrive", "to be delivered"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 届いて)."
+  - key: ja.word.todokeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1457210"
+    written: 届ける
+    reading: とどける
+    meaningsVi: ["giao", "đưa đến"]
+    meaningsEn: ["to deliver", "to forward", "to send"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 届けて)."
+  - key: ja.word.atsumaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1333550"
+    written: 集まる
+    reading: あつまる
+    meaningsVi: ["tập trung", "tụ tập"]
+    meaningsEn: ["to gather", "to collect", "to assemble"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 集まって)."
+  - key: ja.word.sanka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1302090"
+    written: 参加
+    reading: さんか
+    meaningsVi: ["việc tham gia"]
+    meaningsEn: ["participation", "joining", "entry"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sakki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1005180"
+    reading: さっき
+    meaningsVi: ["vừa nãy"]
+    meaningsEn: ["a short while ago", "a moment ago", "just now"]
+    partOfSpeech: [noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u07.l01
+    lesson: ja.n4.u07.l01
+    kind: dialogue
+    title: "Ai là con trai trưởng phòng?"
+    gist:
+      - "Tanaka chỉ cho Mai một người"
+      - "Mai tìm quyển sách bị mất"
+      - "Tanaka giới thiệu con trai mình"
+    question: "Con trai trưởng phòng trông thế nào?"
+    answers:
+      - "Có râu"
+      - "Đeo kính"
+      - "Mặc com lê"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u07.l01.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u07.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u07.l01.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u07.l01.p4 }
+  - key: ja.passage.n4.u07.l02
+    lesson: ja.n4.u07.l02
+    kind: reading
+    title: "Cái cây của ông"
+    gist:
+      - "Kỷ niệm về ông và cái cây"
+      - "Cách trồng cây trong vườn"
+      - "Ngôi nhà mới của ông"
+    question: "Ngày nào ông cũng làm gì?"
+    answers:
+      - "Tưới nước cho cây"
+      - "Đi dạo trong vườn"
+      - "Đo chiều cao của cây"
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.n4.u07.l02.p1 }
+      - { sentence: ja.sentence.n4.u07.l02.p2 }
+      - { sentence: ja.sentence.n4.u07.l02.p3 }
+      - { sentence: ja.sentence.n4.u07.l02.p4 }
+  - key: ja.passage.n4.u07.l03
+    lesson: ja.n4.u07.l03
+    kind: dialogue
+    title: "Ngắm sao"
+    gist:
+      - "Hai người nói về việc mình thích làm"
+      - "Hai người bị lạc trên núi"
+      - "Hai người đi mua máy ảnh"
+    question: "Tanaka chụp gì còn kém?"
+    answers:
+      - "Sao"
+      - "Hoa"
+      - "Người"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u07.l03.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u07.l03.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u07.l03.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u07.l03.p4 }
+  - key: ja.passage.n4.u07.l04
+    lesson: ja.n4.u07.l04
+    kind: dialogue
+    title: "Tiệc chia tay"
+    gist:
+      - "Hai người chuẩn bị tiệc chia tay"
+      - "Hai người đi dự tiệc sinh nhật"
+      - "Hai người huỷ chỗ đã đặt"
+    question: "Việc gì vẫn chưa làm?"
+    answers:
+      - "Đặt quán"
+      - "Đếm số người"
+      - "Mua quà"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u07.l04.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u07.l04.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u07.l04.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u07.l04.p4 }
