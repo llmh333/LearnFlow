@@ -10,7 +10,7 @@ import {
   mistakeParts,
   seededRandom,
 } from './skillExercises'
-import type { Kana, LessonDetail, Mistake, SentenceItem } from '@/types/domain'
+import type { Kana, LessonDetail, Mistake, SentenceItem, WordItem } from '@/types/domain'
 
 function sentence(id: number, text: string, reading: string, translationVi: string): SentenceItem {
   return { id, key: `s${id}`, text, reading, furigana: null, translationVi }
@@ -43,6 +43,7 @@ function lesson(overrides: Partial<LessonDetail> = {}): LessonDetail {
         { speaker: 'Mai', sentence: S1 },
       ],
     },
+    grammarQuestions: [],
     ...overrides,
   }
 }
@@ -73,11 +74,15 @@ describe('buildSkillParts', () => {
     expect(buildSkillParts(lesson())).toEqual(parts)
   })
 
-  it('starts reading with the passage, then asks the meaning of its lines', () => {
+  it('starts reading with the passage, then asks what it says and the meaning of other lines', () => {
     const reading = buildSkillParts(lesson()).find((p) => p.skill === 'READING')!
     expect(reading.exercises[0].kind).toBe('passage')
-    expect(reading.exercises.slice(1).map((e) => e.kind)).toEqual(['readChoice', 'readChoice'])
-    for (const e of reading.exercises.slice(1)) {
+    expect(reading.exercises.slice(1).map((e) => e.kind)).toEqual([
+      'passageChoice',
+      'readChoice',
+      'readChoice',
+    ])
+    for (const e of reading.exercises.slice(2)) {
       if (e.kind !== 'readChoice') throw new Error()
       expect(e.options).toContain(e.answer)
       expect([S1, S3, S4].map((s) => s.translationVi)).toContain(e.answer)
@@ -260,5 +265,60 @@ describe('sentences that cannot be told apart (D114)', () => {
     const where = zh(3, 'a', 'a', 'Bưu điện ở đâu?')
     expect(sameQuestion(where, zh(4, 'b', 'b', 'Bưu điện ở đâu ạ?'))).toBe(true)
     expect(sameQuestion(where, zh(5, 'c', 'c', 'Ga ở đâu ạ?'))).toBe(false)
+  })
+})
+
+describe('listening to single words (D114)', () => {
+  const word = (
+    id: number,
+    language: string,
+    written: string | null,
+    reading: string,
+  ): WordItem => ({
+    id,
+    key: `${language}.word.${id}`,
+    language,
+    written,
+    reading,
+    meaningsVi: [`nghĩa ${id}`],
+    partOfSpeech: ['noun'],
+    level: null,
+    note: null,
+  })
+  const listen = (words: WordItem[]) =>
+    buildSkillParts(lesson({ sentences: [], passage: null, words })).flatMap((p) =>
+      p.exercises.flatMap((e) => (e.kind === 'wordListen' ? [e] : [])),
+    )
+
+  it('asks the tone of a one-syllable Chinese word', () => {
+    const [question, ...rest] = listen([
+      word(1, 'zh', '马', 'mǎ'),
+      word(2, 'zh', '你好', 'nǐ hǎo'),
+      word(3, 'zh', '吗', 'ma'),
+    ])
+    expect(rest).toEqual([])
+    expect(question.answer).toBe('mǎ')
+    expect([...question.options].sort()).toEqual(['mā', 'má', 'mǎ', 'mà'].sort())
+  })
+
+  it('sets a kana word against the ones that look alike', () => {
+    const words = ['きって', 'きて', 'ねこ', 'いぬ', 'さくら', 'うみ'].map((r, i) =>
+      word(i, 'ja', null, r),
+    )
+    const question = listen(words).find((e) => e.answer === 'きって')!
+    expect(question.options).toContain('きて')
+    expect(question.options).toHaveLength(4)
+  })
+})
+
+describe('passageChoice (D114)', () => {
+  it('asks what one speaker says, never offering another of their lines', () => {
+    const reading = buildSkillParts(lesson()).find((p) => p.skill === 'READING')!
+    const question = reading.exercises[1]
+    if (question.kind !== 'passageChoice') throw new Error(question.kind)
+    expect(question.speaker).toBe('Mai')
+    expect(question.answer).toBe('Tôi là sinh viên.')
+    expect(question.options).toContain('Vâng, đúng vậy.')
+    expect(question.options).not.toContain('Kia là cái gì?')
   })
 })

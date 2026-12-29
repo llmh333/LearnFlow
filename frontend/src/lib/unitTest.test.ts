@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { buildUnitTest, unitTestScore, type TestQuestion } from './unitTest'
+import {
+  buildCourseTest,
+  buildUnitTest,
+  courseTestScore,
+  unitTestScore,
+  type TestQuestion,
+} from './unitTest'
 import type { GrammarQuestion, Kana, SentenceItem, UnitTest, WordItem } from '@/types/domain'
 
 function seeded(seed: number) {
@@ -159,5 +165,26 @@ describe('unitTestScore', () => {
       ]),
     ).toBe(83)
     expect(unitTestScore([])).toBe(0)
+  })
+})
+
+describe('buildCourseTest', () => {
+  it('asks twenty questions, evenly many per ability', () => {
+    const sections = buildCourseTest({ lessons, grammarQuestions }, { random: seeded(4) })
+    expect(sections.map((s) => [s.label, s.questions.length])).toEqual([
+      ['Từ vựng', 5],
+      ['Ngữ pháp', 5],
+      ['Nghe', 5],
+      ['Đọc', 5],
+    ])
+  })
+})
+
+describe('courseTestScore', () => {
+  it('passes on the whole, but never with an ability under half', () => {
+    const part = (correct: number) => ({ correct, total: 4 })
+    expect(courseTestScore([4, 4, 4, 2, 2].map(part), 80)).toBe(80)
+    expect(courseTestScore([4, 4, 4, 4, 1].map(part), 80)).toBe(79)
+    expect(courseTestScore([4, 4, 2, 2, 2].map(part), 80)).toBe(70)
   })
 })

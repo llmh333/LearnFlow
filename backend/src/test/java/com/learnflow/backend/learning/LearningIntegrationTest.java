@@ -506,8 +506,8 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                 .expectStatus()
                 .isOk()
                 .expectBody()
-                .jsonPath("$.kana.length()")
-                .isEqualTo(208);
+                .jsonPath("$.lessons.length()")
+                .isEqualTo(12);
         client().post()
                 .uri("/api/v1/learning/courses/ja.course.kana/test-out")
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)

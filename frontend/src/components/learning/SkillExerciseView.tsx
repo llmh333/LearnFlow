@@ -5,7 +5,10 @@ import { DictationExercise, PlayPrompt } from './DictationExercise'
 import { useStudyLanguage } from '@/hooks/useLanguages'
 import { sameWords } from '@/lib/englishText'
 import { soundsTheSame } from '@/lib/japaneseText'
+import { readingLang } from '@/lib/languages'
+import { spokenText } from '@/lib/speech'
 import { MeaningPrompt } from './KanaPrompt'
+import { PassageLines } from './PassageLines'
 import { PassageReader } from './PassageReader'
 import { SentenceBuilder } from './SentenceBuilder'
 import { ShadowingExercise } from './ShadowingExercise'
@@ -46,6 +49,29 @@ export function SkillExerciseView({
             Tiếp tục
           </Button>
         </Flex>
+      )
+    case 'passageChoice':
+      return (
+        <ChoiceQuestion
+          prompt={<PassageLines passage={exercise.passage} />}
+          instruction={
+            exercise.speaker ? `${exercise.speaker} nói gì?` : 'Bài đọc có nói điều nào?'
+          }
+          options={exercise.options}
+          answer={exercise.answer}
+          onAnswer={scored}
+        />
+      )
+    case 'wordListen':
+      return (
+        <ChoiceQuestion
+          prompt={<PlayPrompt text={spokenText(exercise.word, study.code)} />}
+          instruction={study.code === 'zh' ? 'Chọn thanh điệu bạn nghe' : 'Chọn từ bạn vừa nghe'}
+          options={exercise.options}
+          answer={exercise.answer}
+          optionLang={readingLang(study.code)}
+          onAnswer={scored}
+        />
       )
     case 'readChoice':
       return (

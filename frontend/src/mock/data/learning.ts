@@ -414,7 +414,7 @@ export function mockLesson(lessonKey: string): LessonDetail {
   const courseKey = courseOf(lessonKey)
   const state = lessonStates(courseKey).get(lessonKey) ?? 'LOCKED'
   if (state === 'LOCKED') throw new ApiError(409, `Lesson is locked: ${lessonKey}`)
-  return { ...lessonContent(courseKey, unit, lesson), state }
+  return { ...lessonContent(courseKey, unit, lesson), state, grammarQuestions: [] }
 }
 
 export function mockCompleteLesson(
@@ -745,19 +745,22 @@ export function mockCourseTest(courseKey: string): CourseTest {
   const course = COURSES[courseKey]
   if (!course) throw new ApiError(404, `Course not found: ${courseKey}`)
   const states = lessonStates(courseKey)
-  const left = course.units
-    .flatMap((u) => u.lessons)
-    .filter((l) => {
-      const s = states.get(l.key)
-      return s !== 'COMPLETED' && s !== 'TESTED_OUT'
-    })
+  const left = course.units.flatMap((u) =>
+    u.lessons
+      .filter((l) => {
+        const s = states.get(l.key)
+        return s !== 'COMPLETED' && s !== 'TESTED_OUT'
+      })
+      .slice(0, 2)
+      .map((l) => lessonContent(courseKey, u, l)),
+  )
   if (left.length === 0) throw new ApiError(409, `Course already done: ${courseKey}`)
   return {
     courseKey,
     title: course.title,
     passScore: 80,
-    kana: left.flatMap((l) => l.kana),
-    words: left.flatMap((l) => l.words),
+    lessons: left,
+    grammarQuestions: [],
   }
 }
 

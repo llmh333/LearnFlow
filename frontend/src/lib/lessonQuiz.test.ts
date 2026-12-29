@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildLessonQuiz, buildUnitTestQuiz } from './lessonQuiz'
+import { buildLessonQuiz } from './lessonQuiz'
 import type { HanCharacterItem, LessonDetail, SentenceItem, WordItem } from '@/types/domain'
 
 function seeded(seed: number) {
@@ -57,6 +57,7 @@ const LESSON: LessonDetail = {
   courseKey: 'ja.course.n5',
   state: 'AVAILABLE',
   passage: null,
+  grammarQuestions: [],
   kana: [],
   words: [
     word(1, '本', 'ほん', 'sách'),
@@ -139,10 +140,28 @@ describe('buildLessonQuiz', () => {
 
     expect(buildLessonQuiz(lonely, seeded(4))).toEqual([])
   })
-})
 
-describe('buildUnitTestQuiz', () => {
-  it('samples kana and words up to the limit', () => {
-    expect(buildUnitTestQuiz([], LESSON.words, seeded(5), 2)).toHaveLength(2)
+  it('always has room for up to three grammar questions, one per point first', () => {
+    const cloze = (grammarKey: string, id: number) => ({
+      grammarKey,
+      sentence: sentence(id, `s${id}`, `câu ${id}`),
+      cloze: { before: '', after: '本です。' },
+      answer: 'これは',
+      options: ['これは', 'それは'],
+    })
+    const words = Array.from({ length: 14 }, (_, i) =>
+      word(100 + i, `w${i}`, `r${i}`, `nghĩa-${i}-`),
+    )
+    const quiz = buildLessonQuiz(
+      {
+        ...LESSON,
+        words,
+        grammarQuestions: [cloze('a', 30), cloze('a', 31), cloze('a', 32), cloze('b', 33)],
+      },
+      seeded(6),
+    )
+    expect(quiz).toHaveLength(10)
+    const grammar = quiz.filter((q) => q.kind === 'grammar').map((q) => q.key.split(':')[0])
+    expect(grammar.sort()).toEqual(['a', 'a', 'b'])
   })
 })

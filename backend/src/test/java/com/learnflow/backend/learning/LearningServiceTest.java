@@ -45,6 +45,7 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -82,7 +83,8 @@ class LearningServiceTest {
                 curriculumService,
                 srsService,
                 accountService,
-                CLOCK);
+                CLOCK,
+                new Random(1));
     }
 
     private static KanaResponse kana(Long id, String character, String romaji) {
@@ -418,12 +420,12 @@ class LearningServiceTest {
     }
 
     @Test
-    void courseTest_listsTheKanaOfEveryUnfinishedLesson() {
+    void courseTest_takesUnfinishedLessonsOfEveryUnit() {
         service().completeLesson(1L, "l11", 90, null);
 
-        assertThat(service().getCourseTest(1L, COURSE).kana())
-                .extracting(KanaResponse::character)
-                .containsExactly("か");
+        assertThat(service().getCourseTest(1L, COURSE).lessons())
+                .extracting(LessonContentResponse::key)
+                .containsExactly("l12", "l21");
     }
 
     @Test

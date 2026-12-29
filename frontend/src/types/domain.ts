@@ -256,7 +256,12 @@ export interface LessonDetail {
   grammar: GrammarItem[]
   sentences: SentenceItem[]
   passage: Passage | null
+  /** A cloze of the examples of its grammar points (D114). */
+  grammarQuestions: GrammarQuestion[]
 }
+
+/** What a placement test knows of a lesson: its content, without the learner's state. */
+export type TestLesson = Omit<LessonDetail, 'state' | 'grammarQuestions'>
 
 /** POST /api/v1/learning/lessons/{lessonKey}/complete */
 export interface CompleteLessonResult {
@@ -273,7 +278,7 @@ export interface UnitTest {
   unitKey: string
   title: string
   passScore: number
-  lessons: Omit<LessonDetail, 'state'>[]
+  lessons: TestLesson[]
   grammarQuestions: GrammarQuestion[]
 }
 
@@ -510,8 +515,9 @@ export interface CourseTest {
   courseKey: string
   title: string
   passScore: number
-  kana: Kana[]
-  words: WordItem[]
+  /** Some unfinished lessons of every unit, others each time (D114). */
+  lessons: TestLesson[]
+  grammarQuestions: GrammarQuestion[]
 }
 
 export type MistakeSource = 'EXERCISE' | 'AI_CONVERSATION'

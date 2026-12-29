@@ -42,6 +42,7 @@ function lesson(partial: Partial<LessonDetail>): LessonDetail {
     grammar: [],
     sentences: [],
     passage: null,
+    grammarQuestions: [],
     ...partial,
   }
 }
@@ -180,6 +181,9 @@ describe('LessonPlayer', () => {
     ])
     // The passage itself is not scored: only the questions after it are reported.
     expect(onSkillAttempts.mock.calls[1][0]).toHaveLength(2)
+    // Every skill has its own line in the result.
+    expect(screen.getAllByText('Đã bỏ qua')).toHaveLength(3)
+    expect(screen.queryByText(/Nên luyện thêm/)).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Lưu và học tiếp' }))
     expect(onComplete).toHaveBeenCalledWith(100)
   })

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Flex, Progress } from 'antd'
 import { ChoiceQuestion } from './ChoiceQuestion'
 import { ClozePrompt, KanaPrompt, ListenPrompt, MeaningPrompt, WordPrompt } from './KanaPrompt'
+import { PassageLines } from './PassageLines'
 import { RubyText } from './RubyText'
 import { SkillExerciseView } from './SkillExerciseView'
 import { TypingAnswer } from './TypingAnswer'
@@ -117,26 +118,7 @@ function Question({
     case 'gap':
       return (
         <ChoiceQuestion
-          prompt={
-            <Flex
-              vertical
-              gap={6}
-              className="w-full rounded-2xl bg-slate-100 p-4 dark:bg-slate-800"
-            >
-              {question.passage.lines.map(({ speaker, sentence }, i) => (
-                <p key={i} className="text-lg leading-loose text-slate-800 dark:text-slate-100">
-                  {speaker && <b className="mr-2 text-sm text-slate-500">{speaker}</b>}
-                  {i === question.line ? (
-                    <span className="border-b-4 border-sky-400 text-base italic">
-                      ({sentence.translationVi})
-                    </span>
-                  ) : (
-                    <RubyText text={sentence.text} furigana={sentence.furigana} />
-                  )}
-                </p>
-              ))}
-            </Flex>
-          }
+          prompt={<PassageLines passage={question.passage} hiddenLine={question.line} />}
           instruction="Chọn câu còn thiếu trong bài"
           options={question.options}
           answer={question.answer}

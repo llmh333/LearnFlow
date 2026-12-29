@@ -4,6 +4,7 @@ import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.domain.ContentStatus;
 import com.learnflow.backend.curriculum.domain.KanaScript;
 import com.learnflow.backend.curriculum.domain.Lesson;
+import com.learnflow.backend.curriculum.domain.Word;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
 import com.learnflow.backend.curriculum.dto.response.GrammarItemResponse;
 import com.learnflow.backend.curriculum.dto.response.HanCharacterItemResponse;
@@ -153,6 +154,27 @@ public class CurriculumService {
         return LanguageRules.forCode(language)
                 .map(LanguageRules::grammarClozeExclusions)
                 .orElse(Map.of());
+    }
+
+    /**
+     * The verb {@code word} is a form of, as [base, third person, -ing form]; empty when it is not
+     * a verb of the content. Only for a language with spaces (D114).
+     */
+    public List<String> verbForms(String language, String word) {
+        LanguageRules rules = LanguageRules.forCode(language).orElse(null);
+        // be, have and do are not regular in the third person, and other questions ask for them.
+        return rules == null || !rules.separatesWords()
+                ? List.of()
+                : wordRepository.findByHeadwordOrForm(language, includeDrafts, word).stream()
+                        .filter(w -> w.getPartOfSpeech().contains("verb"))
+                        .map(Word::getWritten)
+                        .filter(w -> !Set.of("be", "have", "do").contains(w))
+                        .findFirst()
+                        .map(w -> {
+                            List<String> forms = rules.inflections(w, List.of("verb"));
+                            return List.of(w, forms.getFirst(), forms.getLast());
+                        })
+                        .orElse(List.of());
     }
 
     /** Every kana of one script in table order. */

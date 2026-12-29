@@ -2,8 +2,16 @@ import { isSpacedText, spacedPieces, wordsOf } from './englishText'
 import { sentencePieces } from './furigana'
 import { normalizeJapanese } from './japaneseText'
 import { OPTION_COUNT, shuffle } from './kanaQuiz'
-import { chinesePieces } from './pinyin'
-import type { Kana, LessonDetail, Mistake, Passage, SentenceItem, Skill } from '@/types/domain'
+import { chinesePieces, toneVariants } from './pinyin'
+import type {
+  Kana,
+  LessonDetail,
+  Mistake,
+  Passage,
+  SentenceItem,
+  Skill,
+  WordItem,
+} from '@/types/domain'
 
 /**
  * Four-skill exercises built from a lesson's own content (D48), the same every time for the same
@@ -24,6 +32,19 @@ export type Exercise =
   | { kind: 'shadowing'; skill: 'SPEAKING'; sentence: SentenceItem }
   /** Read the passage; not scored, the questions after it are. */
   | { kind: 'passage'; skill: 'READING'; passage: Passage }
+  /** Pick what the passage just read says (D114). */
+  | {
+      kind: 'passageChoice'
+      skill: 'READING'
+      passage: Passage
+      /** Whose words are asked for in a dialogue; null for a text. */
+      speaker: string | null
+      sentence: SentenceItem
+      options: string[]
+      answer: string
+    }
+  /** Hear a word, pick its tones (Chinese) or its spelling among look-alikes (kana) (D114). */
+  | { kind: 'wordListen'; skill: 'LISTENING'; word: WordItem; options: string[]; answer: string }
   /** Read a sentence, pick its meaning. */
   | {
       kind: 'readChoice'
@@ -76,6 +97,7 @@ export const MAX_DICTATION_WORDS = 8
 
 const PER_PART = 2
 const SHADOWING_COUNT = 3
+const WORDS_ONLY_LISTENING = 6
 
 /** A small seeded generator (mulberry32) so a lesson's exercises never change between visits. */
 export function seededRandom(seed: string): () => number {
@@ -200,13 +222,73 @@ function present<T>(items: (T | null)[]): T[] {
   return items.filter((x): x is T => x !== null)
 }
 
+/** "What does it say?": a line of the passage against lines it does not hold (D114). */
+function passageChoice(
+  passage: Passage,
+  pool: SentenceItem[],
+  random: () => number,
+): Exercise | null {
+  // The longest lines say the most; "Yes." would be no question.
+  const [line] = [...passage.lines].sort(
+    (a, b) => b.sentence.translationVi.length - a.sentence.translationVi.length,
+  )
+  const own = passage.lines.filter((l) => l.speaker === line.speaker).map((l) => l.sentence)
+  const others = pool.filter((s) => !own.some((o) => sameQuestion(o, s)))
+  const options = meaningOptions(line.sentence, others, random)
+  return (
+    options && {
+      kind: 'passageChoice',
+      skill: 'READING',
+      passage,
+      speaker: line.speaker,
+      sentence: line.sentence,
+      options,
+      answer: line.sentence.translationVi,
+    }
+  )
+}
+
+/** Kana as heard by an untrained ear: no small っ, no long vowel, no difference of ゃ and や. */
+const blurred = (kana: string) =>
+  kana
+    .replace(/[っッー]/gu, '')
+    .replace(/[ゃゅょャュョ]/gu, (c) => String.fromCodePoint(c.codePointAt(0)! + 1))
+    .replace(/([おこそとのほもよろごぞどぼぽょ])う/gu, '$1')
+    .replace(/(.)\1/gu, '$1')
+
+/** A one-syllable Chinese word → its tones; a kana word → the most similar words of the lesson. */
+export function wordListen(
+  word: WordItem,
+  words: WordItem[],
+  random: () => number,
+): Exercise | null {
+  let answer = word.reading
+  let others: string[]
+  if (word.language === 'zh') {
+    others = toneVariants(word.reading).filter((r) => r !== answer)
+  } else {
+    if (word.language !== 'ja' || word.written) return null
+    answer = word.reading
+    const kana = words.filter((w) => !w.written && w.reading !== answer).map((w) => w.reading)
+    const close = kana.filter((k) => blurred(k) === blurred(answer))
+    others = [...new Set([...close, ...shuffle(kana, random)])]
+  }
+  if (others.length === 0) return null
+  return {
+    kind: 'wordListen',
+    skill: 'LISTENING',
+    word,
+    options: shuffle([answer, ...others.slice(0, OPTION_COUNT - 1)], random),
+    answer,
+  }
+}
+
 /**
  * The skill parts of a lesson (D48), in {@link PART_ORDER}; a skill with nothing to practise is
- * left out, and a lesson without sentences (Kana) has none.
+ * left out, and a lesson of kana alone has none.
  */
 export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
   const pool = lessonSentences(lesson)
-  if (pool.length === 0) return []
   const rnd = (skill: Skill) => seededRandom(`${lesson.key}:${skill}`)
 
   const listening = (() => {
@@ -214,7 +296,12 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
     const order = shuffle(pool, random)
     const dictation = order.filter(canDictate).slice(0, PER_PART)
     const rest = order.filter((s) => !dictation.includes(s))
+    const words = present(
+      shuffle(lesson.words, random).map((w) => wordListen(w, lesson.words, random)),
+    )
     return [
+      // A lesson of single words practises nothing else by ear.
+      ...words.slice(0, pool.length === 0 ? WORDS_ONLY_LISTENING : PER_PART),
       ...dictation.map((sentence): Exercise => ({
         kind: 'dictation',
         skill: 'LISTENING',
@@ -227,9 +314,12 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
   const reading = (() => {
     const random = rnd('READING')
     const passage = lesson.passage
+    const said = passage && passageChoice(passage, pool, random)
     const lines = passage ? passage.lines.map((l) => l.sentence) : pool
     const uniqueLines = lines.filter(
-      (s, i) => lines.findIndex((o) => o.translationVi === s.translationVi) === i,
+      (s, i) =>
+        lines.findIndex((o) => o.translationVi === s.translationVi) === i &&
+        !(said?.kind === 'passageChoice' && said.sentence.id === s.id),
     )
     const questions = present(
       shuffle(uniqueLines, random)
@@ -237,7 +327,7 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
         .map((s) => choice('readChoice', s, pool, random)),
     )
     return passage
-      ? [{ kind: 'passage', skill: 'READING', passage } as Exercise, ...questions]
+      ? present<Exercise>([{ kind: 'passage', skill: 'READING', passage }, said, ...questions])
       : questions
   })()
 
@@ -295,11 +385,15 @@ export function isScored(e: Exercise): boolean {
   return e.kind !== 'passage'
 }
 
-/** What an exercise is about, for its attempt and the results list; null for the passage. */
+/**
+ * What an exercise is about, for its attempt and the results list; null for the passage. A word has
+ * no id: attempts are kept for sentences and kana only.
+ */
 export function exerciseTarget(
   e: Exercise,
 ): { sentenceId?: number; kanaId?: number; text: string } | null {
   if (e.kind === 'passage') return null
+  if ('word' in e) return { text: e.word.written ?? e.word.reading }
   if ('kana' in e) return { kanaId: e.kana.id, text: e.kana.character }
   return { sentenceId: e.sentence.id, text: e.sentence.text }
 }

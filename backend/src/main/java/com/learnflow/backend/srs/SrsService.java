@@ -46,6 +46,7 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -55,6 +56,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional
 public class SrsService {
+
+    /** Words that put an English sentence in the past. */
+    private static final Pattern PAST_TIME = Pattern.compile("\\b(yesterday|last|ago)\\b");
 
     /** Tested-out items start here: known, but checked again soon. */
     static final double KNOWN_INTERVAL_DAYS = 4;
@@ -339,14 +343,37 @@ public class SrsService {
     private GrammarCloze.Cloze clozeOf(
             GrammarItemResponse g, SentenceItemResponse sentence, long variant, Random random) {
         String language = curriculumService.languageOfKey(g.key());
-        return GrammarCloze.of(
-                g.pattern(),
-                sentence.text(),
-                curriculumService.grammarClozeClasses(language),
-                curriculumService.grammarClozeExclusions(language),
-                curriculumService.separatesWords(language),
-                variant,
-                random);
+        GrammarCloze.Cloze cloze =
+                GrammarCloze.of(
+                        g.pattern(),
+                        sentence.text(),
+                        curriculumService.grammarClozeClasses(language),
+                        curriculumService.grammarClozeExclusions(language),
+                        curriculumService.separatesWords(language),
+                        variant,
+                        random);
+        return cloze != null ? cloze : verbClozeOf(language, g.pattern(), sentence.text(), random);
+    }
+
+    /**
+     * The verb form a pattern is about (D114): V-ing anywhere, a past form only where the sentence
+     * says when it was, since Vietnamese does not mark the tense. Null when there is none.
+     */
+    private GrammarCloze.Cloze verbClozeOf(
+            String language, String pattern, String text, Random random) {
+        boolean ing = pattern.contains("V-ing");
+        boolean past = pattern.contains("V-ed") && PAST_TIME.matcher(text).find();
+        if (!ing && !past) {
+            return null;
+        }
+        for (String word : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) {
+            List<String> forms = curriculumService.verbForms(language, word);
+            boolean isIng = !forms.isEmpty() && word.equals(forms.getLast());
+            if (isIng ? ing : past && !forms.isEmpty() && !forms.contains(word)) {
+                return GrammarCloze.ofVerb(text, word, forms, random);
+            }
+        }
+        return null;
     }
 
     /** Builds each due card's question; distractor pools are loaded once per script or level. */

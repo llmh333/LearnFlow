@@ -57,6 +57,17 @@ function toneOf(letter: string): number {
 const plainLetter = (letter: string) =>
   letter.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '')
 
+/** A syllable in its four tones; empty for more syllables, or for a neutral tone. */
+export function toneVariants(reading: string): string[] {
+  const letters = Array.from(reading)
+  const marked = letters.filter((c) => toneOf(c.toLowerCase()) > 0)
+  if (reading.includes(' ') || marked.length !== 1) return []
+  const marks = Object.values(MARKED).find((m) => m.includes(marked[0].toLowerCase()))!
+  return Array.from(marks.slice(0, 4), (mark) =>
+    letters.map((c) => (c === marked[0] ? mark : c)).join(''),
+  )
+}
+
 /**
  * Pinyin typed from hearing a sentence: the dictionary tones, or the tones as they are said in a row
  * (D114): 3+3 is said 2+3 (nǐ hǎo → ní hǎo), 不 before tone 4 is bú, 一 is yí before tone 4 and yì
