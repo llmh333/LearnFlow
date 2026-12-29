@@ -68,6 +68,25 @@ const PART_OF_SPEECH_LABELS: Record<string, string> = {
   prt: 'Trợ từ',
   exp: 'Cụm từ / Thành ngữ',
   expression: 'Mẫu câu / Lời chào',
+  phrase: 'Cụm từ',
+  noun: 'Danh từ',
+  'proper noun': 'Tên riêng',
+  verb: 'Động từ',
+  adjective: 'Tính từ',
+  'i-adjective': 'Tính từ đuôi い',
+  'na-adjective': 'Tính từ đuôi な',
+  'pre-noun adjectival': 'Từ đứng trước danh từ',
+  determiner: 'Từ hạn định',
+  adverb: 'Phó từ',
+  pronoun: 'Đại từ',
+  preposition: 'Giới từ',
+  conjunction: 'Từ nối',
+  interjection: 'Thán từ / Lời đáp',
+  particle: 'Trợ từ',
+  number: 'Số từ',
+  numeral: 'Số từ',
+  counter: 'Từ đếm',
+  'measure word': 'Lượng từ',
 }
 
 function getPosLabel(pos: string): string {
@@ -368,7 +387,7 @@ export function VocabularyPage() {
                 </h3>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
                   Hiện tại hệ thống đang hỗ trợ từ điển cho Tiếng Nhật. Bạn có thể chuyển sang Tiếng
-                  Nhật để tra cứu hơn 1,300+ từ vựng chuẩn JLPT.
+                  Nhật để tra từ.
                 </p>
               </div>
             }
@@ -471,6 +490,12 @@ export function VocabularyPage() {
                   </Button>
                 )}
               </div>
+              {/* JLPT publishes no word list, so the level is our own estimate (D111). */}
+              {selectedLanguageCode === 'ja' && (
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Cấp độ do LearnFlow ước lượng, JLPT không công bố danh sách từ.
+                </p>
+              )}
             </div>
           </Card>
 

@@ -11,9 +11,10 @@ import java.util.Set;
 /**
  * Finds the dictionary word under a tapped character of a sentence (D46). A word covers the tap
  * when its written form or its reading appears in the text at a position that spans the tap; the
- * longest such word wins, then a written-form match over a reading match, then the lower word id.
- * Positions are UTF-16 indexes, as a browser reports them. Inflected forms (食べます) only match the
- * part spelled like the dictionary form. Pure.
+ * longest such word wins, then a written-form match over a reading match, then the lower word id. A
+ * one-character reading never matches: は in 私は is the particle, not 歯. Positions are UTF-16
+ * indexes, as a browser reports them. Inflected forms (食べます) only match the part spelled like the
+ * dictionary form. Pure.
  */
 public final class WordMatcher {
 
@@ -125,7 +126,10 @@ public final class WordMatcher {
             String form,
             boolean written,
             List<Hit> hits) {
-        if (form == null || form.isEmpty() || !text.startsWith(form, start)) {
+        if (form == null
+                || form.isEmpty()
+                || (!written && c.written() != null && form.length() == 1)
+                || !text.startsWith(form, start)) {
             return;
         }
         int end = start + form.length();

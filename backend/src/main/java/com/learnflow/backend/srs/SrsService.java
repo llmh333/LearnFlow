@@ -456,6 +456,7 @@ public class SrsService {
                                         pool.stream()
                                                 // Homophones (他／她) would both be right when heard.
                                                 .filter(p -> !p.reading().equals(w.reading()))
+                                                .filter(p -> !sameSpelling(p, w))
                                                 .map(p -> p.meaningsVi().getFirst())
                                                 .filter(m -> !overlapsAny(m, w.meaningsVi()))
                                                 .toList(),
@@ -470,7 +471,10 @@ public class SrsService {
                                 w.reading(),
                                 ChoiceBuilder.options(
                                         w.reading(),
-                                        pool.stream().map(WordItemResponse::reading).toList(),
+                                        pool.stream()
+                                                .filter(p -> !sameSpelling(p, w))
+                                                .map(WordItemResponse::reading)
+                                                .toList(),
                                         random));
                 case MEANING_TO_SPELLING, AUDIO_TO_SPELLING ->
                         card(card, type, null, w, null, w.written(), List.of());
@@ -606,6 +610,11 @@ public class SrsService {
         return meanings.stream()
                 .map(m -> m.toLowerCase(Locale.ROOT))
                 .anyMatch(m -> m.contains(c) || c.contains(m));
+    }
+
+    /** 一日 is both いちにち and ついたち: shown in writing, either reading or meaning is right. */
+    private static boolean sameSpelling(WordItemResponse a, WordItemResponse b) {
+        return a.written() != null && a.written().equals(b.written());
     }
 
     private static Schedule scheduleOf(SrsCard card) {

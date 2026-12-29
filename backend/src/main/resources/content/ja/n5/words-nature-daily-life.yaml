@@ -1,0 +1,807 @@
+# N5 words chosen by LearnFlow by topic and everyday use, looked up in JMdict (D111). No exam list was
+# used, so the level is an estimate. They are for the dictionary and tap-to-look-up; no lesson teaches
+# them yet.
+words:
+  # weather, nature, colours
+  - key: ja.word.tenki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1438690"
+    written: 天気
+    reading: てんき
+    meaningsVi: ["thời tiết"]
+    meaningsEn: ["weather"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ame
+    status: reviewed
+    source: jmdict
+    sourceRef: "1171900"
+    written: 雨
+    reading: あめ
+    meaningsVi: ["mưa"]
+    meaningsEn: ["rain"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.yuki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1386500"
+    written: 雪
+    reading: ゆき
+    meaningsVi: ["tuyết"]
+    meaningsEn: ["snow", "snowfall"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kaze
+    status: reviewed
+    source: jmdict
+    sourceRef: "1499720"
+    written: 風
+    reading: かぜ
+    meaningsVi: ["gió"]
+    meaningsEn: ["wind", "breeze", "draught"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sora
+    status: reviewed
+    source: jmdict
+    sourceRef: "1245290"
+    written: 空
+    reading: そら
+    meaningsVi: ["bầu trời"]
+    meaningsEn: ["sky", "the air", "the heavens"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kumo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1173100"
+    written: 雲
+    reading: くも
+    meaningsVi: ["mây"]
+    meaningsEn: ["cloud"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hoshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1376310"
+    written: 星
+    reading: ほし
+    meaningsVi: ["ngôi sao"]
+    meaningsEn: ["star (usu. excluding the Sun)", "planet (usu. excluding Earth)", "heavenly body"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hare
+    status: reviewed
+    source: jmdict
+    sourceRef: "1376460"
+    written: 晴れ
+    reading: はれ
+    meaningsVi: ["trời nắng", "trời quang"]
+    meaningsEn: ["clear weather", "fine weather"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kumori
+    status: reviewed
+    source: jmdict
+    sourceRef: "1592340"
+    written: 曇り
+    reading: くもり
+    meaningsVi: ["trời nhiều mây"]
+    meaningsEn: ["cloudiness", "cloudy weather"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.doubutsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1451470"
+    written: 動物
+    reading: どうぶつ
+    meaningsVi: ["động vật"]
+    meaningsEn: ["animal", "living creature", "beast"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.uma
+    status: reviewed
+    source: jmdict
+    sourceRef: "1471560"
+    written: 馬
+    reading: うま
+    meaningsVi: ["con ngựa"]
+    meaningsEn: ["horse"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ushi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1231490"
+    written: 牛
+    reading: うし
+    meaningsVi: ["con bò"]
+    meaningsEn: ["cattle (Bos taurus)", "cow", "bull"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.iro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1357600"
+    written: 色
+    reading: いろ
+    meaningsVi: ["màu sắc"]
+    meaningsEn: ["colour", "color", "hue"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.aka
+    status: reviewed
+    source: jmdict
+    sourceRef: "2013900"
+    written: 赤
+    reading: あか
+    meaningsVi: ["màu đỏ"]
+    meaningsEn: ["red", "crimson", "scarlet"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ao
+    status: reviewed
+    source: jmdict
+    sourceRef: "1381380"
+    written: 青
+    reading: あお
+    meaningsVi: ["màu xanh dương", "đèn xanh (giao thông)"]
+    meaningsEn: ["blue", "azure", "green light (traffic)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shiro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1474900"
+    written: 白
+    reading: しろ
+    meaningsVi: ["màu trắng"]
+    meaningsEn: ["white"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kuro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1287410"
+    written: 黒
+    reading: くろ
+    meaningsVi: ["màu đen"]
+    meaningsEn: ["black"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.midori
+    status: reviewed
+    source: jmdict
+    sourceRef: "1555300"
+    written: 緑
+    reading: みどり
+    meaningsVi: ["màu xanh lá"]
+    meaningsEn: ["green"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kiiro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1576760"
+    written: 黄色
+    reading: きいろ
+    meaningsVi: ["màu vàng"]
+    meaningsEn: ["yellow", "amber"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.chairo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1422720"
+    written: 茶色
+    reading: ちゃいろ
+    meaningsVi: ["màu nâu"]
+    meaningsEn: ["brown", "light brown", "tawny"]
+    partOfSpeech: [noun]
+    level: n5
+  # body and health
+  - key: ja.word.karada
+    status: reviewed
+    source: jmdict
+    sourceRef: "1409140"
+    written: 体
+    reading: からだ
+    meaningsVi: ["cơ thể"]
+    meaningsEn: ["body"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.atama
+    status: reviewed
+    source: jmdict
+    sourceRef: "1582310"
+    written: 頭
+    reading: あたま
+    meaningsVi: ["đầu"]
+    meaningsEn: ["head"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kao
+    status: reviewed
+    source: jmdict
+    sourceRef: "1217730"
+    written: 顔
+    reading: かお
+    meaningsVi: ["mặt"]
+    meaningsEn: ["face", "visage", "looks"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.me
+    status: reviewed
+    source: jmdict
+    sourceRef: "1604890"
+    written: 目
+    reading: め
+    meaningsVi: ["mắt"]
+    meaningsEn: ["eye", "eyeball"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.mimi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1317170"
+    written: 耳
+    reading: みみ
+    meaningsVi: ["tai"]
+    meaningsEn: ["ear"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hana-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1486720"
+    written: 鼻
+    reading: はな
+    meaningsVi: ["mũi"]
+    meaningsEn: ["nose"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kuchi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1275640"
+    written: 口
+    reading: くち
+    meaningsVi: ["miệng"]
+    meaningsEn: ["mouth"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1313000"
+    written: 歯
+    reading: は
+    meaningsVi: ["răng"]
+    meaningsEn: ["tooth", "teeth"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kubi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1592270"
+    written: 首
+    reading: くび
+    meaningsVi: ["cổ"]
+    meaningsEn: ["neck"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.te
+    status: reviewed
+    source: jmdict
+    sourceRef: "1327190"
+    written: 手
+    reading: て
+    meaningsVi: ["tay", "bàn tay"]
+    meaningsEn: ["hand", "arm"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.ashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1404630"
+    written: 足
+    reading: あし
+    meaningsVi: ["chân", "bàn chân"]
+    meaningsEn: ["foot", "paw", "leg"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.onaka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1002610"
+    written: お腹
+    reading: おなか
+    meaningsVi: ["bụng"]
+    meaningsEn: ["belly", "abdomen", "stomach"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.se
+    status: reviewed
+    source: jmdict
+    sourceRef: "2147990"
+    written: 背
+    reading: せ
+    meaningsVi: ["chiều cao (người)", "lưng"]
+    meaningsEn: ["height", "stature", "back"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kami-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1477950"
+    written: 髪
+    reading: かみ
+    meaningsVi: ["tóc"]
+    meaningsEn: ["hair (on the head)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nodo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1600280"
+    reading: のど
+    meaningsVi: ["cổ họng"]
+    meaningsEn: ["throat"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.koe
+    status: reviewed
+    source: jmdict
+    sourceRef: "1380440"
+    written: 声
+    reading: こえ
+    meaningsVi: ["giọng nói", "tiếng"]
+    meaningsEn: ["voice"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.byouki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1490230"
+    written: 病気
+    reading: びょうき
+    meaningsVi: ["bệnh", "ốm"]
+    meaningsEn: ["illness (usu. excluding minor ailments, e.g. common cold)", "disease", "sickness"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kaze-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1583720"
+    written: 風邪
+    reading: かぜ
+    meaningsVi: ["cảm lạnh"]
+    meaningsEn: ["(common) cold", "influenza", "flu"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.netsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1467710"
+    written: 熱
+    reading: ねつ
+    meaningsVi: ["sốt", "nhiệt"]
+    meaningsEn: ["fever", "temperature", "heat"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kusuri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1538160"
+    written: 薬
+    reading: くすり
+    meaningsVi: ["thuốc"]
+    meaningsEn: ["medicine", "pharmaceuticals", "(legal) drugs"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tabako
+    status: reviewed
+    source: jmdict
+    sourceRef: "1597150"
+    reading: たばこ
+    meaningsVi: ["thuốc lá"]
+    meaningsEn: ["tobacco", "cigarette", "cigar"]
+    partOfSpeech: [noun]
+    level: n5
+  # clothes
+  - key: ja.word.fuku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1500940"
+    written: 服
+    reading: ふく
+    meaningsVi: ["quần áo"]
+    meaningsEn: ["clothes (esp. Western clothes)", "clothing", "dress"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kimono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1423240"
+    written: 着物
+    reading: きもの
+    meaningsVi: ["kimono", "áo truyền thống Nhật"]
+    meaningsEn: ["kimono", "Japanese traditional clothing (esp. full-length)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1061520"
+    reading: シャツ
+    meaningsVi: ["áo sơ mi"]
+    meaningsEn: ["shirt (outerwear; usu. with collar and buttons)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.seetaa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1074270"
+    reading: セーター
+    meaningsVi: ["áo len"]
+    meaningsEn: ["sweater", "jumper"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kooto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1049000"
+    reading: コート
+    meaningsVi: ["áo khoác dài", "áo măng tô"]
+    meaningsEn: ["coat"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.uwagi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1580340"
+    written: 上着
+    reading: うわぎ
+    meaningsVi: ["áo khoác"]
+    meaningsEn: ["coat", "jacket", "outerwear"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.zubon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1074260"
+    reading: ズボン
+    meaningsVi: ["quần dài"]
+    meaningsEn: ["trousers", "pants"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sukaato
+    status: reviewed
+    source: jmdict
+    sourceRef: "1067470"
+    reading: スカート
+    meaningsVi: ["chân váy", "váy"]
+    meaningsEn: ["skirt"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.boushi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1519170"
+    written: 帽子
+    reading: ぼうし
+    meaningsVi: ["mũ"]
+    meaningsEn: ["hat", "cap"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kutsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1246700"
+    written: 靴
+    reading: くつ
+    meaningsVi: ["giày"]
+    meaningsEn: ["shoe", "shoes", "boots"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kutsushita
+    status: reviewed
+    source: jmdict
+    sourceRef: "1246740"
+    written: 靴下
+    reading: くつした
+    meaningsVi: ["tất", "vớ"]
+    meaningsEn: ["socks", "sock", "stockings"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nekutai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1092820"
+    reading: ネクタイ
+    meaningsVi: ["cà vạt"]
+    meaningsEn: ["tie", "necktie"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tebukuro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1328090"
+    written: 手袋
+    reading: てぶくろ
+    meaningsVi: ["găng tay"]
+    meaningsEn: ["glove", "mitten", "mitt"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.hankachi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1096420"
+    reading: ハンカチ
+    meaningsVi: ["khăn tay"]
+    meaningsEn: ["handkerchief"]
+    partOfSpeech: [noun]
+    level: n5
+  # work and hobbies
+  - key: ja.word.shigoto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1304970"
+    written: 仕事
+    reading: しごと
+    meaningsVi: ["công việc"]
+    meaningsEn: ["work", "job", "labor"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kaigi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1198360"
+    written: 会議
+    reading: かいぎ
+    meaningsVi: ["cuộc họp"]
+    meaningsEn: ["meeting", "conference", "session"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.arubaito
+    status: reviewed
+    source: jmdict
+    sourceRef: "1019420"
+    reading: アルバイト
+    meaningsVi: ["việc làm thêm"]
+    meaningsEn: ["part-time job", "side job"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shokuji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1358490"
+    written: 食事
+    reading: しょくじ
+    meaningsVi: ["bữa ăn", "việc ăn uống"]
+    meaningsEn: ["meal (e.g. lunch, dinner)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kaimono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1589730"
+    written: 買い物
+    reading: かいもの
+    meaningsVi: ["mua sắm"]
+    meaningsEn: ["shopping", "purchased goods"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.souji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1399790"
+    written: 掃除
+    reading: そうじ
+    meaningsVi: ["dọn dẹp"]
+    meaningsEn: ["cleaning", "sweeping", "dusting"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sentaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1390980"
+    written: 洗濯
+    reading: せんたく
+    meaningsVi: ["giặt giũ"]
+    meaningsEn: ["washing", "laundry"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sanpo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1303620"
+    written: 散歩
+    reading: さんぽ
+    meaningsVi: ["đi dạo"]
+    meaningsEn: ["walk", "stroll"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kekkon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1254790"
+    written: 結婚
+    reading: けっこん
+    meaningsVi: ["kết hôn"]
+    meaningsEn: ["marriage"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.yakusoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1538130"
+    written: 約束
+    reading: やくそく
+    meaningsVi: ["lời hứa", "cuộc hẹn"]
+    meaningsEn: ["promise", "agreement", "arrangement"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.youji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1546300"
+    written: 用事
+    reading: ようじ
+    meaningsVi: ["việc bận", "việc cần làm"]
+    meaningsEn: ["business", "things to do", "engagement"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.okane
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001820"
+    written: お金
+    reading: おかね
+    meaningsVi: ["tiền"]
+    meaningsEn: ["money"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.shumi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1329000"
+    written: 趣味
+    reading: しゅみ
+    meaningsVi: ["sở thích"]
+    meaningsEn: ["hobby", "pastime"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.uta
+    status: reviewed
+    source: jmdict
+    sourceRef: "1193180"
+    written: 歌
+    reading: うた
+    meaningsVi: ["bài hát"]
+    meaningsEn: ["song", "singing"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.supootsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1073210"
+    reading: スポーツ
+    meaningsVi: ["thể thao"]
+    meaningsEn: ["sport", "sports"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.sakkaa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1056700"
+    reading: サッカー
+    meaningsVi: ["bóng đá"]
+    meaningsEn: ["soccer", "(association) football"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.tenisu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1080000"
+    reading: テニス
+    meaningsVi: ["quần vợt"]
+    meaningsEn: ["tennis"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.yakyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1537300"
+    written: 野球
+    reading: やきゅう
+    meaningsVi: ["bóng chày"]
+    meaningsEn: ["baseball"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.gitaa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1042820"
+    reading: ギター
+    meaningsVi: ["đàn ghi-ta"]
+    meaningsEn: ["guitar"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.piano
+    status: reviewed
+    source: jmdict
+    sourceRef: "1106400"
+    reading: ピアノ
+    meaningsVi: ["đàn piano"]
+    meaningsEn: ["piano (instrument)"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.geemu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1048400"
+    reading: ゲーム
+    meaningsVi: ["trò chơi", "game"]
+    meaningsEn: ["game"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.anime
+    status: reviewed
+    source: jmdict
+    sourceRef: "1017590"
+    reading: アニメ
+    meaningsVi: ["phim hoạt hình", "anime"]
+    meaningsEn: ["animation", "animated film", "animated cartoon"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.manga
+    status: reviewed
+    source: jmdict
+    sourceRef: "1526920"
+    written: 漫画
+    reading: まんが
+    meaningsVi: ["truyện tranh"]
+    meaningsEn: ["cartoon", "comic", "comic strip"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.nyuusu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1091500"
+    reading: ニュース
+    meaningsVi: ["tin tức", "thời sự"]
+    meaningsEn: ["news"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.konsaato
+    status: reviewed
+    source: jmdict
+    sourceRef: "1051970"
+    reading: コンサート
+    meaningsVi: ["buổi hoà nhạc, buổi ca nhạc"]
+    meaningsEn: ["concert"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.kopii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1050590"
+    reading: コピー
+    meaningsVi: ["bản sao", "sao chép"]
+    meaningsEn: ["copy", "reproduction", "photocopy"]
+    partOfSpeech: [noun]
+    level: n5
+  - key: ja.word.meeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1132620"
+    reading: メール
+    meaningsVi: ["email", "thư điện tử"]
+    meaningsEn: ["email"]
+    partOfSpeech: [noun]
+    level: n5
