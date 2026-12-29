@@ -54,6 +54,11 @@
 - [x] `ja.course.n4` + unit 1 nháp (thể て)
 - [x] Onboarding "Đã học N5" + bài xếp lớp 15 câu + test (chỉ hiện khi N5 có đủ 11 unit trong catalog)
 
+### D2. N4 đầy đủ — `phase/r7-n4-course` (D120)
+- [ ] Unit 2–19: 78 bài, 627 từ, 116 điểm ngữ pháp, 181 Kanji, 78 hội thoại hoặc bài đọc; `content-reviewer` đã rà, trạng thái `reviewed`
+- [ ] Hình thứ tự nét cho 181 Kanji mới (`scripts/vendor-stroke-order-svgs.mjs`); chưa tải thì trang vẫn lấy từ CDN
+- [ ] Người biết tiếng Nhật duyệt unit 2–19
+
 ### E. Đóng phase
 - [ ] Release dev → main; học trọn một unit N5 mới từ đầu tới cuối trên prod
 - [ ] Decision log cập nhật nếu có thay đổi; tick checklist sau khi PR cuối merge
