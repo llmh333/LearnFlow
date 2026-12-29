@@ -7,6 +7,20 @@ units:
     canDo:
       - "Gọi món được: 「カレーと紅茶をください」."
       - "Nói được món mình thích và mùi vị: 「寿司が一番好きです」「カレーは辛いです」."
+    task:
+      steps:
+        - 'Nghe nhân viên giới thiệu món và giá, ghi lại. Che phần dịch.'
+        - 'Bạn nghe chưa rõ. Nhờ nói lại.'
+        - 'Gọi một phần tempura và hai ly trà, rồi đổi thành ba ly.'
+        - 'Ăn xong, hỏi tổng số tiền.'
+      listen:
+        - ja.sentence.task.n5.u16.1
+        - ja.sentence.task.n5.u16.2
+      model:
+        - ja.sentence.sumimasen-mouichido-onegaishimasu
+        - ja.sentence.task.n5.u16.4
+        - ja.sentence.task.n5.u16.5
+        - ja.sentence.task.n5.u16.6
     status: reviewed
     lessons:
       - key: ja.n5.u16.l01
@@ -138,7 +152,6 @@ units:
           - ja.word.narabu
           - ja.word.toru
           - ja.word.yukkuri
-          - ja.word.mouichido
           - ja.sentence.eki-no-mae-ni-resutoran-ga-arimasu
           - ja.sentence.kissaten-de-koohii-wo-nomimashita
           - ja.sentence.watashi-ga-okane-wo-haraimasu
@@ -153,6 +166,41 @@ units:
           - ja.sentence.review-u16-q2
           - ja.sentence.review-u16-q3
 sentences:
+  - key: ja.sentence.task.n5.u16.1
+    status: reviewed
+    source: ai
+    text: 'いらっしゃいませ。今日は寿司と天ぷらがあります。'
+    reading: 'いらっしゃいませ。きょうはすしとてんぷらがあります。'
+    furigana: 'いらっしゃいませ。今日[きょう]は寿司[すし]と天[てん]ぷらがあります。'
+    translationVi: 'Xin chào quý khách. Hôm nay có sushi và tempura.'
+  - key: ja.sentence.task.n5.u16.2
+    status: reviewed
+    source: ai
+    text: '天ぷらは八百円です。寿司は千二百円です。'
+    reading: 'てんぷらははっぴゃくえんです。すしはせんにひゃくえんです。'
+    furigana: '天[てん]ぷらは八百円[はっぴゃくえん]です。寿司[すし]は千二百円[せんにひゃくえん]です。'
+    translationVi: 'Tempura giá 800 yên. Sushi giá 1.200 yên.'
+  - key: ja.sentence.task.n5.u16.4
+    status: reviewed
+    source: ai
+    text: '天ぷらを一つとお茶を二つください。'
+    reading: 'てんぷらをひとつとおちゃをふたつください。'
+    furigana: '天[てん]ぷらを一[ひと]つとお茶[ちゃ]を二[ふた]つください。'
+    translationVi: 'Cho tôi một phần tempura và hai ly trà.'
+  - key: ja.sentence.task.n5.u16.5
+    status: reviewed
+    source: ai
+    text: 'すみません、お茶を三つお願いします。'
+    reading: 'すみません、おちゃをみっつおねがいします。'
+    furigana: 'すみません、お茶[ちゃ]を三[みっ]つお願[ねが]いします。'
+    translationVi: 'Xin lỗi, cho tôi ba ly trà.'
+  - key: ja.sentence.task.n5.u16.6
+    status: reviewed
+    source: ai
+    text: '全部でいくらですか。'
+    reading: 'ぜんぶでいくらですか。'
+    furigana: '全部[ぜんぶ]でいくらですか。'
+    translationVi: 'Tất cả bao nhiêu tiền ạ?'
   - key: ja.sentence.review-u16-q3
     status: reviewed
     source: ai
@@ -697,7 +745,7 @@ sentences:
     text: "すみません、もう一度お願いします。"
     reading: "すみません、もういちどおねがいします。"
     furigana: "すみません、もう一度[いちど]お願[ねが]いします。"
-    translationVi: "Xin lỗi, phiền chị nói lại một lần nữa ạ."
+    translationVi: 'Xin lỗi, xin nói lại một lần nữa ạ.'
   - key: ja.sentence.karee-wo-hitotsu-to-koucha-wo-hitotsu-kudasai
     status: reviewed
     source: learnflow
@@ -711,6 +759,16 @@ passages:
     lesson: ja.n5.u16.l07
     kind: reading
     title: 'Sinh nhật em gái'
+    gist:
+      - 'Buổi mừng sinh nhật em gái'
+      - 'Cách làm bánh kem'
+      - 'Sinh nhật của người kể'
+      - 'Mai hỏi đường trong toà nhà'
+    question: 'Bố tặng em gái cái gì?'
+    answers:
+      - 'Chiếc cặp mới'
+      - 'Hoa'
+      - 'Bức ảnh'
     status: reviewed
     source: ai
     lines:

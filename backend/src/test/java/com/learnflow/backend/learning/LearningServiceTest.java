@@ -15,6 +15,7 @@ import com.learnflow.backend.account.AccountService;
 import com.learnflow.backend.account.dto.response.ProfileResponse;
 import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.ConflictException;
+import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.domain.ContentStatus;
 import com.learnflow.backend.curriculum.domain.KanaGroup;
@@ -282,6 +283,18 @@ class LearningServiceTest {
                 .flatExtracting(LessonContentResponse::kana)
                 .extracting(KanaResponse::character)
                 .containsExactly("あ", "い", "か");
+    }
+
+    @Test
+    void unitTask_opensOnlyWhenEveryLessonIsDone() {
+        assertThatThrownBy(() -> service().getUnitTask(1L, COURSE, "ja.kana.u01"))
+                .isInstanceOf(ConflictException.class);
+        assertThatThrownBy(() -> service().getUnitTask(1L, COURSE, "nope"))
+                .isInstanceOf(NotFoundException.class);
+
+        service().testOutUnit(1L, COURSE, "ja.kana.u01", 85, 120);
+        service().getUnitTask(1L, COURSE, "ja.kana.u01");
+        verify(curriculumService).getUnitTask("ja.kana.u01");
     }
 
     @Test

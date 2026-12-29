@@ -149,6 +149,9 @@ describe('LessonPlayer', () => {
             key: 'p',
             kind: 'DIALOGUE',
             title: 'Chào nhau',
+            gist: ['Chào hỏi', 'Mua sắm'],
+            question: null,
+            answers: [],
             lines: [
               {
                 speaker: 'Mai',
@@ -179,7 +182,7 @@ describe('LessonPlayer', () => {
       expect.objectContaining({ skill: 'LISTENING', lessonKey: 'ja.n5.u01.l01', score: null }),
       expect.objectContaining({ skill: 'LISTENING', score: null }),
     ])
-    // The passage itself is not scored: only the questions after it are reported.
+    // Only its lines have an id to report: not the passage, nor the questions about all of it.
     expect(onSkillAttempts.mock.calls[1][0]).toHaveLength(2)
     // Every skill has its own line in the result.
     expect(screen.getAllByText('Đã bỏ qua')).toHaveLength(3)

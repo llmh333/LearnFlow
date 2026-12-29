@@ -11,6 +11,19 @@ units:
       - 'Dùng was／were: "I was tired. They were at home."'
       - 'Kể việc đã làm với động từ có quy tắc và bất quy tắc: "I visited my grandmother. We went to the park."'
       - 'Phủ định và hỏi quá khứ: "I did not go. Did you see the movie?"'
+    task:
+      steps:
+        - 'Nghe hai câu. Câu nào nói về quá khứ?'
+        - 'Đọc to: I read a book every day. I read a book yesterday. Chữ read ở câu sau đọc giống red (màu đỏ).'
+        - 'Cuối tuần trước bạn đi Đà Nẵng, thăm một bảo tàng và ăn cá. Kể lại bằng ba câu.'
+        - 'Hỏi một người bạn xem hôm qua có đi chợ không, rồi trả lời là không.'
+      listen:
+        - en.sentence.task.a1.u10.1
+        - en.sentence.task.a1.u10.2
+      model:
+        - en.sentence.task.a1.u10.3
+        - en.sentence.task.a1.u10.4
+        - en.sentence.task.a1.u10.5
     status: reviewed
     lessons:
       - key: en.a1.u10.l01
@@ -150,6 +163,31 @@ grammar:
       - en.sentence.what-did-you-do-yesterday
 
 sentences:
+  - key: en.sentence.task.a1.u10.1
+    status: reviewed
+    source: ai
+    text: 'I go to the park every day.'
+    translationVi: 'Ngày nào tôi cũng đi công viên.'
+  - key: en.sentence.task.a1.u10.2
+    status: reviewed
+    source: ai
+    text: 'I went to the park yesterday.'
+    translationVi: 'Hôm qua tôi đi công viên.'
+  - key: en.sentence.task.a1.u10.3
+    status: reviewed
+    source: ai
+    text: 'Last weekend I went to Da Nang. I visited a museum. I ate fish.'
+    translationVi: 'Cuối tuần trước tôi đi Đà Nẵng. Tôi thăm một bảo tàng. Tôi ăn cá.'
+  - key: en.sentence.task.a1.u10.4
+    status: reviewed
+    source: ai
+    text: 'Did you go to the market yesterday?'
+    translationVi: 'Hôm qua bạn có đi chợ không?'
+  - key: en.sentence.task.a1.u10.5
+    status: reviewed
+    source: ai
+    text: 'No, I did not go to the market. I was at home.'
+    translationVi: 'Không, tôi không đi chợ. Tôi ở nhà.'
   - key: en.sentence.i-was-tired-yesterday
     status: reviewed
     source: ai
@@ -396,6 +434,16 @@ passages:
     lesson: en.a1.u10.l01
     kind: dialogue
     title: Hôm qua bạn ở đâu?
+    gist:
+      - 'Hai bạn nói về ngày hôm qua của Lan'
+      - 'Hai bạn hẹn gặp ngày mai'
+      - 'Hai bạn nói về công việc của Mark'
+      - 'Những việc một người làm mỗi buổi sáng'
+    question: 'Hôm qua Lan thế nào?'
+    answers:
+      - 'Ở nhà, bận và mệt'
+      - 'Đi chơi, rất vui'
+      - 'Đi làm, không mệt'
     status: reviewed
     source: ai
     lines:
@@ -408,6 +456,16 @@ passages:
     lesson: en.a1.u10.l02
     kind: reading
     title: Chủ nhật của Lan
+    gist:
+      - 'Những việc Lan làm Chủ nhật trước'
+      - 'Những việc Lan làm mỗi Chủ nhật'
+      - 'Kế hoạch của Lan cho Chủ nhật tới'
+      - 'Hai bạn nói mọi người đang làm gì'
+    question: 'Lan gọi cho ai trước khi đi thăm bà?'
+    answers:
+      - 'Mẹ'
+      - 'Bà'
+      - 'Bạn'
     status: reviewed
     source: ai
     lines:
@@ -418,6 +476,16 @@ passages:
     lesson: en.a1.u10.l03
     kind: reading
     title: Một ngày của Mark
+    gist:
+      - 'Mark mua trái cây và làm bánh'
+      - 'Mark ăn bánh ở nhà bạn'
+      - 'Mark bán bánh ở chợ'
+      - 'Mark gọi món vì đói và khát'
+    question: 'Cuối cùng ai được bánh?'
+    answers:
+      - 'Bạn của Mark'
+      - 'Mark'
+      - 'Mẹ của Mark'
     status: reviewed
     source: ai
     lines:
@@ -428,6 +496,16 @@ passages:
     lesson: en.a1.u10.l04
     kind: dialogue
     title: Kỳ nghỉ hè
+    gist:
+      - 'Hai bạn kể về mùa hè năm ngoái'
+      - 'Hai bạn lên kế hoạch cho mùa hè tới'
+      - 'Hai bạn chọn phim để xem'
+      - 'Hai bạn nói về công việc của Lan'
+    question: 'Mùa hè năm ngoái, ai không được nghỉ?'
+    answers:
+      - 'Mark'
+      - 'Lan'
+      - 'Gia đình Lan'
     status: reviewed
     source: ai
     lines:

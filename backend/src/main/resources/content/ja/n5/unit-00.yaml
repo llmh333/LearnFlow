@@ -13,6 +13,23 @@ units:
       - 'Đọc đúng từ có âm ngắt っ/ッ, như きって, コップ.'
       - 'Đọc đúng trường âm trong おかあさん và dấu ー trong コーヒー.'
       - 'Đọc được Katakana mở rộng như ティ, フォ trong từ mượn.'
+    task:
+      steps:
+        - 'Nghe rồi viết lại từng từ. Mỗi cặp chỉ khác nhau một nhịp.'
+        - 'Vỗ tay theo nhịp: おばさん (4 nhịp), おばあさん (5 nhịp), きて (2 nhịp), きって (3 nhịp).'
+        - 'Đọc to: がっこう, せんせい, パーティー, コーヒー.'
+      listen:
+        - ja.sentence.task.n5.u00.1
+        - ja.sentence.task.n5.u00.2
+        - ja.sentence.task.n5.u00.3
+        - ja.sentence.task.n5.u00.4
+        - ja.sentence.task.n5.u00.5
+        - ja.sentence.task.n5.u00.6
+      model:
+        - ja.sentence.task.n5.u00.7
+        - ja.sentence.task.n5.u00.8
+        - ja.sentence.task.n5.u00.9
+        - ja.sentence.task.n5.u00.10
     status: reviewed
     lessons:
       - key: ja.n5.u00.l01
@@ -283,3 +300,65 @@ words:
     partOfSpeech: [noun]
     level: n5
     note: 'フォ (フ + ォ nhỏ) đọc là "fo"; フォー kéo dài.'
+
+sentences:
+  - key: ja.sentence.task.n5.u00.1
+    status: reviewed
+    source: ai
+    text: 'おばさん'
+    reading: 'おばさん'
+    translationVi: 'cô, bác gái'
+  - key: ja.sentence.task.n5.u00.2
+    status: reviewed
+    source: ai
+    text: 'おばあさん'
+    reading: 'おばあさん'
+    translationVi: 'bà'
+  - key: ja.sentence.task.n5.u00.3
+    status: reviewed
+    source: ai
+    text: 'きて'
+    reading: 'きて'
+    translationVi: 'hãy đến đây'
+  - key: ja.sentence.task.n5.u00.4
+    status: reviewed
+    source: ai
+    text: 'きって'
+    reading: 'きって'
+    translationVi: 'con tem'
+  - key: ja.sentence.task.n5.u00.5
+    status: reviewed
+    source: ai
+    text: 'ビル'
+    reading: 'ビル'
+    translationVi: 'toà nhà'
+  - key: ja.sentence.task.n5.u00.6
+    status: reviewed
+    source: ai
+    text: 'ビール'
+    reading: 'ビール'
+    translationVi: 'bia'
+  - key: ja.sentence.task.n5.u00.7
+    status: reviewed
+    source: ai
+    text: 'がっこう'
+    reading: 'がっこう'
+    translationVi: 'trường học'
+  - key: ja.sentence.task.n5.u00.8
+    status: reviewed
+    source: ai
+    text: 'せんせい'
+    reading: 'せんせい'
+    translationVi: 'giáo viên'
+  - key: ja.sentence.task.n5.u00.9
+    status: reviewed
+    source: ai
+    text: 'パーティー'
+    reading: 'パーティー'
+    translationVi: 'bữa tiệc'
+  - key: ja.sentence.task.n5.u00.10
+    status: reviewed
+    source: ai
+    text: 'コーヒー'
+    reading: 'コーヒー'
+    translationVi: 'cà phê'

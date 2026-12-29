@@ -4,6 +4,7 @@ import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.domain.ContentStatus;
 import com.learnflow.backend.curriculum.domain.KanaScript;
 import com.learnflow.backend.curriculum.domain.Lesson;
+import com.learnflow.backend.curriculum.domain.Unit;
 import com.learnflow.backend.curriculum.domain.Word;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse;
 import com.learnflow.backend.curriculum.dto.response.GrammarItemResponse;
@@ -12,6 +13,7 @@ import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
 import com.learnflow.backend.curriculum.dto.response.PassageResponse;
 import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
+import com.learnflow.backend.curriculum.dto.response.UnitTaskResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.curriculum.engine.ContentBundle;
 import com.learnflow.backend.curriculum.engine.LanguageRules;
@@ -31,6 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class CurriculumService {
 
     private final CourseRepository courseRepository;
+    private final UnitRepository unitRepository;
     private final LessonRepository lessonRepository;
     private final KanaRepository kanaRepository;
     private final WordRepository wordRepository;
@@ -45,6 +48,7 @@ public class CurriculumService {
 
     public CurriculumService(
             CourseRepository courseRepository,
+            UnitRepository unitRepository,
             LessonRepository lessonRepository,
             KanaRepository kanaRepository,
             WordRepository wordRepository,
@@ -60,6 +64,7 @@ public class CurriculumService {
         this.hanCharacterRepository = hanCharacterRepository;
         this.includeDrafts = contentProperties.includeDrafts();
         this.courseRepository = courseRepository;
+        this.unitRepository = unitRepository;
         this.lessonRepository = lessonRepository;
         this.kanaRepository = kanaRepository;
     }
@@ -117,6 +122,29 @@ public class CurriculumService {
                         .map(PassageResponse::from)
                         .orElse(null);
         return LessonContentResponse.from(lesson, passage);
+    }
+
+    /** The task closing a unit (D115); 404 when the unit has none. */
+    public UnitTaskResponse getUnitTask(String unitKey) {
+        Unit unit =
+                unitRepository
+                        .findByContentKey(unitKey)
+                        .filter(u -> !u.getTaskSteps().isEmpty())
+                        .orElseThrow(() -> new NotFoundException("Unit has no task: " + unitKey));
+        return new UnitTaskResponse(
+                unit.getContentKey(),
+                unit.getTitle(),
+                List.copyOf(unit.getTaskSteps()),
+                sentencesInOrder(unit.getTaskListen()),
+                sentencesInOrder(unit.getTaskModel()));
+    }
+
+    private List<SentenceItemResponse> sentencesInOrder(List<String> keys) {
+        Map<String, SentenceItemResponse> byKey =
+                sentenceRepository.findByContentKeyIn(keys).stream()
+                        .map(SentenceItemResponse::from)
+                        .collect(Collectors.toMap(SentenceItemResponse::key, s -> s));
+        return keys.stream().map(byKey::get).toList();
     }
 
     /** Lesson id by key for the keys that exist. */

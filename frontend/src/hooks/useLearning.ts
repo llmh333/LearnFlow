@@ -11,6 +11,8 @@ export const learningKeys = {
   lesson: (lessonKey: string) => [...learningKeys.all, 'lesson', lessonKey] as const,
   unitTest: (courseKey: string, unitKey: string) =>
     [...learningKeys.all, 'unit-test', courseKey, unitKey] as const,
+  unitTask: (courseKey: string, unitKey: string) =>
+    [...learningKeys.all, 'unit-task', courseKey, unitKey] as const,
   kana: (script: KanaScript) => [...learningKeys.all, 'kana', script] as const,
   courseTest: (courseKey: string) => [...learningKeys.all, 'course-test', courseKey] as const,
   today: () => [...learningKeys.all, 'today'] as const,
@@ -89,6 +91,13 @@ export function useUnitTest(courseKey: string, unitKey: string) {
     queryKey: learningKeys.unitTest(courseKey, unitKey),
     queryFn: () => learningApi.fetchUnitTest(courseKey, unitKey),
     ...TEST_QUERY,
+  })
+}
+
+export function useUnitTask(courseKey: string, unitKey: string) {
+  return useQuery({
+    queryKey: learningKeys.unitTask(courseKey, unitKey),
+    queryFn: () => learningApi.fetchUnitTask(courseKey, unitKey),
   })
 }
 

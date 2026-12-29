@@ -10,6 +10,19 @@ units:
       - 'Nói được vị trí: 书在桌子上。医院在火车站前面。'
       - 'Hỏi được cách đi: 你怎么去医院？我坐出租车去。'
       - 'Nói được việc đã làm và việc có thể làm: 昨天我看了一部电影。我明天能来。'
+    task:
+      steps:
+        - 'Nghe hai câu và vẽ sơ đồ. Đi từ trường học đến bệnh viện thì qua chỗ nào?'
+        - 'Hỏi một người bạn hôm nay có đến được không. Người đó trả lời là không vì trời mưa.'
+        - 'Kể hôm qua bạn đã đi cửa hàng. Sau đó nói ngược lại, hôm qua bạn không đi cửa hàng.'
+      listen:
+        - zh.sentence.task.hsk1.u05.1
+        - zh.sentence.task.hsk1.u05.2
+      model:
+        - zh.sentence.task.hsk1.u05.3
+        - zh.sentence.task.hsk1.u05.4
+        - zh.sentence.task.hsk1.u05.5
+        - zh.sentence.task.hsk1.u05.6
     status: reviewed
     lessons:
       - key: zh.hsk1.u05.l01
@@ -140,6 +153,42 @@ grammar:
       - zh.sentence.wo-mingtian-neng-lai
 
 sentences:
+  - key: zh.sentence.task.hsk1.u05.1
+    status: reviewed
+    source: ai
+    text: '火车站在学校后面。'
+    reading: 'Huǒchēzhàn zài xuéxiào hòumian.'
+    translationVi: 'Ga tàu hoả ở phía sau trường học.'
+  - key: zh.sentence.task.hsk1.u05.2
+    status: reviewed
+    source: ai
+    text: '医院在火车站后面。'
+    reading: 'Yīyuàn zài huǒchēzhàn hòumian.'
+    translationVi: 'Bệnh viện ở phía sau ga tàu hoả.'
+  - key: zh.sentence.task.hsk1.u05.3
+    status: reviewed
+    source: ai
+    text: '你今天能来吗？'
+    reading: 'Nǐ jīntiān néng lái ma?'
+    translationVi: 'Hôm nay bạn đến được không?'
+  - key: zh.sentence.task.hsk1.u05.4
+    status: reviewed
+    source: ai
+    text: '今天下雨，我不能去。'
+    reading: 'Jīntiān xià yǔ, wǒ bù néng qù.'
+    translationVi: 'Hôm nay trời mưa, tôi không đến được.'
+  - key: zh.sentence.task.hsk1.u05.5
+    status: reviewed
+    source: ai
+    text: '昨天我去了商店。'
+    reading: 'Zuótiān wǒ qù le shāngdiàn.'
+    translationVi: 'Hôm qua tôi đã đi cửa hàng.'
+  - key: zh.sentence.task.hsk1.u05.6
+    status: reviewed
+    source: ai
+    text: '昨天我没去商店。'
+    reading: 'Zuótiān wǒ méi qù shāngdiàn.'
+    translationVi: 'Hôm qua tôi không đi cửa hàng.'
   - key: zh.sentence.wo-hui-xie-zhe-ge-zi
     status: reviewed
     source: ai
@@ -338,6 +387,16 @@ passages:
     lesson: zh.hsk1.u05.l01
     kind: dialogue
     title: Trời thế nào?
+    gist:
+      - 'Thời tiết hôm nay và ngày mai'
+      - 'Kế hoạch đi chơi hôm nay'
+      - 'Mùa hè năm ngoái'
+      - 'Hai người nói về chó và mèo'
+    question: 'So với hôm nay, ngày mai thế nào?'
+    answers:
+      - 'Lạnh hơn và có mưa'
+      - 'Nóng hơn'
+      - 'Vẫn nóng như hôm nay'
     status: reviewed
     source: ai
     lines:
@@ -349,6 +408,16 @@ passages:
     lesson: zh.hsk1.u05.l02
     kind: dialogue
     title: Đến bệnh viện
+    gist:
+      - 'Hỏi bệnh viện ở đâu và đi bằng gì'
+      - 'Khám bệnh ở bệnh viện'
+      - 'Đón tàu ở nhà ga'
+      - 'Gia đình bốn người của người kể'
+    question: 'Bệnh viện ở đâu?'
+    answers:
+      - 'Trước ga tàu hoả'
+      - 'Sau ga tàu hoả'
+      - 'Cạnh trường học'
     status: reviewed
     source: ai
     lines:
@@ -360,6 +429,16 @@ passages:
     lesson: zh.hsk1.u05.l03
     kind: reading
     title: Ngày mưa
+    gist:
+      - 'Hôm qua xem phim, hôm nay ở nhà'
+      - 'Hôm qua ở nhà, hôm nay đi cửa hàng'
+      - 'Hôm nay đi xem phim'
+      - 'Hai người hỏi về nghề và quê'
+    question: 'Vì sao người kể không đi cửa hàng?'
+    answers:
+      - 'Trời mưa'
+      - 'Cửa hàng đóng cửa'
+      - 'Bận xem phim'
     status: reviewed
     source: ai
     lines:

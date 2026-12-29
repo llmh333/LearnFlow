@@ -7,6 +7,18 @@ units:
     canDo:
       - "Nói được mình biết làm gì: 「テニスができます」."
       - "Kể được cuộc sống và dự định: 「夜はアルバイトをします」「来年も日本に住みたいです」."
+    task:
+      steps:
+        - 'Lịch câu lạc bộ: サッカー 土曜日 十時から. テニス 日曜日 二時から.'
+        - 'Bạn làm thêm sáng thứ Bảy, buổi chiều rảnh. Nghe thông báo đổi lịch, rồi chọn buổi bạn đến được.'
+        - 'Nói bạn chọn buổi nào và vì sao. Giới thiệu sở thích và một điều bạn muốn làm năm sau.'
+      listen:
+        - ja.sentence.task.n5.u19.1
+        - ja.sentence.task.n5.u19.2
+      model:
+        - ja.sentence.task.n5.u19.3
+        - ja.sentence.task.n5.u19.4
+        - ja.sentence.task.n5.u19.5
     status: reviewed
     lessons:
       - key: ja.n5.u19.l01
@@ -89,6 +101,41 @@ grammar:
       - ja.sentence.ane-wa-piano-ga-dekimasu
       - ja.sentence.imouto-wa-ryouri-ga-dekimasen
 sentences:
+  - key: ja.sentence.task.n5.u19.1
+    status: reviewed
+    source: ai
+    text: '土曜日のサッカーの練習は三時からです。'
+    reading: 'どようびのサッカーのれんしゅうはさんじからです。'
+    furigana: '土曜日[どようび]のサッカーの練習[れんしゅう]は三時[さんじ]からです。'
+    translationVi: 'Buổi tập bóng đá thứ Bảy bắt đầu từ ba giờ.'
+  - key: ja.sentence.task.n5.u19.2
+    status: reviewed
+    source: ai
+    text: '日曜日のテニスの練習は休みです。'
+    reading: 'にちようびのテニスのれんしゅうはやすみです。'
+    furigana: '日曜日[にちようび]のテニスの練習[れんしゅう]は休[やす]みです。'
+    translationVi: 'Buổi tập quần vợt Chủ nhật được nghỉ.'
+  - key: ja.sentence.task.n5.u19.3
+    status: reviewed
+    source: ai
+    text: '土曜日の午後は暇ですから、サッカーの練習に行きます。'
+    reading: 'どようびのごごはひまですから、サッカーのれんしゅうにいきます。'
+    furigana: '土曜日[どようび]の午後[ごご]は暇[ひま]ですから、サッカーの練習[れんしゅう]に行[い]きます。'
+    translationVi: 'Chiều thứ Bảy tôi rảnh nên tôi đi tập bóng đá.'
+  - key: ja.sentence.task.n5.u19.4
+    status: reviewed
+    source: ai
+    text: '趣味はスポーツです。サッカーができます。'
+    reading: 'しゅみはスポーツです。サッカーができます。'
+    furigana: '趣味[しゅみ]はスポーツです。サッカーができます。'
+    translationVi: 'Sở thích của tôi là thể thao. Tôi biết chơi bóng đá.'
+  - key: ja.sentence.task.n5.u19.5
+    status: reviewed
+    source: ai
+    text: '来年、日本へ行きたいです。'
+    reading: 'らいねん、にほんへいきたいです。'
+    furigana: '来年[らいねん]、日本[にほん]へ行[い]きたいです。'
+    translationVi: 'Năm sau tôi muốn đi Nhật.'
   - key: ja.sentence.review-u19-q3
     status: reviewed
     source: ai
@@ -382,6 +429,16 @@ passages:
     lesson: ja.n5.u19.l04
     kind: reading
     title: 'Lịch tập quần vợt'
+    gist:
+      - 'Tuần này buổi tập đổi giờ nên người kể đi được'
+      - 'Tuần này buổi tập bị huỷ'
+      - 'Người kể nghỉ tập vì phải làm thêm'
+      - 'So sánh đường đến công ty và đến trường'
+    question: 'Vì sao đổi giờ lại tiện cho người kể?'
+    answers:
+      - 'Buổi chiều rảnh, buổi sáng đi làm'
+      - 'Buổi sáng rảnh, buổi chiều đi làm'
+      - 'Cả ngày đều rảnh'
     status: reviewed
     source: ai
     lines:

@@ -10,6 +10,18 @@ units:
       - 'Nói được có hay không có: 我有狗，我没有猫。'
       - 'Hỏi và nói được tuổi: 你几岁？我八岁。'
       - 'Hỏi và gọi được tên đồ vật: 这是什么？这是书。'
+    task:
+      steps:
+        - 'Nhà bạn có hai người, bạn và mẹ. Giới thiệu, chọn đúng 二 hay 两.'
+        - 'Đọc dãy số 1, 2, 3, 2. Lần này chọn 二 hay 两?'
+        - 'Nói bạn không có mèo nhưng có chó.'
+        - 'Hỏi tuổi một em bé, rồi hỏi tuổi bố của một người bạn.'
+      model:
+        - zh.sentence.task.hsk1.u02.1
+        - zh.sentence.task.hsk1.u02.2
+        - zh.sentence.task.hsk1.u02.3
+        - zh.sentence.ni-ji-sui
+        - zh.sentence.ni-baba-duo-da
     status: reviewed
     lessons:
       - key: zh.hsk1.u02.l01
@@ -167,6 +179,24 @@ grammar:
       - zh.sentence.ni-baba-duo-da
 
 sentences:
+  - key: zh.sentence.task.hsk1.u02.1
+    status: reviewed
+    source: ai
+    text: '我家有两个人，我和我妈妈。'
+    reading: 'Wǒ jiā yǒu liǎng gè rén, wǒ hé wǒ māma.'
+    translationVi: 'Nhà tôi có hai người, tôi và mẹ tôi.'
+  - key: zh.sentence.task.hsk1.u02.2
+    status: reviewed
+    source: ai
+    text: '一，二，三，二。'
+    reading: 'Yī, èr, sān, èr.'
+    translationVi: 'Một, hai, ba, hai.'
+  - key: zh.sentence.task.hsk1.u02.3
+    status: reviewed
+    source: ai
+    text: '我没有猫，我有狗。'
+    reading: 'Wǒ méiyǒu māo, wǒ yǒu gǒu.'
+    translationVi: 'Tôi không có mèo, tôi có chó.'
   - key: zh.sentence.wo-jia-you-liang-ge-ren
     status: reviewed
     source: ai
@@ -437,6 +467,16 @@ passages:
     lesson: zh.hsk1.u02.l01
     kind: reading
     title: Nhà tôi
+    gist:
+      - 'Gia đình bốn người của người kể'
+      - 'Trường học của người kể'
+      - 'Một ngày đi khám bệnh'
+      - 'Hai người hỏi về nghề và quê'
+    question: 'Ai trong nhà đi làm?'
+    answers:
+      - 'Cả bố và mẹ'
+      - 'Chỉ bố'
+      - 'Chỉ mẹ'
     status: reviewed
     source: ai
     lines:
@@ -447,6 +487,16 @@ passages:
     lesson: zh.hsk1.u02.l02
     kind: dialogue
     title: Bạn có thú cưng không?
+    gist:
+      - 'Hai người nói về chó và mèo'
+      - 'Hai người đi mua chó'
+      - 'Hai người tìm con mèo lạc'
+      - 'Thời tiết hôm nay và ngày mai'
+    question: 'Ai có mèo?'
+    answers:
+      - 'Bạn của Wang'
+      - 'Lan'
+      - 'Wang'
     status: reviewed
     source: ai
     lines:
@@ -459,6 +509,16 @@ passages:
     lesson: zh.hsk1.u02.l03
     kind: dialogue
     title: Trong phòng
+    gist:
+      - 'Wang hỏi về các đồ vật'
+      - 'Wang mua máy tính'
+      - 'Lan tìm cái cốc'
+      - 'Hai người lần đầu gặp nhau'
+    question: 'Cái cốc là của ai?'
+    answers:
+      - 'Của Lan'
+      - 'Của Wang'
+      - 'Không rõ'
     status: reviewed
     source: ai
     lines:

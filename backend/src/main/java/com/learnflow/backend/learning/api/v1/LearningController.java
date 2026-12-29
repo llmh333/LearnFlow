@@ -3,6 +3,7 @@ package com.learnflow.backend.learning.api.v1;
 import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.web.ApiPaths;
 import com.learnflow.backend.curriculum.domain.KanaScript;
+import com.learnflow.backend.curriculum.dto.response.UnitTaskResponse;
 import com.learnflow.backend.learning.GrammarBookService;
 import com.learnflow.backend.learning.LearningService;
 import com.learnflow.backend.learning.ProgressService;
@@ -139,6 +140,14 @@ public class LearningController {
             @Valid @RequestBody TestOutRequest request) {
         return learningService.testOutUnit(
                 userId, courseKey, unitKey, request.score(), request.durationSeconds());
+    }
+
+    @GetMapping(ApiPaths.V1.Learning.UNIT_TASK)
+    public UnitTaskResponse unitTask(
+            @AuthenticationPrincipal Long userId,
+            @PathVariable String courseKey,
+            @PathVariable String unitKey) {
+        return learningService.getUnitTask(userId, courseKey, unitKey);
     }
 
     /** {@code ?script=hiragana|katakana}. */

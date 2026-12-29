@@ -207,7 +207,7 @@ words:
     meaningsEn: ["hour"]
     partOfSpeech: ["noun"]
     level: "a1"
-    note: "Chữ h câm: đọc như our."
+    note: "Chữ h câm: đọc như our. There are sixty minutes in an hour: học cả cụm there are (có) như một câu mẫu, chương 7 sẽ dạy kỹ."
   - key: "en.word.minute"
     status: "reviewed"
     source: "wiktionary"
@@ -374,6 +374,7 @@ words:
     meaningsEn: ["week"]
     partOfSpeech: ["noun"]
     level: "a1"
+    note: 'There are seven days in a week: học cả cụm there are (có) như một câu mẫu, chương 7 sẽ dạy kỹ.'
   - key: "en.word.today"
     status: "reviewed"
     source: "wiktionary"

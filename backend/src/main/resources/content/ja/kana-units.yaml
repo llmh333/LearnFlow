@@ -9,6 +9,22 @@ units:
     canDo:
       - 'Đọc và viết được 46 chữ Hiragana cơ bản.'
       - 'Đọc được những từ ngắn viết bằng Hiragana, như さくら, ねこ.'
+    task:
+      steps:
+        - 'Đọc to từng từ, mỗi chữ một nhịp: さかな, ひと, ほし, まくら, ふね.'
+        - 'Nghe rồi viết lại từng từ bằng Hiragana. Chữ ん cũng là một nhịp.'
+      listen:
+        - ja.sentence.task.kana.u01.1
+        - ja.sentence.task.kana.u01.2
+        - ja.sentence.task.kana.u01.3
+        - ja.sentence.task.kana.u01.4
+        - ja.sentence.task.kana.u01.5
+      model:
+        - ja.sentence.task.kana.u01.6
+        - ja.sentence.task.kana.u01.7
+        - ja.sentence.task.kana.u01.8
+        - ja.sentence.task.kana.u01.9
+        - ja.sentence.task.kana.u01.10
     status: reviewed
     lessons:
       - key: ja.kana.u01.l01
@@ -105,6 +121,22 @@ units:
     canDo:
       - 'Đọc được Hiragana có dấu ゛ và ゜ (が, ざ, ぱ…).'
       - 'Phân biệt được か/が, は/ば/ぱ khi đọc và khi nghe.'
+    task:
+      steps:
+        - 'Đọc to từng nhóm: か–が, は–ば–ぱ, た–だ.'
+        - 'Đọc to: みず, えんぴつ, でんわ. Riêng つづく viết づ chứ không viết ず.'
+        - 'Nghe rồi viết lại từng từ. Chú ý chữ nào có dấu.'
+      listen:
+        - ja.sentence.task.kana.u02.1
+        - ja.sentence.task.kana.u02.2
+        - ja.sentence.task.kana.u02.3
+        - ja.sentence.task.kana.u02.4
+        - ja.sentence.task.kana.u02.5
+      model:
+        - ja.sentence.task.kana.u02.6
+        - ja.sentence.task.kana.u02.7
+        - ja.sentence.task.kana.u02.8
+        - ja.sentence.task.kana.u02.9
     status: reviewed
     lessons:
       - key: ja.kana.u02.l01
@@ -160,6 +192,22 @@ units:
     canDo:
       - 'Đọc được âm ghép Hiragana như きゃ, しゅ, ちょ.'
       - 'Đọc được những từ có âm ghép như おちゃ, じしょ.'
+    task:
+      steps:
+        - 'Đọc to từng cặp và vỗ tay theo nhịp: きゃ (1 nhịp) – きや (2 nhịp), しゅ (1 nhịp) – しゆ (2 nhịp).'
+        - 'Đọc to: りょこう, しゅみ, でんしゃ, ちゅうごく.'
+        - 'Nghe rồi viết lại. Chữ nhỏ và chữ lớn cho hai từ khác nhau.'
+      listen:
+        - ja.sentence.task.kana.u03.1
+        - ja.sentence.task.kana.u03.2
+        - ja.sentence.task.kana.u03.3
+        - ja.sentence.task.kana.u03.4
+        - ja.sentence.task.kana.u03.5
+      model:
+        - ja.sentence.task.kana.u03.6
+        - ja.sentence.task.kana.u03.7
+        - ja.sentence.task.kana.u03.8
+        - ja.sentence.task.kana.u03.9
     status: reviewed
     lessons:
       - key: ja.kana.u03.l01
@@ -237,6 +285,25 @@ units:
     canDo:
       - 'Đọc và viết được 46 chữ Katakana cơ bản.'
       - 'Đọc được tên nước viết bằng Katakana cơ bản, như タイ, ロシア.'
+    task:
+      steps:
+        - 'Đọc to, xen kẽ hai bộ chữ: トマト, さくら, カメラ, ねこ, ネクタイ.'
+        - 'Nhìn kỹ các chữ dễ nhầm (シ–ツ, ソ–ン) rồi đọc: ツナ, シルク, ソロ, メロン.'
+        - 'Nghe rồi viết lại bằng Katakana.'
+      listen:
+        - ja.sentence.task.kana.u04.1
+        - ja.sentence.task.kana.u04.2
+        - ja.sentence.task.kana.u04.3
+        - ja.sentence.task.kana.u04.4
+        - ja.sentence.task.kana.u04.5
+      model:
+        - ja.sentence.task.kana.u04.6
+        - ja.sentence.task.kana.u04.7
+        - ja.sentence.task.kana.u04.8
+        - ja.sentence.task.kana.u04.9
+        - ja.sentence.task.kana.u04.10
+        - ja.sentence.task.kana.u04.11
+        - ja.sentence.task.kana.u04.12
     status: reviewed
     lessons:
       - key: ja.kana.u04.l01
@@ -333,6 +400,21 @@ units:
     canDo:
       - 'Đọc được Katakana có dấu ゛ và ゜ (ガ, ザ, パ…).'
       - 'Đọc được từ mượn như テレビ, ペン.'
+    task:
+      steps:
+        - 'Nghe rồi viết lại bằng Katakana. Hai từ đầu chỉ khác nhau ở dấu.'
+        - 'Đọc to: ピアノ, ラジオ, ズボン, ゴルフ.'
+      listen:
+        - ja.sentence.task.kana.u05.1
+        - ja.sentence.task.kana.u05.2
+        - ja.sentence.task.kana.u05.3
+        - ja.sentence.task.kana.u05.4
+        - ja.sentence.task.kana.u05.5
+      model:
+        - ja.sentence.task.kana.u05.6
+        - ja.sentence.task.kana.u05.7
+        - ja.sentence.task.kana.u05.8
+        - ja.sentence.task.kana.u05.9
     status: reviewed
     lessons:
       - key: ja.kana.u05.l01
@@ -388,6 +470,20 @@ units:
     canDo:
       - 'Đọc được âm ghép Katakana như キャ, シュ, チョ.'
       - 'Đọc được từ mượn có âm ghép như シャツ, ジャム.'
+    task:
+      steps:
+        - 'Đọc to từng cặp: キャ (1 nhịp) – キヤ (2 nhịp), シュ (1 nhịp) – シユ (2 nhịp).'
+        - 'Đọc to: キャベツ, シャンプー, メニュー.'
+        - 'Nghe rồi viết lại bằng Katakana. Chữ nhỏ ャ, ョ đi liền với chữ trước, tính chung một nhịp.'
+      listen:
+        - ja.sentence.task.kana.u06.1
+        - ja.sentence.task.kana.u06.2
+        - ja.sentence.task.kana.u06.3
+        - ja.sentence.task.kana.u06.4
+      model:
+        - ja.sentence.task.kana.u06.5
+        - ja.sentence.task.kana.u06.6
+        - ja.sentence.task.kana.u06.7
     status: reviewed
     lessons:
       - key: ja.kana.u06.l01
@@ -457,6 +553,342 @@ units:
           - ja.sentence.kana-word-konpyuuta
 
 sentences:
+  - key: ja.sentence.task.kana.u06.1
+    status: reviewed
+    source: ai
+    text: 'チャンス'
+    reading: 'チャンス'
+    translationVi: 'cơ hội'
+  - key: ja.sentence.task.kana.u06.2
+    status: reviewed
+    source: ai
+    text: 'ジョギング'
+    reading: 'ジョギング'
+    translationVi: 'chạy bộ'
+  - key: ja.sentence.task.kana.u06.3
+    status: reviewed
+    source: ai
+    text: 'キャラメル'
+    reading: 'キャラメル'
+    translationVi: 'kẹo caramel'
+  - key: ja.sentence.task.kana.u06.4
+    status: reviewed
+    source: ai
+    text: 'ジャズ'
+    reading: 'ジャズ'
+    translationVi: 'nhạc jazz'
+  - key: ja.sentence.task.kana.u06.5
+    status: reviewed
+    source: ai
+    text: 'キャベツ'
+    reading: 'キャベツ'
+    translationVi: 'bắp cải'
+  - key: ja.sentence.task.kana.u06.6
+    status: reviewed
+    source: ai
+    text: 'シャンプー'
+    reading: 'シャンプー'
+    translationVi: 'dầu gội'
+  - key: ja.sentence.task.kana.u06.7
+    status: reviewed
+    source: ai
+    text: 'メニュー'
+    reading: 'メニュー'
+    translationVi: 'thực đơn'
+  - key: ja.sentence.task.kana.u05.1
+    status: reviewed
+    source: ai
+    text: 'バス'
+    reading: 'バス'
+    translationVi: 'xe buýt'
+  - key: ja.sentence.task.kana.u05.2
+    status: reviewed
+    source: ai
+    text: 'パス'
+    reading: 'パス'
+    translationVi: 'vé, thẻ'
+  - key: ja.sentence.task.kana.u05.3
+    status: reviewed
+    source: ai
+    text: 'ガス'
+    reading: 'ガス'
+    translationVi: 'khí ga'
+  - key: ja.sentence.task.kana.u05.4
+    status: reviewed
+    source: ai
+    text: 'ペンギン'
+    reading: 'ペンギン'
+    translationVi: 'chim cánh cụt'
+  - key: ja.sentence.task.kana.u05.5
+    status: reviewed
+    source: ai
+    text: 'ドア'
+    reading: 'ドア'
+    translationVi: 'cửa'
+  - key: ja.sentence.task.kana.u05.6
+    status: reviewed
+    source: ai
+    text: 'ピアノ'
+    reading: 'ピアノ'
+    translationVi: 'đàn piano'
+  - key: ja.sentence.task.kana.u05.7
+    status: reviewed
+    source: ai
+    text: 'ラジオ'
+    reading: 'ラジオ'
+    translationVi: 'đài radio'
+  - key: ja.sentence.task.kana.u05.8
+    status: reviewed
+    source: ai
+    text: 'ズボン'
+    reading: 'ズボン'
+    translationVi: 'quần dài'
+  - key: ja.sentence.task.kana.u05.9
+    status: reviewed
+    source: ai
+    text: 'ゴルフ'
+    reading: 'ゴルフ'
+    translationVi: 'môn gôn'
+  - key: ja.sentence.task.kana.u04.1
+    status: reviewed
+    source: ai
+    text: 'アイス'
+    reading: 'アイス'
+    translationVi: 'kem'
+  - key: ja.sentence.task.kana.u04.2
+    status: reviewed
+    source: ai
+    text: 'ミルク'
+    reading: 'ミルク'
+    translationVi: 'sữa'
+  - key: ja.sentence.task.kana.u04.3
+    status: reviewed
+    source: ai
+    text: 'テスト'
+    reading: 'テスト'
+    translationVi: 'bài kiểm tra'
+  - key: ja.sentence.task.kana.u04.4
+    status: reviewed
+    source: ai
+    text: 'ワイン'
+    reading: 'ワイン'
+    translationVi: 'rượu vang'
+  - key: ja.sentence.task.kana.u04.5
+    status: reviewed
+    source: ai
+    text: 'ホテル'
+    reading: 'ホテル'
+    translationVi: 'khách sạn'
+  - key: ja.sentence.task.kana.u04.6
+    status: reviewed
+    source: ai
+    text: 'トマト'
+    reading: 'トマト'
+    translationVi: 'cà chua'
+  - key: ja.sentence.task.kana.u04.7
+    status: reviewed
+    source: ai
+    text: 'カメラ'
+    reading: 'カメラ'
+    translationVi: 'máy ảnh'
+  - key: ja.sentence.task.kana.u04.8
+    status: reviewed
+    source: ai
+    text: 'ネクタイ'
+    reading: 'ネクタイ'
+    translationVi: 'cà vạt'
+  - key: ja.sentence.task.kana.u04.9
+    status: reviewed
+    source: ai
+    text: 'ツナ'
+    reading: 'ツナ'
+    translationVi: 'cá ngừ'
+  - key: ja.sentence.task.kana.u04.10
+    status: reviewed
+    source: ai
+    text: 'シルク'
+    reading: 'シルク'
+    translationVi: 'lụa'
+  - key: ja.sentence.task.kana.u04.11
+    status: reviewed
+    source: ai
+    text: 'ソロ'
+    reading: 'ソロ'
+    translationVi: 'độc tấu'
+  - key: ja.sentence.task.kana.u04.12
+    status: reviewed
+    source: ai
+    text: 'メロン'
+    reading: 'メロン'
+    translationVi: 'dưa lưới'
+  - key: ja.sentence.task.kana.u03.1
+    status: reviewed
+    source: ai
+    text: 'きゃく'
+    reading: 'きゃく'
+    translationVi: 'khách'
+  - key: ja.sentence.task.kana.u03.2
+    status: reviewed
+    source: ai
+    text: 'きやく'
+    reading: 'きやく'
+    translationVi: 'điều khoản'
+  - key: ja.sentence.task.kana.u03.3
+    status: reviewed
+    source: ai
+    text: 'りょう'
+    reading: 'りょう'
+    translationVi: 'ký túc xá'
+  - key: ja.sentence.task.kana.u03.4
+    status: reviewed
+    source: ai
+    text: 'りよう'
+    reading: 'りよう'
+    translationVi: 'sử dụng'
+  - key: ja.sentence.task.kana.u03.5
+    status: reviewed
+    source: ai
+    text: 'かいしゃ'
+    reading: 'かいしゃ'
+    translationVi: 'công ty'
+  - key: ja.sentence.task.kana.u03.6
+    status: reviewed
+    source: ai
+    text: 'りょこう'
+    reading: 'りょこう'
+    translationVi: 'du lịch'
+  - key: ja.sentence.task.kana.u03.7
+    status: reviewed
+    source: ai
+    text: 'しゅみ'
+    reading: 'しゅみ'
+    translationVi: 'sở thích'
+  - key: ja.sentence.task.kana.u03.8
+    status: reviewed
+    source: ai
+    text: 'でんしゃ'
+    reading: 'でんしゃ'
+    translationVi: 'tàu điện'
+  - key: ja.sentence.task.kana.u03.9
+    status: reviewed
+    source: ai
+    text: 'ちゅうごく'
+    reading: 'ちゅうごく'
+    translationVi: 'Trung Quốc'
+  - key: ja.sentence.task.kana.u02.1
+    status: reviewed
+    source: ai
+    text: 'かぎ'
+    reading: 'かぎ'
+    translationVi: 'chìa khoá'
+  - key: ja.sentence.task.kana.u02.2
+    status: reviewed
+    source: ai
+    text: 'かき'
+    reading: 'かき'
+    translationVi: 'quả hồng'
+  - key: ja.sentence.task.kana.u02.3
+    status: reviewed
+    source: ai
+    text: 'ぶた'
+    reading: 'ぶた'
+    translationVi: 'con lợn'
+  - key: ja.sentence.task.kana.u02.4
+    status: reviewed
+    source: ai
+    text: 'ふた'
+    reading: 'ふた'
+    translationVi: 'cái nắp'
+  - key: ja.sentence.task.kana.u02.5
+    status: reviewed
+    source: ai
+    text: 'かばん'
+    reading: 'かばん'
+    translationVi: 'cái cặp'
+  - key: ja.sentence.task.kana.u02.6
+    status: reviewed
+    source: ai
+    text: 'みず'
+    reading: 'みず'
+    translationVi: 'nước'
+  - key: ja.sentence.task.kana.u02.7
+    status: reviewed
+    source: ai
+    text: 'えんぴつ'
+    reading: 'えんぴつ'
+    translationVi: 'bút chì'
+  - key: ja.sentence.task.kana.u02.8
+    status: reviewed
+    source: ai
+    text: 'でんわ'
+    reading: 'でんわ'
+    translationVi: 'điện thoại'
+  - key: ja.sentence.task.kana.u02.9
+    status: reviewed
+    source: ai
+    text: 'つづく'
+    reading: 'つづく'
+    translationVi: 'tiếp tục'
+  - key: ja.sentence.task.kana.u01.1
+    status: reviewed
+    source: ai
+    text: 'うみ'
+    reading: 'うみ'
+    translationVi: 'biển'
+  - key: ja.sentence.task.kana.u01.2
+    status: reviewed
+    source: ai
+    text: 'やま'
+    reading: 'やま'
+    translationVi: 'núi'
+  - key: ja.sentence.task.kana.u01.3
+    status: reviewed
+    source: ai
+    text: 'てんき'
+    reading: 'てんき'
+    translationVi: 'thời tiết'
+  - key: ja.sentence.task.kana.u01.4
+    status: reviewed
+    source: ai
+    text: 'みせ'
+    reading: 'みせ'
+    translationVi: 'cửa hàng'
+  - key: ja.sentence.task.kana.u01.5
+    status: reviewed
+    source: ai
+    text: 'かわ'
+    reading: 'かわ'
+    translationVi: 'sông'
+  - key: ja.sentence.task.kana.u01.6
+    status: reviewed
+    source: ai
+    text: 'さかな'
+    reading: 'さかな'
+    translationVi: 'con cá'
+  - key: ja.sentence.task.kana.u01.7
+    status: reviewed
+    source: ai
+    text: 'ひと'
+    reading: 'ひと'
+    translationVi: 'người'
+  - key: ja.sentence.task.kana.u01.8
+    status: reviewed
+    source: ai
+    text: 'ほし'
+    reading: 'ほし'
+    translationVi: 'ngôi sao'
+  - key: ja.sentence.task.kana.u01.9
+    status: reviewed
+    source: ai
+    text: 'まくら'
+    reading: 'まくら'
+    translationVi: 'cái gối'
+  - key: ja.sentence.task.kana.u01.10
+    status: reviewed
+    source: ai
+    text: 'ふね'
+    reading: 'ふね'
+    translationVi: 'con thuyền'
   - key: ja.sentence.kana-word-konpyuuta
     status: reviewed
     source: ai

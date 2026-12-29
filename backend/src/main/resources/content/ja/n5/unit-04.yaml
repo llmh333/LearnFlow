@@ -7,6 +7,20 @@ units:
     canDo:
       - "Hỏi được giờ bằng 「今は何時ですか」 và nói giờ như 「今は三時半です」."
       - "Nói được hôm nay, ngày mai, hôm qua là thứ mấy: 「明日は火曜日です」."
+    task:
+      steps:
+        - 'Nghe ba câu. Ghi lại thứ và giờ.'
+        - 'Bây giờ là ngày hôm sau của ngày trong bài nghe. Nói lại hôm qua, hôm nay và ngày mai là thứ mấy.'
+        - 'Đọc to: 四時, 七時, 九時.'
+      listen:
+        - ja.sentence.task.n5.u04.1
+        - ja.sentence.task.n5.u04.2
+        - ja.sentence.task.n5.u04.3
+      model:
+        - ja.sentence.task.n5.u04.4
+        - ja.sentence.kyou-kinyoubi
+        - ja.sentence.ashita-doyoubi
+        - ja.sentence.task.n5.u04.7
     status: reviewed
     lessons:
       - key: ja.n5.u04.l01
@@ -69,6 +83,7 @@ units:
           - ja.sentence.asa-shichiji
           - ja.sentence.yoru-kuji
           - ja.sentence.hiru-ichiji
+          - ja.sentence.ashita-wa-mokuyoubi-desu
       - key: ja.n5.u04.l03
         title: 'Chữ Hán: số từ 1 đến 10'
         status: reviewed
@@ -143,6 +158,48 @@ grammar:
       - ja.sentence.kinou-nichiyoubi-deshita
       - ja.sentence.kinou-suiyoubi-deshita-ka
 sentences:
+  - key: ja.sentence.ashita-wa-mokuyoubi-desu
+    status: reviewed
+    source: ai
+    text: '明日は木曜日です。'
+    reading: 'あしたはもくようびです。'
+    furigana: '明日[あした]は木曜日[もくようび]です。'
+    translationVi: 'Ngày mai là thứ Năm.'
+  - key: ja.sentence.task.n5.u04.1
+    status: reviewed
+    source: ai
+    text: '昨日は水曜日でした。'
+    reading: 'きのうはすいようびでした。'
+    furigana: '昨日[きのう]は水曜日[すいようび]でした。'
+    translationVi: 'Hôm qua là thứ Tư.'
+  - key: ja.sentence.task.n5.u04.2
+    status: reviewed
+    source: ai
+    text: '今日は木曜日です。'
+    reading: 'きょうはもくようびです。'
+    furigana: '今日[きょう]は木曜日[もくようび]です。'
+    translationVi: 'Hôm nay là thứ Năm.'
+  - key: ja.sentence.task.n5.u04.3
+    status: reviewed
+    source: ai
+    text: '今は四時半です。'
+    reading: 'いまはよじはんです。'
+    furigana: '今[いま]は四時半[よじはん]です。'
+    translationVi: 'Bây giờ là bốn giờ rưỡi.'
+  - key: ja.sentence.task.n5.u04.4
+    status: reviewed
+    source: ai
+    text: '昨日は木曜日でした。'
+    reading: 'きのうはもくようびでした。'
+    furigana: '昨日[きのう]は木曜日[もくようび]でした。'
+    translationVi: 'Hôm qua là thứ Năm.'
+  - key: ja.sentence.task.n5.u04.7
+    status: reviewed
+    source: ai
+    text: '四時、七時、九時。'
+    reading: 'よじ、しちじ、くじ。'
+    furigana: '四時[よじ]、七時[しちじ]、九時[くじ]。'
+    translationVi: 'Bốn giờ, bảy giờ, chín giờ.'
   - key: ja.sentence.ima-nanji
     status: reviewed
     source: learnflow
@@ -586,6 +643,16 @@ passages:
     lesson: ja.n5.u04.l01
     kind: dialogue
     title: Mấy giờ rồi?
+    gist:
+      - 'Mai hỏi giờ hiện tại'
+      - 'Mai hẹn giờ gặp'
+      - 'Mai hỏi giờ tàu chạy'
+      - 'Mai hỏi giá hai món đồ'
+    question: 'Bây giờ là mấy giờ?'
+    answers:
+      - '3 giờ 30'
+      - '3 giờ'
+      - '4 giờ 30'
     status: reviewed
     source: ai
     lines:
@@ -596,6 +663,16 @@ passages:
     lesson: ja.n5.u04.l02
     kind: dialogue
     title: Thứ mấy?
+    gist:
+      - 'Hai người nói về thứ trong tuần'
+      - 'Hai người nói về giờ học'
+      - 'Hai người nói về sinh nhật'
+      - 'Mai hỏi Tanaka gặp và đi chơi với ai'
+    question: 'Ngày mai là thứ mấy?'
+    answers:
+      - 'Thứ Bảy'
+      - 'Thứ Sáu'
+      - 'Chủ nhật'
     status: reviewed
     source: ai
     lines:

@@ -44,7 +44,7 @@ export function SkillExerciseView({
     case 'passage':
       return (
         <Flex vertical gap={20} className="w-full">
-          <PassageReader passage={exercise.passage} />
+          <PassageReader passage={exercise.passage} startPlain={exercise.review} />
           <Button type="button" variant="primary" onClick={() => onDone(null)}>
             Tiếp tục
           </Button>
@@ -54,9 +54,7 @@ export function SkillExerciseView({
       return (
         <ChoiceQuestion
           prompt={<PassageLines passage={exercise.passage} />}
-          instruction={
-            exercise.speaker ? `${exercise.speaker} nói gì?` : 'Bài đọc có nói điều nào?'
-          }
+          instruction={exercise.instruction}
           options={exercise.options}
           answer={exercise.answer}
           onAnswer={scored}

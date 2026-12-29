@@ -8,6 +8,17 @@ units:
     canDo:
       - 'Chào được theo thời điểm trong ngày, cảm ơn và xin lỗi.'
       - 'Tự giới thiệu được bằng はじめまして và 「わたしは〜です」: mình là người nước nào (ベトナム人), là học sinh hay giáo viên.'
+    task:
+      steps:
+        - 'Buổi trưa bạn gặp một người Nhật lần đầu. Chào, nói tên và quốc tịch của bạn.'
+        - 'Đến lúc ra về, chào tạm biệt.'
+        - 'Đọc to: 先生, 学生, 日本人.'
+      model:
+        - ja.sentence.task.n5.u01.1
+        - ja.sentence.task.n5.u01.2
+        - ja.sentence.yoroshiku-onegaishimasu
+        - ja.sentence.sayounara
+        - ja.sentence.task.n5.u01.5
     status: reviewed
     lessons:
       - key: ja.n5.u01.l01
@@ -187,6 +198,26 @@ grammar:
     level: n5
 
 sentences:
+  - key: ja.sentence.task.n5.u01.1
+    status: reviewed
+    source: ai
+    text: 'こんにちは。はじめまして。'
+    reading: 'こんにちは。はじめまして。'
+    translationVi: 'Xin chào. Rất vui được gặp bạn.'
+  - key: ja.sentence.task.n5.u01.2
+    status: reviewed
+    source: ai
+    text: '私はランです。ベトナム人です。'
+    reading: 'わたしはランです。ベトナムじんです。'
+    furigana: '私[わたし]はランです。ベトナム人[じん]です。'
+    translationVi: 'Tôi là Lan. Tôi là người Việt Nam.'
+  - key: ja.sentence.task.n5.u01.5
+    status: reviewed
+    source: ai
+    text: '先生、学生、日本人。'
+    reading: 'せんせい、がくせい、にほんじん。'
+    furigana: '先生[せんせい]、学生[がくせい]、日本人[にほんじん]。'
+    translationVi: 'Giáo viên, sinh viên, người Nhật.'
   - key: ja.sentence.watashi-wa-gakusei-desu
     status: reviewed
     source: ai

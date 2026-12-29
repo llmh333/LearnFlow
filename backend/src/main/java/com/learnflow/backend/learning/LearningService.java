@@ -16,6 +16,7 @@ import com.learnflow.backend.curriculum.dto.response.KanaResponse;
 import com.learnflow.backend.curriculum.dto.response.LessonContentResponse;
 import com.learnflow.backend.curriculum.dto.response.PassageResponse;
 import com.learnflow.backend.curriculum.dto.response.SentenceItemResponse;
+import com.learnflow.backend.curriculum.dto.response.UnitTaskResponse;
 import com.learnflow.backend.curriculum.dto.response.WordItemResponse;
 import com.learnflow.backend.learning.domain.ActivityLog;
 import com.learnflow.backend.learning.domain.ActivityType;
@@ -298,6 +299,17 @@ public class LearningService {
                         lessons.stream().flatMap(l -> l.grammar().stream()).toList()));
     }
 
+    /** The task closing a unit (D115); 409 until every lesson of the unit is done. */
+    @Transactional(readOnly = true)
+    public UnitTaskResponse getUnitTask(Long userId, String courseKey, String unitKey) {
+        Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
+        UnitResponse unit = findUnit(loaded, unitKey);
+        if (!unit.lessons().stream().allMatch(l -> loaded.states().get(l.id()).isDone())) {
+            throw new ConflictException("Unit not finished yet: " + unitKey);
+        }
+        return curriculumService.getUnitTask(unitKey);
+    }
+
     /**
      * Skips every lesson of a unit after a passed placement test. Its items get cards that start in
      * review, so they come back soon to confirm. Not counted against the daily new-item limit.
@@ -508,12 +520,15 @@ public class LearningService {
         return new Loaded(course, LessonUnlocker.states(lessonIds, statuses), progress);
     }
 
+    private static UnitResponse findUnit(Loaded loaded, String unitKey) {
+        return loaded.course().units().stream()
+                .filter(u -> u.key().equals(unitKey))
+                .findFirst()
+                .orElseThrow(() -> new NotFoundException("Unit not found: " + unitKey));
+    }
+
     private static UnitResponse testableUnit(Loaded loaded, String unitKey) {
-        UnitResponse unit =
-                loaded.course().units().stream()
-                        .filter(u -> u.key().equals(unitKey))
-                        .findFirst()
-                        .orElseThrow(() -> new NotFoundException("Unit not found: " + unitKey));
+        UnitResponse unit = findUnit(loaded, unitKey);
         if (!canTestOut(unit, loaded.states())) {
             throw new ConflictException("Unit is locked or already done: " + unitKey);
         }

@@ -193,6 +193,7 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
     @Test
     void passingThePlacementTest_skipsTheWholeUnit() {
         String token = register();
+        unitTask(token).expectStatus().isEqualTo(409);
 
         client().get()
                 .uri(COURSE + "/units/ja.kana.u01/test")
@@ -222,6 +223,23 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
         assertThat(result.testedOutLessonKeys()).hasSize(10);
         assertThat(result.nextLessonKey()).isEqualTo("ja.kana.u02.l01");
 
+        // The task closing the unit is open now (D115), its sentences in the order written.
+        unitTask(token)
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.steps.length()")
+                .isEqualTo(2)
+                .jsonPath("$.listen[0].text")
+                .isEqualTo("うみ")
+                .jsonPath("$.model[4].text")
+                .isEqualTo("ふね");
+        client().get()
+                .uri(COURSE + "/units/ja.kana.u01/task")
+                .exchange()
+                .expectStatus()
+                .isUnauthorized();
+
         // 46 tested-out kana must not use up the daily limit of 10 new items.
         client().post()
                 .uri("/api/v1/learning/lessons/ja.kana.u02.l01/complete")
@@ -230,6 +248,13 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
                 .exchange()
                 .expectStatus()
                 .isOk();
+    }
+
+    private RestTestClient.ResponseSpec unitTask(String token) {
+        return client().get()
+                .uri(COURSE + "/units/ja.kana.u01/task")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .exchange();
     }
 
     @Test

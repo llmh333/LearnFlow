@@ -11,6 +11,9 @@ export interface QuizQuestion {
 
 export const OPTION_COUNT = 4
 
+/** Wrong options for a lesson too short to fill them with its own kana. */
+const SPARE_ROMAJI = ['a', 'i', 'u', 'ka', 'na', 'ra', 'wa']
+
 /** Fisher–Yates with an injectable random source so tests are deterministic. */
 export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
   const result = [...items]
@@ -34,10 +37,16 @@ export function buildRomajiQuiz(
   return shuffle(kana, random)
     .slice(0, count)
     .map((k) => {
-      const distractors = shuffle(
-        [...new Set(pool.map((p) => p.romaji))].filter((r) => r !== k.romaji),
-        random,
-      ).slice(0, OPTION_COUNT - 1)
+      const own = new Set(pool.map((p) => p.romaji))
+      const distractors = [
+        ...shuffle([...own], random),
+        ...shuffle(
+          SPARE_ROMAJI.filter((r) => !own.has(r)),
+          random,
+        ),
+      ]
+        .filter((r) => r !== k.romaji)
+        .slice(0, OPTION_COUNT - 1)
       return { kana: k, options: shuffle([k.romaji, ...distractors], random) }
     })
 }

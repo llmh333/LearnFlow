@@ -233,7 +233,10 @@ class PracticeServiceTest {
                         List.of(
                                 new LineResponse("Mai", sentence(1)),
                                 new LineResponse("Tanaka", sentence(2)),
-                                new LineResponse("Mai", sentence(3))));
+                                new LineResponse("Mai", sentence(3))),
+                        List.of(),
+                        null,
+                        List.of());
         when(learningService.practicePool(1L))
                 .thenReturn(
                         new PracticePoolResponse(

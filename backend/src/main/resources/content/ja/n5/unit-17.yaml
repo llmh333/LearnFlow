@@ -7,6 +7,19 @@ units:
     canDo:
       - "Nói được mình đi bằng gì: 「電車で会社へ行きます」."
       - "Hỏi và chỉ đường được: 「信号を左に曲がります」「橋を渡ります」."
+    task:
+      steps:
+        - 'Bạn muốn đọc sách. Nghe chỉ đường và cho biết nơi cần đến ở bên trái hay bên phải.'
+        - 'Kể lại đường đi cho người khác, bắt đầu bằng việc lên xe buýt ở nhà ga.'
+        - 'Nói bạn đến đó để làm gì.'
+      listen:
+        - ja.sentence.task.n5.u17.1
+        - ja.sentence.task.n5.u17.2
+      model:
+        - ja.sentence.task.n5.u17.3
+        - ja.sentence.task.n5.u17.4
+        - ja.sentence.task.n5.u17.5
+        - ja.sentence.task.n5.u17.6
     status: reviewed
     lessons:
       - key: ja.n5.u17.l01
@@ -201,6 +214,48 @@ grammar:
       - ja.sentence.honya-e-jisho-wo-kaini-ikimashita
       - ja.sentence.tomodachi-to-depaato-e-kaimono-ni-ikimashita
 sentences:
+  - key: ja.sentence.task.n5.u17.1
+    status: reviewed
+    source: ai
+    text: 'この道をまっすぐ行きます。信号を右に曲がります。'
+    reading: 'このみちをまっすぐいきます。しんごうをみぎにまがります。'
+    furigana: 'この道[みち]をまっすぐ行[い]きます。信号[しんごう]を右[みぎ]に曲[ま]がります。'
+    translationVi: 'Đi thẳng đường này. Rẽ phải ở đèn giao thông.'
+  - key: ja.sentence.task.n5.u17.2
+    status: reviewed
+    source: ai
+    text: '橋を渡ります。左に銀行、右に図書館があります。'
+    reading: 'はしをわたります。ひだりにぎんこう、みぎにとしょかんがあります。'
+    furigana: '橋[はし]を渡[わた]ります。左[ひだり]に銀行[ぎんこう]、右[みぎ]に図書館[としょかん]があります。'
+    translationVi: 'Đi qua cầu. Bên trái có ngân hàng, bên phải có thư viện.'
+  - key: ja.sentence.task.n5.u17.3
+    status: reviewed
+    source: ai
+    text: '図書館は右です。'
+    reading: 'としょかんはみぎです。'
+    furigana: '図書館[としょかん]は右[みぎ]です。'
+    translationVi: 'Thư viện ở bên phải.'
+  - key: ja.sentence.task.n5.u17.4
+    status: reviewed
+    source: ai
+    text: '駅でバスに乗ります。'
+    reading: 'えきでバスにのります。'
+    furigana: '駅[えき]でバスに乗[の]ります。'
+    translationVi: 'Tôi lên xe buýt ở nhà ga.'
+  - key: ja.sentence.task.n5.u17.5
+    status: reviewed
+    source: ai
+    text: 'この道をまっすぐ行きます。信号を右に曲がります。それから、橋を渡ります。'
+    reading: 'このみちをまっすぐいきます。しんごうをみぎにまがります。それから、はしをわたります。'
+    furigana: 'この道[みち]をまっすぐ行[い]きます。信号[しんごう]を右[みぎ]に曲[ま]がります。それから、橋[はし]を渡[わた]ります。'
+    translationVi: 'Đi thẳng đường này. Rẽ phải ở đèn giao thông. Sau đó đi qua cầu.'
+  - key: ja.sentence.task.n5.u17.6
+    status: reviewed
+    source: ai
+    text: '図書館へ本を読みに行きます。'
+    reading: 'としょかんへほんをよみにいきます。'
+    furigana: '図書館[としょかん]へ本[ほん]を読[よ]みに行[い]きます。'
+    translationVi: 'Tôi đến thư viện để đọc sách.'
   - key: ja.sentence.densha-de-kaisha-e-ikimasu
     status: reviewed
     source: learnflow

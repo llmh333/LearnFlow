@@ -30,16 +30,14 @@ export type Exercise =
     }
   /** Listen, say it, get a soft score (D50). */
   | { kind: 'shadowing'; skill: 'SPEAKING'; sentence: SentenceItem }
-  /** Read the passage; not scored, the questions after it are. */
-  | { kind: 'passage'; skill: 'READING'; passage: Passage }
-  /** Pick what the passage just read says (D114). */
+  /** Read the passage; not scored, the questions after it are. `review`: it holds nothing new. */
+  | { kind: 'passage'; skill: 'READING'; passage: Passage; review: boolean }
+  /** A question about the passage just read (D115). */
   | {
       kind: 'passageChoice'
       skill: 'READING'
       passage: Passage
-      /** Whose words are asked for in a dialogue; null for a text. */
-      speaker: string | null
-      sentence: SentenceItem
+      instruction: string
       options: string[]
       answer: string
     }
@@ -172,7 +170,7 @@ function meaningOptions(
 }
 
 /** A single word to read or hear in a pronunciation lesson (D114): it has no end mark. */
-const isWord = (s: SentenceItem) => !/[。.!?！？][”」"]?$/u.test(s.text)
+export const isWord = (s: SentenceItem) => !/[。.!?！？][”」"]?$/u.test(s.text)
 
 const asWord = (s: SentenceItem): WordItem => {
   const language = s.key.split('.')[0]
@@ -240,30 +238,21 @@ function present<T>(items: (T | null)[]): T[] {
   return items.filter((x): x is T => x !== null)
 }
 
-/** "What does it say?": a line of the passage against lines it does not hold (D114). */
-function passageChoice(
-  passage: Passage,
-  pool: SentenceItem[],
-  random: () => number,
-): Exercise | null {
-  // The longest lines say the most; "Yes." would be no question.
-  const [line] = [...passage.lines].sort(
-    (a, b) => b.sentence.translationVi.length - a.sentence.translationVi.length,
-  )
-  const own = passage.lines.filter((l) => l.speaker === line.speaker).map((l) => l.sentence)
-  const others = pool.filter((s) => !own.some((o) => sameQuestion(o, s)))
-  const options = meaningOptions(line.sentence, others, random)
-  return (
-    options && {
+/** The main idea of a passage, then a detail (D115); the first option of each is right. */
+function passageQuestions(passage: Passage, random: () => number): Exercise[] {
+  return [
+    { instruction: 'Đoạn này nói về điều gì?', options: passage.gist },
+    { instruction: passage.question ?? '', options: passage.answers },
+  ]
+    .filter((q) => q.options.length > 1)
+    .map(({ instruction, options }) => ({
       kind: 'passageChoice',
       skill: 'READING',
       passage,
-      speaker: line.speaker,
-      sentence: line.sentence,
-      options,
-      answer: line.sentence.translationVi,
-    }
-  )
+      instruction,
+      options: shuffle(options, random),
+      answer: options[0],
+    }))
 }
 
 /** Kana as heard by an untrained ear: no small っ, no long vowel, no difference of ゃ and や. */
@@ -358,12 +347,9 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
   const reading = (() => {
     const random = rnd('READING')
     const passage = lesson.passage
-    const said = passage && passageChoice(passage, pool, random)
     const lines = passage ? passage.lines.map((l) => l.sentence) : pool
     const uniqueLines = lines.filter(
-      (s, i) =>
-        lines.findIndex((o) => o.translationVi === s.translationVi) === i &&
-        !(said?.kind === 'passageChoice' && said.sentence.id === s.id),
+      (s, i) => lines.findIndex((o) => o.translationVi === s.translationVi) === i,
     )
     const questions = present(
       shuffle(uniqueLines, random)
@@ -371,7 +357,16 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
         .map((s) => choice('readChoice', s, pool, random)),
     )
     return passage
-      ? present<Exercise>([{ kind: 'passage', skill: 'READING', passage }, said, ...questions])
+      ? present<Exercise>([
+          {
+            kind: 'passage',
+            skill: 'READING',
+            passage,
+            review: !lesson.kana.length && !lesson.words.length && !lesson.characters.length,
+          },
+          ...passageQuestions(passage, random),
+          ...questions,
+        ])
       : questions
   })()
 
@@ -431,13 +426,14 @@ export function isScored(e: Exercise): boolean {
 }
 
 /**
- * What an exercise is about, for its attempt and the results list; null for the passage. A word has
- * no id: attempts are kept for sentences and kana only.
+ * What an exercise is about, for its attempt and the results list; null for the passage. A word or a
+ * question about a passage has no id: attempts are kept for sentences and kana only.
  */
 export function exerciseTarget(
   e: Exercise,
 ): { sentenceId?: number; kanaId?: number; text: string } | null {
   if (e.kind === 'passage') return null
+  if (e.kind === 'passageChoice') return { text: e.instruction }
   if ('word' in e) return { text: e.word.written ?? e.word.reading }
   if ('kana' in e) return { kanaId: e.kana.id, text: e.kana.character }
   return { sentenceId: e.sentence.id, text: e.sentence.text }

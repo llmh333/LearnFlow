@@ -68,6 +68,9 @@ function lesson(n: number): UnitTest['lessons'][number] {
       key: `p${n}`,
       kind: 'DIALOGUE',
       title: 'Talk',
+      gist: [],
+      question: null,
+      answers: [],
       lines: [6, 7, 8].map((i) => ({ speaker: 'Mai', sentence: sentence(n, i) })),
     },
   }

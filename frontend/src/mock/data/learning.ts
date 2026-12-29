@@ -17,6 +17,7 @@ import type {
   ReviewCard,
   ReviewResult,
   TestOutResult,
+  UnitTask,
   UnitTest,
   WordItem,
   Passage,
@@ -263,6 +264,9 @@ const N5_UNITS: MockUnit[] = [
             speaker: i % 2 === 0 ? 'Mai' : 'Tanaka',
             sentence: s,
           })),
+          gist: ['Đồ vật trong lớp', 'Đường đến ga', 'Bữa tối'],
+          question: 'Ai hỏi trước?',
+          answers: ['Mai', 'Tanaka'],
         },
       },
     ],
@@ -465,6 +469,21 @@ export function mockUnitTest(courseKey: string, unitKey: string): UnitTest {
     passScore: 80,
     lessons: unit.lessons.map((l) => lessonContent(courseKey, unit, l)),
     grammarQuestions: [],
+  }
+}
+
+export function mockUnitTask(courseKey: string, unitKey: string): UnitTask {
+  const unit = COURSES[courseKey]?.units.find((u) => u.key === unitKey)
+  if (!unit) throw new ApiError(404, `Unit not found: ${unitKey}`)
+  if (!unit.lessons.every((l) => progress.has(l.key))) {
+    throw new ApiError(409, `Unit not finished yet: ${unitKey}`)
+  }
+  return {
+    unitKey,
+    title: unit.title,
+    steps: ['Cầm một đồ vật lên và hỏi đó là cái gì.', 'Đổi vai, trả lời câu hỏi.'],
+    listen: [CLASSROOM[2]],
+    model: [CLASSROOM[0], CLASSROOM[1]],
   }
 }
 

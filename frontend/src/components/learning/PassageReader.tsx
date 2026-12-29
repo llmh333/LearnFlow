@@ -8,11 +8,18 @@ import type { Passage } from '@/types/domain'
 
 /**
  * Reads a lesson's dialogue or text (D44): furigana and the translation can be switched off, and
- * tapping a character looks up its word (D46).
+ * tapping a character looks up its word (D46). `startPlain`: furigana off until asked for, for a
+ * lesson that only reviews (D115).
  */
-export function PassageReader({ passage }: { passage: Passage }) {
+export function PassageReader({
+  passage,
+  startPlain = false,
+}: {
+  passage: Passage
+  startPlain?: boolean
+}) {
   const study = useStudyLanguage()
-  const [furigana, setFurigana] = useState(true)
+  const [furigana, setFurigana] = useState(!startPlain)
   const isZh = study.code === 'zh'
   const readingLabel = isZh ? 'Pinyin' : 'Furigana'
   const [translation, setTranslation] = useState(true)

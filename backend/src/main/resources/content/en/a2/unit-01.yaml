@@ -11,6 +11,17 @@ units:
       - 'Hỏi và trả lời về kế hoạch: "Are you going to stay at a hotel?"'
       - 'Nói điều muốn và đã quyết định: "I want to visit an island. We decided to go by train."'
       - 'Kể một chuyến đi ngắn với các từ journey, tourist, beach, adventure.'
+    task:
+      steps:
+        - 'Bạn định đi Huế bằng chuyến tàu 8 giờ. Người bạn định đi Đà Nẵng bằng chuyến tàu 10 giờ.'
+        - 'Hỏi người bạn sẽ đi đâu, đi lúc mấy giờ và đi chuyến tàu nào.'
+        - 'Hai người thống nhất đi cùng một chuyến.'
+      model:
+        - en.sentence.task.a2.u01.1
+        - en.sentence.task.a2.u01.2
+        - en.sentence.task.a2.u01.3
+        - en.sentence.task.a2.u01.4
+        - en.sentence.task.a2.u01.5
     status: reviewed
     lessons:
       - key: en.a2.u01.l01
@@ -194,6 +205,31 @@ grammar:
       - en.sentence.they-plan-to-arrive-on-friday
 
 sentences:
+  - key: en.sentence.task.a2.u01.1
+    status: reviewed
+    source: ai
+    text: 'Where are you going to go?'
+    translationVi: 'Bạn định đi đâu?'
+  - key: en.sentence.task.a2.u01.2
+    status: reviewed
+    source: ai
+    text: 'What time are you going to leave?'
+    translationVi: 'Bạn định đi lúc mấy giờ?'
+  - key: en.sentence.task.a2.u01.3
+    status: reviewed
+    source: ai
+    text: 'Which train are you going to take?'
+    translationVi: 'Bạn định đi chuyến tàu nào?'
+  - key: en.sentence.task.a2.u01.4
+    status: reviewed
+    source: ai
+    text: 'I am going to take the train at ten.'
+    translationVi: 'Tôi định đi chuyến tàu lúc mười giờ.'
+  - key: en.sentence.task.a2.u01.5
+    status: reviewed
+    source: ai
+    text: 'OK, I want to take the train at ten, too.'
+    translationVi: 'Được, tôi cũng muốn đi chuyến tàu lúc mười giờ.'
   - key: en.sentence.i-am-going-to-travel-abroad-this-summer
     status: reviewed
     source: ai
@@ -535,6 +571,16 @@ passages:
     lesson: en.a2.u01.l01
     kind: dialogue
     title: Mùa hè này
+    gist:
+      - 'Lan nói về dự định du lịch'
+      - 'Lan kể về chuyến đi năm ngoái'
+      - 'Mark rủ Lan ở nhà'
+      - 'Hai bạn so sánh phim với sách'
+    question: 'Lan định đi khi nào?'
+    answers:
+      - 'Mùa hè này'
+      - 'Mùa đông này'
+      - 'Năm sau'
     status: reviewed
     source: ai
     lines:
@@ -546,6 +592,16 @@ passages:
     lesson: en.a2.u01.l02
     kind: dialogue
     title: Hỏi về chuyến đi
+    gist:
+      - 'Mark hỏi chi tiết chuyến đi của Lan'
+      - 'Mark kể về khách sạn của mình'
+      - 'Lan hỏi đường đến khách sạn'
+      - 'Tính cách và ngoại hình của người nhà'
+    question: 'Khách sạn của Lan ở đâu?'
+    answers:
+      - 'Gần biển, ở Nhật'
+      - 'Gần sân bay, ở Nhật'
+      - 'Gần biển, ở Việt Nam'
     status: reviewed
     source: ai
     lines:
@@ -559,6 +615,16 @@ passages:
     lesson: en.a2.u01.l03
     kind: reading
     title: Chuẩn bị đi
+    gist:
+      - 'Lan chuẩn bị cho chuyến đi đảo'
+      - 'Lan vừa trở về từ đảo'
+      - 'Lan học bơi'
+      - 'Hai bạn nói về nghề mơ ước của Lan'
+    question: 'Tối nay Lan làm gì?'
+    answers:
+      - 'Xếp đồ'
+      - 'Bơi ở biển'
+      - 'Lên máy bay'
     status: reviewed
     source: ai
     lines:
@@ -569,6 +635,16 @@ passages:
     lesson: en.a2.u01.l04
     kind: reading
     title: Chuyến đi của Lan
+    gist:
+      - 'Kế hoạch nghỉ ba ngày của Lan'
+      - 'Tuần làm việc của Lan'
+      - 'Chuyến đi thứ Sáu tuần trước của Lan'
+      - 'Hai bạn nói về sở thích thể thao'
+    question: 'Lan ở lại bao lâu?'
+    answers:
+      - 'Ba ngày'
+      - 'Một ngày'
+      - 'Một tuần'
     status: reviewed
     source: ai
     lines:
@@ -579,6 +655,16 @@ passages:
     lesson: en.a2.u01.l05
     kind: dialogue
     title: Trước chuyến bay
+    gist:
+      - 'Hai bạn kiểm tra đồ trước chuyến bay'
+      - 'Hai bạn tìm hộ chiếu bị mất'
+      - 'Hai bạn mua vé máy bay'
+      - 'Chuyện nguy hiểm ở biển nhưng rồi an toàn'
+    question: 'Lan sẽ mang gì theo?'
+    answers:
+      - 'Hộ chiếu và máy ảnh'
+      - 'Chỉ hộ chiếu'
+      - 'Chỉ máy ảnh'
     status: reviewed
     source: ai
     lines:
@@ -592,6 +678,16 @@ passages:
     lesson: en.a2.u01.l06
     kind: reading
     title: Lâu đài bên biển
+    gist:
+      - 'Chuyến thăm lâu đài và kế hoạch ngày mai'
+      - 'Chuyến đi thuyền ngày hôm qua'
+      - 'Lịch sử của một lâu đài'
+      - 'Hai bạn đoán thời tiết để tính việc ngày mai'
+    question: 'Ngày mai họ sẽ đi đâu?'
+    answers:
+      - 'Ra một hòn đảo'
+      - 'Lên một ngọn đồi'
+      - 'Về nhà'
     status: reviewed
     source: ai
     lines:

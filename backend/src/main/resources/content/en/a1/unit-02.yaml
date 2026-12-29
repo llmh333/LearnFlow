@@ -13,6 +13,16 @@ units:
       - 'Dùng đúng được my, your, his, her, our, their trước danh từ: "Her son is a doctor."'
       - 'Tả được người khác bằng một tính từ: "My grandfather is very old. She is happy."'
       - 'Nói được mình hoặc người khác có gì với have/has: "I have a brother. She has a cat."'
+    task:
+      steps:
+        - 'Mark và Anna là hai anh em ruột. Mark là sinh viên. Anna là y tá và có một con mèo.'
+        - 'Giới thiệu Anna, rồi nói về anh trai của cô ấy.'
+        - 'Đổi lại: giới thiệu Mark, rồi nói về em gái của anh ấy.'
+        - 'Nói Anna có con vật gì.'
+      model:
+        - en.sentence.task.a1.u02.1
+        - en.sentence.task.a1.u02.2
+        - en.sentence.task.a1.u02.3
     status: reviewed
     lessons:
       - key: en.a1.u02.l01
@@ -141,6 +151,21 @@ grammar:
       - en.sentence.we-have-a-dog
 
 sentences:
+  - key: en.sentence.task.a1.u02.1
+    status: reviewed
+    source: ai
+    text: 'This is Anna. Her brother is a student.'
+    translationVi: 'Đây là Anna. Anh trai của cô ấy là sinh viên.'
+  - key: en.sentence.task.a1.u02.2
+    status: reviewed
+    source: ai
+    text: 'This is Mark. His sister is a nurse.'
+    translationVi: 'Đây là Mark. Em gái của anh ấy là y tá.'
+  - key: en.sentence.task.a1.u02.3
+    status: reviewed
+    source: ai
+    text: 'Anna has a cat.'
+    translationVi: 'Anna có một con mèo.'
   - key: en.sentence.tatoeba-456443
     status: reviewed
     source: tatoeba
@@ -322,6 +347,16 @@ passages:
     lesson: en.a1.u02.l01
     kind: reading
     title: Gia đình của Lan
+    gist:
+      - 'Lan giới thiệu từng người trong nhà'
+      - 'Lan kể về các bạn cùng lớp'
+      - 'Lan hỏi nghề của một bác sĩ'
+      - 'Những việc một người làm mỗi buổi sáng'
+    question: 'Trong nhà Lan, ai là y tá?'
+    answers:
+      - 'Mẹ'
+      - 'Bố'
+      - 'Chị gái'
     status: reviewed
     source: ai
     lines:
@@ -334,6 +369,16 @@ passages:
     lesson: en.a1.u02.l02
     kind: dialogue
     title: Gặp anh trai Lan
+    gist:
+      - 'Lan giới thiệu anh trai với Mark'
+      - 'Lan và Nam gặp giáo viên mới'
+      - 'Mark giới thiệu gia đình mình'
+      - 'Lan làm gì vào các ngày trong tuần'
+    question: 'Điều gì đúng về Lan và Nam?'
+    answers:
+      - 'Cả hai là sinh viên'
+      - 'Cả hai là giáo viên'
+      - 'Cả hai đến từ nước Anh'
     status: reviewed
     source: ai
     lines:
@@ -346,6 +391,16 @@ passages:
     lesson: en.a1.u02.l03
     kind: reading
     title: Ảnh gia đình
+    gist:
+      - 'Một người tả các thành viên trong gia đình'
+      - 'Một người kể công việc của bố mẹ'
+      - 'Một người tìm ảnh bị mất'
+      - 'Mark chúc mừng sinh nhật Lan và nhắc đến bữa tiệc'
+    question: 'Trong ảnh, ai cao?'
+    answers:
+      - 'Anh trai'
+      - 'Chị gái'
+      - 'Bà'
     status: reviewed
     source: ai
     lines:
@@ -357,6 +412,16 @@ passages:
     lesson: en.a1.u02.l04
     kind: dialogue
     title: Gia đình và thú cưng
+    gist:
+      - 'Hai bạn nói về thú cưng và người thân'
+      - 'Hai bạn đi mua một con chó'
+      - 'Lan đưa chị đi khám bác sĩ'
+      - 'Hai bạn chào nhau buổi sáng rồi tạm biệt'
+    question: 'Ai làm bác sĩ?'
+    answers:
+      - 'Chồng của chị Lan'
+      - 'Chị của Lan'
+      - 'Con của chị Lan'
     status: reviewed
     source: ai
     lines:

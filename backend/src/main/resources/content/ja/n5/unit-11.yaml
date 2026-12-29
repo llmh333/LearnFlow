@@ -7,6 +7,16 @@ units:
     canDo:
       - "Giới thiệu được gia đình: 「父と母は先生です」「子供が二人います」."
       - "Nói được mình đến từ đâu và làm nghề gì: 「ベトナムから来ました」「会社員です」."
+    task:
+      steps:
+        - 'Hỏi thăm mẹ của một người bạn theo cách lịch sự.'
+        - 'Đến lượt bạn trả lời về mẹ mình. Chọn đúng từ chỉ mẹ khi nói với người ngoài.'
+        - 'Bạn ra khỏi nhà. Nói lời chào của bạn, rồi lời đáp của người ở nhà.'
+      model:
+        - ja.sentence.o-kaasan-wa-o-genki-desu-ka
+        - ja.sentence.task.n5.u11.2
+        - ja.sentence.ittekimasu
+        - ja.sentence.itterasshai
     status: reviewed
     lessons:
       - key: ja.n5.u11.l01
@@ -244,6 +254,13 @@ grammar:
       - ja.sentence.watashi-wa-betonamu-kara-kimashita
       - ja.sentence.kare-wa-chuugoku-kara-kimashita
 sentences:
+  - key: ja.sentence.task.n5.u11.2
+    status: reviewed
+    source: ai
+    text: 'はい、母は元気です。'
+    reading: 'はい、はははげんきです。'
+    furigana: 'はい、母[はは]は元気[げんき]です。'
+    translationVi: 'Vâng, mẹ tôi khoẻ.'
   - key: ja.sentence.natsuyasumi-ni-ryokou-wo-shimasu
     status: reviewed
     source: ai

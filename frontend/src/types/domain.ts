@@ -231,6 +231,11 @@ export interface Passage {
   kind: PassageKind
   title: string
   lines: { speaker: string | null; sentence: SentenceItem }[]
+  /** The main idea, then wrong ones (D115); empty when there is no such question. */
+  gist: string[]
+  /** A question about a detail; the first of `answers` is right. */
+  question: string | null
+  answers: string[]
 }
 
 export interface GrammarItem {
@@ -280,6 +285,17 @@ export interface UnitTest {
   passScore: number
   lessons: TestLesson[]
   grammarQuestions: GrammarQuestion[]
+}
+
+/** The task closing a unit (D115). */
+export interface UnitTask {
+  unitKey: string
+  title: string
+  steps: string[]
+  /** Sentences to hear before answering; empty for most. */
+  listen: SentenceItem[]
+  /** One way to say it, shown afterwards. */
+  model: SentenceItem[]
 }
 
 /** "Pick the missing part" of one example of a grammar point. */

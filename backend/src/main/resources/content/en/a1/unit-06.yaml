@@ -11,6 +11,18 @@ units:
       - 'Nói có hay không có với some／any: "I have some bread. I do not have any sugar."'
       - 'Hỏi giá và số lượng: "How much is the bread? How many eggs do you want?"'
       - 'Gọi món lịch sự: "I would like some soup, please."'
+    task:
+      steps:
+        - 'Thực đơn: súp 4 đô la, cơm gà 6 đô la, trà 2 đô la, nước 1 đô la.'
+        - 'Gọi một bát súp và một tách trà. Hỏi giá súp. Hỏi quán còn sữa không.'
+        - 'Người bán mời đường, bạn từ chối.'
+        - 'Bạn đổi ý, gọi cơm gà và hai chai nước.'
+      model:
+        - en.sentence.task.a1.u06.1
+        - en.sentence.task.a1.u06.2
+        - en.sentence.task.a1.u06.3
+        - en.sentence.no-sugar-thank-you
+        - en.sentence.task.a1.u06.5
     status: reviewed
     lessons:
       - key: en.a1.u06.l01
@@ -207,6 +219,26 @@ grammar:
       - en.sentence.i-would-like-a-bowl-of-rice
 
 sentences:
+  - key: en.sentence.task.a1.u06.1
+    status: reviewed
+    source: ai
+    text: 'I would like a bowl of soup and a cup of tea, please.'
+    translationVi: 'Cho tôi một bát súp và một tách trà.'
+  - key: en.sentence.task.a1.u06.2
+    status: reviewed
+    source: ai
+    text: 'How much is the soup?'
+    translationVi: 'Súp bao nhiêu tiền?'
+  - key: en.sentence.task.a1.u06.3
+    status: reviewed
+    source: ai
+    text: 'Do you have any milk?'
+    translationVi: 'Ở đây có sữa không?'
+  - key: en.sentence.task.a1.u06.5
+    status: reviewed
+    source: ai
+    text: 'Can I have rice with chicken and two bottles of water, please?'
+    translationVi: 'Cho tôi cơm gà và hai chai nước được không?'
   - key: en.sentence.we-eat-fruit-after-dinner
     status: reviewed
     source: ai
@@ -568,6 +600,16 @@ passages:
     lesson: en.a1.u06.l01
     kind: reading
     title: 'Bữa tối nhà Lan'
+    gist:
+      - 'Bữa tối của một gia đình'
+      - 'Cách nấu một món cá'
+      - 'Buổi đi chợ của gia đình'
+      - 'Đồ đạc trong phòng của Mark'
+    question: 'Gia đình ăn trái cây lúc nào?'
+    answers:
+      - 'Sau bữa tối'
+      - 'Trước bữa tối'
+      - 'Vào buổi sáng'
     status: reviewed
     source: ai
     lines:
@@ -579,6 +621,16 @@ passages:
     lesson: en.a1.u06.l05
     kind: dialogue
     title: 'Khát và đói'
+    gist:
+      - 'Lan mang đồ uống và nói về bánh cho Mark'
+      - 'Lan và Mark đi mua bánh'
+      - 'Mark mời Lan uống trà'
+      - 'Một người tả các thành viên trong gia đình'
+    question: 'Mark muốn uống gì?'
+    answers:
+      - 'Nước'
+      - 'Sữa'
+      - 'Trà nóng'
     status: reviewed
     source: ai
     lines:
@@ -591,6 +643,16 @@ passages:
     lesson: en.a1.u06.l06
     kind: dialogue
     title: Trong bếp
+    gist:
+      - 'Lan mời Mark ăn và uống'
+      - 'Lan nhờ Mark mua bánh mì'
+      - 'Lan dạy Mark pha trà'
+      - 'Mark hỏi chỗ có ngân hàng'
+    question: 'Trà của Mark như thế nào?'
+    answers:
+      - 'Không đường'
+      - 'Có đường'
+      - 'Có sữa'
     status: reviewed
     source: ai
     lines:
@@ -605,6 +667,16 @@ passages:
     lesson: en.a1.u06.l02
     kind: reading
     title: Ở chợ
+    gist:
+      - 'Một người đi chợ và nói về giá'
+      - 'Một người bán chuối ở chợ'
+      - 'Một người nấu món thịt'
+      - 'Những việc Lan làm Chủ nhật trước'
+    question: 'Ở chợ, món nào rẻ hơn?'
+    answers:
+      - 'Chuối'
+      - 'Thịt'
+      - 'Hai món bằng giá'
     status: reviewed
     source: ai
     lines:
@@ -616,6 +688,16 @@ passages:
     lesson: en.a1.u06.l03
     kind: dialogue
     title: Ở cửa hàng
+    gist:
+      - 'Mark mua chuối ở cửa hàng'
+      - 'Mark trả lại chuối cho cửa hàng'
+      - 'Mark hỏi đường đến cửa hàng'
+      - 'Hai bạn mặc gì khi trời lạnh'
+    question: 'Mark trả bao nhiêu tiền cho sáu quả chuối?'
+    answers:
+      - 'Bốn đô la'
+      - 'Sáu đô la'
+      - 'Mười đô la'
     status: reviewed
     source: ai
     lines:
@@ -630,6 +712,16 @@ passages:
     lesson: en.a1.u06.l04
     kind: reading
     title: Mark ăn trưa
+    gist:
+      - 'Mark gọi món vì đói và khát'
+      - 'Mark tự nấu bữa trưa'
+      - 'Mark mời Lan ăn trưa'
+      - 'Hai bạn kể về mùa hè năm ngoái'
+    question: 'Mark gọi gì để uống?'
+    answers:
+      - 'Nước ép'
+      - 'Nước lọc'
+      - 'Trà'
     status: reviewed
     source: ai
     lines:

@@ -7,6 +7,18 @@ units:
     canDo:
       - "Nói được có gì ở đâu: 「机の上に本があります」「猫は箱の中にいます」."
       - "Hỏi và chỉ được vị trí: 「銀行はどこにありますか」「駅の隣にあります」."
+    task:
+      steps:
+        - 'Phòng A: con mèo ở trên ghế, chiếc hộp ở dưới bàn.'
+        - 'Phòng B: con mèo ở trong hộp, chiếc hộp ở trên bàn.'
+        - 'Tả từng phòng để người nghe nhận ra đó là phòng nào.'
+        - 'Hỏi ngược lại xem chiếc hộp ở đâu.'
+      model:
+        - ja.sentence.task.n5.u08.1
+        - ja.sentence.task.n5.u08.2
+        - ja.sentence.neko-wa-hako-no-naka-ni-imasu
+        - ja.sentence.task.n5.u08.4
+        - ja.sentence.task.n5.u08.5
     status: reviewed
     lessons:
       - key: ja.n5.u08.l01
@@ -109,6 +121,34 @@ grammar:
       - ja.sentence.eki-no-tonari-ni-ginkou-ga-arimasu
       - ja.sentence.heya-no-soto-ni-inu-ga-imasu
 sentences:
+  - key: ja.sentence.task.n5.u08.1
+    status: reviewed
+    source: ai
+    text: '猫は椅子の上にいます。'
+    reading: 'ねこはいすのうえにいます。'
+    furigana: '猫[ねこ]は椅子[いす]の上[うえ]にいます。'
+    translationVi: 'Con mèo ở trên ghế.'
+  - key: ja.sentence.task.n5.u08.2
+    status: reviewed
+    source: ai
+    text: '箱は机の下にあります。'
+    reading: 'はこはつくえのしたにあります。'
+    furigana: '箱[はこ]は机[つくえ]の下[した]にあります。'
+    translationVi: 'Chiếc hộp ở dưới bàn.'
+  - key: ja.sentence.task.n5.u08.4
+    status: reviewed
+    source: ai
+    text: '箱は机の上にあります。'
+    reading: 'はこはつくえのうえにあります。'
+    furigana: '箱[はこ]は机[つくえ]の上[うえ]にあります。'
+    translationVi: 'Chiếc hộp ở trên bàn.'
+  - key: ja.sentence.task.n5.u08.5
+    status: reviewed
+    source: ai
+    text: '箱はどこにありますか。'
+    reading: 'はこはどこにありますか。'
+    furigana: '箱[はこ]はどこにありますか。'
+    translationVi: 'Chiếc hộp ở đâu?'
   - key: ja.sentence.tsukue-no-ue-ni-hon-ga-arimasu
     status: reviewed
     source: learnflow
@@ -425,6 +465,16 @@ passages:
     lesson: ja.n5.u08.l01
     kind: dialogue
     title: Con mèo ở đâu?
+    gist:
+      - 'Mai hỏi con mèo ở chỗ nào'
+      - 'Mai mua một con mèo'
+      - 'Mai cho mèo ăn'
+      - 'Hai người hỏi nghề của nhau'
+    question: 'Con mèo ở đâu?'
+    answers:
+      - 'Trong hộp'
+      - 'Dưới bàn'
+      - 'Ngoài phòng'
     status: reviewed
     source: ai
     lines:
@@ -436,6 +486,16 @@ passages:
     lesson: ja.n5.u08.l02
     kind: dialogue
     title: Hỏi đường
+    gist:
+      - 'Mai hỏi vị trí ngân hàng và bưu điện'
+      - 'Mai hỏi giờ tàu ở ga'
+      - 'Mai gửi thư ở bưu điện'
+      - 'Hai người nói về chuyến đi và cuối tuần'
+    question: 'Nơi nào nằm trước nhà ga?'
+    answers:
+      - 'Bưu điện'
+      - 'Ngân hàng'
+      - 'Cả hai'
     status: reviewed
     source: ai
     lines:

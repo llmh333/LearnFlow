@@ -11,6 +11,16 @@ units:
       - 'Nói tên bốn mùa và thời tiết mỗi mùa.'
       - 'Gọi tên quần áo và nói mình đang mặc gì: "I am wearing a blue shirt."'
       - 'Nói ai đang làm gì: "She is singing. They are dancing."'
+    task:
+      steps:
+        - 'Ngày nào Lan cũng mặc váy. Hôm nay Lan mặc áo khoác và đang chạy trong công viên.'
+        - 'So sánh việc hằng ngày với hôm nay bằng hai câu.'
+        - 'Hỏi Lan đang làm gì, rồi trả lời.'
+      model:
+        - en.sentence.task.a1.u08.1
+        - en.sentence.task.a1.u08.2
+        - en.sentence.task.a1.u08.3
+        - en.sentence.task.a1.u08.4
     status: reviewed
     lessons:
       - key: en.a1.u08.l01
@@ -169,6 +179,26 @@ grammar:
       - en.sentence.what-is-he-doing
 
 sentences:
+  - key: en.sentence.task.a1.u08.1
+    status: reviewed
+    source: ai
+    text: 'Every day she wears a dress.'
+    translationVi: 'Ngày nào cô ấy cũng mặc váy.'
+  - key: en.sentence.task.a1.u08.2
+    status: reviewed
+    source: ai
+    text: 'Today she is wearing a jacket.'
+    translationVi: 'Hôm nay cô ấy đang mặc áo khoác.'
+  - key: en.sentence.task.a1.u08.3
+    status: reviewed
+    source: ai
+    text: 'What is she doing?'
+    translationVi: 'Cô ấy đang làm gì?'
+  - key: en.sentence.task.a1.u08.4
+    status: reviewed
+    source: ai
+    text: 'She is running in the park.'
+    translationVi: 'Cô ấy đang chạy trong công viên.'
   - key: en.sentence.how-is-the-weather
     status: reviewed
     source: ai
@@ -450,6 +480,16 @@ passages:
     lesson: en.a1.u08.l01
     kind: dialogue
     title: Hôm nay trời thế nào?
+    gist:
+      - 'Hai bạn nói về thời tiết hôm nay'
+      - 'Hai bạn chọn áo ấm'
+      - 'Hai bạn kể về mùa đông'
+      - 'Hai bạn nói về công việc của Lan'
+    question: 'Vì sao Mark muốn đi công viên?'
+    answers:
+      - 'Trời ấm'
+      - 'Trời nắng to'
+      - 'Trời lạnh'
     status: reviewed
     source: ai
     lines:
@@ -462,6 +502,16 @@ passages:
     lesson: en.a1.u08.l02
     kind: reading
     title: Bốn mùa
+    gist:
+      - 'Thời tiết của từng mùa'
+      - 'Quần áo của từng mùa'
+      - 'Một chuyến đi mùa đông'
+      - 'Mark hỏi đường đến nhà ga'
+    question: 'Mùa nào có tuyết?'
+    answers:
+      - 'Mùa đông'
+      - 'Mùa thu'
+      - 'Mùa xuân'
     status: reviewed
     source: ai
     lines:
@@ -473,6 +523,16 @@ passages:
     lesson: en.a1.u08.l03
     kind: reading
     title: Mặc gì hôm nay?
+    gist:
+      - 'Hai bạn mặc gì khi trời lạnh'
+      - 'Hai bạn đi mua quần áo'
+      - 'Hai bạn thích mùa nào'
+      - 'Mark nhờ Lan giúp về ngoại ngữ'
+    question: 'Ai đi giày mới?'
+    answers:
+      - 'Mark'
+      - 'Lan'
+      - 'Cả hai'
     status: reviewed
     source: ai
     lines:
@@ -483,6 +543,16 @@ passages:
     lesson: en.a1.u08.l04
     kind: dialogue
     title: Ở công viên
+    gist:
+      - 'Hai bạn nói mọi người đang làm gì'
+      - 'Hai bạn đi tìm bọn trẻ'
+      - 'Hai bạn kể việc hôm qua'
+      - 'Người viết tả đồ của mình và của Lan'
+    question: 'Bọn trẻ đang làm gì?'
+    answers:
+      - 'Chạy và cười'
+      - 'Ngồi gần cửa sổ'
+      - 'Ngủ'
     status: reviewed
     source: ai
     lines:

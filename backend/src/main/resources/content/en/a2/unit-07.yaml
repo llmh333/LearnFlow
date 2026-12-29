@@ -11,6 +11,17 @@ units:
       - 'Nói được mình giỏi gì: "I am good at cooking."'
       - 'Nói được đã làm việc bao lâu: "I have worked here for two years. She has lived here since last year."'
       - 'Nói được việc trước đây hay làm: "I used to work in a factory."'
+    task:
+      steps:
+        - 'Bạn được phỏng vấn xin việc. Bạn là đầu bếp, nấu ăn giỏi, đã làm nghề năm năm. Bạn làm ở một khách sạn từ năm ngoái. Trước đây bạn là bồi bàn.'
+        - 'Trả lời về nghề, kỹ năng, thời gian làm việc và việc cũ.'
+        - 'Hỏi lại người phỏng vấn đã làm ở đây bao lâu.'
+      model:
+        - en.sentence.task.a2.u07.1
+        - en.sentence.task.a2.u07.2
+        - en.sentence.task.a2.u07.3
+        - en.sentence.task.a2.u07.4
+        - en.sentence.how-long-have-you-worked-here
     status: reviewed
     lessons:
       - key: en.a2.u07.l01
@@ -169,6 +180,26 @@ grammar:
       - en.sentence.did-you-use-to-live-here
 
 sentences:
+  - key: en.sentence.task.a2.u07.1
+    status: reviewed
+    source: ai
+    text: 'I am a chef. I am good at cooking.'
+    translationVi: 'Tôi là đầu bếp. Tôi nấu ăn giỏi.'
+  - key: en.sentence.task.a2.u07.2
+    status: reviewed
+    source: ai
+    text: 'I have been a chef for five years.'
+    translationVi: 'Tôi làm đầu bếp được năm năm rồi.'
+  - key: en.sentence.task.a2.u07.3
+    status: reviewed
+    source: ai
+    text: 'I have worked at a hotel since last year.'
+    translationVi: 'Tôi làm ở một khách sạn từ năm ngoái.'
+  - key: en.sentence.task.a2.u07.4
+    status: reviewed
+    source: ai
+    text: 'I used to be a waiter.'
+    translationVi: 'Trước đây tôi là bồi bàn.'
   - key: en.sentence.he-is-a-farmer
     status: reviewed
     source: ai
@@ -435,6 +466,16 @@ passages:
     lesson: en.a2.u07.l01
     kind: dialogue
     title: Bạn làm nghề gì?
+    gist:
+      - 'Hai bạn nói về nghề và điểm mạnh'
+      - 'Hai bạn đi gặp luật sư'
+      - 'Mark xin việc ở công ty'
+      - 'Hai bạn kể lại chuyện lúc mười giờ tối qua'
+    question: 'Lan giỏi gì?'
+    answers:
+      - 'Tiếng Anh'
+      - 'Nấu ăn'
+      - 'Toán'
     status: reviewed
     source: ai
     lines:
@@ -446,6 +487,16 @@ passages:
     lesson: en.a2.u07.l02
     kind: dialogue
     title: Ở công ty
+    gist:
+      - 'Hai người nói về chỗ làm của Lan'
+      - 'Hai người phỏng vấn xin việc'
+      - 'Hai người tìm văn phòng mới'
+      - 'Tiếng động lạ hoá ra là con mèo'
+    question: 'Sếp của Lan giữ vai trò gì?'
+    answers:
+      - 'Quản lý công ty'
+      - 'Thư ký'
+      - 'Khách hàng'
     status: reviewed
     source: ai
     lines:
@@ -458,6 +509,16 @@ passages:
     lesson: en.a2.u07.l03
     kind: reading
     title: Một ngày làm việc
+    gist:
+      - 'Việc cũ và việc hiện tại của một người'
+      - 'Ngày đầu tiên ở nhà máy'
+      - 'Một cuộc họp bị huỷ'
+      - 'Hai bạn có ý kiến khác nhau về một câu chuyện'
+    question: 'Trước đây người kể làm ở đâu?'
+    answers:
+      - 'Nhà máy'
+      - 'Văn phòng'
+      - 'Trường học'
     status: reviewed
     source: ai
     lines:
@@ -468,6 +529,16 @@ passages:
     lesson: en.a2.u07.l04
     kind: dialogue
     title: Nghề của chị tôi
+    gist:
+      - 'Hai bạn nói về nghề của chị Lan'
+      - 'Hai bạn đi chụp ảnh'
+      - 'Hai bạn đi xem tranh'
+      - 'Lan bị sốt và nghe bác sĩ dặn'
+    question: 'Trước đây chị của Lan làm gì?'
+    answers:
+      - 'Hoạ sĩ'
+      - 'Nhiếp ảnh gia'
+      - 'Giáo viên'
     status: reviewed
     source: ai
     lines:
@@ -479,6 +550,16 @@ passages:
     lesson: en.a2.u07.l05
     kind: reading
     title: Công việc mới
+    gist:
+      - 'Lan đổi việc và thành công'
+      - 'Lan mất việc và đi học lại'
+      - 'Lan mở công ty riêng'
+      - 'Hai bạn chờ buổi diễn bắt đầu'
+    question: 'Vì sao Lan có thể đã bỏ việc cũ?'
+    answers:
+      - 'Tiền kiếm được không nhiều'
+      - 'Chỗ làm quá xa'
+      - 'Công ty cũ đóng cửa'
     status: reviewed
     source: ai
     lines:

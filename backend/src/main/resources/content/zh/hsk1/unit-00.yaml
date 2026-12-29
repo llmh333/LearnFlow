@@ -10,6 +10,20 @@ units:
       - 'Đếm được từ 0 đến 10 bằng tiếng Trung.'
       - 'Nghe và phân biệt được bốn thanh trên cùng một âm: mā, má, mǎ, mà.'
       - 'Phân biệt được zh/z, ch/c, sh/s, j/q/x và u/ü khi nghe.'
+    task:
+      steps:
+        - 'Nghe bốn lần âm ma và ghi lại số thanh của từng lần.'
+        - 'Nghe hai dãy số không theo thứ tự và ghi lại bằng chữ số.'
+        - 'Gõ hoặc viết Pinyin của ba số 四, 九, 十. Có thể ghi dấu thanh hoặc số thanh, ví dụ ma3.'
+      listen:
+        - zh.sentence.tone-ma-4
+        - zh.sentence.tone-ma-1
+        - zh.sentence.tone-ma-3
+        - zh.sentence.tone-ma-2
+        - zh.sentence.task.hsk1.u00.5
+        - zh.sentence.task.hsk1.u00.6
+      model:
+        - zh.sentence.task.hsk1.u00.7
     status: reviewed
     lessons:
       - key: zh.hsk1.u00.l03
@@ -98,6 +112,24 @@ grammar:
       - zh.sentence.mama-ma-ma-ma
 
 sentences:
+  - key: zh.sentence.task.hsk1.u00.5
+    status: reviewed
+    source: ai
+    text: '七，二，九，四'
+    reading: 'qī, èr, jiǔ, sì'
+    translationVi: 'bảy, hai, chín, bốn'
+  - key: zh.sentence.task.hsk1.u00.6
+    status: reviewed
+    source: ai
+    text: '六，十，零，八'
+    reading: 'liù, shí, líng, bā'
+    translationVi: 'sáu, mười, không, tám'
+  - key: zh.sentence.task.hsk1.u00.7
+    status: reviewed
+    source: ai
+    text: '四，九，十'
+    reading: 'sì, jiǔ, shí'
+    translationVi: 'bốn, chín, mười'
   - key: zh.sentence.sound-lv
     status: reviewed
     source: ai

@@ -10,7 +10,7 @@ import {
   mistakeParts,
   seededRandom,
 } from './skillExercises'
-import type { Kana, LessonDetail, Mistake, SentenceItem, WordItem } from '@/types/domain'
+import type { Kana, LessonDetail, Passage, Mistake, SentenceItem, WordItem } from '@/types/domain'
 
 function sentence(id: number, text: string, reading: string, translationVi: string): SentenceItem {
   return { id, key: `s${id}`, text, reading, furigana: null, translationVi }
@@ -37,6 +37,9 @@ function lesson(overrides: Partial<LessonDetail> = {}): LessonDetail {
       key: 'p',
       kind: 'DIALOGUE',
       title: 'Trong lớp học',
+      gist: ['Hỏi về đồ vật', 'Đi chợ', 'Ăn tối'],
+      question: 'Ai trả lời?',
+      answers: ['Tanaka', 'Mai'],
       lines: [
         { speaker: 'Mai', sentence: S3 },
         { speaker: 'Tanaka', sentence: S4 },
@@ -74,15 +77,16 @@ describe('buildSkillParts', () => {
     expect(buildSkillParts(lesson())).toEqual(parts)
   })
 
-  it('starts reading with the passage, then asks what it says and the meaning of other lines', () => {
+  it('starts reading with the passage, then asks about it and the meaning of its lines', () => {
     const reading = buildSkillParts(lesson()).find((p) => p.skill === 'READING')!
     expect(reading.exercises[0].kind).toBe('passage')
     expect(reading.exercises.slice(1).map((e) => e.kind)).toEqual([
       'passageChoice',
+      'passageChoice',
       'readChoice',
       'readChoice',
     ])
-    for (const e of reading.exercises.slice(2)) {
+    for (const e of reading.exercises.slice(3)) {
       if (e.kind !== 'readChoice') throw new Error()
       expect(e.options).toContain(e.answer)
       expect([S1, S3, S4].map((s) => s.translationVi)).toContain(e.answer)
@@ -333,14 +337,30 @@ describe('listening to single words (D114)', () => {
   })
 })
 
-describe('passageChoice (D114)', () => {
-  it('asks what one speaker says, never offering another of their lines', () => {
-    const reading = buildSkillParts(lesson()).find((p) => p.skill === 'READING')!
-    const question = reading.exercises[1]
-    if (question.kind !== 'passageChoice') throw new Error(question.kind)
-    expect(question.speaker).toBe('Mai')
-    expect(question.answer).toBe('Tôi là sinh viên.')
-    expect(question.options).toContain('Vâng, đúng vậy.')
-    expect(question.options).not.toContain('Kia là cái gì?')
+describe('passage questions (D115)', () => {
+  const questions = (passage: Partial<Passage>) => {
+    const l = lesson()
+    return buildSkillParts({ ...l, passage: { ...l.passage!, ...passage } })
+      .find((p) => p.skill === 'READING')!
+      .exercises.flatMap((e) => (e.kind === 'passageChoice' ? [e] : []))
+  }
+
+  it('asks the main idea, then the detail, with the first option of each as the answer', () => {
+    const [gist, detail] = questions({})
+    expect(gist.answer).toBe('Hỏi về đồ vật')
+    expect([...gist.options].sort()).toEqual(['Hỏi về đồ vật', 'Đi chợ', 'Ăn tối'].sort())
+    expect(detail).toMatchObject({ instruction: 'Ai trả lời?', answer: 'Tanaka' })
+  })
+
+  it('asks nothing when the passage has no questions', () => {
+    expect(questions({ gist: [], question: null, answers: [] })).toEqual([])
+  })
+
+  it('marks a passage as review only when the lesson teaches nothing new', () => {
+    const first = (l: LessonDetail) =>
+      buildSkillParts(l).find((p) => p.skill === 'READING')!.exercises[0]
+    expect(first(lesson())).toMatchObject({ kind: 'passage', review: true })
+    const kana = [{ id: 1 }] as LessonDetail['kana']
+    expect(first(lesson({ kana }))).toMatchObject({ kind: 'passage', review: false })
   })
 })

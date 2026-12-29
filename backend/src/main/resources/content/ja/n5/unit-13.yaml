@@ -7,6 +7,18 @@ units:
     canDo:
       - "Nói được khoảng thời gian: 「授業は九時から十一時までです」."
       - "Nói được ngày tháng: 「試験は十日です」「誕生日は九月です」."
+    task:
+      steps:
+        - 'Nghe và ghi lại giờ học và ngày thi. Buổi học dài bao lâu?'
+        - 'Đọc to ngày trong tháng: 一日, 十四日, 二十日, 二十四日.'
+        - 'Nói bạn đã học cả ngày. Lần này 一日 đọc khác.'
+      listen:
+        - ja.sentence.task.n5.u13.1
+        - ja.sentence.task.n5.u13.2
+      model:
+        - ja.sentence.task.n5.u13.3
+        - ja.sentence.task.n5.u13.4
+        - ja.sentence.task.n5.u13.5
     status: reviewed
     lessons:
       - key: ja.n5.u13.l01
@@ -215,6 +227,41 @@ grammar:
       - ja.sentence.shigatsu-ni-gakkou-ga-hajimarimasu
       - ja.sentence.gogatsu-ni-kuni-e-kaerimasu
 sentences:
+  - key: ja.sentence.task.n5.u13.1
+    status: reviewed
+    source: ai
+    text: '授業は九時から十一時半までです。'
+    reading: 'じゅぎょうはくじからじゅういちじはんまでです。'
+    furigana: '授業[じゅぎょう]は九時[くじ]から十一時半[じゅういちじはん]までです。'
+    translationVi: 'Giờ học từ chín giờ đến mười một giờ rưỡi.'
+  - key: ja.sentence.task.n5.u13.2
+    status: reviewed
+    source: ai
+    text: '試験は十四日です。'
+    reading: 'しけんはじゅうよっかです。'
+    furigana: '試験[しけん]は十四日[じゅうよっか]です。'
+    translationVi: 'Kỳ thi vào ngày mười bốn.'
+  - key: ja.sentence.task.n5.u13.3
+    status: reviewed
+    source: ai
+    text: '二時間半です。'
+    reading: 'にじかんはんです。'
+    furigana: '二時間半[にじかんはん]です。'
+    translationVi: 'Hai tiếng rưỡi.'
+  - key: ja.sentence.task.n5.u13.4
+    status: reviewed
+    source: ai
+    text: '一日、十四日、二十日、二十四日。'
+    reading: 'ついたち、じゅうよっか、はつか、にじゅうよっか。'
+    furigana: '一日[ついたち]、十四日[じゅうよっか]、二十日[はつか]、二十四日[にじゅうよっか]。'
+    translationVi: 'Ngày mồng một, ngày mười bốn, ngày hai mươi, ngày hai mươi bốn.'
+  - key: ja.sentence.task.n5.u13.5
+    status: reviewed
+    source: ai
+    text: '一日、勉強しました。'
+    reading: 'いちにち、べんきょうしました。'
+    furigana: '一日[いちにち]、勉強[べんきょう]しました。'
+    translationVi: 'Tôi đã học cả ngày.'
   - key: ja.sentence.review-u13-q3
     status: reviewed
     source: ai
@@ -886,6 +933,16 @@ passages:
     lesson: ja.n5.u13.l08
     kind: reading
     title: 'Một năm ở Nhật'
+    gist:
+      - 'Cuộc sống du học của người kể trong một năm'
+      - 'Kỳ nghỉ của người kể ở Việt Nam'
+      - 'Lịch thi của người kể'
+      - 'Mai hỏi anh trai của Tanaka trông thế nào'
+    question: 'Từ lúc đến Nhật tới lúc về nước là khoảng bao lâu?'
+    answers:
+      - 'Gần một năm'
+      - 'Hai năm'
+      - 'Ba tháng'
     status: reviewed
     source: ai
     lines:

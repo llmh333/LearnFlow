@@ -9,6 +9,16 @@ units:
     canDo:
       - 'Hỏi và trả lời được một đồ vật là gì: 「これは何ですか」.'
       - 'Hỏi và nói được đồ vật là của ai: 「その時計は誰のですか」 — 「私のです」.'
+    task:
+      steps:
+        - 'Bạn thấy một vật lạ ở ngay trước mặt. Hỏi đó là cái gì.'
+        - 'Bạn cầm một chiếc đồng hồ lên. Hỏi nó là của ai.'
+        - 'Đoán vật ở đằng xa là tạp chí. Hỏi một câu có hoặc không, rồi trả lời rằng đó là từ điển.'
+      model:
+        - ja.sentence.kore-wa-nan-desu-ka
+        - ja.sentence.task.n5.u02.2
+        - ja.sentence.task.n5.u02.3
+        - ja.sentence.task.n5.u02.4
     status: reviewed
     lessons:
       - key: ja.n5.u02.l01
@@ -59,6 +69,7 @@ units:
           - ja.sentence.tatoeba-8389362
           - ja.sentence.kono-kasa-wa-watashi-no-desu
           - ja.sentence.ano-kaban-wa-dare-no-desu-ka
+          - ja.sentence.kore-wa-watashi-no-kagi-desu
       - key: ja.n5.u02.l03
         title: 'Chữ Hán: đồ vật và ngôn ngữ'
         status: reviewed
@@ -78,6 +89,18 @@ units:
       - 'Hỏi được một nơi ở đâu bằng 「〜はどこですか」.'
       - 'Nói được một nơi ở đâu bằng ここ, そこ, あそこ, như 「トイレはあそこです」.'
       - 'Nói được "cũng" bằng も: 「そこも病院です」.'
+    task:
+      steps:
+        - 'Bản đồ: bạn đang ở nhà ga. Ngân hàng ở gần người hỏi. Bệnh viện và thư viện ở xa cả hai người.'
+        - 'Nghe hai câu hỏi của người đi đường và trả lời từng câu.'
+        - 'Nói thêm rằng thư viện cũng ở đằng kia.'
+      listen:
+        - ja.sentence.task.n5.u03.1
+        - ja.sentence.task.n5.u03.2
+      model:
+        - ja.sentence.task.n5.u03.3
+        - ja.sentence.task.n5.u03.4
+        - ja.sentence.task.n5.u03.5
     status: reviewed
     lessons:
       - key: ja.n5.u03.l01
@@ -220,6 +243,69 @@ grammar:
       - ja.sentence.koko-mo-byouin-desu-ka
 
 sentences:
+  - key: ja.sentence.kore-wa-watashi-no-kagi-desu
+    status: reviewed
+    source: ai
+    text: 'これは私の鍵です。'
+    reading: 'これはわたしのかぎです。'
+    furigana: 'これは私[わたし]の鍵[かぎ]です。'
+    translationVi: 'Đây là chìa khoá của tôi.'
+  - key: ja.sentence.task.n5.u03.1
+    status: reviewed
+    source: ai
+    text: 'すみません、銀行はどこですか。'
+    reading: 'すみません、ぎんこうはどこですか。'
+    furigana: 'すみません、銀行[ぎんこう]はどこですか。'
+    translationVi: 'Xin lỗi, ngân hàng ở đâu ạ?'
+  - key: ja.sentence.task.n5.u03.2
+    status: reviewed
+    source: ai
+    text: 'すみません、病院はどこですか。'
+    reading: 'すみません、びょういんはどこですか。'
+    furigana: 'すみません、病院[びょういん]はどこですか。'
+    translationVi: 'Xin lỗi, bệnh viện ở đâu ạ?'
+  - key: ja.sentence.task.n5.u03.3
+    status: reviewed
+    source: ai
+    text: '銀行はそこです。'
+    reading: 'ぎんこうはそこです。'
+    furigana: '銀行[ぎんこう]はそこです。'
+    translationVi: 'Ngân hàng ở chỗ đó.'
+  - key: ja.sentence.task.n5.u03.4
+    status: reviewed
+    source: ai
+    text: '病院はあそこです。'
+    reading: 'びょういんはあそこです。'
+    furigana: '病院[びょういん]はあそこです。'
+    translationVi: 'Bệnh viện ở đằng kia.'
+  - key: ja.sentence.task.n5.u03.5
+    status: reviewed
+    source: ai
+    text: '図書館もあそこです。'
+    reading: 'としょかんもあそこです。'
+    furigana: '図書館[としょかん]もあそこです。'
+    translationVi: 'Thư viện cũng ở đằng kia.'
+  - key: ja.sentence.task.n5.u02.2
+    status: reviewed
+    source: ai
+    text: 'この時計は誰のですか。'
+    reading: 'このとけいはだれのですか。'
+    furigana: 'この時計[とけい]は誰[だれ]のですか。'
+    translationVi: 'Chiếc đồng hồ này là của ai?'
+  - key: ja.sentence.task.n5.u02.3
+    status: reviewed
+    source: ai
+    text: 'あれは雑誌ですか。'
+    reading: 'あれはざっしですか。'
+    furigana: 'あれは雑誌[ざっし]ですか。'
+    translationVi: 'Kia là tạp chí phải không?'
+  - key: ja.sentence.task.n5.u02.4
+    status: reviewed
+    source: ai
+    text: 'いいえ、辞書です。'
+    reading: 'いいえ、じしょです。'
+    furigana: 'いいえ、辞書[じしょ]です。'
+    translationVi: 'Không, là từ điển.'
   - key: ja.sentence.kore-wa-nan-desu-ka
     status: reviewed
     source: learnflow

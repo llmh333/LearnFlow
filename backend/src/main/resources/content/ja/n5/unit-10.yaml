@@ -7,6 +7,15 @@ units:
     canDo:
       - "Nói được điều mình muốn làm hay muốn có: 「映画を見たいです」「車が欲しいです」."
       - "Rủ và nhận lời rủ được: 「一緒に映画を見ませんか」「見ましょう」."
+    task:
+      steps:
+        - 'Rủ một người bạn ngày mai cùng uống trà. Người đó nhận lời.'
+        - 'Rủ lại lần nữa. Lần này người đó từ chối khéo và nói lý do.'
+      model:
+        - ja.sentence.task.n5.u10.1
+        - ja.sentence.task.n5.u10.2
+        - ja.sentence.task.n5.u10.3
+        - ja.sentence.task.n5.u10.4
     status: reviewed
     lessons:
       - key: ja.n5.u10.l01
@@ -101,8 +110,7 @@ grammar:
     source: ai
     pattern: V ませんか
     meaningVi: … nhé? ／ cùng … không?
-    explanationVi: >-
-      Rủ nhẹ nhàng bằng dạng phủ định của ます thêm か: 一緒に映画を見ませんか。 Nghĩa đen hỏi "bạn không … sao?", dùng như lời mời lịch sự. Khác V ますか (hỏi có hay không, thông tin). Trả lời nhận lời: はい、V ましょう。
+    explanationVi: 'Rủ nhẹ nhàng bằng dạng phủ định của ます thêm か: 一緒に映画を見ませんか。 Nghĩa đen hỏi "bạn không … sao?", dùng như lời mời lịch sự. Khác V ますか (hỏi có hay không, thông tin). Trả lời nhận lời: はい、V ましょう。 Từ chối khéo thì nói すみません、明日はちょっと…。 rồi bỏ lửng, có thể thêm lý do. Tránh đáp cụt いいえ、飲みません。'
     level: n5
     examples:
       - ja.sentence.issho-ni-eiga-wo-mimasen-ka
@@ -121,6 +129,34 @@ grammar:
       - ja.sentence.issho-ni-tabemashou
       - ja.sentence.mimashou
 sentences:
+  - key: ja.sentence.task.n5.u10.1
+    status: reviewed
+    source: ai
+    text: '明日、一緒にお茶を飲みませんか。'
+    reading: 'あした、いっしょにおちゃをのみませんか。'
+    furigana: '明日[あした]、一緒[いっしょ]にお茶[ちゃ]を飲[の]みませんか。'
+    translationVi: 'Ngày mai cùng uống trà nhé?'
+  - key: ja.sentence.task.n5.u10.2
+    status: reviewed
+    source: ai
+    text: 'はい、飲みましょう。'
+    reading: 'はい、のみましょう。'
+    furigana: 'はい、飲[の]みましょう。'
+    translationVi: 'Vâng, cùng uống nào.'
+  - key: ja.sentence.task.n5.u10.3
+    status: reviewed
+    source: ai
+    text: 'すみません、明日はちょっと…。'
+    reading: 'すみません、あしたはちょっと…。'
+    furigana: 'すみません、明日[あした]はちょっと…。'
+    translationVi: 'Xin lỗi, ngày mai thì hơi…'
+  - key: ja.sentence.task.n5.u10.4
+    status: reviewed
+    source: ai
+    text: '明日は学校へ行きます。'
+    reading: 'あしたはがっこうへいきます。'
+    furigana: '明日[あした]は学校[がっこう]へ行[い]きます。'
+    translationVi: 'Ngày mai tôi đến trường.'
   - key: ja.sentence.review-u10-q3
     status: reviewed
     source: ai
@@ -432,6 +468,16 @@ passages:
     lesson: ja.n5.u10.l04
     kind: reading
     title: 'Ngày nghỉ của Mai'
+    gist:
+      - 'Ngày nghỉ hôm qua của Mai và điều muốn làm ngày mai'
+      - 'Một ngày đi học của Mai'
+      - 'Chuyến du lịch xa của Mai và bạn'
+      - 'Hai người nói về việc đi lại giữa hai nước'
+    question: 'Hôm qua ai mua đồ?'
+    answers:
+      - 'Bạn của Mai'
+      - 'Mai'
+      - 'Cả hai'
     status: reviewed
     source: ai
     lines:
@@ -446,6 +492,16 @@ passages:
     lesson: ja.n5.u10.l01
     kind: dialogue
     title: Ngày nghỉ
+    gist:
+      - 'Hai người nói về ngày nghỉ sắp tới'
+      - 'Hai người kể về ngày nghỉ vừa rồi'
+      - 'Hai người xin nghỉ làm'
+      - 'Hai người mới gặp hỏi tên và sở thích'
+    question: 'Ngày mai Tanaka muốn làm gì?'
+    answers:
+      - 'Xem phim'
+      - 'Mua sắm'
+      - 'Ngủ'
     status: reviewed
     source: ai
     lines:
@@ -457,6 +513,16 @@ passages:
     lesson: ja.n5.u10.l02
     kind: dialogue
     title: Rủ đi xem phim
+    gist:
+      - 'Mai rủ Tanaka đi xem phim'
+      - 'Mai từ chối đi xem phim'
+      - 'Mai kể lại một bộ phim'
+      - 'Người kể tả ngôi nhà của mình'
+    question: 'Hai người hẹn đi lúc mấy giờ?'
+    answers:
+      - '7 giờ'
+      - '6 giờ'
+      - '8 giờ'
     status: reviewed
     source: ai
     lines:

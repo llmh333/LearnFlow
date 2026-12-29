@@ -573,6 +573,54 @@ class ContentBundleTest {
         ContentBundle bundle = ContentBundle.load(files, true);
         assertThat(bundle.kana()).hasSize(208);
         assertThat(bundle.characters()).hasSize(103);
+        // Every unit closes with a task, every passage asks its main idea and a detail (D115).
+        assertThat(bundle.units()).allSatisfy(u -> assertThat(u.task()).as(u.key()).isNotNull());
+        assertThat(bundle.passages())
+                .allSatisfy(p -> {
+                    assertThat(p.gist()).as(p.key()).hasSizeGreaterThan(2);
+                    assertThat(p.answers()).as(p.key()).hasSizeGreaterThan(2);
+                });
         ContentBundle.load(files, false);
+    }
+
+    @Test
+    void taskAndPassageQuestions_problemsAreAllReported() {
+        String unit =
+                """
+                courses:
+                  - { key: ja.c, language: ja, title: C, position: 1, status: draft }
+                units:
+                  - key: ja.u
+                    course: ja.c
+                    position: 1
+                    title: U
+                    status: draft
+                    task: { steps: [], listen: [ja.nope], model: [] }
+                    lessons: []
+                passages:
+                  - key: ja.p
+                    lesson: l
+                    kind: reading
+                    title: P
+                    status: draft
+                    source: src
+                    gist: [one]
+                    question: Q?
+                    lines: []
+                  - key: ja.p2
+                    lesson: l
+                    kind: reading
+                    title: P
+                    status: draft
+                    source: src
+                    answers: [same, same]
+                    lines: []
+                """;
+        assertThatThrownBy(() -> ContentBundle.load(List.of(file(unit)), true))
+                .hasMessageContaining("a task needs steps and model sentences")
+                .hasMessageContaining("ja.p: gist needs at least two different options")
+                .hasMessageContaining("ja.p: question and answers go together")
+                .hasMessageContaining("ja.p2: answers needs at least two different options")
+                .hasMessageContaining("ja.p2: question and answers go together");
     }
 }

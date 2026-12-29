@@ -10,6 +10,18 @@ units:
       - 'Gọi được tên đồ ăn thức uống và trái cây.'
       - 'Hỏi được giá: 这个多少钱？五块。'
       - 'Nói được quá nhiều hoặc quá ít: 太多了，太少了。'
+    task:
+      steps:
+        - 'Nghe người bán nói giá và ghi lại.'
+        - 'Hỏi giá sách rồi mua ba quyển. Mua thêm ba quả táo.'
+        - 'Lần khác, người bán đưa năm quả táo. Nói như vậy nhiều quá và bạn chỉ muốn mua hai quả.'
+      listen:
+        - zh.sentence.task.hsk1.u04.1
+        - zh.sentence.task.hsk1.u04.2
+      model:
+        - zh.sentence.zhe-ben-shu-duoshao-qian
+        - zh.sentence.task.hsk1.u04.4
+        - zh.sentence.task.hsk1.u04.5
     status: reviewed
     lessons:
       - key: zh.hsk1.u04.l01
@@ -119,6 +131,30 @@ grammar:
       - zh.sentence.zhe-ge-bu-tai-da
 
 sentences:
+  - key: zh.sentence.task.hsk1.u04.1
+    status: reviewed
+    source: ai
+    text: '这本书十块。'
+    reading: 'Zhè běn shū shí kuài.'
+    translationVi: 'Quyển sách này mười tệ.'
+  - key: zh.sentence.task.hsk1.u04.2
+    status: reviewed
+    source: ai
+    text: '三个苹果六块。'
+    reading: 'Sān gè píngguǒ liù kuài.'
+    translationVi: 'Ba quả táo sáu tệ.'
+  - key: zh.sentence.task.hsk1.u04.4
+    status: reviewed
+    source: ai
+    text: '我想买三本书和三个苹果。'
+    reading: 'Wǒ xiǎng mǎi sān běn shū hé sān gè píngguǒ.'
+    translationVi: 'Tôi muốn mua ba quyển sách và ba quả táo.'
+  - key: zh.sentence.task.hsk1.u04.5
+    status: reviewed
+    source: ai
+    text: '太多了！我想买两个。'
+    reading: 'Tài duō le! Wǒ xiǎng mǎi liǎng gè.'
+    translationVi: 'Nhiều quá! Tôi muốn mua hai quả.'
   - key: zh.sentence.wo-xihuan-chi-mifan
     status: reviewed
     source: ai
@@ -220,7 +256,7 @@ sentences:
     source: ai
     text: '五块。'
     reading: 'Wǔ kuài.'
-    translationVi: 'Năm đồng.'
+    translationVi: 'Năm tệ.'
   - key: zh.sentence.zhe-ben-shu-duoshao-qian
     status: reviewed
     source: ai
@@ -293,6 +329,16 @@ passages:
     lesson: zh.hsk1.u04.l01
     kind: dialogue
     title: Uống gì?
+    gist:
+      - 'Hỏi muốn uống gì và thích ăn gì'
+      - 'Mua táo ở cửa hàng'
+      - 'Nấu ăn ở nhà'
+      - 'Hỏi bệnh viện ở đâu và đi bằng gì'
+    question: 'Wang muốn uống gì?'
+    answers:
+      - 'Trà'
+      - 'Nước'
+      - 'Sữa'
     status: reviewed
     source: ai
     lines:
@@ -304,6 +350,16 @@ passages:
     lesson: zh.hsk1.u04.l02
     kind: dialogue
     title: Ở cửa hàng
+    gist:
+      - 'Lan mua táo'
+      - 'Lan bán táo'
+      - 'Lan trả lại táo'
+      - 'Hỏi giờ và thứ'
+    question: 'Lan muốn mua mấy quả?'
+    answers:
+      - 'Ba quả'
+      - 'Năm quả'
+      - 'Một quả'
     status: reviewed
     source: ai
     lines:

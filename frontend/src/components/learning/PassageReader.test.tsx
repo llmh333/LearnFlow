@@ -27,6 +27,9 @@ const PASSAGE: Passage = {
   key: 'p',
   kind: 'DIALOGUE',
   title: 'Trong lớp học',
+  gist: [],
+  question: null,
+  answers: [],
   lines: [
     {
       speaker: 'Mai',
@@ -64,6 +67,13 @@ describe('PassageReader', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Bản dịch' }))
     expect(container.querySelector('rt')).toBeNull()
     expect(screen.queryByText('Đó là từ điển.')).not.toBeInTheDocument()
+  })
+
+  it('starts without furigana for a review lesson, until asked for', () => {
+    const { container } = render(<PassageReader passage={PASSAGE} startPlain />)
+    expect(container.querySelector('rt')).toBeNull()
+    fireEvent.click(screen.getByRole('switch', { name: 'Furigana' }))
+    expect(container.querySelector('rt')?.textContent).toBe('じしょ')
   })
 
   it('labels the reading switch Pinyin for Chinese and hides the Pinyin with it', () => {
