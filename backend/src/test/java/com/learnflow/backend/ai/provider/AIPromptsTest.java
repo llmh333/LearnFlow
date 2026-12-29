@@ -2,6 +2,7 @@ package com.learnflow.backend.ai.provider;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class AIPromptsTest {
@@ -69,6 +70,16 @@ class AIPromptsTest {
         assertThat(prompt).contains("write a word in kanji only if");
         assertThat(AIPrompts.correctSentence("ja", "N5")).doesNotContain("Kanji:");
         assertThat(AIPrompts.conversation("zh", "HSK 1", "Cafe", "ctx")).doesNotContain("Kanji:");
+    }
+
+    @Test
+    void correction_keepsCorrectSentencesAndExplainsInVietnamese() {
+        for (String language : List.of("en", "ja", "zh")) {
+            assertThat(AIPrompts.correctSentence(language, "A1"))
+                    .contains("copy it exactly as written")
+                    .contains("always in Vietnamese");
+        }
+        assertThat(AIPrompts.analyzeMistake("en")).contains("\"topic\" in Vietnamese");
     }
 
     @Test

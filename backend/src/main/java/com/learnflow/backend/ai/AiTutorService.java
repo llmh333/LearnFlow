@@ -40,6 +40,7 @@ import com.learnflow.backend.mistake.MistakeService;
 import com.learnflow.backend.mistake.MistakeService.AiFound;
 import com.learnflow.backend.mistake.dto.response.MistakeResponse;
 import jakarta.persistence.EntityManager;
+import java.text.Normalizer;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
@@ -230,7 +231,7 @@ public class AiTutorService {
 
         String suggestedCategory = null;
         String suggestedTopic = null;
-        if (!correction.corrected().trim().equalsIgnoreCase(text.trim())) {
+        if (!comparable(correction.corrected()).equals(comparable(text))) {
             MistakeAnalysis analysis =
                     aiProvider.analyzeMistake(
                             new MistakeAnalysisRequest(
@@ -247,6 +248,19 @@ public class AiTutorService {
                 correction.explanation(),
                 suggestedCategory,
                 suggestedTopic);
+    }
+
+    /**
+     * Case, end punctuation, spacing and the curly quotes or full-width forms a model likes to
+     * write are not mistakes. Marks inside a sentence stay: "its" and "it's" differ.
+     */
+    private static String comparable(String sentence) {
+        return Normalizer.normalize(sentence, Normalizer.Form.NFKC)
+                .replaceAll("[‘’]", "'")
+                .replace('‐', '-')
+                .replaceAll("\\s+", " ")
+                .replaceAll("^ |[\\p{P}\\s]+$", "")
+                .toLowerCase(Locale.ROOT);
     }
 
     /**

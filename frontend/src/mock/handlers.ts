@@ -298,7 +298,13 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
   }
 
   if (path === '/ai/sentence/correct' && method === 'POST') {
-    return MOCK_SENTENCE_CORRECTION as T
+    if (body.text !== MOCK_SENTENCE_CORRECTION.corrected) return MOCK_SENTENCE_CORRECTION as T
+    return {
+      corrected: body.text,
+      explanation: 'Câu này đúng rồi. Bạn dùng thì quá khứ "went" rất chuẩn.',
+      suggestedCategory: null,
+      suggestedTopic: null,
+    } as T
   }
 
   if (path.startsWith('/ai/scenarios')) {

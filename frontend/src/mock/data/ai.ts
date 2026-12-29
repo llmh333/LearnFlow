@@ -57,9 +57,9 @@ export const MOCK_GRAMMAR_EXPLANATIONS: Record<string, string> = {
 export const MOCK_SENTENCE_CORRECTION: SentenceCorrectionResult = {
   corrected: 'Yesterday, I went out for dinner with my close friends.',
   explanation:
-    'Your sentence was understandable! To sound more natural and native, we polished the verb tense ("went" instead of "go") and used "went out for dinner" which flows smoothly in everyday conversation.',
-  suggestedCategory: 'Past Tense & Collocations',
-  suggestedTopic: 'Everyday Dining & Social Outings',
+    'Chuyện đã xảy ra hôm qua nên "go" đổi thành "went". Người bản ngữ nói "go out for dinner" khi đi ăn tối bên ngoài.',
+  suggestedCategory: 'Grammar',
+  suggestedTopic: 'Thì quá khứ',
 }
 
 export const MOCK_INITIAL_CONVERSATIONS: ConversationDetail[] = [

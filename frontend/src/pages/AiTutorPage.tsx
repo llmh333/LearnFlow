@@ -70,7 +70,7 @@ function AskTab({ languageCode }: { languageCode: string }) {
           <Flex
             align="center"
             justify="center"
-            className="h-11 w-11 rounded-2xl bg-[#FFF5CC] border-2 border-b-4 border-amber-300 text-2xl shadow-xs"
+            className="h-11 w-11 shrink-0 rounded-2xl bg-[#FFF5CC] border-2 border-b-4 border-amber-300 text-2xl shadow-xs"
           >
             <BookOutlined className="text-amber-800" />
           </Flex>
@@ -152,7 +152,7 @@ function ExamplesTab({ languageCode }: { languageCode: string }) {
           <Flex
             align="center"
             justify="center"
-            className="h-11 w-11 rounded-2xl bg-purple-100 border-2 border-b-4 border-purple-300 text-2xl shadow-xs"
+            className="h-11 w-11 shrink-0 rounded-2xl bg-purple-100 border-2 border-b-4 border-purple-300 text-2xl shadow-xs"
           >
             <ThunderboltOutlined className="text-purple-700" />
           </Flex>
@@ -215,10 +215,24 @@ function ExamplesTab({ languageCode }: { languageCode: string }) {
   )
 }
 
+/** Categories are fixed English keys from the API; anything else is shown as it came. */
+const MISTAKE_CATEGORY: Record<string, string> = {
+  Vocabulary: 'Từ vựng',
+  Grammar: 'Ngữ pháp',
+  'Word order': 'Trật tự từ',
+  Pronunciation: 'Phát âm',
+  Usage: 'Cách dùng',
+  Spelling: 'Chính tả',
+  Tone: 'Sắc thái',
+  Other: 'Khác',
+}
+
 function CorrectTab({ languageCode }: { languageCode: string }) {
   const [form] = Form.useForm<{ text: string }>()
   const text: string = Form.useWatch('text', form) ?? ''
   const correctSentence = useCorrectSentence()
+  // The API names a category only when the sentence had a mistake.
+  const category = correctSentence.data?.suggestedCategory
   const { data: profile } = useProfile()
 
   function handleFinish(values: { text: string }) {
@@ -242,14 +256,14 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
           <Flex
             align="center"
             justify="center"
-            className="h-11 w-11 rounded-2xl bg-[#DDF4FF] border-2 border-b-4 border-sky-300 text-2xl shadow-xs"
+            className="h-11 w-11 shrink-0 rounded-2xl bg-[#DDF4FF] border-2 border-b-4 border-sky-300 text-2xl shadow-xs"
           >
             <MedicineBoxOutlined className="text-[#0284c7]" />
           </Flex>
           <div>
             <h2 className="text-base font-black text-slate-900 dark:text-white">Sửa câu</h2>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Nhập một câu bạn tự viết. AI sửa lỗi và nói vì sao.
+              Nhập một câu bạn tự viết. AI cho biết câu đúng hay sai và giải thích.
             </p>
           </div>
         </Flex>
@@ -281,47 +295,53 @@ function CorrectTab({ languageCode }: { languageCode: string }) {
 
       {correctSentence.data && (
         <Card
-          className="!rounded-3xl !border-2 !border-b-4 !border-slate-200 !bg-white dark:!border-[#2B3940] dark:!bg-[#1B272C] flex flex-col gap-5 animate-pop-in shadow-xs"
-          styles={{ body: { padding: '1.5rem' } }}
+          className="!rounded-3xl !border-2 !border-b-4 !border-slate-200 !bg-white dark:!border-[#2B3940] dark:!bg-[#1B272C] animate-pop-in shadow-xs"
+          styles={{
+            body: { padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' },
+          }}
         >
-          {/* Original sentence box */}
-          <div className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131F24]">
-            <p className="text-xs font-bold text-slate-400 mb-1">Câu của bạn</p>
-            <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 line-through">
-              {text.trim()}
-            </p>
-          </div>
+          {category && (
+            <div className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#131F24]">
+              <p className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">
+                Câu của bạn
+              </p>
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 line-through">
+                {correctSentence.variables.text}
+              </p>
+            </div>
+          )}
 
-          {/* Corrected sentence box */}
           <div className="rounded-2xl border-2 border-b-4 border-emerald-300 bg-[#D7FFB8]/50 p-4 dark:border-emerald-700 dark:bg-emerald-950/40">
             <Flex align="center" gap={8} className="text-[#347800] dark:text-[#79e32a] mb-1.5">
               <CheckOutlined />
-              <p className="text-xs font-black uppercase tracking-wide">Câu đã sửa</p>
+              <p className="text-xs font-black uppercase tracking-wide">
+                {category ? 'Câu đã sửa' : 'Câu của bạn đúng rồi'}
+              </p>
             </Flex>
             <Markdown className="text-base font-black text-[#265900] dark:text-emerald-100">
               {correctSentence.data.corrected}
             </Markdown>
           </div>
 
-          {/* Explanation */}
-          <div>
-            <p className="text-xs font-black text-slate-500 uppercase tracking-wide mb-1.5">
-              Vì sao sửa
-            </p>
+          <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-950/40">
+            <Flex align="center" gap={8} className="text-amber-800 dark:text-amber-300 mb-1.5">
+              <BulbOutlined />
+              <p className="text-xs font-black uppercase tracking-wide">
+                {category ? 'Vì sao sửa' : 'Nhận xét'}
+              </p>
+            </Flex>
             <Markdown className="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
               {correctSentence.data.explanation}
             </Markdown>
           </div>
 
-          {correctSentence.data.suggestedCategory && (
-            <Flex
-              align="center"
-              gap={8}
-              className="pt-3 border-t-2 border-slate-100 dark:border-slate-800"
-            >
-              <span className="text-xs font-bold text-slate-400">Loại lỗi:</span>
+          {category && (
+            <Flex align="center" gap={8} wrap>
+              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                Loại lỗi:
+              </span>
               <Tag color="purple" className="!rounded-md !font-bold">
-                {correctSentence.data.suggestedCategory}
+                {MISTAKE_CATEGORY[category] ?? category}
               </Tag>
               <span className="text-xs font-black text-slate-700 dark:text-slate-300">
                 {correctSentence.data.suggestedTopic}
