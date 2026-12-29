@@ -43,6 +43,8 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -132,6 +134,36 @@ class AiTutorServiceTest {
         assertThat(result.suggestedCategory()).isNull();
         assertThat(result.suggestedTopic()).isNull();
         verify(aiProvider, never()).analyzeMistake(any());
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                "i don't work | I don’t work.",
+                "Where are you | Where are you?",
+                "我学习五分钟 | 我学习五分钟。",
+                "ＡＢＣを 食べます。 | ABCを 食べます"
+            })
+    void correctSentence_typographyOnly_isNotAMistake(String written, String corrected) {
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A2"));
+        when(aiProvider.correctSentence(any()))
+                .thenReturn(new SentenceCorrection(corrected, "Câu đúng rồi."));
+
+        assertThat(service.correctSentence(USER_ID, "en", written).suggestedCategory()).isNull();
+        verify(aiProvider, never()).analyzeMistake(any());
+    }
+
+    @Test
+    void correctSentence_missingApostrophe_isAMistake() {
+        when(contextBuilder.build(USER_ID, "en")).thenReturn(LearnerContext.basic("en", "A2"));
+        when(aiProvider.correctSentence(any()))
+                .thenReturn(new SentenceCorrection("It's cold.", "Thiếu dấu nháy."));
+        when(aiProvider.analyzeMistake(any()))
+                .thenReturn(new MistakeAnalysis("Spelling", "Dấu nháy"));
+
+        assertThat(service.correctSentence(USER_ID, "en", "Its cold.").suggestedCategory())
+                .isEqualTo("Spelling");
     }
 
     @Test

@@ -118,6 +118,51 @@ describe('AiTutorPage', () => {
     expect(screen.getByPlaceholderText(/^Nhập câu tiếng/i)).toBeInTheDocument()
   })
 
+  async function checkSentence(text: string) {
+    renderAiTutorPage()
+    fireEvent.click(await screen.findByText('Sửa câu'))
+    const input = await screen.findByPlaceholderText(/^Nhập câu của bạn/)
+    fireEvent.change(input, { target: { value: text } })
+    fireEvent.submit(input.closest('form')!)
+    return input
+  }
+
+  it('strikes the checked sentence and explains a real mistake', async () => {
+    const { correctSentence } = await import('@/api/ai')
+    vi.mocked(correctSentence).mockResolvedValueOnce({
+      corrected: 'I spend 8 hours working.',
+      explanation: 'Thiếu -s ở "hours".',
+      suggestedCategory: 'Grammar',
+      suggestedTopic: 'Số nhiều',
+    })
+    const input = await checkSentence('I spend 8 hour working.')
+
+    expect(await screen.findByText('Câu đã sửa')).toBeInTheDocument()
+    expect(screen.getByText('Vì sao sửa')).toBeInTheDocument()
+    expect(screen.getByText('Ngữ pháp')).toBeInTheDocument()
+
+    // Typing the next sentence must not change the result on screen.
+    fireEvent.change(input, { target: { value: 'Next' } })
+    expect(screen.getByText('I spend 8 hour working.', { selector: 'p' })).toHaveClass(
+      'line-through',
+    )
+  })
+
+  it('does not strike a correct sentence', async () => {
+    const { correctSentence } = await import('@/api/ai')
+    vi.mocked(correctSentence).mockResolvedValueOnce({
+      corrected: 'I spend 8 hours working.',
+      explanation: 'Câu này đúng rồi.',
+      suggestedCategory: null,
+      suggestedTopic: null,
+    })
+    await checkSentence('I spend 8 hours working.')
+
+    expect(await screen.findByText('Câu của bạn đúng rồi')).toBeInTheDocument()
+    expect(screen.queryByText('Câu đã sửa')).not.toBeInTheDocument()
+    expect(document.querySelector('.line-through')).toBeNull()
+  })
+
   it('shows the used / allowed AI requests and refreshes them after a call', async () => {
     const { explainGrammar, fetchAiUsage } = await import('@/api/ai')
     vi.mocked(explainGrammar).mockResolvedValueOnce({ explanation: 'は marks the topic.' })

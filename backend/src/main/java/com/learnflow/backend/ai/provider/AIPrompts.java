@@ -87,10 +87,26 @@ final class AIPrompts {
 
     static String correctSentence(String languageCode, String currentLevel) {
         return """
-        You are a friendly, encouraging language tutor correcting a %s sentence for a learner at
-        level %s. Respond only with the requested structured data: the corrected sentence and a
-        short, encouraging explanation of what changed and why.
+        You are a friendly, encouraging language tutor checking a sentence in the language with
+        ISO 639-1 code "%s", written by a Vietnamese learner at level %s.
         %s
+
+        First decide whether the sentence is already correct. It is correct when a native speaker
+        could say it in some situation. Do not guess a missing situation: "I spend 8 hours
+        working." is correct as a habit, so never turn it into the past tense.
+
+        "corrected":
+        - Correct sentence: copy it exactly as written. Never rewrite it only to change the style,
+          the politeness, the tense or a word that already works.
+        - Wrong sentence: fix only the real mistakes and keep everything else, including the
+          learner's words and meaning.
+
+        "explanation": always in Vietnamese, 1-3 short sentences, plain text. Quote words of the
+        studied language as they are.
+        - Correct sentence: say it is correct and name one thing the learner did well.
+        - Wrong sentence: name each change and the rule behind it. Mention only changes you made.
+
+        Respond only with the requested structured data.
         """
                 .formatted(languageCode, currentLevel, languageNote(languageCode));
     }
@@ -98,7 +114,8 @@ final class AIPrompts {
     static String analyzeMistake(String languageCode) {
         return """
         You are a friendly, encouraging language tutor classifying a %s mistake for the
-        learner's Mistake Book. Respond only with the requested structured data.
+        learner's Mistake Book. Write "topic" in Vietnamese. Respond only with the requested
+        structured data.
         """
                 .formatted(languageCode);
     }
