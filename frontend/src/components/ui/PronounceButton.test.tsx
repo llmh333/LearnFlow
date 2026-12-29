@@ -1,6 +1,6 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { message } from 'antd'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PronounceButton } from './PronounceButton'
 import type { SpeechResult } from '@/lib/speech'
 
@@ -15,14 +15,6 @@ describe('PronounceButton', () => {
   beforeEach(() => {
     speak.mockReset().mockResolvedValue('ended')
     supported.mockReturnValue(true)
-  })
-
-  // The toast has its own React root: left alone, it may still render after jsdom is gone.
-  afterEach(async () => {
-    await act(async () => {
-      message.destroy()
-      await new Promise((resolve) => setTimeout(resolve, 0))
-    })
   })
 
   it('speaks at the normal pace, slower on the next tap, then normal again', async () => {
@@ -43,9 +35,17 @@ describe('PronounceButton', () => {
 
   it('says when the browser has no voice for the language', async () => {
     speak.mockResolvedValue('no-voice')
+    // Not shown for real: antd's toast has its own React root, which may render after jsdom is gone.
+    const warning = vi.spyOn(message, 'warning').mockReturnValue(undefined as never)
     render(<PronounceButton word="你好" languageCode="zh" />)
     fireEvent.click(screen.getByRole('button', { name: 'Nghe phát âm' }))
-    expect(await screen.findByText(/chưa có giọng đọc tiếng Trung/)).toBeInTheDocument()
+    await waitFor(() =>
+      expect(warning).toHaveBeenCalledWith(
+        expect.objectContaining({
+          content: expect.stringMatching(/chưa có giọng đọc tiếng Trung/),
+        }),
+      ),
+    )
   })
 
   it('renders nothing when speech synthesis is unsupported', () => {
