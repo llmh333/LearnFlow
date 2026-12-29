@@ -117,10 +117,16 @@ public class GroqAIProvider implements AIProvider {
                         "object",
                         "properties",
                         Map.of(
-                                "corrected", Map.of("type", "string"),
-                                "explanation", Map.of("type", "string")),
+                                "corrected",
+                                Map.of("type", "string"),
+                                "explanation",
+                                Map.of("type", "string"),
+                                "category",
+                                Map.of("type", "string", "enum", AIPrompts.MISTAKE_CATEGORIES),
+                                "topic",
+                                Map.of("type", "string", "description", "Short label, 2-4 words")),
                         "required",
-                        List.of("corrected", "explanation"),
+                        List.of("corrected", "explanation", "category", "topic"),
                         "additionalProperties",
                         false);
         Map<String, Object> result =
@@ -131,50 +137,10 @@ public class GroqAIProvider implements AIProvider {
                         "correct_sentence",
                         schema);
         return new SentenceCorrection(
-                String.valueOf(result.get("corrected")), String.valueOf(result.get("explanation")));
-    }
-
-    @Override
-    public MistakeAnalysis analyzeMistake(MistakeAnalysisRequest request) {
-        String system = AIPrompts.analyzeMistake(request.languageCode());
-        String userMessage =
-                "Original: %s\nCorrected: %s\nExplanation: %s"
-                        .formatted(request.original(), request.corrected(), request.explanation());
-        Map<String, Object> schema =
-                Map.of(
-                        "type",
-                        "object",
-                        "properties",
-                        Map.of(
-                                "category",
-                                Map.of(
-                                        "type",
-                                        "string",
-                                        "enum",
-                                        List.of(
-                                                "Vocabulary",
-                                                "Grammar",
-                                                "Word order",
-                                                "Pronunciation",
-                                                "Usage",
-                                                "Spelling",
-                                                "Tone",
-                                                "Other")),
-                                "topic",
-                                Map.of("type", "string", "description", "Short label, 2-4 words")),
-                        "required",
-                        List.of("category", "topic"),
-                        "additionalProperties",
-                        false);
-        Map<String, Object> result =
-                callStructured(
-                        AiOperation.MISTAKE_ANALYSIS,
-                        system,
-                        userMessage,
-                        "analyze_mistake",
-                        schema);
-        return new MistakeAnalysis(
-                String.valueOf(result.get("category")), String.valueOf(result.get("topic")));
+                String.valueOf(result.get("corrected")),
+                String.valueOf(result.get("explanation")),
+                String.valueOf(result.get("category")),
+                String.valueOf(result.get("topic")));
     }
 
     @Override
@@ -221,19 +187,7 @@ public class GroqAIProvider implements AIProvider {
                         "properties",
                         Map.of(
                                 "category",
-                                Map.of(
-                                        "type",
-                                        "string",
-                                        "enum",
-                                        List.of(
-                                                "Vocabulary",
-                                                "Grammar",
-                                                "Word order",
-                                                "Pronunciation",
-                                                "Usage",
-                                                "Spelling",
-                                                "Tone",
-                                                "Other")),
+                                Map.of("type", "string", "enum", AIPrompts.MISTAKE_CATEGORIES),
                                 "topic",
                                 Map.of("type", "string"),
                                 "original",

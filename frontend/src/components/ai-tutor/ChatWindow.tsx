@@ -189,7 +189,7 @@ export function ChatWindow({
           <Input
             ref={inputRef}
             size="large"
-            maxLength={500}
+            maxLength={300}
             autoComplete="off"
             placeholder={
               ended

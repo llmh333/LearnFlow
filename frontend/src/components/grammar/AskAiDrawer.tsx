@@ -108,6 +108,8 @@ export function AskAiDrawer({
           onChange={(e) => setQuestion(e.target.value)}
           autoSize={{ minRows: 2, maxRows: 5 }}
           maxLength={500}
+          className="mb-3"
+          showCount
         />
         <Button
           type="button"

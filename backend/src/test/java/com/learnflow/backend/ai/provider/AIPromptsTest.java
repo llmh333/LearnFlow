@@ -77,9 +77,9 @@ class AIPromptsTest {
         for (String language : List.of("en", "ja", "zh")) {
             assertThat(AIPrompts.correctSentence(language, "A1"))
                     .contains("copy it exactly as written")
-                    .contains("always in Vietnamese");
+                    .contains("always in Vietnamese")
+                    .contains("\"topic\" in Vietnamese");
         }
-        assertThat(AIPrompts.analyzeMistake("en")).contains("\"topic\" in Vietnamese");
     }
 
     @Test

@@ -10,6 +10,17 @@ final class AIPrompts {
 
     private AIPrompts() {}
 
+    static final List<String> MISTAKE_CATEGORIES =
+            List.of(
+                    "Vocabulary",
+                    "Grammar",
+                    "Word order",
+                    "Pronunciation",
+                    "Usage",
+                    "Spelling",
+                    "Tone",
+                    "Other");
+
     /**
      * Output cap for conversation replies. Reasoning models spend it on their thinking first, so a
      * tight cap leaves an empty reply; the prompt, not this cap, keeps replies short.
@@ -106,18 +117,12 @@ final class AIPrompts {
         - Correct sentence: say it is correct and name one thing the learner did well.
         - Wrong sentence: name each change and the rule behind it. Mention only changes you made.
 
+        "category" and "topic": classify the most important mistake. Write "topic" in Vietnamese.
+        - Correct sentence: "Other" and an empty topic.
+
         Respond only with the requested structured data.
         """
                 .formatted(languageCode, currentLevel, languageNote(languageCode));
-    }
-
-    static String analyzeMistake(String languageCode) {
-        return """
-        You are a friendly, encouraging language tutor classifying a %s mistake for the
-        learner's Mistake Book. Write "topic" in Vietnamese. Respond only with the requested
-        structured data.
-        """
-                .formatted(languageCode);
     }
 
     /** Conversation only: explanations and corrections must keep the real spelling. */

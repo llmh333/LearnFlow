@@ -8,7 +8,10 @@ import jakarta.validation.constraints.Size;
  * continuing one. {@code unitKey} is required for the {@code UNIT} scenario (D67).
  */
 public record ConversationMessageRequest(
-        @NotBlank String languageCode,
-        String scenario,
+        @NotBlank @Size(max = 10) String languageCode,
+        @Size(max = 100) String scenario,
         @Size(max = 100) String unitKey,
-        @NotBlank String message) {}
+        @NotBlank @Size(max = ConversationMessageRequest.MAX_MESSAGE) String message) {
+
+    public static final int MAX_MESSAGE = 300;
+}
