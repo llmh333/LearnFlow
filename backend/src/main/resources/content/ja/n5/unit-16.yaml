@@ -1,0 +1,631 @@
+units:
+  - key: ja.n5.u16
+    course: ja.course.n5
+    position: 17
+    title: "Ăn uống"
+    description: "Nói về bữa ăn, thực phẩm, đồ uống, gia vị và gọi món ở nhà hàng."
+    canDo:
+      - "Gọi món được: 「カレーと紅茶をください」."
+      - "Nói được món mình thích và mùi vị: 「寿司が一番好きです」「カレーは辛いです」."
+    status: reviewed
+    lessons:
+      - key: ja.n5.u16.l01
+        title: "Bữa ăn"
+        status: reviewed
+        items:
+          - ja.word.asagohan
+          - ja.word.hirugohan
+          - ja.word.bangohan
+          - ja.word.shokuji
+          - ja.word.tabemono
+          - ja.word.nomimono
+          - ja.word.ryouri
+          - ja.word.obentou
+          - ja.word.okome
+          - ja.word.mazui
+          - ja.word.tsumetai
+          - ja.word.atsui-3
+          - ja.sentence.asagohan-wa-pan-to-koohii-desu
+          - ja.sentence.bangohan-no-ato-ocha-wo-nomimasu
+          - ja.sentence.tsumetai-nomimono-ga-hoshii-desu
+          - ja.sentence.atsui-ocha-wo-kudasai
+          - ja.sentence.donna-tabemono-ga-suki-desu-ka
+          - ja.sentence.okome-wo-kaimashita
+          - ja.sentence.ano-mise-no-ryouri-wa-mazukatta-desu
+          - ja.sentence.shokuji-no-jikan-wa-shichiji-kara-desu
+      - key: ja.n5.u16.l02
+        title: "Thịt, rau, hoa quả"
+        status: reviewed
+        items:
+          - ja.word.niku
+          - ja.word.gyuuniku
+          - ja.word.butaniku
+          - ja.word.toriniku
+          - ja.word.tamago
+          - ja.word.yasai
+          - ja.word.kudamono
+          - ja.word.ringo
+          - ja.word.mikan
+          - ja.word.ichigo
+          - ja.word.banana
+          - ja.word.ko
+          - ja.sentence.chichi-wa-niku-ga-suki-desu
+          - ja.sentence.gyuuniku-wa-butaniku-yori-takai-desu
+          - ja.sentence.toriniku-to-yasai-wo-kaimashita
+          - ja.sentence.tamago-wo-san-ko-kudasai
+          - ja.sentence.ichigo-ga-ichiban-suki-desu
+          - ja.sentence.banana-wa-yasui-desu
+      - key: ja.n5.u16.l03
+        title: "Đồ uống"
+        status: reviewed
+        items:
+          - ja.word.gyuunyuu
+          - ja.word.koucha
+          - ja.word.juusu
+          - ja.word.biiru
+          - ja.word.wain
+          - ja.word.osake
+          - ja.word.hon-2
+          - ja.word.hai
+          - ja.word.bin
+          - ja.word.kappu
+          - ja.word.tabako
+          - ja.word.suu
+          - ja.sentence.maiasa-gyuunyuu-wo-nomimasu
+          - ja.sentence.koucha-wo-ippai-nomimashita
+          - ja.sentence.biiru-wo-ni-hon-kaimashita
+          - ja.sentence.haha-wa-wain-wo-nomimasen
+          - ja.sentence.bin-no-naka-ni-mizu-ga-arimasu
+          - ja.sentence.kono-kappu-wa-marui-desu
+          - ja.sentence.ani-wa-tabako-wo-suimasen
+      - key: ja.n5.u16.l04
+        title: "Gia vị và bát đĩa"
+        status: reviewed
+        items:
+          - ja.word.satou
+          - ja.word.shio
+          - ja.word.shouyu
+          - ja.word.bataa
+          - ja.word.amai
+          - ja.word.karai
+          - ja.word.nigai
+          - ja.word.osara
+          - ja.word.chawan
+          - ja.word.hashi
+          - ja.word.naifu
+          - ja.word.kiru
+          - ja.sentence.koucha-ni-satou-wo-iremasu
+          - ja.sentence.shio-to-shouyu-wo-sukoshi-iremashou
+          - ja.sentence.pan-to-bataa-wo-kudasai
+          - ja.sentence.koohii-wa-nigai-desu-ga-suki-desu
+          - ja.sentence.chawan-wo-araimashita
+          - ja.sentence.naifu-de-niku-wo-kirimasu
+          - ja.sentence.nihonjin-wa-hashi-de-gohan-wo-tabemasu
+      - key: ja.n5.u16.l05
+        title: "Món ăn"
+        status: reviewed
+        items:
+          - ja.word.okashi
+          - ja.word.keeki
+          - ja.word.chokoreeto
+          - ja.word.aisukuriimu
+          - ja.word.karee
+          - ja.word.raamen
+          - ja.word.udon
+          - ja.word.soba
+          - ja.word.sushi
+          - ja.word.tenpura
+          - ja.word.sarada
+          - ja.word.suupu
+          - ja.word.sandoitchi
+          - ja.sentence.kinou-raamen-wo-tabemashita
+          - ja.sentence.watashi-wa-udon-yori-soba-ga-suki-desu
+          - ja.sentence.yasai-de-sarada-wo-tsukurimashita
+          - ja.sentence.suupu-wa-atsui-desu
+          - ja.sentence.asa-sandoitchi-wo-tsukurimasu
+          - ja.sentence.imouto-wa-okashi-ga-daisuki-desu
+          - ja.sentence.tanjoubi-ni-keeki-wo-tabemasu
+          - ja.sentence.tomodachi-ni-chokoreeto-wo-moraimashita
+          - ja.sentence.kono-aisukuriimu-wa-amai-desu
+      - key: ja.n5.u16.l06
+        title: "Ở nhà hàng"
+        status: reviewed
+        items:
+          - ja.word.resutoran
+          - ja.word.kissaten
+          - ja.word.menyuu
+          - ja.word.harau
+          - ja.word.narabu
+          - ja.word.toru
+          - ja.word.yukkuri
+          - ja.word.mouichido
+          - ja.sentence.eki-no-mae-ni-resutoran-ga-arimasu
+          - ja.sentence.kissaten-de-koohii-wo-nomimashita
+          - ja.sentence.watashi-ga-okane-wo-haraimasu
+          - ja.sentence.mise-no-mae-ni-narabimashita
+          - ja.sentence.hondana-kara-jisho-wo-torimashita
+          - ja.sentence.nichiyoubi-wa-yukkuri-asagohan-wo-tabemasu
+sentences:
+  - key: ja.sentence.asagohan-wa-pan-to-koohii-desu
+    status: reviewed
+    source: learnflow
+    text: "朝ご飯はパンとコーヒーです。"
+    reading: "あさごはんはパンとコーヒーです。"
+    furigana: "朝[あさ]ご飯[はん]はパンとコーヒーです。"
+    translationVi: "Bữa sáng là bánh mì và cà phê."
+  - key: ja.sentence.bangohan-no-ato-ocha-wo-nomimasu
+    status: reviewed
+    source: learnflow
+    text: "晩ご飯の後、お茶を飲みます。"
+    reading: "ばんごはんのあと、おちゃをのみます。"
+    furigana: "晩[ばん]ご飯[はん]の後[あと]、お茶[ちゃ]を飲[の]みます。"
+    translationVi: "Sau bữa tối tôi uống trà."
+  - key: ja.sentence.tsumetai-nomimono-ga-hoshii-desu
+    status: reviewed
+    source: learnflow
+    text: "冷たい飲み物が欲しいです。"
+    reading: "つめたいのみものがほしいです。"
+    furigana: "冷[つめ]たい飲[の]み物[もの]が欲[ほ]しいです。"
+    translationVi: "Tôi muốn đồ uống lạnh."
+  - key: ja.sentence.atsui-ocha-wo-kudasai
+    status: reviewed
+    source: learnflow
+    text: "熱いお茶をください。"
+    reading: "あついおちゃをください。"
+    furigana: "熱[あつ]いお茶[ちゃ]をください。"
+    translationVi: "Cho tôi trà nóng."
+  - key: ja.sentence.donna-tabemono-ga-suki-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "どんな食べ物が好きですか。"
+    reading: "どんなたべものがすきですか。"
+    furigana: "どんな食[た]べ物[もの]が好[す]きですか。"
+    translationVi: "Bạn thích đồ ăn như thế nào?"
+  - key: ja.sentence.okome-wo-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "お米を買いました。"
+    reading: "おこめをかいました。"
+    furigana: "お米[こめ]を買[か]いました。"
+    translationVi: "Tôi đã mua gạo."
+  - key: ja.sentence.ano-mise-no-ryouri-wa-mazukatta-desu
+    status: reviewed
+    source: learnflow
+    text: "あの店の料理はまずかったです。"
+    reading: "あのみせのりょうりはまずかったです。"
+    furigana: "あの店[みせ]の料理[りょうり]はまずかったです。"
+    translationVi: "Món ăn ở quán kia dở."
+  - key: ja.sentence.shokuji-no-jikan-wa-shichiji-kara-desu
+    status: reviewed
+    source: learnflow
+    text: "食事の時間は七時からです。"
+    reading: "しょくじのじかんはしちじからです。"
+    furigana: "食事[しょくじ]の時間[じかん]は七時[しちじ]からです。"
+    translationVi: "Giờ ăn bắt đầu từ bảy giờ."
+  - key: ja.sentence.hirugohan-wa-doko-de-tabemasu-ka
+    status: reviewed
+    source: learnflow
+    text: "昼ご飯はどこで食べますか。"
+    reading: "ひるごはんはどこでたべますか。"
+    furigana: "昼[ひる]ご飯[はん]はどこで食[た]べますか。"
+    translationVi: "Bạn ăn trưa ở đâu?"
+  - key: ja.sentence.kyoushitsu-de-tabemasu-obentou-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "教室で食べます。お弁当があります。"
+    reading: "きょうしつでたべます。おべんとうがあります。"
+    furigana: "教室[きょうしつ]で食[た]べます。お弁当[べんとう]があります。"
+    translationVi: "Tôi ăn ở lớp. Tôi có cơm hộp."
+  - key: ja.sentence.jibun-de-tsukurimashita-ka
+    status: reviewed
+    source: learnflow
+    text: "自分で作りましたか。"
+    reading: "じぶんでつくりましたか。"
+    furigana: "自分[じぶん]で作[つく]りましたか。"
+    translationVi: "Bạn tự làm à?"
+  - key: ja.sentence.iie-haha-ga-tsukurimashita
+    status: reviewed
+    source: learnflow
+    text: "いいえ、母が作りました。"
+    reading: "いいえ、ははがつくりました。"
+    furigana: "いいえ、母[はは]が作[つく]りました。"
+    translationVi: "Không, mẹ tôi làm."
+  - key: ja.sentence.chichi-wa-niku-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "父は肉が好きです。"
+    reading: "ちちはにくがすきです。"
+    furigana: "父[ちち]は肉[にく]が好[す]きです。"
+    translationVi: "Bố tôi thích thịt."
+  - key: ja.sentence.gyuuniku-wa-butaniku-yori-takai-desu
+    status: reviewed
+    source: learnflow
+    text: "牛肉は豚肉より高いです。"
+    reading: "ぎゅうにくはぶたにくよりたかいです。"
+    furigana: "牛肉[ぎゅうにく]は豚肉[ぶたにく]より高[たか]いです。"
+    translationVi: "Thịt bò đắt hơn thịt lợn."
+  - key: ja.sentence.toriniku-to-yasai-wo-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "鶏肉と野菜を買いました。"
+    reading: "とりにくとやさいをかいました。"
+    furigana: "鶏肉[とりにく]と野菜[やさい]を買[か]いました。"
+    translationVi: "Tôi đã mua thịt gà và rau."
+  - key: ja.sentence.tamago-wo-san-ko-kudasai
+    status: reviewed
+    source: learnflow
+    text: "卵を三個ください。"
+    reading: "たまごをさんこください。"
+    furigana: "卵[たまご]を三個[さんこ]ください。"
+    translationVi: "Cho tôi ba quả trứng."
+  - key: ja.sentence.ichigo-ga-ichiban-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "いちごが一番好きです。"
+    reading: "いちごがいちばんすきです。"
+    furigana: "いちごが一番[いちばん]好[す]きです。"
+    translationVi: "Tôi thích dâu tây nhất."
+  - key: ja.sentence.banana-wa-yasui-desu
+    status: reviewed
+    source: learnflow
+    text: "バナナは安いです。"
+    reading: "バナナはやすいです。"
+    furigana: "バナナは安[やす]いです。"
+    translationVi: "Chuối rẻ."
+  - key: ja.sentence.kudamono-wo-kaitai-desu
+    status: reviewed
+    source: learnflow
+    text: "果物を買いたいです。"
+    reading: "くだものをかいたいです。"
+    furigana: "果物[くだもの]を買[か]いたいです。"
+    translationVi: "Tôi muốn mua hoa quả."
+  - key: ja.sentence.ringo-wa-dou-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "りんごはどうですか。"
+    reading: "りんごはどうですか。"
+    furigana: "りんごはどうですか。"
+    translationVi: "Táo thì sao?"
+  - key: ja.sentence.ringo-wa-kinou-tabemashita-mikan-ga-ii-desu
+    status: reviewed
+    source: learnflow
+    text: "りんごは昨日食べました。みかんがいいです。"
+    reading: "りんごはきのうたべました。みかんがいいです。"
+    furigana: "りんごは昨日[きのう]食[た]べました。みかんがいいです。"
+    translationVi: "Táo thì hôm qua tôi ăn rồi. Quýt đi."
+  - key: ja.sentence.nan-ko-kaimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "何個買いますか。"
+    reading: "なんこかいますか。"
+    furigana: "何個[なんこ]買[か]いますか。"
+    translationVi: "Mua mấy quả?"
+  - key: ja.sentence.go-ko-kaimashou
+    status: reviewed
+    source: learnflow
+    text: "五個買いましょう。"
+    reading: "ごこかいましょう。"
+    furigana: "五個[ごこ]買[か]いましょう。"
+    translationVi: "Mua năm quả đi."
+  - key: ja.sentence.maiasa-gyuunyuu-wo-nomimasu
+    status: reviewed
+    source: learnflow
+    text: "毎朝、牛乳を飲みます。"
+    reading: "まいあさ、ぎゅうにゅうをのみます。"
+    furigana: "毎朝[まいあさ]、牛乳[ぎゅうにゅう]を飲[の]みます。"
+    translationVi: "Sáng nào tôi cũng uống sữa."
+  - key: ja.sentence.koucha-wo-ippai-nomimashita
+    status: reviewed
+    source: learnflow
+    text: "紅茶を一杯飲みました。"
+    reading: "こうちゃをいっぱいのみました。"
+    furigana: "紅茶[こうちゃ]を一杯[いっぱい]飲[の]みました。"
+    translationVi: "Tôi đã uống một cốc hồng trà."
+  - key: ja.sentence.biiru-wo-ni-hon-kaimashita
+    status: reviewed
+    source: learnflow
+    text: "ビールを二本買いました。"
+    reading: "ビールをにほんかいました。"
+    furigana: "ビールを二本[にほん]買[か]いました。"
+    translationVi: "Tôi đã mua hai chai bia."
+  - key: ja.sentence.haha-wa-wain-wo-nomimasen
+    status: reviewed
+    source: learnflow
+    text: "母はワインを飲みません。"
+    reading: "はははワインをのみません。"
+    furigana: "母[はは]はワインを飲[の]みません。"
+    translationVi: "Mẹ tôi không uống rượu vang."
+  - key: ja.sentence.bin-no-naka-ni-mizu-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "瓶の中に水があります。"
+    reading: "びんのなかにみずがあります。"
+    furigana: "瓶[びん]の中[なか]に水[みず]があります。"
+    translationVi: "Trong chai có nước."
+  - key: ja.sentence.kono-kappu-wa-marui-desu
+    status: reviewed
+    source: learnflow
+    text: "このカップは丸いです。"
+    reading: "このカップはまるいです。"
+    furigana: "このカップは丸[まる]いです。"
+    translationVi: "Cái cốc này tròn."
+  - key: ja.sentence.ani-wa-tabako-wo-suimasen
+    status: reviewed
+    source: learnflow
+    text: "兄はたばこを吸いません。"
+    reading: "あにはたばこをすいません。"
+    furigana: "兄[あに]はたばこを吸[す]いません。"
+    translationVi: "Anh trai tôi không hút thuốc."
+  - key: ja.sentence.nanika-nomimasen-ka
+    status: reviewed
+    source: learnflow
+    text: "何か飲みませんか。"
+    reading: "なにかのみませんか。"
+    furigana: "何[なに]か飲[の]みませんか。"
+    translationVi: "Uống gì đó không?"
+  - key: ja.sentence.tsumetai-juusu-wo-nomitai-desu
+    status: reviewed
+    source: learnflow
+    text: "冷たいジュースを飲みたいです。"
+    reading: "つめたいジュースをのみたいです。"
+    furigana: "冷[つめ]たいジュースを飲[の]みたいです。"
+    translationVi: "Tôi muốn uống nước trái cây lạnh."
+  - key: ja.sentence.osake-wa-nomimasu-ka
+    status: reviewed
+    source: learnflow
+    text: "お酒は飲みますか。"
+    reading: "おさけはのみますか。"
+    furigana: "お酒[さけ]は飲[の]みますか。"
+    translationVi: "Bạn có uống rượu không?"
+  - key: ja.sentence.iie-osake-wa-nomimasen
+    status: reviewed
+    source: learnflow
+    text: "いいえ、お酒は飲みません。"
+    reading: "いいえ、おさけはのみません。"
+    furigana: "いいえ、お酒[さけ]は飲[の]みません。"
+    translationVi: "Không, tôi không uống rượu."
+  - key: ja.sentence.koucha-ni-satou-wo-iremasu
+    status: reviewed
+    source: learnflow
+    text: "紅茶に砂糖を入れます。"
+    reading: "こうちゃにさとうをいれます。"
+    furigana: "紅茶[こうちゃ]に砂糖[さとう]を入[い]れます。"
+    translationVi: "Tôi cho đường vào hồng trà."
+  - key: ja.sentence.shio-to-shouyu-wo-sukoshi-iremashou
+    status: reviewed
+    source: learnflow
+    text: "塩としょうゆを少し入れましょう。"
+    reading: "しおとしょうゆをすこしいれましょう。"
+    furigana: "塩[しお]としょうゆを少[すこ]し入[い]れましょう。"
+    translationVi: "Cho một chút muối và xì dầu vào nhé."
+  - key: ja.sentence.pan-to-bataa-wo-kudasai
+    status: reviewed
+    source: learnflow
+    text: "パンとバターをください。"
+    reading: "パンとバターをください。"
+    furigana: "パンとバターをください。"
+    translationVi: "Cho tôi bánh mì và bơ."
+  - key: ja.sentence.koohii-wa-nigai-desu-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "コーヒーは苦いですが、好きです。"
+    reading: "コーヒーはにがいですが、すきです。"
+    furigana: "コーヒーは苦[にが]いですが、好[す]きです。"
+    translationVi: "Cà phê đắng nhưng tôi thích."
+  - key: ja.sentence.chawan-wo-araimashita
+    status: reviewed
+    source: learnflow
+    text: "茶碗を洗いました。"
+    reading: "ちゃわんをあらいました。"
+    furigana: "茶碗[ちゃわん]を洗[あら]いました。"
+    translationVi: "Tôi đã rửa bát."
+  - key: ja.sentence.naifu-de-niku-wo-kirimasu
+    status: reviewed
+    source: learnflow
+    text: "ナイフで肉を切ります。"
+    reading: "ナイフでにくをきります。"
+    furigana: "ナイフで肉[にく]を切[き]ります。"
+    translationVi: "Tôi cắt thịt bằng dao."
+  - key: ja.sentence.nihonjin-wa-hashi-de-gohan-wo-tabemasu
+    status: reviewed
+    source: learnflow
+    text: "日本人は箸でご飯を食べます。"
+    reading: "にほんじんははしでごはんをたべます。"
+    furigana: "日本人[にほんじん]は箸[はし]でご飯[はん]を食[た]べます。"
+    translationVi: "Người Nhật ăn cơm bằng đũa."
+  - key: ja.sentence.hashi-wa-doko-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "箸はどこですか。"
+    reading: "はしはどこですか。"
+    furigana: "箸[はし]はどこですか。"
+    translationVi: "Đũa ở đâu?"
+  - key: ja.sentence.osara-no-tonari-ni-arimasu
+    status: reviewed
+    source: learnflow
+    text: "お皿の隣にあります。"
+    reading: "おさらのとなりにあります。"
+    furigana: "お皿[さら]の隣[となり]にあります。"
+    translationVi: "Ở cạnh cái đĩa."
+  - key: ja.sentence.kono-ryouri-wa-karai-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "この料理は辛いですか。"
+    reading: "このりょうりはからいですか。"
+    furigana: "この料理[りょうり]は辛[から]いですか。"
+    translationVi: "Món này có cay không?"
+  - key: ja.sentence.iie-sukoshi-amai-desu
+    status: reviewed
+    source: learnflow
+    text: "いいえ、少し甘いです。"
+    reading: "いいえ、すこしあまいです。"
+    furigana: "いいえ、少[すこ]し甘[あま]いです。"
+    translationVi: "Không, hơi ngọt."
+  - key: ja.sentence.kinou-raamen-wo-tabemashita
+    status: reviewed
+    source: learnflow
+    text: "昨日、ラーメンを食べました。"
+    reading: "きのう、ラーメンをたべました。"
+    furigana: "昨日[きのう]、ラーメンを食[た]べました。"
+    translationVi: "Hôm qua tôi đã ăn mì ramen."
+  - key: ja.sentence.watashi-wa-udon-yori-soba-ga-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "私はうどんよりそばが好きです。"
+    reading: "わたしはうどんよりそばがすきです。"
+    furigana: "私[わたし]はうどんよりそばが好[す]きです。"
+    translationVi: "Tôi thích mì soba hơn mì udon."
+  - key: ja.sentence.yasai-de-sarada-wo-tsukurimashita
+    status: reviewed
+    source: learnflow
+    text: "野菜でサラダを作りました。"
+    reading: "やさいでサラダをつくりました。"
+    furigana: "野菜[やさい]でサラダを作[つく]りました。"
+    translationVi: "Tôi đã làm salad bằng rau."
+  - key: ja.sentence.suupu-wa-atsui-desu
+    status: reviewed
+    source: learnflow
+    text: "スープは熱いです。"
+    reading: "スープはあついです。"
+    furigana: "スープは熱[あつ]いです。"
+    translationVi: "Súp nóng."
+  - key: ja.sentence.asa-sandoitchi-wo-tsukurimasu
+    status: reviewed
+    source: learnflow
+    text: "朝、サンドイッチを作ります。"
+    reading: "あさ、サンドイッチをつくります。"
+    furigana: "朝[あさ]、サンドイッチを作[つく]ります。"
+    translationVi: "Buổi sáng tôi làm bánh mì kẹp."
+  - key: ja.sentence.imouto-wa-okashi-ga-daisuki-desu
+    status: reviewed
+    source: learnflow
+    text: "妹はお菓子が大好きです。"
+    reading: "いもうとはおかしがだいすきです。"
+    furigana: "妹[いもうと]はお菓子[かし]が大好[だいす]きです。"
+    translationVi: "Em gái tôi rất thích bánh kẹo."
+  - key: ja.sentence.tanjoubi-ni-keeki-wo-tabemasu
+    status: reviewed
+    source: learnflow
+    text: "誕生日にケーキを食べます。"
+    reading: "たんじょうびにケーキをたべます。"
+    furigana: "誕生日[たんじょうび]にケーキを食[た]べます。"
+    translationVi: "Vào sinh nhật, tôi ăn bánh ngọt."
+  - key: ja.sentence.tomodachi-ni-chokoreeto-wo-moraimashita
+    status: reviewed
+    source: learnflow
+    text: "友達にチョコレートをもらいました。"
+    reading: "ともだちにチョコレートをもらいました。"
+    furigana: "友達[ともだち]にチョコレートをもらいました。"
+    translationVi: "Tôi được một người bạn tặng sô-cô-la."
+  - key: ja.sentence.kono-aisukuriimu-wa-amai-desu
+    status: reviewed
+    source: learnflow
+    text: "このアイスクリームは甘いです。"
+    reading: "このアイスクリームはあまいです。"
+    furigana: "このアイスクリームは甘[あま]いです。"
+    translationVi: "Cây kem này ngọt."
+  - key: ja.sentence.nihon-no-ryouri-wa-nani-ga-ichiban-suki-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "日本の料理は何が一番好きですか。"
+    reading: "にほんのりょうりはなにがいちばんすきですか。"
+    furigana: "日本[にほん]の料理[りょうり]は何[なに]が一番[いちばん]好[す]きですか。"
+    translationVi: "Bạn thích món Nhật nào nhất?"
+  - key: ja.sentence.sushi-ga-ichiban-suki-desu
+    status: reviewed
+    source: learnflow
+    text: "寿司が一番好きです。"
+    reading: "すしがいちばんすきです。"
+    furigana: "寿司[すし]が一番[いちばん]好[す]きです。"
+    translationVi: "Tôi thích sushi nhất."
+  - key: ja.sentence.tenpura-wa-dou-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "天ぷらはどうですか。"
+    reading: "てんぷらはどうですか。"
+    furigana: "天[てん]ぷらはどうですか。"
+    translationVi: "Tempura thì sao?"
+  - key: ja.sentence.tenpura-mo-suki-desu-demo-takai-desu-kara-amari-tabemasen
+    status: reviewed
+    source: learnflow
+    text: "天ぷらも好きです。でも、高いですから、あまり食べません。"
+    reading: "てんぷらもすきです。でも、たかいですから、あまりたべません。"
+    furigana: "天[てん]ぷらも好[す]きです。でも、高[たか]いですから、あまり食[た]べません。"
+    translationVi: "Tôi cũng thích tempura. Nhưng đắt nên tôi không hay ăn."
+  - key: ja.sentence.karee-wa-dou-desu-ka
+    status: reviewed
+    source: learnflow
+    text: "カレーはどうですか。"
+    reading: "カレーはどうですか。"
+    furigana: "カレーはどうですか。"
+    translationVi: "Cà ri thì sao?"
+  - key: ja.sentence.eki-no-mae-ni-resutoran-ga-arimasu
+    status: reviewed
+    source: learnflow
+    text: "駅の前にレストランがあります。"
+    reading: "えきのまえにレストランがあります。"
+    furigana: "駅[えき]の前[まえ]にレストランがあります。"
+    translationVi: "Trước nhà ga có nhà hàng."
+  - key: ja.sentence.kissaten-de-koohii-wo-nomimashita
+    status: reviewed
+    source: learnflow
+    text: "喫茶店でコーヒーを飲みました。"
+    reading: "きっさてんでコーヒーをのみました。"
+    furigana: "喫茶店[きっさてん]でコーヒーを飲[の]みました。"
+    translationVi: "Tôi đã uống cà phê ở quán cà phê."
+  - key: ja.sentence.watashi-ga-okane-wo-haraimasu
+    status: reviewed
+    source: learnflow
+    text: "私がお金を払います。"
+    reading: "わたしがおかねをはらいます。"
+    furigana: "私[わたし]がお金[かね]を払[はら]います。"
+    translationVi: "Để tôi trả tiền."
+  - key: ja.sentence.mise-no-mae-ni-narabimashita
+    status: reviewed
+    source: learnflow
+    text: "店の前に並びました。"
+    reading: "みせのまえにならびました。"
+    furigana: "店[みせ]の前[まえ]に並[なら]びました。"
+    translationVi: "Tôi đã xếp hàng trước cửa hàng."
+  - key: ja.sentence.hondana-kara-jisho-wo-torimashita
+    status: reviewed
+    source: learnflow
+    text: "本棚から辞書を取りました。"
+    reading: "ほんだなからじしょをとりました。"
+    furigana: "本棚[ほんだな]から辞書[じしょ]を取[と]りました。"
+    translationVi: "Tôi đã lấy quyển từ điển từ giá sách."
+  - key: ja.sentence.nichiyoubi-wa-yukkuri-asagohan-wo-tabemasu
+    status: reviewed
+    source: learnflow
+    text: "日曜日は、ゆっくり朝ご飯を食べます。"
+    reading: "にちようびは、ゆっくりあさごはんをたべます。"
+    furigana: "日曜日[にちようび]は、ゆっくり朝[あさ]ご飯[はん]を食[た]べます。"
+    translationVi: "Chủ nhật tôi ăn sáng thong thả."
+  - key: ja.sentence.irasshaimase-menyuu-wo-douzo
+    status: reviewed
+    source: learnflow
+    text: "いらっしゃいませ。メニューをどうぞ。"
+    reading: "いらっしゃいませ。メニューをどうぞ。"
+    furigana: "いらっしゃいませ。メニューをどうぞ。"
+    translationVi: "Kính chào quý khách. Mời xem thực đơn ạ."
+  - key: ja.sentence.karee-to-koucha-wo-kudasai
+    status: reviewed
+    source: learnflow
+    text: "カレーと紅茶をください。"
+    reading: "カレーとこうちゃをください。"
+    furigana: "カレーと紅茶[こうちゃ]をください。"
+    translationVi: "Cho tôi cà ri và hồng trà."
+  - key: ja.sentence.sumimasen-mouichido-onegaishimasu
+    status: reviewed
+    source: learnflow
+    text: "すみません、もう一度お願いします。"
+    reading: "すみません、もういちどおねがいします。"
+    furigana: "すみません、もう一度[いちど]お願[ねが]いします。"
+    translationVi: "Xin lỗi, phiền chị nói lại một lần nữa ạ."
+  - key: ja.sentence.karee-wo-hitotsu-to-koucha-wo-hitotsu-kudasai
+    status: reviewed
+    source: learnflow
+    text: "カレーを一つと紅茶を一つください。"
+    reading: "カレーをひとつとこうちゃをひとつください。"
+    furigana: "カレーを一[ひと]つと紅茶[こうちゃ]を一[ひと]つください。"
+    translationVi: "Cho tôi một phần cà ri và một tách hồng trà."
