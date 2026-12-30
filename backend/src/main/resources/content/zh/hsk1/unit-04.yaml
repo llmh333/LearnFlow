@@ -12,9 +12,9 @@ units:
       - 'Nói được quá nhiều hoặc quá ít: 太多了，太少了。'
     task:
       steps:
-        - 'Nghe người bán nói giá và ghi lại.'
-        - 'Hỏi giá sách rồi mua ba quyển. Mua thêm ba quả táo.'
-        - 'Lần khác, người bán đưa năm quả táo. Nói như vậy nhiều quá và bạn chỉ muốn mua hai quả.'
+        - "Nghe người bán nói giá và ghi lại. Giá táo là cho một quả hay cho cả ba quả?"
+        - "Hỏi giá sách rồi mua ba quyển. Mua thêm ba quả táo."
+        - "Lần khác, người bán đưa năm quả táo. Nói như vậy nhiều quá và bạn chỉ muốn mua hai quả."
       listen:
         - zh.sentence.task.hsk1.u04.1
         - zh.sentence.task.hsk1.u04.2
@@ -84,6 +84,7 @@ units:
           - zh.sentence.wo-xiang-mai-pingguo-zhe-ge-duoshao-qian
           - zh.sentence.wo-xiang-mai-san-ge
           - zh.sentence.hao
+          - zh.sentence.yi-ge-wu-kuai
 
 grammar:
   - key: zh.grammar.xihuan
@@ -327,6 +328,12 @@ sentences:
     text: '好。'
     reading: 'Hǎo.'
     translationVi: 'Được.'
+  - key: zh.sentence.yi-ge-wu-kuai
+    status: reviewed
+    source: ai
+    text: "一个五块。"
+    reading: "Yī gè wǔ kuài."
+    translationVi: "Một quả năm tệ."
 
 passages:
   - key: zh.passage.hsk1.u04.l01
@@ -369,6 +376,6 @@ passages:
     lines:
       - { speaker: 'Người bán', sentence: zh.sentence.ni-hao-ni-xiang-mai-shenme }
       - { speaker: 'Lan', sentence: zh.sentence.wo-xiang-mai-pingguo-zhe-ge-duoshao-qian }
-      - { speaker: 'Người bán', sentence: zh.sentence.wu-kuai }
+      - { speaker: 'Người bán', sentence: zh.sentence.yi-ge-wu-kuai }
       - { speaker: 'Lan', sentence: zh.sentence.wo-xiang-mai-san-ge }
       - { speaker: 'Người bán', sentence: zh.sentence.hao }

@@ -127,7 +127,7 @@ words:
     sourceRef: 'hsk:块'
     written: '块'
     reading: 'kuài'
-    meaningsVi: ['đồng (đơn vị tiền)']
+    meaningsVi: ["tệ (đơn vị tiền Trung Quốc, khẩu ngữ)"]
     meaningsEn: ['yuan']
     partOfSpeech: ['measure word']
     level: hsk1
@@ -317,7 +317,7 @@ words:
     sourceRef: 'hsk:火车站'
     written: '火车站'
     reading: 'huǒ chē zhàn'
-    meaningsVi: ['ga tàu hỏa']
+    meaningsVi: ["ga tàu hoả"]
     meaningsEn: ['train station']
     partOfSpeech: ['noun']
     level: hsk1

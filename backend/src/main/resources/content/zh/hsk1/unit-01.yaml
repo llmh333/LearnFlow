@@ -124,7 +124,7 @@ grammar:
     examples:
       - zh.sentence.wo-shi-xuesheng
       - zh.sentence.ta-bu-shi-laoshi
-      - zh.sentence.ta-shi-wo-de-pengyou-2
+      - zh.sentence.ta-shi-wo-de-tongxue
   - key: zh.grammar.ma
     status: reviewed
     source: ai
@@ -388,10 +388,7 @@ passages:
       - 'Hai người hẹn gặp ngày mai'
       - 'Việc học tiếng Trung của người kể'
     question: 'Lan trả lời thế nào khi được hỏi thăm?'
-    answers:
-      - 'Rất khoẻ, cảm ơn'
-      - 'Không khoẻ'
-      - 'Hỏi lại tên'
+    answers: ["Rất khoẻ, cảm ơn", "Không khoẻ, muốn về nhà", "Hỏi lại tên"]
     status: reviewed
     source: ai
     lines:

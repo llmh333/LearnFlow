@@ -128,6 +128,7 @@ words:
     written: '很'
     reading: 'hěn'
     meaningsVi: ['rất']
+    note: "Trước tính từ, 很 thường chỉ để nối chủ ngữ với tính từ, không nhấn mạnh như \"rất\": 我很好 = tôi khoẻ."
     meaningsEn: ['very']
     partOfSpeech: ['adverb']
     level: hsk1
@@ -549,6 +550,7 @@ words:
     written: '和'
     reading: 'hé'
     meaningsVi: ['và']
+    note: "Nối danh từ hoặc đại từ: 爸爸和妈妈. Không dùng 和 để nối hai câu như \"và\" tiếng Việt: 我爸爸是医生，我妈妈是老师."
     meaningsEn: ['and']
     partOfSpeech: ['conjunction']
     level: hsk1
@@ -578,7 +580,7 @@ words:
     sourceRef: 'hsk:没'
     written: '没'
     reading: 'méi'
-    meaningsVi: ['không có', 'chưa']
+    meaningsVi: ["không, chưa (phủ định việc đã qua)", "không có"]
     meaningsEn: ['not (have)']
     partOfSpeech: ['adverb']
     level: hsk1
@@ -798,7 +800,7 @@ words:
     sourceRef: 'hsk:点'
     written: '点'
     reading: 'diǎn'
-    meaningsVi: ['giờ (chỉ thời gian)']
+    meaningsVi: ["giờ (trên đồng hồ)"]
     meaningsEn: ['o''clock']
     partOfSpeech: ['measure word']
     level: hsk1
@@ -868,7 +870,7 @@ words:
     sourceRef: 'hsk:日'
     written: '日'
     reading: 'rì'
-    meaningsVi: ['ngày']
+    meaningsVi: ["ngày (trong ngày tháng)"]
     meaningsEn: ['day (of the month)']
     partOfSpeech: ['noun']
     level: hsk1
