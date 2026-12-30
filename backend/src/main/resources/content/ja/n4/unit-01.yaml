@@ -244,14 +244,14 @@ sentences:
     text: はい、入ります。
     reading: はい、はいります。
     furigana: はい、入[はい]ります。
-    translationVi: Vâng, tôi vào.
+    translationVi: "Vâng, em vào ạ."
   - key: ja.sentence.hai-suwarimasu
     status: reviewed
     source: learnflow
     text: はい、座ります。
     reading: はい、すわります。
     furigana: はい、座[すわ]ります。
-    translationVi: Vâng, tôi ngồi.
+    translationVi: "Vâng, em ngồi ạ."
   - key: ja.sentence.ima-hon-wo-yonde-imasu
     status: reviewed
     source: learnflow

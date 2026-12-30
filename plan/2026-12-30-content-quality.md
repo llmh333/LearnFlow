@@ -51,7 +51,7 @@
 - [x] Xếp lớp và bài kiểm tra: ghi rõ kỹ năng chưa đánh giá khi tắt phần Nghe.
 - [ ] Phương án đúng không dài nhất quá mức ngẫu nhiên: test CI theo khoá.
 - [x] Nhiệm vụ cuối chương: ẩn dữ kiện chỉ được xem sau khi nghe.
-- [ ] Từ đơn lẻ trong bài (作る ở N5 U10 L02, bài A1 U06 L03) vẫn có câu hỏi: câu điền khuyết viết sẵn chứa từ đó (Q4); lần ôn
+- [x] Từ đơn lẻ trong bài (作る ở N5 U10 L02, bài A1 U06 L03) vẫn có câu hỏi: câu điền khuyết viết sẵn chứa từ đó (Q4); lần ôn
       đầu tiên đã hỏi nghĩa với phương án lấy từ cả cấp.
 - [x] Lỗi tự tìm: câu sinh tự động cắt で ra khỏi です (おいしい＿＿す).
 
@@ -68,13 +68,13 @@ Mỗi khoá một PR: duyệt lại mọi unit (kể cả 17 unit "Giữ"), làm
       U07: for/since; U08: công thức cần mấy quả trứng; U09: bối cảnh lời mời; U10: the girl who.
 - [x] 4 mẫu chưa có câu điền; nhiệm vụ có nghe (1/10).
 ### Kana và N5
-- [ ] Kana U01, U02, U03, U05 (Giữ); U04: kiểu chữ シ／ツ, ソ／ン; U06: quy ước ー.
-- [ ] N5 U01, U03, U04, U06, U07, U10, U11, U13, U14, U17, U18, U19 (Củng cố); U02, U05, U08, U09, U12, U15, U16 (Giữ).
-- [ ] 13 mẫu chưa có câu điền; 46 lượt thẻ chưa khớp câu; bài chữ Hán chưa có câu (10 bài).
+- [x] Kana U01, U02, U03, U05 (Giữ); U04: kiểu chữ シ／ツ, ソ／ン; U06: quy ước ー.
+- [x] N5 U01, U03, U04, U06, U07, U10, U11, U13, U14, U17, U18, U19 (Củng cố); U02, U05, U08, U09, U12, U15, U16 (Giữ).
+- [x] 13 mẫu chưa có câu điền; 46 lượt thẻ chưa khớp câu; bài chữ Hán chưa có câu (10 bài).
 ### N4
-- [ ] 64 mẫu chưa có câu điền; 51/80 câu ý chính có đáp án đúng dài nhất.
-- [ ] 9 Kanji thiếu ngữ cảnh: 昼 低 頭 肉 牛 黒 死 弱 村.
-- [ ] U01, U04, U05, U07, U09, U10, U12, U13, U16, U19 (Củng cố); U08 (Giữ); đọc lại toàn bộ 18 chương mới.
+- [x] 64 mẫu chưa có câu điền; 51/80 câu ý chính có đáp án đúng dài nhất.
+- [x] 9 Kanji thiếu ngữ cảnh: 昼 低 頭 肉 牛 黒 死 弱 村.
+- [x] U01, U04, U05, U07, U09, U10, U12, U13, U16, U19 (Củng cố); U08 (Giữ); đọc lại toàn bộ 18 chương mới.
 ### HSK 1
 - [x] Ghi rõ HSK 2.0; U01: tên Xiao Ming; U02: ví dụ đầu của 的; U03: 分钟, 每天; U04: 五块 là giá nào; U05: 能／了.
 - [x] 6 mẫu chưa có câu điền; hỏi đáp thiếu thông tin; bài đọc không hiện Pinyin ngay.
@@ -83,7 +83,7 @@ Mỗi khoá một PR: duyệt lại mọi unit (kể cả 17 unit "Giữ"), làm
 
 - [ ] Bài cuối khoá độc lập cho A1, A2, N5, N4, HSK 1: nghe và đọc chưa từng gặp.
 - [ ] Thông báo, tin nhắn, bảng lịch, hướng dẫn nhiều bước (nhất là N4: 80 đoạn đều 4–5 dòng).
-- [ ] Thêm phần nghe cho nhiệm vụ cuối chương: N4 1/19, A2 1/10, A1 3/10, N5 8/20.
+- [ ] Thêm phần nghe cho nhiệm vụ cuối chương: N4 1/19, A2 1/10, A1 3/10, N5 8/20. Mỗi nhiệm vụ của A1, A2 và N4 đã có phần nghe.
 
 ## Q6. Kết thúc
 

@@ -194,9 +194,9 @@ units:
       - 'Đọc được những từ có âm ghép như おちゃ, じしょ.'
     task:
       steps:
-        - 'Đọc to từng cặp và vỗ tay theo nhịp: きゃ (1 nhịp) – きや (2 nhịp), しゅ (1 nhịp) – しゆ (2 nhịp).'
-        - 'Đọc to: りょこう, しゅみ, でんしゃ, ちゅうごく.'
-        - 'Nghe rồi viết lại. Chữ nhỏ và chữ lớn cho hai từ khác nhau.'
+        - "Đọc to từng cặp và vỗ tay theo nhịp: きゃ (1 nhịp) – きや (2 nhịp), しゅ (1 nhịp) – しゆ (2 nhịp)."
+        - "Đọc to: りょこう, しゅみ, でんしゃ, ちゅうごく. Chữ う trong りょこう và ちゅうごく kéo dài âm đứng trước: ryo-ko-o, chu-u-go-ku."
+        - "Nghe rồi viết lại. Chữ nhỏ và chữ lớn cho hai từ khác nhau."
       listen:
         - ja.sentence.task.kana.u03.1
         - ja.sentence.task.kana.u03.2
@@ -472,9 +472,9 @@ units:
       - 'Đọc được từ mượn có âm ghép như シャツ, ジャム.'
     task:
       steps:
-        - 'Đọc to từng cặp: キャ (1 nhịp) – キヤ (2 nhịp), シュ (1 nhịp) – シユ (2 nhịp).'
-        - 'Đọc to: キャベツ, シャンプー, メニュー.'
-        - 'Nghe rồi viết lại bằng Katakana. Chữ nhỏ ャ, ョ đi liền với chữ trước, tính chung một nhịp.'
+        - "Đọc to từng cặp: キャ (1 nhịp) – キヤ (2 nhịp), シュ (1 nhịp) – シユ (2 nhịp)."
+        - "Đọc to: キャベツ, シャンプー, メニュー. Dấu ー kéo dài âm đứng trước thêm một nhịp: シャンプー có 4 nhịp (sha-n-pu-u)."
+        - "Nghe rồi viết lại bằng Katakana. Chữ nhỏ ャ, ョ đi liền với chữ trước, tính chung một nhịp."
       listen:
         - ja.sentence.task.kana.u06.1
         - ja.sentence.task.kana.u06.2
@@ -978,13 +978,13 @@ sentences:
     source: ai
     text: 'きよう'
     reading: 'きよう'
-    translationVi: 'khéo tay (3 nhịp: ki-yo-u)'
+    translationVi: "khéo tay (3 nhịp: ki-yo-o, kéo dài âm o)"
   - key: ja.sentence.kana-word-kyou
     status: reviewed
     source: ai
     text: 'きょう'
     reading: 'きょう'
-    translationVi: 'hôm nay (2 nhịp: kyo-u)'
+    translationVi: "hôm nay (2 nhịp: kyo-o, kéo dài âm o)"
   - key: ja.sentence.kana-word-jisho
     status: reviewed
     source: ai

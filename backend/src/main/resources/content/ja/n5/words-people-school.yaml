@@ -248,7 +248,7 @@ words:
     source: jmdict
     sourceRef: "2261490"
     reading: おじさん
-    meaningsVi: ["bác trai, chú, cậu", "chú (gọi người đàn ông trung niên)"]
+    meaningsVi: ["bác trai, chú, cậu", "người đàn ông trung niên (cách gọi)"]
     meaningsEn: ["uncle", "old man", "mister"]
     partOfSpeech: [noun]
     level: n5
@@ -513,7 +513,7 @@ words:
     meaningsEn: ["... years old", "age (of) ..."]
     partOfSpeech: [counter]
     level: n5
-    note: "20 tuổi đọc là はたち."
+    note: "Đổi âm tuỳ số: いっさい, はっさい, じゅっさい. 20 tuổi đọc là はたち."
   - key: ja.word.hatachi
     status: reviewed
     source: jmdict

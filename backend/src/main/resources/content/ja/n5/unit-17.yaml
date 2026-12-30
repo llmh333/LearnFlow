@@ -9,9 +9,9 @@ units:
       - "Hỏi và chỉ đường được: 「信号を左に曲がります」「橋を渡ります」."
     task:
       steps:
-        - 'Bạn muốn đọc sách. Nghe chỉ đường và cho biết nơi cần đến ở bên trái hay bên phải.'
-        - 'Kể lại đường đi cho người khác, bắt đầu bằng việc lên xe buýt ở nhà ga.'
-        - 'Nói bạn đến đó để làm gì.'
+        - "Bạn muốn đọc sách. Nghe chỉ đường và cho biết nơi cần đến ở bên trái hay bên phải."
+        - "Kể lại đường đi cho người khác: lên xe buýt ở nhà ga, xuống ở gần thư viện, rồi đi bộ theo đường vừa nghe."
+        - "Nói bạn đến đó để làm gì."
       listen:
         - ja.sentence.task.n5.u17.1
         - ja.sentence.task.n5.u17.2
@@ -238,10 +238,10 @@ sentences:
   - key: ja.sentence.task.n5.u17.4
     status: reviewed
     source: ai
-    text: '駅でバスに乗ります。'
-    reading: 'えきでバスにのります。'
-    furigana: '駅[えき]でバスに乗[の]ります。'
-    translationVi: 'Tôi lên xe buýt ở nhà ga.'
+    text: "駅でバスに乗ります。図書館の近くで降ります。"
+    reading: "えきでバスにのります。としょかんのちかくでおります。"
+    furigana: "駅[えき]でバスに乗[の]ります。図書館[としょかん]の近[ちか]くで降[お]ります。"
+    translationVi: "Tôi lên xe buýt ở nhà ga. Tôi xuống ở gần thư viện."
   - key: ja.sentence.task.n5.u17.5
     status: reviewed
     source: ai
@@ -451,7 +451,7 @@ sentences:
     text: "交差点で車が止まりました。"
     reading: "こうさてんでくるまがとまりました。"
     furigana: "交差点[こうさてん]で車[くるま]が止[と]まりました。"
-    translationVi: "Ô tô dừng lại ở ngã tư."
+    translationVi: "Ô tô đã dừng lại ở ngã tư."
   - key: ja.sentence.chuushajou-ni-kuruma-wo-tomemasu
     status: reviewed
     source: learnflow
@@ -563,7 +563,7 @@ sentences:
     text: "友達とデパートへ買い物に行きました。"
     reading: "ともだちとデパートへかいものにいきました。"
     furigana: "友達[ともだち]とデパートへ買[か]い物[もの]に行[い]きました。"
-    translationVi: "Tôi đi mua sắm ở cửa hàng bách hoá với bạn."
+    translationVi: "Tôi đã đi mua sắm ở cửa hàng bách hoá với bạn."
   - key: ja.sentence.nani-wo-kaimashita-ka
     status: reviewed
     source: learnflow

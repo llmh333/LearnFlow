@@ -22,16 +22,6 @@ sentences:
     reading: 'それはほんですか。'
     furigana: 'それは本[ほん]ですか。'
     translationVi: 'Đó là quyển sách à?'
-  - key: "ja.sentence.tatoeba-11052427"
-    status: "reviewed"
-    source: "tatoeba"
-    sourceRef: "11052427"
-    sourceAuthor: "small_snow"
-    text: "先生はあそこよ。"
-    reading: "せんせいはあそこよ。"
-    furigana: "先生[せんせい]はあそこよ。"
-    translationVi: "Thầy/cô ở đằng kia kìa."
-    translationEn: "The teacher is over there."
   - key: "ja.sentence.tatoeba-229642"
     status: "reviewed"
     source: "tatoeba"
@@ -62,16 +52,6 @@ sentences:
     furigana: "食堂[しょくどう]はどこですか。"
     translationVi: "Nhà ăn ở đâu ạ?"
     translationEn: "Where is the cafeteria?"
-  - key: "ja.sentence.tatoeba-145180"
-    status: "reviewed"
-    source: "tatoeba"
-    sourceRef: "145180"
-    sourceAuthor: "tommy_san"
-    text: "新聞どこ？"
-    reading: "しんぶんどこ？"
-    furigana: "新聞[しんぶん]どこ？"
-    translationVi: "Tờ báo đâu rồi?"
-    translationEn: "Where's the newspaper?"
   - key: "ja.sentence.tatoeba-356396"
     status: "reviewed"
     source: "tatoeba"
@@ -92,15 +72,6 @@ sentences:
     furigana: "図書館[としょかん]はどこですか。"
     translationVi: "Thư viện ở đâu ạ?"
     translationEn: "Where is the library?"
-  - key: "ja.sentence.tatoeba-8389362"
-    status: "reviewed"
-    source: "tatoeba"
-    sourceRef: "8389362"
-    sourceAuthor: "rizkisaid"
-    text: "これはボールペン。"
-    reading: "これはボールペン。"
-    translationVi: "Đây là cây bút bi."
-    translationEn: "This is a ballpoint pen."
   - key: "ja.sentence.tatoeba-79171"
     status: "reviewed"
     source: "tatoeba"
@@ -111,3 +82,23 @@ sentences:
     furigana: "郵便局[ゆうびんきょく]はどこですか。"
     translationVi: "Bưu điện ở đâu ạ?"
     translationEn: "Where is the post office?"
+  - key: ja.sentence.kore-wa-boorupen-desu
+    status: reviewed
+    source: ai
+    text: "これはボールペンです。"
+    reading: "これはボールペンです。"
+    translationVi: "Đây là cây bút bi."
+  - key: ja.sentence.sensei-wa-asoko-desu
+    status: reviewed
+    source: ai
+    text: "先生はあそこです。"
+    reading: "せんせいはあそこです。"
+    furigana: "先生[せんせい]はあそこです。"
+    translationVi: "Thầy/cô ở đằng kia."
+  - key: ja.sentence.shinbun-wa-doko-desu-ka
+    status: reviewed
+    source: ai
+    text: "新聞はどこですか。"
+    reading: "しんぶんはどこですか。"
+    furigana: "新聞[しんぶん]はどこですか。"
+    translationVi: "Tờ báo ở đâu ạ?"

@@ -108,7 +108,7 @@ sentences:
     text: あの時計は先生のですか。
     reading: あのとけいはせんせいのですか。
     furigana: あの時計[とけい]は先生[せんせい]のですか。
-    translationVi: Cái đồng hồ kia là của thầy ạ?
+    translationVi: "Cái đồng hồ kia là của thầy giáo à?"
   - key: ja.sentence.hai-sou-desu
     status: reviewed
     source: ai
@@ -266,10 +266,7 @@ passages:
       - 'Mai cho Tanaka mượn ô'
       - 'Mai hỏi thói quen đọc của Tanaka'
     question: 'Đồng hồ là của ai?'
-    answers:
-      - 'Của thầy giáo'
-      - 'Của Mai'
-      - 'Của bạn Mai'
+    answers: ["Của thầy giáo", "Của Mai", "Của một người bạn"]
     status: reviewed
     source: ai
     lines:
@@ -462,10 +459,7 @@ passages:
       - 'Hai người hẹn cuối tuần'
       - 'Mai kể các món Nhật mình thích'
     question: 'Suzuki nghỉ vào những ngày nào?'
-    answers:
-      - 'Thứ Bảy và Chủ nhật'
-      - 'Chỉ Chủ nhật'
-      - 'Không ngày nào'
+    answers: ["Thứ Bảy và Chủ nhật", "Thứ Bảy, Chủ nhật và thứ Hai", "Không ngày nào"]
     status: reviewed
     source: ai
     lines:
@@ -484,10 +478,7 @@ passages:
       - 'Đường đến thư viện'
       - 'Mai hỏi kỹ về một chiếc túi'
     question: 'Ở thư viện, Mai làm gì?'
-    answers:
-      - 'Làm bài tập và đọc sách giáo khoa'
-      - 'Chỉ làm bài tập'
-      - 'Gặp bạn bè'
+    answers: ["Làm bài tập và đọc sách giáo khoa", "Chỉ làm bài tập", "Nói chuyện với bạn bè và mượn từ điển"]
     status: reviewed
     source: ai
     lines:
@@ -547,10 +538,7 @@ passages:
       - 'Mai đi mua sách giáo khoa'
       - 'Suzuki hỏi Mai đến từ đâu và có thích Nhật Bản không'
     question: 'Giáo viên giúp Mai bằng cách nào?'
-    answers:
-      - 'Viết đáp án lên bảng'
-      - 'Cho Mai mượn sách'
-      - 'Đọc lại câu hỏi'
+    answers: ["Viết đáp án lên bảng", "Cho Mai mượn sách giáo khoa", "Đọc lại câu hỏi"]
     status: reviewed
     source: ai
     lines:
@@ -654,9 +642,9 @@ passages:
       - 'Mai hỏi những người ở đằng kia là ai'
     question: 'Vì sao Mai nói lời chúc mừng?'
     answers:
-      - 'Tháng này là tháng sinh của Tanaka'
-      - 'Tanaka vừa thi đỗ'
-      - 'Hôm nay là sinh nhật Mai'
+      - "Tháng này là tháng sinh của Tanaka"
+      - "Tanaka vừa thi đỗ vào trường đại học"
+      - "Hôm nay là sinh nhật Mai"
     status: reviewed
     source: ai
     lines:
@@ -845,10 +833,7 @@ passages:
       - 'Hai người học tiếng Nhật qua phim'
       - 'Suzuki hỏi Mai đến từ đâu và có thích Nhật Bản không'
     question: 'Hai người sẽ làm gì tối nay?'
-    answers:
-      - 'Cùng xem phim'
-      - 'Đi ăn'
-      - 'Học bài'
+    answers: ["Cùng xem phim", "Đi ăn ở nhà hàng", "Học bài"]
     status: reviewed
     source: ai
     lines:
@@ -889,10 +874,7 @@ passages:
       - 'Người kể trồng cây trong công viên'
       - 'Đổi buổi xem phim sang ngày mai'
     question: 'Cái cây to ở đâu?'
-    answers:
-      - 'Ngoài cửa sổ, trong vườn'
-      - 'Trước cửa ra vào'
-      - 'Trong nhà'
+    answers: ["Ngoài cửa sổ, trong vườn", "Trước cửa ra vào, cạnh cổng", "Trong nhà"]
     status: reviewed
     source: ai
     lines:
@@ -996,10 +978,7 @@ passages:
       - 'Hai người đi chơi thứ Bảy'
       - 'Hai người nói về ngày thi tiếng Nhật'
     question: 'Thứ Bảy hai người làm gì?'
-    answers:
-      - 'Dọn dẹp và giặt đồ'
-      - 'Đi mua đồ'
-      - 'Nấu ăn'
+    answers: ["Dọn dẹp và giặt đồ", "Đi mua đồ và nấu ăn", "Nghỉ ngơi"]
     status: reviewed
     source: ai
     lines:
@@ -1038,10 +1017,7 @@ passages:
       - 'Hai người bán trái cây'
       - 'Cảnh làng của bà qua các mùa'
     question: 'Vì sao Mai không mua táo?'
-    answers:
-      - 'Hôm qua ăn táo rồi'
-      - 'Táo đắt'
-      - 'Không thích táo'
+    answers: ["Hôm qua ăn táo rồi", "Táo đắt", "Mai không thích ăn táo"]
     status: reviewed
     source: ai
     lines:
@@ -1126,10 +1102,7 @@ passages:
       - 'Mai đặt bàn trước'
       - 'Một ngày của người kể'
     question: 'Vì sao Mai phải nói lại?'
-    answers:
-      - 'Nhân viên chưa nghe rõ'
-      - 'Mai đổi món'
-      - 'Quán hết cà ri'
+    answers: ["Nhân viên chưa nghe rõ", "Mai đổi món", "Quán đã hết món cà ri rồi"]
     status: reviewed
     source: ai
     lines:
@@ -1232,10 +1205,7 @@ passages:
       - 'Hỏi đường đến bảo tàng'
       - 'Mai muốn giúp Tanaka làm việc nhà'
     question: 'Hai người chọn đi chơi ở đâu?'
-    answers:
-      - 'Bảo tàng mỹ thuật'
-      - 'Sở thú'
-      - 'Công viên'
+    answers: ["Bảo tàng mỹ thuật", "Sở thú", "Công viên gần nhà ga"]
     status: reviewed
     source: ai
     lines:
@@ -1275,10 +1245,7 @@ passages:
       - 'Một ngày làm việc ở nhà ga'
       - 'Hai người mới gặp hỏi tên và sở thích'
     question: 'Người kể nghỉ đêm ở đâu?'
-    answers:
-      - 'Khách sạn nhỏ'
-      - 'Nhà bạn'
-      - 'Trên tàu'
+    answers: ["Khách sạn nhỏ", "Nhà của một người bạn", "Trên tàu"]
     status: reviewed
     source: ai
     lines:
@@ -1318,10 +1285,7 @@ passages:
       - 'Chuyến leo núi mùa đông'
       - 'Đổi buổi xem phim sang ngày mai'
     question: 'Mùa hè ở đó làm gì?'
-    answers:
-      - 'Bơi ở sông'
-      - 'Ngắm hoa'
-      - 'Leo núi'
+    answers: ["Bơi ở sông", "Ngắm hoa ở công viên", "Leo núi"]
     status: reviewed
     source: ai
     lines:
@@ -1467,10 +1431,7 @@ passages:
       - 'Mai tập đàn cho buổi diễn'
       - 'Việc người kể làm mỗi sáng'
     question: 'Tanaka muốn làm gì?'
-    answers:
-      - 'Xem ảnh Mai chụp'
-      - 'Đi hoà nhạc'
-      - 'Chụp ảnh Mai'
+    answers: ["Xem ảnh Mai chụp", "Đi hoà nhạc với Mai", "Chụp ảnh Mai"]
     status: reviewed
     source: ai
     lines:

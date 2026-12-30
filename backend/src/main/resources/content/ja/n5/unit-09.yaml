@@ -9,8 +9,11 @@ units:
       - "Nói được mình đã làm gì cùng ai: 「友達と話しました」."
     task:
       steps:
-        - 'Hôm qua bạn đi vào thị trấn cùng bạn bè, về lúc 5 giờ và không xem phim. Kể lại.'
-        - 'Hỏi một người bạn hôm qua về lúc mấy giờ và đi cùng ai.'
+        - "Hôm qua bạn đi vào thị trấn cùng bạn bè, về lúc 5 giờ và không xem phim. Kể lại."
+        - "Hỏi một người bạn hôm qua về lúc mấy giờ và đi cùng ai."
+        - "Nghe một người khác kể về một lần đi chơi. Họ đi khi nào, đi với ai, về lúc mấy giờ?"
+      listen:
+        - ja.sentence.task.n5.u09.4
       model:
         - ja.sentence.task.n5.u09.1
         - ja.sentence.task.n5.u09.2
@@ -81,8 +84,7 @@ grammar:
     source: ai
     pattern: V ました ・ V ませんでした
     meaningVi: đã V ・ đã không V
-    explanationVi: >-
-      Quá khứ lịch sự: đổi ます thành ました (食べます → 食べました), và ません thành ませんでした (食べません → 食べませんでした). Hỏi thêm か: 何を食べましたか。 Liên hệ bài でした ở unit 4: です → でした, ます → ました. Tiếng Việt thêm "đã", tiếng Nhật đổi đuôi động từ.
+    explanationVi: "Quá khứ lịch sự: đổi ます thành ました (食べます → 食べました), và ません thành ませんでした (食べません → 食べませんでした). Hỏi thêm か: 何を食べましたか。 Liên hệ với でした ở bài về thứ trong tuần: です → でした, ます → ました. Tiếng Việt thêm \"đã\", tiếng Nhật đổi đuôi động từ."
     level: n5
     examples:
       - ja.sentence.kinou-eiga-wo-mimashita
@@ -123,7 +125,7 @@ sentences:
     text: '昨日、友達と町へ行きました。'
     reading: 'きのう、ともだちとまちへいきました。'
     furigana: '昨日[きのう]、友達[ともだち]と町[まち]へ行[い]きました。'
-    translationVi: 'Hôm qua tôi đi vào thị trấn cùng bạn.'
+    translationVi: "Hôm qua tôi đi vào thị trấn cùng bạn bè."
   - key: ja.sentence.task.n5.u09.2
     status: reviewed
     source: ai
@@ -228,28 +230,28 @@ sentences:
     text: 友達と学校へ行きました。
     reading: ともだちとがっこうへいきました。
     furigana: 友達[ともだち]と学校[がっこう]へ行[い]きました。
-    translationVi: Tôi đã đi học cùng bạn.
+    translationVi: "Tôi đã đi học cùng một người bạn."
   - key: ja.sentence.tomodachi-to-eiga-wo-mimashita
     status: reviewed
     source: learnflow
     text: 友達と映画を見ました。
     reading: ともだちとえいがをみました。
     furigana: 友達[ともだち]と映画[えいが]を見[み]ました。
-    translationVi: Tôi đã xem phim cùng bạn.
+    translationVi: "Tôi đã xem phim cùng một người bạn."
   - key: ja.sentence.tomodachi-to-hanashimashita
     status: reviewed
     source: learnflow
     text: 友達と話しました。
     reading: ともだちとはなしました。
     furigana: 友達[ともだち]と話[はな]しました。
-    translationVi: Tôi đã nói chuyện với bạn.
+    translationVi: "Tôi đã nói chuyện với một người bạn."
   - key: ja.sentence.senshuu-tomodachi-to-asobimashita
     status: reviewed
     source: learnflow
     text: 先週、友達と遊びました。
     reading: せんしゅう、ともだちとあそびました。
     furigana: 先週[せんしゅう]、友達[ともだち]と遊[あそ]びました。
-    translationVi: Tuần trước tôi đã đi chơi với bạn.
+    translationVi: "Tuần trước tôi đã đi chơi với bạn bè."
   - key: ja.sentence.kinou-hatarakimashita
     status: reviewed
     source: learnflow
@@ -284,7 +286,14 @@ sentences:
     text: 先週、友達と映画を見ました。
     reading: せんしゅう、ともだちとえいがをみました。
     furigana: 先週[せんしゅう]、友達[ともだち]と映画[えいが]を見[み]ました。
-    translationVi: Tuần trước tôi đã xem phim với bạn.
+    translationVi: "Tuần trước tôi đã xem phim với một người bạn."
+  - key: ja.sentence.task.n5.u09.4
+    status: reviewed
+    source: ai
+    text: "先週、先生と行きました。九時に帰りました。"
+    reading: "せんしゅう、せんせいといきました。くじにかえりました。"
+    furigana: "先週[せんしゅう]、先生[せんせい]と行[い]きました。九時[くじ]に帰[かえ]りました。"
+    translationVi: "Tuần trước tôi đi với thầy giáo. Tôi về lúc chín giờ."
 # N5 Unit 9 (quá khứ). AI-drafted, content-reviewer checked; reviewed by AI only (D94).
 # Words: JMdict (n5-n4-remaining.words.tsv).
 words:

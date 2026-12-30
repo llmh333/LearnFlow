@@ -15,6 +15,9 @@ units:
         - "Xin về sớm vì bạn có việc. Dùng cách nói mềm."
         - "Than với bạn: đã học nhiều mà vẫn trượt."
         - "Nói mục đích bạn để dành tiền: để mua nhà."
+        - "Nghe đồng nghiệp xin lỗi. Chuyện gì đã xảy ra, vì sao?"
+      listen:
+        - ja.sentence.task.n4.u15.4
       model:
         - ja.sentence.task.n4.u15.1
         - ja.sentence.task.n4.u15.2
@@ -41,6 +44,7 @@ units:
           - ja.sentence.n4.u15.l01.4
           - ja.sentence.n4.u15.l01.5
           - ja.sentence.n4.u15.l01.6
+          - ja.sentence.n4.u15.l01.k1
       - key: ja.n4.u15.l02
         title: "Thế mà…"
         status: reviewed
@@ -300,10 +304,10 @@ sentences:
   - key: ja.sentence.n4.u15.l01.p1
     status: reviewed
     source: ai
-    text: "部長、急用ができたので、早退してもいいでしょうか。"
-    reading: "ぶちょう、きゅうようができたので、そうたいしてもいいでしょうか。"
-    furigana: "部長[ぶちょう]、急用[きゅうよう]ができたので、早退[そうたい]してもいいでしょうか。"
-    translationVi: "Trưởng phòng ơi, tôi có việc gấp nên xin về sớm được không ạ?"
+    text: "部長、すみませんが、早退してもいいでしょうか。"
+    reading: "ぶちょう、すみませんが、そうたいしてもいいでしょうか。"
+    furigana: "部長[ぶちょう]、すみませんが、早退[そうたい]してもいいでしょうか。"
+    translationVi: "Trưởng phòng ơi, xin lỗi, tôi xin về sớm được không ạ?"
   - key: ja.sentence.n4.u15.l01.p2
     status: reviewed
     source: ai
@@ -653,6 +657,20 @@ sentences:
     reading: "はなしをきいて、あんしんしました。"
     furigana: "話[はなし]を聞[き]いて、安心[あんしん]しました。"
     translationVi: "Nghe bạn kể tôi yên tâm rồi."
+  - key: ja.sentence.task.n4.u15.4
+    status: reviewed
+    source: ai
+    text: "電車が遅れたので、会議に間に合いませんでした。すみません。"
+    reading: "でんしゃがおくれたので、かいぎにまにあいませんでした。すみません。"
+    furigana: "電車[でんしゃ]が遅[おく]れたので、会議[かいぎ]に間[ま]に合[あ]いませんでした。すみません。"
+    translationVi: "Vì tàu trễ nên tôi không kịp cuộc họp. Xin lỗi."
+  - key: ja.sentence.n4.u15.l01.k1
+    status: reviewed
+    source: ai
+    text: "急用ができたので、今から出かけます。"
+    reading: "きゅうようができたので、いまからでかけます。"
+    furigana: "急用[きゅうよう]ができたので、今[いま]から出[で]かけます。"
+    translationVi: "Tôi có việc gấp nên giờ phải ra ngoài."
 words:
   - key: ja.word.soutai
     status: reviewed
@@ -751,6 +769,7 @@ words:
     sourceRef: "1003170"
     reading: がっかり
     meaningsVi: ["thất vọng"]
+    note: "Dùng với する: がっかりしました (tôi thất vọng)."
     meaningsEn: ["to be disappointed", "to be dejected", "to be downhearted"]
     partOfSpeech: [adverb]
     level: n4
@@ -1061,10 +1080,7 @@ passages:
     lesson: ja.n4.u15.l01
     kind: dialogue
     title: "Xin về sớm"
-    gist:
-      - "Mai xin về sớm để đi khám răng"
-      - "Mai xin nghỉ phép đi du lịch"
-      - "Suzuki bị đau răng"
+    gist: ["Mai xin về sớm để đi khám răng", "Mai xin nghỉ phép để đi du lịch với bạn", "Suzuki bị đau răng"]
     question: "Mai bị làm sao?"
     answers:
       - "Đau răng"
@@ -1105,7 +1121,7 @@ passages:
     gist:
       - "Mai nói về mục đích học tiếng Nhật"
       - "Mai giới thiệu thư viện"
-      - "Tanaka chuẩn bị thuyết trình"
+      - "Tanaka chuẩn bị bài thuyết trình ở trường"
     question: "Mai học tiếng Nhật để làm gì?"
     answers:
       - "Vào đại học ở Nhật"
@@ -1124,7 +1140,7 @@ passages:
     title: "Thói quen của tôi"
     gist:
       - "Một người kể các thói quen tốt của mình"
-      - "Một người than bị mất ngủ"
+      - "Một người than mình bị mất ngủ vì công việc"
       - "Một người chọn mua đồng hồ"
     question: "Vì sao người này không xem điện thoại buổi tối?"
     answers:

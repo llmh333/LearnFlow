@@ -15,6 +15,9 @@ units:
         - "Khách hỏi đường đến bưu điện. Nói: đi thẳng thì thấy ở bên trái."
         - "Nói với bạn: nếu ngày mai trời đẹp thì cùng đi biển nhé."
         - "Nói rằng dù bận bạn vẫn vận động mỗi ngày."
+        - "Nghe một người chỉ đường khác. Rẽ ở đâu, rẽ bên nào, thấy gì?"
+      listen:
+        - ja.sentence.task.n4.u10.4
       model:
         - ja.sentence.task.n4.u10.1
         - ja.sentence.task.n4.u10.2
@@ -176,7 +179,7 @@ grammar:
     examples:
       - ja.sentence.n4.u10.l02.4
     clozes:
-      - "疲れたら、少し[休んだらどうですか|休んでもどうですか|休むどうですか|休んではいけません]。"
+      - "疲れているんですね。少し[休んだらどうですか|休んでもどうですか|休むどうですか|休んではいけません]。"
   - key: ja.grammar.ba
     status: reviewed
     source: ai
@@ -207,7 +210,7 @@ grammar:
     source: ai
     pattern: "N なら ・ S なら"
     meaningVi: "nếu là N ／ nếu (bạn) định S"
-    explanationVi: "Đáp lại điều người nghe vừa nói rồi đưa lời khuyên: 京都へ行くなら、秋がいいですよ。 Khác たら: なら có thể khuyên việc làm trước đó: 日本へ行くなら、日本語を習ったほうがいい。"
+    explanationVi: "Lấy điều người nghe vừa nói hoặc một trường hợp làm tiền đề, rồi nêu lời khuyên hay nhận xét (学生なら無料です): 京都へ行くなら、秋がいいですよ。 Khác たら: なら có thể khuyên việc làm trước đó: 日本へ行くなら、日本語を習ったほうがいい。"
     level: n4
     examples:
       - ja.sentence.n4.u10.l04.1
@@ -222,7 +225,7 @@ grammar:
     source: ai
     pattern: "V て も、～ ・ Adj-い → ～くても、～ ・ N でも、～"
     meaningVi: "dù … cũng"
-    explanationVi: "Thể て + も; tính từ い: 高くても; tính từ な／danh từ: でも (雨でも). いくら〜ても: dù … bao nhiêu: いくら考えても、分かりません. もし thường đi với たら; còn với ても thì hay dùng いくら."
+    explanationVi: "Thể て + も; tính từ い: 高くても; tính từ な／danh từ: でも (雨でも). いくら〜ても: dù … bao nhiêu: いくら呼んでも、返事がありません (gọi bao nhiêu cũng không có tiếng trả lời). もし thường đi với たら; còn với ても thì hay dùng いくら."
     level: n4
     examples:
       - ja.sentence.n4.u10.l05.1
@@ -320,10 +323,10 @@ sentences:
   - key: ja.sentence.n4.u10.l01.p4
     status: reviewed
     source: ai
-    text: "はい。そこを曲がると、駅が見えます。近道ですよ。"
-    reading: "はい。そこをまがると、えきがみえます。ちかみちですよ。"
-    furigana: "はい。そこを曲[ま]がると、駅[えき]が見[み]えます。近道[ちかみち]ですよ。"
-    translationVi: "Vâng. Rẽ ở đó là nhìn thấy ga. Đường tắt đấy."
+    text: "はい。そこを左に曲がると、駅が見えます。近道ですよ。"
+    reading: "はい。そこをひだりにまがると、えきがみえます。ちかみちですよ。"
+    furigana: "はい。そこを左[ひだり]に曲[ま]がると、駅[えき]が見[み]えます。近道[ちかみち]ですよ。"
+    translationVi: "Vâng. Rẽ trái ở đó là nhìn thấy ga. Đường tắt đấy."
   - key: ja.sentence.n4.u10.l02.1
     status: reviewed
     source: ai
@@ -348,10 +351,10 @@ sentences:
   - key: ja.sentence.n4.u10.l02.4
     status: reviewed
     source: ai
-    text: "疲れたら、少し休んだらどうですか。"
-    reading: "つかれたら、すこしやすんだらどうですか。"
-    furigana: "疲[つか]れたら、少[すこ]し休[やす]んだらどうですか。"
-    translationVi: "Mệt thì nghỉ một chút xem sao?"
+    text: "疲れているんですね。少し休んだらどうですか。"
+    reading: "つかれているんですね。すこしやすんだらどうですか。"
+    furigana: "疲[つか]れているんですね。少[すこ]し休[やす]んだらどうですか。"
+    translationVi: "Bạn đang mệt nhỉ. Thử nghỉ một chút xem sao?"
   - key: ja.sentence.n4.u10.l02.5
     status: reviewed
     source: ai
@@ -453,10 +456,10 @@ sentences:
   - key: ja.sentence.n4.u10.l03.p1
     status: reviewed
     source: ai
-    text: "漢字がなかなか覚えられません。どうすればいいですか。"
-    reading: "かんじがなかなかおぼえられません。どうすればいいですか。"
-    furigana: "漢字[かんじ]がなかなか覚[おぼ]えられません。どうすればいいですか。"
-    translationVi: "Tôi mãi không nhớ được chữ Hán. Phải làm sao đây?"
+    text: "漢字が覚えられません。どうすればいいですか。"
+    reading: "かんじがおぼえられません。どうすればいいですか。"
+    furigana: "漢字[かんじ]が覚[おぼ]えられません。どうすればいいですか。"
+    translationVi: "Tôi không nhớ được chữ Hán. Phải làm sao đây?"
   - key: ja.sentence.n4.u10.l03.p2
     status: reviewed
     source: ai
@@ -512,7 +515,7 @@ sentences:
     text: "この駐車場は有料です。"
     reading: "このちゅうしゃじょうはゆうりょうです。"
     furigana: "この駐車場[ちゅうしゃじょう]は有料[ゆうりょう]です。"
-    translationVi: "Bãi đỗ xe này có mất phí."
+    translationVi: "Bãi đỗ xe này có thu phí."
   - key: ja.sentence.n4.u10.l04.6
     status: reviewed
     source: ai
@@ -614,10 +617,10 @@ sentences:
   - key: ja.sentence.n4.u10.l05.p3
     status: reviewed
     source: ai
-    text: "はい、取り替えても、だめでした。壊れているんでしょうか。"
-    reading: "はい、とりかえても、だめでした。こわれているんでしょうか。"
-    furigana: "はい、取[と]り替[か]えても、だめでした。壊[こわ]れているんでしょうか。"
-    translationVi: "Rồi, thay rồi vẫn không được. Có phải nó hỏng không?"
+    text: "はい、取り替えても、動きませんでした。壊れているんでしょうか。"
+    reading: "はい、とりかえても、うごきませんでした。こわれているんでしょうか。"
+    furigana: "はい、取[と]り替[か]えても、動[うご]きませんでした。壊[こわ]れているんでしょうか。"
+    translationVi: "Rồi, thay rồi mà vẫn không chạy. Có phải nó hỏng không?"
   - key: ja.sentence.n4.u10.l05.p4
     status: reviewed
     source: ai
@@ -625,6 +628,13 @@ sentences:
     reading: "こしょうですね。てんちょうにみてもらいます。"
     furigana: "故障[こしょう]ですね。店長[てんちょう]に見[み]てもらいます。"
     translationVi: "Hỏng rồi ạ. Tôi sẽ nhờ cửa hàng trưởng xem."
+  - key: ja.sentence.task.n4.u10.4
+    status: reviewed
+    source: ai
+    text: "まっすぐ行って、銀行の前を右に曲がると、駅が見えます。"
+    reading: "まっすぐいって、ぎんこうのまえをみぎにまがると、えきがみえます。"
+    furigana: "まっすぐ行[い]って、銀行[ぎんこう]の前[まえ]を右[みぎ]に曲[ま]がると、駅[えき]が見[み]えます。"
+    translationVi: "Đi thẳng, rẽ phải trước ngân hàng là nhìn thấy ga."
 words:
   - key: ja.word.jidouhanbaiki
     status: reviewed
@@ -946,7 +956,7 @@ words:
     sourceRef: "1541690"
     written: 有料
     reading: ゆうりょう
-    meaningsVi: ["có mất phí"]
+    meaningsVi: ["mất phí, có thu phí"]
     meaningsEn: ["fee-charging", "paid", "not free"]
     partOfSpeech: [noun]
     level: n4
@@ -1071,7 +1081,7 @@ passages:
     gist:
       - "Một người chỉ đường đến ga cho Mai"
       - "Mai mua nước ở máy tự động"
-      - "Mai bị lỡ tàu"
+      - "Mai bị lỡ tàu và đợi chuyến tiếp theo"
     question: "Mai phải rẽ ở đâu?"
     answers:
       - "Chỗ máy bán hàng tự động"
@@ -1130,7 +1140,7 @@ passages:
     title: "Hỏi về chuyến đi Kyoto"
     gist:
       - "Tanaka tư vấn cho chuyến đi của Mai"
-      - "Tanaka kể chuyến đi năm ngoái"
+      - "Tanaka kể lại chuyến đi năm ngoái của mình"
       - "Mai làm hướng dẫn viên"
     question: "Vì sao nên đến đền vào sáng sớm?"
     answers:
@@ -1151,7 +1161,7 @@ passages:
     gist:
       - "Mai mang máy ảnh hỏng đến cửa hàng"
       - "Mai mua pin mới cho đồng hồ"
-      - "Mai trả lại máy ảnh cho bạn"
+      - "Mai trả lại máy ảnh đã mượn cho một người bạn"
     question: "Mai đã thử làm gì rồi?"
     answers:
       - "Thay pin"

@@ -15,6 +15,9 @@ units:
         - "Bạn gặp một người mới ở câu lạc bộ. Nói sở thích của bạn là vẽ tranh."
         - "Người đó hỏi bạn biết tiếng gì. Nói bạn có thể nói tiếng Nhật."
         - "Nói rằng trước khi ngủ bạn nghe nhạc."
+        - "Nghe người đó nói về mình. Người đó biết làm gì, làm gì trước khi ăn sáng?"
+      listen:
+        - ja.sentence.task.n4.u04.4
       model:
         - ja.sentence.task.n4.u04.1
         - ja.sentence.task.n4.u04.2
@@ -120,7 +123,7 @@ grammar:
     source: ai
     pattern: "V る (thể từ điển)"
     meaningVi: "thể từ điển của động từ"
-    explanationVi: "Dạng ghi trong từ điển, đuôi luôn là âm u. Từ thể ます: nhóm 1 đổi âm i thành u (書きます → 書く, 話します → 話す); nhóm 2 bỏ ます thêm る (食べます → 食べる); 来ます → 来る (くる), します → する."
+    explanationVi: "Dạng ghi trong từ điển, đuôi luôn là âm u. Từ thể ます: nhóm 1 đổi âm i thành u (書きます → 書く, 話します → 話す); nhóm 2 bỏ ます thêm る (食べます → 食べる); 来ます → 来る (くる), します → する. Nhìn thể ます không phải lúc nào cũng đoán được nhóm, nên học kèm nhóm của từng từ: 書きます → 書く là nhóm 1, nhưng 起きます → 起きる là nhóm 2."
     level: n4
     examples:
       - ja.sentence.n4.u04.l01.1
@@ -541,6 +544,13 @@ sentences:
     reading: "そうですね。いっかげつにいっかい、のむことにきめます。"
     furigana: "そうですね。一[いっ]か月[げつ]に一回[いっかい]、飲[の]むことに決[き]めます。"
     translationVi: "Đúng vậy. Tôi quyết định mỗi tháng uống một lần."
+  - key: ja.sentence.task.n4.u04.4
+    status: reviewed
+    source: ai
+    text: "車を運転することができます。朝ご飯を食べる前に、散歩をします。"
+    reading: "くるまをうんてんすることができます。あさごはんをたべるまえに、さんぽをします。"
+    furigana: "車[くるま]を運転[うんてん]することができます。朝[あさ]ご飯[はん]を食[た]べる前[まえ]に、散歩[さんぽ]をします。"
+    translationVi: "Tôi biết lái ô tô. Trước khi ăn sáng tôi đi dạo."
 words:
   - key: ja.word.kaku-2
     status: reviewed
@@ -865,7 +875,7 @@ passages:
     gist:
       - "Hai người nói mình biết làm gì"
       - "Hai người đi mua đàn ghi ta"
-      - "Hai người đi xem hoà nhạc"
+      - "Hai người rủ nhau đi xem hoà nhạc"
     question: "Tanaka biết làm gì?"
     answers:
       - "Judo"
@@ -887,10 +897,7 @@ passages:
       - "Mai kể về chuyến đi đã qua"
       - "Hai người chọn khách sạn"
     question: "Phải làm gì trước khi vào suối nước nóng?"
-    answers:
-      - "Tắm rửa"
-      - "Ăn cơm"
-      - "Đặt chỗ"
+    answers: ["Tắm rửa", "Ăn cơm", "Đi dạo"]
     status: reviewed
     source: ai
     lines:

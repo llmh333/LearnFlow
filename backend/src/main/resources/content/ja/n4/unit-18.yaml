@@ -15,6 +15,9 @@ units:
         - "Bạn gặp khách hàng lần đầu. Chào khiêm nhường: tên và nước bạn đến."
         - "Đồng nghiệp hỏi giám đốc còn ở công ty không. Nói giám đốc đã về rồi (tôn trọng)."
         - "Đề nghị xách hành lý giúp khách."
+        - "Nghe nhân viên khách sạn nói với bạn. Ai làm việc gì?"
+      listen:
+        - ja.sentence.task.n4.u18.4
       model:
         - ja.sentence.task.n4.u18.1
         - ja.sentence.task.n4.u18.2
@@ -540,6 +543,13 @@ sentences:
     reading: "はい、およびします。ロビーでおまちください。"
     furigana: "はい、お呼[よ]びします。ロビーでお待[ま]ちください。"
     translationVi: "Vâng, tôi gọi ngay ạ. Mời quý khách đợi ở sảnh."
+  - key: ja.sentence.task.n4.u18.4
+    status: reviewed
+    source: ai
+    text: "お茶は私がお入れします。こちらでお待ちください。"
+    reading: "おちゃはわたしがおいれします。こちらでおまちください。"
+    furigana: "お茶[ちゃ]は私[わたし]がお入[い]れします。こちらでお待[ま]ちください。"
+    translationVi: "Trà để tôi pha ạ. Mời quý khách đợi ở đây."
 words:
   - key: ja.word.kaigishitsu
     status: reviewed
@@ -639,7 +649,7 @@ words:
     sourceRef: "1546290"
     written: 用紙
     reading: ようし
-    meaningsVi: ["mẫu giấy", "tờ đơn"]
+    meaningsVi: ["giấy in sẵn để điền", "tờ đơn"]
     meaningsEn: ["blank form"]
     partOfSpeech: [noun]
     level: n4

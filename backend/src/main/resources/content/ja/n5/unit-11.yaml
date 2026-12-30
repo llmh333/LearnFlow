@@ -9,9 +9,12 @@ units:
       - "Nói được mình đến từ đâu và làm nghề gì: 「ベトナムから来ました」「会社員です」."
     task:
       steps:
-        - 'Hỏi thăm mẹ của một người bạn theo cách lịch sự.'
-        - 'Đến lượt bạn trả lời về mẹ mình. Chọn đúng từ chỉ mẹ khi nói với người ngoài.'
-        - 'Bạn ra khỏi nhà. Nói lời chào của bạn, rồi lời đáp của người ở nhà.'
+        - "Hỏi thăm mẹ của một người bạn theo cách lịch sự."
+        - "Đến lượt bạn trả lời về mẹ mình. Chọn đúng từ chỉ mẹ khi nói với người ngoài."
+        - "Bạn ra khỏi nhà. Nói lời chào của bạn, rồi lời đáp của người ở nhà."
+        - "Nghe một người kể về nhà mình. Họ đang nói về bố của ai? Ông làm nghề gì?"
+      listen:
+        - ja.sentence.task.n5.u11.3
       model:
         - ja.sentence.o-kaasan-wa-o-genki-desu-ka
         - ja.sentence.task.n5.u11.2
@@ -571,9 +574,9 @@ sentences:
   - key: ja.sentence.kyoudai-ga-imasu-ka
     status: reviewed
     source: learnflow
-    text: "兄弟がいますか。"
-    reading: "きょうだいがいますか。"
-    furigana: "兄弟[きょうだい]がいますか。"
+    text: "ご兄弟はいますか。"
+    reading: "ごきょうだいはいますか。"
+    furigana: "ご兄弟[きょうだい]はいますか。"
     translationVi: "Bạn có anh chị em không?"
   - key: ja.sentence.hai-ani-to-imouto-ga-imasu
     status: reviewed
@@ -851,9 +854,9 @@ sentences:
   - key: ja.sentence.watashi-wa-ryuugakusei-desu-o-shigoto-wa-nan-desu-ka
     status: reviewed
     source: learnflow
-    text: "私は留学生です。お仕事は何ですか。"
-    reading: "わたしはりゅうがくせいです。おしごとはなんですか。"
-    furigana: "私[わたし]は留学生[りゅうがくせい]です。お仕事[しごと]は何[なん]ですか。"
+    text: "私は留学生です。鈴木さんのお仕事は何ですか。"
+    reading: "わたしはりゅうがくせいです。すずきさんのおしごとはなんですか。"
+    furigana: "私[わたし]は留学生[りゅうがくせい]です。鈴木[すずき]さんのお仕事[しごと]は何[なん]ですか。"
     translationVi: "Tôi là du học sinh. Còn anh làm nghề gì?"
   - key: ja.sentence.kaishain-desu
     status: reviewed
@@ -876,3 +879,10 @@ sentences:
     reading: "いいえ、どようびとにちようびはやすみです。"
     furigana: "いいえ、土曜日[どようび]と日曜日[にちようび]は休[やす]みです。"
     translationVi: "Không, thứ Bảy và Chủ nhật tôi nghỉ."
+  - key: ja.sentence.task.n5.u11.3
+    status: reviewed
+    source: ai
+    text: "父は医者です。"
+    reading: "ちちはいしゃです。"
+    furigana: "父[ちち]は医者[いしゃ]です。"
+    translationVi: "Bố tôi là bác sĩ."

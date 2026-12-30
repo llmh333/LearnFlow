@@ -9,8 +9,12 @@ units:
       - "Nói được mình thích hay ghét gì: 「音楽が好きです」."
     task:
       steps:
-        - 'Đổi sang phủ định trong câu có danh từ: 高い, いい (tốt), 静か, きれい. Chú ý từ nào không đổi theo quy tắc thường.'
-        - 'Dùng いい và きれい đứng trước một danh từ.'
+        - "Đổi sang phủ định trong câu có danh từ: 高い, いい (tốt), 静か, きれい. Chú ý từ nào không đổi theo quy tắc thường."
+        - "Dùng いい và きれい đứng trước một danh từ."
+        - "Nghe về hai căn phòng. Phòng nào sạch, phòng nào yên tĩnh?"
+      listen:
+        - ja.sentence.task.n5.u06.6
+        - ja.sentence.task.n5.u06.7
       model:
         - ja.sentence.task.n5.u06.1
         - ja.sentence.task.n5.u06.2
@@ -56,6 +60,7 @@ units:
           - ja.sentence.omoshiroi-desu
           - ja.sentence.takai-desu-ka
           - ja.sentence.takakunai-desu
+          - ja.sentence.kono-hon-wa-yasashii-desu
       - key: ja.n5.u06.l02
         title: Tính từ な và thích／ghét
         status: reviewed
@@ -137,7 +142,7 @@ grammar:
   - key: ja.grammar.na-adj
     status: reviewed
     source: ai
-    pattern: N は Adj-な です ・ Adj-な じゃありません
+    pattern: "N は Adj(な) です ・ Adj(な) じゃありません"
     meaningVi: N thì … (tính từ な) ・ không …
     explanationVi: >-
       Tính từ な (きれい, 静か, 元気, 便利…) đứng trước です giống tính từ い: 花はきれいです。 Phủ định: じゃありません: この部屋はきれいじゃありません。 Chú ý きれい, 嫌い tuy tận cùng い nhưng là tính từ な.
@@ -319,10 +324,10 @@ sentences:
   - key: ja.sentence.takakunai-desu
     status: reviewed
     source: learnflow
-    text: 高くないです。
-    reading: たかくないです。
-    furigana: 高[たか]くないです。
-    translationVi: Không đắt.
+    text: "いいえ、高くないです。"
+    reading: "いいえ、たかくないです。"
+    furigana: "いいえ、高[たか]くないです。"
+    translationVi: "Không, không đắt."
   - key: ja.sentence.hana-wa-kirei
     status: reviewed
     source: learnflow
@@ -354,10 +359,10 @@ sentences:
   - key: ja.sentence.kono-heya-wa-benri
     status: reviewed
     source: learnflow
-    text: この部屋は便利です。
-    reading: このへやはべんりです。
-    furigana: この部屋[へや]は便利[べんり]です。
-    translationVi: Căn phòng này tiện lợi.
+    text: "この辞書は便利です。"
+    reading: "このじしょはべんりです。"
+    furigana: "この辞書[じしょ]は便利[べんり]です。"
+    translationVi: "Quyển từ điển này tiện lợi."
   - key: ja.sentence.kono-heya-wa-kirei-ja-arimasen
     status: reviewed
     source: learnflow
@@ -424,10 +429,10 @@ sentences:
   - key: ja.sentence.shizuka-desu
     status: reviewed
     source: learnflow
-    text: 静かです。
-    reading: しずかです。
-    furigana: 静[しず]かです。
-    translationVi: Yên tĩnh.
+    text: "はい、静かです。"
+    reading: "はい、しずかです。"
+    furigana: "はい、静[しず]かです。"
+    translationVi: "Vâng, yên tĩnh."
   - key: ja.sentence.machi-wa-shizuka-desu-ka
     status: reviewed
     source: learnflow
@@ -438,10 +443,31 @@ sentences:
   - key: ja.sentence.ongaku-ga-suki-desu
     status: reviewed
     source: learnflow
-    text: 音楽が好きです。
-    reading: おんがくがすきです。
-    furigana: 音楽[おんがく]が好[す]きです。
-    translationVi: Tôi thích âm nhạc.
+    text: "はい、音楽が好きです。"
+    reading: "はい、おんがくがすきです。"
+    furigana: "はい、音楽[おんがく]が好[す]きです。"
+    translationVi: "Vâng, tôi thích âm nhạc."
+  - key: ja.sentence.task.n5.u06.6
+    status: reviewed
+    source: ai
+    text: "この部屋は静かです。きれいじゃありません。"
+    reading: "このへやはしずかです。きれいじゃありません。"
+    furigana: "この部屋[へや]は静[しず]かです。きれいじゃありません。"
+    translationVi: "Căn phòng này yên tĩnh. Phòng không sạch."
+  - key: ja.sentence.task.n5.u06.7
+    status: reviewed
+    source: ai
+    text: "あの部屋はきれいです。静かじゃありません。"
+    reading: "あのへやはきれいです。しずかじゃありません。"
+    furigana: "あの部屋[へや]はきれいです。静[しず]かじゃありません。"
+    translationVi: "Căn phòng kia sạch. Phòng không yên tĩnh."
+  - key: ja.sentence.kono-hon-wa-yasashii-desu
+    status: reviewed
+    source: ai
+    text: "この本は易しいです。"
+    reading: "このほんはやさしいです。"
+    furigana: "この本[ほん]は易[やさ]しいです。"
+    translationVi: "Quyển sách này dễ."
 # N5 Unit 6 (tính từ). AI-drafted, content-reviewer checked; reviewed by AI only (D94).
 # Words: JMdict (n5-n4-remaining.words.tsv).
 words:
