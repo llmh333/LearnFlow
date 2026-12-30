@@ -15,6 +15,9 @@ units:
         - "Bạn bị ai đó lấy mất xe đạp. Kể với cảnh sát."
         - "Giới thiệu với bạn: quyển sách này được đọc ở nhiều nước."
         - "Kể rằng hôm qua bạn được thầy khen."
+        - "Nghe một người kể. Hai chuyện không may nào đã xảy ra với người đó?"
+      listen:
+        - ja.sentence.task.n4.u16.4
       model:
         - ja.sentence.task.n4.u16.1
         - ja.sentence.task.n4.u16.2
@@ -114,7 +117,7 @@ grammar:
     source: ai
     pattern: "N に V られます／V れます (thể bị động)"
     meaningVi: "bị ／ được N V"
-    explanationVi: "Nhóm 1: âm a + れる (叱る → 叱られる, 言う → 言われる); nhóm 2: られる (褒められる); する → される, 来る → 来られる. Người làm đi với に. Tiếng Việt dùng \"được\" khi vui, \"bị\" khi không vui; tiếng Nhật dùng một dạng cho cả hai."
+    explanationVi: "Nhóm 1: âm a + れる (叱る → 叱られる, 言う → 言われる); nhóm 2: られる (褒められる); する → される, 来る → 来られる (こられる). Người làm đi với に. Tiếng Việt dùng \"được\" khi vui, \"bị\" khi không vui; tiếng Nhật dùng một dạng cho cả hai."
     level: n4
     examples:
       - ja.sentence.n4.u16.l01.1
@@ -477,9 +480,9 @@ sentences:
   - key: ja.sentence.n4.u16.l04.p3
     status: reviewed
     source: ai
-    text: "誰によって書かれたんですか。"
-    reading: "だれによってかかれたんですか。"
-    furigana: "誰[だれ]によって書[か]かれたんですか。"
+    text: "誰が書いたんですか。"
+    reading: "だれがかいたんですか。"
+    furigana: "誰[だれ]が書[か]いたんですか。"
     translationVi: "Ai viết vậy?"
   - key: ja.sentence.n4.u16.l04.p4
     status: reviewed
@@ -488,6 +491,13 @@ sentences:
     reading: "ゆうめいなさっかです。らいしゅう、このほんのえのてんらんかいがありますよ。"
     furigana: "有名[ゆうめい]な作家[さっか]です。来週[らいしゅう]、この本[ほん]の絵[え]の展覧会[てんらんかい]がありますよ。"
     translationVi: "Một nhà văn nổi tiếng. Tuần sau có triển lãm tranh của quyển này đấy."
+  - key: ja.sentence.task.n4.u16.4
+    status: reviewed
+    source: ai
+    text: "電車で足を踏まれました。かばんも盗まれました。"
+    reading: "でんしゃであしをふまれました。かばんもぬすまれました。"
+    furigana: "電車[でんしゃ]で足[あし]を踏[ふ]まれました。かばんも盗[ぬす]まれました。"
+    translationVi: "Trên tàu tôi bị giẫm vào chân. Tôi còn bị mất trộm cặp."
 words:
   - key: ja.word.shikaru
     status: reviewed

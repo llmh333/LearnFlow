@@ -14,11 +14,15 @@ units:
       steps:
         - "Một người bạn gọi điện hỏi bạn đang ở đâu. Nói rằng bạn vừa mới đến ga."
         - "Bạn không chắc Tanaka có đến không. Nói ra điều đó."
-        - "Hỏi nhân viên giúp: chuyến tàu cuối đi lúc mấy giờ."
+        - "Nhờ nhân viên cho biết chuyến tàu cuối chạy lúc mấy giờ."
+        - "Nghe thông báo ở ga. Bây giờ là 5 giờ 10. Tàu 5 giờ đã đi chưa? Còn phải đợi bao lâu?"
+      listen:
+        - ja.sentence.task.n4.u19.4
       model:
         - ja.sentence.task.n4.u19.1
         - ja.sentence.task.n4.u19.2
         - ja.sentence.task.n4.u19.3
+        - ja.sentence.task.n4.u19.5
     status: reviewed
     lessons:
       - key: ja.n4.u19.l01
@@ -63,6 +67,7 @@ units:
           - ja.sentence.n4.u19.l02.4
           - ja.sentence.n4.u19.l02.5
           - ja.sentence.n4.u19.l02.6
+          - ja.sentence.n4.u19.l02.k1
       - key: ja.n4.u19.l03
         title: "Bắt đầu đọc"
         status: reviewed
@@ -130,6 +135,7 @@ units:
           - ja.sentence.n4.u19.l05.5
           - ja.sentence.n4.u19.l05.6
           - ja.sentence.n4.u19.l05.7
+          - ja.sentence.n4.u19.l05.k1
 grammar:
   - key: ja.grammar.tokoro
     status: reviewed
@@ -230,7 +236,7 @@ grammar:
     source: ai
     pattern: "S 間に、～ ・ N の 間に、～"
     meaningVi: "trong lúc S (thì xong việc khác)"
-    explanationVi: "Việc sau xảy ra gọn trong khoảng đó: 夏休みの間に、免許を取ります. Không có に (間、～) là việc kéo dài suốt khoảng đó: 夏休みの間、ずっと働きました。"
+    explanationVi: "Việc sau xảy ra gọn trong khoảng đó: 夏休みの間に、免許を取ります (lấy bằng lái trong kỳ nghỉ hè). Không có に (間、～) là việc kéo dài suốt khoảng đó: 夏休みの間、ずっと働きました。"
     level: n4
     examples:
       - ja.sentence.n4.u19.l05.1
@@ -251,9 +257,9 @@ sentences:
   - key: ja.sentence.task.n4.u19.1
     status: reviewed
     source: ai
-    text: "駅に着いたばかりです。"
-    reading: "えきについたばかりです。"
-    furigana: "駅[えき]に着[つ]いたばかりです。"
+    text: "今、駅に着いたところです。"
+    reading: "いま、えきについたところです。"
+    furigana: "今[いま]、駅[えき]に着[つ]いたところです。"
     translationVi: "Tôi vừa mới đến ga."
   - key: ja.sentence.task.n4.u19.2
     status: reviewed
@@ -654,6 +660,34 @@ sentences:
     reading: "にほんにいるあいだに、ちゅうきゅうのほんをぜんぶよもうとおもっています。"
     furigana: "日本[にほん]にいる間[あいだ]に、中級[ちゅうきゅう]の本[ほん]を全部[ぜんぶ]読[よ]もうと思[おも]っています。"
     translationVi: "Tôi định đọc hết sách trung cấp trong thời gian ở Nhật."
+  - key: ja.sentence.n4.u19.l02.k1
+    status: reviewed
+    source: ai
+    text: "弟は体が弱いので、運動を始めたばかりです。"
+    reading: "おとうとはからだがよわいので、うんどうをはじめたばかりです。"
+    furigana: "弟[おとうと]は体[からだ]が弱[よわ]いので、運動[うんどう]を始[はじ]めたばかりです。"
+    translationVi: "Em trai tôi yếu người nên vừa mới bắt đầu tập thể dục."
+  - key: ja.sentence.n4.u19.l05.k1
+    status: reviewed
+    source: ai
+    text: "この村にバスが来るかどうか、分かりません。"
+    reading: "このむらにバスがくるかどうか、わかりません。"
+    furigana: "この村[むら]にバスが来[く]るかどうか、分[わ]かりません。"
+    translationVi: "Tôi không biết xe buýt có đến làng này không."
+  - key: ja.sentence.task.n4.u19.4
+    status: reviewed
+    source: ai
+    text: "風が強いので、電車が遅れています。五時の電車は五時半に出る予定です。"
+    reading: "かぜがつよいので、でんしゃがおくれています。ごじのでんしゃはごじはんにでるよていです。"
+    furigana: "風[かぜ]が強[つよ]いので、電車[でんしゃ]が遅[おく]れています。五時[ごじ]の電車[でんしゃ]は五時半[ごじはん]に出[で]る予定[よてい]です。"
+    translationVi: "Vì gió mạnh nên tàu bị trễ. Tàu năm giờ dự kiến chạy lúc năm giờ rưỡi."
+  - key: ja.sentence.task.n4.u19.5
+    status: reviewed
+    source: ai
+    text: "まだ出ていません。二十分待ちます。"
+    reading: "まだでていません。にじゅっぷんまちます。"
+    furigana: "まだ出[で]ていません。二十分[にじゅっぷん]待[ま]ちます。"
+    translationVi: "Tàu chưa chạy. Phải đợi hai mươi phút."
 words:
   - key: ja.word.tochuu
     status: reviewed
@@ -1008,7 +1042,7 @@ passages:
     title: "Bạn đang ở đâu?"
     gist:
       - "Hai người gọi điện trước lúc gặp nhau"
-      - "Hai người lạc nhau trong ga"
+      - "Hai người lạc nhau trong ga và đi tìm nhau"
       - "Hai người huỷ buổi hẹn"
     question: "Tanaka đang ở đâu?"
     answers:

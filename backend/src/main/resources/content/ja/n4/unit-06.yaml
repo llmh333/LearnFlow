@@ -15,6 +15,9 @@ units:
         - "Nhắn tin cho bạn thân: hỏi bạn ấy tối nay có rảnh không (thể thường)."
         - "Bạn ấy hỏi vì sao hôm qua bạn không đến. Giải thích rằng bạn bị đau đầu."
         - "Nói với thầy giáo (lịch sự) rằng bạn nghĩ bài kiểm tra khó."
+        - "Nghe bạn thân trả lời lời mời. Bạn ấy có đi không, vì sao?"
+      listen:
+        - ja.sentence.task.n4.u06.4
       model:
         - ja.sentence.task.n4.u06.1
         - ja.sentence.task.n4.u06.2
@@ -113,6 +116,7 @@ units:
           - ja.sentence.n4.u06.l04.3
           - ja.sentence.n4.u06.l04.4
           - ja.sentence.n4.u06.l04.5
+          - ja.sentence.n4.u06.l04.k1
       - key: ja.n4.u06.l05
         title: "Vì sao thế?"
         status: reviewed
@@ -618,6 +622,20 @@ sentences:
     reading: "いいえ。でも、あやまったほうがいいですよ。"
     furigana: "いいえ。でも、謝[あやま]ったほうがいいですよ。"
     translationVi: "Không. Nhưng bạn nên xin lỗi."
+  - key: ja.sentence.n4.u06.l04.k1
+    status: reviewed
+    source: ai
+    text: "マイさんは肉を食べないと言っていました。"
+    reading: "マイさんはにくをたべないといっていました。"
+    furigana: "マイさんは肉[にく]を食[た]べないと言[い]っていました。"
+    translationVi: "Mai nói là không ăn thịt."
+  - key: ja.sentence.task.n4.u06.4
+    status: reviewed
+    source: ai
+    text: "明日のパーティーは行かない。仕事があるんだ。"
+    reading: "あしたのパーティーはいかない。しごとがあるんだ。"
+    furigana: "明日[あした]のパーティーは行[い]かない。仕事[しごと]があるんだ。"
+    translationVi: "Tiệc ngày mai mình không đi. Mình có việc phải làm."
 words:
   - key: ja.word.boku
     status: reviewed
@@ -1055,10 +1073,7 @@ passages:
     lesson: ja.n4.u06.l02
     kind: dialogue
     title: "Giấc mơ lạ"
-    gist:
-      - "Mai kể về giấc mơ của mình"
-      - "Mai kể về chuyến bay"
-      - "Mai kể về một bộ phim"
+    gist: ["Mai kể về giấc mơ của mình", "Mai kể về chuyến bay", "Mai kể về một bộ phim mới xem"]
     question: "Mai thấy giấc mơ thế nào?"
     answers:
       - "Vui nhưng hơi sợ"
@@ -1097,7 +1112,7 @@ passages:
     title: "Nhắn lại với giám đốc"
     gist:
       - "Suzuki báo vắng mặt và Mai nhắn lại"
-      - "Giám đốc huỷ cuộc họp"
+      - "Giám đốc huỷ cuộc họp vì Suzuki vắng mặt"
       - "Suzuki xin đổi giờ họp"
     question: "Mai chưa báo tin Suzuki vắng mặt cho ai?"
     answers: ["Giám đốc", "Tanaka", "Suzuki"]

@@ -11,9 +11,13 @@ units:
       - 'Hỏi và nói được đồ vật là của ai: 「その時計は誰のですか」 — 「私のです」.'
     task:
       steps:
-        - 'Bạn thấy một vật lạ ở ngay trước mặt. Hỏi đó là cái gì.'
-        - 'Bạn cầm một chiếc đồng hồ lên. Hỏi nó là của ai.'
-        - 'Đoán vật ở đằng xa là tạp chí. Hỏi một câu có hoặc không, rồi trả lời rằng đó là từ điển.'
+        - "Bạn thấy một vật lạ ở ngay trước mặt. Hỏi đó là cái gì."
+        - "Bạn cầm một chiếc đồng hồ lên. Hỏi nó là của ai."
+        - "Đoán vật ở đằng xa là tạp chí. Hỏi một câu có hoặc không, rồi trả lời rằng đó là từ điển."
+        - "Nghe rồi cho biết vật nào ở gần người nghe, vật nào ở xa cả hai người, mỗi vật của ai."
+      listen:
+        - ja.sentence.task.n5.u02.5
+        - ja.sentence.task.n5.u02.6
       model:
         - ja.sentence.kore-wa-nan-desu-ka
         - ja.sentence.task.n5.u02.2
@@ -210,9 +214,7 @@ grammar:
     source: ai
     pattern: ここ／そこ／あそこ は N です・N は ここ／そこ／あそこ です
     meaningVi: Chỗ này / chỗ đó / chỗ kia là N; N ở đây / đó / kia
-    explanationVi: >-
-      ここ・そこ・あそこ chỉ nơi chốn, chia gần xa giống これ・それ・あれ. ここは教室です。(Đây là
-      lớp học.) Đảo lại để nói vật ở đâu: トイレはあそこです。(Nhà vệ sinh ở đằng kia.)
+    explanationVi: "ここ・そこ・あそこ chỉ nơi chốn, chia gần xa giống これ・それ・あれ. Khi hai người đứng cùng một chỗ, そこ chỉ nơi cách đó một quãng ngắn, あそこ chỉ nơi xa hơn. ここは教室です。(Đây là lớp học.) Đảo lại để nói vật ở đâu: トイレはあそこです。(Nhà vệ sinh ở đằng kia.)"
     level: n5
     examples:
       - ja.sentence.koko-wa-kyoushitsu-desu
@@ -388,3 +390,17 @@ sentences:
     reading: ここもびょういんですか。
     furigana: ここも病院[びょういん]ですか。
     translationVi: Chỗ này cũng là bệnh viện à?
+  - key: ja.sentence.task.n5.u02.5
+    status: reviewed
+    source: ai
+    text: "その本は私のです。"
+    reading: "そのほんはわたしのです。"
+    furigana: "その本[ほん]は私[わたし]のです。"
+    translationVi: "Quyển sách đó là của tôi."
+  - key: ja.sentence.task.n5.u02.6
+    status: reviewed
+    source: ai
+    text: "あの傘は先生のです。"
+    reading: "あのかさはせんせいのです。"
+    furigana: "あの傘[かさ]は先生[せんせい]のです。"
+    translationVi: "Chiếc ô kia là của thầy giáo."

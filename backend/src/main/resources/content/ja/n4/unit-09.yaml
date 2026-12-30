@@ -15,6 +15,9 @@ units:
         - "Bạn chuyển nhà. Kể rằng bạn được Tanaka giúp."
         - "Cảm ơn bạn của bạn vì đã đến."
         - "Nhờ một người lạ (lịch sự) chỉ đường đến ga cho bạn."
+        - "Nghe một người kể chuyện chuyển nhà. Sato giúp gì, Tanaka giúp gì?"
+      listen:
+        - ja.sentence.task.n4.u09.4
       model:
         - ja.sentence.task.n4.u09.1
         - ja.sentence.task.n4.u09.2
@@ -110,6 +113,7 @@ units:
           - ja.sentence.n4.u09.l04.5
           - ja.sentence.n4.u09.l04.6
           - ja.sentence.n4.u09.l04.7
+          - ja.sentence.n4.u09.l04.k1
 grammar:
   - key: ja.grammar.te-moraimasu
     status: reviewed
@@ -130,7 +134,7 @@ grammar:
     source: ai
     pattern: "N が V て くれます"
     meaningVi: "N V cho (tôi)"
-    explanationVi: "Người khác làm giúp tôi hoặc người nhà tôi; người làm là chủ ngữ: 友達が手伝ってくれました. Luôn mang ý biết ơn. Với người trên: 〜てくださいます."
+    explanationVi: "Người khác làm giúp tôi hoặc người nhà tôi; người làm là chủ ngữ: 友達が手伝ってくれました. Thường mang ý biết ơn. Với người trên: 〜てくださいます."
     level: n4
     examples:
       - ja.sentence.n4.u09.l02.1
@@ -155,7 +159,7 @@ grammar:
     source: ai
     pattern: "N に V て あげます"
     meaningVi: "V cho N"
-    explanationVi: "Mình làm giúp người ngang hàng hoặc người dưới: 弟に本を読んであげました. Nói thẳng với người được giúp dễ nghe như kể công, nên khi đề nghị giúp hãy nói 手伝いましょうか. Với cây, thú nuôi còn nói 〜てやる."
+    explanationVi: "Mình làm giúp người ngang hàng hoặc người dưới: 弟に本を読んであげました. Với 持つ, 手伝う thì không dùng に: 友達の荷物を持ってあげました, 友達を手伝ってあげました. Nói thẳng với người được giúp dễ nghe như kể công, nên khi đề nghị giúp hãy nói 手伝いましょうか. Với cây, thú nuôi còn nói 〜てやる."
     level: n4
     examples:
       - ja.sentence.n4.u09.l03.1
@@ -433,10 +437,10 @@ sentences:
   - key: ja.sentence.n4.u09.l03.p3
     status: reviewed
     source: ai
-    text: "昨日もここで友達の荷物を持ってあげました。"
-    reading: "きのうもここでともだちのにもつをもってあげました。"
-    furigana: "昨日[きのう]もここで友達[ともだち]の荷物[にもつ]を持[も]ってあげました。"
-    translationVi: "Hôm qua cháu cũng xách đồ giúp bạn ở đây."
+    text: "そうですね。昨日もここで友達の荷物を持ってあげました。"
+    reading: "そうですね。きのうもここでともだちのにもつをもってあげました。"
+    furigana: "そうですね。昨日[きのう]もここで友達[ともだち]の荷物[にもつ]を持[も]ってあげました。"
+    translationVi: "Vâng ạ. Hôm qua cháu cũng xách đồ giúp bạn ở đây."
   - key: ja.sentence.n4.u09.l03.p4
     status: reviewed
     source: ai
@@ -496,16 +500,16 @@ sentences:
   - key: ja.sentence.n4.u09.l04.p1
     status: reviewed
     source: ai
-    text: "もしもし、田中さんはいますか。"
-    reading: "もしもし、たなかさんはいますか。"
-    furigana: "もしもし、田中[たなか]さんはいますか。"
-    translationVi: "A lô, có Tanaka ở đó không ạ?"
+    text: "もしもし、マイです。田中さんはいますか。"
+    reading: "もしもし、マイです。たなかさんはいますか。"
+    furigana: "もしもし、マイです。田中[たなか]さんはいますか。"
+    translationVi: "A lô, cháu là Mai ạ. Có Tanaka ở đó không ạ?"
   - key: ja.sentence.n4.u09.l04.p2
     status: reviewed
     source: ai
-    text: "今、留守です。伝言がありますか。"
-    reading: "いま、るすです。でんごんがありますか。"
-    furigana: "今[いま]、留守[るす]です。伝言[でんごん]がありますか。"
+    text: "今、留守です。何か伝言はありますか。"
+    reading: "いま、るすです。なにかでんごんはありますか。"
+    furigana: "今[いま]、留守[るす]です。何[なに]か伝言[でんごん]はありますか。"
     translationVi: "Bây giờ nó đi vắng. Cháu có nhắn gì không?"
   - key: ja.sentence.n4.u09.l04.p3
     status: reviewed
@@ -521,6 +525,20 @@ sentences:
     reading: "わかりました。むすこがかえってから、つたえますね。"
     furigana: "分[わ]かりました。息子[むすこ]が帰[かえ]ってから、伝[つた]えますね。"
     translationVi: "Bác hiểu rồi. Con trai bác về, bác sẽ nhắn lại."
+  - key: ja.sentence.n4.u09.l04.k1
+    status: reviewed
+    source: ai
+    text: "確か、明日は休みです。"
+    reading: "たしか、あしたはやすみです。"
+    furigana: "確[たし]か、明日[あした]は休[やす]みです。"
+    translationVi: "Nếu tôi nhớ không nhầm thì ngày mai nghỉ."
+  - key: ja.sentence.task.n4.u09.4
+    status: reviewed
+    source: ai
+    text: "佐藤さんが車を貸してくれました。田中さんに荷物を運んでもらいました。"
+    reading: "さとうさんがくるまをかしてくれました。たなかさんににもつをはこんでもらいました。"
+    furigana: "佐藤[さとう]さんが車[くるま]を貸[か]してくれました。田中[たなか]さんに荷物[にもつ]を運[はこ]んでもらいました。"
+    translationVi: "Sato đã cho tôi mượn ô tô. Tôi được Tanaka chở đồ giúp."
 words:
   - key: ja.word.hikkoshi
     status: reviewed
@@ -826,6 +844,7 @@ words:
     meaningsEn: ["sure", "certain", "positive"]
     partOfSpeech: [na-adjective]
     level: n4
+    note: "確かな話 = chuyện chắc chắn. Đứng đầu câu, 確か、… lại có nghĩa là \"nếu tôi nhớ không nhầm thì…\"."
   - key: ja.word.bunshou
     status: reviewed
     source: jmdict
@@ -864,7 +883,7 @@ passages:
     gist:
       - "Mai chào mọi người trước khi về nước"
       - "Mai mời mọi người đến ăn"
-      - "Mai bắt đầu học tiếng Nhật"
+      - "Mai nhờ mọi người tìm giúp việc làm ở Nhật"
     question: "Mai đã làm gì cho mọi người?"
     answers:
       - "Nấu ăn"

@@ -191,11 +191,6 @@ grammar:
       - en.sentence.i-do-not-have-much-money
 
 sentences:
-  - key: en.sentence.task.a2.u08.1
-    status: reviewed
-    source: ai
-    text: 'We do not have enough eggs.'
-    translationVi: 'Chúng ta không có đủ trứng.'
   - key: en.sentence.task.a2.u08.2
     status: reviewed
     source: ai

@@ -15,6 +15,9 @@ units:
         - "Bạn thân đang mệt. Rủ bạn ấy nghỉ một chút (thể ý chí)."
         - "Thầy giáo hỏi kế hoạch sau khi tốt nghiệp. Nói bạn định làm việc ở Nhật."
         - "Ở cửa hàng, nói bạn muốn thử mặc chiếc áo khoác này."
+        - "Nghe đồng nghiệp báo tin. Việc nào do công ty quyết định, việc nào là ý định của người đó?"
+      listen:
+        - ja.sentence.task.n4.u11.4
       model:
         - ja.sentence.task.n4.u11.1
         - ja.sentence.task.n4.u11.2
@@ -403,10 +406,10 @@ sentences:
   - key: ja.sentence.n4.u11.l03.8
     status: reviewed
     source: ai
-    text: "車は大切な産業です。"
-    reading: "くるまはたいせつなさんぎょうです。"
-    furigana: "車[くるま]は大切[たいせつ]な産業[さんぎょう]です。"
-    translationVi: "Ô tô là một ngành công nghiệp quan trọng."
+    text: "観光は大切な産業です。"
+    reading: "かんこうはたいせつなさんぎょうです。"
+    furigana: "観光[かんこう]は大切[たいせつ]な産業[さんぎょう]です。"
+    translationVi: "Du lịch là một ngành kinh tế quan trọng."
   - key: ja.sentence.n4.u11.l03.p1
     status: reviewed
     source: ai
@@ -493,10 +496,17 @@ sentences:
   - key: ja.sentence.n4.u11.l04.p4
     status: reviewed
     source: ai
-    text: "はい。これも履いてみてください。よく似合いますよ。"
-    reading: "はい。これもはいてみてください。よくにあいますよ。"
-    furigana: "はい。これも履[は]いてみてください。よく似合[にあ]いますよ。"
-    translationVi: "Có ạ. Mời quý khách thử cả đôi này. Hợp với quý khách lắm."
+    text: "はい。これも履いてみてください。きっと似合いますよ。"
+    reading: "はい。これもはいてみてください。きっとにあいますよ。"
+    furigana: "はい。これも履[は]いてみてください。きっと似合[にあ]いますよ。"
+    translationVi: "Có ạ. Mời quý khách thử cả đôi này. Chắc chắn sẽ hợp với quý khách ạ."
+  - key: ja.sentence.task.n4.u11.4
+    status: reviewed
+    source: ai
+    text: "来月、大阪の支店で働くことになりました。日本語の勉強は続けるつもりです。"
+    reading: "らいげつ、おおさかのしてんではたらくことになりました。にほんごのべんきょうはつづけるつもりです。"
+    furigana: "来月[らいげつ]、大阪[おおさか]の支店[してん]で働[はたら]くことになりました。日本語[にほんご]の勉強[べんきょう]は続[つづ]けるつもりです。"
+    translationVi: "Tháng sau tôi được chuyển đến làm ở chi nhánh Osaka. Việc học tiếng Nhật thì tôi định vẫn tiếp tục."
 words:
   - key: ja.word.dame
     status: reviewed
@@ -789,7 +799,7 @@ words:
     sourceRef: "1303770"
     written: 産業
     reading: さんぎょう
-    meaningsVi: ["ngành sản xuất", "công nghiệp"]
+    meaningsVi: ["ngành kinh tế", "ngành công nghiệp"]
     meaningsEn: ["industry"]
     partOfSpeech: [noun]
     level: n4
@@ -930,10 +940,7 @@ passages:
     lesson: ja.n4.u11.l04
     kind: dialogue
     title: "Thử giày"
-    gist:
-      - "Mai đi thử giày ở cửa hàng"
-      - "Mai mang giày đi đổi"
-      - "Mai mua áo cho bạn"
+    gist: ["Mai đi thử giày ở cửa hàng", "Mai mang đôi giày mới mua đi đổi", "Mai mua áo cho bạn"]
     question: "Đôi giày đầu tiên thế nào?"
     answers:
       - "Hơi nhỏ"

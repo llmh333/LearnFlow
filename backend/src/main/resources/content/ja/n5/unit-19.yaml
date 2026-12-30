@@ -9,14 +9,14 @@ units:
       - "Kể được cuộc sống và dự định: 「夜はアルバイトをします」「来年も日本に住みたいです」."
     task:
       steps:
-        - 'Lịch câu lạc bộ: サッカー 土曜日 十時から. テニス 日曜日 二時から.'
-        - 'Bạn làm thêm sáng thứ Bảy, buổi chiều rảnh. Nghe thông báo đổi lịch, rồi chọn buổi bạn đến được.'
-        - 'Nói bạn chọn buổi nào và vì sao. Giới thiệu sở thích và một điều bạn muốn làm năm sau.'
+        - "Bạn làm thêm và phải chọn ca. Ca A: thứ Bảy từ 9 giờ đến 12 giờ. Ca B: thứ Bảy từ 1 giờ đến 5 giờ."
+        - "Nghe tin về tàu thứ Bảy. Đi tàu mất 30 phút. Bạn đến kịp ca nào?"
+        - "Nói bạn chọn ca nào và vì sao."
+        - "Tự giới thiệu với người quản lý: sở thích, việc bạn làm được và một điều bạn muốn làm năm sau."
       listen:
-        - ja.sentence.task.n5.u19.1
-        - ja.sentence.task.n5.u19.2
+        - ja.sentence.task.n5.u19.7
       model:
-        - ja.sentence.task.n5.u19.3
+        - ja.sentence.task.n5.u19.6
         - ja.sentence.task.n5.u19.4
         - ja.sentence.task.n5.u19.5
     status: reviewed
@@ -101,27 +101,6 @@ grammar:
       - ja.sentence.ane-wa-piano-ga-dekimasu
       - ja.sentence.imouto-wa-ryouri-ga-dekimasen
 sentences:
-  - key: ja.sentence.task.n5.u19.1
-    status: reviewed
-    source: ai
-    text: '土曜日のサッカーの練習は三時からです。'
-    reading: 'どようびのサッカーのれんしゅうはさんじからです。'
-    furigana: '土曜日[どようび]のサッカーの練習[れんしゅう]は三時[さんじ]からです。'
-    translationVi: 'Buổi tập bóng đá thứ Bảy bắt đầu từ ba giờ.'
-  - key: ja.sentence.task.n5.u19.2
-    status: reviewed
-    source: ai
-    text: '日曜日のテニスの練習は休みです。'
-    reading: 'にちようびのテニスのれんしゅうはやすみです。'
-    furigana: '日曜日[にちようび]のテニスの練習[れんしゅう]は休[やす]みです。'
-    translationVi: 'Buổi tập quần vợt Chủ nhật được nghỉ.'
-  - key: ja.sentence.task.n5.u19.3
-    status: reviewed
-    source: ai
-    text: '土曜日の午後は暇ですから、サッカーの練習に行きます。'
-    reading: 'どようびのごごはひまですから、サッカーのれんしゅうにいきます。'
-    furigana: '土曜日[どようび]の午後[ごご]は暇[ひま]ですから、サッカーの練習[れんしゅう]に行[い]きます。'
-    translationVi: 'Chiều thứ Bảy tôi rảnh nên tôi đi tập bóng đá.'
   - key: ja.sentence.task.n5.u19.4
     status: reviewed
     source: ai
@@ -423,6 +402,20 @@ sentences:
     reading: "らいねんもにほんにすみたいです。"
     furigana: "来年[らいねん]も日本[にほん]に住[す]みたいです。"
     translationVi: "Năm sau tôi vẫn muốn sống ở Nhật."
+  - key: ja.sentence.task.n5.u19.6
+    status: reviewed
+    source: ai
+    text: "午後の仕事がいいです。電車は十時からですから。"
+    reading: "ごごのしごとがいいです。でんしゃはじゅうじからですから。"
+    furigana: "午後[ごご]の仕事[しごと]がいいです。電車[でんしゃ]は十時[じゅうじ]からですから。"
+    translationVi: "Tôi muốn ca chiều. Vì mười giờ mới có tàu."
+  - key: ja.sentence.task.n5.u19.7
+    status: reviewed
+    source: ai
+    text: "土曜日の電車は十時からです。"
+    reading: "どようびのでんしゃはじゅうじからです。"
+    furigana: "土曜日[どようび]の電車[でんしゃ]は十時[じゅうじ]からです。"
+    translationVi: "Thứ Bảy, tàu chạy từ mười giờ."
 
 passages:
   - key: ja.passage.n5.u19.l04

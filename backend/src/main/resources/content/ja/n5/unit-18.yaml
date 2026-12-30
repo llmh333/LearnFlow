@@ -9,14 +9,18 @@ units:
       - "Tả được ngoại hình và nói được chỗ đau: 「兄は背が高いです」「頭が痛いです」."
     task:
       steps:
-        - 'Dự báo ngày mai có tuyết và trời lạnh dần. Nói lại dự báo.'
-        - 'Nói bạn mặc gì và cần thêm gì, kèm lý do.'
-        - 'Một việc khác, ở phòng khám. Bạn đau họng từ hôm qua nhưng không sốt. Nói với bác sĩ.'
+        - "Dự báo ngày mai có tuyết và trời lạnh dần. Nói lại dự báo."
+        - "Nói bạn mặc gì và cần thêm gì, kèm lý do."
+        - "Một việc khác, ở phòng khám. Bạn đau họng từ hôm qua nhưng không sốt. Nói với bác sĩ."
+        - "Nghe dự báo hôm nay. Khi ra khỏi nhà bạn nên mang gì, vì sao?"
+      listen:
+        - ja.sentence.task.n5.u18.5
       model:
         - ja.sentence.task.n5.u18.1
         - ja.sentence.task.n5.u18.2
         - ja.sentence.task.n5.u18.3
         - ja.sentence.task.n5.u18.4
+        - ja.sentence.task.n5.u18.6
     status: reviewed
     lessons:
       - key: ja.n5.u18.l01
@@ -788,3 +792,17 @@ sentences:
     reading: "かぜですね。このくすりをみっかのみましょう。"
     furigana: "風邪[かぜ]ですね。この薬[くすり]を三日[みっか]飲[の]みましょう。"
     translationVi: "Bạn bị cảm lạnh rồi. Uống thuốc này trong ba ngày nhé."
+  - key: ja.sentence.task.n5.u18.5
+    status: reviewed
+    source: ai
+    text: "今日は暑いです。午後は雨が降ります。"
+    reading: "きょうはあついです。ごごはあめがふります。"
+    furigana: "今日[きょう]は暑[あつ]いです。午後[ごご]は雨[あめ]が降[ふ]ります。"
+    translationVi: "Hôm nay trời nóng. Buổi chiều có mưa."
+  - key: ja.sentence.task.n5.u18.6
+    status: reviewed
+    source: ai
+    text: "雨が降りますから、傘が要ります。"
+    reading: "あめがふりますから、かさがいります。"
+    furigana: "雨[あめ]が降[ふ]りますから、傘[かさ]が要[い]ります。"
+    translationVi: "Vì trời mưa nên tôi cần ô."

@@ -15,6 +15,9 @@ units:
         - "Bạn đang ở thư viện. Hỏi nhân viên xem có được uống nước ở đây không."
         - "Nhân viên trả lời: uống nước thì được, nhưng không được ăn ở đây. Nói lại quy định đó cho bạn của bạn."
         - "Kể ba việc bạn làm tối nay theo thứ tự: về nhà, tắm vòi sen, ngủ."
+        - "Nghe nhân viên nhắc thêm. Gọi điện thoại thì được làm ở đâu, không được làm ở đâu?"
+      listen:
+        - ja.sentence.task.n4.u02.4
       model:
         - ja.sentence.task.n4.u02.1
         - ja.sentence.task.n4.u02.2
@@ -151,7 +154,7 @@ grammar:
     source: ai
     pattern: "V1 て から、V2"
     meaningVi: "sau khi V1 thì V2"
-    explanationVi: "Nhấn mạnh V1 xong rồi mới đến V2: 手を洗ってから、食べます。 Trong một câu chỉ dùng てから một lần. Khác S から (vì): 食べますから là \"vì ăn\"."
+    explanationVi: "Nhấn mạnh V1 xong rồi mới đến V2: 手を洗ってから、食べます。 Trong một câu thường chỉ dùng てから một lần. Khác S から (vì): 食べますから là \"vì ăn\"."
     level: n4
     examples:
       - ja.sentence.n4.u02.l03.3
@@ -488,6 +491,13 @@ sentences:
     reading: "いいえ、あねはどくしんです。ぎんこうにつとめています。"
     furigana: "いいえ、姉[あね]は独身[どくしん]です。銀行[ぎんこう]に勤[つと]めています。"
     translationVi: "Chưa, chị tôi độc thân. Chị làm ở ngân hàng."
+  - key: ja.sentence.task.n4.u02.4
+    status: reviewed
+    source: ai
+    text: "ここで電話をかけてはいけません。外でかけてもいいです。"
+    reading: "ここででんわをかけてはいけません。そとでかけてもいいです。"
+    furigana: "ここで電話[でんわ]をかけてはいけません。外[そと]でかけてもいいです。"
+    translationVi: "Không được gọi điện thoại ở đây. Gọi ở bên ngoài thì được."
 words:
   - key: ja.word.seki
     status: reviewed
@@ -820,7 +830,7 @@ passages:
     title: "Ở bảo tàng mỹ thuật"
     gist:
       - "Mai hỏi những việc được làm ở bảo tàng"
-      - "Mai mua vé vào bảo tàng"
+      - "Mai hỏi giờ mở cửa và mua vé vào bảo tàng"
       - "Mai hỏi giá một bức tranh"
     question: "Vì sao Mai không ngồi ghế đó?"
     answers:
@@ -838,10 +848,7 @@ passages:
     lesson: ja.n4.u02.l02
     kind: dialogue
     title: "Quy định của ký túc"
-    gist:
-      - "Mai hỏi về quy định của toà nhà"
-      - "Mai báo mất xe đạp"
-      - "Mai rủ bạn đi chơi buổi tối"
+    gist: ["Mai hỏi về quy định của toà nhà", "Mai báo mất xe đạp", "Mai xin chuyển sang một toà nhà khác"]
     question: "Mai phải để xe đạp ở đâu?"
     answers:
       - "Sau toà nhà"
@@ -858,10 +865,7 @@ passages:
     lesson: ja.n4.u02.l03
     kind: dialogue
     title: "Rút tiền ở máy"
-    gist:
-      - "Tanaka chỉ Mai cách rút tiền"
-      - "Mai đổi tiền ở sân bay"
-      - "Tanaka cho Mai mượn tiền"
+    gist: ["Tanaka chỉ Mai cách rút tiền", "Mai đổi tiền ở sân bay", "Tanaka cho Mai mượn tiền mua đồ"]
     question: "Mai chọn số tiền khi nào?"
     answers:
       - "Sau khi bấm mã PIN"
@@ -879,10 +883,7 @@ passages:
     lesson: ja.n4.u02.l04
     kind: dialogue
     title: "Hỏi thăm gia đình"
-    gist:
-      - "Mai kể về gia đình mình"
-      - "Mai tìm nhà để thuê"
-      - "Tanaka kể về công việc"
+    gist: ["Mai kể về gia đình mình", "Mai tìm nhà để thuê", "Tanaka kể về công việc của chị mình"]
     question: "Chị của Mai làm ở đâu?"
     answers:
       - "Ngân hàng"

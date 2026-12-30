@@ -9,9 +9,13 @@ units:
       - "Nói được ai cho ai cái gì: 「父に時計をもらいました」「姉が本をくれました」."
     task:
       steps:
-        - 'Vẽ mũi tên: chị gái → tôi, món quà là quyển sách.'
-        - 'Nói cùng việc đó bằng hai cách: một câu lấy chị làm chủ ngữ, một câu lấy bạn làm chủ ngữ.'
-        - 'Đổi mũi tên: tôi → em gái, món quà là hoa. Chọn đúng động từ.'
+        - "Vẽ mũi tên: chị gái → tôi, món quà là quyển sách."
+        - "Nói cùng việc đó bằng hai cách: một câu lấy chị làm chủ ngữ, một câu lấy bạn làm chủ ngữ."
+        - "Đổi mũi tên: tôi → em gái, món quà là hoa. Chọn đúng động từ."
+        - "Nghe hai câu rồi vẽ mũi tên: ai tặng, ai nhận?"
+      listen:
+        - ja.sentence.task.n5.u15.4
+        - ja.sentence.task.n5.u15.5
       model:
         - ja.sentence.ane-ga-hon-wo-kuremashita
         - ja.sentence.task.n5.u15.2
@@ -168,7 +172,7 @@ grammar:
     source: ai
     pattern: "N1 に N2 を あげました／もらいました ・ N1 が N2 を くれました"
     meaningVi: "cho ／ được cho ／ (ai) cho mình"
-    explanationVi: 'あげます: mình (hoặc người khác) cho người khác, người nhận đi với に. もらいます: nhận, người cho đi với に. くれます: người khác cho mình (hoặc người nhà mình), người cho đi với が hoặc は. Không dùng あげます khi người nhận là mình. Một việc có thể kể từ hai phía: 姉が本をくれました。 (chị là chủ thể) và 姉に本をもらいました。 (tôi là chủ thể) đều nói chị tặng tôi quyển sách.'
+    explanationVi: "あげます: mình (hoặc người khác) cho người khác, người nhận đi với に. もらいます: nhận, người cho đi với に. くれます: người khác cho mình (hoặc người nhà mình), người cho đi với が hoặc は. Không dùng あげます khi người nhận là mình. Khi hai người trong nhà mình cho nhau thì thường dùng あげます: 父は妹にかばんをあげました. Một việc có thể kể từ hai phía: 姉が本をくれました。 (chị là chủ thể) và 姉に本をもらいました。 (tôi là chủ thể) đều nói chị tặng tôi quyển sách."
     level: n5
     examples:
       - ja.sentence.tomodachi-ni-hana-wo-agemashita
@@ -188,7 +192,7 @@ sentences:
     text: '妹に花をあげました。'
     reading: 'いもうとにはなをあげました。'
     furigana: '妹[いもうと]に花[はな]をあげました。'
-    translationVi: 'Tôi tặng hoa cho em gái.'
+    translationVi: "Tôi đã tặng hoa cho em gái."
   - key: ja.sentence.ani-no-apaato-wa-semai-desu
     status: reviewed
     source: learnflow
@@ -531,7 +535,7 @@ sentences:
     text: "日本のお土産を買いました。"
     reading: "にほんのおみやげをかいました。"
     furigana: "日本[にほん]のお土産[みやげ]を買[か]いました。"
-    translationVi: "Tôi đã mua quà ở Nhật về."
+    translationVi: "Tôi đã mua quà lưu niệm của Nhật Bản."
   - key: ja.sentence.kodomo-ni-omocha-wo-agemasu
     status: reviewed
     source: learnflow
@@ -651,3 +655,17 @@ sentences:
     reading: "じゃあ、てつだいます。いっしょにしましょう。"
     furigana: "じゃあ、手伝[てつだ]います。一緒[いっしょ]にしましょう。"
     translationVi: "Vậy để tôi giúp. Cùng làm nhé."
+  - key: ja.sentence.task.n5.u15.4
+    status: reviewed
+    source: ai
+    text: "母は妹にかばんをあげました。"
+    reading: "はははいもうとにかばんをあげました。"
+    furigana: "母[はは]は妹[いもうと]にかばんをあげました。"
+    translationVi: "Mẹ đã tặng cặp cho em gái tôi."
+  - key: ja.sentence.task.n5.u15.5
+    status: reviewed
+    source: ai
+    text: "私は友達に写真をもらいました。"
+    reading: "わたしはともだちにしゃしんをもらいました。"
+    furigana: "私[わたし]は友達[ともだち]に写真[しゃしん]をもらいました。"
+    translationVi: "Tôi được một người bạn tặng bức ảnh."

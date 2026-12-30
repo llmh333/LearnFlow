@@ -124,8 +124,7 @@ grammar:
     source: ai
     pattern: 今は N時 です ・ 今は 何時 ですか
     meaningVi: Bây giờ là … giờ ・ Bây giờ là mấy giờ?
-    explanationVi: >-
-      Hỏi giờ bằng 何時 (なんじ = 何 + 時) và trả lời bằng số + 時 (じ): 今は三時です。Thêm 半 (はん) để nói rưỡi: 三時半です。Chú ý cách đọc đặc biệt: 四時 = よじ, 七時 = しちじ, 九時 = くじ. Mở lời lịch sự bằng すみません: すみません、今は何時ですか。
+    explanationVi: "Hỏi giờ bằng 何時 (なんじ = 何 + 時) và trả lời bằng số + 時 (じ): 今は三時です。Thêm 半 (はん) để nói rưỡi: 三時半です。Chú ý cách đọc đặc biệt: 四時 = よじ, 七時 = しちじ, 九時 = くじ. Mở lời lịch sự bằng すみません: すみません、今は何時ですか。 Khi nói chuyện, người Nhật thường bỏ は: 今、何時ですか。"
     level: n5
     examples:
       - ja.sentence.ima-nanji
@@ -151,8 +150,7 @@ grammar:
     source: ai
     pattern: N でした ・ N でしたか
     meaningVi: là N (trong quá khứ) ・ có phải là N không? (trong quá khứ)
-    explanationVi: >-
-      Quá khứ của です là でした. Hỏi quá khứ thêm か: 昨日は水曜日でしたか。Dùng cho cả thời điểm: 昨日は日曜日でした。(Hôm qua là Chủ nhật.) Tiếng Nhật đánh dấu thì ngay trên です (でした), còn tiếng Việt vẫn nói "là" cho cả hiện tại và quá khứ. Phủ định quá khứ (じゃありませんでした) học sau.
+    explanationVi: "Quá khứ của です là でした. Hỏi quá khứ thêm か: 昨日は水曜日でしたか。Dùng cho cả thời điểm: 昨日は日曜日でした。(Hôm qua là Chủ nhật.) Tiếng Nhật đánh dấu thì ngay trên です (でした), còn tiếng Việt vẫn nói \"là\" cho cả hiện tại và quá khứ. Phủ định quá khứ là じゃありませんでした: 昨日は日曜日じゃありませんでした。(Hôm qua không phải là Chủ nhật.)"
     level: n5
     examples:
       - ja.sentence.kinou-nichiyoubi-deshita
@@ -304,10 +302,10 @@ sentences:
   - key: ja.sentence.ashita-doyoubi-ka
     status: reviewed
     source: learnflow
-    text: 明日は土曜日ですか。
-    reading: あしたはどようびですか。
-    furigana: 明日[あした]は土曜日[どようび]ですか。
-    translationVi: Ngày mai là thứ Bảy à?
+    text: "明日は何曜日ですか。"
+    reading: "あしたはなんようびですか。"
+    furigana: "明日[あした]は何曜日[なんようび]ですか。"
+    translationVi: "Ngày mai là thứ mấy?"
   - key: ja.sentence.ashita-doyoubi
     status: reviewed
     source: learnflow
@@ -488,7 +486,7 @@ words:
     meaningsEn: ["now, the present time, just now, soon, immediately"]
     partOfSpeech: [noun]
     level: n5
-    note: "Dùng đầu câu: 今は〜時です."
+    note: "Hay gặp trong 今は〜時です (bây giờ là … giờ)."
   - key: "ja.word.kyou"
     status: reviewed
     source: jmdict

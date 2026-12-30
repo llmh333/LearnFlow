@@ -14,11 +14,13 @@ units:
       steps:
         - "Bạn gọi điện cho bạn của mình. Hỏi bạn ấy ngày mai có đến được không."
         - "Nói rằng từ phòng khách sạn của bạn nhìn thấy biển."
-        - "Bạn chỉ còn một nghìn yên. Nói ra điều đó."
+        - "Nghe người bán báo giá. Bạn chỉ có 1.000 yên và thấy thiếu. Nói ra điều đó và nói bạn không mua được."
+      listen:
+        - ja.sentence.task.n4.u08.4
       model:
         - ja.sentence.task.n4.u08.1
         - ja.sentence.task.n4.u08.2
-        - ja.sentence.task.n4.u08.3
+        - ja.sentence.task.n4.u08.5
     status: reviewed
     lessons:
       - key: ja.n4.u08.l01
@@ -192,13 +194,6 @@ sentences:
     reading: "ホテルのへやからうみがみえます。"
     furigana: "ホテルの部屋[へや]から海[うみ]が見[み]えます。"
     translationVi: "Từ phòng khách sạn nhìn thấy biển."
-  - key: ja.sentence.task.n4.u08.3
-    status: reviewed
-    source: ai
-    text: "千円しかありません。"
-    reading: "せんえんしかありません。"
-    furigana: "千円[せんえん]しかありません。"
-    translationVi: "Tôi chỉ có một nghìn yên."
   - key: ja.sentence.n4.u08.l01.1
     status: reviewed
     source: ai
@@ -488,10 +483,10 @@ sentences:
   - key: ja.sentence.n4.u08.l04.p4
     status: reviewed
     source: ai
-    text: "すみません、カードはありません。細かいお金もありません。りんごは買いません。"
-    reading: "すみません、カードはありません。こまかいおかねもありません。りんごはかいません。"
-    furigana: "すみません、カードはありません。細[こま]かいお金[かね]もありません。りんごは買[か]いません。"
-    translationVi: "Xin lỗi, tôi không có thẻ. Cũng không có tiền lẻ. Tôi không mua táo nữa."
+    text: "すみません、カードはありません。細かいお金もありません。りんごはやめます。"
+    reading: "すみません、カードはありません。こまかいおかねもありません。りんごはやめます。"
+    furigana: "すみません、カードはありません。細[こま]かいお金[かね]もありません。りんごはやめます。"
+    translationVi: "Xin lỗi, tôi không có thẻ. Cũng không có tiền lẻ. Tôi thôi không lấy táo nữa."
   - key: ja.sentence.n4.u08.l04.p5
     status: reviewed
     source: ai
@@ -499,6 +494,20 @@ sentences:
     reading: "では、きゅうひゃくえんです。ひゃくえんのおつりです。"
     furigana: "では、九百円[きゅうひゃくえん]です。百円[ひゃくえん]のお釣[つ]りです。"
     translationVi: "Vậy là chín trăm yên. Đây là một trăm yên tiền thừa ạ."
+  - key: ja.sentence.task.n4.u08.4
+    status: reviewed
+    source: ai
+    text: "全部で千二百円です。"
+    reading: "ぜんぶでせんにひゃくえんです。"
+    furigana: "全部[ぜんぶ]で千二百円[せんにひゃくえん]です。"
+    translationVi: "Tất cả là 1.200 yên."
+  - key: ja.sentence.task.n4.u08.5
+    status: reviewed
+    source: ai
+    text: "千円しかありません。買えません。"
+    reading: "せんえんしかありません。かえません。"
+    furigana: "千円[せんえん]しかありません。買[か]えません。"
+    translationVi: "Tôi chỉ có một nghìn yên. Tôi không mua được."
 words:
   - key: ja.word.shinbunsha
     status: reviewed
@@ -875,7 +884,7 @@ passages:
     gist:
       - "Một người kể mình tiến bộ thế nào"
       - "Một người tìm thầy dạy tiếng Nhật"
-      - "Một người khuyên bạn cách học"
+      - "Một người khuyên bạn cách học tiếng Nhật"
     question: "Lúc đầu người này thế nào?"
     answers:
       - "Hầu như không hiểu tiếng Nhật"

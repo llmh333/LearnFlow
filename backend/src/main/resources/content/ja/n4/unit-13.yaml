@@ -15,6 +15,10 @@ units:
         - "Tối mai bạn mở tiệc. Nói bạn sẽ mua sẵn đồ uống."
         - "Bạn nhìn thấy đèn trong phòng đang sáng. Nói điều đó với bạn cùng nhà."
         - "Bạn để quên điện thoại trên xe buýt. Báo với nhân viên."
+        - "Nghe tả căn phòng. Trạng thái nào có người chuẩn bị sẵn, trạng thái nào câu chỉ tả như đang thấy?"
+      listen:
+        - ja.sentence.task.n4.u13.4
+        - ja.sentence.task.n4.u13.5
       model:
         - ja.sentence.task.n4.u13.1
         - ja.sentence.task.n4.u13.2
@@ -43,6 +47,7 @@ units:
           - ja.sentence.n4.u13.l01.4
           - ja.sentence.n4.u13.l01.5
           - ja.sentence.n4.u13.l01.6
+          - ja.sentence.n4.u13.l01.k1
       - key: ja.n4.u13.l02
         title: "Có treo tranh"
         status: reviewed
@@ -499,7 +504,28 @@ sentences:
     text: "じゃあ、駅に聞いてみましょう。落とし物は駅員が預かっているはずです。"
     reading: "じゃあ、えきにきいてみましょう。おとしものはえきいんがあずかっているはずです。"
     furigana: "じゃあ、駅[えき]に聞[き]いてみましょう。落[お]とし物[もの]は駅員[えきいん]が預[あず]かっているはずです。"
-    translationVi: "Vậy thử hỏi ga xem. Đồ đánh rơi chắc nhân viên ga đang giữ."
+    translationVi: "Vậy thử hỏi nhà ga xem. Đồ đánh rơi chắc nhân viên ga đang giữ."
+  - key: ja.sentence.n4.u13.l01.k1
+    status: reviewed
+    source: ai
+    text: "黒い袋に牛肉が入っています。"
+    reading: "くろいふくろにぎゅうにくがはいっています。"
+    furigana: "黒[くろ]い袋[ふくろ]に牛肉[ぎゅうにく]が入[はい]っています。"
+    translationVi: "Trong cái túi đen có thịt bò."
+  - key: ja.sentence.task.n4.u13.4
+    status: reviewed
+    source: ai
+    text: "テーブルの上に花が飾ってあります。"
+    reading: "テーブルのうえにはながかざってあります。"
+    furigana: "テーブルの上[うえ]に花[はな]が飾[かざ]ってあります。"
+    translationVi: "Trên bàn có hoa đã được trang trí sẵn."
+  - key: ja.sentence.task.n4.u13.5
+    status: reviewed
+    source: ai
+    text: "窓が開いています。"
+    reading: "まどがあいています。"
+    furigana: "窓[まど]が開[あ]いています。"
+    translationVi: "Cửa sổ đang mở."
 words:
   - key: ja.word.wareru
     status: reviewed
@@ -920,7 +946,7 @@ passages:
     title: "Có ai ở nhà không?"
     gist:
       - "Hai người đến nhà Tanaka mà không ai ra"
-      - "Hai người giúp Tanaka sửa cửa sổ"
+      - "Hai người đến giúp Tanaka sửa cửa sổ phòng"
       - "Hai người quên tắt đèn"
     question: "Cửa sổ phòng Tanaka thế nào?"
     answers:
