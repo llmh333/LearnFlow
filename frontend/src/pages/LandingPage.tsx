@@ -26,7 +26,7 @@ const COURSES = [
   {
     Flag: JapanFlagBadge,
     title: 'Tiếng Nhật',
-    text: 'Từ bảng chữ Hiragana, Katakana có nét viết từng chữ, tới các bài N5 đầu tiên.',
+    text: 'Từ bảng chữ Hiragana, Katakana có nét viết từng chữ, rồi trọn khoá N5 và N4.',
   },
   {
     Flag: EnglishFlagBadge,
@@ -36,7 +36,7 @@ const COURSES = [
   {
     Flag: ChinaFlagBadge,
     title: 'Tiếng Trung',
-    text: 'HSK 1 với Pinyin có dấu thanh, chữ giản thể và hội thoại ngắn.',
+    text: 'HSK 1 (theo HSK 2.0) với Pinyin có dấu thanh, chữ giản thể và hội thoại ngắn.',
   },
 ]
 

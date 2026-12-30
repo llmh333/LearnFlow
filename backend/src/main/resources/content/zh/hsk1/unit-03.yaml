@@ -58,6 +58,7 @@ units:
           - zh.sentence.jintian-xingqi-wu-mingtian-xingqi-liu
           - zh.sentence.xiexie
           - zh.sentence.xianzai-liang-dian
+          - zh.sentence.wo-jiu-dian-gongzuo
       - key: zh.hsk1.u03.l02
         title: Ở đâu, đi đâu
         status: reviewed
@@ -138,21 +139,16 @@ grammar:
     source: ai
     pattern: 现在 + Num + 点 ・ S + Time + V + N
     meaningVi: bây giờ … giờ ・ S + lúc nào + làm gì
-    explanationVi: >-
-      Giờ nói bằng số + 点 (diǎn): 现在八点。Hỏi giờ: 现在几点？ Hai giờ nói 两点 (liǎng diǎn), không nói 二点. Từ chỉ
-      thời điểm (lúc nào) đặt trước động từ, khác tiếng Việt hay đặt cuối: 我八点学习 = tôi học lúc tám giờ,
-      明天我去学校 = ngày mai tôi đi học; nó có thể đứng trước hoặc sau chủ ngữ. Thời lượng (bao lâu) thì đứng
-      sau động từ, học ở bài "Việc hằng ngày": 我学习十分钟. Thứ trong tuần: 星期 + số: 星期一 (thứ Hai) … 星期六 (thứ
-      Bảy); Chủ nhật là 星期天. Ngày tháng nói theo thứ tự lớn → nhỏ: 十二月八日.
+    explanationVi: "Giờ nói bằng số + 点 (diǎn): 现在八点。Hỏi giờ: 现在几点？ Hai giờ nói 两点 (liǎng diǎn), không nói 二点; nhưng thứ Ba là 星期二 và tháng Hai là 二月, không dùng 两. Từ chỉ thời điểm (lúc nào) đặt trước động từ, khác tiếng Việt hay đặt cuối: 我八点学习 = tôi học lúc tám giờ, 明天我去学校 = ngày mai tôi đi học; nó có thể đứng trước hoặc sau chủ ngữ. Thời lượng (bao lâu) thì đứng sau động từ, học ở bài \"Việc hằng ngày\": 我学习十分钟. Thứ trong tuần: 星期 + số: 星期一 (thứ Hai) … 星期六 (thứ Bảy); Chủ nhật là 星期天. Ngày tháng nói theo thứ tự lớn → nhỏ: 十二月八日. Khi nói chuyện, người ta thường dùng 号 (hào) thay cho 日: 十二月八号."
     level: hsk1
     examples:
       - zh.sentence.xianzai-ji-dian
       - zh.sentence.xianzai-ba-dian
-      - zh.sentence.wo-shi-dian-shuijiao
+      - zh.sentence.wo-jiu-dian-gongzuo
     clozes:
       - "现在[几|多少|什么|哪]点？"
       - "现在八[点|分钟|个|年]。"
-      - "我[十点睡觉|睡觉十点|十个睡觉|睡觉十分钟]。"
+      - "我[九点工作|工作九点|九个工作|工作九分钟]。"
   - key: zh.grammar.zai-place
     status: reviewed
     source: ai
@@ -453,6 +449,12 @@ sentences:
     text: '我会读，我不会写。'
     reading: 'Wǒ huì dú, wǒ bù huì xiě.'
     translationVi: 'Tôi biết đọc, tôi không biết viết.'
+  - key: zh.sentence.wo-jiu-dian-gongzuo
+    status: reviewed
+    source: ai
+    text: "我九点工作。"
+    reading: "Wǒ jiǔ diǎn gōngzuò."
+    translationVi: "Tôi làm việc lúc chín giờ."
 
 passages:
   - key: zh.passage.hsk1.u03.l01

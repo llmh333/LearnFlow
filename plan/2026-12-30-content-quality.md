@@ -76,8 +76,8 @@ Mỗi khoá một PR: duyệt lại mọi unit (kể cả 17 unit "Giữ"), làm
 - [ ] 9 Kanji thiếu ngữ cảnh: 昼 低 頭 肉 牛 黒 死 弱 村.
 - [ ] U01, U04, U05, U07, U09, U10, U12, U13, U16, U19 (Củng cố); U08 (Giữ); đọc lại toàn bộ 18 chương mới.
 ### HSK 1
-- [ ] Ghi rõ HSK 2.0; U01: tên Xiao Ming; U02: ví dụ đầu của 的; U03: 分钟, 每天; U04: 五块 là giá nào; U05: 能／了.
-- [ ] 6 mẫu chưa có câu điền; hỏi đáp thiếu thông tin; bài đọc không hiện Pinyin ngay.
+- [x] Ghi rõ HSK 2.0; U01: tên Xiao Ming; U02: ví dụ đầu của 的; U03: 分钟, 每天; U04: 五块 là giá nào; U05: 能／了.
+- [x] 6 mẫu chưa có câu điền; hỏi đáp thiếu thông tin; bài đọc không hiện Pinyin ngay.
 
 ## Q5. Đánh giá cuối khoá và đa dạng hoá
 
