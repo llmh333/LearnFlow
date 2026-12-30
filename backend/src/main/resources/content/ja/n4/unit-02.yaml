@@ -13,7 +13,7 @@ units:
     task:
       steps:
         - "Bạn đang ở thư viện. Hỏi nhân viên xem có được uống nước ở đây không."
-        - "Nhân viên nói ở đây không được ăn. Nói lại quy định đó cho bạn của bạn."
+        - "Nhân viên trả lời: uống nước thì được, nhưng không được ăn ở đây. Nói lại quy định đó cho bạn của bạn."
         - "Kể ba việc bạn làm tối nay theo thứ tự: về nhà, tắm vòi sen, ngủ."
       model:
         - ja.sentence.task.n4.u02.1
@@ -185,10 +185,10 @@ sentences:
   - key: ja.sentence.task.n4.u02.2
     status: reviewed
     source: ai
-    text: "ここで食べてはいけません。"
-    reading: "ここでたべてはいけません。"
-    furigana: "ここで食[た]べてはいけません。"
-    translationVi: "Không được ăn ở đây."
+    text: "水は飲んでもいいですが、ここで食べてはいけません。"
+    reading: "みずはのんでもいいですが、ここでたべてはいけません。"
+    furigana: "水[みず]は飲[の]んでもいいですが、ここで食[た]べてはいけません。"
+    translationVi: "Uống nước thì được, nhưng không được ăn ở đây."
   - key: ja.sentence.task.n4.u02.3
     status: reviewed
     source: ai

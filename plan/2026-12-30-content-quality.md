@@ -17,13 +17,13 @@
 
 ## Q1. Chấm nói và nghe chép (báo cáo mục 2, 3)
 
-- [ ] Phủ định dạng rút gọn (wouldn't, hasn't…), nháy cong và nháy thẳng; không đổi mọi 'd thành would.
-- [ ] 13/30, 20/30 và mọi số khác: báo rõ số sai, không khen "Rất tốt".
-- [ ] しなくてもいい và してもいい: so cả cụm phủ định.
-- [ ] 一二三 với "1 2 3" và "123"; 两点 với "2点"; số tiếng Trung và tiếng Nhật trên 99.
-- [ ] Lỗi cùng loại tự tìm: `$30`, `7:00`, `June 10`, 3時30分／三時半, 他／她 đồng âm bị trừ điểm, trợ từ, thì, đuôi động từ.
-- [ ] Hiện riêng chỗ khác nhau trên màn hình (điểm khớp câu tách khỏi thông tin quan trọng bị sai).
-- [ ] Nghe chép tiếng Anh dùng cùng luật rút gọn và chữ số.
+- [x] Phủ định dạng rút gọn (wouldn't, hasn't…), nháy cong và nháy thẳng; không đổi mọi 'd thành would.
+- [x] 13/30, 20/30 và mọi số khác: báo rõ số sai, không khen "Rất tốt".
+- [x] しなくてもいい và してもいい: so cả cụm phủ định.
+- [x] 一二三 với "1 2 3" và "123"; 两点 với "2点"; số tiếng Trung và tiếng Nhật trên 99.
+- [x] Lỗi cùng loại tự tìm: `$30`, `7:00`, `June 10`, 3時30分／三時半, 他／她 đồng âm bị trừ điểm, trợ từ, thì, đuôi động từ.
+- [x] Hiện riêng chỗ khác nhau trên màn hình (điểm khớp câu tách khỏi thông tin quan trọng bị sai).
+- [x] Nghe chép tiếng Anh dùng cùng luật rút gọn và chữ số.
 
 ## Q2. Lỗi nội dung P0 (mục 5) và 13 unit "Sửa"
 

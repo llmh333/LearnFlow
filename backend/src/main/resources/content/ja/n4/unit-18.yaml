@@ -103,7 +103,6 @@ units:
           - ja.word.moushiwakearimasen
           - ja.word.gozaimasu
           - ja.kanji.場
-          - ja.kanji.死
           - ja.grammar.o-shimasu
           - ja.grammar.de-gozaimasu
           - ja.sentence.n4.u18.l04.1
@@ -268,10 +267,10 @@ sentences:
   - key: ja.sentence.n4.u18.l01.p3
     status: reviewed
     source: ai
-    text: "はい、もうすぐ来ます。新しい商品をご覧になりましたか。"
-    reading: "はい、もうすぐきます。あたらしいしょうひんをごらんになりましたか。"
-    furigana: "はい、もうすぐ来[き]ます。新[あたら]しい商品[しょうひん]をご覧[らん]になりましたか。"
-    translationVi: "Vâng, sắp đến rồi ạ. Ngài đã xem sản phẩm mới chưa ạ?"
+    text: "すみません。鈴木はまだ来ていませんが、もうすぐ来ます。新しい商品をご覧になりましたか。"
+    reading: "すみません。すずきはまだきていませんが、もうすぐきます。あたらしいしょうひんをごらんになりましたか。"
+    furigana: "すみません。鈴木[すずき]はまだ来[き]ていませんが、もうすぐ来[き]ます。新[あたら]しい商品[しょうひん]をご覧[らん]になりましたか。"
+    translationVi: "Xin lỗi ngài, Suzuki chưa đến nhưng sắp đến rồi ạ. Ngài đã xem sản phẩm mới chưa ạ?"
   - key: ja.sentence.n4.u18.l01.p4
     status: reviewed
     source: ai

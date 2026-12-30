@@ -43,6 +43,7 @@ units:
           - ja.sentence.n4.u14.l01.4
           - ja.sentence.n4.u14.l01.5
           - ja.sentence.n4.u14.l01.6
+          - ja.sentence.n4.u14.l01.7
       - key: ja.n4.u14.l02
         title: "Thích nhất"
         status: reviewed
@@ -147,11 +148,9 @@ grammar:
     source: ai
     pattern: "N1 と N2 と どちらが Adj ですか"
     meaningVi: "N1 và N2, cái nào … hơn?"
-    explanationVi: "Hỏi giữa hai thứ luôn dùng どちら (kể cả người, nơi chốn). Trả lời: N1のほうが…。 Bằng nhau: どちらも…。"
+    explanationVi: "Hỏi chọn giữa hai thứ (người, đồ vật, nơi chốn) thì dùng どちら. Đó là cách nói lịch sự; với bạn bè, người ta thường nói どっち: どっちが好き？ Trả lời: N1のほうが…。 Bằng nhau: どちらも…, thân mật là どっちも…."
     level: n4
-    examples:
-      - ja.sentence.n4.u14.l01.3
-      - ja.sentence.n4.u14.l01.4
+    examples: [ja.sentence.n4.u14.l01.3, ja.sentence.n4.u14.l01.4, ja.sentence.n4.u14.l01.7]
   - key: ja.grammar.no-naka-de
     status: reviewed
     source: ai
@@ -278,6 +277,13 @@ sentences:
     reading: "このようふくのねだんはいくらですか。"
     furigana: "この洋服[ようふく]の値段[ねだん]はいくらですか。"
     translationVi: "Bộ quần áo này giá bao nhiêu?"
+  - key: ja.sentence.n4.u14.l01.7
+    status: reviewed
+    source: ai
+    text: "コーヒーと紅茶と、どっちが好き？"
+    reading: "コーヒーとこうちゃと、どっちがすき？"
+    furigana: "コーヒーと紅茶[こうちゃ]と、どっちが好[す]き？"
+    translationVi: "Cà phê với hồng trà, cậu thích cái nào hơn?"
   - key: ja.sentence.n4.u14.l01.p1
     status: reviewed
     source: ai

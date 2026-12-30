@@ -1083,11 +1083,8 @@ passages:
       - "Suzuki báo vắng mặt và Mai nhắn lại"
       - "Giám đốc huỷ cuộc họp"
       - "Suzuki xin đổi giờ họp"
-    question: "Ai chưa biết tin này?"
-    answers:
-      - "Giám đốc"
-      - "Tanaka"
-      - "Mai"
+    question: "Mai chưa báo tin Suzuki vắng mặt cho ai?"
+    answers: ["Giám đốc", "Tanaka", "Suzuki"]
     status: reviewed
     source: ai
     lines:

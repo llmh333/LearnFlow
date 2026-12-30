@@ -132,7 +132,7 @@ units:
           - en.sentence.i-have-a-lot-of-water
           - en.sentence.i-want-a-lot-of-fruit
           - en.sentence.good-morning-can-i-help-you
-          - en.sentence.i-would-like-some-bananas-please
+          - en.sentence.some-bananas-please
           - en.sentence.how-many-do-you-want
           - en.sentence.six-please-how-much-are-they
           - en.sentence.they-are-four-dollars
@@ -549,6 +549,11 @@ sentences:
     source: ai
     text: I would like some bananas, please.
     translationVi: Cho tôi một ít chuối.
+  - key: en.sentence.some-bananas-please
+    status: reviewed
+    source: ai
+    text: "Some bananas, please."
+    translationVi: "Cho tôi một ít chuối."
   - key: en.sentence.how-many-do-you-want
     status: reviewed
     source: ai
@@ -702,7 +707,7 @@ passages:
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.good-morning-can-i-help-you }
-      - { speaker: 'Mark', sentence: en.sentence.i-would-like-some-bananas-please }
+      - { speaker: 'Mark', sentence: en.sentence.some-bananas-please }
       - { speaker: 'Lan', sentence: en.sentence.how-many-do-you-want }
       - { speaker: 'Mark', sentence: en.sentence.six-please-how-much-are-they }
       - { speaker: 'Lan', sentence: en.sentence.they-are-four-dollars }

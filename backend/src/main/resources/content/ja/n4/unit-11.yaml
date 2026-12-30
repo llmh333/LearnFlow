@@ -411,10 +411,10 @@ sentences:
   - key: ja.sentence.n4.u11.l03.p3
     status: reviewed
     source: ai
-    text: "家族は東京に残る予定です。"
-    reading: "かぞくはとうきょうにのこるよていです。"
-    furigana: "家族[かぞく]は東京[とうきょう]に残[のこ]る予定[よてい]です。"
-    translationVi: "Gia đình tôi dự kiến ở lại Tokyo."
+    text: "来週の土曜日です。家族は東京に残る予定です。"
+    reading: "らいしゅうのどようびです。かぞくはとうきょうにのこるよていです。"
+    furigana: "来週[らいしゅう]の土曜日[どようび]です。家族[かぞく]は東京[とうきょう]に残[のこ]る予定[よてい]です。"
+    translationVi: "Thứ Bảy tuần sau. Gia đình tôi thì dự kiến ở lại Tokyo."
   - key: ja.sentence.n4.u11.l03.p4
     status: reviewed
     source: ai

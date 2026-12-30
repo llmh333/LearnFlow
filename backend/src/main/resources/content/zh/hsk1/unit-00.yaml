@@ -12,12 +12,13 @@ units:
       - 'Phân biệt được zh/z, ch/c, sh/s, j/q/x và u/ü khi nghe.'
     task:
       steps:
-        - 'Nghe bốn lần âm ma và ghi lại số thanh của từng lần.'
-        - 'Nghe hai dãy số không theo thứ tự và ghi lại bằng chữ số.'
-        - 'Gõ hoặc viết Pinyin của ba số 四, 九, 十. Có thể ghi dấu thanh hoặc số thanh, ví dụ ma3.'
+        - "Nghe năm lần âm ma và ghi lại số thanh của từng lần. Thanh nhẹ thì ghi 0."
+        - "Nghe hai dãy số không theo thứ tự và ghi lại bằng chữ số."
+        - "Gõ hoặc viết Pinyin của ba số 四, 九, 十. Có thể ghi dấu thanh hoặc số thanh, ví dụ ma3."
       listen:
         - zh.sentence.tone-ma-4
         - zh.sentence.tone-ma-1
+        - zh.sentence.tone-ma-0
         - zh.sentence.tone-ma-3
         - zh.sentence.tone-ma-2
         - zh.sentence.task.hsk1.u00.5

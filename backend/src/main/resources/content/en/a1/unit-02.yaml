@@ -375,10 +375,7 @@ passages:
       - 'Mark giới thiệu gia đình mình'
       - 'Lan làm gì vào các ngày trong tuần'
     question: 'Điều gì đúng về Lan và Nam?'
-    answers:
-      - 'Cả hai là sinh viên'
-      - 'Cả hai là giáo viên'
-      - 'Cả hai đến từ nước Anh'
+    answers: ["Cả hai đang đi học", "Cả hai đang đi dạy", "Cả hai đến từ nước Anh"]
     status: reviewed
     source: ai
     lines:
@@ -418,10 +415,7 @@ passages:
       - 'Lan đưa chị đi khám bác sĩ'
       - 'Hai bạn chào nhau buổi sáng rồi tạm biệt'
     question: 'Ai làm bác sĩ?'
-    answers:
-      - 'Chồng của chị Lan'
-      - 'Chị của Lan'
-      - 'Con của chị Lan'
+    answers: ["Chồng của chị gái Lan", "Chị gái Lan", "Con của chị gái Lan"]
     status: reviewed
     source: ai
     lines:
