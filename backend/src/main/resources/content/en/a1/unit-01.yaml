@@ -15,9 +15,12 @@ units:
       - 'Nói được nghề của mình và của người khác với a/an: "I''m a student. She is a doctor."'
     task:
       steps:
-        - 'Đóng vai Anna: y tá, đến từ nước Anh. Chào, nói tên, quê và nghề.'
-        - 'Đóng vai Ken: kỹ sư, người Nhật. Chào, nói tên, quốc tịch và nghề.'
-        - 'Bạn gặp một người mới. Hỏi tên và quê của người đó.'
+        - "Nghe một người tự giới thiệu. Người đó tên gì, đến từ đâu, làm nghề gì?"
+        - "Đóng vai Anna: y tá, đến từ nước Anh. Chào, nói tên, quê và nghề."
+        - "Đóng vai Ken: kỹ sư, người Nhật. Chào, nói tên, quốc tịch và nghề."
+        - "Bạn gặp một người mới. Hỏi tên và quê của người đó."
+      listen:
+        - en.sentence.task.a1.u01.4
       model:
         - en.sentence.task.a1.u01.1
         - en.sentence.task.a1.u01.2
@@ -47,6 +50,8 @@ units:
           - en.sentence.good-afternoon-mark
           - en.sentence.good-evening-anna
           - en.sentence.good-night-lan
+          - en.sentence.yes-thank-you
+          - en.sentence.no-sorry
       - key: en.a1.u01.l02
         title: Tên của bạn
         status: reviewed
@@ -70,6 +75,7 @@ units:
           - en.sentence.i-am-lan
           - en.sentence.you-are-mark
           - en.sentence.nice-to-meet-you
+          - en.sentence.i-am-lan-and-you-are-mark
       - key: en.a1.u01.l03
         title: Bạn đến từ đâu?
         status: reviewed
@@ -88,6 +94,8 @@ units:
           - en.sentence.i-am-from-vietnam
           - en.sentence.i-am-from-hanoi
           - en.sentence.tatoeba-7796108
+          - en.sentence.my-city-is-hanoi
+          - en.sentence.i-am-english-you-are-from-japan
       - key: en.a1.u01.l04
         title: Nghề nghiệp
         status: reviewed
@@ -109,6 +117,7 @@ units:
           - en.sentence.i-am-an-engineer
           - en.sentence.tatoeba-5901913
           - en.sentence.tatoeba-309938
+          - en.sentence.she-is-not-a-doctor-she-is-a-nurse
 
 grammar:
   - key: en.grammar.my-name-is
@@ -129,10 +138,7 @@ grammar:
     source: ai
     pattern: I + am ・ you + are
     meaningVi: tôi là…, bạn là…
-    explanationVi: >-
-      Động từ be (là, thì, ở) đổi theo chủ ngữ: I đi với am, you đi với are. Câu tiếng Anh luôn cần
-      động từ: không nói "I Lan" mà phải nói I am Lan. Khi nói nhanh: I'm, you're. Câu hỏi đảo be lên
-      trước chủ ngữ: Are you Mark? – Yes, I am. / No, I'm not.
+    explanationVi: "Động từ be (là, thì, ở) đổi theo chủ ngữ: I đi với am, you đi với are. Một câu đầy đủ cần động từ: nói I am Lan, không nói \"I Lan\". Khi được hỏi tên, đáp ngắn \"Lan.\" cũng tự nhiên. Khi nói nhanh: I'm, you're. Câu hỏi đảo be lên trước chủ ngữ: Are you Mark? – Yes, I am. / No, I'm not."
     level: a1
     examples:
       - en.sentence.i-am-lan
@@ -397,6 +403,41 @@ sentences:
     source: ai
     text: No, she isn't. She's a nurse.
     translationVi: Không phải. Cô ấy là y tá.
+  - key: en.sentence.yes-thank-you
+    status: reviewed
+    source: ai
+    text: "Yes, thank you!"
+    translationVi: "Vâng, cảm ơn!"
+  - key: en.sentence.no-sorry
+    status: reviewed
+    source: ai
+    text: "No, sorry."
+    translationVi: "Không, xin lỗi."
+  - key: en.sentence.i-am-lan-and-you-are-mark
+    status: reviewed
+    source: ai
+    text: "I am Lan, and you are Mark."
+    translationVi: "Tôi là Lan, còn bạn là Mark."
+  - key: en.sentence.my-city-is-hanoi
+    status: reviewed
+    source: ai
+    text: "My city is Hanoi."
+    translationVi: "Thành phố của tôi là Hà Nội."
+  - key: en.sentence.i-am-english-you-are-from-japan
+    status: reviewed
+    source: ai
+    text: "I am English. You are from Japan."
+    translationVi: "Tôi là người Anh. Bạn đến từ Nhật Bản."
+  - key: en.sentence.she-is-not-a-doctor-she-is-a-nurse
+    status: reviewed
+    source: ai
+    text: "She is not a doctor. She is a nurse."
+    translationVi: "Cô ấy không phải bác sĩ. Cô ấy là y tá."
+  - key: en.sentence.task.a1.u01.4
+    status: reviewed
+    source: ai
+    text: "Hello, my name is David. I'm from England. I'm a doctor."
+    translationVi: "Xin chào, tôi tên là David. Tôi đến từ nước Anh. Tôi là bác sĩ."
 
 passages:
   - key: en.passage.a1.u01.l01

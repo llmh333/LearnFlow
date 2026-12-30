@@ -72,7 +72,7 @@ words:
     sourceRef: "wiktionary:noise"
     written: "noise"
     reading: "nɔɪz"
-    meaningsVi: ["tiếng ồn"]
+    meaningsVi: ["tiếng động, tiếng ồn"]
     meaningsEn: ["noise"]
     partOfSpeech: ["noun"]
     level: "a1"
@@ -234,7 +234,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:factory"
     written: "factory"
-    reading: "ˈfæktɚi"
+    reading: "ˈfæktəɹi"
     meaningsVi: ["nhà máy"]
     meaningsEn: ["factory"]
     partOfSpeech: ["noun"]
@@ -310,7 +310,7 @@ words:
     meaningsEn: ["few"]
     partOfSpeech: ["determiner"]
     level: "a2"
-    note: "Dùng với danh từ đếm được: a few books."
+    note: "Dùng với danh từ đếm được. a few books = vài quyển sách; không có a thì nghĩa là rất ít: few books."
   - key: "en.word.little"
     status: reviewed
     source: "wiktionary"
@@ -321,7 +321,7 @@ words:
     meaningsEn: ["little"]
     partOfSpeech: ["determiner"]
     level: "a2"
-    note: "Dùng với danh từ không đếm được: a little water."
+    note: "Dùng với danh từ không đếm được. a little water = một ít nước; không có a thì nghĩa là rất ít: little water."
   - key: "en.word.receipt"
     status: reviewed
     source: "wiktionary"

@@ -13,9 +13,14 @@ units:
       - 'Phủ định và hỏi bằng do／does: "I do not eat meat. Do you live in Hanoi?"'
     task:
       steps:
-        - 'Kể ba việc bạn làm mỗi ngày, vào sáng, chiều và tối.'
-        - 'Bây giờ coi đó là ba việc của một người bạn nữ. Kể lại về cô ấy, đổi I thành she.'
-        - 'Hỏi xem cô ấy có xem ti vi buổi tối không, rồi trả lời là không.'
+        - "Nghe ba câu và đọc theo. Đuôi động từ đọc khác nhau: works /s/, plays /z/, watches /ɪz/."
+        - "Kể ba việc bạn làm mỗi ngày, vào sáng, chiều và tối."
+        - "Bây giờ coi đó là ba việc của một người bạn nữ. Kể lại về cô ấy, đổi I thành she."
+        - "Hỏi xem cô ấy có xem ti vi buổi tối không, rồi trả lời là không."
+      listen:
+        - en.sentence.task.a1.u05.5
+        - en.sentence.task.a1.u05.6
+        - en.sentence.task.a1.u05.7
       model:
         - en.sentence.task.a1.u05.1
         - en.sentence.task.a1.u05.2
@@ -177,11 +182,7 @@ grammar:
     source: ai
     pattern: I／you／we／they + V
     meaningVi: tôi／bạn／chúng tôi／họ + động từ (thói quen)
-    explanationVi: >-
-      Thì hiện tại đơn nói về thói quen và việc lặp lại hằng ngày. Với I, you, we, they động từ giữ
-      nguyên: I get up, they drink. Tiếng Việt không đổi hình thức động từ nên người Việt hay quên -s;
-      hãy để ý ở bài này: chủ ngữ đổi thì động từ có thể đổi. Thời gian đứng cuối câu: I get up at
-      six.
+    explanationVi: "Thì hiện tại đơn nói về thói quen và việc lặp lại hằng ngày. Với I, you, we, they động từ giữ nguyên: I get up, they drink. Tiếng Việt không đổi hình thức động từ nên người Việt hay quên -s; hãy để ý ở bài này: chủ ngữ đổi thì động từ có thể đổi. Thời gian thường đứng cuối câu: I get up at six; cũng có thể đứng đầu câu: At six I get up."
     level: a1
     examples:
       - en.sentence.i-wake-up-at-six-o-clock
@@ -192,11 +193,7 @@ grammar:
     source: ai
     pattern: he／she／it + V-s
     meaningVi: anh ấy／cô ấy／nó + động từ thêm -s
-    explanationVi: >-
-      Với he, she, it (và một người hay một vật số ít như my mother, the teacher) động từ thêm -s: he
-      works, she walks. Động từ tận cùng -ch, -sh, -s, -x, -o thêm -es: watches, washes, goes. Tận
-      cùng phụ âm + y đổi y thành ies: study → studies. Have đổi thành has: she has a book. Đây là lỗi
-      người Việt rất hay mắc: nhớ -s khi nói về một người khác.
+    explanationVi: "Với he, she, it (và một người hay một vật số ít như my mother, the teacher) động từ thêm -s: he works, she walks. Động từ tận cùng -ch, -sh, -s, -x, -o thêm -es: watches, washes, goes. Tận cùng phụ âm + y đổi y thành ies: study → studies. Have đổi thành has: she has a book. Đuôi này có ba cách đọc: /s/ trong works, /z/ trong plays, thêm một âm tiết /ɪz/ trong watches. Đây là lỗi người Việt rất hay mắc: nhớ -s khi nói về một người khác."
     level: a1
     examples:
       - en.sentence.he-works-at-a-school
@@ -230,6 +227,9 @@ grammar:
       - en.sentence.i-do-not-eat-meat
       - en.sentence.she-does-not-drink-milk
       - en.sentence.we-do-not-work-on-sunday
+    clozes:
+      - "She [does not drink|does not drinks|do not drink|is not drink] milk."
+      - "We [do not work|does not work|are not work|do not works] on Sunday."
   - key: en.grammar.do-does-question
     status: reviewed
     source: ai
@@ -245,6 +245,9 @@ grammar:
       - en.sentence.do-you-live-in-hanoi
       - en.sentence.does-she-work-on-sunday
       - en.sentence.what-time-do-you-get-up
+    clozes:
+      - "Does she [work|works|working|worked] on Sunday?"
+      - "[Do|Does|Are|Is] you live in Hanoi?"
 
 sentences:
   - key: en.sentence.lan-goes-to-school-at-seven
@@ -390,8 +393,8 @@ sentences:
   - key: en.sentence.my-mother-writes-a-letter
     status: reviewed
     source: ai
-    text: My mother writes a letter.
-    translationVi: Mẹ tôi viết một lá thư.
+    text: "My mother writes a letter every week."
+    translationVi: "Tuần nào mẹ tôi cũng viết một lá thư."
   - key: en.sentence.my-father-reads-the-news
     status: reviewed
     source: ai
@@ -436,7 +439,7 @@ sentences:
     status: reviewed
     source: ai
     text: He often watches TV.
-    translationVi: Anh ấy thường xem ti vi.
+    translationVi: "Anh ấy hay xem ti vi."
   - key: en.sentence.we-sometimes-play-games
     status: reviewed
     source: ai
@@ -506,12 +509,12 @@ sentences:
     status: reviewed
     source: ai
     text: Yes, she does.
-    translationVi: Có, cô ấy có.
+    translationVi: "Có, cô ấy có làm."
   - key: en.sentence.no-she-does-not
     status: reviewed
     source: ai
     text: No, she does not.
-    translationVi: Không, cô ấy không.
+    translationVi: "Không, cô ấy không làm."
   - key: en.sentence.i-like-music
     status: reviewed
     source: ai
@@ -627,6 +630,21 @@ sentences:
     source: ai
     text: She reads a book before bed.
     translationVi: Cô ấy đọc sách trước khi đi ngủ.
+  - key: en.sentence.task.a1.u05.5
+    status: reviewed
+    source: ai
+    text: "She works every day."
+    translationVi: "Ngày nào cô ấy cũng làm việc."
+  - key: en.sentence.task.a1.u05.6
+    status: reviewed
+    source: ai
+    text: "She plays games on Saturday."
+    translationVi: "Cô ấy chơi trò chơi vào thứ Bảy."
+  - key: en.sentence.task.a1.u05.7
+    status: reviewed
+    source: ai
+    text: "She watches TV on Sunday."
+    translationVi: "Cô ấy xem ti vi vào Chủ nhật."
 
 passages:
   - key: en.passage.a1.u05.l01

@@ -230,12 +230,12 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:medicine"
     written: "medicine"
-    reading: "ˈmɛdɪsɪn"
+    reading: "ˈmɛdəsən"
     meaningsVi: ["thuốc"]
     meaningsEn: ["medicine"]
     partOfSpeech: ["noun"]
     level: "a1"
-    note: "Thường đọc gần như hai âm: ˈmɛdsn."
+    note: "take medicine = uống thuốc (không nói drink medicine)."
   - key: "en.word.exercise"
     status: reviewed
     source: "wiktionary"

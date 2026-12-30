@@ -155,7 +155,7 @@ grammar:
     status: reviewed
     source: ai
     pattern: S + did + not + Verb ・ did + S + Verb ・ what + did + S + Verb
-    meaningVi: S đã không V ・ S đã V chưa／phải không? ・ S đã V cái gì?
+    meaningVi: "S đã không V ・ S có V không? (trong quá khứ) ・ S đã V cái gì?"
     explanationVi: >-
       Phủ định và câu hỏi quá khứ dùng did, sau did động từ trở về nguyên mẫu (không thêm -ed, không
       dùng dạng bất quy tắc): I did not go. Did you see the movie? What did you do? Trả lời ngắn: Yes,
@@ -251,12 +251,12 @@ sentences:
     status: reviewed
     source: ai
     text: Yes, I was. I was busy.
-    translationVi: Ừ, tôi đã mệt. Tôi bận.
+    translationVi: "Ừ, tôi mệt. Hôm qua tôi bận."
   - key: en.sentence.sleep-well-today
     status: reviewed
     source: ai
-    text: Sleep well today.
-    translationVi: Hôm nay hãy ngủ cho khoẻ.
+    text: "Sleep well!"
+    translationVi: "Ngủ ngon nhé!"
   - key: en.sentence.i-visited-my-grandmother-yesterday
     status: reviewed
     source: ai
@@ -371,12 +371,12 @@ sentences:
     status: reviewed
     source: ai
     text: Did you see the movie?
-    translationVi: Bạn đã xem bộ phim đó chưa?
+    translationVi: "Bạn có xem bộ phim đó không?"
   - key: en.sentence.yes-i-did
     status: reviewed
     source: ai
     text: Yes, I did.
-    translationVi: Rồi, tôi đã xem.
+    translationVi: "Có, tôi có xem."
   - key: en.sentence.no-i-did-not
     status: reviewed
     source: ai
@@ -401,7 +401,7 @@ sentences:
     status: reviewed
     source: ai
     text: The movie was good.
-    translationVi: Bộ phim đã hay.
+    translationVi: "Bộ phim đó hay."
   - key: en.sentence.we-did-not-have-much-money
     status: reviewed
     source: ai

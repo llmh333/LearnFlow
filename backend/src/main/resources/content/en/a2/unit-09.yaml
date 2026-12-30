@@ -13,9 +13,13 @@ units:
       - 'Nhận lời hoặc từ chối được một cách lịch sự.'
     task:
       steps:
-        - 'Bạn là khách ở quán. Xin phép ngồi vào một chỗ và nhờ nhân viên mang thực đơn.'
-        - 'Đổi vai, bạn là nhân viên. Mời khách món tráng miệng, rồi nhờ khách đóng cửa giúp.'
-        - 'Đổi lại thành khách. Từ chối món tráng miệng, nhưng nhận lời đóng cửa bằng một câu trọn vẹn.'
+        - "Bạn là khách ở quán. Xin phép ngồi vào một chỗ và nhờ nhân viên mang thực đơn."
+        - "Đổi vai, bạn là nhân viên. Mời khách món tráng miệng, rồi nhờ khách đóng cửa giúp."
+        - "Đổi lại thành khách. Từ chối món tráng miệng, nhưng nhận lời đóng cửa bằng một câu trọn vẹn."
+        - "Nghe hai lời mời. Nhận một lời, từ chối lời kia và nói lý do."
+      listen:
+        - en.sentence.task.a2.u09.7
+        - en.sentence.task.a2.u09.8
       model:
         - en.sentence.task.a2.u09.1
         - en.sentence.task.a2.u09.2
@@ -23,6 +27,8 @@ units:
         - en.sentence.task.a2.u09.4
         - en.sentence.would-you-mind-closing-the-door
         - en.sentence.task.a2.u09.6
+        - en.sentence.i-would-love-to
+        - en.sentence.task.a2.u09.9
     status: reviewed
     lessons:
       - key: en.a2.u09.l01
@@ -78,6 +84,10 @@ units:
           - en.sentence.i-would-love-to-but-i-am-busy
           - en.sentence.would-you-like-to-come-to-my-house
           - en.sentence.yes-please
+          - en.sentence.i-like-this-restaurant
+          - en.sentence.me-too-would-you-like-to-come-to-my-house-tomorrow
+          - en.sentence.i-would-love-to-but-i-am-busy-tomorrow
+          - en.sentence.ok-would-you-like-some-tea-now
       - key: en.a2.u09.l04
         title: Mời khách
         status: reviewed
@@ -406,6 +416,41 @@ sentences:
     source: ai
     text: Of course. Could you repeat your name, please?
     translationVi: Tất nhiên. Bạn nhắc lại tên được không?
+  - key: en.sentence.task.a2.u09.7
+    status: reviewed
+    source: ai
+    text: "Would you like to have dinner with me on Friday?"
+    translationVi: "Thứ Sáu bạn ăn tối với tôi nhé?"
+  - key: en.sentence.task.a2.u09.8
+    status: reviewed
+    source: ai
+    text: "Would you like to go to the park on Sunday?"
+    translationVi: "Chủ nhật bạn đi công viên không?"
+  - key: en.sentence.task.a2.u09.9
+    status: reviewed
+    source: ai
+    text: "I would love to, but I have to work on Sunday."
+    translationVi: "Tôi rất muốn, nhưng Chủ nhật tôi phải đi làm."
+  - key: en.sentence.i-like-this-restaurant
+    status: reviewed
+    source: ai
+    text: "I like this restaurant."
+    translationVi: "Tôi thích quán này."
+  - key: en.sentence.me-too-would-you-like-to-come-to-my-house-tomorrow
+    status: reviewed
+    source: ai
+    text: "Me too. Would you like to come to my house tomorrow?"
+    translationVi: "Tôi cũng thế. Ngày mai bạn đến nhà tôi chơi nhé?"
+  - key: en.sentence.i-would-love-to-but-i-am-busy-tomorrow
+    status: reviewed
+    source: ai
+    text: "I would love to, but I am busy tomorrow."
+    translationVi: "Tôi rất muốn, nhưng ngày mai tôi bận."
+  - key: en.sentence.ok-would-you-like-some-tea-now
+    status: reviewed
+    source: ai
+    text: "OK. Would you like some tea now?"
+    translationVi: "Được. Giờ bạn uống trà nhé?"
 
 passages:
   - key: en.passage.a2.u09.l01
@@ -455,22 +500,20 @@ passages:
     kind: dialogue
     title: Lời mời
     gist:
-      - 'Lan mời Mark đến nhà và mời trà'
-      - 'Mark mời Lan đi ăn'
-      - 'Lan hỏi đường đến nhà Mark'
-      - 'Hai bạn nói về nghề mơ ước của Lan'
+      - "Hai người ngồi ở quán, Lan mời Mark"
+      - "Mark mời Lan về nhà mình uống trà"
+      - "Lan hỏi đường đến nhà Mark"
+      - "Hai người gọi món ăn tối ở quán"
     question: 'Mark trả lời hai lời mời thế nào?'
-    answers:
-      - 'Từ chối đến nhà, nhận trà'
-      - 'Nhận cả hai'
-      - 'Từ chối cả hai'
+    answers: ["Từ chối đến nhà, nhận trà", "Nhận đến nhà, từ chối trà", "Từ chối cả hai lời mời"]
     status: reviewed
     source: ai
     lines:
-      - { speaker: 'Lan', sentence: en.sentence.would-you-like-to-come-to-my-house }
-      - { speaker: 'Mark', sentence: en.sentence.i-would-love-to-but-i-am-busy }
-      - { speaker: 'Lan', sentence: en.sentence.would-you-like-some-tea }
-      - { speaker: 'Mark', sentence: en.sentence.yes-please }
+      - { speaker: "Mark", sentence: en.sentence.i-like-this-restaurant }
+      - { speaker: "Lan", sentence: en.sentence.me-too-would-you-like-to-come-to-my-house-tomorrow }
+      - { speaker: "Mark", sentence: en.sentence.i-would-love-to-but-i-am-busy-tomorrow }
+      - { speaker: "Lan", sentence: en.sentence.ok-would-you-like-some-tea-now }
+      - { speaker: "Mark", sentence: en.sentence.yes-please }
   - key: en.passage.a2.u09.l04
     lesson: en.a2.u09.l04
     kind: dialogue

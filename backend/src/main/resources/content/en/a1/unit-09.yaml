@@ -13,9 +13,9 @@ units:
       - 'Hỏi đường và chỉ đường: "Turn left. Go straight. It is on the right."'
     task:
       steps:
-        - 'Bản đồ: đi thẳng, ngã rẽ thứ nhất ở ngân hàng, ngã rẽ thứ hai ở trường học. Ở ngân hàng, bên trái là bệnh viện, bên phải là công viên. Ở trường học, bên trái là bảo tàng, bên phải là khách sạn.'
-        - 'Nghe ba lời chỉ đường và nói mỗi lần đến đâu.'
-        - 'Bạn đang ở bảo tàng. Tự chỉ đường quay về chỗ xuất phát.'
+        - "Bạn đứng ở cuối đường, nhìn về phía trước. Đi thẳng, ngã rẽ thứ nhất ở ngân hàng, ngã rẽ thứ hai ở trường học. Ở ngân hàng, bên trái là bệnh viện, bên phải là công viên. Ở trường học, bên trái là bảo tàng, bên phải là khách sạn."
+        - "Nghe ba lời chỉ đường và nói mỗi lần đến đâu."
+        - "Bạn vừa ra khỏi bảo tàng, đang nhìn về phía trường học. Tự chỉ đường quay về chỗ xuất phát."
       listen:
         - en.sentence.task.a1.u09.1
         - en.sentence.task.a1.u09.2
@@ -110,11 +110,7 @@ grammar:
     source: ai
     pattern: S + can + V ・ S + cannot + V ・ can + S + V
     meaningVi: S có thể V ・ S không thể V ・ S có thể V không?
-    explanationVi: >-
-      Can nói khả năng hoặc sự cho phép và đứng trước động từ nguyên mẫu, không chia theo ngôi: I can
-      swim. She can speak English. Phủ định là cannot (viết liền) hoặc can not, nói nhanh là can't.
-      Câu hỏi đưa can lên đầu: Can you drive? Can cũng dùng để nhờ vả: Can you help me, please? Trả
-      lời: Yes, I can. / No, I cannot.
+    explanationVi: "Can nói khả năng hoặc sự cho phép và đứng trước động từ nguyên mẫu, không chia theo ngôi: I can swim. She can speak English. Phủ định là cannot (viết liền), nói nhanh là can't. Câu hỏi đưa can lên đầu: Can you drive? Can cũng dùng để nhờ vả: Can you help me, please? Trả lời: Yes, I can. / No, I cannot."
     level: a1
     examples:
       - en.sentence.i-can-swim
@@ -136,11 +132,7 @@ grammar:
     source: ai
     pattern: turn left／right ・ go straight ・ it is on the left／right ・ how do + S + get + to + N
     meaningVi: rẽ trái／phải ・ đi thẳng ・ nó ở bên trái／phải ・ đến N bằng cách nào?
-    explanationVi: >-
-      Chỉ đường dùng câu mệnh lệnh: động từ nguyên mẫu ở đầu câu, không có chủ ngữ. Turn left. Turn
-      right. Go straight. Stop here. Nói vị trí: It is on the left. It is on the right. It is on the
-      corner. Hỏi đường: Sorry, how do I get to the station? hoặc Where is the station? Cảm ơn bằng
-      Thank you.
+    explanationVi: "Chỉ đường dùng câu mệnh lệnh: động từ nguyên mẫu ở đầu câu, không có chủ ngữ. Turn left. Turn right. Go straight. Stop here. Nói vị trí: It is on the left. It is on the right. It is on the corner. Hỏi đường: Excuse me, how do I get to the station? hoặc Where is the station? Cảm ơn bằng Thank you."
     level: a1
     examples:
       - en.sentence.turn-left-at-the-corner
@@ -351,7 +343,7 @@ sentences:
   - key: en.sentence.sorry-where-is-the-station
     status: reviewed
     source: ai
-    text: Sorry, where is the station?
+    text: "Excuse me, where is the station?"
     translationVi: Xin lỗi, nhà ga ở đâu?
   - key: en.sentence.go-straight-then-turn-left-at-the-corner
     status: reviewed
@@ -400,10 +392,7 @@ passages:
       - 'Mark hỏi đường đến Nhật Bản'
       - 'Hai bạn nói về thời tiết hôm nay'
     question: 'Ngoại ngữ nào cả hai đều chưa giỏi?'
-    answers:
-      - 'Tiếng Nhật'
-      - 'Tiếng Anh'
-      - 'Tiếng Pháp'
+    answers: ["Tiếng Nhật", "Tiếng Anh", "Không có ngoại ngữ nào"]
     status: reviewed
     source: ai
     lines:

@@ -149,7 +149,7 @@ words:
     sourceRef: "wiktionary:hundred"
     written: "hundred"
     reading: "ˈhʌndɹəd"
-    meaningsVi: ["một trăm"]
+    meaningsVi: ["trăm"]
     meaningsEn: ["hundred"]
     partOfSpeech: ["number"]
     level: "a1"
@@ -202,7 +202,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:hour"
     written: "hour"
-    reading: "aʊɚ"
+    reading: "ˈaʊɚ"
     meaningsVi: ["giờ (khoảng thời gian)", "tiếng"]
     meaningsEn: ["hour"]
     partOfSpeech: ["noun"]
@@ -622,7 +622,7 @@ words:
     partOfSpeech: ["verb"]
     forms: ["got", "gotten"]
     level: "a1"
-    note: "get up = thức dậy."
+    note: "get up = dậy, ra khỏi giường (wake up = thức giấc)."
   - key: "en.word.up"
     status: "reviewed"
     source: "wiktionary"
@@ -1100,7 +1100,7 @@ words:
     meaningsEn: ["food"]
     partOfSpeech: ["noun"]
     level: "a1"
-    note: "Không đếm được: không nói foods."
+    note: "Thường không đếm được: a lot of food. Foods chỉ dùng khi nói về nhiều loại thực phẩm."
   - key: "en.word.water"
     status: "reviewed"
     source: "wiktionary"
@@ -1281,7 +1281,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:salt"
     written: "salt"
-    reading: "sɑlt"
+    reading: "sɔlt"
     meaningsVi: ["muối"]
     meaningsEn: ["salt"]
     partOfSpeech: ["noun"]

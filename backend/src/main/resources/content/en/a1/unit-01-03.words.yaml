@@ -293,7 +293,7 @@ words:
     meaningsEn: ["Vietnam"]
     partOfSpeech: ["proper noun"]
     level: "a1"
-    note: "Tên nước luôn viết hoa, không có mạo từ: from Vietnam."
+    note: "Tên nước luôn viết hoa. Phần lớn không có mạo từ: from Vietnam; một số nước có the: the UK, the USA."
   - key: "en.word.vietnamese"
     status: "reviewed"
     source: "wiktionary"
@@ -1007,7 +1007,7 @@ words:
     meaningsEn: ["watch"]
     partOfSpeech: ["noun"]
     level: "a1"
-    note: "Số nhiều là watches. Watch còn là động từ \"xem\", học ở bài sau."
+    note: "Số nhiều là watches. Cùng chữ watch còn là động từ \"xem\": I have a watch (tôi có đồng hồ), I watch TV (tôi xem ti vi)."
   - key: "en.word.umbrella"
     status: "reviewed"
     source: "wiktionary"

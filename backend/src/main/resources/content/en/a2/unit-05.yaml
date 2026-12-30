@@ -13,9 +13,12 @@ units:
       - 'Nói được về thói quen lành mạnh: "I want to be fit. Her diet is healthy."'
     task:
       steps:
-        - 'Bạn bị đau đầu, còn chị gái thấy trong người không khoẻ. Nói cả hai điều.'
-        - 'Khuyên chị gái nghỉ ngơi.'
-        - 'Bác sĩ bắt chị uống thuốc, nhưng không bắt nằm viện. Nói lại hai điều đó cho chị.'
+        - "Bạn bị đau đầu, còn chị gái thấy trong người không khoẻ. Nói cả hai điều."
+        - "Khuyên chị gái nghỉ ngơi."
+        - "Bác sĩ bắt chị uống thuốc, nhưng không bắt nằm viện. Nói lại hai điều đó cho chị."
+        - "Nghe bác sĩ nói. Việc nào bắt buộc, việc nào không cần, việc nào chỉ nên làm?"
+      listen:
+        - en.sentence.task.a2.u05.6
       model:
         - en.sentence.i-have-a-headache
         - en.sentence.task.a2.u05.2
@@ -45,6 +48,7 @@ units:
           - en.sentence.yes-i-have-a-headache
           - en.sentence.do-you-have-some-medicine
           - en.sentence.yes-i-have-some-medicine
+          - en.sentence.how-do-you-feel-today
       - key: en.a2.u05.l02
         title: Lời khuyên
         status: reviewed
@@ -253,7 +257,7 @@ sentences:
   - key: en.sentence.do-you-have-some-medicine
     status: reviewed
     source: ai
-    text: Do you have some medicine?
+    text: "Do you have any medicine?"
     translationVi: Bạn có thuốc không?
   - key: en.sentence.yes-i-have-some-medicine
     status: reviewed
@@ -475,6 +479,16 @@ sentences:
     source: ai
     text: Yes. You have to rest for three days.
     translationVi: Có. Bạn phải nghỉ ngơi ba ngày.
+  - key: en.sentence.how-do-you-feel-today
+    status: reviewed
+    source: ai
+    text: "How do you feel today?"
+    translationVi: "Hôm nay bạn thấy trong người thế nào?"
+  - key: en.sentence.task.a2.u05.6
+    status: reviewed
+    source: ai
+    text: "You have to rest for two days. You do not have to take medicine. You should drink a lot of water."
+    translationVi: "Bạn phải nghỉ hai ngày. Bạn không cần uống thuốc. Bạn nên uống nhiều nước."
 
 passages:
   - key: en.passage.a2.u05.l01
@@ -515,10 +529,10 @@ passages:
     status: reviewed
     source: ai
     lines:
-      - { speaker: 'Lan', sentence: en.sentence.what-should-i-do }
-      - { speaker: 'Mark', sentence: en.sentence.you-should-see-a-doctor }
-      - { speaker: 'Lan', sentence: en.sentence.i-should-not-work-today }
-      - { speaker: 'Mark', sentence: en.sentence.that-is-good-advice }
+      - { speaker: "Lan", sentence: en.sentence.what-should-i-do }
+      - { speaker: "Mark", sentence: en.sentence.you-should-see-a-doctor }
+      - { speaker: "Mark", sentence: en.sentence.you-should-not-work-today }
+      - { speaker: "Lan", sentence: en.sentence.that-is-good-advice }
   - key: en.passage.a2.u05.l03
     lesson: en.a2.u05.l03
     kind: reading

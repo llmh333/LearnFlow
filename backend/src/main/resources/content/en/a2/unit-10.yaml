@@ -13,9 +13,12 @@ units:
       - 'Nói rõ được người hay vật nào: "This is the girl who lives here. This is the bag which I bought."'
     task:
       steps:
-        - 'Viết tin nhắn 4 đến 5 câu hẹn một người bạn gặp ở công viên vào Chủ nhật.'
-        - 'Tin nhắn có lý do, có cách làm khác nếu trời mưa, và tả một người bạn sẽ đi cùng.'
-        - 'Đọc lại tin nhắn. Người nhận có biết đi đâu, khi nào và tìm ai không?'
+        - "Viết tin nhắn 4 đến 5 câu hẹn một người bạn gặp ở công viên vào Chủ nhật."
+        - "Tin nhắn có lý do, có cách làm khác nếu trời mưa, và tả một người bạn sẽ đi cùng."
+        - "Đọc lại tin nhắn. Người nhận có biết đi đâu, khi nào và tìm ai không?"
+        - "Nghe tin nhắn trả lời. Người đó có đến không, và khi nào thì đến muộn?"
+      listen:
+        - en.sentence.task.a2.u10.6
       model:
         - en.sentence.task.a2.u10.1
         - en.sentence.task.a2.u10.2
@@ -78,6 +81,7 @@ units:
           - en.sentence.this-is-my-friend-lan
           - en.sentence.i-know-the-girl-who-lives-here
           - en.sentence.i-like-the-bag-which-she-bought
+          - en.sentence.she-is-the-girl-who-lives-here
       - key: en.a2.u10.l04
         title: Bảo vệ thiên nhiên
         status: reviewed
@@ -236,8 +240,8 @@ sentences:
   - key: en.sentence.if-you-have-a-problem-i-will-help-you
     status: reviewed
     source: ai
-    text: If you have a problem, I will help you.
-    translationVi: Nếu bạn có vấn đề, tôi sẽ giúp bạn.
+    text: "If I can, I will help you."
+    translationVi: "Nếu có thể, tôi sẽ giúp bạn."
   - key: en.sentence.i-need-a-solution
     status: reviewed
     source: ai
@@ -428,6 +432,16 @@ sentences:
     source: ai
     text: I disagree. I do not think it is true.
     translationVi: Tôi không đồng ý. Tôi không nghĩ là nó có thật.
+  - key: en.sentence.task.a2.u10.6
+    status: reviewed
+    source: ai
+    text: "I will come, but I will be late if it rains."
+    translationVi: "Tôi sẽ đến, nhưng nếu trời mưa thì tôi đến muộn."
+  - key: en.sentence.she-is-the-girl-who-lives-here
+    status: reviewed
+    source: ai
+    text: "She is the girl who lives here."
+    translationVi: "Cô ấy là cô gái sống ở đây."
 
 passages:
   - key: en.passage.a2.u10.l01
@@ -461,16 +475,13 @@ passages:
       - 'Một ngày hè nóng'
       - 'Bác sĩ khám chân cho Lan'
     question: 'Cuối cùng chuyện thế nào?'
-    answers:
-      - 'Tốt đẹp'
-      - 'Không vui'
-      - 'Họ quay về sớm'
+    answers: ["Rất vui", "Không vui", "Họ quay về sớm"]
     status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.it-was-cold }
       - { sentence: en.sentence.however-we-went-to-the-park }
-      - { sentence: en.sentence.the-result-was-good }
+      - { sentence: en.sentence.the-trip-was-fun }
   - key: en.passage.a2.u10.l03
     lesson: en.a2.u10.l03
     kind: reading
@@ -480,16 +491,13 @@ passages:
       - 'Một người tìm chiếc túi bị mất'
       - 'Một người chuyển nhà'
       - 'Hai bạn nói về nghề và điểm mạnh'
-    question: 'Chiếc túi do ai mua?'
-    answers:
-      - 'Cô gái sống ở đây'
-      - 'Người kể'
-      - 'Mẹ của Lan'
+    question: "Ai mua chiếc túi?"
+    answers: ["Lan", "Người kể", "Mẹ của Lan"]
     status: reviewed
     source: ai
     lines:
       - { sentence: en.sentence.this-is-my-friend-lan }
-      - { sentence: en.sentence.i-know-the-girl-who-lives-here }
+      - { sentence: en.sentence.she-is-the-girl-who-lives-here }
       - { sentence: en.sentence.i-like-the-bag-which-she-bought }
   - key: en.passage.a2.u10.l04
     lesson: en.a2.u10.l04

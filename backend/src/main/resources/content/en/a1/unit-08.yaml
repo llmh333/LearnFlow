@@ -13,9 +13,13 @@ units:
       - 'Nói ai đang làm gì: "She is singing. They are dancing."'
     task:
       steps:
-        - 'Ngày nào Lan cũng mặc váy. Hôm nay Lan mặc áo khoác và đang chạy trong công viên.'
-        - 'So sánh việc hằng ngày với hôm nay bằng hai câu.'
-        - 'Hỏi Lan đang làm gì, rồi trả lời.'
+        - "Ngày nào Lan cũng mặc váy liền. Hôm nay Lan mặc áo khoác và đang chạy trong công viên."
+        - "So sánh việc hằng ngày với hôm nay bằng hai câu."
+        - "Hỏi một người bạn xem Lan đang làm gì, rồi trả lời thay bạn ấy."
+        - "Nghe hai câu về Mark. Việc nào là thói quen, việc nào đang diễn ra?"
+      listen:
+        - en.sentence.task.a1.u08.5
+        - en.sentence.task.a1.u08.6
       model:
         - en.sentence.task.a1.u08.1
         - en.sentence.task.a1.u08.2
@@ -152,12 +156,7 @@ grammar:
     source: ai
     pattern: S + am／is／are + V-ing
     meaningVi: S đang làm gì (ngay lúc nói)
-    explanationVi: >-
-      Thì hiện tại tiếp diễn nói việc đang xảy ra ngay lúc này: be + động từ thêm -ing. I am reading.
-      She is singing. They are dancing. Chia be theo chủ ngữ: I am, he／she／it is, you／we／they are.
-      Cách thêm -ing: thêm trực tiếp (talk → talking), bỏ e rồi thêm (dance → dancing), gấp đôi phụ âm
-      cuối với từ ngắn một âm tiết (run → running, swim → swimming, sit → sitting). Phủ định: thêm not
-      sau be.
+    explanationVi: "Thì hiện tại tiếp diễn nói việc đang xảy ra ngay lúc này: be + động từ thêm -ing. I am reading. She is singing. They are dancing. Chia be theo chủ ngữ: I am, he／she／it is, you／we／they are. Cách thêm -ing: thêm trực tiếp (talk → talking), bỏ e rồi thêm (dance → dancing), gấp đôi phụ âm cuối khi từ một âm tiết kết thúc bằng một nguyên âm + một phụ âm (run → running, swim → swimming, sit → sitting); có hai nguyên âm thì không gấp đôi (read → reading, sleep → sleeping). Phủ định: thêm not sau be."
     level: a1
     examples:
       - en.sentence.she-is-singing
@@ -472,8 +471,18 @@ sentences:
   - key: en.sentence.it-is-a-good-day
     status: reviewed
     source: ai
-    text: It is a good day.
+    text: "It is a beautiful day."
     translationVi: Hôm nay là một ngày đẹp trời.
+  - key: en.sentence.task.a1.u08.5
+    status: reviewed
+    source: ai
+    text: "Mark is reading a book."
+    translationVi: "Mark đang đọc sách."
+  - key: en.sentence.task.a1.u08.6
+    status: reviewed
+    source: ai
+    text: "He plays games."
+    translationVi: "Anh ấy chơi trò chơi."
 
 passages:
   - key: en.passage.a1.u08.l01
@@ -522,7 +531,7 @@ passages:
   - key: en.passage.a1.u08.l03
     lesson: en.a1.u08.l03
     kind: reading
-    title: Mặc gì hôm nay?
+    title: "Mặc gì vào mùa đông?"
     gist:
       - 'Hai bạn mặc gì khi trời lạnh'
       - 'Hai bạn đi mua quần áo'
@@ -542,7 +551,7 @@ passages:
   - key: en.passage.a1.u08.l04
     lesson: en.a1.u08.l04
     kind: dialogue
-    title: Ở công viên
+    title: "Mọi người đang làm gì?"
     gist:
       - 'Hai bạn nói mọi người đang làm gì'
       - 'Hai bạn đi tìm bọn trẻ'

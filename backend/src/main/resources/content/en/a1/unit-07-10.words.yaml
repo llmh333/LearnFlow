@@ -297,7 +297,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:supermarket"
     written: "supermarket"
-    reading: "ˌsupɚˈmɑɹkət"
+    reading: "ˈsupɚˌmɑɹkɪt"
     meaningsVi: ["siêu thị"]
     meaningsEn: ["supermarket"]
     partOfSpeech: ["noun"]
@@ -499,7 +499,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:skirt"
     written: "skirt"
-    reading: "skɚt"
+    reading: "skɝt"
     meaningsVi: ["chân váy"]
     meaningsEn: ["skirt"]
     partOfSpeech: ["noun"]
@@ -742,6 +742,7 @@ words:
     meaningsEn: ["corner"]
     partOfSpeech: ["noun"]
     level: "a1"
+    note: "at the corner: ở góc đường. Nếu ngân hàng nằm ngay góc đường thì at the corner và at the bank chỉ cùng một chỗ."
   - key: "en.word.left"
     status: "reviewed"
     source: "wiktionary"
@@ -1069,7 +1070,7 @@ words:
     source: "wiktionary"
     sourceRef: "wiktionary:tired"
     written: "tired"
-    reading: "taɪɚd"
+    reading: "ˈtaɪɚd"
     meaningsVi: ["mệt"]
     meaningsEn: ["tired"]
     partOfSpeech: ["adjective"]

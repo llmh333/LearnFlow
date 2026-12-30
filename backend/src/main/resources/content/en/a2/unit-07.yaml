@@ -13,9 +13,12 @@ units:
       - 'Nói được việc trước đây hay làm: "I used to work in a factory."'
     task:
       steps:
-        - 'Bạn được phỏng vấn xin việc. Bạn là đầu bếp, nấu ăn giỏi, đã làm nghề năm năm. Bạn làm ở một khách sạn từ năm ngoái. Trước đây bạn là bồi bàn.'
-        - 'Trả lời về nghề, kỹ năng, thời gian làm việc và việc cũ.'
-        - 'Hỏi lại người phỏng vấn đã làm ở đây bao lâu.'
+        - "Bạn được phỏng vấn xin việc. Bạn là đầu bếp, nấu ăn giỏi, đã làm nghề năm năm. Bạn làm ở một khách sạn từ năm ngoái. Trước đây bạn là bồi bàn."
+        - "Trả lời về nghề, kỹ năng, thời gian làm việc và việc cũ."
+        - "Hỏi lại người phỏng vấn đã làm ở đây bao lâu."
+        - "Nghe người phỏng vấn trả lời. Người đó làm ở đây bao lâu, trước đây làm nghề gì?"
+      listen:
+        - en.sentence.task.a2.u07.5
       model:
         - en.sentence.task.a2.u07.1
         - en.sentence.task.a2.u07.2
@@ -167,7 +170,7 @@ grammar:
     status: reviewed
     source: ai
     pattern: S + used to + V ・ S + did not + use to + V
-    meaningVi: S đã từng V (trước đây) ・ S trước đây không V
+    meaningVi: "Trước đây S thường V (nay không còn) ・ Trước đây S không V"
     explanationVi: >-
       Used to nói thói quen hay trạng thái trong quá khứ mà bây giờ không còn: I used to work in a
       factory. Dạng giống nhau cho mọi chủ ngữ, sau used to là động từ nguyên mẫu. Phủ định và câu hỏi
@@ -253,8 +256,8 @@ sentences:
   - key: en.sentence.i-am-good-at-english
     status: reviewed
     source: ai
-    text: I am good at English.
-    translationVi: Tôi giỏi tiếng Anh.
+    text: "Yes, I am. I am good at English, too."
+    translationVi: "Có. Tôi cũng giỏi tiếng Anh."
   - key: en.sentence.i-have-worked-here-for-two-years
     status: reviewed
     source: ai
@@ -339,7 +342,7 @@ sentences:
     status: reviewed
     source: ai
     text: The customer is happy.
-    translationVi: Khách hàng vui.
+    translationVi: "Khách hàng hài lòng."
   - key: en.sentence.now-i-work-in-an-office
     status: reviewed
     source: ai
@@ -460,6 +463,11 @@ sentences:
     source: ai
     text: Now she is successful.
     translationVi: Bây giờ cô ấy thành công.
+  - key: en.sentence.task.a2.u07.5
+    status: reviewed
+    source: ai
+    text: "I have worked here for ten years. I used to be a driver."
+    translationVi: "Tôi làm ở đây được mười năm rồi. Trước đây tôi là tài xế."
 
 passages:
   - key: en.passage.a2.u07.l01
