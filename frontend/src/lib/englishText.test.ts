@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { matchesSpelling, wordOverlapScore, wordsOf } from './englishText'
+import { matchesSpelling, sameWords, wordOverlapScore, wordsOf } from './englishText'
 
 describe('wordsOf', () => {
   it('drops punctuation and case and spells out contractions', () => {
     expect(wordsOf("Hello, I don't know!")).toEqual(['hello', 'i', 'do', 'not', 'know'])
-    expect(wordsOf('It’s a well-known café.')).toEqual(['it', 'is', 'a', 'well', 'known', 'café'])
+    expect(wordsOf('It’s a well-known café.')).toEqual(['it', "'s", 'a', 'well', 'known', 'café'])
+  })
+})
+
+describe('sameWords', () => {
+  it('takes a shortened word for any of its full forms, and digits for the number', () => {
+    expect(sameWords("I'd like tea", 'I would like tea.')).toBe(true)
+    expect(sameWords('It is 6 o’clock', "It's six o'clock.")).toBe(true)
+    expect(sameWords("I wouldn't like tea", 'I would like tea.')).toBe(false)
   })
 })
 

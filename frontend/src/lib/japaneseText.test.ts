@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import {
   levenshtein,
   normalizeJapanese,
-  pronunciationScore,
   scoreBand,
   similarity,
   soundsTheSame,
@@ -24,18 +23,11 @@ describe('levenshtein', () => {
   })
 })
 
-describe('pronunciationScore', () => {
-  it('takes the better of the text and the reading', () => {
-    expect(pronunciationScore('私は学生です', '私は学生です。', 'わたしはがくせいです。')).toBe(100)
-    expect(
-      pronunciationScore('わたしはがくせいです', '私は学生です。', 'わたしはがくせいです。'),
-    ).toBe(100)
-  })
-
+describe('similarity', () => {
   it('scores a near miss by edit distance', () => {
     // one character missing out of ten
     expect(similarity('わたしはがくせです', 'わたしはがくせいです')).toBe(90)
-    expect(pronunciationScore('', '本です。', 'ほんです。')).toBe(0)
+    expect(similarity('', 'ほんです。')).toBe(0)
   })
 })
 
