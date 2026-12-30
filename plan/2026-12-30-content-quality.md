@@ -90,6 +90,8 @@ Mỗi khoá một PR: duyệt lại mọi unit (kể cả 17 unit "Giữ"), làm
 
 - [x] Kiểm lại ranh giới miễn phí (D109, D119) với số bài mới: A1 24/49 (49,0%), N5 49/99 (49,5%), HSK 1 10/22 (45,5%), Kana
       miễn phí hết. Vẫn sát "một nửa khoá" nên giữ nguyên. Phần khoá bài và thu tiền chưa có trong code (#196).
+- [x] Phát hiện khi đo lại: 12 bài chỉ có chữ Hán của N5 (U01–U10) không có câu nào, nên không có phần nghe, nói, đọc.
+      Thêm vào mỗi bài 3–7 câu đã học ở bài trước có chứa chữ đang học.
 - [ ] Chạy lại mọi phép đo của báo cáo trên `dev`, cập nhật `report/`, ghi PR, vấn đề còn lại, GO/NO-GO.
 
 ## Không làm, và lý do

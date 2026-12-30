@@ -97,6 +97,10 @@ units:
           - ja.kanji.入
           - ja.kanji.立
           - ja.kanji.言
+          - ja.sentence.mainichi-hon-wo-yomimasu
+          - ja.sentence.mainichi-terebi-wo-mimasu
+          - ja.sentence.mizu-wo-nomimasu
+          - ja.sentence.ashita-gakkou-e-kimasu
 grammar:
   - key: ja.grammar.wo-masu
     status: reviewed

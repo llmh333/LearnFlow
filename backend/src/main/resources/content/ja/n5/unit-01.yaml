@@ -64,6 +64,9 @@ units:
           - ja.kanji.母
           - ja.kanji.大
           - ja.kanji.手
+          - ja.sentence.watashi-wa-nihonjin-sensei-desu
+          - ja.sentence.watashi-wa-gakusei-desu
+          - ja.sentence.watashi-wa-betonamujin-desu
 
 words:
   - key: ja.word.ohayougozaimasu

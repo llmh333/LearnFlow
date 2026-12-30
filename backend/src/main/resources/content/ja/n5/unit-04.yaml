@@ -98,6 +98,12 @@ units:
           - ja.kanji.八
           - ja.kanji.九
           - ja.kanji.十
+          - ja.sentence.ima-sanji
+          - ja.sentence.ima-yoji
+          - ja.sentence.ima-kuji
+          - ja.sentence.ima-shichiji-han
+          - ja.sentence.gogo-goji
+          - ja.sentence.hiru-ichiji
       - key: ja.n5.u04.l04
         title: 'Chữ Hán: thứ trong tuần'
         status: reviewed
@@ -108,6 +114,12 @@ units:
           - ja.kanji.木
           - ja.kanji.金
           - ja.kanji.土
+          - ja.sentence.kyou-getsuyoubi
+          - ja.sentence.kyou-kinyoubi
+          - ja.sentence.ashita-kayoubi
+          - ja.sentence.ashita-doyoubi
+          - ja.sentence.ashita-wa-mokuyoubi-desu
+          - ja.sentence.kinou-suiyoubi-deshita-ka
       - key: ja.n5.u04.l05
         title: 'Chữ Hán: giờ giấc'
         status: reviewed
@@ -118,6 +130,9 @@ units:
           - ja.kanji.午
           - ja.kanji.前
           - ja.kanji.後
+          - ja.sentence.gozen-kuji
+          - ja.sentence.gogo-goji
+          - ja.sentence.ima-sanji-han
 grammar:
   - key: ja.grammar.ima-ji-desu
     status: reviewed

@@ -78,6 +78,9 @@ units:
           - ja.kanji.車
           - ja.kanji.電
           - ja.kanji.道
+          - ja.sentence.atarashii-kuruma
+          - ja.sentence.hana-wa-kirei
+          - ja.sentence.ashita-wa-yasumi-desu-ka
       - key: ja.n5.u10.l04
         title: 'Ôn tập: Ngày nghỉ của Mai'
         status: reviewed

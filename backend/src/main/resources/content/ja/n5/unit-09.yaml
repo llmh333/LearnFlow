@@ -78,6 +78,9 @@ units:
           - ja.kanji.足
           - ja.kanji.年
           - ja.kanji.週
+          - ja.sentence.tomodachi-to-hanashimashita
+          - ja.sentence.senshuu-tomodachi-to-asobimashita
+          - ja.sentence.kyonen-nihon-e-ikimashita
 grammar:
   - key: ja.grammar.mashita
     status: reviewed
