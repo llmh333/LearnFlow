@@ -1,52 +1,62 @@
+import { spellEnglishNumbers } from './numbers'
+
 /**
  * Text checks for languages written with spaces between words (English, D73, D74). Pure.
  */
 
+/** Shortened words whose full form cannot be read off their letters. */
 const CONTRACTIONS: Record<string, string[]> = {
-  "don't": ['do', 'not'],
-  "doesn't": ['does', 'not'],
-  "didn't": ['did', 'not'],
-  "isn't": ['is', 'not'],
-  "aren't": ['are', 'not'],
-  "wasn't": ['was', 'not'],
-  "weren't": ['were', 'not'],
   "can't": ['can', 'not'],
   cannot: ['can', 'not'],
   "won't": ['will', 'not'],
-  "i'm": ['i', 'am'],
-  "you're": ['you', 'are'],
-  "we're": ['we', 'are'],
-  "they're": ['they', 'are'],
-  "it's": ['it', 'is'],
-  "he's": ['he', 'is'],
-  "she's": ['she', 'is'],
-  "that's": ['that', 'is'],
-  "what's": ['what', 'is'],
-  "i've": ['i', 'have'],
-  "i'll": ['i', 'will'],
-  "let's": ['let', 'us'],
+  "shan't": ['shall', 'not'],
+}
+
+/** What an ending can stand for; I'd is "I would" or "I had", and only the sentence tells which. */
+const ENDINGS: Record<string, string[]> = {
+  "'m": ['am'],
+  "'re": ['are'],
+  "'s": ['is', 'has', 'us'],
+  "'d": ['would', 'had'],
+  "'ll": ['will', 'shall'],
+  "'ve": ['have'],
+}
+
+/** The same word, a shortened ending counting as any of its full forms. */
+export function sameWord(a: string, b: string): boolean {
+  return a === b || !!ENDINGS[a]?.includes(b) || !!ENDINGS[b]?.includes(a)
 }
 
 /** Lower case, curly apostrophes made straight, spaces collapsed, ends trimmed. */
 function normalize(text: string): string {
-  return text.toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim()
+  return text
+    .toLowerCase()
+    .replace(/[‘’ʼ＇´`]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 /**
- * The words of a sentence, lower case, without punctuation, contractions spelled out
- * (`don't` = `do not`, D74).
+ * The words of a sentence, lower case, without punctuation, digits spelled out and contractions
+ * taken apart (`don't` = `do not`, `it's` = `it` + `'s`, D74). Compare them with {@link sameWord}.
  */
 export function wordsOf(text: string): string[] {
-  return normalize(text)
+  return spellEnglishNumbers(normalize(text))
     .replace(/[^\p{L}\p{N}' -]/gu, ' ')
     .split(/[\s-]+/)
     .map((w) => w.replace(/^'+|'+$/g, ''))
     .filter((w) => w.length > 0)
-    .flatMap((w) => CONTRACTIONS[w] ?? [w])
+    .flatMap(
+      (w) =>
+        CONTRACTIONS[w] ??
+        /^(.+)(?:n't)$/.exec(w)?.slice(1).concat('not') ?? [
+          ...(/^(.+)('(?:m|re|s|d|ll|ve))$/.exec(w)?.slice(1) ?? [w]),
+        ],
+    )
 }
 
 /** Sounds of thinking that recognition writes down; they are not part of what was said. */
-const FILLERS = new Set(['um', 'uh', 'er', 'erm', 'hmm'])
+export const FILLERS = new Set(['um', 'uh', 'er', 'erm', 'hmm'])
 
 /**
  * Shadowing score (D74, D114): the words of the sentence that were heard, in order (longest common
@@ -61,7 +71,7 @@ export function wordOverlapScore(heard: string, expected: string): number {
     let diagonal = 0
     for (let j = 1; j <= said.length; j++) {
       const above = row[j]
-      row[j] = word === said[j - 1] ? diagonal + 1 : Math.max(row[j], row[j - 1])
+      row[j] = sameWord(word, said[j - 1]) ? diagonal + 1 : Math.max(row[j], row[j - 1])
       diagonal = above
     }
   }
@@ -98,5 +108,5 @@ export function spacedPieces(text: string): string[] {
 export function sameWords(typed: string, expected: string): boolean {
   const a = wordsOf(typed)
   const b = wordsOf(expected)
-  return a.length > 0 && a.length === b.length && a.every((w, i) => w === b[i])
+  return a.length > 0 && a.length === b.length && a.every((w, i) => sameWord(w, b[i]))
 }

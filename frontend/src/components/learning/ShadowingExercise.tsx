@@ -7,7 +7,7 @@ import { PronounceButton } from '@/components/ui/PronounceButton'
 import { cn } from '@/lib/cn'
 import { useStudyLanguage } from '@/hooks/useLanguages'
 import { scoreBand, type ScoreBand } from '@/lib/japaneseText'
-import { speechScore, type SpeechScore } from '@/lib/speechScore'
+import { speechScore, type SpeechIssue, type SpeechScore } from '@/lib/speechScore'
 import {
   giveMicConsent,
   hasMicConsent,
@@ -23,6 +23,20 @@ const BAND_TEXT: Record<ScoreBand, string> = {
   good: 'Rất tốt!',
   close: 'Gần đúng rồi',
   retry: 'Thử lại nhé',
+}
+
+/** Why a transcript that matches most of the sentence is still not "very good". */
+const ISSUE_TEXT: Record<SpeechIssue, string> = {
+  negation: 'Phần phủ định khác câu mẫu nên nghĩa đã đổi. Nghe lại mẫu rồi nói lại nhé.',
+  number: 'Con số khác câu mẫu.',
+  grammar: 'Trợ từ, thì hoặc dạng từ khác câu mẫu.',
+}
+const MAX_CHANGES = 3
+
+function changeText({ expected, heard }: SpeechScore['changes'][number]): string {
+  if (!heard) return `Thiếu “${expected}”`
+  if (!expected) return `Thừa “${heard}”`
+  return `Câu mẫu là “${expected}”, máy nghe được “${heard}”`
 }
 
 const FAILURE_TEXT: Record<RecognitionFailure, string> = {
@@ -178,10 +192,18 @@ export function ShadowingExercise({
           <span className="text-sm text-slate-500">
             Nghe được: <span lang={study.code || undefined}>{heard.text}</span>
           </span>
-          {heard.reversed && (
-            <span className="max-w-md text-center text-sm font-semibold text-red-600">
-              Câu này thừa hoặc thiếu từ phủ định nên bị ngược nghĩa. Nghe lại mẫu rồi nói lại nhé.
-            </span>
+          {heard.issue && (
+            <Flex
+              vertical
+              gap={2}
+              align="center"
+              className="max-w-md text-center text-sm font-semibold text-red-600"
+            >
+              <span>{ISSUE_TEXT[heard.issue]}</span>
+              {heard.changes.slice(0, MAX_CHANGES).map((c, i) => (
+                <span key={i}>{changeText(c)}</span>
+              ))}
+            </Flex>
           )}
           <span className="text-xs text-slate-500">
             Điểm so lời máy nghe được với câu mẫu, không chấm giọng hay thanh điệu.

@@ -52,18 +52,6 @@ export function similarity(heard: string, expected: string): number {
   return Math.max(0, Math.round(100 * (1 - levenshtein(a, b) / Array.from(b).length)))
 }
 
-/**
- * Pronunciation score (D50): recognition often returns kanji, so the transcript is compared with
- * both the text and the reading and the better match counts.
- */
-export function pronunciationScore(
-  heard: string,
-  text: string,
-  reading: string | null | undefined,
-): number {
-  return Math.max(similarity(heard, text), reading ? similarity(heard, reading) : 0)
-}
-
 export type ScoreBand = 'good' | 'close' | 'retry'
 
 /** ≥ 80 good, 50–79 close, below 50 try again (D50). */
