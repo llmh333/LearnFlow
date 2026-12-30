@@ -87,6 +87,7 @@ class AIPromptsTest {
             assertThat(AIPrompts.correctSentence(language, "A1"))
                     .contains("copy it exactly as written")
                     .contains("always in Vietnamese")
+                    .contains("Each mistake is its own line")
                     .contains("\"topic\" in Vietnamese");
         }
     }
