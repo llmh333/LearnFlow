@@ -156,7 +156,8 @@ units:
           - en.sentence.no-it-is-not-as-heavy-as-that-bag
           - en.sentence.is-the-road-long
           - en.sentence.yes-it-is-the-longest-road-in-the-village
-          - en.sentence.this-book-is-easy-but-the-price-is-high
+          - en.sentence.this-game-is-easy
+          - en.sentence.the-price-is-high-but-the-food-is-good
 
 grammar:
   - key: en.grammar.comparative
@@ -567,11 +568,6 @@ sentences:
     source: ai
     text: "My brother is tall and thin."
     translationVi: "Anh trai tôi cao và gầy."
-  - key: en.sentence.this-book-is-easy-but-the-price-is-high
-    status: reviewed
-    source: ai
-    text: "This book is easy, but the price is high."
-    translationVi: "Quyển sách này dễ, nhưng giá cao."
   - key: en.sentence.task.a2.u03.5
     status: reviewed
     source: ai
@@ -582,6 +578,16 @@ sentences:
     source: ai
     text: "Train D is slower, but it is cheaper. I want train D."
     translationVi: "Tàu D chậm hơn nhưng rẻ hơn. Tôi chọn tàu D."
+  - key: en.sentence.the-price-is-high-but-the-food-is-good
+    status: reviewed
+    source: ai
+    text: "The price is high, but the food is good."
+    translationVi: "Giá cao nhưng đồ ăn ngon."
+  - key: en.sentence.this-game-is-easy
+    status: reviewed
+    source: ai
+    text: "This game is easy."
+    translationVi: "Trò chơi này dễ."
 
 passages:
   - key: en.passage.a2.u03.l01

@@ -16,7 +16,7 @@ units:
         - "Bạn bị đau đầu, còn chị gái thấy trong người không khoẻ. Nói cả hai điều."
         - "Khuyên chị gái nghỉ ngơi."
         - "Bác sĩ bắt chị uống thuốc, nhưng không bắt nằm viện. Nói lại hai điều đó cho chị."
-        - "Nghe bác sĩ nói. Việc nào bắt buộc, việc nào không cần, việc nào chỉ nên làm?"
+        - "Nghe bác sĩ nói với một bệnh nhân khác. Việc nào bắt buộc, việc nào không cần, việc nào chỉ nên làm?"
       listen:
         - en.sentence.task.a2.u05.6
       model:

@@ -145,6 +145,7 @@ units:
         title: Thích, muốn và hỏi đáp
         status: reviewed
         items:
+          - en.word.but
           - en.word.do
           - en.word.live
           - en.word.like
@@ -175,6 +176,7 @@ units:
           - en.sentence.i-work-at-a-school
           - en.sentence.do-you-like-your-job
           - en.sentence.yes-i-do-i-love-it
+          - en.sentence.i-like-tea-but-i-do-not-like-coffee
 
 grammar:
   - key: en.grammar.present-simple
@@ -645,6 +647,11 @@ sentences:
     source: ai
     text: "She watches TV on Sunday."
     translationVi: "Cô ấy xem ti vi vào Chủ nhật."
+  - key: en.sentence.i-like-tea-but-i-do-not-like-coffee
+    status: reviewed
+    source: ai
+    text: "I like tea, but I do not like coffee."
+    translationVi: "Tôi thích trà nhưng không thích cà phê."
 
 passages:
   - key: en.passage.a1.u05.l01

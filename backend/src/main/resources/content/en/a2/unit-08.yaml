@@ -16,7 +16,7 @@ units:
         - "Bạn nấu ăn cho bốn người, mỗi người một quả trứng. Trong bếp có một quả trứng, một ít sữa và quá nhiều đường."
         - "Nói thứ gì không đủ và cần mua thêm mấy quả trứng, thứ gì quá nhiều."
         - "Nói cần mua thêm vài quả cà chua và một ít nước ép, rồi hỏi xem sữa có đủ không."
-        - "Bạn có năm đô la. Nghe giá, rồi nói bạn có đủ tiền không."
+        - "Bạn có năm đô la. Nghe giá hai món, rồi nói bạn có đủ tiền mua cả hai không."
       listen:
         - en.sentence.task.a2.u08.5
       model:
@@ -489,7 +489,7 @@ sentences:
   - key: en.sentence.task.a2.u08.6
     status: reviewed
     source: ai
-    text: "We do not have enough eggs. We need three eggs."
+    text: "We do not have enough eggs. We need three more eggs."
     translationVi: "Chúng ta không có đủ trứng. Chúng ta cần thêm ba quả."
   - key: en.sentence.task.a2.u08.7
     status: reviewed

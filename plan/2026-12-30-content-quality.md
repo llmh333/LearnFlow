@@ -43,30 +43,30 @@
 
 ## Q3. Khung đánh giá
 
-- [ ] Câu hỏi ngữ pháp viết riêng trong YAML (`clozes`), dùng cho bài học, ôn tập, bài kiểm tra; test CI buộc mọi mẫu có câu
+- [x] Câu hỏi ngữ pháp viết riêng trong YAML (`clozes`), dùng cho bài học, ôn tập, bài kiểm tra; test CI buộc mọi mẫu có câu
       hỏi, hoặc nằm trong danh sách "đánh giá bằng tai" (thanh điệu, thanh mẫu).
-- [ ] Bài kiểm tra chương: mỗi mẫu ngữ pháp có một câu; không bù bằng câu ghép của mẫu khác mà không báo.
-- [ ] Nghe từ dễ nhầm cho cả từ có dạng viết Kanji khi chúng khác nhau ở độ dài hoặc âm ngắt.
-- [ ] Đoạn nghe trước khi đọc: ẩn chữ tới khi trả lời xong.
-- [ ] Xếp lớp và bài kiểm tra: ghi rõ kỹ năng chưa đánh giá khi tắt phần Nghe.
+- [x] Bài kiểm tra chương: mỗi mẫu ngữ pháp có một câu; không bù bằng câu ghép của mẫu khác mà không báo.
+- [x] Nghe từ dễ nhầm cho cả từ có dạng viết Kanji khi chúng khác nhau ở độ dài hoặc âm ngắt.
+- [x] Đoạn nghe trước khi đọc: ẩn chữ tới khi trả lời xong.
+- [x] Xếp lớp và bài kiểm tra: ghi rõ kỹ năng chưa đánh giá khi tắt phần Nghe.
 - [ ] Phương án đúng không dài nhất quá mức ngẫu nhiên: test CI theo khoá.
-- [ ] Nhiệm vụ cuối chương: ẩn dữ kiện chỉ được xem sau khi nghe.
+- [x] Nhiệm vụ cuối chương: ẩn dữ kiện chỉ được xem sau khi nghe.
 - [ ] Từ đơn lẻ trong bài (作る ở N5 U10 L02, bài A1 U06 L03) vẫn có câu hỏi: câu điền khuyết viết sẵn chứa từ đó (Q4); lần ôn
       đầu tiên đã hỏi nghĩa với phương án lấy từ cả cấp.
-- [ ] Lỗi tự tìm: câu sinh tự động cắt で ra khỏi です (おいしい＿＿す).
+- [x] Lỗi tự tìm: câu sinh tự động cắt で ra khỏi です (おいしい＿＿す).
 
 ## Q4. Từng khoá
 
 Mỗi khoá một PR: duyệt lại mọi unit (kể cả 17 unit "Giữ"), làm các mục dưới, rồi qua `content-reviewer`.
 
 ### Tiếng Anh A1
-- [ ] U01: câu đáp ngắn "Lan." cũng đúng; U03: watch danh từ và động từ; U05: đuôi -s; U07: between có câu trong bài;
+- [x] U01: câu đáp ngắn "Lan." cũng đúng; U03: watch danh từ và động từ; U05: đuôi -s; U07: between có câu trong bài;
       U09: sơ đồ, at the corner; U10: read hai âm.
-- [ ] U04 L01 17 thẻ; 1 mẫu chưa có câu điền (past simple); 43 thẻ chưa khớp câu cùng bài.
+- [x] U04 L01 17 thẻ; 1 mẫu chưa có câu điền (past simple); 43 thẻ chưa khớp câu cùng bài.
 ### Tiếng Anh A2
-- [ ] U01: is/are going to; U02: yet; U03: đổi thông số; U04: might và lời hứa; U05: feel, hai biển báo; U06: kể ngôi thứ nhất;
+- [x] U01: is/are going to; U02: yet; U03: đổi thông số; U04: might và lời hứa; U05: feel, hai biển báo; U06: kể ngôi thứ nhất;
       U07: for/since; U08: công thức cần mấy quả trứng; U09: bối cảnh lời mời; U10: the girl who.
-- [ ] 4 mẫu chưa có câu điền; nhiệm vụ có nghe (1/10).
+- [x] 4 mẫu chưa có câu điền; nhiệm vụ có nghe (1/10).
 ### Kana và N5
 - [ ] Kana U01, U02, U03, U05 (Giữ); U04: kiểu chữ シ／ツ, ソ／ン; U06: quy ước ー.
 - [ ] N5 U01, U03, U04, U06, U07, U10, U11, U13, U14, U17, U18, U19 (Củng cố); U02, U05, U08, U09, U12, U15, U16 (Giữ).

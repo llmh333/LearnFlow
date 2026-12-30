@@ -1770,3 +1770,13 @@ words:
     partOfSpeech: ["number"]
     level: "a1"
     note: "Viết tắt 5th; five đổi ve thành f."
+  - key: en.word.but
+    status: reviewed
+    source: ai
+    written: "but"
+    reading: "bʌt"
+    meaningsVi: ["nhưng"]
+    meaningsEn: ["but"]
+    partOfSpeech: ["conjunction"]
+    level: "a1"
+    note: "Nối hai ý trái nhau: I like tea, but I do not like coffee."

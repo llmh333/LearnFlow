@@ -13,7 +13,7 @@ units:
       - 'Hỏi đường và chỉ đường: "Turn left. Go straight. It is on the right."'
     task:
       steps:
-        - "Bạn đứng ở cuối đường, nhìn về phía trước. Đi thẳng, ngã rẽ thứ nhất ở ngân hàng, ngã rẽ thứ hai ở trường học. Ở ngân hàng, bên trái là bệnh viện, bên phải là công viên. Ở trường học, bên trái là bảo tàng, bên phải là khách sạn."
+        - "Bạn đứng ở đầu đường, nhìn về phía trước. Đi thẳng, ngã rẽ thứ nhất ở ngân hàng, ngã rẽ thứ hai ở trường học. Ở ngân hàng, bên trái là bệnh viện, bên phải là công viên. Ở trường học, bên trái là bảo tàng, bên phải là khách sạn."
         - "Nghe ba lời chỉ đường và nói mỗi lần đến đâu."
         - "Bạn vừa ra khỏi bảo tàng, đang nhìn về phía trường học. Tự chỉ đường quay về chỗ xuất phát."
       listen:

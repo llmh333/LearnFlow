@@ -450,7 +450,7 @@ sentences:
     status: reviewed
     source: ai
     text: "OK. Would you like some tea now?"
-    translationVi: "Được. Giờ bạn uống trà nhé?"
+    translationVi: "Không sao. Giờ bạn uống trà nhé?"
 
 passages:
   - key: en.passage.a2.u09.l01

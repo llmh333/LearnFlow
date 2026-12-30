@@ -156,7 +156,7 @@ grammar:
     source: ai
     pattern: S + am／is／are + V-ing
     meaningVi: S đang làm gì (ngay lúc nói)
-    explanationVi: "Thì hiện tại tiếp diễn nói việc đang xảy ra ngay lúc này: be + động từ thêm -ing. I am reading. She is singing. They are dancing. Chia be theo chủ ngữ: I am, he／she／it is, you／we／they are. Cách thêm -ing: thêm trực tiếp (talk → talking), bỏ e rồi thêm (dance → dancing), gấp đôi phụ âm cuối khi từ một âm tiết kết thúc bằng một nguyên âm + một phụ âm (run → running, swim → swimming, sit → sitting); có hai nguyên âm thì không gấp đôi (read → reading, sleep → sleeping). Phủ định: thêm not sau be."
+    explanationVi: "Thì hiện tại tiếp diễn nói việc đang xảy ra ngay lúc này: be + động từ thêm -ing. I am reading. She is singing. They are dancing. Chia be theo chủ ngữ: I am, he／she／it is, you／we／they are. Cách thêm -ing: thêm trực tiếp (talk → talking), bỏ e rồi thêm (dance → dancing), gấp đôi phụ âm cuối khi từ một âm tiết kết thúc bằng một nguyên âm + một phụ âm (run → running, swim → swimming, sit → sitting), trừ khi từ kết thúc bằng w, x, y (play → playing, snow → snowing); có hai nguyên âm thì không gấp đôi (read → reading, sleep → sleeping). Phủ định: thêm not sau be."
     level: a1
     examples:
       - en.sentence.she-is-singing
@@ -551,7 +551,7 @@ passages:
   - key: en.passage.a1.u08.l04
     lesson: en.a1.u08.l04
     kind: dialogue
-    title: "Mọi người đang làm gì?"
+    title: "Một ngày đẹp trời"
     gist:
       - 'Hai bạn nói mọi người đang làm gì'
       - 'Hai bạn đi tìm bọn trẻ'

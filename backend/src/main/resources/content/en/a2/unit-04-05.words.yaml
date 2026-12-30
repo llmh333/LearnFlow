@@ -235,7 +235,7 @@ words:
     meaningsEn: ["medicine"]
     partOfSpeech: ["noun"]
     level: "a1"
-    note: "take medicine = uống thuốc (không nói drink medicine)."
+    note: "take medicine = uống thuốc (thường không nói drink medicine)."
   - key: "en.word.exercise"
     status: reviewed
     source: "wiktionary"
