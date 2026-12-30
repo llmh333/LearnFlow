@@ -87,6 +87,9 @@ units:
           - ja.kanji.南
           - ja.kanji.北
           - ja.kanji.間
+          - ja.sentence.hako-no-naka-ni-neko-ga-imasu
+          - ja.sentence.tsukue-no-ue-ni-hon-ga-arimasu
+          - ja.sentence.heya-no-soto-ni-inu-ga-imasu
 grammar:
   - key: ja.grammar.aru-iru
     status: reviewed

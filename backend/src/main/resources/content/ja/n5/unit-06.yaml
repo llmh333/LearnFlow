@@ -108,6 +108,13 @@ units:
           - ja.kanji.少
           - ja.kanji.気
           - ja.kanji.名
+          - ja.sentence.omoshiroi-desu
+          - ja.sentence.takai-desu-ka
+          - ja.sentence.sensei-wa-genki
+          - ja.sentence.heya-wa-chiisai
+          - ja.sentence.ano-kuruma-wa-yasui
+          - ja.sentence.ano-kuruma-wa-furui
+          - ja.sentence.kono-machi-wa-yuumei
 grammar:
   - key: ja.grammar.i-adj
     status: reviewed

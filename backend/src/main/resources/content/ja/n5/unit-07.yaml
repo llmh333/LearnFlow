@@ -89,6 +89,12 @@ units:
           - ja.kanji.下
           - ja.kanji.買
           - ja.kanji.魚
+          - ja.sentence.gohyaku-en-desu
+          - ja.sentence.are-wa-sen-en-desu
+          - ja.sentence.ano-tokei-wa-ichiman-en-desu
+          - ja.sentence.mittsu-kaimasu
+          - ja.sentence.mise-wa-asoko-desu
+          - ja.sentence.watashi-wa-sakana-ga-kirai
 grammar:
   - key: ja.grammar.en-ikura
     status: reviewed

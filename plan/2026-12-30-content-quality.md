@@ -90,7 +90,19 @@ Mỗi khoá một PR: duyệt lại mọi unit (kể cả 17 unit "Giữ"), làm
 
 - [x] Kiểm lại ranh giới miễn phí (D109, D119) với số bài mới: A1 24/49 (49,0%), N5 49/99 (49,5%), HSK 1 10/22 (45,5%), Kana
       miễn phí hết. Vẫn sát "một nửa khoá" nên giữ nguyên. Phần khoá bài và thu tiền chưa có trong code (#196).
-- [ ] Chạy lại mọi phép đo của báo cáo trên `dev`, cập nhật `report/`, ghi PR, vấn đề còn lại, GO/NO-GO.
+- [x] Phát hiện khi đo lại: 12 bài chỉ có chữ Hán của N5 (U01–U10) không có câu nào, nên không có phần nghe, nói, đọc.
+      Thêm vào mỗi bài 3–7 câu đã học ở bài trước có chứa chữ đang học.
+- [x] Chạy lại mọi phép đo của báo cáo, cập nhật `report/`, ghi PR, vấn đề còn lại, GO/NO-GO (kết quả ở dưới).
+
+### Kết quả (2026-12-30)
+
+PR: #236, #237, #238, #239, #240, #241, #242, #243. Khoá học nay có 76 chương, 353 bài, 3.693 câu mẫu, 292 đoạn.
+
+**NO-GO cho việc mở bán gói 59.000đ.** Lỗi học liệu và lỗi chấm trong báo cáo đã xử lý xong, nhưng còn ba việc chặn:
+
+1. Chưa có gói, thanh toán và khoá bài trong code; kế hoạch SePay còn là bản nháp (#196).
+2. Chưa có người có chuyên môn duyệt nội dung (D93 (1)). Mọi lượt duyệt đến nay là của AI.
+3. Chưa thử với người học thật, chưa thử micro và giọng đọc trên điện thoại.
 
 ## Không làm, và lý do
 

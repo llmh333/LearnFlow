@@ -84,6 +84,10 @@ units:
           - ja.kanji.語
           - ja.kanji.子
           - ja.kanji.時
+          - ja.sentence.sore-wa-shinbun-desu-ka
+          - ja.sentence.sore-wa-jisho-desu
+          - ja.sentence.kore-wa-eigo-no-hon-desu
+          - ja.sentence.sono-tokei-wa-dare-no-desu-ka
   - key: ja.n5.u03
     course: ja.course.n5
     position: 4
@@ -156,6 +160,10 @@ units:
           - ja.kanji.社
           - ja.kanji.行
           - ja.kanji.国
+          - ja.sentence.watashi-no-kaisha-wa-asoko-desu
+          - ja.sentence.eki-wa-soko-desu
+          - ja.sentence.shokudou-wa-soko-desu
+          - ja.sentence.ginkou-wa-doko-desu-ka
 
 grammar:
   - key: ja.grammar.kore-wa-n-desu
