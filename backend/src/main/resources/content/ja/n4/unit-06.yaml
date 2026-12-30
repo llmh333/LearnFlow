@@ -374,10 +374,10 @@ sentences:
   - key: ja.sentence.n4.u06.l02.p3
     status: reviewed
     source: ai
-    text: "空を飛ぶ夢。楽しかったけど、少し怖かった。"
-    reading: "そらをとぶゆめ。たのしかったけど、すこしこわかった。"
-    furigana: "空[そら]を飛[と]ぶ夢[ゆめ]。楽[たの]しかったけど、少[すこ]し怖[こわ]かった。"
-    translationVi: "Mơ bay trên trời. Vui nhưng hơi sợ."
+    text: "夢の中で空を飛んだよ。楽しかったけど、少し怖かった。"
+    reading: "ゆめのなかでそらをとんだよ。たのしかったけど、すこしこわかった。"
+    furigana: "夢[ゆめ]の中[なか]で空[そら]を飛[と]んだよ。楽[たの]しかったけど、少[すこ]し怖[こわ]かった。"
+    translationVi: "Trong mơ mình bay trên trời. Vui nhưng hơi sợ."
   - key: ja.sentence.n4.u06.l02.p4
     status: reviewed
     source: ai
