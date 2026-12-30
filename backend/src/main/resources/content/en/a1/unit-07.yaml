@@ -13,9 +13,13 @@ units:
       - 'Hỏi và chỉ nơi chốn: "Where is the bank? It is near the park."'
     task:
       steps:
-        - 'Phòng A xếp thành hàng: [giường] [đèn] [bàn làm việc]. Có một con mèo dưới giường.'
-        - 'Phòng B xếp thành hàng: [bàn làm việc] [giường] [cửa]. Có hai chiếc ghế gần bàn.'
-        - 'Tả từng phòng để người nghe nhận ra đó là phòng nào.'
+        - "Phòng A xếp thành hàng: [giường] [đèn] [bàn làm việc]. Có một con mèo dưới giường."
+        - "Phòng B xếp thành hàng: [bàn làm việc] [giường] [cửa]. Có hai chiếc ghế gần bàn."
+        - "Tả từng phòng để người nghe nhận ra đó là phòng nào."
+        - "Nghe tả phòng C rồi vẽ lại: bàn làm việc, giường, cửa sổ và cái túi nằm ở đâu?"
+      listen:
+        - en.sentence.task.a1.u07.5
+        - en.sentence.task.a1.u07.6
       model:
         - en.sentence.task.a1.u07.1
         - en.sentence.task.a1.u07.2
@@ -98,6 +102,8 @@ units:
           - en.sentence.no-they-are-not
           - en.sentence.look-they-are-here-near-the-phone
           - en.sentence.thank-you
+          - en.sentence.the-lamp-is-between-the-bed-and-the-desk
+          - en.sentence.the-chair-is-between-the-door-and-the-window
       - key: en.a1.u07.l04
         title: Nơi chốn trong thành phố
         status: reviewed
@@ -134,11 +140,7 @@ grammar:
     source: ai
     pattern: there is + a／an + N ・ there are + N ・ there is／are + not + any + N ・ is／are + there + N
     meaningVi: có một N ・ có nhiều N ・ không có N nào ・ có N không?
-    explanationVi: >-
-      There is / there are dùng để nói có cái gì ở đâu. Danh từ số ít hoặc không đếm được đi với there
-      is: There is a bed in the room. Danh từ số nhiều đi với there are: There are two chairs. Phủ
-      định thêm not (any): There is not a sofa. There are not any chairs. Câu hỏi đưa be lên đầu: Is
-      there a garden? Are there any books? Trả lời: Yes, there is. / No, there are not.
+    explanationVi: "There is / there are dùng để nói có cái gì ở đâu. Danh từ số ít hoặc không đếm được đi với there is: There is a bed in the room. Danh từ số nhiều đi với there are: There are two chairs. Khi liệt kê nhiều vật, be thường theo danh từ đứng ngay sau: There is a bed and a desk. Phủ định thêm not (any): There is not a sofa. There are not any chairs. Câu hỏi đưa be lên đầu: Is there a garden? Are there any books? Trả lời: Yes, there is. / No, there are not."
     level: a1
     examples:
       - en.sentence.there-is-a-bed-in-the-room
@@ -385,7 +387,7 @@ sentences:
     status: reviewed
     source: ai
     text: No, they are not.
-    translationVi: Không, không phải.
+    translationVi: "Không, chúng không ở đó."
   - key: en.sentence.look-they-are-here-near-the-phone
     status: reviewed
     source: ai
@@ -461,6 +463,26 @@ sentences:
     source: ai
     text: Thank you, Lan.
     translationVi: Cảm ơn bạn, Lan.
+  - key: en.sentence.the-lamp-is-between-the-bed-and-the-desk
+    status: reviewed
+    source: ai
+    text: "The lamp is between the bed and the desk."
+    translationVi: "Chiếc đèn ở giữa giường và bàn làm việc."
+  - key: en.sentence.the-chair-is-between-the-door-and-the-window
+    status: reviewed
+    source: ai
+    text: "The chair is between the door and the window."
+    translationVi: "Chiếc ghế ở giữa cửa ra vào và cửa sổ."
+  - key: en.sentence.task.a1.u07.5
+    status: reviewed
+    source: ai
+    text: "There is a desk between the bed and the window."
+    translationVi: "Có một chiếc bàn làm việc ở giữa giường và cửa sổ."
+  - key: en.sentence.task.a1.u07.6
+    status: reviewed
+    source: ai
+    text: "There is a bag under the desk."
+    translationVi: "Có một cái túi dưới bàn làm việc."
 
 passages:
   - key: en.passage.a1.u07.l01

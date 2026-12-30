@@ -43,8 +43,6 @@ units:
           - en.word.eleven
           - en.word.twelve
           - en.word.twenty
-          - en.word.thirty
-          - en.word.hundred
           - en.word.how
           - en.word.age
           - en.grammar.how-old
@@ -54,12 +52,12 @@ units:
           - en.sentence.the-bag-is-ten-dollars
           - en.sentence.how-old-are-you
           - en.sentence.i-am-twenty-years-old
-          - en.sentence.my-father-is-thirty-years-old
           - en.sentence.how-old-is-your-sister
           - en.sentence.she-is-twelve-years-old
-          - en.sentence.the-book-is-a-hundred-years-old
+          - en.sentence.four-five-six-seven
+          - en.sentence.eight-nine-ten-eleven
       - key: en.a1.u04.l05
-        title: 'Số từ 13 đến 99'
+        title: "Số từ 13 đến 100"
         status: reviewed
         items:
           - en.word.thirteen
@@ -69,12 +67,14 @@ units:
           - en.word.seventeen
           - en.word.eighteen
           - en.word.nineteen
+          - en.word.thirty
           - en.word.forty
           - en.word.fifty
           - en.word.sixty
           - en.word.seventy
           - en.word.eighty
           - en.word.ninety
+          - en.word.hundred
           - en.grammar.compound-numbers
           - en.sentence.i-have-thirteen-books
           - en.sentence.the-book-is-thirty-dollars
@@ -88,6 +88,9 @@ units:
           - en.sentence.they-have-seventeen-books-and-nineteen-bags
           - en.sentence.my-grandmother-is-seventy-years-old
           - en.sentence.my-grandfather-is-ninety-years-old
+          - en.sentence.my-grandfather-is-sixty-years-old
+          - en.sentence.my-father-is-thirty-years-old
+          - en.sentence.the-book-is-a-hundred-years-old
       - key: en.a1.u04.l02
         title: Mấy giờ rồi?
         status: reviewed
@@ -176,6 +179,9 @@ units:
           - en.sentence.it-is-september-now
           - en.sentence.it-is-february-now
           - en.sentence.the-party-is-in-october
+          - en.sentence.i-am-at-home-in-april-and-may
+          - en.sentence.the-party-is-in-march
+          - en.sentence.it-is-june-now
       - key: en.a1.u04.l06
         title: 'Ngày và sinh nhật'
         status: reviewed
@@ -241,17 +247,13 @@ grammar:
     examples:
       - en.sentence.how-old-are-you
       - en.sentence.i-am-twenty-years-old
-      - en.sentence.my-father-is-thirty-years-old
+      - en.sentence.she-is-twelve-years-old
   - key: en.grammar.what-time
     status: reviewed
     source: ai
     pattern: what time + is + N ・ it is + N + o'clock ・ it is + N + past + N ・ it is + half past + N
     meaningVi: Mấy giờ rồi? ・ Bây giờ là N giờ
-    explanationVi: >-
-      Hỏi giờ: What time is it? Trả lời: It is + số + o'clock cho giờ chẵn (three o'clock). Số phút +
-      past + giờ cho phút từ 1 đến 29: ten past five (5 giờ 10). Rưỡi nói half past: half past seven
-      (7 giờ rưỡi). Chủ ngữ it ở đây không có nghĩa "nó", chỉ là chủ ngữ giả vì tiếng Anh câu nào cũng
-      cần chủ ngữ. Nói giờ của một sự kiện dùng at: The class is at nine o'clock.
+    explanationVi: "Hỏi giờ: What time is it? Trả lời: It is + số + o'clock cho giờ chẵn (three o'clock). Số phút + past + giờ cho phút từ 1 đến 29: ten past five (5 giờ 10). Rưỡi nói half past: half past seven (7 giờ rưỡi). Chủ ngữ it ở đây không có nghĩa \"nó\", chỉ là chủ ngữ giả vì câu tiếng Anh cần có chủ ngữ (trừ câu mệnh lệnh, như Wait a minute). Nói giờ của một sự kiện dùng at: The class is at nine o'clock."
     level: a1
     examples:
       - en.sentence.what-time-is-it
@@ -276,13 +278,7 @@ grammar:
     source: ai
     pattern: my birthday is + in + Month ・ my birthday is + on + Month + N ・ when is + N
     meaningVi: Sinh nhật tôi vào tháng/ngày … ・ … khi nào?
-    explanationVi: >-
-      Nói tháng dùng in: in May. Nói ngày cụ thể dùng on và số thứ tự: on March fifth (ngày 5 tháng Ba).
-      Đây là cách nói kiểu Mỹ, tháng trước ngày sau; người Anh thường nói the fifth of March. Số thứ tự:
-      first (1), second (2), third (3) học riêng; các số khác thêm -th: fourth, sixth, tenth; fifth đổi ve
-      thành f. Số chục đổi y thành ie rồi thêm -th: twentieth (20), thirtieth (30). Số ghép chỉ đổi phần
-      cuối: twenty-first (21), twenty-second (22). Hỏi thời điểm bằng When is + danh từ: When is your
-      birthday? Tên tháng viết hoa.
+    explanationVi: "Nói tháng dùng in: in May. Nói ngày cụ thể dùng on và số thứ tự: on March fifth (ngày 5 tháng Ba). Đây là cách nói kiểu Mỹ, tháng trước ngày sau; người Anh thường nói the fifth of March. Số thứ tự: first (1), second (2), third (3) học riêng; các số khác thường thêm -th: fourth, sixth, tenth. Chú ý chính tả: fifth và twelfth đổi ve thành f, eighth chỉ thêm h, ninth bỏ e. Số chục đổi y thành ie rồi thêm -th: twentieth (20), thirtieth (30). Số ghép chỉ đổi phần cuối: twenty-first (21), twenty-second (22). Hỏi thời điểm bằng When is + danh từ: When is your birthday? Tên tháng viết hoa."
     level: a1
     examples:
       - en.sentence.my-birthday-is-in-may
@@ -513,8 +509,8 @@ sentences:
   - key: en.sentence.my-father-is-thirty-years-old
     status: reviewed
     source: ai
-    text: My father is thirty years old.
-    translationVi: Bố tôi ba mươi tuổi.
+    text: "My teacher is thirty years old."
+    translationVi: "Giáo viên của tôi ba mươi tuổi."
   - key: en.sentence.how-old-is-your-sister
     status: reviewed
     source: ai
@@ -584,7 +580,7 @@ sentences:
     status: reviewed
     source: ai
     text: Wait a minute.
-    translationVi: Đợi một phút.
+    translationVi: "Đợi một chút."
   - key: en.sentence.what-day-is-it-today
     status: reviewed
     source: ai
@@ -745,6 +741,36 @@ sentences:
     source: ai
     text: It is eleven o'clock.
     translationVi: Bây giờ là mười một giờ.
+  - key: en.sentence.four-five-six-seven
+    status: reviewed
+    source: ai
+    text: "Four, five, six, seven!"
+    translationVi: "Bốn, năm, sáu, bảy!"
+  - key: en.sentence.eight-nine-ten-eleven
+    status: reviewed
+    source: ai
+    text: "Eight, nine, ten, eleven!"
+    translationVi: "Tám, chín, mười, mười một!"
+  - key: en.sentence.my-grandfather-is-sixty-years-old
+    status: reviewed
+    source: ai
+    text: "My grandfather is sixty years old."
+    translationVi: "Ông tôi sáu mươi tuổi."
+  - key: en.sentence.i-am-at-home-in-april-and-may
+    status: reviewed
+    source: ai
+    text: "I am at home in April and May."
+    translationVi: "Tôi ở nhà vào tháng Tư và tháng Năm."
+  - key: en.sentence.the-party-is-in-march
+    status: reviewed
+    source: ai
+    text: "The party is in March."
+    translationVi: "Bữa tiệc vào tháng Ba."
+  - key: en.sentence.it-is-june-now
+    status: reviewed
+    source: ai
+    text: "It is June now."
+    translationVi: "Bây giờ là tháng Sáu."
 
 passages:
   - key: en.passage.a1.u04.l04

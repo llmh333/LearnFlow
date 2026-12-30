@@ -84,6 +84,7 @@ units:
           - en.sentence.i-was-sleeping-i-had-a-dream
           - en.sentence.were-you-there
           - en.sentence.yes-i-was-there
+          - en.sentence.do-not-cry
       - key: en.a2.u06.l04
         title: Cảm xúc
         status: reviewed
@@ -244,7 +245,7 @@ sentences:
     status: reviewed
     source: ai
     text: There was a noise.
-    translationVi: Có một tiếng ồn.
+    translationVi: "Có một tiếng động."
   - key: en.sentence.later-we-went-home
     status: reviewed
     source: ai
@@ -334,7 +335,7 @@ sentences:
     status: reviewed
     source: ai
     text: It hurt.
-    translationVi: Nó đau.
+    translationVi: "Chỗ đó bị đau."
   - key: en.sentence.i-had-a-dream
     status: reviewed
     source: ai
@@ -480,6 +481,11 @@ sentences:
     source: ai
     text: Yes. They caught him.
     translationVi: Rồi. Họ đã bắt được hắn.
+  - key: en.sentence.do-not-cry
+    status: reviewed
+    source: ai
+    text: "Do not cry."
+    translationVi: "Đừng khóc."
 
 passages:
   - key: en.passage.a2.u06.l01

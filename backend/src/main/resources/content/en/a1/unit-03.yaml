@@ -15,9 +15,12 @@ units:
       - 'Tả được đồ vật bằng màu và kích cỡ, tính từ đứng trước danh từ: "a small red bag".'
     task:
       steps:
-        - 'Trên tay bạn có một quyển sách. Đằng xa có một chiếc ô. Trên bàn cạnh bạn có hai quả trứng. Đằng xa có ba cái hộp.'
-        - 'Hỏi và trả lời về cả bốn nhóm đồ vật, chú ý gần hay xa, một hay nhiều.'
-        - 'Nói rằng bạn có một chiếc đồng hồ đeo tay.'
+        - "Trên tay bạn có một quyển sách. Đằng xa có một chiếc ô. Trên bàn cạnh bạn có hai quả trứng. Đằng xa có ba cái hộp."
+        - "Hỏi và trả lời về cả bốn nhóm đồ vật, chú ý gần hay xa, một hay nhiều."
+        - "Nói rằng bạn có một chiếc đồng hồ đeo tay."
+        - "Nghe một người nói về hai cái túi. Túi của người đó thế nào, túi của bạn thế nào?"
+      listen:
+        - en.sentence.task.a1.u03.5
       model:
         - en.sentence.task.a1.u03.1
         - en.sentence.task.a1.u03.2
@@ -43,6 +46,8 @@ units:
           - en.sentence.it-is-a-book
           - en.sentence.tatoeba-413821
           - en.sentence.tatoeba-55769
+          - en.sentence.this-is-a-table-and-this-is-a-chair
+          - en.sentence.it-is-my-bag
       - key: en.a1.u03.l02
         title: Cái này hay cái kia?
         status: reviewed
@@ -60,6 +65,7 @@ units:
           - en.sentence.is-that-your-phone
           - en.sentence.tatoeba-13091267
           - en.sentence.that-is-a-computer
+          - en.sentence.is-that-a-door-no-it-is-a-window
       - key: en.a1.u03.l03
         title: Nhiều đồ vật
         status: reviewed
@@ -100,6 +106,7 @@ units:
           - en.sentence.this-is-a-new-phone
           - en.sentence.the-bag-is-red
           - en.sentence.what-color-is-the-bag
+          - en.sentence.my-pen-is-blue-and-your-pen-is-green
 
 grammar:
   - key: en.grammar.what-is-this
@@ -394,6 +401,31 @@ sentences:
     source: ai
     text: Her phone is white.
     translationVi: Điện thoại của cô ấy màu trắng.
+  - key: en.sentence.this-is-a-table-and-this-is-a-chair
+    status: reviewed
+    source: ai
+    text: "This is a table, and this is a chair."
+    translationVi: "Đây là một cái bàn, còn đây là một cái ghế."
+  - key: en.sentence.it-is-my-bag
+    status: reviewed
+    source: ai
+    text: "It is my bag."
+    translationVi: "Đó là cái túi của tôi."
+  - key: en.sentence.is-that-a-door-no-it-is-a-window
+    status: reviewed
+    source: ai
+    text: "Is that a door? No, it is a window."
+    translationVi: "Kia có phải cửa ra vào không? Không, đó là cửa sổ."
+  - key: en.sentence.my-pen-is-blue-and-your-pen-is-green
+    status: reviewed
+    source: ai
+    text: "My pen is blue, and your pen is green."
+    translationVi: "Bút của tôi màu xanh dương, còn bút của bạn màu xanh lá."
+  - key: en.sentence.task.a1.u03.5
+    status: reviewed
+    source: ai
+    text: "My bag is small and blue. Your bag is big and red."
+    translationVi: "Túi của tôi nhỏ và màu xanh dương. Túi của bạn to và màu đỏ."
 
 passages:
   - key: en.passage.a1.u03.l01

@@ -13,14 +13,18 @@ units:
       - 'Kể được một trải nghiệm ngắn về núi, hồ, lễ hội hay buổi hòa nhạc.'
     task:
       steps:
-        - 'Hỏi một người bạn đã từng leo núi chưa. Người đó trả lời là rồi.'
-        - 'Hỏi tiếp là khi nào, và trả lời bằng một mốc cụ thể.'
-        - 'Viết hai câu về một trải nghiệm của bạn, câu đầu không nêu thời điểm, câu sau có nêu.'
+        - "Hỏi một người bạn đã từng leo núi chưa. Người đó trả lời là rồi."
+        - "Hỏi tiếp là khi nào, và trả lời bằng một mốc cụ thể."
+        - "Viết hai câu về một trải nghiệm của bạn, câu đầu không nêu thời điểm, câu sau có nêu."
+        - "Nghe Mark trả lời. Mark đã làm việc gì rồi, việc gì chưa làm?"
+      listen:
+        - en.sentence.task.a2.u02.5
       model:
         - en.sentence.have-you-ever-climbed-a-mountain
         - en.sentence.task.a2.u02.2
         - en.sentence.task.a2.u02.3
         - en.sentence.task.a2.u02.4
+        - en.sentence.task.a2.u02.6
     status: reviewed
     lessons:
       - key: en.a2.u02.l01
@@ -100,6 +104,8 @@ units:
           - en.sentence.lan-has-lost-her-bag
           - en.sentence.she-has-tried-three-times
           - en.sentence.she-has-not-seen-it-yet
+          - en.sentence.have-you-tried-this-soup
+          - en.sentence.try-this-soup-it-is-good
       - key: en.a2.u02.l05
         title: Động vật và bầu trời
         status: reviewed
@@ -179,12 +185,7 @@ grammar:
     source: ai
     pattern: Have／Has + S + ever + V3 ・ S + have／has + never + V3
     meaningVi: S đã bao giờ V chưa? ・ S chưa bao giờ V
-    explanationVi: >-
-      Hỏi về kinh nghiệm: Have you ever climbed a mountain? Ever đứng giữa have／has và V3, nghĩa là
-      “từng, bao giờ”. Trả lời ngắn: Yes, I have. / No, I have not. Nói chưa bao giờ: I have never
-      been to Japan. Never đã mang nghĩa phủ định nên không thêm not. Lưu ý: Have you ever…? hỏi về cả
-      cuộc đời của người nghe, không hỏi một lúc cụ thể. Gone khác been: She has gone to the lake
-      nghĩa là cô ấy vẫn ở đó; been dùng khi đã đến và về rồi.
+    explanationVi: "Hỏi về kinh nghiệm: Have you ever climbed a mountain? Ever đứng giữa have／has và V3, nghĩa là “từng, bao giờ”. Trả lời ngắn: Yes, I have. / No, I have not. Nói chưa bao giờ: I have never been to Japan. Never đã mang nghĩa phủ định nên không thêm not. Lưu ý: Have you ever…? hỏi về cả cuộc đời của người nghe, không hỏi một lúc cụ thể. Gone khác been: She has gone to the lake nghĩa là cô ấy đang ở đó hoặc đang trên đường đến đó, chưa về; been dùng khi đã đến và về rồi."
     level: a2
     examples:
       - en.sentence.have-you-ever-climbed-a-mountain
@@ -195,10 +196,7 @@ grammar:
     source: ai
     pattern: S + have／has + already + V3 ・ S + have／has + not + V3 + yet ・ Have／Has + S + V3 + yet
     meaningVi: S đã V rồi ・ S chưa V ・ S đã V chưa?
-    explanationVi: >-
-      Already (đã … rồi) đứng giữa have／has và V3: I have already seen it. Yet dùng ở cuối câu phủ
-      định (chưa) và câu hỏi (đã … chưa): The concert has not started yet. Has the festival started
-      yet? Trả lời ngắn: Yes, it has. / Not yet. Lưu ý: không dùng yet trong câu khẳng định.
+    explanationVi: "Already (đã … rồi) đứng giữa have／has và V3: I have already seen it. Yet dùng ở cuối câu phủ định (chưa) và câu hỏi (đã … chưa): The concert has not started yet. Has the festival started yet? Trả lời ngắn: Yes, it has. / Not yet. Trong mẫu hiện tại hoàn thành này, yet dùng ở câu hỏi và câu phủ định, còn câu khẳng định thì dùng already."
     level: a2
     examples:
       - en.sentence.i-have-already-seen-the-concert
@@ -280,7 +278,7 @@ sentences:
     status: reviewed
     source: ai
     text: Yes, I have.
-    translationVi: Có, tôi đã.
+    translationVi: "Rồi."
   - key: en.sentence.no-i-have-not
     status: reviewed
     source: ai
@@ -399,13 +397,13 @@ sentences:
   - key: en.sentence.he-has-tried-he-has-lost
     status: reviewed
     source: ai
-    text: He has tried. He has lost.
-    translationVi: Anh ấy đã thử. Anh ấy đã thua.
+    text: "He has lost three times."
+    translationVi: "Anh ấy đã thua ba lần."
   - key: en.sentence.we-have-not-lost-our-bags
     status: reviewed
     source: ai
     text: We have not lost our bags.
-    translationVi: Chúng tôi chưa làm mất túi.
+    translationVi: "Chúng tôi không làm mất túi."
   - key: en.sentence.lan-has-lost-her-bag
     status: reviewed
     source: ai
@@ -414,8 +412,8 @@ sentences:
   - key: en.sentence.she-has-tried-three-times
     status: reviewed
     source: ai
-    text: She has tried three times.
-    translationVi: Cô ấy đã thử ba lần.
+    text: "She has called the station three times."
+    translationVi: "Cô ấy đã gọi cho nhà ga ba lần."
   - key: en.sentence.she-has-not-seen-it-yet
     status: reviewed
     source: ai
@@ -541,6 +539,26 @@ sentences:
     source: ai
     text: No, we have never won.
     translationVi: Chưa, chúng tôi chưa bao giờ thắng.
+  - key: en.sentence.have-you-tried-this-soup
+    status: reviewed
+    source: ai
+    text: "Have you tried this soup?"
+    translationVi: "Bạn đã thử món súp này chưa?"
+  - key: en.sentence.try-this-soup-it-is-good
+    status: reviewed
+    source: ai
+    text: "Try this soup. It is good."
+    translationVi: "Thử món súp này đi. Ngon lắm."
+  - key: en.sentence.task.a2.u02.5
+    status: reviewed
+    source: ai
+    text: "I have already visited the museum, but I have not seen the concert yet."
+    translationVi: "Tôi đã thăm bảo tàng rồi, nhưng chưa xem buổi hòa nhạc."
+  - key: en.sentence.task.a2.u02.6
+    status: reviewed
+    source: ai
+    text: "I have visited Hue. I went there last year."
+    translationVi: "Tôi đã từng đến Huế. Tôi đến đó năm ngoái."
 
 passages:
   - key: en.passage.a2.u02.l01
@@ -616,7 +634,7 @@ passages:
       - 'Lan mua một chiếc túi mới'
       - 'Lan tìm thấy túi của bạn'
       - 'Một người tả thành phố của mình'
-    question: 'Lan đã thử tìm mấy lần?'
+    question: "Lan đã gọi cho nhà ga mấy lần?"
     answers:
       - 'Ba lần'
       - 'Một lần'

@@ -13,9 +13,12 @@ units:
       - 'Kể một chuyến đi ngắn với các từ journey, tourist, beach, adventure.'
     task:
       steps:
-        - 'Bạn định đi Huế bằng chuyến tàu 8 giờ. Người bạn định đi Đà Nẵng bằng chuyến tàu 10 giờ.'
-        - 'Hỏi người bạn sẽ đi đâu, đi lúc mấy giờ và đi chuyến tàu nào.'
-        - 'Hai người thống nhất đi cùng một chuyến.'
+        - "Bạn định đi Huế bằng chuyến tàu 8 giờ. Người bạn định đi Đà Nẵng bằng chuyến tàu 10 giờ. Cả hai chuyến đều dừng ở Huế và Đà Nẵng."
+        - "Hỏi người bạn sẽ đi đâu, đi lúc mấy giờ và đi chuyến tàu nào."
+        - "Hai người thống nhất đi cùng một chuyến."
+        - "Nghe kế hoạch thứ Bảy. Họ định làm gì, còn cô ấy định làm gì? Kể lại, chú ý is và are."
+      listen:
+        - en.sentence.task.a2.u01.6
       model:
         - en.sentence.task.a2.u01.1
         - en.sentence.task.a2.u01.2
@@ -223,8 +226,8 @@ sentences:
   - key: en.sentence.task.a2.u01.4
     status: reviewed
     source: ai
-    text: 'I am going to take the train at ten.'
-    translationVi: 'Tôi định đi chuyến tàu lúc mười giờ.'
+    text: "I am going to go to Da Nang. I am going to take the train at ten."
+    translationVi: "Tôi định đi Đà Nẵng. Tôi định đi chuyến tàu lúc mười giờ."
   - key: en.sentence.task.a2.u01.5
     status: reviewed
     source: ai
@@ -369,7 +372,7 @@ sentences:
     status: reviewed
     source: ai
     text: I want to pack my bag now.
-    translationVi: Bây giờ tôi muốn soạn túi.
+    translationVi: "Bây giờ tôi muốn xếp đồ vào túi."
   - key: en.sentence.the-beach-is-near-the-hotel
     status: reviewed
     source: ai
@@ -399,7 +402,7 @@ sentences:
     status: reviewed
     source: ai
     text: Tonight she is going to pack her bag.
-    translationVi: Tối nay cô ấy sẽ soạn túi.
+    translationVi: "Tối nay cô ấy sẽ xếp đồ vào túi."
   - key: en.sentence.the-journey-is-a-big-adventure
     status: reviewed
     source: ai
@@ -565,6 +568,11 @@ sentences:
     source: ai
     text: Tomorrow we are going to take a boat to an island.
     translationVi: Ngày mai chúng tôi sẽ đi thuyền ra một hòn đảo.
+  - key: en.sentence.task.a2.u01.6
+    status: reviewed
+    source: ai
+    text: "They are going to visit a museum on Saturday, but she is going to stay at the hotel."
+    translationVi: "Thứ Bảy họ định đi thăm bảo tàng, còn cô ấy định ở lại khách sạn."
 
 passages:
   - key: en.passage.a2.u01.l01
