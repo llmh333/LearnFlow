@@ -125,6 +125,10 @@ grammar:
       - ja.sentence.n4.u11.l01.1
       - ja.sentence.n4.u11.l01.2
       - ja.sentence.n4.u11.l01.3
+    clozes:
+      - "早く[行こう|行くよう|行きよう|行くな]。"
+      - "お腹が空いたね。何か[食べよう|食べおう|食べろう|食べるな]。"
+      - "花火を見に[行こう|行きよう|行くな|行った]よ。"
   - key: ja.grammar.you-to-omotte-imasu
     status: reviewed
     source: ai
@@ -146,6 +150,9 @@ grammar:
     examples:
       - ja.sentence.n4.u11.l03.1
       - ja.sentence.n4.u11.l03.2
+    clozes:
+      - "大学で経済を[勉強するつもりです|勉強しています|勉強しました|勉強してください]。"
+      - "今年は国へ[帰らない|帰る|帰って|帰りません]つもりです。"
   - key: ja.grammar.yotei
     status: reviewed
     source: ai
@@ -156,6 +163,8 @@ grammar:
     examples:
       - ja.sentence.n4.u11.l03.3
       - ja.sentence.n4.u11.l03.4
+    clozes:
+      - "会議は三時から[の予定|予定|だ予定|な予定]です。"
   - key: ja.grammar.koto-ni-narimashita
     status: reviewed
     source: ai
@@ -176,6 +185,10 @@ grammar:
       - ja.sentence.n4.u11.l04.1
       - ja.sentence.n4.u11.l04.2
       - ja.sentence.n4.u11.l04.3
+    clozes:
+      - "このケーキを食べて[みて|しまって|おいて|いて]ください。"
+      - "日本の映画を見て[みたい|しまいたい|おきたい|あげたい]です。"
+      - "新しい店へ行って[みました|おきました|しまいました|くれました]。"
 sentences:
   - key: ja.sentence.task.n4.u11.1
     status: reviewed

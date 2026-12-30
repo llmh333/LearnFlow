@@ -121,6 +121,10 @@ grammar:
       - ja.sentence.n4.u08.l01.1
       - ja.sentence.n4.u08.l01.2
       - ja.sentence.n4.u08.l01.3
+    clozes:
+      - "私は漢字が少し[読めます|読みます|読まれます|読みたいです]。"
+      - "弟は五百メートル[泳げます|泳ぎます|泳がれます|泳がせます]。"
+      - "明日は早く[来られません|来ません|来れば|来ませんか]。"
   - key: ja.grammar.miemasu-kikoemasu
     status: reviewed
     source: ai
@@ -143,6 +147,8 @@ grammar:
       - ja.sentence.n4.u08.l03.1
       - ja.sentence.n4.u08.l03.2
       - ja.sentence.n4.u08.l03.3
+    clozes:
+      - "日本語が[話せる|話せて|話した|話せます]ようになりました。"
   - key: ja.grammar.shika
     status: reviewed
     source: ai
@@ -154,6 +160,10 @@ grammar:
       - ja.sentence.n4.u08.l04.1
       - ja.sentence.n4.u08.l04.2
       - ja.sentence.n4.u08.l04.3
+    clozes:
+      - "財布に百円[しか|だけ|が|も]ありません。"
+      - "昨日は三時間しか[寝ませんでした|寝ました|寝ます|寝たいです]。"
+      - "席は一つしか[残っていません|残っています|残りました|残ります]。"
   - key: ja.grammar.dake
     status: reviewed
     source: ai
@@ -164,6 +174,9 @@ grammar:
     examples:
       - ja.sentence.n4.u08.l04.4
       - ja.sentence.n4.u08.l04.5
+    clozes:
+      - "これ[だけ|しか|まで|より]ください。"
+      - "日曜日[だけ|しか|から|より]休みます。"
 sentences:
   - key: ja.sentence.task.n4.u08.1
     status: reviewed

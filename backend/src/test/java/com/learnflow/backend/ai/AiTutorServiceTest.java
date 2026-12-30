@@ -383,7 +383,8 @@ class AiTutorServiceTest {
                 .thenReturn(Optional.of(conversation));
         when(messageRepository.findByConversation_IdOrderByCreatedAtAsc(1L)).thenReturn(List.of());
         GrammarItemResponse wa =
-                new GrammarItemResponse(7L, "ja.grammar.wa", "N は", "là", null, "N5", List.of());
+                new GrammarItemResponse(
+                        7L, "ja.grammar.wa", "N は", "là", null, "N5", List.of(), List.of());
         when(contextBuilder.build(USER_ID, "ja"))
                 .thenReturn(
                         new LearnerContext("ja", "N5", null, List.of(), List.of(wa), List.of()));

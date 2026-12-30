@@ -314,6 +314,18 @@ describe('listening to single words (D114)', () => {
     expect(question.options).toHaveLength(4)
   })
 
+  it('asks a word written in kanji only against its look-alike, and first', () => {
+    const words = [
+      word(1, 'ja', null, 'おばあさん'),
+      word(2, 'ja', '伯母さん', 'おばさん'),
+      word(3, 'ja', '学校', 'がっこう'),
+      ...['ねこ', 'いぬ', 'うみ', 'さくら'].map((r, i) => word(10 + i, 'ja', null, r)),
+    ]
+    const asked = listen(words).map((e) => e.answer)
+    expect(asked.slice(0, 2).sort()).toEqual(['おばあさん', 'おばさん'].sort())
+    expect(asked).not.toContain('がっこう')
+  })
+
   it('sets a word of a sounds lesson against the sound it is mixed up with, and never has it spoken', () => {
     const item = (id: number, text: string, reading: string) => ({
       ...sentence(id, text, reading, `nghĩa ${id}`),
@@ -333,6 +345,8 @@ describe('listening to single words (D114)', () => {
     )
     const questions = listen(words)
     expect(questions.find((e) => e.answer === 'thirteen')!.options).toContain('thirty')
+    // Its twin need not be in the lesson: thirty is taught four lessons before thirteen.
+    expect(questions.find((e) => e.answer === 'forty')!.options).toContain('fourteen')
     expect(questions.some((e) => e.options.includes('ten'))).toBe(false)
   })
 })
@@ -354,6 +368,19 @@ describe('passage questions (D115)', () => {
 
   it('asks nothing when the passage has no questions', () => {
     expect(questions({ gist: [], question: null, answers: [] })).toEqual([])
+  })
+
+  it('asks about a listening passage by ear, before showing its text (D122)', () => {
+    const l = lesson()
+    const parts = buildSkillParts({ ...l, passage: { ...l.passage!, kind: 'LISTENING' } })
+    expect(parts[0].skill).toBe('LISTENING')
+    expect(parts[0].exercises.slice(0, 3).map((e) => [e.kind, e.skill])).toEqual([
+      ['passageChoice', 'LISTENING'],
+      ['passageChoice', 'LISTENING'],
+      ['passage', 'LISTENING'],
+    ])
+    const reading = parts.find((p) => p.skill === 'READING')!
+    expect(reading.exercises.some((e) => 'passage' in e)).toBe(false)
   })
 
   it('marks a passage as review only when the lesson teaches nothing new', () => {

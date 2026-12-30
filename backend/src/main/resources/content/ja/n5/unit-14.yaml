@@ -203,6 +203,10 @@ grammar:
       - ja.sentence.kinou-no-eiga-wa-yokatta-desu
       - ja.sentence.natsuyasumi-wa-nagakatta-desu
       - ja.sentence.iie-amari-atsukunakatta-desu
+    clozes:
+      - "昨日の映画は[よかった|いかった|いいでした|よくなかった]です。"
+      - "夏休みは[長かった|長いでした|長でした|長くなかった]です。"
+      - "いいえ、あまり[暑くなかった|暑かった|暑いなかった|暑いじゃなかった]です。"
   - key: ja.grammar.wa-ga-adj
     status: reviewed
     source: ai
@@ -234,6 +238,9 @@ grammar:
     examples:
       - ja.sentence.nemui-desu-kara-nemasu
       - ja.sentence.tomodachi-ni-aimashita-kara-ureshii-desu
+    clozes:
+      - "眠いです[から|まで|が|か]、寝ます。"
+      - "友達に会いました[から|まで|が|か]、うれしいです。"
   - key: ja.grammar.ga-kedo
     status: reviewed
     source: ai

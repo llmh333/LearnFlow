@@ -122,6 +122,9 @@ grammar:
       - ja.sentence.n4.u09.l01.1
       - ja.sentence.n4.u09.l01.2
       - ja.sentence.n4.u09.l01.3
+    clozes:
+      - "友達に引っ越しを手伝って[もらいました|くれました|あげました|みました]。"
+      - "先生に日本人の友達を紹介して[もらいました|くれました|あげました|おきました]。"
   - key: ja.grammar.te-kuremasu
     status: reviewed
     source: ai
@@ -132,6 +135,9 @@ grammar:
     examples:
       - ja.sentence.n4.u09.l02.1
       - ja.sentence.n4.u09.l02.2
+    clozes:
+      - "知らない人が財布を拾って[くれました|もらいました|あげました|みました]。"
+      - "友達が私を励まして[くれました|もらいました|あげました|おきました]。"
   - key: ja.grammar.te-kurete
     status: reviewed
     source: ai
@@ -142,6 +148,8 @@ grammar:
     examples:
       - ja.sentence.n4.u09.l02.3
       - ja.sentence.n4.u09.l02.4
+    clozes:
+      - "早く来てくれて、[よかった|おめでとう|お願いします|ください]。"
   - key: ja.grammar.te-agemasu
     status: reviewed
     source: ai
@@ -152,6 +160,9 @@ grammar:
     examples:
       - ja.sentence.n4.u09.l03.1
       - ja.sentence.n4.u09.l03.2
+    clozes:
+      - "妹に絵本を読んで[あげました|くれました|もらいました|しまいました]。"
+      - "友達に町を案内して[あげました|くれました|もらいました|みました]。"
   - key: ja.grammar.mashouka
     status: reviewed
     source: ai
@@ -162,6 +173,9 @@ grammar:
     examples:
       - ja.sentence.n4.u09.l03.3
       - ja.sentence.n4.u09.l03.4
+    clozes:
+      - "窓を[開けましょうか|開けませんか|開けてください|開けましたか]。"
+      - "駅まで[送りましょうか|送りましたか|送ってください|送ってもらいますか]。"
   - key: ja.grammar.te-kudasaimasenka
     status: reviewed
     source: ai
@@ -173,6 +187,10 @@ grammar:
       - ja.sentence.n4.u09.l04.1
       - ja.sentence.n4.u09.l04.2
       - ja.sentence.n4.u09.l04.3
+    clozes:
+      - "すみませんが、写真を撮って[くださいませんか|あげましょうか|もいいですか|みませんか]。"
+      - "この文章をチェックして[いただけませんか|いただきませんか|もいいですか|あげませんか]。"
+      - "もう少しゆっくり[話してくださいませんか|話しましょうか|話してもいいですか|話したいですか]。"
 sentences:
   - key: ja.sentence.task.n4.u09.1
     status: reviewed

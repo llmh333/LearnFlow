@@ -126,6 +126,10 @@ grammar:
       - ja.sentence.n4.u04.l01.1
       - ja.sentence.n4.u04.l01.2
       - ja.sentence.n4.u04.l01.3
+    clozes:
+      - "マイさんは漢字を[読む|読み|読んで|読みます]ことができます。"
+      - "祖母は自転車に[乗る|乗り|乗って|乗ります]ことができません。"
+      - "ここで切符を[買う|買い|買って|買いる]ことができます。"
   - key: ja.grammar.koto-ga-dekimasu
     status: reviewed
     source: ai
@@ -147,6 +151,9 @@ grammar:
     examples:
       - ja.sentence.n4.u04.l01.4
       - ja.sentence.n4.u04.l01.5
+    clozes:
+      - "この漢字の[読み方|読む方|読んで方|読みます方]を教えてください。"
+      - "機械の[使い方|使う方|使って方|使った方]が分かりません。"
   - key: ja.grammar.mae-ni
     status: reviewed
     source: ai
@@ -158,6 +165,8 @@ grammar:
       - ja.sentence.n4.u04.l02.1
       - ja.sentence.n4.u04.l02.2
       - ja.sentence.n4.u04.l02.3
+    clozes:
+      - "旅行[の前に|前に|の後で|するの前に]、計画を作ります。"
   - key: ja.grammar.shumi-koto
     status: reviewed
     source: ai
@@ -178,6 +187,9 @@ grammar:
     examples:
       - ja.sentence.n4.u04.l03.3
       - ja.sentence.n4.u04.l03.4
+    clozes:
+      - "音楽を[聞きながら|聞くながら|聞いてながら|聞いてから]勉強します。"
+      - "[歩き|歩く|歩いて|歩いた]ながらスマホを見ないでください。"
   - key: ja.grammar.koto-ni-shimasu
     status: reviewed
     source: ai

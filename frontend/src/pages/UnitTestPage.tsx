@@ -98,6 +98,11 @@ export function UnitTestPage() {
               </li>
             ))}
           </ul>
+          {silent && (
+            <p className="text-center text-sm text-slate-600 dark:text-slate-300">
+              Bạn đã tắt phần Nghe nên kết quả này chưa nói gì về khả năng nghe.
+            </p>
+          )}
           <Button
             type="button"
             variant="primary"

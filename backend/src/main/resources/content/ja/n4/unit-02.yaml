@@ -143,6 +143,9 @@ grammar:
     examples:
       - ja.sentence.n4.u02.l03.1
       - ja.sentence.n4.u02.l03.2
+    clozes:
+      - "朝起きて、顔を[洗って|洗った|洗う|洗いて]、ご飯を食べます。"
+      - "駅で[降りて|降りた|降りる|降って]、バスに乗り換えます。"
   - key: ja.grammar.te-kara
     status: reviewed
     source: ai
@@ -153,6 +156,9 @@ grammar:
     examples:
       - ja.sentence.n4.u02.l03.3
       - ja.sentence.n4.u02.l03.4
+    clozes:
+      - "手を[洗ってから|洗ったから|洗うから|洗いながら]、ご飯を食べてください。"
+      - "準備を[してから|したから|するから|しないで]、出かけます。"
   - key: ja.grammar.te-imasu-joutai
     status: reviewed
     source: ai
@@ -164,6 +170,10 @@ grammar:
       - ja.sentence.n4.u02.l04.1
       - ja.sentence.n4.u02.l04.2
       - ja.sentence.n4.u02.l04.3
+    clozes:
+      - "私は東京に[住んでいます|住みます|住みました|住んでください]。"
+      - "兄は市役所に[勤めています|勤めます|勤めましょう|勤めてください]。"
+      - "姉は[結婚しています|結婚します|結婚しましょう|結婚しません]。"
   - key: ja.grammar.kute-de
     status: reviewed
     source: ai
@@ -174,6 +184,9 @@ grammar:
     examples:
       - ja.sentence.n4.u02.l04.4
       - ja.sentence.n4.u02.l04.5
+    clozes:
+      - "この店は[安くて|安いで|安で|安いくて]、おいしいです。"
+      - "田中さんは[真面目で|真面目くて|真面目なで|真面目て]、親切です。"
 sentences:
   - key: ja.sentence.task.n4.u02.1
     status: reviewed

@@ -94,6 +94,10 @@ grammar:
       - ja.sentence.ocha-wo-nomitai-desu
       - ja.sentence.pan-ga-tabetai-desu
       - ja.sentence.mizu-wo-nomitaku-nai-desu
+    clozes:
+      - "お茶を[飲みたい|飲みますたい|飲むたい|飲みました]です。"
+      - "パンが[食べたい|食べますたい|食べるたい|食べました]です。"
+      - "水を[飲みたくない|飲みたい|飲みません|飲みたいない]です。"
   - key: ja.grammar.hoshii-ga
     status: reviewed
     source: ai
@@ -116,6 +120,10 @@ grammar:
       - ja.sentence.issho-ni-eiga-wo-mimasen-ka
       - ja.sentence.ocha-wo-nomimasen-ka
       - ja.sentence.ashita-issho-ni-eiga-wo-mimasen-ka
+    clozes:
+      - "一緒に映画を[見ませんか|見ました|見ません|見ましたか]。"
+      - "お茶を[飲みませんか|飲みました|飲みません|飲みましたか]。"
+      - "明日、一緒に映画を[見ませんか|見ません|見ました|見ませんでした]。"
   - key: ja.grammar.mashou
     status: reviewed
     source: ai
@@ -128,6 +136,10 @@ grammar:
       - ja.sentence.issho-ni-ikimashou
       - ja.sentence.issho-ni-tabemashou
       - ja.sentence.mimashou
+    clozes:
+      - "一緒に[行きましょう|行きました|行きません|行くましょう]。"
+      - "一緒に[食べましょう|食べました|食べません|食べるましょう]。"
+      - "はい、[見ましょう|見ました|見ません|見るましょう]。"
 sentences:
   - key: ja.sentence.task.n5.u10.1
     status: reviewed

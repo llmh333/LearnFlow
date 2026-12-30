@@ -6,10 +6,11 @@ import { useStudyLanguage } from '@/hooks/useLanguages'
 import { sameWords } from '@/lib/englishText'
 import { soundsTheSame } from '@/lib/japaneseText'
 import { readingLang } from '@/lib/languages'
-import { spokenText } from '@/lib/speech'
+import { isSpeechSupported, spokenText } from '@/lib/speech'
 import { MeaningPrompt } from './KanaPrompt'
 import { PassageLines } from './PassageLines'
 import { PassageReader } from './PassageReader'
+import { PlayAllButton } from './PlayAllButton'
 import { SentenceBuilder } from './SentenceBuilder'
 import { ShadowingExercise } from './ShadowingExercise'
 import { TypingAnswer } from './TypingAnswer'
@@ -53,8 +54,18 @@ export function SkillExerciseView({
     case 'passageChoice':
       return (
         <ChoiceQuestion
-          prompt={<PassageLines passage={exercise.passage} />}
-          instruction={exercise.instruction}
+          prompt={
+            exercise.skill === 'LISTENING' && isSpeechSupported() ? (
+              <PlayAllButton passage={exercise.passage} label="Nghe cả đoạn" />
+            ) : (
+              <PassageLines passage={exercise.passage} />
+            )
+          }
+          instruction={
+            exercise.skill === 'LISTENING'
+              ? `Nghe rồi trả lời. ${exercise.instruction}`
+              : exercise.instruction
+          }
           options={exercise.options}
           answer={exercise.answer}
           onAnswer={scored}

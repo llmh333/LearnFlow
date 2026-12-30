@@ -118,6 +118,10 @@ grammar:
       - ja.sentence.n4.u07.l01.1
       - ja.sentence.n4.u07.l01.2
       - ja.sentence.n4.u07.l01.3
+    clozes:
+      - "背広を[着ている|着ています|着ているの|着て]人は部長です。"
+      - "これは母が[作った|作りました|作ったの|作って]ケーキです。"
+      - "京都で[撮った|撮りました|撮ったの|撮って]写真を見せてください。"
   - key: ja.grammar.toki
     status: reviewed
     source: ai
@@ -139,6 +143,8 @@ grammar:
     examples:
       - ja.sentence.n4.u07.l03.1
       - ja.sentence.n4.u07.l03.2
+    clozes:
+      - "私は[歩くのが|歩くが|歩いてのが|歩きのが]好きです。"
   - key: ja.grammar.no-wo
     status: reviewed
     source: ai
@@ -160,6 +166,10 @@ grammar:
       - ja.sentence.n4.u07.l04.1
       - ja.sentence.n4.u07.l04.2
       - ja.sentence.n4.u07.l04.3
+    clozes:
+      - "[もう|まだ|あまり|たまに]申し込みましたか。"
+      - "荷物は[まだ|もう|よく|これから]届いていません。"
+      - "大学の手続きは[もう|まだ|あまり|これから]終わりました。"
 sentences:
   - key: ja.sentence.task.n4.u07.1
     status: reviewed

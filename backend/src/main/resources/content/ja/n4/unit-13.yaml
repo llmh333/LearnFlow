@@ -128,6 +128,8 @@ grammar:
       - ja.sentence.n4.u13.l01.1
       - ja.sentence.n4.u13.l01.2
       - ja.sentence.n4.u13.l01.3
+    clozes:
+      - "窓が[開いて|開けて|開きて|開く]います。"
   - key: ja.grammar.te-arimasu
     status: reviewed
     source: ai
@@ -139,6 +141,9 @@ grammar:
       - ja.sentence.n4.u13.l02.1
       - ja.sentence.n4.u13.l02.2
       - ja.sentence.n4.u13.l02.3
+    clozes:
+      - "壁にポスターが貼って[あります|います|おきます|みます]。"
+      - "掲示板に予定が書いて[あります|います|おきます|しまいます]。"
   - key: ja.grammar.te-okimasu
     status: reviewed
     source: ai
@@ -150,6 +155,10 @@ grammar:
       - ja.sentence.n4.u13.l03.1
       - ja.sentence.n4.u13.l03.2
       - ja.sentence.n4.u13.l03.3
+    clozes:
+      - "友達が来る前に、部屋を掃除して[おきます|もらいます|みます|くれます]。"
+      - "ビールを冷やして[おいて|しまって|みて|くれて]ください。"
+      - "暑いですから、冷房をつけて[おきましょう|しまいましょう|みましょうか|くれましょう]。"
   - key: ja.grammar.te-shimaimashita
     status: reviewed
     source: ai
@@ -161,6 +170,10 @@ grammar:
       - ja.sentence.n4.u13.l04.1
       - ja.sentence.n4.u13.l04.2
       - ja.sentence.n4.u13.l04.3
+    clozes:
+      - "お皿を割って[しまいました|おきました|みました|くれました]。"
+      - "電車を間違えて[しまいました|おきました|みました|あげました]。"
+      - "宿題は全部やって[しまいました|みました|いません|くれました]。"
   - key: ja.grammar.mama
     status: reviewed
     source: ai
@@ -170,6 +183,8 @@ grammar:
     level: n4
     examples:
       - ja.sentence.n4.u13.l04.4
+    clozes:
+      - "テレビをつけた[まま|ので|から|ながら]、寝てしまいました。"
 sentences:
   - key: ja.sentence.task.n4.u13.1
     status: reviewed

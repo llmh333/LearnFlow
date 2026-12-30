@@ -147,6 +147,10 @@ grammar:
       - en.sentence.i-visited-my-grandmother-yesterday
       - en.sentence.we-went-to-the-park-last-week
       - en.sentence.she-called-me-two-days-ago
+    clozes:
+      - "I [visited|visit|visiting|am visiting] my grandmother yesterday."
+      - "We [went|go|goed|are going] to the park last week."
+      - "She [called|calls|calling|is calling] me two days ago."
   - key: en.grammar.did-questions
     status: reviewed
     source: ai

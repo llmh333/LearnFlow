@@ -243,6 +243,9 @@ grammar:
     examples:
       - ja.sentence.kyonen-ane-ga-kekkon-shimashita
       - ja.sentence.natsuyasumi-ni-ryokou-wo-shimasu
+    clozes:
+      - "去年、姉が[結婚しました|結婚です|結婚ました|結婚します]。"
+      - "夏休みに旅行を[します|です|ます|行きます]。"
   - key: ja.grammar.kara-kimashita
     status: reviewed
     source: ai
@@ -253,6 +256,9 @@ grammar:
     examples:
       - ja.sentence.watashi-wa-betonamu-kara-kimashita
       - ja.sentence.kare-wa-chuugoku-kara-kimashita
+    clozes:
+      - "私はベトナム[から|まで|へ|に]来ました。"
+      - "彼は中国[から|まで|へ|に]来ました。"
 sentences:
   - key: ja.sentence.task.n5.u11.2
     status: reviewed

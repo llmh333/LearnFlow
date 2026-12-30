@@ -142,6 +142,10 @@ grammar:
       - ja.sentence.n4.u19.l01.1
       - ja.sentence.n4.u19.l01.2
       - ja.sentence.n4.u19.l01.3
+    clozes:
+      - "今から[出かける|出かけた|出かけている|出かけて]ところです。"
+      - "今、支度を[している|した|して|しない]ところです。"
+      - "今、改札を[出た|出る|出て|出ない]ところです。"
   - key: ja.grammar.ta-bakari
     status: reviewed
     source: ai
@@ -153,6 +157,8 @@ grammar:
       - ja.sentence.n4.u19.l02.1
       - ja.sentence.n4.u19.l02.2
       - ja.sentence.n4.u19.l02.3
+    clozes:
+      - "私は先月、[入社した|入社する|入社して|入社している]ばかりです。"
   - key: ja.grammar.hajimeru-owaru
     status: reviewed
     source: ai
@@ -164,6 +170,10 @@ grammar:
       - ja.sentence.n4.u19.l03.1
       - ja.sentence.n4.u19.l03.2
       - ja.sentence.n4.u19.l03.3
+    clozes:
+      - "昨日、この小説を[読み始めました|読んで始めました|読む始めました|読み終わりました]。"
+      - "レポートを[書き終わりました|書いて終わりました|書き始めました|書き続けました]。"
+      - "山道を三時間[歩き続けました|歩いて続けました|歩き始めました|歩き終わりました]。"
   - key: ja.grammar.te-iku-kuru
     status: reviewed
     source: ai
@@ -175,6 +185,10 @@ grammar:
       - ja.sentence.n4.u19.l03.4
       - ja.sentence.n4.u19.l03.5
       - ja.sentence.n4.u19.l03.6
+    clozes:
+      - "町の人口が増えて[きました|いきます|おきました|あげました]。"
+      - "子供の数は減って[いく|きた|おく|みる]でしょう。"
+      - "ちょっと飲み物を買って[きます|おきます|しまいます|あげます]。"
   - key: ja.grammar.ka-douka
     status: reviewed
     source: ai
@@ -185,6 +199,9 @@ grammar:
     examples:
       - ja.sentence.task.n4.u19.2
       - ja.sentence.n4.u19.l04.2
+    clozes:
+      - "田中さんが来る[かどうか|どうか|とどうか|ので]、分かりません。"
+      - "サイズが合う[かどうか|どうか|とどうか|のに]、着てみてください。"
   - key: ja.grammar.gimonshi-ka
     status: reviewed
     source: ai
@@ -195,6 +212,9 @@ grammar:
     examples:
       - ja.sentence.n4.u19.l04.3
       - ja.sentence.n4.u19.l04.4
+    clozes:
+      - "会議は何時に[始まるか|始まるかどうか|始まると|始まるのに]、教えてください。"
+      - "どこに[置いたか|置いたかどうか|置いたと|置いたので]、忘れました。"
   - key: ja.grammar.baai
     status: reviewed
     source: ai
@@ -215,6 +235,8 @@ grammar:
     examples:
       - ja.sentence.n4.u19.l05.1
       - ja.sentence.n4.u19.l05.2
+    clozes:
+      - "夏休みの[間に|までに|まで|より]、レポートを書きました。"
   - key: ja.grammar.demo-gimonshi
     status: reviewed
     source: ai

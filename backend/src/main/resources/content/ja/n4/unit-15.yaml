@@ -146,6 +146,10 @@ grammar:
       - ja.sentence.n4.u15.l01.1
       - ja.sentence.n4.u15.l01.2
       - ja.sentence.n4.u15.l01.3
+    clozes:
+      - "熱がある[ので|のに|まで|ながら]、今日は休みます。"
+      - "道が渋滞している[ので|のに|まで|ながら]、少し遅れます。"
+      - "日曜日[なので|ので|だので|なのに]、銀行は休みです。"
   - key: ja.grammar.noni
     status: reviewed
     source: ai
@@ -157,6 +161,10 @@ grammar:
       - ja.sentence.n4.u15.l02.1
       - ja.sentence.n4.u15.l02.2
       - ja.sentence.n4.u15.l02.3
+    clozes:
+      - "薬を飲んだ[のに|ので|から|たら]、熱が下がりません。"
+      - "日曜日[なのに|のに|なので|だから]、仕事があります。"
+      - "一生懸命練習した[のに|ので|から|とき]、負けました。"
   - key: ja.grammar.tame-ni
     status: reviewed
     source: ai
@@ -168,6 +176,8 @@ grammar:
       - ja.sentence.n4.u15.l03.1
       - ja.sentence.n4.u15.l03.2
       - ja.sentence.n4.u15.l03.3
+    clozes:
+      - "健康の[ために|ように|までに|ところに]、毎日歩いています。"
   - key: ja.grammar.you-ni
     status: reviewed
     source: ai
@@ -178,6 +188,9 @@ grammar:
     examples:
       - ja.sentence.n4.u15.l04.1
       - ja.sentence.n4.u15.l04.2
+    clozes:
+      - "[忘れない|忘れる|忘れた|忘れて]ように、メモします。"
+      - "よく聞こえる[ように|ために|のに|まで]、大きい声で話してください。"
   - key: ja.grammar.you-ni-shimasu
     status: reviewed
     source: ai
@@ -188,6 +201,9 @@ grammar:
     examples:
       - ja.sentence.n4.u15.l04.3
       - ja.sentence.n4.u15.l04.4
+    clozes:
+      - "できるだけ野菜を食べる[ようにしています|ようになりました|ことがあります|かもしれません]。"
+      - "授業に[遅れない|遅れる|遅れて|遅れた]ようにしてください。"
   - key: ja.grammar.te-riyuu
     status: reviewed
     source: ai
@@ -200,6 +216,11 @@ grammar:
       - ja.sentence.n4.u15.l05.2
       - ja.sentence.n4.u15.l05.3
       - ja.sentence.n4.u15.l05.10
+    clozes:
+      - "ニュースを[聞いて|聞くて|聞きて|聞いても]、びっくりしました。"
+      - "母の声を[聞いて|聞いても|聞きに|聞くのに]、安心しました。"
+      - "台風[で|に|を|まで]電車が止まりました。"
+      - "犬が[死んで|死にて|死んだら|死んでも]、とても悲しかったです。"
   - key: ja.grammar.shi
     status: reviewed
     source: ai
@@ -208,6 +229,10 @@ grammar:
     explanationVi: "Nêu lý do, thường ngụ ý còn lý do khác. Có thể kể nhiều lý do: 安いし、おいしいし; cũng có thể chỉ nêu một: もう遅いし、帰りましょう. Trước し là thể thường; tính từ な／danh từ thêm だ: 静かだし. Hay đi với それに."
     level: n4
     examples: [ja.sentence.n4.u15.l05.4, ja.sentence.n4.u15.l05.5, ja.sentence.n4.u15.l05.9]
+    clozes:
+      - "この店は安い[し|と|だ|まで]、おいしいし、よく来ます。"
+      - "もう遅いし、雨も降っている[し|のに|と|まで]、帰りましょう。"
+      - "もう遅い[し|のに|と|まで]、帰りましょう。"
 sentences:
   - key: ja.sentence.task.n4.u15.1
     status: reviewed

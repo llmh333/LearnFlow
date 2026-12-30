@@ -21,6 +21,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "grammar_point")
@@ -68,6 +70,11 @@ public class GrammarPoint {
             inverseJoinColumns = @JoinColumn(name = "sentence_id"))
     @OrderColumn(name = "position")
     private List<ExampleSentence> examples = new ArrayList<>();
+
+    /** Written clozes of the examples (D122), {@code GrammarCloze.parse} notation. */
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(nullable = false, columnDefinition = "text[]")
+    private List<String> clozes = new ArrayList<>();
 
     public GrammarPoint(String contentKey) {
         this.contentKey = contentKey;

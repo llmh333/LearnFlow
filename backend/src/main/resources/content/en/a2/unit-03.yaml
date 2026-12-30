@@ -168,6 +168,10 @@ grammar:
       - en.sentence.the-train-is-quicker-than-the-bus
       - en.sentence.my-room-is-quieter-than-your-room
       - en.sentence.this-hotel-is-more-comfortable-than-that-hotel
+    clozes:
+      - "The train is [quicker|quick|quickest|more quick] than the bus."
+      - "My room is quieter [than|as|that|of] your room."
+      - "This hotel is [more comfortable|comfortabler|most comfortable|comfortable] than that hotel."
   - key: en.grammar.superlative
     status: reviewed
     source: ai
@@ -198,6 +202,10 @@ grammar:
       - en.sentence.my-room-is-as-quiet-as-your-room
       - en.sentence.this-street-is-not-as-crowded-as-the-market
       - en.sentence.the-bike-is-as-quick-as-the-bus
+    clozes:
+      - "My room is [as quiet as|quieter than|as quiet than|quiet as] your room."
+      - "This street is [not as crowded as|as crowded as|more crowded than|not crowded than] the market."
+      - "The bike is as [quick|quicker|quickest|more quick] as the bus."
 
 sentences:
   - key: en.sentence.task.a2.u03.1
