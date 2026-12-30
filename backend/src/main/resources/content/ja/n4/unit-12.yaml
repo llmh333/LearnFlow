@@ -146,6 +146,10 @@ grammar:
       - ja.sentence.n4.u12.l01.1
       - ja.sentence.n4.u12.l01.2
       - ja.sentence.n4.u12.l01.3
+    clozes:
+      - "夜、雪が降る[かもしれません|はずです|つもりです|ことにします]。"
+      - "田中さんは来ない[かもしれません|はずです|つもりです|そうです]。"
+      - "もしかしたら、病気[かもしれません|だかもしれません|つもりです|にします]。"
   - key: ja.grammar.sou-you
     status: reviewed
     source: ai
@@ -157,6 +161,10 @@ grammar:
       - ja.sentence.n4.u12.l02.1
       - ja.sentence.n4.u12.l02.2
       - ja.sentence.n4.u12.l02.3
+    clozes:
+      - "このりんごは[甘そう|甘いそう|甘くそう|甘みたい]です。"
+      - "今にも雨が[降りそうです|降るそうです|降ったそうです|降っています]。"
+      - "祖母は[元気そう|元気だそう|元気なそう|元気よう]でした。"
   - key: ja.grammar.sou-densetsu
     status: reviewed
     source: ai
@@ -168,6 +176,10 @@ grammar:
       - ja.sentence.n4.u12.l03.1
       - ja.sentence.n4.u12.l03.2
       - ja.sentence.n4.u12.l03.3
+    clozes:
+      - "天気予報によると、明日は[雪だそう|雪そう|雪なそう|雪のそう]です。"
+      - "隣の町で火事が[あったそう|ありそう|あっそう|あってそう]です。"
+      - "ニュースによると、警官が泥棒を[捕まえたそう|捕まえそう|捕まえてそう|捕まえるそう]です。"
   - key: ja.grammar.ni-yoru-to
     status: reviewed
     source: ai
@@ -188,6 +200,9 @@ grammar:
     examples:
       - ja.sentence.n4.u12.l04.1
       - ja.sentence.n4.u12.l04.2
+    clozes:
+      - "誰か[来たようです|来てようです|来るつもりです|来てください]。"
+      - "隣の家は[留守みたいです|留守だみたいです|留守なみたいです|留守つもりです]。"
   - key: ja.grammar.you-na
     status: reviewed
     source: ai
@@ -198,6 +213,8 @@ grammar:
     examples:
       - ja.sentence.n4.u12.l04.3
       - ja.sentence.n4.u12.l04.4
+    clozes:
+      - "まるで夢の[ような|そうな|らしい|ように]一日でした。"
   - key: ja.grammar.hazu
     status: reviewed
     source: ai
@@ -209,6 +226,10 @@ grammar:
       - ja.sentence.n4.u12.l05.1
       - ja.sentence.n4.u12.l05.2
       - ja.sentence.n4.u12.l05.3
+    clozes:
+      - "荷物は今日届く[はず|つもり|こと|まま]です。"
+      - "田中さんはこの話を知っている[はず|つもり|ところ|まま]です。"
+      - "あの人がうそを言う[はずがありません|つもりがありません|ことにしました|かもしれません]。"
   - key: ja.grammar.rashii
     status: reviewed
     source: ai
@@ -219,6 +240,9 @@ grammar:
     examples:
       - ja.sentence.n4.u12.l05.4
       - ja.sentence.n4.u12.l05.5
+    clozes:
+      - "今日は春[らしい|そうな|のそうな|だそう]天気です。"
+      - "あの店は来月[閉まるらしいです|閉まるつもりです|閉まってください|閉まったことがあります]。"
 sentences:
   - key: ja.sentence.task.n4.u12.1
     status: reviewed

@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
-import { useStudyLanguage } from '@/hooks/useLanguages'
+import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Alert, Flex, Radio, Segmented, Spin } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
+import { PlayAllButton } from '@/components/learning/PlayAllButton'
 import type { ExerciseResult } from '@/components/learning/SkillPartRunner'
 import { PracticeResults } from '@/components/practice/PracticeResults'
 import { RoleplayChat } from '@/components/practice/RoleplayChat'
 import { useDialogues, useFinishPractice } from '@/hooks/usePractice'
-import { isSpeechSupported, speakAll } from '@/lib/speech'
 import type { Dialogue } from '@/types/domain'
 
 type Level = 'TEXT' | 'CHALLENGE'
@@ -87,15 +86,10 @@ type Phase =
   | { kind: 'done'; role: string; level: Level; results: ExerciseResult[]; seconds: number }
 
 function Roleplay({ dialogue }: { dialogue: Dialogue }) {
-  const study = useStudyLanguage()
   const navigate = useNavigate()
   const finish = useFinishPractice()
   const roles = speakersOf(dialogue)
   const [phase, setPhase] = useState<Phase>({ kind: 'setup', role: roles[0] ?? '' })
-  const [replaying, setReplaying] = useState(false)
-  const stopReplay = useRef<(() => void) | null>(null)
-
-  useEffect(() => () => stopReplay.current?.(), [])
 
   if (phase.kind === 'setup') {
     return (
@@ -143,27 +137,7 @@ function Roleplay({ dialogue }: { dialogue: Dialogue }) {
       backLabel="Về danh sách hội thoại"
       onBack={() => navigate('/practice/roleplay')}
     >
-      {isSpeechSupported() && (
-        <Button
-          type="button"
-          variant="sky"
-          onClick={() => {
-            if (replaying) {
-              stopReplay.current?.()
-              setReplaying(false)
-              return
-            }
-            setReplaying(true)
-            stopReplay.current = speakAll(
-              dialogue.passage.lines.map((l) => l.sentence.text),
-              study.code,
-              { onEnd: () => setReplaying(false) },
-            )
-          }}
-        >
-          {replaying ? 'Dừng' : 'Nghe cả hội thoại'}
-        </Button>
-      )}
+      <PlayAllButton passage={dialogue.passage} label="Nghe cả hội thoại" />
       <Button
         type="button"
         variant="secondary"

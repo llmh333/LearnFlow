@@ -120,6 +120,9 @@ grammar:
       - ja.sentence.n4.u16.l01.1
       - ja.sentence.n4.u16.l01.2
       - ja.sentence.n4.u16.l01.3
+    clozes:
+      - "先生に[褒められました|褒めました|褒めさせました|褒めれました]。"
+      - "弟はいたずらをして、母に[叱られました|叱りました|叱らせました|叱りられました]。"
   - key: ja.grammar.ukemi-meiwaku
     status: reviewed
     source: ai
@@ -131,6 +134,10 @@ grammar:
       - ja.sentence.n4.u16.l02.1
       - ja.sentence.n4.u16.l02.2
       - ja.sentence.n4.u16.l02.3
+    clozes:
+      - "電車ですりに財布を[盗まれました|盗みました|盗ませました|盗みられました]。"
+      - "犬に手を[噛まれました|噛みました|噛ませました|噛みられました]。"
+      - "雨に[降られて|降って|降らせて|降りられて]、服が濡れました。"
   - key: ja.grammar.ukemi-mono
     status: reviewed
     source: ai
@@ -142,6 +149,9 @@ grammar:
       - ja.sentence.n4.u16.l03.1
       - ja.sentence.n4.u16.l03.2
       - ja.sentence.n4.u16.l03.3
+    clozes:
+      - "このお寺は五百年前に[建てられました|建てられます|建てさせました|建てれました]。"
+      - "会議は毎週月曜日に[行われます|行られます|行わせます|行いられます]。"
   - key: ja.grammar.to-iu-n
     status: reviewed
     source: ai

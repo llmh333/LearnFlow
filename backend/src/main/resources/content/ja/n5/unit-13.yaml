@@ -206,6 +206,9 @@ grammar:
     examples:
       - ja.sentence.jugyou-wa-kuji-kara-juu-ichi-ji-made-desu
       - ja.sentence.juu-ji-kara-juu-ni-ji-made-desu
+    clozes:
+      - "授業は九時[から|まで|に|と]十一時までです。"
+      - "十時から十二時[まで|から|に|と]です。"
   - key: ja.grammar.ga-v
     status: reviewed
     source: ai

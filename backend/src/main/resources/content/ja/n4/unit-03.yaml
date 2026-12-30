@@ -122,6 +122,10 @@ grammar:
       - ja.sentence.n4.u03.l01.1
       - ja.sentence.n4.u03.l01.2
       - ja.sentence.n4.u03.l01.3
+    clozes:
+      - "心配[しない|する|した|さない]でください。"
+      - "ここに車を[止めない|止めらない|止めて|止まない]でください。"
+      - "無理を[しない|する|した|さない]でください。"
   - key: ja.grammar.naide-kudasai
     status: reviewed
     source: ai
@@ -144,6 +148,10 @@ grammar:
       - ja.sentence.n4.u03.l02.1
       - ja.sentence.n4.u03.l02.2
       - ja.sentence.n4.u03.l02.3
+    clozes:
+      - "毎日薬を[飲まなければ|飲みなければ|飲めば|飲まなくても]なりません。"
+      - "母は来週、入院[しなければなりません|しなくてもいいです|してもいいです|してはいけません]。"
+      - "明日、早く[起きなければなりません|起きなくてもいいです|起きてはいけません|起きらなければなりません]。"
   - key: ja.grammar.nakute-mo-ii
     status: reviewed
     source: ai
@@ -155,6 +163,10 @@ grammar:
       - ja.sentence.n4.u03.l03.1
       - ja.sentence.n4.u03.l03.2
       - ja.sentence.n4.u03.l03.3
+    clozes:
+      - "明日は[来なくても|来ても|来なければ|来ては]いいです。"
+      - "靴を[脱がなくてもいいです|脱いでもいいです|脱がなければなりません|脱いではいけません]。"
+      - "今日は残業[しなくても|しても|しなければ|しては]いいです。"
   - key: ja.grammar.naide-v
     status: reviewed
     source: ai
@@ -165,6 +177,9 @@ grammar:
     examples:
       - ja.sentence.n4.u03.l04.1
       - ja.sentence.n4.u03.l04.2
+    clozes:
+      - "朝ご飯を[食べないで|食べて|食べなくて|食べないと]、学校へ行きました。"
+      - "昨日、電気を[消さないで|消して|消しないで|消さなくて]寝ました。"
   - key: ja.grammar.made-ni
     status: reviewed
     source: ai
@@ -175,6 +190,8 @@ grammar:
     examples:
       - ja.sentence.n4.u03.l04.3
       - ja.sentence.n4.u03.l04.4
+    clozes:
+      - "金曜日[までに|まで|からに|まえに]レポートを出してください。"
 sentences:
   - key: ja.sentence.task.n4.u03.1
     status: reviewed

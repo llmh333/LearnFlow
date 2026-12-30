@@ -122,6 +122,9 @@ grammar:
     examples:
       - ja.sentence.n4.u17.l01.1
       - ja.sentence.n4.u17.l01.2
+    clozes:
+      - "危ない！[逃げろ|逃げるな|逃げれ|逃げた]！"
+      - "この標識は「[止まれ|止まるな|止まろ|止まった]」という意味です。"
   - key: ja.grammar.kinshi
     status: reviewed
     source: ai
@@ -132,6 +135,9 @@ grammar:
     examples:
       - ja.sentence.n4.u17.l01.3
       - ja.sentence.n4.u17.l01.4
+    clozes:
+      - "ここにごみを[捨てるな|捨てろ|捨てなさい|捨てよう]。"
+      - "池に石を[投げるな|投げろ|投げてな|投げよう]。"
   - key: ja.grammar.nasai
     status: reviewed
     source: ai
@@ -142,6 +148,9 @@ grammar:
     examples:
       - ja.sentence.n4.u17.l02.1
       - ja.sentence.n4.u17.l02.2
+    clozes:
+      - "早く[起きなさい|起きるなさい|起きてなさい|起きるな]。"
+      - "次の質問に[答えなさい|答えるなさい|答えてなさい|答えるな]。"
   - key: ja.grammar.you-ni-iimasu
     status: reviewed
     source: ai
@@ -152,6 +161,9 @@ grammar:
     examples:
       - ja.sentence.n4.u17.l02.3
       - ja.sentence.n4.u17.l02.4
+    clozes:
+      - "弟に部屋を[片付けるように|片付けないように|片付けたように|片付けてように]言いました。"
+      - "医者にたばこを[吸わない|吸う|吸って|吸った]ように言われました。"
   - key: ja.grammar.shieki
     status: reviewed
     source: ai
@@ -163,6 +175,10 @@ grammar:
       - ja.sentence.n4.u17.l03.1
       - ja.sentence.n4.u17.l03.2
       - ja.sentence.n4.u17.l03.3
+    clozes:
+      - "弟は野菜が嫌いですが、母は弟に野菜を[食べさせます|食べられます|食べます|食べたがります]。"
+      - "娘が習いたいと言ったので、娘にピアノを[習わせて|習われて|習って|習いさせて]います。"
+      - "子供を公園で[遊ばせました|遊びました|遊ばれました|遊びさせました]。"
   - key: ja.grammar.garu
     status: reviewed
     source: ai
@@ -173,6 +189,9 @@ grammar:
     examples:
       - ja.sentence.n4.u17.l03.4
       - ja.sentence.n4.u17.l03.5
+    clozes:
+      - "妹は犬を[怖がります|怖いです|怖くなります|怖いがります]。"
+      - "息子は新しいゲームを[欲しがって|欲しくて|欲しいがって|欲しくなって]います。"
   - key: ja.grammar.sasete-kudasai
     status: reviewed
     source: ai
@@ -184,6 +203,10 @@ grammar:
       - ja.sentence.n4.u17.l04.1
       - ja.sentence.n4.u17.l04.2
       - ja.sentence.n4.u17.l04.3
+    clozes:
+      - "自己紹介を[させて|されて|して|させられて]ください。"
+      - "この仕事は私に[やらせて|やって|やられて|やらされて]ください。"
+      - "明日、[休ませて|休んで|休まれて|休まされて]いただけませんか。"
 sentences:
   - key: ja.sentence.task.n4.u17.1
     status: reviewed

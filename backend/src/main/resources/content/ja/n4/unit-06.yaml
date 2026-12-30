@@ -146,6 +146,10 @@ grammar:
       - ja.sentence.n4.u06.l01.1
       - ja.sentence.n4.u06.l01.2
       - ja.sentence.n4.u06.l01.3
+    clozes:
+      - "明日、映画を[見る|見た|見て|見なかった]？"
+      - "昨日、学校へ[行かなかった|行かない|行った|行く]。"
+      - "僕も一緒に[行く|行かない|行った|行かなかった]よ。"
   - key: ja.grammar.futsuukei-adj
     status: reviewed
     source: ai
@@ -157,6 +161,8 @@ grammar:
       - ja.sentence.n4.u06.l02.1
       - ja.sentence.n4.u06.l02.2
       - ja.sentence.n4.u06.l02.3
+    clozes:
+      - "この味、[好きじゃない|好きくない|好きない|好きだった]。"
   - key: ja.grammar.kedo
     status: reviewed
     source: ai
@@ -167,6 +173,9 @@ grammar:
     examples:
       - ja.sentence.n4.u06.l02.4
       - ja.sentence.n4.u06.l02.5
+    clozes:
+      - "この店は高い[けど|から|と|まで]、おいしいよ。"
+      - "行きたい[けど|から|と|まで]、時間がない。"
   - key: ja.grammar.to-omoimasu
     status: reviewed
     source: ai
@@ -188,6 +197,9 @@ grammar:
     examples:
       - ja.sentence.n4.u06.l03.4
       - ja.sentence.n4.u06.l03.5
+    clozes:
+      - "明日は[晴れるでしょう|晴れました|晴れてください|晴れましょう]。"
+      - "山の上は[寒いでしょう|寒かったです|寒くないです|寒いですか]。"
   - key: ja.grammar.to-iimasu-inyou
     status: reviewed
     source: ai
@@ -210,6 +222,10 @@ grammar:
       - ja.sentence.n4.u06.l05.1
       - ja.sentence.n4.u06.l05.2
       - ja.sentence.n4.u06.l05.3
+    clozes:
+      - "どうして[泣いているんですか|泣いてください|泣いていましょうか|泣いてもいいですか]。"
+      - "友達とけんか[したんです|したいんです|するんですか|したなんです]。"
+      - "今日は母の誕生日[なんです|んです|だんです|のんです]。"
 sentences:
   - key: ja.sentence.task.n4.u06.1
     status: reviewed

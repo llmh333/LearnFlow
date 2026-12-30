@@ -163,6 +163,10 @@ grammar:
       - en.sentence.you-should-see-a-doctor
       - en.sentence.you-should-not-work-today
       - en.sentence.what-should-i-do
+    clozes:
+      - "You [should|should not|might|did] see a doctor."
+      - "You [should not|should|must|might] work today."
+      - "What [should I do|I should do|should I to do|do I should]?"
   - key: en.grammar.have-to
     status: reviewed
     source: ai

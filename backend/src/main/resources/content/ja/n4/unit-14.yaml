@@ -172,6 +172,9 @@ grammar:
     examples:
       - ja.sentence.n4.u14.l02.4
       - ja.sentence.n4.u14.l02.5
+    clozes:
+      - "この山の[高さ|高い|高く|高くて]は二千メートルです。"
+      - "荷物の[長さ|長い|長く|長くて]を測ってください。"
   - key: ja.grammar.hodo-nai
     status: reviewed
     source: ai
@@ -202,6 +205,10 @@ grammar:
       - ja.sentence.n4.u14.l04.1
       - ja.sentence.n4.u14.l04.2
       - ja.sentence.n4.u14.l04.3
+    clozes:
+      - "昨日、お酒を[飲みすぎました|飲むすぎました|飲んですぎました|飲みました]。"
+      - "このスープは[しょっぱすぎます|しょっぱいすぎます|しょっぱくすぎます|しょっぱくないです]。"
+      - "この服は[派手すぎます|派手なすぎます|派手だすぎます|派手じゃないです]。"
   - key: ja.grammar.yasui-nikui
     status: reviewed
     source: ai

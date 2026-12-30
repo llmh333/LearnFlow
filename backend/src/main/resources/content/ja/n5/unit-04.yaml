@@ -157,6 +157,9 @@ grammar:
     examples:
       - ja.sentence.kinou-nichiyoubi-deshita
       - ja.sentence.kinou-suiyoubi-deshita-ka
+    clozes:
+      - "昨日は日曜日[でした|です|ます|ました]。"
+      - "昨日は水曜日[でしたか|ですか|でした|ましたか]。"
 sentences:
   - key: ja.sentence.ashita-wa-mokuyoubi-desu
     status: reviewed

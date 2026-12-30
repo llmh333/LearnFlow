@@ -147,6 +147,10 @@ grammar:
       - ja.sentence.n4.u10.l01.1
       - ja.sentence.n4.u10.l01.2
       - ja.sentence.n4.u10.l01.3
+    clozes:
+      - "このボタンを[押すと|押したと|押してと|押すのに]、お釣りが出ます。"
+      - "春に[なると|なったと|なっても|なるのに]、暖かくなります。"
+      - "突き当たりを右に[曲がると|曲がったと|曲がっても|曲がるのに]、駅があります。"
   - key: ja.grammar.tara
     status: reviewed
     source: ai
@@ -158,6 +162,10 @@ grammar:
       - ja.sentence.n4.u10.l02.1
       - ja.sentence.n4.u10.l02.2
       - ja.sentence.n4.u10.l02.3
+    clozes:
+      - "雨が[降ったら|降っても|降ったのに|降るまで]、試合は中止です。"
+      - "もし宝くじが[当たったら|当たっても|当たるので|当たるたら]、世界を旅行したいです。"
+      - "駅に[着いたら|着くたら|着いても|着いたのに]、電話してください。"
   - key: ja.grammar.tara-dou
     status: reviewed
     source: ai
@@ -167,6 +175,8 @@ grammar:
     level: n4
     examples:
       - ja.sentence.n4.u10.l02.4
+    clozes:
+      - "疲れたら、少し[休んだらどうですか|休んでもどうですか|休むどうですか|休んではいけません]。"
   - key: ja.grammar.ba
     status: reviewed
     source: ai
@@ -178,6 +188,10 @@ grammar:
       - ja.sentence.n4.u10.l03.1
       - ja.sentence.n4.u10.l03.2
       - ja.sentence.n4.u10.l03.3
+    clozes:
+      - "毎日復習[すれば|するば|しても|しないで]、合格できますよ。"
+      - "[安ければ|安いば|安くば|安くても]、買います。"
+      - "説明書を[読めば|読むば|読んでも|読まずに]、分かります。"
   - key: ja.grammar.ba-ii
     status: reviewed
     source: ai
@@ -199,6 +213,10 @@ grammar:
       - ja.sentence.n4.u10.l04.1
       - ja.sentence.n4.u10.l04.2
       - ja.sentence.n4.u10.l04.3
+    clozes:
+      - "京都[なら|でも|しか|まで]、お寺がいいですよ。"
+      - "旅行に行く[なら|でも|まで|ながら]、秋がいいです。"
+      - "日曜日[なら|しか|より|のに]、時間があります。"
   - key: ja.grammar.temo
     status: reviewed
     source: ai
@@ -210,6 +228,10 @@ grammar:
       - ja.sentence.n4.u10.l05.1
       - ja.sentence.n4.u10.l05.2
       - ja.sentence.n4.u10.l05.3
+    clozes:
+      - "[高くても|高ければ|高いので|高いても]、この靴を買います。"
+      - "雨[でも|なら|なので|だから]、試合をします。"
+      - "いくら[呼んでも|呼んだら|呼べば|呼ぶので]、返事がありません。"
 sentences:
   - key: ja.sentence.task.n4.u10.1
     status: reviewed

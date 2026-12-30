@@ -118,6 +118,10 @@ grammar:
       - ja.sentence.watashi-wa-pan-wo-tabemasen
       - ja.sentence.eiga-wo-mimasen
       - ja.sentence.hon-mo-yomimasu-ka
+    clozes:
+      - "私はパンを[食べません|食べます|食べますか|食べじゃありません]。"
+      - "映画を[見ません|見ます|見ますか|見じゃありません]。"
+      - "本も[読みますか|読みます|読みません|読みですか]。"
   - key: ja.grammar.e-ikimasu
     status: reviewed
     source: ai

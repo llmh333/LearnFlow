@@ -163,6 +163,10 @@ grammar:
       - en.sentence.it-might-rain
       - en.sentence.he-might-not-come
       - en.sentence.she-might-stay-at-home
+    clozes:
+      - "It [might|must|is|does] rain."
+      - "He [might not|must not|does not|is not] come."
+      - "She might [stay|stays|to stay|staying] at home."
   - key: en.grammar.will-questions
     status: reviewed
     source: ai

@@ -260,6 +260,7 @@ public class ContentImporter implements ApplicationRunner {
                             e.setStatus(d.status());
                             e.setSource(sources.get(d.source()));
                             replace(e.getExamples(), resolve(d.examples(), sentences));
+                            replace(e.getClozes(), ContentBundle.orEmpty(d.clozes()));
                         });
 
         Map<String, Object> items = new HashMap<>();

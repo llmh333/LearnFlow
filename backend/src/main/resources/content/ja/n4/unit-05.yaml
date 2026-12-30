@@ -118,6 +118,9 @@ grammar:
     examples:
       - ja.sentence.n4.u05.l01.1
       - ja.sentence.n4.u05.l01.2
+    clozes:
+      - "富士山に[登った|登りた|登て|登んだ]ことがあります。"
+      - "歌舞伎を[見た|見る|見て|見った]ことがありますか。"
   - key: ja.grammar.ta-koto-ga-arimasu
     status: reviewed
     source: ai
@@ -140,6 +143,10 @@ grammar:
       - ja.sentence.n4.u05.l02.1
       - ja.sentence.n4.u05.l02.2
       - ja.sentence.n4.u05.l02.3
+    clozes:
+      - "週末は本を[読んだり|読みたり|読むたり|読みだり]、散歩したりします。"
+      - "海岸で[泳いだり|泳いたり|泳ぎたり|泳ぐたり]、写真を撮ったりしました。"
+      - "毎朝、公園で歩いたり[走ったり|走りたり|走るたり|走って]します。"
   - key: ja.grammar.ta-ato-de
     status: reviewed
     source: ai
@@ -162,6 +169,10 @@ grammar:
       - ja.sentence.n4.u05.l04.1
       - ja.sentence.n4.u05.l04.2
       - ja.sentence.n4.u05.l04.3
+    clozes:
+      - "早く[寝た|寝て|寝ない|寝ます]ほうがいいです。"
+      - "薬を[飲んだ|飲んで|飲まない|飲みた]ほうがいいです。"
+      - "甘い物をたくさん[食べない|食べた|食べて|食べなくて]ほうがいいです。"
 sentences:
   - key: ja.sentence.task.n4.u05.1
     status: reviewed

@@ -75,6 +75,10 @@ grammar:
       - ja.sentence.hon-wo-yonde-kudasai
       - ja.sentence.mite-kudasai
       - ja.sentence.kiite-kudasai
+    clozes:
+      - "本を[読んで|読みて|読って|読いて]ください。"
+      - "[見て|見って|見んで|見いて]ください。"
+      - "[聞いて|聞きて|聞って|聞んで]ください。"
   - key: ja.grammar.te-kudasai
     status: reviewed
     source: ai
@@ -87,6 +91,10 @@ grammar:
       - ja.sentence.koko-ni-suwatte-kudasai
       - ja.sentence.chotto-matte-kudasai
       - ja.sentence.kyoushitsu-ni-haitte-kudasai
+    clozes:
+      - "ここに[座って|座る|座り|座った]ください。"
+      - "ちょっと[待って|待ちて|待つ|待った]ください。"
+      - "教室に[入って|入る|入りて|入った]ください。"
   - key: ja.grammar.te-imasu
     status: reviewed
     source: ai
@@ -99,6 +107,10 @@ grammar:
       - ja.sentence.ima-hon-wo-yonde-imasu
       - ja.sentence.tomodachi-wa-matte-imasu
       - ja.sentence.nani-wo-yonde-imasu-ka
+    clozes:
+      - "今、本を[読んで|読む|読み|読んだ]います。"
+      - "友達は[待っています|待ちます|待ってください|待ちました]。"
+      - "何を[読んで|読む|読み|読んだ]いますか。"
 sentences:
   - key: ja.sentence.task.n4.u01.1
     status: reviewed

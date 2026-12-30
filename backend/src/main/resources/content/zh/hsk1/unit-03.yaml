@@ -130,6 +130,9 @@ grammar:
     examples:
       - zh.sentence.wo-xuexi-shi-fenzhong
       - zh.sentence.wo-xiang-ting-liang-fenzhong
+    clozes:
+      - "我学习十[分钟|点|个|岁]。"
+      - "我想听[两|二|几|多少]分钟。"
   - key: zh.grammar.time-word
     status: reviewed
     source: ai
@@ -146,6 +149,10 @@ grammar:
       - zh.sentence.xianzai-ji-dian
       - zh.sentence.xianzai-ba-dian
       - zh.sentence.wo-shi-dian-shuijiao
+    clozes:
+      - "现在[几|多少|什么|哪]点？"
+      - "现在八[点|分钟|个|年]。"
+      - "我[十点睡觉|睡觉十点|十个睡觉|睡觉十分钟]。"
   - key: zh.grammar.zai-place
     status: reviewed
     source: ai

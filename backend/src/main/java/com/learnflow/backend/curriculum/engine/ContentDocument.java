@@ -125,6 +125,10 @@ public record ContentDocument(
             String explanationVi,
             String level,
             List<String> examples,
+            /**
+             * Examples with the part to hide, {@code 本[を|が|に]読む}, right one first (D122); optional.
+             */
+            List<String> clozes,
             ContentStatus status,
             String source)
             implements ItemDef {}

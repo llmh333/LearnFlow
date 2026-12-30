@@ -27,7 +27,8 @@ class LearnerContextTest {
     }
 
     private static final GrammarItemResponse GRAMMAR =
-            new GrammarItemResponse(1L, "ja.grammar.wa", "N は N です", "là", null, "N5", List.of());
+            new GrammarItemResponse(
+                    1L, "ja.grammar.wa", "N は N です", "là", null, "N5", List.of(), List.of());
 
     private static final MistakeResponse MISTAKE =
             new MistakeResponse(

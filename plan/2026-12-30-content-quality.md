@@ -27,23 +27,23 @@
 
 ## Q2. Lỗi nội dung P0 (mục 5) và 13 unit "Sửa"
 
-- [ ] `en.passage.a1.u02.l04`: "chồng của chị gái Lan". A1 U02 L02: students cần bối cảnh đại học.
-- [ ] `en.passage.a1.u04.l06`: nêu 10/6 là thứ mấy. A1 U04 L05: cặp 13/30 cạnh tranh trong cùng bài.
-- [ ] A1 U06: học cụm I would like trước khi gặp trong hội thoại L03.
-- [ ] `ja.n5.u00.l02`: nghe phân biệt おばさん／おばあさん trước khi hiện chữ; nhiệm vụ cuối ẩn phần vỗ nhịp (Q3).
-- [ ] N4 U02: nhiệm vụ hỏi uống nước mà lời đáp chỉ nói chuyện ăn.
-- [ ] N4 U03 L04: までに là "chậm nhất lúc 5 giờ hôm nay".
-- [ ] N4 U06 L04: hỏi "Mai chưa báo cho ai?".
-- [ ] N4 U11 L03: thêm thời điểm chuyển nhà.
-- [ ] N4 U14 L01: どちら／どっち theo vai giao tiếp.
-- [ ] N4 U15 L05: し với một lý do. L01: 休講 là "buổi học bị huỷ".
-- [ ] N4 U17 L01: "không quá 40 km/h". L03: bối cảnh phân biệt bắt làm và cho phép.
-- [ ] N4 U18 L01: trạng thái của Suzuki. L04: 死 đặt đúng ngữ cảnh.
-- [ ] HSK U00: chuỗi số (Q1), nghe riêng thanh nhẹ 吗.
+- [x] `en.passage.a1.u02.l04`: "chồng của chị gái Lan". A1 U02 L02: students cần bối cảnh đại học.
+- [x] `en.passage.a1.u04.l06`: nêu 10/6 là thứ mấy. A1 U04 L05: cặp 13/30 cạnh tranh trong cùng bài (Q3).
+- [x] A1 U06: học cụm I would like trước khi gặp trong hội thoại L03.
+- [x] `ja.n5.u00.l02`: nghe phân biệt おばさん／おばあさん trước khi hiện chữ; nhiệm vụ cuối ẩn phần vỗ nhịp (Q3).
+- [x] N4 U02: nhiệm vụ hỏi uống nước mà lời đáp chỉ nói chuyện ăn.
+- [x] N4 U03 L04: までに là "chậm nhất lúc 5 giờ hôm nay".
+- [x] N4 U06 L04: hỏi "Mai chưa báo cho ai?".
+- [x] N4 U11 L03: thêm thời điểm chuyển nhà.
+- [x] N4 U14 L01: どちら／どっち theo vai giao tiếp.
+- [x] N4 U15 L05: し với một lý do. L01: 休講 là "buổi học bị huỷ".
+- [x] N4 U17 L01: "không quá 40 km/h". L03: bối cảnh phân biệt bắt làm và cho phép.
+- [x] N4 U18 L01: trạng thái của Suzuki. L04: 死 đặt đúng ngữ cảnh.
+- [x] HSK U00: chuỗi số (Q1), nghe riêng thanh nhẹ 吗.
 
 ## Q3. Khung đánh giá
 
-- [ ] Câu hỏi ngữ pháp viết riêng trong YAML (`questions`), dùng cho bài học, ôn tập, bài kiểm tra; test CI buộc mọi mẫu có câu
+- [ ] Câu hỏi ngữ pháp viết riêng trong YAML (`clozes`), dùng cho bài học, ôn tập, bài kiểm tra; test CI buộc mọi mẫu có câu
       hỏi, hoặc nằm trong danh sách "đánh giá bằng tai" (thanh điệu, thanh mẫu).
 - [ ] Bài kiểm tra chương: mỗi mẫu ngữ pháp có một câu; không bù bằng câu ghép của mẫu khác mà không báo.
 - [ ] Nghe từ dễ nhầm cho cả từ có dạng viết Kanji khi chúng khác nhau ở độ dài hoặc âm ngắt.
@@ -51,7 +51,9 @@
 - [ ] Xếp lớp và bài kiểm tra: ghi rõ kỹ năng chưa đánh giá khi tắt phần Nghe.
 - [ ] Phương án đúng không dài nhất quá mức ngẫu nhiên: test CI theo khoá.
 - [ ] Nhiệm vụ cuối chương: ẩn dữ kiện chỉ được xem sau khi nghe.
-- [ ] Từ đơn lẻ trong bài (作る ở N5 U10 L02, bài A1 U06 L03) vẫn có câu hỏi, lấy phương án từ bài khác cùng chương.
+- [ ] Từ đơn lẻ trong bài (作る ở N5 U10 L02, bài A1 U06 L03) vẫn có câu hỏi: câu điền khuyết viết sẵn chứa từ đó (Q4); lần ôn
+      đầu tiên đã hỏi nghĩa với phương án lấy từ cả cấp.
+- [ ] Lỗi tự tìm: câu sinh tự động cắt で ra khỏi です (おいしい＿＿す).
 
 ## Q4. Từng khoá
 

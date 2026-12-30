@@ -151,6 +151,9 @@ grammar:
     examples:
       - zh.sentence.ni-neng-lai-ma
       - zh.sentence.wo-mingtian-neng-lai
+    clozes:
+      - "你[能来|来能|不能|来了]吗？"
+      - "我明天[能|不能|没能|吗]来。"
 
 sentences:
   - key: zh.sentence.task.hsk1.u05.1

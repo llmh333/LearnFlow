@@ -130,6 +130,10 @@ grammar:
       - ja.sentence.kono-hon-wa-takakunai
       - ja.sentence.eigo-wa-muzukashikunai
       - ja.sentence.kono-kuruma-wa-atarashikunai
+    clozes:
+      - "この本は[高くない|高いじゃない|高いない|高い]です。"
+      - "英語は[難しくない|難しいじゃない|難しい|難しない]です。"
+      - "この車は[新しくない|新しいじゃない|新しいない|新しい]です。"
   - key: ja.grammar.na-adj
     status: reviewed
     source: ai
@@ -155,6 +159,10 @@ grammar:
       - ja.sentence.shizuka-na-machi
       - ja.sentence.kirei-na-heya
       - ja.sentence.atarashii-kuruma
+    clozes:
+      - "[静かな|静か|静かの|静かい]町です。"
+      - "[きれいな|きれい|きれいの|きれ]部屋です。"
+      - "[新しい|新しいな|新しいの|新し]車です。"
   - key: ja.grammar.ga-suki
     status: reviewed
     source: ai

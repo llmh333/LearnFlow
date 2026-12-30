@@ -88,6 +88,10 @@ grammar:
       - ja.sentence.kinou-eiga-wo-mimashita
       - ja.sentence.kinou-gakkou-e-ikimasen-deshita
       - ja.sentence.kinou-nani-wo-tabemashita-ka
+    clozes:
+      - "昨日、映画を[見ました|見ます|見ません|見でした]。"
+      - "昨日、学校へ[行きませんでした|行きません|行きました|行きます]。"
+      - "昨日、何を[食べましたか|食べますか|食べませんか|食べでしたか]。"
   - key: ja.grammar.jikan-ni-nashi
     status: reviewed
     source: ai

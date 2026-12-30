@@ -135,6 +135,8 @@ grammar:
     examples:
       - ja.sentence.n4.u18.l02.1
       - ja.sentence.n4.u18.l02.2
+    clozes:
+      - "部長はもうお帰り[になりました|しました|いたしました|にしました]。"
   - key: ja.grammar.o-kudasai
     status: reviewed
     source: ai
@@ -146,6 +148,10 @@ grammar:
       - ja.sentence.n4.u18.l02.3
       - ja.sentence.n4.u18.l02.4
       - ja.sentence.n4.u18.l02.5
+    clozes:
+      - "少々[お待ちください|お待ってください|ご待ちください|お待ちします]。"
+      - "この用紙にお名前を[ご記入ください|お記入ください|ご記入します|ご記入になります]。"
+      - "エレベーターを[ご利用ください|お利用ください|ご利用します|ご利用いたします]。"
   - key: ja.grammar.kenjougo-toku
     status: reviewed
     source: ai
@@ -169,6 +175,10 @@ grammar:
       - ja.sentence.n4.u18.l04.1
       - ja.sentence.n4.u18.l04.2
       - ja.sentence.n4.u18.l04.3
+    clozes:
+      - "駅まで[お送りします|お送りになります|お送りください|送ってくださいます]。"
+      - "会場を[ご案内します|お案内します|ご案内ください|ご案内になります]。"
+      - "日程はメールで[お知らせします|お知らせください|お知らせになります|ご知らせします]。"
   - key: ja.grammar.de-gozaimasu
     status: reviewed
     source: ai

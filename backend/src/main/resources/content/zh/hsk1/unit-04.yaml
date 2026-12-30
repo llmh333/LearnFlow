@@ -101,6 +101,10 @@ grammar:
       - zh.sentence.wo-xihuan-chi-pingguo
       - zh.sentence.ta-bu-xihuan-chi-cai
       - zh.sentence.ni-xihuan-chi-shenme
+    clozes:
+      - "我[喜欢吃|吃喜欢|想吃|会吃]苹果。"
+      - "她[不喜欢|喜欢|没喜欢|喜欢不]吃菜。"
+      - "你喜欢吃[什么|谁|哪儿|怎么]？"
   - key: zh.grammar.duoshao-qian
     status: reviewed
     source: ai

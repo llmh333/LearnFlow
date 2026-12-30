@@ -342,6 +342,10 @@ public class SrsService {
     /** Hides one part of an example; null when the pattern has no part to hide in it. */
     private GrammarCloze.Cloze clozeOf(
             GrammarItemResponse g, SentenceItemResponse sentence, long variant, Random random) {
+        GrammarCloze.Cloze written = GrammarCloze.written(g.clozes(), sentence.text(), random);
+        if (written != null) {
+            return written;
+        }
         String language = curriculumService.languageOfKey(g.key());
         GrammarCloze.Cloze cloze =
                 GrammarCloze.of(

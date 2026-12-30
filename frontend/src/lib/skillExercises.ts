@@ -31,11 +31,11 @@ export type Exercise =
   /** Listen, say it, get a soft score (D50). */
   | { kind: 'shadowing'; skill: 'SPEAKING'; sentence: SentenceItem }
   /** Read the passage; not scored, the questions after it are. `review`: it holds nothing new. */
-  | { kind: 'passage'; skill: 'READING'; passage: Passage; review: boolean }
-  /** A question about the passage just read (D115). */
+  | { kind: 'passage'; skill: 'READING' | 'LISTENING'; passage: Passage; review: boolean }
+  /** A question about the passage just read (D115), or being heard: its text is hidden (D122). */
   | {
       kind: 'passageChoice'
-      skill: 'READING'
+      skill: 'READING' | 'LISTENING'
       passage: Passage
       instruction: string
       options: string[]
@@ -247,7 +247,7 @@ function passageQuestions(passage: Passage, random: () => number): Exercise[] {
     .filter((q) => q.options.length > 1)
     .map(({ instruction, options }) => ({
       kind: 'passageChoice',
-      skill: 'READING',
+      skill: passage.kind === 'LISTENING' ? 'LISTENING' : 'READING',
       passage,
       instruction,
       options: shuffle(options, random),
@@ -260,7 +260,10 @@ const blurred = (kana: string) =>
   kana
     .replace(/[っッー]/gu, '')
     .replace(/[ゃゅょャュョ]/gu, (c) => String.fromCodePoint(c.codePointAt(0)! + 1))
-    .replace(/([おこそとのほもよろごぞどぼぽょ])う/gu, '$1')
+    .replace(/([あかさたなはまやらわがざだばぱ])あ/gu, '$1')
+    .replace(/([いきしちにひみりぎじびぴえけせてねへめれげぜでべぺ])い/gu, '$1')
+    .replace(/([うくすつぬふむゆるぐずぶぷおこそとのほもよろごぞどぼぽょ])う/gu, '$1')
+    .replace(/([えけせてねへめれげぜでべぺ])え/gu, '$1')
     .replace(/(.)\1/gu, '$1')
 
 /** A Pinyin syllable without what a Vietnamese ear mixes up: zh/z, ch/c, sh/s, j/q/x, ü/u, tones. */
@@ -273,6 +276,14 @@ const blurredPinyin = (syllable: string) =>
 
 const NUMBER_ENDING = /(?:teen|ty)$/
 
+/** thirteen ↔ thirty; none for twenty. */
+function numberTwin(word: string): string[] {
+  if (word === 'twenty') return []
+  if (word === 'forty') return ['fourteen']
+  if (word === 'fourteen') return ['forty']
+  return [word.endsWith('teen') ? word.replace(/teen$/, 'ty') : word.replace(/ty$/, 'teen')]
+}
+
 /**
  * A one-syllable Chinese word → its look-alikes in the lesson, then its tones; a kana word, or an English number in -teen or -ty → the
  * most similar words of the lesson.
@@ -281,7 +292,7 @@ export function wordListen(
   word: WordItem,
   words: WordItem[],
   random: () => number,
-): Exercise | null {
+): (Exercise & { kind: 'wordListen' }) | null {
   let answer = word.reading
   let others: string[]
   if (word.language === 'zh') {
@@ -296,14 +307,17 @@ export function wordListen(
     answer = word.written ?? ''
     if (!NUMBER_ENDING.test(answer)) return null
     const numbers = words.map((w) => w.written ?? '').filter((w) => NUMBER_ENDING.test(w))
-    const close = (w: string) => w.slice(0, 2) === answer.slice(0, 2)
-    others = shuffle(numbers, random)
-      .filter((w) => w !== answer)
-      .sort((a, b) => Number(close(b)) - Number(close(a)))
+    others = [...new Set([...numberTwin(answer), ...shuffle(numbers, random)])].filter(
+      (w) => w !== answer,
+    )
   } else {
-    if (word.language !== 'ja' || word.written) return null
+    if (word.language !== 'ja') return null
+    const close = words
+      .map((w) => w.reading)
+      .filter((k) => k !== answer && blurred(k) === blurred(answer))
+    // A word written in kanji is only asked against its look-alike: おばさん, おばあさん (D122).
+    if (word.written && close.length === 0) return null
     const kana = words.filter((w) => !w.written && w.reading !== answer).map((w) => w.reading)
-    const close = kana.filter((k) => blurred(k) === blurred(answer))
     others = [...new Set([...close, ...shuffle(kana, random)])]
   }
   if (others.length === 0) return null
@@ -324,6 +338,7 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
   const pool = lessonSentences(lesson)
   const spoken = pool.filter((s) => !isWord(s))
   const rnd = (skill: Skill) => seededRandom(`${lesson.key}:${skill}`)
+  const heard = lesson.passage?.kind === 'LISTENING' ? lesson.passage : null
 
   const listening = (() => {
     const random = rnd('LISTENING')
@@ -331,8 +346,20 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
     const dictation = order.filter(canDictate).slice(0, PER_PART)
     const rest = order.filter((s) => !dictation.includes(s) && !isWord(s))
     const allWords = [...lesson.words, ...pool.filter(isWord).map(asWord)]
-    const words = present(shuffle(allWords, random).map((w) => wordListen(w, allWords, random)))
+    // Pairs that differ by one beat (きて, きって) come first: they are what the ear must learn.
+    const alike = (e: Exercise & { kind: 'wordListen' }) =>
+      e.options.some((o) => o !== e.answer && blurred(o) === blurred(e.answer))
+    const words = present(
+      shuffle(allWords, random).map((w) => wordListen(w, allWords, random)),
+    ).sort((a, b) => Number(alike(b)) - Number(alike(a)))
     return [
+      // Heard before anything of it is shown, then read (D122).
+      ...(heard
+        ? [
+            ...passageQuestions(heard, random),
+            { kind: 'passage', skill: 'LISTENING', passage: heard, review: true } as const,
+          ]
+        : []),
       // A lesson of single words practises little else by ear.
       ...words.slice(0, spoken.length <= 1 ? WORDS_ONLY_LISTENING : PER_PART),
       ...dictation.map((sentence): Exercise => ({
@@ -356,7 +383,7 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
         .slice(0, PER_PART)
         .map((s) => choice('readChoice', s, pool, random)),
     )
-    return passage
+    return passage && !heard
       ? present<Exercise>([
           {
             kind: 'passage',
