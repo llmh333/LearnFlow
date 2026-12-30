@@ -130,7 +130,7 @@ describe('LessonPlayer', () => {
     expect(onComplete).toHaveBeenCalledWith(100)
   })
 
-  it('runs the skill parts after the practice and reports each part, skipped or not', () => {
+  it('scores an assessment by its skill parts and reports each part, skipped or not', () => {
     const sentence = (id: number, text: string, reading: string, translationVi: string) => ({
       id,
       key: `s${id}`,
@@ -173,6 +173,8 @@ describe('LessonPlayer', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Bỏ qua' }))
     expect(screen.getByText('2/3 · Đọc')).toBeInTheDocument()
     expect(screen.getByText('Chào nhau')).toBeInTheDocument()
+    // Its questions ask what it means, so the translation is not there to read from.
+    expect(screen.queryByText('Xin chào.')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Bỏ qua' }))
     expect(screen.getByText('3/3 · Nói')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Bỏ qua' }))
@@ -188,6 +190,6 @@ describe('LessonPlayer', () => {
     expect(screen.getAllByText('Đã bỏ qua')).toHaveLength(3)
     expect(screen.queryByText(/Nên luyện thêm/)).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Lưu và học tiếp' }))
-    expect(onComplete).toHaveBeenCalledWith(100)
+    expect(onComplete).toHaveBeenCalledWith(0)
   })
 })

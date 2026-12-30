@@ -108,6 +108,11 @@ Học viên thấy cả bản dịch, nên phương án sai phải sai ngữ ph�
 **Đoạn nghe (D122):** passage `listening` ở phần Nghe của bài: học viên nghe, trả lời `gist` và `question`, rồi mới thấy
 chữ. Dùng cho bài đánh giá, với câu chưa xuất hiện ở đâu khác.
 
+**Chương đánh giá cuối khoá (D123):** chương cuối của mỗi khoá gồm bài có `items: []` và một passage (hai `listening`, hai
+`reading`). Bài không có mục nào chỉ hợp lệ khi có passage; điểm của bài là điểm trung bình các phần kỹ năng. Câu có key
+`<lang>.sentence.final.<cấp>.<bài>.<số>`, không dùng lại ở bài nào khác; chỉ dùng từ và ngữ pháp đã dạy trong khoá. Thêm
+chương mới vào khoá thì đặt trước chương này.
+
 **Nhiệm vụ cuối chương (D115):** mọi unit đều có `task` (test CI kiểm). Tình huống và dữ kiện phải mới, không chép lại
 bài đã học; đủ dữ kiện để làm mà không phải đoán; chỉ dùng từ và ngữ pháp đã dạy tới hết unit. Câu riêng của nhiệm vụ
 có key `<lang>.sentence.task.<cấp>.<unit>.<số>`; câu nào đã có trong nội dung thì trỏ tới câu đó. Nếu mọi câu là từ đơn

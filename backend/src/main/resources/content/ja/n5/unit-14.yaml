@@ -12,6 +12,9 @@ units:
         - "Quán A: gần, hẹp, yên tĩnh. Quán B: xa, rộng, đông người."
         - "So sánh hai quán, rồi nói bạn thích quán nào và vì sao."
         - "Nói bạn không đến quán B vì xa. Sau đó đổi ý: quán xa nhưng bạn vẫn đến."
+        - "Nghe một người nói về một quán khác. Quán đó thế nào, và vì sao người đó không đến?"
+      listen:
+        - ja.sentence.task.n5.u14.6
       model:
         - ja.sentence.task.n5.u14.1
         - ja.sentence.task.n5.u14.2
@@ -945,3 +948,10 @@ sentences:
     reading: "あのみせはとおいですが、いきます。"
     furigana: "あの店[みせ]は遠[とお]いですが、行[い]きます。"
     translationVi: "Quán kia xa nhưng tôi vẫn đến."
+  - key: ja.sentence.task.n5.u14.6
+    status: reviewed
+    source: ai
+    text: "あの店は安いですが、とてもうるさいです。だから、行きません。"
+    reading: "あのみせはやすいですが、とてもうるさいです。だから、いきません。"
+    furigana: "あの店[みせ]は安[やす]いですが、とてもうるさいです。だから、行[い]きません。"
+    translationVi: "Quán đó rẻ nhưng rất ồn. Vì vậy mình không đến."

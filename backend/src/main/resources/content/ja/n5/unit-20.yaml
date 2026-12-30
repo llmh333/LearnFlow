@@ -1,0 +1,361 @@
+# N5 unit 20.
+# Closing assessment (D123): texts and recordings that appear nowhere else in the course, and nothing new to learn.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: ja.n5.u20
+    course: ja.course.n5
+    position: 21
+    title: "Đánh giá cuối khoá"
+    description: "Không có từ mới: nghe và đọc những nội dung bạn chưa gặp, rồi tự xử lý một tình huống."
+    canDo:
+      - "Nghe được giờ, tầng và giá trong một thông báo: 「靴は一階です。」"
+      - "Đọc được một tin mời có chỉ đường: 「公園の前で降ります。」"
+    task:
+      steps:
+        - "Nghe điện thoại của Yamada. Ai sẽ đến, hôm nào, và Yamada rủ bạn làm gì?"
+        - "Trả lời: sáng thứ Bảy bạn đến trường, buổi chiều thì rảnh."
+        - "Hẹn gặp lúc một rưỡi ở trước ga."
+        - "Nói bạn muốn ăn sushi và nêu lý do."
+        - "Hỏi xem bạn của Yamada có hiểu tiếng Nhật không."
+      listen:
+        - ja.sentence.task.n5.u20.1
+        - ja.sentence.task.n5.u20.2
+      model:
+        - ja.sentence.task.n5.u20.3
+        - ja.sentence.task.n5.u20.4
+        - ja.sentence.task.n5.u20.5
+        - ja.sentence.task.n5.u20.6
+    status: reviewed
+    lessons:
+      - key: ja.n5.u20.l01
+        title: "Nghe: Thông báo"
+        status: reviewed
+        items: []
+      - key: ja.n5.u20.l02
+        title: "Nghe: Lời nhắn điện thoại"
+        status: reviewed
+        items: []
+      - key: ja.n5.u20.l03
+        title: "Đọc: Tờ thông báo"
+        status: reviewed
+        items: []
+      - key: ja.n5.u20.l04
+        title: "Đọc: Tin nhắn"
+        status: reviewed
+        items: []
+sentences:
+  - key: ja.sentence.task.n5.u20.1
+    status: reviewed
+    source: ai
+    text: "もしもし、山田です。土曜日に友達が三人アメリカから来ます。"
+    reading: "もしもし、やまだです。どようびにともだちがさんにんアメリカからきます。"
+    furigana: "もしもし、山田[やまだ]です。土曜日[どようび]に友達[ともだち]が三人[さんにん]アメリカから来[き]ます。"
+    translationVi: "A lô, Yamada đây. Thứ Bảy có ba người bạn từ Mỹ sang."
+  - key: ja.sentence.task.n5.u20.2
+    status: reviewed
+    source: ai
+    text: "みんなで町を歩きませんか。晩ご飯も一緒に食べましょう。"
+    reading: "みんなでまちをあるきませんか。ばんごはんもいっしょにたべましょう。"
+    furigana: "みんなで町[まち]を歩[ある]きませんか。晩[ばん]ご飯[はん]も一緒[いっしょ]に食[た]べましょう。"
+    translationVi: "Mọi người cùng đi dạo phố nhé? Ăn tối cùng nhau nữa."
+  - key: ja.sentence.task.n5.u20.3
+    status: reviewed
+    source: ai
+    text: "土曜日の朝は学校へ行きますが、午後は暇です。"
+    reading: "どようびのあさはがっこうへいきますが、ごごはひまです。"
+    furigana: "土曜日[どようび]の朝[あさ]は学校[がっこう]へ行[い]きますが、午後[ごご]は暇[ひま]です。"
+    translationVi: "Sáng thứ Bảy mình đến trường, nhưng buổi chiều rảnh."
+  - key: ja.sentence.task.n5.u20.4
+    status: reviewed
+    source: ai
+    text: "一時半に駅の前で会いましょう。"
+    reading: "いちじはんにえきのまえであいましょう。"
+    furigana: "一時半[いちじはん]に駅[えき]の前[まえ]で会[あ]いましょう。"
+    translationVi: "Một rưỡi gặp nhau trước ga nhé."
+  - key: ja.sentence.task.n5.u20.5
+    status: reviewed
+    source: ai
+    text: "魚が好きですから、寿司を食べたいです。"
+    reading: "さかながすきですから、すしをたべたいです。"
+    furigana: "魚[さかな]が好[す]きですから、寿司[すし]を食[た]べたいです。"
+    translationVi: "Mình thích cá nên muốn ăn sushi."
+  - key: ja.sentence.task.n5.u20.6
+    status: reviewed
+    source: ai
+    text: "お友達は日本語が分かりますか。"
+    reading: "おともだちはにほんごがわかりますか。"
+    furigana: "お友達[ともだち]は日本語[にほんご]が分[わ]かりますか。"
+    translationVi: "Các bạn ấy có hiểu tiếng Nhật không?"
+  - key: ja.sentence.final.n5.l01.1
+    status: reviewed
+    source: ai
+    text: "皆さん、いらっしゃいませ。"
+    reading: "みなさん、いらっしゃいませ。"
+    furigana: "皆[みな]さん、いらっしゃいませ。"
+    translationVi: "Kính chào quý khách."
+  - key: ja.sentence.final.n5.l01.2
+    status: reviewed
+    source: ai
+    text: "今日から日曜日まで、冬の服が安いです。"
+    reading: "きょうからにちようびまで、ふゆのふくがやすいです。"
+    furigana: "今日[きょう]から日曜日[にちようび]まで、冬[ふゆ]の服[ふく]が安[やす]いです。"
+    translationVi: "Từ hôm nay đến Chủ nhật, quần áo mùa đông rẻ."
+  - key: ja.sentence.final.n5.l01.3
+    status: reviewed
+    source: ai
+    text: "セーターとコートは三階にあります。"
+    reading: "セーターとコートはさんがいにあります。"
+    furigana: "セーターとコートは三階[さんがい]にあります。"
+    translationVi: "Áo len và áo khoác ở tầng ba."
+  - key: ja.sentence.final.n5.l01.4
+    status: reviewed
+    source: ai
+    text: "靴は一階です。全部三千円です。"
+    reading: "くつはいっかいです。ぜんぶさんぜんえんです。"
+    furigana: "靴[くつ]は一階[いっかい]です。全部[ぜんぶ]三千円[さんぜんえん]です。"
+    translationVi: "Giày ở tầng một. Tất cả đều ba nghìn yên."
+  - key: ja.sentence.final.n5.l01.5
+    status: reviewed
+    source: ai
+    text: "五階にレストランがあります。十一時からです。"
+    reading: "ごかいにレストランがあります。じゅういちじからです。"
+    furigana: "五階[ごかい]にレストランがあります。十一時[じゅういちじ]からです。"
+    translationVi: "Tầng năm có nhà hàng. Nhà hàng mở cửa từ mười một giờ."
+  - key: ja.sentence.final.n5.l01.6
+    status: reviewed
+    source: ai
+    text: "エレベーターは入口の右にあります。"
+    reading: "エレベーターはいりぐちのみぎにあります。"
+    furigana: "エレベーターは入口[いりぐち]の右[みぎ]にあります。"
+    translationVi: "Thang máy ở bên phải cửa vào."
+  - key: ja.sentence.final.n5.l02.1
+    status: reviewed
+    source: ai
+    text: "もしもし、ランさん。田中です。"
+    reading: "もしもし、ランさん。たなかです。"
+    furigana: "もしもし、ランさん。田中[たなか]です。"
+    translationVi: "A lô, Lan à. Tanaka đây."
+  - key: ja.sentence.final.n5.l02.2
+    status: reviewed
+    source: ai
+    text: "明日の約束は朝十時ですが、午前は難しいです。"
+    reading: "あしたのやくそくはあさじゅうじですが、ごぜんはむずかしいです。"
+    furigana: "明日[あした]の約束[やくそく]は朝[あさ]十時[じゅうじ]ですが、午前[ごぜん]は難[むずか]しいです。"
+    translationVi: "Hẹn ngày mai là mười giờ sáng, nhưng buổi sáng thì mình khó đi được."
+  - key: ja.sentence.final.n5.l02.3
+    status: reviewed
+    source: ai
+    text: "母が病気ですから、一緒に病院へ行きます。"
+    reading: "ははがびょうきですから、いっしょにびょういんへいきます。"
+    furigana: "母[はは]が病気[びょうき]ですから、一緒[いっしょ]に病院[びょういん]へ行[い]きます。"
+    translationVi: "Mẹ mình ốm nên mình đi bệnh viện cùng mẹ."
+  - key: ja.sentence.final.n5.l02.4
+    status: reviewed
+    source: ai
+    text: "午後二時に駅の前で会いませんか。"
+    reading: "ごごにじにえきのまえであいませんか。"
+    furigana: "午後[ごご]二時[にじ]に駅[えき]の前[まえ]で会[あ]いませんか。"
+    translationVi: "Hai giờ chiều gặp nhau trước ga nhé?"
+  - key: ja.sentence.final.n5.l02.5
+    status: reviewed
+    source: ai
+    text: "映画は三時からですから、大丈夫です。"
+    reading: "えいがはさんじからですから、だいじょうぶです。"
+    furigana: "映画[えいが]は三時[さんじ]からですから、大丈夫[だいじょうぶ]です。"
+    translationVi: "Phim bắt đầu lúc ba giờ nên không sao đâu."
+  - key: ja.sentence.final.n5.l02.6
+    status: reviewed
+    source: ai
+    text: "今晩、電話をください。"
+    reading: "こんばん、でんわをください。"
+    furigana: "今晩[こんばん]、電話[でんわ]をください。"
+    translationVi: "Tối nay gọi cho mình nhé."
+  - key: ja.sentence.final.n5.l03.1
+    status: reviewed
+    source: ai
+    text: "土曜日に、クラスのみんなで海へ行きます。"
+    reading: "どようびに、クラスのみんなでうみへいきます。"
+    furigana: "土曜日[どようび]に、クラスのみんなで海[うみ]へ行[い]きます。"
+    translationVi: "Thứ Bảy, cả lớp đi biển."
+  - key: ja.sentence.final.n5.l03.2
+    status: reviewed
+    source: ai
+    text: "朝七時に学校の前で会いましょう。"
+    reading: "あさしちじにがっこうのまえであいましょう。"
+    furigana: "朝[あさ]七時[しちじ]に学校[がっこう]の前[まえ]で会[あ]いましょう。"
+    translationVi: "Bảy giờ sáng gặp nhau trước trường nhé."
+  - key: ja.sentence.final.n5.l03.3
+    status: reviewed
+    source: ai
+    text: "バスで行きますから、切符は要りません。"
+    reading: "バスでいきますから、きっぷはいりません。"
+    furigana: "バスで行[い]きますから、切符[きっぷ]は要[い]りません。"
+    translationVi: "Lớp đi xe buýt nên không cần vé."
+  - key: ja.sentence.final.n5.l03.4
+    status: reviewed
+    source: ai
+    text: "十時に着きます。昼まで海で泳ぎます。"
+    reading: "じゅうじにつきます。ひるまでうみでおよぎます。"
+    furigana: "十時[じゅうじ]に着[つ]きます。昼[ひる]まで海[うみ]で泳[およ]ぎます。"
+    translationVi: "Mười giờ đến nơi. Lớp bơi ở biển đến trưa."
+  - key: ja.sentence.final.n5.l03.5
+    status: reviewed
+    source: ai
+    text: "昼ご飯は海の近くの食堂で食べます。"
+    reading: "ひるごはんはうみのちかくのしょくどうでたべます。"
+    furigana: "昼[ひる]ご飯[はん]は海[うみ]の近[ちか]くの食堂[しょくどう]で食[た]べます。"
+    translationVi: "Bữa trưa ăn ở quán ăn gần biển."
+  - key: ja.sentence.final.n5.l03.6
+    status: reviewed
+    source: ai
+    text: "午後は村の祭りを見ます。写真をたくさん撮りましょう。"
+    reading: "ごごはむらのまつりをみます。しゃしんをたくさんとりましょう。"
+    furigana: "午後[ごご]は村[むら]の祭[まつ]りを見[み]ます。写真[しゃしん]をたくさん撮[と]りましょう。"
+    translationVi: "Buổi chiều xem lễ hội trong làng. Hãy chụp thật nhiều ảnh nhé."
+  - key: ja.sentence.final.n5.l03.7
+    status: reviewed
+    source: ai
+    text: "夜八時に学校へ帰ります。"
+    reading: "よるはちじにがっこうへかえります。"
+    furigana: "夜[よる]八時[はちじ]に学校[がっこう]へ帰[かえ]ります。"
+    translationVi: "Tám giờ tối về lại trường."
+  - key: ja.sentence.final.n5.l03.8
+    status: reviewed
+    source: ai
+    text: "雨の日は海へ行きません。動物園へ行きます。"
+    reading: "あめのひはうみへいきません。どうぶつえんへいきます。"
+    furigana: "雨[あめ]の日[ひ]は海[うみ]へ行[い]きません。動物園[どうぶつえん]へ行[い]きます。"
+    translationVi: "Trời mưa thì không đi biển mà đi sở thú."
+  - key: ja.sentence.final.n5.l04.1
+    status: reviewed
+    source: ai
+    text: "ランさん、日曜日に私のうちで誕生日のパーティーをします。"
+    reading: "ランさん、にちようびにわたしのうちでたんじょうびのパーティーをします。"
+    furigana: "ランさん、日曜日[にちようび]に私[わたし]のうちで誕生日[たんじょうび]のパーティーをします。"
+    translationVi: "Lan ơi, Chủ nhật mình tổ chức tiệc sinh nhật ở nhà."
+  - key: ja.sentence.final.n5.l04.2
+    status: reviewed
+    source: ai
+    text: "駅の前で五番のバスに乗ります。公園の前で降ります。"
+    reading: "えきのまえでごばんのバスにのります。こうえんのまえでおります。"
+    furigana: "駅[えき]の前[まえ]で五番[ごばん]のバスに乗[の]ります。公園[こうえん]の前[まえ]で降[お]ります。"
+    translationVi: "Lên xe buýt số năm ở trước ga. Xuống ở trước công viên."
+  - key: ja.sentence.final.n5.l04.3
+    status: reviewed
+    source: ai
+    text: "大きい交差点を左に曲がります。それから、橋を渡ります。"
+    reading: "おおきいこうさてんをひだりにまがります。それから、はしをわたります。"
+    furigana: "大[おお]きい交差点[こうさてん]を左[ひだり]に曲[ま]がります。それから、橋[はし]を渡[わた]ります。"
+    translationVi: "Rẽ trái ở ngã tư lớn. Sau đó đi qua cầu."
+  - key: ja.sentence.final.n5.l04.4
+    status: reviewed
+    source: ai
+    text: "郵便局の隣の白いアパートです。"
+    reading: "ゆうびんきょくのとなりのしろいアパートです。"
+    furigana: "郵便局[ゆうびんきょく]の隣[となり]の白[しろ]いアパートです。"
+    translationVi: "Là khu nhà màu trắng cạnh bưu điện."
+  - key: ja.sentence.final.n5.l04.5
+    status: reviewed
+    source: ai
+    text: "私の部屋は二階です。"
+    reading: "わたしのへやはにかいです。"
+    furigana: "私[わたし]の部屋[へや]は二階[にかい]です。"
+    translationVi: "Phòng mình ở tầng hai."
+  - key: ja.sentence.final.n5.l04.6
+    status: reviewed
+    source: ai
+    text: "パーティーは四時からです。私が料理を作ります。"
+    reading: "パーティーはよじからです。わたしがりょうりをつくります。"
+    furigana: "パーティーは四時[よじ]からです。私[わたし]が料理[りょうり]を作[つく]ります。"
+    translationVi: "Tiệc bắt đầu lúc bốn giờ. Mình sẽ nấu ăn."
+  - key: ja.sentence.final.n5.l04.7
+    status: reviewed
+    source: ai
+    text: "プレゼントは要りませんが、飲み物をお願いします。"
+    reading: "プレゼントはいりませんが、のみものをおねがいします。"
+    furigana: "プレゼントは要[い]りませんが、飲[の]み物[もの]をお願[ねが]いします。"
+    translationVi: "Không cần quà đâu, nhưng nhờ bạn đồ uống nhé."
+passages:
+  - key: ja.passage.n5.u20.l01
+    lesson: ja.n5.u20.l01
+    kind: listening
+    title: "Thông báo"
+    gist:
+      - "Đồ mùa đông đang rẻ và ở tầng nào"
+      - "Cửa hàng hôm nay nghỉ, mai mới mở cửa lại"
+      - "Cửa hàng tìm người làm thêm vào mùa đông"
+      - "Cửa hàng chuyển đến một toà nhà mới"
+    question: "Giày ở tầng mấy?"
+    answers: ["Tầng một", "Tầng ba", "Tầng năm"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.final.n5.l01.1 }
+      - { sentence: ja.sentence.final.n5.l01.2 }
+      - { sentence: ja.sentence.final.n5.l01.3 }
+      - { sentence: ja.sentence.final.n5.l01.4 }
+      - { sentence: ja.sentence.final.n5.l01.5 }
+      - { sentence: ja.sentence.final.n5.l01.6 }
+  - key: ja.passage.n5.u20.l02
+    lesson: ja.n5.u20.l02
+    kind: listening
+    title: "Lời nhắn điện thoại"
+    gist:
+      - "Tanaka xin đổi giờ hẹn"
+      - "Tanaka mời Lan đến nhà ăn cơm với mẹ"
+      - "Tanaka hỏi đường đến bệnh viện gần ga"
+      - "Tanaka báo đã mua hai vé xem phim"
+    question: "Sáng mai Tanaka làm gì?"
+    answers: ["Đi bệnh viện cùng mẹ", "Xem phim ở gần ga", "Ở nhà nghỉ vì bị ốm"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.final.n5.l02.1 }
+      - { sentence: ja.sentence.final.n5.l02.2 }
+      - { sentence: ja.sentence.final.n5.l02.3 }
+      - { sentence: ja.sentence.final.n5.l02.4 }
+      - { sentence: ja.sentence.final.n5.l02.5 }
+      - { sentence: ja.sentence.final.n5.l02.6 }
+  - key: ja.passage.n5.u20.l03
+    lesson: ja.n5.u20.l03
+    kind: reading
+    title: "Tờ thông báo"
+    gist:
+      - "Kế hoạch một ngày đi chơi của lớp"
+      - "Bài văn kể về kỳ nghỉ hè năm ngoái"
+      - "Cách mua vé tàu đi biển cho cả lớp"
+      - "Giới thiệu các món ăn ở một ngôi làng"
+    question: "Nếu trời mưa thì lớp đi đâu?"
+    answers: ["Sở thú", "Bảo tàng mỹ thuật", "Lễ hội trong làng"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.final.n5.l03.1 }
+      - { sentence: ja.sentence.final.n5.l03.2 }
+      - { sentence: ja.sentence.final.n5.l03.3 }
+      - { sentence: ja.sentence.final.n5.l03.4 }
+      - { sentence: ja.sentence.final.n5.l03.5 }
+      - { sentence: ja.sentence.final.n5.l03.6 }
+      - { sentence: ja.sentence.final.n5.l03.7 }
+      - { sentence: ja.sentence.final.n5.l03.8 }
+  - key: ja.passage.n5.u20.l04
+    lesson: ja.n5.u20.l04
+    kind: reading
+    title: "Tin nhắn"
+    gist:
+      - "Mời đến nhà dự tiệc và chỉ đường"
+      - "Cảm ơn bạn đã tặng quà sinh nhật"
+      - "Hỏi đường đến một bưu điện gần công viên"
+      - "Nhờ bạn dọn nhà vào ngày Chủ nhật"
+    question: "Người viết muốn Lan mang gì đến?"
+    answers: ["Đồ uống", "Quà sinh nhật", "Một món ăn"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.final.n5.l04.1 }
+      - { sentence: ja.sentence.final.n5.l04.2 }
+      - { sentence: ja.sentence.final.n5.l04.3 }
+      - { sentence: ja.sentence.final.n5.l04.4 }
+      - { sentence: ja.sentence.final.n5.l04.5 }
+      - { sentence: ja.sentence.final.n5.l04.6 }
+      - { sentence: ja.sentence.final.n5.l04.7 }

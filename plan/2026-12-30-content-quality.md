@@ -78,19 +78,30 @@ Mỗi khoá một PR: duyệt lại mọi unit (kể cả 17 unit "Giữ"), làm
 ### HSK 1
 - [x] Ghi rõ HSK 2.0; U01: tên Xiao Ming; U02: ví dụ đầu của 的; U03: 分钟, 每天; U04: 五块 là giá nào; U05: 能／了.
 - [x] 6 mẫu chưa có câu điền.
-- [ ] Hỏi đáp thiếu thông tin; bài đọc không hiện Pinyin ngay (làm trong chương cuối khoá, Q5).
+- [x] Hỏi đáp thiếu thông tin; bài đọc không hiện Pinyin ngay (làm trong chương cuối khoá, Q5).
 
 ## Q5. Đánh giá cuối khoá và đa dạng hoá
 
-- [ ] Bài cuối khoá độc lập cho A1, A2, N5, N4, HSK 1: nghe và đọc chưa từng gặp.
-- [ ] Thông báo, tin nhắn, bảng lịch, hướng dẫn nhiều bước (nhất là N4: 80 đoạn đều 4–5 dòng).
-- [ ] Thêm phần nghe cho nhiệm vụ cuối chương: N4 1/19, A2 1/10, A1 3/10, N5 8/20. Mỗi nhiệm vụ của A1, A2 và N4 đã có phần nghe.
+- [x] Bài cuối khoá độc lập cho A1, A2, N5, N4, HSK 1: nghe và đọc chưa từng gặp.
+- [x] Thông báo, tin nhắn, bảng lịch, hướng dẫn nhiều bước (nhất là N4: 80 đoạn đều 4–5 dòng).
+- [x] Thêm phần nghe cho nhiệm vụ cuối chương: N4 1/19, A2 1/10, A1 3/10, N5 8/20. Nay mọi nhiệm vụ đều có.
 
 ## Q6. Kết thúc
 
-- [ ] Kiểm lại ranh giới miễn phí (D109, D119) với số bài mới.
+- [x] Kiểm lại ranh giới miễn phí (D109, D119) với số bài mới: A1 24/49 (49,0%), N5 49/99 (49,5%), HSK 1 10/22 (45,5%), Kana
+      miễn phí hết. Vẫn sát "một nửa khoá" nên giữ nguyên. Phần khoá bài và thu tiền chưa có trong code (#196).
 - [ ] Chạy lại mọi phép đo của báo cáo trên `dev`, cập nhật `report/`, ghi PR, vấn đề còn lại, GO/NO-GO.
 
 ## Không làm, và lý do
 
-(Ghi trong lúc làm.)
+| Đề xuất trong báo cáo | Vì sao không làm | Thay bằng |
+|---|---|---|
+| Ảnh, sơ đồ, bản đồ (A1 U07, U08, U09; N5 U17, U18; N4 U07, U12; HSK U02) | App chưa có ảnh trong bài, và ảnh cần nguồn có giấy phép | Tả tình huống bằng lời trong đề, hoặc bắt người học tự vẽ sơ đồ từ câu nghe được (A1 U07, HSK U05) |
+| Đổi kiểu chữ và cỡ chữ cho シ／ツ, ソ／ン (Kana U04) | Phải tải thêm phông chữ Nhật (mỗi phông vài MB) chỉ cho bốn chữ | Ghi chú cách phân biệt nét, xem nét viết từng chữ, nhiệm vụ đọc bốn chữ này trong từ mới |
+| Tách nhỏ bài nhiều thẻ (A1 U04 L01, HSK U01 L02, N5 U11 L06) | Đổi bài của mục đã học làm sai tiến độ; chèn bài vào giữa khoá lại bài người học đang mở (D112) | Chuyển thirty, hundred sang bài 13–100; giới hạn mục mới mỗi ngày vẫn giãn tải. Bài nhiều nhất còn 15 thẻ |
+| Đổi dữ kiện ở "lượt hai" của cùng nhiệm vụ | Cần sinh đề động hoặc viết hai bộ cho 76 nhiệm vụ | Mọi nhiệm vụ có phần nghe, phần lớn dùng dữ kiện khác phần nói và viết; chương cuối khoá là tình huống hoàn toàn mới |
+| Dạy đếm đồ uống 一杯 ở N5 U07 | Người học khi đó mới học ～つ; ～杯 đã có thẻ và câu mẫu ở U16 | Giữ ở U16 |
+| Mọi mẫu ngữ pháp đều có câu điền khuyết | Chính báo cáo cũng khuyên không đặt mục tiêu này cho thanh điệu | Mọi mẫu có câu điền, trừ thanh điệu và thanh mẫu tiếng Trung (hỏi bằng nghe) |
+| Hạ cấp hoặc xoá thẻ B1 ở A2, thẻ A2 ở A1 | Báo cáo cũng khuyên không tự động làm vậy; xoá thẻ làm mất lịch ôn | Bổ sung câu ví dụ cho các thẻ còn thiếu (Q4) |
+| Thử với người học, thử micro và giọng đọc trên máy thật | Cần người thật và thiết bị thật, AI không làm thay được | Ghi ở phần việc còn lại của báo cáo; không coi là đã kiểm |
+| Giáo viên hoặc người bản ngữ duyệt (D93) | Chủ dự án chưa có người duyệt | Mọi khoá đã qua hai lượt AI duyệt; ghi rõ là AI, D93 (1) vẫn mở |

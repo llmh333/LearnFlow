@@ -2,6 +2,7 @@ import { isSpacedText, spacedPieces, wordsOf } from './englishText'
 import { sentencePieces } from './furigana'
 import { normalizeJapanese } from './japaneseText'
 import { OPTION_COUNT, shuffle } from './kanaQuiz'
+import { introItems } from './lessonItems'
 import { chinesePieces, toneVariants } from './pinyin'
 import type {
   Kana,
@@ -413,10 +414,17 @@ export function buildSkillParts(lesson: LessonDetail): SkillPart[] {
     SPEAKING: speaking,
     WRITING: writing,
   }
-  return PART_ORDER.filter((skill) => parts[skill].length > 0).map((skill) => ({
-    skill,
-    exercises: parts[skill],
-  }))
+  // An assessment by reading (D123) starts with the text: hearing its lines first would explain it.
+  const readFirst = lesson.passage?.kind === 'READING' && introItems(lesson).length === 0
+  const order = readFirst
+    ? (['READING', ...PART_ORDER.filter((skill) => skill !== 'READING')] as const)
+    : PART_ORDER
+  return order
+    .filter((skill) => parts[skill].length > 0)
+    .map((skill) => ({
+      skill,
+      exercises: parts[skill],
+    }))
 }
 
 /**

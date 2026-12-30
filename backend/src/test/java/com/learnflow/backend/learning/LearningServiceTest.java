@@ -247,6 +247,27 @@ class LearningServiceTest {
     }
 
     @Test
+    void completeAssessment_isNotHeldByTheDailyNewItemLimit() {
+        when(srsService.newCardsToday(1L)).thenReturn(10L);
+        when(curriculumService.getLessonContent("l11"))
+                .thenReturn(
+                        new LessonContentResponse(
+                                11L,
+                                "l11",
+                                "l11",
+                                "ja.kana.u01",
+                                COURSE,
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                null));
+
+        assertThat(service().completeLesson(1L, "l11", 90, 60).score()).isEqualTo(90);
+    }
+
+    @Test
     void completeLessonAgain_keepsBestScoreWithoutNewCardsOrLimitCheck() {
         service().completeLesson(1L, "l11", 90, 60);
         when(srsService.newCardsToday(1L)).thenReturn(99L);

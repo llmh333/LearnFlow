@@ -93,6 +93,18 @@ describe('buildSkillParts', () => {
     }
   })
 
+  it('starts an assessment by reading with its text (D123)', () => {
+    const l = lesson({ sentences: [] })
+    const parts = buildSkillParts({
+      ...l,
+      words: [],
+      grammar: [],
+      passage: { ...l.passage!, kind: 'READING' },
+    })
+    expect(parts[0].skill).toBe('READING')
+    expect(parts[0].exercises[0]).toMatchObject({ kind: 'passage', review: true })
+  })
+
   it('dictates only short kana readings and builds only sentences with three pieces', () => {
     const parts = buildSkillParts(lesson())
     const listening = parts.find((p) => p.skill === 'LISTENING')!.exercises
