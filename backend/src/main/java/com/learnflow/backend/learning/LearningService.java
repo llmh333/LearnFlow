@@ -345,6 +345,8 @@ public class LearningService {
                                     new ArrayList<>(
                                             u.lessons().stream()
                                                     .filter(l -> unfinished.contains(l.id()))
+                                                    // A closing assessment (D123) stays unseen.
+                                                    .filter(l -> l.itemCount() > 0)
                                                     .toList());
                             Collections.shuffle(left, random);
                             return left.stream().limit(COURSE_TEST_LESSONS_PER_UNIT);

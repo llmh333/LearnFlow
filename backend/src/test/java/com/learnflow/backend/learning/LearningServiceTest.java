@@ -463,6 +463,40 @@ class LearningServiceTest {
     }
 
     @Test
+    void courseTest_keepsTheClosingAssessmentUnseen() {
+        CourseResponse course = curriculumService.getCourse(COURSE);
+        LessonSummaryResponse assessment =
+                new LessonSummaryResponse(31L, "l31", 1, "l31", ContentStatus.DRAFT, 0);
+        List<UnitResponse> units = new ArrayList<>(course.units());
+        units.add(
+                new UnitResponse(
+                        3L,
+                        "ja.kana.u03",
+                        3,
+                        "Unit 3",
+                        null,
+                        List.of(),
+                        ContentStatus.DRAFT,
+                        List.of(assessment)));
+        when(curriculumService.getCourse(COURSE))
+                .thenReturn(
+                        new CourseResponse(
+                                100L,
+                                COURSE,
+                                "ja",
+                                null,
+                                "Kana",
+                                null,
+                                ContentStatus.DRAFT,
+                                units));
+
+        assertThat(service().getCourseTest(1L, COURSE).lessons())
+                .extracting(LessonContentResponse::key)
+                .doesNotContain("l31")
+                .hasSize(3);
+    }
+
+    @Test
     void passedCourseTestOut_skipsEveryUnfinishedLessonOfTheCourse() {
         TestOutResponse result = service().testOutCourse(1L, COURSE, 90, 300);
 
