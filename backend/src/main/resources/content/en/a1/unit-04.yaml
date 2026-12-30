@@ -678,8 +678,8 @@ sentences:
   - key: en.sentence.today-is-june-tenth
     status: reviewed
     source: ai
-    text: Today is June tenth.
-    translationVi: Hôm nay là ngày 10 tháng Sáu.
+    text: "Today is Friday, June tenth."
+    translationVi: "Hôm nay là thứ Sáu, ngày 10 tháng Sáu."
   - key: en.sentence.her-birthday-is-on-april-second
     status: reviewed
     source: ai

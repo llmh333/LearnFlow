@@ -455,7 +455,7 @@ sentences:
     text: "九時までに駅に着かなければなりません。"
     reading: "くじまでにえきにつかなければなりません。"
     furigana: "九時[くじ]までに駅[えき]に着[つ]かなければなりません。"
-    translationVi: "Tôi phải đến ga trước chín giờ."
+    translationVi: "Tôi phải đến ga chậm nhất lúc chín giờ."
   - key: ja.sentence.n4.u03.l04.5
     status: reviewed
     source: ai
@@ -504,7 +504,7 @@ sentences:
     text: "レポートの締め切りは今日ですよ。五時までに出してください。"
     reading: "レポートのしめきりはきょうですよ。ごじまでにだしてください。"
     furigana: "レポートの締[し]め切[き]りは今日[きょう]ですよ。五時[ごじ]までに出[だ]してください。"
-    translationVi: "Hạn nộp báo cáo là hôm nay đấy. Hãy nộp trước năm giờ."
+    translationVi: "Hạn nộp báo cáo là hôm nay đấy. Hãy nộp chậm nhất lúc năm giờ."
 words:
   - key: ja.word.shinpai
     status: reviewed
@@ -867,15 +867,9 @@ passages:
     lesson: ja.n4.u03.l04
     kind: dialogue
     title: "Dậy muộn"
-    gist:
-      - "Mai dậy muộn nhưng vẫn kịp giờ"
-      - "Mai lỡ chuyến tàu nhanh"
-      - "Tanaka mời Mai ăn sáng"
+    gist: ["Mai dậy muộn nhưng kịp giờ học", "Mai dậy muộn nên trễ giờ học", "Mai dậy sớm nhưng trễ giờ học"]
     question: "Mai phải nộp báo cáo khi nào?"
-    answers:
-      - "Trước năm giờ hôm nay"
-      - "Sáng mai"
-      - "Trước thứ Sáu"
+    answers: ["Chậm nhất lúc năm giờ hôm nay", "Sáng mai, trước giờ học", "Chậm nhất là tuần sau"]
     status: reviewed
     source: ai
     lines:

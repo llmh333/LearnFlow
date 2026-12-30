@@ -121,6 +121,7 @@ units:
           - ja.word.funiki
           - ja.kanji.去
           - ja.kanji.声
+          - ja.kanji.死
           - ja.grammar.te-riyuu
           - ja.grammar.shi
           - ja.sentence.n4.u15.l05.1
@@ -131,6 +132,8 @@ units:
           - ja.sentence.n4.u15.l05.6
           - ja.sentence.n4.u15.l05.7
           - ja.sentence.n4.u15.l05.8
+          - ja.sentence.n4.u15.l05.9
+          - ja.sentence.n4.u15.l05.10
 grammar:
   - key: ja.grammar.node
     status: reviewed
@@ -196,16 +199,15 @@ grammar:
       - ja.sentence.n4.u15.l05.1
       - ja.sentence.n4.u15.l05.2
       - ja.sentence.n4.u15.l05.3
+      - ja.sentence.n4.u15.l05.10
   - key: ja.grammar.shi
     status: reviewed
     source: ai
-    pattern: "S1 し、S2 し、～"
-    meaningVi: "vừa S1, vừa S2, (nên) …"
-    explanationVi: "Kể từ hai lý do trở lên, ngụ ý còn nữa. Trước し là thể thường; tính từ な／danh từ thêm だ: 静かだし. Hay đi với それに."
+    pattern: "S し、～ ・ S1 し、S2 し、～"
+    meaningVi: "vì S (và còn lý do khác nữa) ・ vừa S1, vừa S2, (nên) …"
+    explanationVi: "Nêu lý do, thường ngụ ý còn lý do khác. Có thể kể nhiều lý do: 安いし、おいしいし; cũng có thể chỉ nêu một: もう遅いし、帰りましょう. Trước し là thể thường; tính từ な／danh từ thêm だ: 静かだし. Hay đi với それに."
     level: n4
-    examples:
-      - ja.sentence.n4.u15.l05.4
-      - ja.sentence.n4.u15.l05.5
+    examples: [ja.sentence.n4.u15.l05.4, ja.sentence.n4.u15.l05.5, ja.sentence.n4.u15.l05.9]
 sentences:
   - key: ja.sentence.task.n4.u15.1
     status: reviewed
@@ -577,6 +579,20 @@ sentences:
     reading: "プレゼントをもらって、こどもはよろこびました。"
     furigana: "プレゼントをもらって、子供[こども]は喜[よろこ]びました。"
     translationVi: "Được tặng quà, đứa bé rất vui."
+  - key: ja.sentence.n4.u15.l05.9
+    status: reviewed
+    source: ai
+    text: "もう遅いし、帰りましょう。"
+    reading: "もうおそいし、かえりましょう。"
+    furigana: "もう遅[おそ]いし、帰[かえ]りましょう。"
+    translationVi: "Cũng muộn rồi, mình về thôi."
+  - key: ja.sentence.n4.u15.l05.10
+    status: reviewed
+    source: ai
+    text: "犬が死んで、とても悲しかったです。"
+    reading: "いぬがしんで、とてもかなしかったです。"
+    furigana: "犬[いぬ]が死[し]んで、とても悲[かな]しかったです。"
+    translationVi: "Con chó của tôi chết nên tôi rất buồn."
   - key: ja.sentence.n4.u15.l05.p1
     status: reviewed
     source: ai
@@ -660,7 +676,7 @@ words:
     sourceRef: "1227780"
     written: 休講
     reading: きゅうこう
-    meaningsVi: ["việc nghỉ dạy"]
+    meaningsVi: ["buổi học bị huỷ", "lớp được nghỉ buổi đó"]
     meaningsEn: ["cancellation (of a lecture, class, etc.)"]
     partOfSpeech: [noun]
     level: n4

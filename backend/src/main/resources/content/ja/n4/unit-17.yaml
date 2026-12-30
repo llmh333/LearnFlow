@@ -282,7 +282,7 @@ sentences:
     text: "四十キロ以下で運転しろ、という意味です。"
     reading: "よんじゅうキロいかでうんてんしろ、といういみです。"
     furigana: "四十[よんじゅう]キロ以下[いか]で運転[うんてん]しろ、という意味[いみ]です。"
-    translationVi: "Nghĩa là \"Hãy lái xe từ 40 km trở xuống\"."
+    translationVi: "Nghĩa là \"Hãy lái xe với tốc độ không quá 40 km/h\"."
   - key: ja.sentence.n4.u17.l02.1
     status: reviewed
     source: ai
@@ -370,17 +370,17 @@ sentences:
   - key: ja.sentence.n4.u17.l03.1
     status: reviewed
     source: ai
-    text: "母は弟に野菜を食べさせます。"
-    reading: "はははおとうとにやさいをたべさせます。"
-    furigana: "母[はは]は弟[おとうと]に野菜[やさい]を食[た]べさせます。"
-    translationVi: "Mẹ bắt em trai ăn rau."
+    text: "弟は野菜が嫌いですが、母は弟に野菜を食べさせます。"
+    reading: "おとうとはやさいがきらいですが、はははおとうとにやさいをたべさせます。"
+    furigana: "弟[おとうと]は野菜[やさい]が嫌[きら]いですが、母[はは]は弟[おとうと]に野菜[やさい]を食[た]べさせます。"
+    translationVi: "Em trai tôi ghét rau nhưng mẹ vẫn bắt nó ăn."
   - key: ja.sentence.n4.u17.l03.2
     status: reviewed
     source: ai
-    text: "娘にピアノを習わせています。"
-    reading: "むすめにピアノをならわせています。"
-    furigana: "娘[むすめ]にピアノを習[なら]わせています。"
-    translationVi: "Tôi cho con gái học piano."
+    text: "娘が習いたいと言ったので、娘にピアノを習わせています。"
+    reading: "むすめがならいたいといったので、むすめにピアノをならわせています。"
+    furigana: "娘[むすめ]が習[なら]いたいと言[い]ったので、娘[むすめ]にピアノを習[なら]わせています。"
+    translationVi: "Con gái tôi nói muốn học piano nên tôi cho cháu học."
   - key: ja.sentence.n4.u17.l03.3
     status: reviewed
     source: ai
@@ -843,10 +843,7 @@ passages:
       - "Tanaka dạy Mai lái xe"
       - "Mai bị phạt vì chạy nhanh"
     question: "Biển ghi \"40\" nghĩa là gì?"
-    answers:
-      - "Chạy từ 40 km trở xuống"
-      - "Cấm vào"
-      - "Còn 40 km nữa là đến"
+    answers: ["Không chạy quá 40 km/h", "Phải chạy trên 40 km/h", "Còn 40 km nữa là đến"]
     status: reviewed
     source: ai
     lines:
