@@ -96,9 +96,9 @@ sentences:
   - key: ja.sentence.final.n4.l01.2
     status: reviewed
     source: ai
-    text: "ベルが鳴ったら、すぐに仕事を止めてください。"
+    text: "ベルが鳴ったら、すぐに仕事をとめてください。"
     reading: "ベルがなったら、すぐにしごとをとめてください。"
-    furigana: "ベルが鳴[な]ったら、すぐに仕事[しごと]を止[と]めてください。"
+    furigana: "ベルが鳴[な]ったら、すぐに仕事[しごと]をとめてください。"
     translationVi: "Khi chuông kêu, hãy dừng làm việc ngay."
   - key: ja.sentence.final.n4.l01.3
     status: reviewed
