@@ -10,9 +10,12 @@ units:
       - 'Tự giới thiệu được bằng はじめまして và 「わたしは〜です」: mình là người nước nào (ベトナム人), là học sinh hay giáo viên.'
     task:
       steps:
-        - 'Buổi trưa bạn gặp một người Nhật lần đầu. Chào, nói tên và quốc tịch của bạn.'
-        - 'Đến lúc ra về, chào tạm biệt.'
-        - 'Đọc to: 先生, 学生, 日本人.'
+        - "Nghe một người tự giới thiệu. Người đó tên gì, nước nào, làm nghề gì?"
+        - "Buổi trưa bạn gặp một người Nhật lần đầu. Chào, nói tên và quốc tịch của bạn."
+        - "Đến lúc ra về, chào tạm biệt."
+        - "Đọc to: 先生, 学生, 日本人."
+      listen:
+        - ja.sentence.task.n5.u01.6
       model:
         - ja.sentence.task.n5.u01.1
         - ja.sentence.task.n5.u01.2
@@ -31,6 +34,7 @@ units:
           - ja.word.sayounara
           - ja.word.arigatougozaimasu
           - ja.word.sumimasen
+          - ja.sentence.konbanwa-ran-desu
       - key: ja.n5.u01.l02
         title: Tự giới thiệu
         status: reviewed
@@ -239,3 +243,16 @@ sentences:
     reading: はじめまして。よろしくおねがいします。
     furigana: はじめまして。よろしくお願[ねが]いします。
     translationVi: Rất vui được gặp bạn. Rất mong được bạn giúp đỡ.
+  - key: ja.sentence.task.n5.u01.6
+    status: reviewed
+    source: ai
+    text: "はじめまして。私はケンです。日本人です。先生です。"
+    reading: "はじめまして。わたしはケンです。にほんじんです。せんせいです。"
+    furigana: "はじめまして。私[わたし]はケンです。日本人[にほんじん]です。先生[せんせい]です。"
+    translationVi: "Rất vui được gặp bạn. Tôi là Ken. Tôi là người Nhật. Tôi là giáo viên."
+  - key: ja.sentence.konbanwa-ran-desu
+    status: reviewed
+    source: ai
+    text: "こんばんは。ランです。"
+    reading: "こんばんは。ランです。"
+    translationVi: "Chào buổi tối. Tôi là Lan."

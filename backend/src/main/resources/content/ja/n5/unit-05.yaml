@@ -9,9 +9,13 @@ units:
       - "Nói được mình dậy, đi ngủ lúc mấy giờ và đi đâu: 「七時に起きます」「学校へ行きます」."
     task:
       steps:
-        - 'Kể bạn dậy lúc mấy giờ, đi đâu lúc mấy giờ và ăn gì.'
-        - 'Hỏi người khác có uống cà phê mỗi ngày không, rồi trả lời là không.'
-        - 'Đọc to lại các câu. Trợ từ へ đọc là "e", を đọc là "o".'
+        - "Nghe một ngày của Ken. Ken dậy lúc mấy giờ, đi đâu lúc mấy giờ, không uống gì?"
+        - "Kể bạn dậy lúc mấy giờ, đi đâu lúc mấy giờ và ăn gì."
+        - "Hỏi người khác có uống cà phê mỗi ngày không, rồi trả lời là không."
+        - "Đọc to lại các câu. Trợ từ へ đọc là \"e\", を đọc là \"o\"."
+      listen:
+        - ja.sentence.task.n5.u05.6
+        - ja.sentence.task.n5.u05.7
       model:
         - ja.sentence.shichiji-ni-okimasu
         - ja.sentence.task.n5.u05.2
@@ -63,7 +67,7 @@ units:
           - ja.sentence.hon-mo-yomimasu-ka
           - ja.sentence.hon-mo-yomimasu
       - key: ja.n5.u05.l03
-        title: Đi, đến, thức, ngủ
+        title: "Đi, đến, dậy, ngủ"
         status: reviewed
         items:
           - ja.word.iku
@@ -111,8 +115,7 @@ grammar:
     source: ai
     pattern: V ます ・ V ません ・ V ますか
     meaningVi: V (khẳng định lịch sự) ・ không V ・ có V không?
-    explanationVi: >-
-      ます là đuôi lịch sự của động từ cho thói quen và việc sẽ làm: 食べます. Phủ định thay ます bằng ません: 食べません. Hỏi thêm か: 食べますか. Động từ không đổi theo ngôi (私は食べます／田中さんは食べます đều dùng 食べます), chủ ngữ thường được bỏ khi đã rõ từ ngữ cảnh. ます dùng cho thói quen (毎日食べます) và tương lai (明日行きます), không dùng cho quá khứ.
+    explanationVi: "ます là đuôi lịch sự của động từ cho thói quen và việc sẽ làm: 食べます. Phủ định thay ます bằng ません: 食べません. Hỏi thêm か: 食べますか. Động từ không đổi theo ngôi (私は食べます／田中さんは食べます đều dùng 食べます), chủ ngữ thường được bỏ khi đã rõ từ ngữ cảnh. ます dùng cho thói quen (毎日食べます) và tương lai (明日行きます), không dùng cho quá khứ. も cũng thay được cho を: 本を読みます → 本も読みます (đọc cả sách nữa); khi nói không dùng をも."
     level: n5
     examples:
       - ja.sentence.watashi-wa-pan-wo-tabemasen
@@ -284,10 +287,10 @@ sentences:
   - key: ja.sentence.hon-mo-yomimasu
     status: reviewed
     source: learnflow
-    text: 本も読みます。
-    reading: ほんもよみます。
-    furigana: 本[ほん]も読[よ]みます。
-    translationVi: Tôi đọc cả sách nữa.
+    text: "はい、本も読みます。"
+    reading: "はい、ほんもよみます。"
+    furigana: "はい、本[ほん]も読[よ]みます。"
+    translationVi: "Vâng, tôi đọc cả sách nữa."
   - key: ja.sentence.gakkou-e-ikimasu
     status: reviewed
     source: learnflow
@@ -344,6 +347,20 @@ sentences:
     reading: なんじにねますか。
     furigana: 何時[なんじ]に寝[ね]ますか。
     translationVi: Bạn đi ngủ lúc mấy giờ?
+  - key: ja.sentence.task.n5.u05.6
+    status: reviewed
+    source: ai
+    text: "六時に起きます。八時に会社へ行きます。"
+    reading: "ろくじにおきます。はちじにかいしゃへいきます。"
+    furigana: "六時[ろくじ]に起[お]きます。八時[はちじ]に会社[かいしゃ]へ行[い]きます。"
+    translationVi: "Tôi dậy lúc sáu giờ. Tôi đi đến công ty lúc tám giờ."
+  - key: ja.sentence.task.n5.u05.7
+    status: reviewed
+    source: ai
+    text: "コーヒーを飲みません。"
+    reading: "コーヒーをのみません。"
+    furigana: "コーヒーを飲[の]みません。"
+    translationVi: "Tôi không uống cà phê."
 # N5 Unit 5 (động từ ます). AI-drafted, content-reviewer checked; reviewed by AI only (D94).
 # Words: JMdict (n5-n4-remaining.words.tsv).
 words:
