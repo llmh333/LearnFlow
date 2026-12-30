@@ -1,0 +1,1132 @@
+# N4 unit 12. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u12
+    course: ja.course.n4
+    position: 12
+    title: "Đoán và nghe nói"
+    description: "Nói điều có thể xảy ra, điều trông có vẻ, điều nghe được và điều chắc hẳn."
+    canDo:
+      - "Nói được điều có thể xảy ra: 「雨が降るかもしれません」."
+      - "Nói được vẻ ngoài: 「おいしそうです」「雨が降りそうです」."
+      - "Kể lại được tin nghe từ người khác: 「天気予報によると、明日は雪だそうです」."
+    task:
+      steps:
+        - "Nhìn cái bánh trong tủ kính, khen trông ngon."
+        - "Kể tin nghe được: quán đó ngày mai nghỉ."
+        - "Bạn của bạn chưa đến. Nói có thể bạn ấy lỡ tàu (tàu đã đi rồi)."
+      model:
+        - ja.sentence.task.n4.u12.1
+        - ja.sentence.task.n4.u12.2
+        - ja.sentence.task.n4.u12.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u12.l01
+        title: "Có thể là…"
+        status: reviewed
+        items:
+          - ja.word.shippai
+          - ja.word.ochiru
+          - ja.word.jishin
+          - ja.word.kanousei
+          - ja.word.chuui
+          - ja.word.anzen
+          - ja.word.kiken
+          - ja.word.nigeru
+          - ja.word.yureru
+          - ja.word.moshikashitara
+          - ja.kanji.地
+          - ja.kanji.夜
+          - ja.grammar.kamo-shiremasen
+          - ja.sentence.n4.u12.l01.1
+          - ja.sentence.n4.u12.l01.2
+          - ja.sentence.n4.u12.l01.3
+          - ja.sentence.n4.u12.l01.4
+          - ja.sentence.n4.u12.l01.5
+          - ja.sentence.n4.u12.l01.6
+      - key: ja.n4.u12.l02
+        title: "Trông ngon quá"
+        status: reviewed
+        items:
+          - ja.word.seikou
+          - ja.word.umai
+          - ja.word.imanimo
+          - ja.word.shiawase
+          - ja.word.hazukashii
+          - ja.word.kireru
+          - ja.word.himo
+          - ja.word.eda
+          - ja.word.oreru
+          - ja.kanji.兄
+          - ja.kanji.歌
+          - ja.grammar.sou-you
+          - ja.sentence.n4.u12.l02.1
+          - ja.sentence.n4.u12.l02.2
+          - ja.sentence.n4.u12.l02.3
+          - ja.sentence.n4.u12.l02.4
+          - ja.sentence.n4.u12.l02.5
+          - ja.sentence.n4.u12.l02.6
+          - ja.sentence.n4.u12.l02.7
+      - key: ja.n4.u12.l03
+        title: "Nghe nói là…"
+        status: reviewed
+        items:
+          - ja.word.tenkiyohou
+          - ja.word.kion
+          - ja.word.dorobou
+          - ja.word.tsukamaeru
+          - ja.word.uwasa
+          - ja.word.shimin
+          - ja.word.ken
+          - ja.word.bangumi
+          - ja.word.kaji
+          - ja.kanji.民
+          - ja.kanji.県
+          - ja.grammar.sou-densetsu
+          - ja.grammar.ni-yoru-to
+          - ja.sentence.n4.u12.l03.1
+          - ja.sentence.n4.u12.l03.2
+          - ja.sentence.n4.u12.l03.3
+          - ja.sentence.n4.u12.l03.4
+          - ja.sentence.n4.u12.l03.5
+          - ja.sentence.n4.u12.l03.6
+      - key: ja.n4.u12.l04
+        title: "Hình như có ai đến"
+        status: reviewed
+        items:
+          - ja.word.suguni
+          - ja.word.nioi
+          - ja.word.fumu
+          - ja.word.marude
+          - ja.word.honmono
+          - ja.word.okyakusan
+          - ja.word.gasu
+          - ja.kanji.家
+          - ja.kanji.屋
+          - ja.grammar.you-desu
+          - ja.grammar.you-na
+          - ja.sentence.n4.u12.l04.1
+          - ja.sentence.n4.u12.l04.2
+          - ja.sentence.n4.u12.l04.3
+          - ja.sentence.n4.u12.l04.4
+          - ja.sentence.n4.u12.l04.5
+          - ja.sentence.n4.u12.l04.6
+          - ja.sentence.n4.u12.l04.7
+      - key: ja.n4.u12.l05
+        title: "Chắc hẳn là"
+        status: reviewed
+        items:
+          - ja.word.kuuki
+          - ja.word.juubun
+          - ja.word.shinjiru
+          - ja.word.futsuu
+          - ja.word.imagoro
+          - ja.word.chakuriku
+          - ja.kanji.通
+          - ja.kanji.物
+          - ja.grammar.hazu
+          - ja.grammar.rashii
+          - ja.sentence.n4.u12.l05.1
+          - ja.sentence.n4.u12.l05.2
+          - ja.sentence.n4.u12.l05.3
+          - ja.sentence.n4.u12.l05.4
+          - ja.sentence.n4.u12.l05.5
+          - ja.sentence.n4.u12.l05.6
+          - ja.sentence.n4.u12.l05.7
+          - ja.sentence.n4.u12.l05.8
+grammar:
+  - key: ja.grammar.kamo-shiremasen
+    status: reviewed
+    source: ai
+    pattern: "S かもしれません"
+    meaningVi: "có thể S"
+    explanationVi: "Đoán, khoảng một nửa. Trước đó là thể thường; tính từ な／danh từ bỏ だ: 病気かもしれません. Hay đi với もしかしたら. Thân mật: かも."
+    level: n4
+    examples:
+      - ja.sentence.n4.u12.l01.1
+      - ja.sentence.n4.u12.l01.2
+      - ja.sentence.n4.u12.l01.3
+  - key: ja.grammar.sou-you
+    status: reviewed
+    source: ai
+    pattern: "V ます-bỏ + そうです ・ Adj-い → ～そうです ・ Adj-な そうです"
+    meaningVi: "trông có vẻ … ／ sắp V"
+    explanationVi: "Nhìn mà đoán. Động từ: bỏ ます + そう (降りそう: sắp mưa). Tính từ い: bỏ い + そう (おいしそう); いい → よさそう, ない → なさそう. Không dùng cho điều nhìn là biết ngay như きれい, 赤い. Trước danh từ: おいしそうな料理."
+    level: n4
+    examples:
+      - ja.sentence.n4.u12.l02.1
+      - ja.sentence.n4.u12.l02.2
+      - ja.sentence.n4.u12.l02.3
+  - key: ja.grammar.sou-densetsu
+    status: reviewed
+    source: ai
+    pattern: "S (thể thường) + そうです"
+    meaningVi: "nghe nói S"
+    explanationVi: "Kể lại tin nghe, đọc được. Trước そうです là thể thường, tính từ な／danh từ giữ だ: 便利だそうです. So sánh: おいしいそうです (nghe nói ngon) và おいしそうです (trông ngon)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u12.l03.1
+      - ja.sentence.n4.u12.l03.2
+      - ja.sentence.n4.u12.l03.3
+  - key: ja.grammar.ni-yoru-to
+    status: reviewed
+    source: ai
+    pattern: "N に よると、～"
+    meaningVi: "theo N thì …"
+    explanationVi: "Nêu nguồn tin, cuối câu có そうです: ニュースによると、火事があったそうです。"
+    level: n4
+    examples:
+      - ja.sentence.n4.u12.l03.1
+      - ja.sentence.n4.u12.l03.3
+  - key: ja.grammar.you-desu
+    status: reviewed
+    source: ai
+    pattern: "S ようです ・ S みたいです"
+    meaningVi: "hình như S"
+    explanationVi: "Đoán dựa trên điều mình thấy, nghe, ngửi: 誰か来たようです。 みたいです là cách nói thân mật. Trước ようです, danh từ thêm の, tính từ な thêm な; trước みたい thì không thêm gì."
+    level: n4
+    examples:
+      - ja.sentence.n4.u12.l04.1
+      - ja.sentence.n4.u12.l04.2
+  - key: ja.grammar.you-na
+    status: reviewed
+    source: ai
+    pattern: "N の ような N ・ N みたいな N"
+    meaningVi: "N như là N"
+    explanationVi: "So sánh: 雪のような花 (hoa như tuyết), 子供みたいな人. Trước động từ, tính từ: のように／みたいに: 夏のように暑い. Có thể thêm まるで."
+    level: n4
+    examples:
+      - ja.sentence.n4.u12.l04.3
+      - ja.sentence.n4.u12.l04.4
+  - key: ja.grammar.hazu
+    status: reviewed
+    source: ai
+    pattern: "S はずです"
+    meaningVi: "chắc hẳn S"
+    explanationVi: "Tin chắc vì có lý do: 荷物は昨日送りましたから、今日着くはずです。 Danh từ: Nのはず; tính từ な: なはず. Phủ định mạnh: 〜はずがありません (không thể nào). Không dùng cho ý định của chính mình (dùng つもり)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u12.l05.1
+      - ja.sentence.n4.u12.l05.2
+      - ja.sentence.n4.u12.l05.3
+  - key: ja.grammar.rashii
+    status: reviewed
+    source: ai
+    pattern: "N らしい ・ S らしいです"
+    meaningVi: "đúng chất N ／ nghe đâu S"
+    explanationVi: "S らしいです: đoán từ điều nghe được, ít chắc hơn そうです. N らしい N: đúng chất: 春らしい天気 (thời tiết đúng kiểu mùa xuân)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u12.l05.4
+      - ja.sentence.n4.u12.l05.5
+sentences:
+  - key: ja.sentence.task.n4.u12.1
+    status: reviewed
+    source: ai
+    text: "このケーキ、おいしそうですね。"
+    reading: "このケーキ、おいしそうですね。"
+    translationVi: "Cái bánh này trông ngon nhỉ."
+  - key: ja.sentence.task.n4.u12.2
+    status: reviewed
+    source: ai
+    text: "あの店は明日休みだそうです。"
+    reading: "あのみせはあしたやすみだそうです。"
+    furigana: "あの店[みせ]は明日[あした]休[やす]みだそうです。"
+    translationVi: "Nghe nói ngày mai quán đó nghỉ."
+  - key: ja.sentence.task.n4.u12.3
+    status: reviewed
+    source: ai
+    text: "電車に間に合わなかったかもしれません。"
+    reading: "でんしゃにまにあわなかったかもしれません。"
+    furigana: "電車[でんしゃ]に間[ま]に合[あ]わなかったかもしれません。"
+    translationVi: "Có thể bạn ấy không kịp tàu."
+  - key: ja.sentence.n4.u12.l01.1
+    status: reviewed
+    source: ai
+    text: "夜、雪が降るかもしれません。"
+    reading: "よる、ゆきがふるかもしれません。"
+    furigana: "夜[よる]、雪[ゆき]が降[ふ]るかもしれません。"
+    translationVi: "Buổi tối có thể có tuyết."
+  - key: ja.sentence.n4.u12.l01.2
+    status: reviewed
+    source: ai
+    text: "田中さんは来ないかもしれません。"
+    reading: "たなかさんはこないかもしれません。"
+    furigana: "田中[たなか]さんは来[こ]ないかもしれません。"
+    translationVi: "Có thể Tanaka không đến."
+  - key: ja.sentence.n4.u12.l01.3
+    status: reviewed
+    source: ai
+    text: "もしかしたら、病気かもしれません。"
+    reading: "もしかしたら、びょうきかもしれません。"
+    furigana: "もしかしたら、病気[びょうき]かもしれません。"
+    translationVi: "Biết đâu bạn ấy bị ốm."
+  - key: ja.sentence.n4.u12.l01.4
+    status: reviewed
+    source: ai
+    text: "失敗の可能性もあります。"
+    reading: "しっぱいのかのうせいもあります。"
+    furigana: "失敗[しっぱい]の可能性[かのうせい]もあります。"
+    translationVi: "Cũng có khả năng thất bại."
+  - key: ja.sentence.n4.u12.l01.5
+    status: reviewed
+    source: ai
+    text: "危険ですから、入らないでください。"
+    reading: "きけんですから、はいらないでください。"
+    furigana: "危険[きけん]ですから、入[はい]らないでください。"
+    translationVi: "Nguy hiểm, xin đừng vào."
+  - key: ja.sentence.n4.u12.l01.6
+    status: reviewed
+    source: ai
+    text: "ここは安全です。"
+    reading: "ここはあんぜんです。"
+    furigana: "ここは安全[あんぜん]です。"
+    translationVi: "Ở đây an toàn."
+  - key: ja.sentence.n4.u12.l01.p1
+    status: reviewed
+    source: ai
+    text: "あ、揺れていますね。地震ですか。"
+    reading: "あ、ゆれていますね。じしんですか。"
+    furigana: "あ、揺[ゆ]れていますね。地震[じしん]ですか。"
+    translationVi: "A, đang rung. Động đất à?"
+  - key: ja.sentence.n4.u12.l01.p2
+    status: reviewed
+    source: ai
+    text: "はい。大きくなるかもしれません。机の下に入ってください。"
+    reading: "はい。おおきくなるかもしれません。つくえのしたにはいってください。"
+    furigana: "はい。大[おお]きくなるかもしれません。机[つくえ]の下[した]に入[はい]ってください。"
+    translationVi: "Vâng. Có thể sẽ mạnh lên. Hãy chui xuống dưới bàn."
+  - key: ja.sentence.n4.u12.l01.p3
+    status: reviewed
+    source: ai
+    text: "外に逃げたほうがいいですか。"
+    reading: "そとににげたほうがいいですか。"
+    furigana: "外[そと]に逃[に]げたほうがいいですか。"
+    translationVi: "Có nên chạy ra ngoài không?"
+  - key: ja.sentence.n4.u12.l01.p4
+    status: reviewed
+    source: ai
+    text: "いいえ、外は危険かもしれません。物が落ちますから、注意してください。"
+    reading: "いいえ、そとはきけんかもしれません。ものがおちますから、ちゅういしてください。"
+    furigana: "いいえ、外[そと]は危険[きけん]かもしれません。物[もの]が落[お]ちますから、注意[ちゅうい]してください。"
+    translationVi: "Không, bên ngoài có thể nguy hiểm. Đồ vật rơi đấy, hãy chú ý."
+  - key: ja.sentence.n4.u12.l02.1
+    status: reviewed
+    source: ai
+    text: "このりんごは甘そうです。"
+    reading: "このりんごはあまそうです。"
+    furigana: "このりんごは甘[あま]そうです。"
+    translationVi: "Quả táo này trông ngọt."
+  - key: ja.sentence.n4.u12.l02.2
+    status: reviewed
+    source: ai
+    text: "今にも雨が降りそうです。"
+    reading: "いまにもあめがふりそうです。"
+    furigana: "今[いま]にも雨[あめ]が降[ふ]りそうです。"
+    translationVi: "Trời sắp mưa đến nơi rồi."
+  - key: ja.sentence.n4.u12.l02.3
+    status: reviewed
+    source: ai
+    text: "祖母は元気そうでした。"
+    reading: "そぼはげんきそうでした。"
+    furigana: "祖母[そぼ]は元気[げんき]そうでした。"
+    translationVi: "Bà trông khoẻ mạnh."
+  - key: ja.sentence.n4.u12.l02.4
+    status: reviewed
+    source: ai
+    text: "木の枝が折れそうです。"
+    reading: "きのえだがおれそうです。"
+    furigana: "木[き]の枝[えだ]が折[お]れそうです。"
+    translationVi: "Cành cây sắp gãy."
+  - key: ja.sentence.n4.u12.l02.5
+    status: reviewed
+    source: ai
+    text: "靴のひもが切れました。"
+    reading: "くつのひもがきれました。"
+    furigana: "靴[くつ]のひもが切[き]れました。"
+    translationVi: "Dây giày bị đứt."
+  - key: ja.sentence.n4.u12.l02.6
+    status: reviewed
+    source: ai
+    text: "人の前で歌うのは恥ずかしいです。"
+    reading: "ひとのまえでうたうのははずかしいです。"
+    furigana: "人[ひと]の前[まえ]で歌[うた]うのは恥[は]ずかしいです。"
+    translationVi: "Hát trước mặt người khác thật ngượng."
+  - key: ja.sentence.n4.u12.l02.7
+    status: reviewed
+    source: ai
+    text: "兄は料理がうまいです。"
+    reading: "あにはりょうりがうまいです。"
+    furigana: "兄[あに]は料理[りょうり]がうまいです。"
+    translationVi: "Anh tôi nấu ăn giỏi."
+  - key: ja.sentence.n4.u12.l02.p1
+    status: reviewed
+    source: ai
+    text: "この写真、お姉さんの結婚式ですか。幸せそうですね。"
+    reading: "このしゃしん、おねえさんのけっこんしきですか。しあわせそうですね。"
+    furigana: "この写真[しゃしん]、お姉[ねえ]さんの結婚[けっこん]式[しき]ですか。幸[しあわ]せそうですね。"
+    translationVi: "Ảnh này là lễ cưới của chị bạn à? Trông hạnh phúc quá."
+  - key: ja.sentence.n4.u12.l02.p2
+    status: reviewed
+    source: ai
+    text: "ええ。この料理は姉が作りました。"
+    reading: "ええ。このりょうりはあねがつくりました。"
+    furigana: "ええ。この料理[りょうり]は姉[あね]が作[つく]りました。"
+    translationVi: "Vâng. Món này là chị tôi nấu."
+  - key: ja.sentence.n4.u12.l02.p3
+    status: reviewed
+    source: ai
+    text: "わあ、おいしそう。難しそうな料理ですね。"
+    reading: "わあ、おいしそう。むずかしそうなりょうりですね。"
+    furigana: "わあ、おいしそう。難[むずか]しそうな料理[りょうり]ですね。"
+    translationVi: "Ôi, trông ngon thế. Có vẻ là món khó nhỉ."
+  - key: ja.sentence.n4.u12.l02.p4
+    status: reviewed
+    source: ai
+    text: "一回目は失敗しましたが、二回目は成功しました。"
+    reading: "いっかいめはしっぱいしましたが、にかいめはせいこうしました。"
+    furigana: "一回目[いっかいめ]は失敗[しっぱい]しましたが、二回目[にかいめ]は成功[せいこう]しました。"
+    translationVi: "Lần đầu thất bại nhưng lần hai thì thành công."
+  - key: ja.sentence.n4.u12.l03.1
+    status: reviewed
+    source: ai
+    text: "天気予報によると、明日は雪だそうです。"
+    reading: "てんきよほうによると、あしたはゆきだそうです。"
+    furigana: "天気予報[てんきよほう]によると、明日[あした]は雪[ゆき]だそうです。"
+    translationVi: "Theo dự báo thời tiết thì mai có tuyết."
+  - key: ja.sentence.n4.u12.l03.2
+    status: reviewed
+    source: ai
+    text: "隣の町で火事があったそうです。"
+    reading: "となりのまちでかじがあったそうです。"
+    furigana: "隣[となり]の町[まち]で火事[かじ]があったそうです。"
+    translationVi: "Nghe nói ở thị trấn bên có hoả hoạn."
+  - key: ja.sentence.n4.u12.l03.3
+    status: reviewed
+    source: ai
+    text: "ニュースによると、警官が泥棒を捕まえたそうです。"
+    reading: "ニュースによると、けいかんがどろぼうをつかまえたそうです。"
+    furigana: "ニュースによると、警官[けいかん]が泥棒[どろぼう]を捕[つか]まえたそうです。"
+    translationVi: "Theo tin tức, cảnh sát đã bắt được tên trộm."
+  - key: ja.sentence.n4.u12.l03.4
+    status: reviewed
+    source: ai
+    text: "日曜日の夜の番組が好きです。"
+    reading: "にちようびのよるのばんぐみがすきです。"
+    furigana: "日曜日[にちようび]の夜[よる]の番組[ばんぐみ]が好[す]きです。"
+    translationVi: "Tôi thích chương trình tối Chủ nhật."
+  - key: ja.sentence.n4.u12.l03.5
+    status: reviewed
+    source: ai
+    text: "この県は果物が有名です。"
+    reading: "このけんはくだものがゆうめいです。"
+    furigana: "この県[けん]は果物[くだもの]が有名[ゆうめい]です。"
+    translationVi: "Tỉnh này nổi tiếng về trái cây."
+  - key: ja.sentence.n4.u12.l03.6
+    status: reviewed
+    source: ai
+    text: "この図書館は市民なら無料です。"
+    reading: "このとしょかんはしみんならむりょうです。"
+    furigana: "この図書館[としょかん]は市民[しみん]なら無料[むりょう]です。"
+    translationVi: "Thư viện này miễn phí cho người dân thành phố."
+  - key: ja.sentence.n4.u12.l03.p1
+    status: reviewed
+    source: ai
+    text: "天気予報によると、明日の気温は三十五度だそうです。"
+    reading: "てんきよほうによると、あしたのきおんはさんじゅうごどだそうです。"
+    furigana: "天気予報[てんきよほう]によると、明日[あした]の気温[きおん]は三十五度[さんじゅうごど]だそうです。"
+    translationVi: "Theo dự báo, nhiệt độ ngày mai là ba mươi lăm độ."
+  - key: ja.sentence.n4.u12.l03.p2
+    status: reviewed
+    source: ai
+    text: "暑いですね。そうだ、佐藤さんが結婚するそうですよ。"
+    reading: "あついですね。そうだ、さとうさんがけっこんするそうですよ。"
+    furigana: "暑[あつ]いですね。そうだ、佐藤[さとう]さんが結婚[けっこん]するそうですよ。"
+    translationVi: "Nóng nhỉ. À đúng rồi, nghe nói Sato sắp kết hôn đấy."
+  - key: ja.sentence.n4.u12.l03.p3
+    status: reviewed
+    source: ai
+    text: "え、本当ですか。うわさでしょう？"
+    reading: "え、ほんとうですか。うわさでしょう？"
+    furigana: "え、本当[ほんとう]ですか。うわさでしょう？"
+    translationVi: "Ơ, thật à? Chắc là tin đồn thôi?"
+  - key: ja.sentence.n4.u12.l03.p4
+    status: reviewed
+    source: ai
+    text: "いいえ、佐藤さんから直接聞いたんです。"
+    reading: "いいえ、さとうさんからちょくせつきいたんです。"
+    furigana: "いいえ、佐藤[さとう]さんから直接[ちょくせつ]聞[き]いたんです。"
+    translationVi: "Không, tôi nghe trực tiếp từ Sato mà."
+  - key: ja.sentence.n4.u12.l04.1
+    status: reviewed
+    source: ai
+    text: "誰か来たようです。"
+    reading: "だれかきたようです。"
+    furigana: "誰[だれ]か来[き]たようです。"
+    translationVi: "Hình như có ai đến."
+  - key: ja.sentence.n4.u12.l04.2
+    status: reviewed
+    source: ai
+    text: "隣の家は留守みたいです。"
+    reading: "となりのいえはるすみたいです。"
+    furigana: "隣[となり]の家[いえ]は留守[るす]みたいです。"
+    translationVi: "Hình như nhà bên đi vắng."
+  - key: ja.sentence.n4.u12.l04.3
+    status: reviewed
+    source: ai
+    text: "まるで夢のような一日でした。"
+    reading: "まるでゆめのようないちにちでした。"
+    furigana: "まるで夢[ゆめ]のような一日[いちにち]でした。"
+    translationVi: "Một ngày cứ như mơ."
+  - key: ja.sentence.n4.u12.l04.4
+    status: reviewed
+    source: ai
+    text: "この人形は本物の人みたいです。"
+    reading: "このにんぎょうはほんもののひとみたいです。"
+    furigana: "この人形[にんぎょう]は本物[ほんもの]の人[ひと]みたいです。"
+    translationVi: "Con búp bê này cứ như người thật."
+  - key: ja.sentence.n4.u12.l04.5
+    status: reviewed
+    source: ai
+    text: "電車で隣の人の足を踏みました。"
+    reading: "でんしゃでとなりのひとのあしをふみました。"
+    furigana: "電車[でんしゃ]で隣[となり]の人[ひと]の足[あし]を踏[ふ]みました。"
+    translationVi: "Trên tàu tôi giẫm phải chân người bên cạnh."
+  - key: ja.sentence.n4.u12.l04.6
+    status: reviewed
+    source: ai
+    text: "お客さんにお茶を出してください。"
+    reading: "おきゃくさんにおちゃをだしてください。"
+    furigana: "お客[きゃく]さんにお茶[ちゃ]を出[だ]してください。"
+    translationVi: "Hãy mời khách uống trà."
+  - key: ja.sentence.n4.u12.l04.7
+    status: reviewed
+    source: ai
+    text: "部屋には誰もいません。"
+    reading: "へやにはだれもいません。"
+    furigana: "部屋[へや]には誰[だれ]もいません。"
+    translationVi: "Trong phòng không có ai."
+  - key: ja.sentence.n4.u12.l04.p1
+    status: reviewed
+    source: ai
+    text: "変なにおいがしますね。"
+    reading: "へんなにおいがしますね。"
+    furigana: "変[へん]なにおいがしますね。"
+    translationVi: "Có mùi lạ nhỉ."
+  - key: ja.sentence.n4.u12.l04.p2
+    status: reviewed
+    source: ai
+    text: "本当ですね。ガスのようです。"
+    reading: "ほんとうですね。ガスのようです。"
+    furigana: "本当[ほんとう]ですね。ガスのようです。"
+    translationVi: "Đúng thật. Hình như là khí ga."
+  - key: ja.sentence.n4.u12.l04.p3
+    status: reviewed
+    source: ai
+    text: "隣の家からみたいです。電気もついています。"
+    reading: "となりのいえからみたいです。でんきもついています。"
+    furigana: "隣[となり]の家[いえ]からみたいです。電気[でんき]もついています。"
+    translationVi: "Hình như từ nhà bên. Đèn cũng đang sáng."
+  - key: ja.sentence.n4.u12.l04.p4
+    status: reviewed
+    source: ai
+    text: "でも、呼んでも誰も出ませんね。すぐに連絡しましょう。"
+    reading: "でも、よんでもだれもでませんね。すぐにれんらくしましょう。"
+    furigana: "でも、呼[よ]んでも誰[だれ]も出[で]ませんね。すぐに連絡[れんらく]しましょう。"
+    translationVi: "Nhưng gọi mà không ai ra cả. Liên lạc ngay thôi."
+  - key: ja.sentence.n4.u12.l05.1
+    status: reviewed
+    source: ai
+    text: "荷物は今日届くはずです。"
+    reading: "にもつはきょうとどくはずです。"
+    furigana: "荷物[にもつ]は今日[きょう]届[とど]くはずです。"
+    translationVi: "Hàng chắc hẳn hôm nay sẽ đến."
+  - key: ja.sentence.n4.u12.l05.2
+    status: reviewed
+    source: ai
+    text: "田中さんはこの話を知っているはずです。"
+    reading: "たなかさんはこのはなしをしっているはずです。"
+    furigana: "田中[たなか]さんはこの話[はなし]を知[し]っているはずです。"
+    translationVi: "Tanaka chắc hẳn biết chuyện này."
+  - key: ja.sentence.n4.u12.l05.3
+    status: reviewed
+    source: ai
+    text: "あの人がうそを言うはずがありません。"
+    reading: "あのひとがうそをいうはずがありません。"
+    furigana: "あの人[ひと]がうそを言[い]うはずがありません。"
+    translationVi: "Người đó không thể nào nói dối."
+  - key: ja.sentence.n4.u12.l05.4
+    status: reviewed
+    source: ai
+    text: "今日は春らしい天気です。"
+    reading: "きょうははるらしいてんきです。"
+    furigana: "今日[きょう]は春[はる]らしい天気[てんき]です。"
+    translationVi: "Hôm nay thời tiết đúng kiểu mùa xuân."
+  - key: ja.sentence.n4.u12.l05.5
+    status: reviewed
+    source: ai
+    text: "あの店は来月閉まるらしいです。"
+    reading: "あのみせはらいげつしまるらしいです。"
+    furigana: "あの店[みせ]は来月[らいげつ]閉[し]まるらしいです。"
+    translationVi: "Nghe đâu tháng sau quán đó đóng cửa."
+  - key: ja.sentence.n4.u12.l05.6
+    status: reviewed
+    source: ai
+    text: "私は友達の話を信じます。"
+    reading: "わたしはともだちのはなしをしんじます。"
+    furigana: "私[わたし]は友達[ともだち]の話[はなし]を信[しん]じます。"
+    translationVi: "Tôi tin lời bạn mình."
+  - key: ja.sentence.n4.u12.l05.7
+    status: reviewed
+    source: ai
+    text: "山の空気はおいしいです。"
+    reading: "やまのくうきはおいしいです。"
+    furigana: "山[やま]の空気[くうき]はおいしいです。"
+    translationVi: "Không khí trên núi thật trong lành."
+  - key: ja.sentence.n4.u12.l05.8
+    status: reviewed
+    source: ai
+    text: "時間は十分あります。"
+    reading: "じかんはじゅうぶんあります。"
+    furigana: "時間[じかん]は十分[じゅうぶん]あります。"
+    translationVi: "Có đủ thời gian."
+  - key: ja.sentence.n4.u12.l05.p1
+    status: reviewed
+    source: ai
+    text: "マイさんのお母さんの飛行機は、もう着陸しましたか。"
+    reading: "マイさんのおかあさんのひこうきは、もうちゃくりくしましたか。"
+    furigana: "マイさんのお母[かあ]さんの飛行機[ひこうき]は、もう着陸[ちゃくりく]しましたか。"
+    translationVi: "Máy bay của mẹ Mai đã hạ cánh chưa?"
+  - key: ja.sentence.n4.u12.l05.p2
+    status: reviewed
+    source: ai
+    text: "二時に着く予定でしたから、今頃は空港にいるはずです。"
+    reading: "にじにつくよていでしたから、いまごろはくうこうにいるはずです。"
+    furigana: "二時[にじ]に着[つ]く予定[よてい]でしたから、今頃[いまごろ]は空港[くうこう]にいるはずです。"
+    translationVi: "Dự kiến đến lúc hai giờ nên giờ này chắc mẹ tôi ở sân bay rồi."
+  - key: ja.sentence.n4.u12.l05.p3
+    status: reviewed
+    source: ai
+    text: "住所は知っていますか。"
+    reading: "じゅうしょはしっていますか。"
+    furigana: "住所[じゅうしょ]は知[し]っていますか。"
+    translationVi: "Bác có biết địa chỉ không?"
+  - key: ja.sentence.n4.u12.l05.p4
+    status: reviewed
+    source: ai
+    text: "はい、メールで送りましたから、分かるはずです。普通は、一時間で来られます。"
+    reading: "はい、メールでおくりましたから、わかるはずです。ふつうは、いちじかんでこられます。"
+    furigana: "はい、メールで送[おく]りましたから、分[わ]かるはずです。普通[ふつう]は、一時間[いちじかん]で来[こ]られます。"
+    translationVi: "Có, tôi gửi qua email rồi nên chắc mẹ biết. Bình thường một tiếng là đến được."
+words:
+  - key: ja.word.shippai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1320140"
+    written: 失敗
+    reading: しっぱい
+    meaningsVi: ["thất bại"]
+    meaningsEn: ["failure", "mistake", "blunder"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ochiru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1548550"
+    written: 落ちる
+    reading: おちる
+    meaningsVi: ["rơi", "trượt (kỳ thi)"]
+    meaningsEn: ["to fall", "to drop", "to come down"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 落ちて)."
+  - key: ja.word.jishin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1421210"
+    written: 地震
+    reading: じしん
+    meaningsVi: ["động đất"]
+    meaningsEn: ["earthquake"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kanousei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1191080"
+    written: 可能性
+    reading: かのうせい
+    meaningsVi: ["khả năng (xảy ra)"]
+    meaningsEn: ["possibility", "chance", "likelihood"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.chuui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1426530"
+    written: 注意
+    reading: ちゅうい
+    meaningsVi: ["việc chú ý", "lời nhắc"]
+    meaningsEn: ["attention", "notice", "heed"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.anzen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1153930"
+    written: 安全
+    reading: あんぜん
+    meaningsVi: ["an toàn"]
+    meaningsEn: ["safety", "security"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.kiken
+    status: reviewed
+    source: jmdict
+    sourceRef: "1218560"
+    written: 危険
+    reading: きけん
+    meaningsVi: ["nguy hiểm"]
+    meaningsEn: ["danger", "peril", "hazard"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.nigeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1450330"
+    written: 逃げる
+    reading: にげる
+    meaningsVi: ["chạy trốn"]
+    meaningsEn: ["to run away", "to flee", "to get away (e.g. from danger)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 逃げて)."
+  - key: ja.word.yureru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1545710"
+    written: 揺れる
+    reading: ゆれる
+    meaningsVi: ["rung", "lắc"]
+    meaningsEn: ["to shake", "to sway", "to rock"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 揺れて)."
+  - key: ja.word.moshikashitara
+    status: reviewed
+    source: jmdict
+    sourceRef: "1012510"
+    reading: もしかしたら
+    meaningsVi: ["có khi", "biết đâu"]
+    meaningsEn: ["perhaps", "maybe", "perchance"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.seikou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1375690"
+    written: 成功
+    reading: せいこう
+    meaningsVi: ["thành công"]
+    meaningsEn: ["success", "achievement"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.umai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1310460"
+    reading: うまい
+    meaningsVi: ["giỏi", "ngon"]
+    meaningsEn: ["skillful", "good (at)", "delicious"]
+    partOfSpeech: [i-adjective]
+    level: n4
+  - key: ja.word.imanimo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1288950"
+    written: 今にも
+    reading: いまにも
+    meaningsVi: ["sắp … đến nơi"]
+    meaningsEn: ["at any moment (now)", "at any minute", "on the verge of (doing)"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.shiawase
+    status: reviewed
+    source: jmdict
+    sourceRef: "1594060"
+    written: 幸せ
+    reading: しあわせ
+    meaningsVi: ["hạnh phúc"]
+    meaningsEn: ["happiness", "good fortune", "luck"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.hazukashii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1421630"
+    written: 恥ずかしい
+    reading: はずかしい
+    meaningsVi: ["xấu hổ", "ngượng"]
+    meaningsEn: ["embarrassing", "embarrassed", "ashamed"]
+    partOfSpeech: [i-adjective]
+    level: n4
+  - key: ja.word.kireru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1384860"
+    written: 切れる
+    reading: きれる
+    meaningsVi: ["đứt", "hết"]
+    meaningsEn: ["to snap", "to break", "to be cut"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 切れて)."
+  - key: ja.word.himo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1487970"
+    reading: ひも
+    meaningsVi: ["dây", "dây buộc"]
+    meaningsEn: ["string", "cord"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.eda
+    status: reviewed
+    source: jmdict
+    sourceRef: "1310530"
+    written: 枝
+    reading: えだ
+    meaningsVi: ["cành cây"]
+    meaningsEn: ["branch", "bough", "limb"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.oreru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1385920"
+    written: 折れる
+    reading: おれる
+    meaningsVi: ["gãy"]
+    meaningsEn: ["to break", "to be broken", "to snap"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 折れて)."
+  - key: ja.word.tenkiyohou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1438770"
+    written: 天気予報
+    reading: てんきよほう
+    meaningsVi: ["dự báo thời tiết"]
+    meaningsEn: ["weather forecast", "weather report"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kion
+    status: reviewed
+    source: jmdict
+    sourceRef: "1221950"
+    written: 気温
+    reading: きおん
+    meaningsVi: ["nhiệt độ (không khí)"]
+    meaningsEn: ["(air) temperature"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.dorobou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1599340"
+    written: 泥棒
+    reading: どろぼう
+    meaningsVi: ["kẻ trộm"]
+    meaningsEn: ["thief", "burglar", "robber"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tsukamaeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1597780"
+    written: 捕まえる
+    reading: つかまえる
+    meaningsVi: ["bắt"]
+    meaningsEn: ["to catch", "to capture", "to arrest"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 捕まえて)."
+  - key: ja.word.uwasa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1172590"
+    reading: うわさ
+    meaningsVi: ["lời đồn"]
+    meaningsEn: ["rumour", "rumor", "report"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shimin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1308690"
+    written: 市民
+    reading: しみん
+    meaningsVi: ["người dân thành phố"]
+    meaningsEn: ["citizen (of a city)", "city resident"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ken
+    status: reviewed
+    source: jmdict
+    sourceRef: "1258810"
+    written: 県
+    reading: けん
+    meaningsVi: ["tỉnh"]
+    meaningsEn: ["prefecture (of Japan)", "county (of China, Taiwan, Norway, etc.)", "department (of France)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.bangumi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1482340"
+    written: 番組
+    reading: ばんぐみ
+    meaningsVi: ["chương trình (truyền hình)"]
+    meaningsEn: ["program (e.g. TV)", "programme"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kaji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1193950"
+    written: 火事
+    reading: かじ
+    meaningsVi: ["hoả hoạn"]
+    meaningsEn: ["fire", "conflagration"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.suguni
+    status: reviewed
+    source: jmdict
+    sourceRef: "1430620"
+    reading: すぐに
+    meaningsVi: ["ngay lập tức"]
+    meaningsEn: ["immediately", "right away", "at once"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.nioi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1599760"
+    reading: におい
+    meaningsVi: ["mùi"]
+    meaningsEn: ["smell", "scent", "odour"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.fumu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1450270"
+    written: 踏む
+    reading: ふむ
+    meaningsVi: ["giẫm"]
+    meaningsEn: ["to step on", "to tread on", "to trample on"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 踏んで)."
+  - key: ja.word.marude
+    status: reviewed
+    source: jmdict
+    sourceRef: "1216280"
+    reading: まるで
+    meaningsVi: ["cứ như là"]
+    meaningsEn: ["as if", "as though", "just like"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.honmono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1523180"
+    written: 本物
+    reading: ほんもの
+    meaningsVi: ["đồ thật"]
+    meaningsEn: ["genuine article", "real thing", "real deal"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.okyakusan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001760"
+    written: お客さん
+    reading: おきゃくさん
+    meaningsVi: ["khách"]
+    meaningsEn: ["guest", "visitor"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.gasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1040060"
+    reading: ガス
+    meaningsVi: ["khí ga"]
+    meaningsEn: ["gas (as a fuel)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kuuki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1245470"
+    written: 空気
+    reading: くうき
+    meaningsVi: ["không khí"]
+    meaningsEn: ["air", "atmosphere"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.juubun
+    status: reviewed
+    source: jmdict
+    sourceRef: "1335080"
+    written: 十分
+    reading: じゅうぶん
+    meaningsVi: ["đủ", "đầy đủ"]
+    meaningsEn: ["enough", "sufficient", "plenty"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.shinjiru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1359040"
+    written: 信じる
+    reading: しんじる
+    meaningsVi: ["tin"]
+    meaningsEn: ["to believe", "to believe in", "to place trust in"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 信じて)."
+  - key: ja.word.futsuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1497190"
+    written: 普通
+    reading: ふつう
+    meaningsVi: ["bình thường", "thông thường"]
+    meaningsEn: ["normal", "ordinary", "regular"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.imagoro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1289160"
+    written: 今頃
+    reading: いまごろ
+    meaningsVi: ["giờ này"]
+    meaningsEn: ["about this time", "about now"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.chakuriku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1423280"
+    written: 着陸
+    reading: ちゃくりく
+    meaningsVi: ["việc hạ cánh"]
+    meaningsEn: ["landing", "alighting", "touch down"]
+    partOfSpeech: [noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u12.l01
+    lesson: ja.n4.u12.l01
+    kind: dialogue
+    title: "Động đất"
+    gist:
+      - "Tanaka chỉ Mai phải làm gì khi động đất"
+      - "Tanaka kể về trận động đất năm ngoái"
+      - "Hai người dọn phòng sau động đất"
+    question: "Tanaka bảo Mai đi đâu?"
+    answers:
+      - "Xuống dưới bàn"
+      - "Ra ngoài"
+      - "Lên sân thượng"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l01.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l01.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l01.p4 }
+  - key: ja.passage.n4.u12.l02
+    lesson: ja.n4.u12.l02
+    kind: dialogue
+    title: "Xem ảnh cưới"
+    gist:
+      - "Hai người xem ảnh cưới"
+      - "Hai người nấu ăn cho lễ cưới"
+      - "Hai người chọn quà cưới"
+    question: "Lần đầu nấu món đó thế nào?"
+    answers:
+      - "Thất bại"
+      - "Thành công"
+      - "Rất ngon"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l02.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l02.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l02.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l02.p4 }
+  - key: ja.passage.n4.u12.l03
+    lesson: ja.n4.u12.l03
+    kind: dialogue
+    title: "Nghe tin gì chưa?"
+    gist:
+      - "Hai người kể cho nhau tin vừa nghe"
+      - "Hai người xem dự báo thời tiết trên ti vi"
+      - "Hai người đi dự lễ cưới của Sato"
+    question: "Mai nghe tin về Sato từ ai?"
+    answers:
+      - "Từ chính Sato"
+      - "Từ Tanaka"
+      - "Từ tin tức"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l03.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l03.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l03.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l03.p4 }
+  - key: ja.passage.n4.u12.l04
+    lesson: ja.n4.u12.l04
+    kind: dialogue
+    title: "Có mùi lạ"
+    gist:
+      - "Hai người nghi nhà bên bị rò khí ga"
+      - "Hai người nấu ăn bị cháy"
+      - "Hai người sang chơi nhà bên"
+    question: "Mùi lạ hình như từ đâu ra?"
+    answers:
+      - "Từ nhà bên"
+      - "Từ bếp của Mai"
+      - "Từ ngoài đường"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l04.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l04.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l04.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l04.p4 }
+  - key: ja.passage.n4.u12.l05
+    lesson: ja.n4.u12.l05
+    kind: dialogue
+    title: "Máy bay đến chưa?"
+    gist:
+      - "Mai đợi mẹ đến Nhật"
+      - "Mai ra sân bay về nước"
+      - "Mai mất địa chỉ của mẹ"
+    question: "Theo lịch, máy bay đến lúc mấy giờ?"
+    answers:
+      - "Hai giờ"
+      - "Một giờ"
+      - "Ba giờ"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l05.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l05.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u12.l05.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u12.l05.p4 }

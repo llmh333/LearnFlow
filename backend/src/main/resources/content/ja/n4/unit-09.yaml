@@ -1,0 +1,901 @@
+# N4 unit 9. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u09
+    course: ja.course.n4
+    position: 9
+    title: "Giúp đỡ nhau"
+    description: "Cho và nhận hành động: 〜てあげる, 〜てもらう, 〜てくれる; nhờ vả lịch sự."
+    canDo:
+      - "Kể được ai đã giúp mình: 「友達に手伝ってもらいました」."
+      - "Cảm ơn được vì người khác làm gì cho mình: 「教えてくれて、ありがとう」."
+      - "Nhờ được một cách lịch sự: 「写真を撮ってくださいませんか」."
+    task:
+      steps:
+        - "Bạn chuyển nhà. Kể rằng bạn được Tanaka giúp."
+        - "Cảm ơn bạn của bạn vì đã đến."
+        - "Nhờ một người lạ (lịch sự) chỉ đường đến ga cho bạn."
+      model:
+        - ja.sentence.task.n4.u09.1
+        - ja.sentence.task.n4.u09.2
+        - ja.sentence.task.n4.u09.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u09.l01
+        title: "Được bạn giúp"
+        status: reviewed
+        items:
+          - ja.word.hikkoshi
+          - ja.word.shoukai
+          - ja.word.mukaeru
+          - ja.word.shuuri
+          - ja.word.kinjo
+          - ja.word.tasukeru
+          - ja.word.kashidashi
+          - ja.kanji.貸
+          - ja.kanji.所
+          - ja.grammar.te-moraimasu
+          - ja.sentence.n4.u09.l01.1
+          - ja.sentence.n4.u09.l01.2
+          - ja.sentence.n4.u09.l01.3
+          - ja.sentence.n4.u09.l01.4
+          - ja.sentence.n4.u09.l01.5
+          - ja.sentence.n4.u09.l01.6
+      - key: ja.n4.u09.l02
+        title: "Cảm ơn vì đã…"
+        status: reviewed
+        items:
+          - ja.word.orei
+          - ja.word.oya
+          - ja.word.homeru
+          - ja.word.sewa
+          - ja.word.korekara
+          - ja.word.ouen
+          - ja.word.hirou
+          - ja.word.hagemasu
+          - ja.kanji.犬
+          - ja.kanji.紙
+          - ja.grammar.te-kuremasu
+          - ja.grammar.te-kurete
+          - ja.sentence.n4.u09.l02.1
+          - ja.sentence.n4.u09.l02.2
+          - ja.sentence.n4.u09.l02.3
+          - ja.sentence.n4.u09.l02.4
+          - ja.sentence.n4.u09.l02.5
+          - ja.sentence.n4.u09.l02.6
+          - ja.sentence.n4.u09.l02.7
+      - key: ja.n4.u09.l03
+        title: "Làm giúp người khác"
+        status: reviewed
+        items:
+          - ja.word.otoshiyori
+          - ja.word.saka
+          - ja.word.yuzuru
+          - ja.word.mago
+          - ja.word.ehon
+          - ja.word.oji
+          - ja.word.ninki
+          - ja.word.oiwai
+          - ja.kanji.開
+          - ja.kanji.親
+          - ja.grammar.te-agemasu
+          - ja.grammar.mashouka
+          - ja.sentence.n4.u09.l03.1
+          - ja.sentence.n4.u09.l03.2
+          - ja.sentence.n4.u09.l03.3
+          - ja.sentence.n4.u09.l03.4
+          - ja.sentence.n4.u09.l03.5
+          - ja.sentence.n4.u09.l03.6
+          - ja.sentence.n4.u09.l03.7
+          - ja.sentence.n4.u09.l03.8
+      - key: ja.n4.u09.l04
+        title: "Nhờ lịch sự"
+        status: reviewed
+        items:
+          - ja.word.teinei
+          - ja.word.chokusetsu
+          - ja.word.rusu
+          - ja.word.dengon
+          - ja.word.shiraseru
+          - ja.word.chekku
+          - ja.word.tashika
+          - ja.word.bunshou
+          - ja.kanji.知
+          - ja.kanji.写
+          - ja.grammar.te-kudasaimasenka
+          - ja.sentence.n4.u09.l04.1
+          - ja.sentence.n4.u09.l04.2
+          - ja.sentence.n4.u09.l04.3
+          - ja.sentence.n4.u09.l04.4
+          - ja.sentence.n4.u09.l04.5
+          - ja.sentence.n4.u09.l04.6
+          - ja.sentence.n4.u09.l04.7
+grammar:
+  - key: ja.grammar.te-moraimasu
+    status: reviewed
+    source: ai
+    pattern: "N に V て もらいます"
+    meaningVi: "được N V cho ／ nhờ N V"
+    explanationVi: "Chủ ngữ là người được lợi (thường là tôi), người làm đi với に: 友達に手伝ってもらいました (tôi được bạn giúp). Thường là do mình nhờ. Với người trên, nói lịch sự hơn: 〜ていただきます (〜てもらいます vẫn dùng được khi kể lại với người khác)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u09.l01.1
+      - ja.sentence.n4.u09.l01.2
+      - ja.sentence.n4.u09.l01.3
+  - key: ja.grammar.te-kuremasu
+    status: reviewed
+    source: ai
+    pattern: "N が V て くれます"
+    meaningVi: "N V cho (tôi)"
+    explanationVi: "Người khác làm giúp tôi hoặc người nhà tôi; người làm là chủ ngữ: 友達が手伝ってくれました. Luôn mang ý biết ơn. Với người trên: 〜てくださいます."
+    level: n4
+    examples:
+      - ja.sentence.n4.u09.l02.1
+      - ja.sentence.n4.u09.l02.2
+  - key: ja.grammar.te-kurete
+    status: reviewed
+    source: ai
+    pattern: "V て くれて、ありがとう／よかった"
+    meaningVi: "cảm ơn vì đã V ／ may mà đã V"
+    explanationVi: "Lý do cảm ơn đứng trước, ở thể て: 教えてくれて、ありがとう。 Lịch sự: 教えてくださって、ありがとうございます。"
+    level: n4
+    examples:
+      - ja.sentence.n4.u09.l02.3
+      - ja.sentence.n4.u09.l02.4
+  - key: ja.grammar.te-agemasu
+    status: reviewed
+    source: ai
+    pattern: "N に V て あげます"
+    meaningVi: "V cho N"
+    explanationVi: "Mình làm giúp người ngang hàng hoặc người dưới: 弟に本を読んであげました. Nói thẳng với người được giúp dễ nghe như kể công, nên khi đề nghị giúp hãy nói 手伝いましょうか. Với cây, thú nuôi còn nói 〜てやる."
+    level: n4
+    examples:
+      - ja.sentence.n4.u09.l03.1
+      - ja.sentence.n4.u09.l03.2
+  - key: ja.grammar.mashouka
+    status: reviewed
+    source: ai
+    pattern: "V ましょうか"
+    meaningVi: "để tôi V nhé?"
+    explanationVi: "Đề nghị làm giúp người nghe: 荷物を持ちましょうか。 Trả lời: ありがとうございます／いいえ、大丈夫です。 Khác 〜ませんか (rủ cùng làm)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u09.l03.3
+      - ja.sentence.n4.u09.l03.4
+  - key: ja.grammar.te-kudasaimasenka
+    status: reviewed
+    source: ai
+    pattern: "V て くださいませんか ・ V て いただけませんか"
+    meaningVi: "… giúp tôi được không ạ?"
+    explanationVi: "Nhờ lịch sự hơn 〜てください. いただけませんか còn lịch sự hơn một bậc. Mở đầu bằng すみませんが. Với bạn bè: 〜てくれない？"
+    level: n4
+    examples:
+      - ja.sentence.n4.u09.l04.1
+      - ja.sentence.n4.u09.l04.2
+      - ja.sentence.n4.u09.l04.3
+sentences:
+  - key: ja.sentence.task.n4.u09.1
+    status: reviewed
+    source: ai
+    text: "田中さんに引っ越しを手伝ってもらいました。"
+    reading: "たなかさんにひっこしをてつだってもらいました。"
+    furigana: "田中[たなか]さんに引[ひ]っ越[こ]しを手伝[てつだ]ってもらいました。"
+    translationVi: "Tôi được Tanaka giúp chuyển nhà."
+  - key: ja.sentence.task.n4.u09.2
+    status: reviewed
+    source: ai
+    text: "来てくれて、ありがとう。"
+    reading: "きてくれて、ありがとう。"
+    furigana: "来[き]てくれて、ありがとう。"
+    translationVi: "Cảm ơn bạn đã đến."
+  - key: ja.sentence.task.n4.u09.3
+    status: reviewed
+    source: ai
+    text: "すみません、駅へ行く道を教えてくださいませんか。"
+    reading: "すみません、えきへいくみちをおしえてくださいませんか。"
+    furigana: "すみません、駅[えき]へ行[い]く道[みち]を教[おし]えてくださいませんか。"
+    translationVi: "Xin lỗi, anh chị chỉ giúp tôi đường đến ga được không ạ?"
+  - key: ja.sentence.n4.u09.l01.1
+    status: reviewed
+    source: ai
+    text: "友達に引っ越しを手伝ってもらいました。"
+    reading: "ともだちにひっこしをてつだってもらいました。"
+    furigana: "友達[ともだち]に引[ひ]っ越[こ]しを手伝[てつだ]ってもらいました。"
+    translationVi: "Tôi được bạn giúp chuyển nhà."
+  - key: ja.sentence.n4.u09.l01.2
+    status: reviewed
+    source: ai
+    text: "先生に日本人の友達を紹介してもらいました。"
+    reading: "せんせいににほんじんのともだちをしょうかいしてもらいました。"
+    furigana: "先生[せんせい]に日本人[にほんじん]の友達[ともだち]を紹介[しょうかい]してもらいました。"
+    translationVi: "Tôi được thầy giới thiệu cho một người bạn Nhật."
+  - key: ja.sentence.n4.u09.l01.3
+    status: reviewed
+    source: ai
+    text: "父に駅まで迎えに来てもらいます。"
+    reading: "ちちにえきまでむかえにきてもらいます。"
+    furigana: "父[ちち]に駅[えき]まで迎[むか]えに来[き]てもらいます。"
+    translationVi: "Tôi nhờ bố đến ga đón."
+  - key: ja.sentence.n4.u09.l01.4
+    status: reviewed
+    source: ai
+    text: "近所の人に助けてもらいました。"
+    reading: "きんじょのひとにたすけてもらいました。"
+    furigana: "近所[きんじょ]の人[ひと]に助[たす]けてもらいました。"
+    translationVi: "Tôi được hàng xóm giúp."
+  - key: ja.sentence.n4.u09.l01.5
+    status: reviewed
+    source: ai
+    text: "引っ越しの準備はもう終わりました。"
+    reading: "ひっこしのじゅんびはもうおわりました。"
+    furigana: "引[ひ]っ越[こ]しの準備[じゅんび]はもう終[お]わりました。"
+    translationVi: "Tôi đã chuẩn bị chuyển nhà xong."
+  - key: ja.sentence.n4.u09.l01.6
+    status: reviewed
+    source: ai
+    text: "この本は貸し出しできません。"
+    reading: "このほんはかしだしできません。"
+    furigana: "この本[ほん]は貸[か]し出[だ]しできません。"
+    translationVi: "Sách này không cho mượn được."
+  - key: ja.sentence.n4.u09.l01.p1
+    status: reviewed
+    source: ai
+    text: "マイさん、引っ越しは終わりましたか。"
+    reading: "マイさん、ひっこしはおわりましたか。"
+    furigana: "マイさん、引[ひ]っ越[こ]しは終[お]わりましたか。"
+    translationVi: "Mai, bạn chuyển nhà xong chưa?"
+  - key: ja.sentence.n4.u09.l01.p2
+    status: reviewed
+    source: ai
+    text: "はい。佐藤さんに車で荷物を運んでもらいました。"
+    reading: "はい。さとうさんにくるまでにもつをはこんでもらいました。"
+    furigana: "はい。佐藤[さとう]さんに車[くるま]で荷物[にもつ]を運[はこ]んでもらいました。"
+    translationVi: "Rồi. Tôi nhờ Sato chở đồ bằng ô tô."
+  - key: ja.sentence.n4.u09.l01.p3
+    status: reviewed
+    source: ai
+    text: "よかったですね。エアコンはもう使えますか。"
+    reading: "よかったですね。エアコンはもうつかえますか。"
+    furigana: "よかったですね。エアコンはもう使[つか]えますか。"
+    translationVi: "Tốt quá. Điều hoà dùng được chưa?"
+  - key: ja.sentence.n4.u09.l01.p4
+    status: reviewed
+    source: ai
+    text: "まだです。明日、修理してもらいます。"
+    reading: "まだです。あした、しゅうりしてもらいます。"
+    furigana: "まだです。明日[あした]、修理[しゅうり]してもらいます。"
+    translationVi: "Chưa. Ngày mai tôi nhờ người sửa."
+  - key: ja.sentence.n4.u09.l02.1
+    status: reviewed
+    source: ai
+    text: "知らない人が財布を拾ってくれました。"
+    reading: "しらないひとがさいふをひろってくれました。"
+    furigana: "知[し]らない人[ひと]が財布[さいふ]を拾[ひろ]ってくれました。"
+    translationVi: "Một người lạ đã nhặt ví giúp tôi."
+  - key: ja.sentence.n4.u09.l02.2
+    status: reviewed
+    source: ai
+    text: "友達が私を励ましてくれました。"
+    reading: "ともだちがわたしをはげましてくれました。"
+    furigana: "友達[ともだち]が私[わたし]を励[はげ]ましてくれました。"
+    translationVi: "Bạn bè đã động viên tôi."
+  - key: ja.sentence.n4.u09.l02.3
+    status: reviewed
+    source: ai
+    text: "手伝ってくれて、ありがとう。"
+    reading: "てつだってくれて、ありがとう。"
+    furigana: "手伝[てつだ]ってくれて、ありがとう。"
+    translationVi: "Cảm ơn bạn đã giúp."
+  - key: ja.sentence.n4.u09.l02.4
+    status: reviewed
+    source: ai
+    text: "早く来てくれて、よかった。"
+    reading: "はやくきてくれて、よかった。"
+    furigana: "早[はや]く来[き]てくれて、よかった。"
+    translationVi: "May mà bạn đến sớm."
+  - key: ja.sentence.n4.u09.l02.5
+    status: reviewed
+    source: ai
+    text: "先生にお礼の手紙を書きました。"
+    reading: "せんせいにおれいのてがみをかきました。"
+    furigana: "先生[せんせい]にお礼[れい]の手紙[てがみ]を書[か]きました。"
+    translationVi: "Tôi đã viết thư cảm ơn thầy cô."
+  - key: ja.sentence.n4.u09.l02.6
+    status: reviewed
+    source: ai
+    text: "親は私をあまり褒めません。"
+    reading: "おやはわたしをあまりほめません。"
+    furigana: "親[おや]は私[わたし]をあまり褒[ほ]めません。"
+    translationVi: "Bố mẹ ít khi khen tôi."
+  - key: ja.sentence.n4.u09.l02.7
+    status: reviewed
+    source: ai
+    text: "妹が犬の世話をしています。"
+    reading: "いもうとがいぬのせわをしています。"
+    furigana: "妹[いもうと]が犬[いぬ]の世話[せわ]をしています。"
+    translationVi: "Em gái tôi chăm sóc con chó."
+  - key: ja.sentence.n4.u09.l02.p1
+    status: reviewed
+    source: ai
+    text: "明日、国へ帰ります。本当にお世話になりました。"
+    reading: "あした、くにへかえります。ほんとうにおせわになりました。"
+    furigana: "明日[あした]、国[くに]へ帰[かえ]ります。本当[ほんとう]にお世話[せわ]になりました。"
+    translationVi: "Ngày mai tôi về nước. Thật sự cảm ơn mọi người đã giúp đỡ."
+  - key: ja.sentence.n4.u09.l02.p2
+    status: reviewed
+    source: ai
+    text: "寂しいですね。マイさんはいつも料理を作ってくれました。"
+    reading: "さびしいですね。マイさんはいつもりょうりをつくってくれました。"
+    furigana: "寂[さび]しいですね。マイさんはいつも料理[りょうり]を作[つく]ってくれました。"
+    translationVi: "Buồn nhỉ. Mai lúc nào cũng nấu ăn cho chúng tôi."
+  - key: ja.sentence.n4.u09.l02.p3
+    status: reviewed
+    source: ai
+    text: "みんなが日本語を教えてくれました。うれしかったです。"
+    reading: "みんながにほんごをおしえてくれました。うれしかったです。"
+    furigana: "みんなが日本語[にほんご]を教[おし]えてくれました。うれしかったです。"
+    translationVi: "Mọi người đã dạy tiếng Nhật cho tôi. Tôi vui lắm."
+  - key: ja.sentence.n4.u09.l02.p4
+    status: reviewed
+    source: ai
+    text: "これからも応援していますよ。"
+    reading: "これからもおうえんしていますよ。"
+    furigana: "これからも応援[おうえん]していますよ。"
+    translationVi: "Từ nay chúng tôi vẫn luôn cổ vũ bạn."
+  - key: ja.sentence.n4.u09.l03.1
+    status: reviewed
+    source: ai
+    text: "妹に絵本を読んであげました。"
+    reading: "いもうとにえほんをよんであげました。"
+    furigana: "妹[いもうと]に絵本[えほん]を読[よ]んであげました。"
+    translationVi: "Tôi đọc sách tranh cho em gái."
+  - key: ja.sentence.n4.u09.l03.2
+    status: reviewed
+    source: ai
+    text: "友達に町を案内してあげました。"
+    reading: "ともだちにまちをあんないしてあげました。"
+    furigana: "友達[ともだち]に町[まち]を案内[あんない]してあげました。"
+    translationVi: "Tôi dẫn bạn đi xem thành phố."
+  - key: ja.sentence.n4.u09.l03.3
+    status: reviewed
+    source: ai
+    text: "窓を開けましょうか。"
+    reading: "まどをあけましょうか。"
+    furigana: "窓[まど]を開[あ]けましょうか。"
+    translationVi: "Để tôi mở cửa sổ nhé?"
+  - key: ja.sentence.n4.u09.l03.4
+    status: reviewed
+    source: ai
+    text: "駅まで送りましょうか。"
+    reading: "えきまでおくりましょうか。"
+    furigana: "駅[えき]まで送[おく]りましょうか。"
+    translationVi: "Để tôi đưa bạn ra ga nhé?"
+  - key: ja.sentence.n4.u09.l03.5
+    status: reviewed
+    source: ai
+    text: "祖父は孫が大好きです。"
+    reading: "そふはまごがだいすきです。"
+    furigana: "祖父[そふ]は孫[まご]が大好[だいす]きです。"
+    translationVi: "Ông rất yêu các cháu."
+  - key: ja.sentence.n4.u09.l03.6
+    status: reviewed
+    source: ai
+    text: "この絵本は子供に人気があります。"
+    reading: "このえほんはこどもににんきがあります。"
+    furigana: "この絵本[えほん]は子供[こども]に人気[にんき]があります。"
+    translationVi: "Sách tranh này được trẻ con ưa thích."
+  - key: ja.sentence.n4.u09.l03.7
+    status: reviewed
+    source: ai
+    text: "おじに結婚のお祝いを送りました。"
+    reading: "おじにけっこんのおいわいをおくりました。"
+    furigana: "おじに結婚[けっこん]のお祝[いわ]いを送[おく]りました。"
+    translationVi: "Tôi đã gửi quà mừng cưới cho chú."
+  - key: ja.sentence.n4.u09.l03.8
+    status: reviewed
+    source: ai
+    text: "お年寄りに席を譲りましょう。"
+    reading: "おとしよりにせきをゆずりましょう。"
+    furigana: "お年寄[としよ]りに席[せき]を譲[ゆず]りましょう。"
+    translationVi: "Hãy nhường ghế cho người cao tuổi."
+  - key: ja.sentence.n4.u09.l03.p1
+    status: reviewed
+    source: ai
+    text: "大丈夫ですか。荷物を持ちましょうか。"
+    reading: "だいじょうぶですか。にもつをもちましょうか。"
+    furigana: "大丈夫[だいじょうぶ]ですか。荷物[にもつ]を持[も]ちましょうか。"
+    translationVi: "Bà có sao không ạ? Để cháu xách đồ giúp nhé?"
+  - key: ja.sentence.n4.u09.l03.p2
+    status: reviewed
+    source: ai
+    text: "ありがとう。この坂は大変ですね。"
+    reading: "ありがとう。このさかはたいへんですね。"
+    furigana: "ありがとう。この坂[さか]は大変[たいへん]ですね。"
+    translationVi: "Cảm ơn cháu. Con dốc này vất vả thật."
+  - key: ja.sentence.n4.u09.l03.p3
+    status: reviewed
+    source: ai
+    text: "昨日もここで友達の荷物を持ってあげました。"
+    reading: "きのうもここでともだちのにもつをもってあげました。"
+    furigana: "昨日[きのう]もここで友達[ともだち]の荷物[にもつ]を持[も]ってあげました。"
+    translationVi: "Hôm qua cháu cũng xách đồ giúp bạn ở đây."
+  - key: ja.sentence.n4.u09.l03.p4
+    status: reviewed
+    source: ai
+    text: "親切ですね。バスでも、若い人が席を譲ってくれました。"
+    reading: "しんせつですね。バスでも、わかいひとがせきをゆずってくれました。"
+    furigana: "親切[しんせつ]ですね。バスでも、若[わか]い人[ひと]が席[せき]を譲[ゆず]ってくれました。"
+    translationVi: "Cháu tốt bụng quá. Trên xe buýt cũng có người trẻ nhường ghế cho bà."
+  - key: ja.sentence.n4.u09.l04.1
+    status: reviewed
+    source: ai
+    text: "すみませんが、写真を撮ってくださいませんか。"
+    reading: "すみませんが、しゃしんをとってくださいませんか。"
+    furigana: "すみませんが、写真[しゃしん]を撮[と]ってくださいませんか。"
+    translationVi: "Xin lỗi, anh chị chụp ảnh giúp tôi được không ạ?"
+  - key: ja.sentence.n4.u09.l04.2
+    status: reviewed
+    source: ai
+    text: "この文章をチェックしていただけませんか。"
+    reading: "このぶんしょうをチェックしていただけませんか。"
+    furigana: "この文章[ぶんしょう]をチェックしていただけませんか。"
+    translationVi: "Thầy cô kiểm tra giúp em bài viết này được không ạ?"
+  - key: ja.sentence.n4.u09.l04.3
+    status: reviewed
+    source: ai
+    text: "もう少しゆっくり話してくださいませんか。"
+    reading: "もうすこしゆっくりはなしてくださいませんか。"
+    furigana: "もう少[すこ]しゆっくり話[はな]してくださいませんか。"
+    translationVi: "Anh chị nói chậm hơn một chút được không ạ?"
+  - key: ja.sentence.n4.u09.l04.4
+    status: reviewed
+    source: ai
+    text: "丁寧な言葉で話しましょう。"
+    reading: "ていねいなことばではなしましょう。"
+    furigana: "丁寧[ていねい]な言葉[ことば]で話[はな]しましょう。"
+    translationVi: "Hãy nói bằng lời lẽ lịch sự."
+  - key: ja.sentence.n4.u09.l04.5
+    status: reviewed
+    source: ai
+    text: "それは確かな話ですか。"
+    reading: "それはたしかなはなしですか。"
+    furigana: "それは確[たし]かな話[はなし]ですか。"
+    translationVi: "Đó có phải chuyện chắc chắn không?"
+  - key: ja.sentence.n4.u09.l04.6
+    status: reviewed
+    source: ai
+    text: "部長に直接話したほうがいいです。"
+    reading: "ぶちょうにちょくせつはなしたほうがいいです。"
+    furigana: "部長[ぶちょう]に直接[ちょくせつ]話[はな]したほうがいいです。"
+    translationVi: "Bạn nên nói trực tiếp với trưởng phòng."
+  - key: ja.sentence.n4.u09.l04.7
+    status: reviewed
+    source: ai
+    text: "会議の時間をメールで知らせてください。"
+    reading: "かいぎのじかんをメールでしらせてください。"
+    furigana: "会議[かいぎ]の時間[じかん]をメールで知[し]らせてください。"
+    translationVi: "Hãy báo giờ họp cho tôi qua email."
+  - key: ja.sentence.n4.u09.l04.p1
+    status: reviewed
+    source: ai
+    text: "もしもし、田中さんはいますか。"
+    reading: "もしもし、たなかさんはいますか。"
+    furigana: "もしもし、田中[たなか]さんはいますか。"
+    translationVi: "A lô, có Tanaka ở đó không ạ?"
+  - key: ja.sentence.n4.u09.l04.p2
+    status: reviewed
+    source: ai
+    text: "今、留守です。伝言がありますか。"
+    reading: "いま、るすです。でんごんがありますか。"
+    furigana: "今[いま]、留守[るす]です。伝言[でんごん]がありますか。"
+    translationVi: "Bây giờ nó đi vắng. Cháu có nhắn gì không?"
+  - key: ja.sentence.n4.u09.l04.p3
+    status: reviewed
+    source: ai
+    text: "はい。明日の会議は十時からだと伝えてくださいませんか。"
+    reading: "はい。あしたのかいぎはじゅうじからだとつたえてくださいませんか。"
+    furigana: "はい。明日[あした]の会議[かいぎ]は十時[じゅうじ]からだと伝[つた]えてくださいませんか。"
+    translationVi: "Vâng. Bác nhắn giúp cháu là cuộc họp ngày mai bắt đầu từ mười giờ được không ạ?"
+  - key: ja.sentence.n4.u09.l04.p4
+    status: reviewed
+    source: ai
+    text: "分かりました。息子が帰ってから、伝えますね。"
+    reading: "わかりました。むすこがかえってから、つたえますね。"
+    furigana: "分[わ]かりました。息子[むすこ]が帰[かえ]ってから、伝[つた]えますね。"
+    translationVi: "Bác hiểu rồi. Con trai bác về, bác sẽ nhắn lại."
+words:
+  - key: ja.word.hikkoshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1601880"
+    written: 引っ越し
+    reading: ひっこし
+    meaningsVi: ["việc chuyển nhà"]
+    meaningsEn: ["moving (dwelling, office, etc.)", "changing residence"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shoukai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1351430"
+    written: 紹介
+    reading: しょうかい
+    meaningsVi: ["việc giới thiệu"]
+    meaningsEn: ["introduction", "presentation", "referral"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mukaeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1253190"
+    written: 迎える
+    reading: むかえる
+    meaningsVi: ["đón"]
+    meaningsEn: ["to go out to meet", "to receive", "to welcome"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 迎えて)."
+  - key: ja.word.shuuri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1332400"
+    written: 修理
+    reading: しゅうり
+    meaningsVi: ["việc sửa chữa"]
+    meaningsEn: ["repair", "mending", "fixing"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kinjo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1242350"
+    written: 近所
+    reading: きんじょ
+    meaningsVi: ["hàng xóm", "khu gần nhà"]
+    meaningsEn: ["neighbourhood", "neighborhood", "vicinity"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tasukeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1344410"
+    written: 助ける
+    reading: たすける
+    meaningsVi: ["giúp", "cứu"]
+    meaningsEn: ["to help", "to save", "to rescue"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 助けて)."
+  - key: ja.word.kashidashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1590240"
+    written: 貸し出し
+    reading: かしだし
+    meaningsVi: ["việc cho mượn"]
+    meaningsEn: ["lending", "loaning"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.orei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1270810"
+    written: お礼
+    reading: おれい
+    meaningsVi: ["lời cảm ơn", "quà cảm ơn"]
+    meaningsEn: ["thanks", "gratitude"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.oya
+    status: reviewed
+    source: jmdict
+    sourceRef: "1365040"
+    written: 親
+    reading: おや
+    meaningsVi: ["bố mẹ", "cha mẹ"]
+    meaningsEn: ["parent", "parents", "mother and father"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.homeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1603550"
+    written: 褒める
+    reading: ほめる
+    meaningsVi: ["khen"]
+    meaningsEn: ["to praise", "to commend", "to compliment"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 褒めて)."
+  - key: ja.word.sewa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1374300"
+    written: 世話
+    reading: せわ
+    meaningsVi: ["sự chăm sóc"]
+    meaningsEn: ["care", "looking after", "help"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.korekara
+    status: reviewed
+    source: jmdict
+    sourceRef: "1004790"
+    reading: これから
+    meaningsVi: ["từ nay", "sau đây"]
+    meaningsEn: ["from now on", "after this", "in the future"]
+    partOfSpeech: [expression]
+    level: n4
+  - key: ja.word.ouen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1179840"
+    written: 応援
+    reading: おうえん
+    meaningsVi: ["việc cổ vũ"]
+    meaningsEn: ["cheering", "rooting (for)", "support"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hirou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1332570"
+    written: 拾う
+    reading: ひろう
+    meaningsVi: ["nhặt"]
+    meaningsEn: ["to pick up", "to gather"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 拾って)."
+  - key: ja.word.hagemasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1557350"
+    written: 励ます
+    reading: はげます
+    meaningsVi: ["động viên"]
+    meaningsEn: ["to encourage", "to cheer on", "to cheer (someone) up"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 励まして)."
+  - key: ja.word.otoshiyori
+    status: reviewed
+    source: jmdict
+    sourceRef: "2859199"
+    written: お年寄り
+    reading: おとしより
+    meaningsVi: ["người cao tuổi"]
+    meaningsEn: ["old person", "elderly person", "senior citizen"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.saka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1297110"
+    written: 坂
+    reading: さか
+    meaningsVi: ["con dốc"]
+    meaningsEn: ["slope", "incline", "hill"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yuzuru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1357030"
+    written: 譲る
+    reading: ゆずる
+    meaningsVi: ["nhường"]
+    meaningsEn: ["to give up (e.g. one's seat)", "to give way", "to yield"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 譲って)."
+  - key: ja.word.mago
+    status: reviewed
+    source: jmdict
+    sourceRef: "1406230"
+    written: 孫
+    reading: まご
+    meaningsVi: ["cháu (của ông bà)"]
+    meaningsEn: ["grandchild"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ehon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1202380"
+    written: 絵本
+    reading: えほん
+    meaningsVi: ["sách tranh"]
+    meaningsEn: ["picture book"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.oji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1607070"
+    reading: おじ
+    meaningsVi: ["chú, bác, cậu (của mình)"]
+    meaningsEn: ["uncle"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ninki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1367010"
+    written: 人気
+    reading: にんき
+    meaningsVi: ["được ưa chuộng", "sự nổi tiếng"]
+    meaningsEn: ["popularity", "public favor"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.oiwai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1612770"
+    written: お祝い
+    reading: おいわい
+    meaningsVi: ["việc chúc mừng", "quà mừng"]
+    meaningsEn: ["celebration", "congratulation", "congratulations"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.teinei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1427360"
+    written: 丁寧
+    reading: ていねい
+    meaningsVi: ["lịch sự", "cẩn thận"]
+    meaningsEn: ["polite", "courteous", "civil"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.chokusetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1431110"
+    written: 直接
+    reading: ちょくせつ
+    meaningsVi: ["trực tiếp"]
+    meaningsEn: ["direct", "immediate", "personal"]
+    partOfSpeech: [adverb, na-adjective]
+    level: n4
+  - key: ja.word.rusu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1552760"
+    written: 留守
+    reading: るす
+    meaningsVi: ["vắng nhà"]
+    meaningsEn: ["absence", "being away from home"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.dengon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1582180"
+    written: 伝言
+    reading: でんごん
+    meaningsVi: ["lời nhắn"]
+    meaningsEn: ["(verbal) message", "word (from someone)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shiraseru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1420410"
+    written: 知らせる
+    reading: しらせる
+    meaningsVi: ["báo cho biết"]
+    meaningsEn: ["to notify", "to advise", "to inform"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 知らせて)."
+  - key: ja.word.chekku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1077550"
+    reading: チェック
+    meaningsVi: ["việc kiểm tra"]
+    meaningsEn: ["check", "checking", "inspection"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tashika
+    status: reviewed
+    source: jmdict
+    sourceRef: "1596930"
+    written: 確か
+    reading: たしか
+    meaningsVi: ["chắc chắn", "hình như là"]
+    meaningsEn: ["sure", "certain", "positive"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.bunshou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1505470"
+    written: 文章
+    reading: ぶんしょう
+    meaningsVi: ["đoạn văn", "bài viết"]
+    meaningsEn: ["writing", "composition", "essay"]
+    partOfSpeech: [noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u09.l01
+    lesson: ja.n4.u09.l01
+    kind: dialogue
+    title: "Chuyển nhà"
+    gist:
+      - "Mai kể chuyện chuyển nhà"
+      - "Mai nhờ Tanaka sửa điều hoà"
+      - "Sato bán ô tô cho Mai"
+    question: "Ai chở đồ cho Mai?"
+    answers:
+      - "Sato"
+      - "Tanaka"
+      - "Bố của Mai"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u09.l01.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u09.l01.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u09.l01.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u09.l01.p4 }
+  - key: ja.passage.n4.u09.l02
+    lesson: ja.n4.u09.l02
+    kind: dialogue
+    title: "Cảm ơn mọi người"
+    gist:
+      - "Mai chào mọi người trước khi về nước"
+      - "Mai mời mọi người đến ăn"
+      - "Mai bắt đầu học tiếng Nhật"
+    question: "Mai đã làm gì cho mọi người?"
+    answers:
+      - "Nấu ăn"
+      - "Dạy tiếng Nhật"
+      - "Chở đồ"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u09.l02.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u09.l02.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u09.l02.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u09.l02.p4 }
+  - key: ja.passage.n4.u09.l03
+    lesson: ja.n4.u09.l03
+    kind: dialogue
+    title: "Trên con dốc"
+    gist:
+      - "Mai giúp một người lớn tuổi xách đồ"
+      - "Mai hỏi đường đến bến xe"
+      - "Mai nhường ghế trên xe buýt"
+    question: "Ai nhường ghế trên xe buýt?"
+    answers:
+      - "Một người trẻ"
+      - "Mai"
+      - "Tài xế"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u09.l03.p1 }
+      - { speaker: "Người đi đường", sentence: ja.sentence.n4.u09.l03.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u09.l03.p3 }
+      - { speaker: "Người đi đường", sentence: ja.sentence.n4.u09.l03.p4 }
+  - key: ja.passage.n4.u09.l04
+    lesson: ja.n4.u09.l04
+    kind: dialogue
+    title: "Để lại lời nhắn"
+    gist:
+      - "Mai nhờ nhắn lại giờ họp"
+      - "Mai xin nghỉ họp"
+      - "Mai hẹn gặp mẹ của Tanaka"
+    question: "Vì sao Mai không nói chuyện được với Tanaka?"
+    answers:
+      - "Tanaka đi vắng"
+      - "Tanaka đang ngủ"
+      - "Tanaka đang họp"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u09.l04.p1 }
+      - { speaker: "Mẹ", sentence: ja.sentence.n4.u09.l04.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u09.l04.p3 }
+      - { speaker: "Mẹ", sentence: ja.sentence.n4.u09.l04.p4 }

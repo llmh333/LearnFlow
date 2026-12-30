@@ -1,0 +1,1101 @@
+# N4 unit 14. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u14
+    course: ja.course.n4
+    position: 14
+    title: "So sánh và mức độ"
+    description: "So sánh hai thứ, chọn cái nhất, nói quá mức, dễ hay khó làm."
+    canDo:
+      - "So sánh được hai thứ: 「電車のほうがバスより速いです」."
+      - "Nói được cái nhất trong nhóm: 「果物の中で、りんごが一番好きです」."
+      - "Phàn nàn được về mức độ: 「この靴は大きすぎます」「この字は読みにくいです」."
+    task:
+      steps:
+        - "Bạn của bạn hỏi thích mùa hè hay mùa đông hơn. Nói bạn thích mùa đông hơn."
+        - "Trong các môn thể thao, nói môn bạn thích nhất là bóng đá."
+        - "Thử một chiếc áo len. Nói nó quá nhỏ."
+      model:
+        - ja.sentence.task.n4.u14.1
+        - ja.sentence.task.n4.u14.2
+        - ja.sentence.task.n4.u14.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u14.l01
+        title: "Cái nào hơn?"
+        status: reviewed
+        items:
+          - ja.word.tokkyuu
+          - ja.word.zutto
+          - ja.word.nedan
+          - ja.word.koutsuu
+          - ja.word.youshoku
+          - ja.word.washoku
+          - ja.word.ryouhou
+          - ja.word.youfuku
+          - ja.kanji.洋
+          - ja.kanji.遠
+          - ja.grammar.hou-ga
+          - ja.grammar.dochira
+          - ja.sentence.n4.u14.l01.1
+          - ja.sentence.n4.u14.l01.2
+          - ja.sentence.n4.u14.l01.3
+          - ja.sentence.n4.u14.l01.4
+          - ja.sentence.n4.u14.l01.5
+          - ja.sentence.n4.u14.l01.6
+      - key: ja.n4.u14.l02
+        title: "Thích nhất"
+        status: reviewed
+        items:
+          - ja.word.jinkou
+          - ja.word.kokunai
+          - ja.word.sekaijuu
+          - ja.word.mizuumi
+          - ja.word.fukai
+          - ja.word.asai
+          - ja.word.takasa
+          - ja.word.hokkaidou
+          - ja.word.shuto
+          - ja.kanji.冬
+          - ja.kanji.首
+          - ja.grammar.no-naka-de
+          - ja.grammar.sa
+          - ja.sentence.n4.u14.l02.1
+          - ja.sentence.n4.u14.l02.2
+          - ja.sentence.n4.u14.l02.3
+          - ja.sentence.n4.u14.l02.4
+          - ja.sentence.n4.u14.l02.5
+          - ja.sentence.n4.u14.l02.6
+          - ja.sentence.n4.u14.l02.7
+          - ja.sentence.n4.u14.l02.8
+      - key: ja.n4.u14.l03
+        title: "Không bằng"
+        status: reviewed
+        items:
+          - ja.word.shikke
+          - ja.word.sorehodo
+          - ja.word.nemuru
+          - ja.word.taijuu
+          - ja.word.shinchou
+          - ja.word.ryou
+          - ja.word.chigai
+          - ja.kanji.重
+          - ja.kanji.夏
+          - ja.grammar.hodo-nai
+          - ja.grammar.onaji-gurai
+          - ja.sentence.n4.u14.l03.1
+          - ja.sentence.n4.u14.l03.2
+          - ja.sentence.n4.u14.l03.3
+          - ja.sentence.n4.u14.l03.4
+          - ja.sentence.n4.u14.l03.5
+          - ja.sentence.n4.u14.l03.6
+      - key: ja.n4.u14.l04
+        title: "Quá nhiều rồi"
+        status: reviewed
+        items:
+          - ja.word.hade
+          - ja.word.jimi
+          - ja.word.fukuzatsu
+          - ja.word.gara
+          - ja.word.nokosu
+          - ja.word.sorenara
+          - ja.word.hangaku
+          - ja.word.shoppai
+          - ja.word.sode
+          - ja.kanji.説
+          - ja.kanji.思
+          - ja.grammar.sugimasu
+          - ja.sentence.n4.u14.l04.1
+          - ja.sentence.n4.u14.l04.2
+          - ja.sentence.n4.u14.l04.3
+          - ja.sentence.n4.u14.l04.4
+          - ja.sentence.n4.u14.l04.5
+          - ja.sentence.n4.u14.l04.6
+      - key: ja.n4.u14.l05
+        title: "Dễ đọc, khó đọc"
+        status: reviewed
+        items:
+          - ja.word.gamen
+          - ja.word.suberu
+          - ja.word.sousa
+          - ja.word.dezain
+          - ja.word.insatsu
+          - ja.word.shouhin
+          - ja.word.fuben
+          - ja.kanji.不
+          - ja.kanji.軽
+          - ja.grammar.yasui-nikui
+          - ja.sentence.n4.u14.l05.1
+          - ja.sentence.n4.u14.l05.2
+          - ja.sentence.n4.u14.l05.3
+          - ja.sentence.n4.u14.l05.4
+          - ja.sentence.n4.u14.l05.5
+          - ja.sentence.n4.u14.l05.6
+grammar:
+  - key: ja.grammar.hou-ga
+    status: reviewed
+    source: ai
+    pattern: "N1 の ほうが N2 より Adj です"
+    meaningVi: "N1 … hơn N2"
+    explanationVi: "Nói bên nào hơn: 電車のほうがバスより速いです。 Phần より có thể bỏ. Đi với động từ: 歩くほうが早いです."
+    level: n4
+    examples:
+      - ja.sentence.n4.u14.l01.1
+      - ja.sentence.n4.u14.l01.2
+  - key: ja.grammar.dochira
+    status: reviewed
+    source: ai
+    pattern: "N1 と N2 と どちらが Adj ですか"
+    meaningVi: "N1 và N2, cái nào … hơn?"
+    explanationVi: "Hỏi giữa hai thứ luôn dùng どちら (kể cả người, nơi chốn). Trả lời: N1のほうが…。 Bằng nhau: どちらも…。"
+    level: n4
+    examples:
+      - ja.sentence.n4.u14.l01.3
+      - ja.sentence.n4.u14.l01.4
+  - key: ja.grammar.no-naka-de
+    status: reviewed
+    source: ai
+    pattern: "N の 中で ～が 一番 Adj です"
+    meaningVi: "trong N, … nhất"
+    explanationVi: "Nêu phạm vi rồi nói cái nhất: 果物の中で、りんごが一番好きです。 Hỏi: vật → 何, người → 誰, nơi → どこ, thời gian → いつ."
+    level: n4
+    examples:
+      - ja.sentence.n4.u14.l02.1
+      - ja.sentence.n4.u14.l02.2
+      - ja.sentence.n4.u14.l02.3
+  - key: ja.grammar.sa
+    status: reviewed
+    source: ai
+    pattern: "Adj-い → ～さ ・ Adj-な → ～さ"
+    meaningVi: "độ …, chiều …"
+    explanationVi: "Biến tính từ thành danh từ chỉ mức độ: 高い → 高さ (chiều cao), 重い → 重さ (cân nặng), 便利な → 便利さ."
+    level: n4
+    examples:
+      - ja.sentence.n4.u14.l02.4
+      - ja.sentence.n4.u14.l02.5
+  - key: ja.grammar.hodo-nai
+    status: reviewed
+    source: ai
+    pattern: "N1 は N2 ほど ～ない です"
+    meaningVi: "N1 không … bằng N2"
+    explanationVi: "Vế sau luôn phủ định: 今日は昨日ほど暑くないです。 Cùng một việc nói bằng より: 昨日は今日より暑かったです."
+    level: n4
+    examples:
+      - ja.sentence.n4.u14.l03.1
+      - ja.sentence.n4.u14.l03.2
+  - key: ja.grammar.onaji-gurai
+    status: reviewed
+    source: ai
+    pattern: "N1 は N2 と 同じぐらい Adj です"
+    meaningVi: "N1 … ngang N2"
+    explanationVi: "Hai bên bằng nhau: 弟は父と同じぐらい背が高いです。 Có thể nói 同じくらい."
+    level: n4
+    examples:
+      - ja.sentence.n4.u14.l03.3
+  - key: ja.grammar.sugimasu
+    status: reviewed
+    source: ai
+    pattern: "V ます-bỏ + すぎます ・ Adj-い → ～すぎます ・ Adj-な すぎます"
+    meaningVi: "… quá mức"
+    explanationVi: "Quá mức và không tốt: 食べすぎました, 高すぎます, 派手すぎます. Tính từ い bỏ い. すぎる chia như động từ nhóm 2."
+    level: n4
+    examples:
+      - ja.sentence.n4.u14.l04.1
+      - ja.sentence.n4.u14.l04.2
+      - ja.sentence.n4.u14.l04.3
+  - key: ja.grammar.yasui-nikui
+    status: reviewed
+    source: ai
+    pattern: "V ます-bỏ + やすい／にくい です"
+    meaningVi: "dễ V ／ khó V"
+    explanationVi: "Bỏ ます thêm やすい hoặc にくい, chia như tính từ い: 使いやすいです, 読みにくかったです. にくい còn nghĩa là khó xảy ra: 割れにくいガラス (kính khó vỡ)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u14.l05.1
+      - ja.sentence.n4.u14.l05.2
+      - ja.sentence.n4.u14.l05.3
+sentences:
+  - key: ja.sentence.task.n4.u14.1
+    status: reviewed
+    source: ai
+    text: "冬のほうが好きです。"
+    reading: "ふゆのほうがすきです。"
+    furigana: "冬[ふゆ]のほうが好[す]きです。"
+    translationVi: "Tôi thích mùa đông hơn."
+  - key: ja.sentence.task.n4.u14.2
+    status: reviewed
+    source: ai
+    text: "スポーツの中で、サッカーが一番好きです。"
+    reading: "スポーツのなかで、サッカーがいちばんすきです。"
+    furigana: "スポーツの中[なか]で、サッカーが一番[いちばん]好[す]きです。"
+    translationVi: "Trong các môn thể thao tôi thích bóng đá nhất."
+  - key: ja.sentence.task.n4.u14.3
+    status: reviewed
+    source: ai
+    text: "このセーターは小さすぎます。"
+    reading: "このセーターはちいさすぎます。"
+    furigana: "このセーターは小[ちい]さすぎます。"
+    translationVi: "Chiếc áo len này quá nhỏ."
+  - key: ja.sentence.n4.u14.l01.1
+    status: reviewed
+    source: ai
+    text: "特急のほうが急行より速いです。"
+    reading: "とっきゅうのほうがきゅうこうよりはやいです。"
+    furigana: "特急[とっきゅう]のほうが急行[きゅうこう]より速[はや]いです。"
+    translationVi: "Tàu tốc hành nhanh hơn tàu nhanh."
+  - key: ja.sentence.n4.u14.l01.2
+    status: reviewed
+    source: ai
+    text: "この店のほうがずっと安いです。"
+    reading: "このみせのほうがずっとやすいです。"
+    furigana: "この店[みせ]のほうがずっと安[やす]いです。"
+    translationVi: "Quán này rẻ hơn hẳn."
+  - key: ja.sentence.n4.u14.l01.3
+    status: reviewed
+    source: ai
+    text: "和食と洋食とどちらが好きですか。"
+    reading: "わしょくとようしょくとどちらがすきですか。"
+    furigana: "和食[わしょく]と洋食[ようしょく]とどちらが好[す]きですか。"
+    translationVi: "Món Nhật và món Âu, bạn thích món nào hơn?"
+  - key: ja.sentence.n4.u14.l01.4
+    status: reviewed
+    source: ai
+    text: "どちらも好きです。"
+    reading: "どちらもすきです。"
+    furigana: "どちらも好[す]きです。"
+    translationVi: "Tôi thích cả hai."
+  - key: ja.sentence.n4.u14.l01.5
+    status: reviewed
+    source: ai
+    text: "東京は交通が便利です。"
+    reading: "とうきょうはこうつうがべんりです。"
+    furigana: "東京[とうきょう]は交通[こうつう]が便利[べんり]です。"
+    translationVi: "Tokyo giao thông thuận tiện."
+  - key: ja.sentence.n4.u14.l01.6
+    status: reviewed
+    source: ai
+    text: "この洋服の値段はいくらですか。"
+    reading: "このようふくのねだんはいくらですか。"
+    furigana: "この洋服[ようふく]の値段[ねだん]はいくらですか。"
+    translationVi: "Bộ quần áo này giá bao nhiêu?"
+  - key: ja.sentence.n4.u14.l01.p1
+    status: reviewed
+    source: ai
+    text: "大阪まで、飛行機と新幹線とどちらが早いですか。"
+    reading: "おおさかまで、ひこうきとしんかんせんとどちらがはやいですか。"
+    furigana: "大阪[おおさか]まで、飛行機[ひこうき]と新幹線[しんかんせん]とどちらが早[はや]いですか。"
+    translationVi: "Đến Osaka thì máy bay và Shinkansen, cái nào nhanh hơn?"
+  - key: ja.sentence.n4.u14.l01.p2
+    status: reviewed
+    source: ai
+    text: "空港は遠いですから、新幹線のほうが早いと思います。"
+    reading: "くうこうはとおいですから、しんかんせんのほうがはやいとおもいます。"
+    furigana: "空港[くうこう]は遠[とお]いですから、新幹線[しんかんせん]のほうが早[はや]いと思[おも]います。"
+    translationVi: "Sân bay xa nên tôi nghĩ Shinkansen nhanh hơn."
+  - key: ja.sentence.n4.u14.l01.p3
+    status: reviewed
+    source: ai
+    text: "値段は？"
+    reading: "ねだんは？"
+    furigana: "値段[ねだん]は？"
+    translationVi: "Còn giá?"
+  - key: ja.sentence.n4.u14.l01.p4
+    status: reviewed
+    source: ai
+    text: "飛行機のほうが安い時もあります。両方調べてみましょう。"
+    reading: "ひこうきのほうがやすいときもあります。りょうほうしらべてみましょう。"
+    furigana: "飛行機[ひこうき]のほうが安[やす]い時[とき]もあります。両方[りょうほう]調[しら]べてみましょう。"
+    translationVi: "Cũng có khi máy bay rẻ hơn. Thử tìm hiểu cả hai xem."
+  - key: ja.sentence.n4.u14.l02.1
+    status: reviewed
+    source: ai
+    text: "果物の中で、いちごが一番好きです。"
+    reading: "くだもののなかで、いちごがいちばんすきです。"
+    furigana: "果物[くだもの]の中[なか]で、いちごが一番[いちばん]好[す]きです。"
+    translationVi: "Trong các loại trái cây tôi thích dâu tây nhất."
+  - key: ja.sentence.n4.u14.l02.2
+    status: reviewed
+    source: ai
+    text: "国内でどこが一番寒いですか。"
+    reading: "こくないでどこがいちばんさむいですか。"
+    furigana: "国内[こくない]でどこが一番[いちばん]寒[さむ]いですか。"
+    translationVi: "Trong nước, nơi nào lạnh nhất?"
+  - key: ja.sentence.n4.u14.l02.3
+    status: reviewed
+    source: ai
+    text: "この湖は日本の中で一番深いです。"
+    reading: "このみずうみはにほんのなかでいちばんふかいです。"
+    furigana: "この湖[みずうみ]は日本[にほん]の中[なか]で一番[いちばん]深[ふか]いです。"
+    translationVi: "Hồ này sâu nhất Nhật Bản."
+  - key: ja.sentence.n4.u14.l02.4
+    status: reviewed
+    source: ai
+    text: "この山の高さは二千メートルです。"
+    reading: "このやまのたかさはにせんメートルです。"
+    furigana: "この山[やま]の高[たか]さは二千[にせん]メートルです。"
+    translationVi: "Ngọn núi này cao hai nghìn mét."
+  - key: ja.sentence.n4.u14.l02.5
+    status: reviewed
+    source: ai
+    text: "荷物の長さを測ってください。"
+    reading: "にもつのながさをはかってください。"
+    furigana: "荷物[にもつ]の長[なが]さを測[はか]ってください。"
+    translationVi: "Hãy đo chiều dài hành lý."
+  - key: ja.sentence.n4.u14.l02.6
+    status: reviewed
+    source: ai
+    text: "東京は日本の首都です。"
+    reading: "とうきょうはにほんのしゅとです。"
+    furigana: "東京[とうきょう]は日本[にほん]の首都[しゅと]です。"
+    translationVi: "Tokyo là thủ đô của Nhật Bản."
+  - key: ja.sentence.n4.u14.l02.7
+    status: reviewed
+    source: ai
+    text: "この川は浅いですから、子供も遊べます。"
+    reading: "このかわはあさいですから、こどももあそべます。"
+    furigana: "この川[かわ]は浅[あさ]いですから、子供[こども]も遊[あそ]べます。"
+    translationVi: "Con sông này nông nên trẻ con cũng chơi được."
+  - key: ja.sentence.n4.u14.l02.8
+    status: reviewed
+    source: ai
+    text: "この歌は世界中で有名です。"
+    reading: "このうたはせかいじゅうでゆうめいです。"
+    furigana: "この歌[うた]は世界中[せかいじゅう]で有名[ゆうめい]です。"
+    translationVi: "Bài hát này nổi tiếng khắp thế giới."
+  - key: ja.sentence.n4.u14.l02.p1
+    status: reviewed
+    source: ai
+    text: "東京は日本の中で一番人口が多い所です。"
+    reading: "とうきょうはにほんのなかでいちばんじんこうがおおいところです。"
+    furigana: "東京[とうきょう]は日本[にほん]の中[なか]で一番[いちばん]人口[じんこう]が多[おお]い所[ところ]です。"
+    translationVi: "Tokyo là nơi đông dân nhất Nhật Bản."
+  - key: ja.sentence.n4.u14.l02.p2
+    status: reviewed
+    source: ai
+    text: "北海道は広くて、人が少ないです。"
+    reading: "ほっかいどうはひろくて、ひとがすくないです。"
+    furigana: "北海道[ほっかいどう]は広[ひろ]くて、人[ひと]が少[すく]ないです。"
+    translationVi: "Hokkaido rộng và ít người."
+  - key: ja.sentence.n4.u14.l02.p3
+    status: reviewed
+    source: ai
+    text: "冬は北海道のほうがずっと寒いです。"
+    reading: "ふゆはほっかいどうのほうがずっとさむいです。"
+    furigana: "冬[ふゆ]は北海道[ほっかいどう]のほうがずっと寒[さむ]いです。"
+    translationVi: "Mùa đông Hokkaido lạnh hơn hẳn."
+  - key: ja.sentence.n4.u14.l02.p4
+    status: reviewed
+    source: ai
+    text: "私は夏の北海道が一番好きです。"
+    reading: "わたしはなつのほっかいどうがいちばんすきです。"
+    furigana: "私[わたし]は夏[なつ]の北海道[ほっかいどう]が一番[いちばん]好[す]きです。"
+    translationVi: "Tôi thích nhất Hokkaido vào mùa hè."
+  - key: ja.sentence.n4.u14.l03.1
+    status: reviewed
+    source: ai
+    text: "今日は昨日ほど暑くないです。"
+    reading: "きょうはきのうほどあつくないです。"
+    furigana: "今日[きょう]は昨日[きのう]ほど暑[あつ]くないです。"
+    translationVi: "Hôm nay không nóng bằng hôm qua."
+  - key: ja.sentence.n4.u14.l03.2
+    status: reviewed
+    source: ai
+    text: "このテストはそれほど難しくないです。"
+    reading: "このテストはそれほどむずかしくないです。"
+    furigana: "このテストはそれほど難[むずか]しくないです。"
+    translationVi: "Bài kiểm tra này không khó đến mức ấy."
+  - key: ja.sentence.n4.u14.l03.3
+    status: reviewed
+    source: ai
+    text: "弟は父と同じぐらい背が高いです。"
+    reading: "おとうとはちちとおなじぐらいせがたかいです。"
+    furigana: "弟[おとうと]は父[ちち]と同[おな]じぐらい背[せ]が高[たか]いです。"
+    translationVi: "Em trai tôi cao ngang bố."
+  - key: ja.sentence.n4.u14.l03.4
+    status: reviewed
+    source: ai
+    text: "身長と体重を書いてください。"
+    reading: "しんちょうとたいじゅうをかいてください。"
+    furigana: "身長[しんちょう]と体重[たいじゅう]を書[か]いてください。"
+    translationVi: "Hãy ghi chiều cao và cân nặng."
+  - key: ja.sentence.n4.u14.l03.5
+    status: reviewed
+    source: ai
+    text: "昨日はよく眠れました。"
+    reading: "きのうはよくねむれました。"
+    furigana: "昨日[きのう]はよく眠[ねむ]れました。"
+    translationVi: "Hôm qua tôi ngủ ngon."
+  - key: ja.sentence.n4.u14.l03.6
+    status: reviewed
+    source: ai
+    text: "二つの言葉の違いが分かりません。"
+    reading: "ふたつのことばのちがいがわかりません。"
+    furigana: "二[ふた]つの言葉[ことば]の違[ちが]いが分[わ]かりません。"
+    translationVi: "Tôi không hiểu sự khác nhau giữa hai từ."
+  - key: ja.sentence.n4.u14.l03.p1
+    status: reviewed
+    source: ai
+    text: "日本の夏はどうですか。"
+    reading: "にほんのなつはどうですか。"
+    furigana: "日本[にほん]の夏[なつ]はどうですか。"
+    translationVi: "Mùa hè ở Nhật thế nào?"
+  - key: ja.sentence.n4.u14.l03.p2
+    status: reviewed
+    source: ai
+    text: "湿気が多いですね。でも、ベトナムほど暑くないです。"
+    reading: "しっけがおおいですね。でも、ベトナムほどあつくないです。"
+    furigana: "湿気[しっけ]が多[おお]いですね。でも、ベトナムほど暑[あつ]くないです。"
+    translationVi: "Độ ẩm cao nhỉ. Nhưng không nóng bằng Việt Nam."
+  - key: ja.sentence.n4.u14.l03.p3
+    status: reviewed
+    source: ai
+    text: "そうですか。私は同じぐらい暑いと思っていました。"
+    reading: "そうですか。わたしはおなじぐらいあついとおもっていました。"
+    furigana: "そうですか。私[わたし]は同[おな]じぐらい暑[あつ]いと思[おも]っていました。"
+    translationVi: "Vậy à. Tôi cứ nghĩ là nóng ngang nhau."
+  - key: ja.sentence.n4.u14.l03.p4
+    status: reviewed
+    source: ai
+    text: "雨の量も違いますよ。ベトナムのほうが多いです。"
+    reading: "あめのりょうもちがいますよ。ベトナムのほうがおおいです。"
+    furigana: "雨[あめ]の量[りょう]も違[ちが]いますよ。ベトナムのほうが多[おお]いです。"
+    translationVi: "Lượng mưa cũng khác đấy. Việt Nam mưa nhiều hơn."
+  - key: ja.sentence.n4.u14.l04.1
+    status: reviewed
+    source: ai
+    text: "昨日、お酒を飲みすぎました。"
+    reading: "きのう、おさけをのみすぎました。"
+    furigana: "昨日[きのう]、お酒[さけ]を飲[の]みすぎました。"
+    translationVi: "Hôm qua tôi uống rượu quá nhiều."
+  - key: ja.sentence.n4.u14.l04.2
+    status: reviewed
+    source: ai
+    text: "このスープはしょっぱすぎます。"
+    reading: "このスープはしょっぱすぎます。"
+    translationVi: "Món súp này mặn quá."
+  - key: ja.sentence.n4.u14.l04.3
+    status: reviewed
+    source: ai
+    text: "この服は派手すぎます。"
+    reading: "このふくははですぎます。"
+    furigana: "この服[ふく]は派手[はで]すぎます。"
+    translationVi: "Bộ này sặc sỡ quá."
+  - key: ja.sentence.n4.u14.l04.4
+    status: reviewed
+    source: ai
+    text: "この説明は複雑で、分かりません。"
+    reading: "このせつめいはふくざつで、わかりません。"
+    furigana: "この説明[せつめい]は複雑[ふくざつ]で、分[わ]かりません。"
+    translationVi: "Lời giải thích này phức tạp, tôi không hiểu."
+  - key: ja.sentence.n4.u14.l04.5
+    status: reviewed
+    source: ai
+    text: "ご飯を残さないでください。"
+    reading: "ごはんをのこさないでください。"
+    furigana: "ご飯[はん]を残[のこ]さないでください。"
+    translationVi: "Đừng để thừa cơm."
+  - key: ja.sentence.n4.u14.l04.6
+    status: reviewed
+    source: ai
+    text: "今日は全部半額です。"
+    reading: "きょうはぜんぶはんがくです。"
+    furigana: "今日[きょう]は全部[ぜんぶ]半額[はんがく]です。"
+    translationVi: "Hôm nay tất cả nửa giá."
+  - key: ja.sentence.n4.u14.l04.p1
+    status: reviewed
+    source: ai
+    text: "このシャツは袖が長すぎますね。"
+    reading: "このシャツはそでがながすぎますね。"
+    furigana: "このシャツは袖[そで]が長[なが]すぎますね。"
+    translationVi: "Áo sơ mi này tay dài quá nhỉ."
+  - key: ja.sentence.n4.u14.l04.p2
+    status: reviewed
+    source: ai
+    text: "では、こちらはいかがでしょうか。とても安いですよ。"
+    reading: "では、こちらはいかがでしょうか。とてもやすいですよ。"
+    furigana: "では、こちらはいかがでしょうか。とても安[やす]いですよ。"
+    translationVi: "Vậy chiếc này thì sao ạ? Rẻ lắm ạ."
+  - key: ja.sentence.n4.u14.l04.p3
+    status: reviewed
+    source: ai
+    text: "ちょっと派手すぎます。もっと地味な柄がいいです。"
+    reading: "ちょっとはですぎます。もっとじみながらがいいです。"
+    furigana: "ちょっと派手[はで]すぎます。もっと地味[じみ]な柄[がら]がいいです。"
+    translationVi: "Hơi sặc sỡ quá. Tôi thích hoạ tiết giản dị hơn."
+  - key: ja.sentence.n4.u14.l04.p4
+    status: reviewed
+    source: ai
+    text: "それなら、この青いシャツがいいと思います。"
+    reading: "それなら、このあおいシャツがいいとおもいます。"
+    furigana: "それなら、この青[あお]いシャツがいいと思[おも]います。"
+    translationVi: "Nếu vậy tôi nghĩ chiếc sơ mi xanh này được ạ."
+  - key: ja.sentence.n4.u14.l05.1
+    status: reviewed
+    source: ai
+    text: "この辞書は使いやすいです。"
+    reading: "このじしょはつかいやすいです。"
+    furigana: "この辞書[じしょ]は使[つか]いやすいです。"
+    translationVi: "Quyển từ điển này dễ dùng."
+  - key: ja.sentence.n4.u14.l05.2
+    status: reviewed
+    source: ai
+    text: "先生の字は読みにくいです。"
+    reading: "せんせいのじはよみにくいです。"
+    furigana: "先生[せんせい]の字[じ]は読[よ]みにくいです。"
+    translationVi: "Chữ của thầy khó đọc."
+  - key: ja.sentence.n4.u14.l05.3
+    status: reviewed
+    source: ai
+    text: "雪の道は滑りやすいです。"
+    reading: "ゆきのみちはすべりやすいです。"
+    furigana: "雪[ゆき]の道[みち]は滑[すべ]りやすいです。"
+    translationVi: "Đường tuyết dễ trượt."
+  - key: ja.sentence.n4.u14.l05.4
+    status: reviewed
+    source: ai
+    text: "田舎は少し不便ですが、住みやすいです。"
+    reading: "いなかはすこしふべんですが、すみやすいです。"
+    furigana: "田舎[いなか]は少[すこ]し不便[ふべん]ですが、住[す]みやすいです。"
+    translationVi: "Ở quê hơi bất tiện nhưng dễ sống."
+  - key: ja.sentence.n4.u14.l05.5
+    status: reviewed
+    source: ai
+    text: "書類を十枚印刷しました。"
+    reading: "しょるいをじゅうまいいんさつしました。"
+    furigana: "書類[しょるい]を十枚[じゅうまい]印刷[いんさつ]しました。"
+    translationVi: "Tôi đã in mười trang tài liệu."
+  - key: ja.sentence.n4.u14.l05.6
+    status: reviewed
+    source: ai
+    text: "この機械の操作は簡単です。"
+    reading: "このきかいのそうさはかんたんです。"
+    furigana: "この機械[きかい]の操作[そうさ]は簡単[かんたん]です。"
+    translationVi: "Thao tác máy này đơn giản."
+  - key: ja.sentence.n4.u14.l05.p1
+    status: reviewed
+    source: ai
+    text: "新しいスマホはどうですか。"
+    reading: "あたらしいスマホはどうですか。"
+    furigana: "新[あたら]しいスマホはどうですか。"
+    translationVi: "Điện thoại mới thế nào?"
+  - key: ja.sentence.n4.u14.l05.p2
+    status: reviewed
+    source: ai
+    text: "画面が大きくて、見やすいです。デザインもいいです。"
+    reading: "がめんがおおきくて、みやすいです。デザインもいいです。"
+    furigana: "画面[がめん]が大[おお]きくて、見[み]やすいです。デザインもいいです。"
+    translationVi: "Màn hình to, dễ nhìn. Kiểu dáng cũng đẹp."
+  - key: ja.sentence.n4.u14.l05.p3
+    status: reviewed
+    source: ai
+    text: "でも、重そうですね。"
+    reading: "でも、おもそうですね。"
+    furigana: "でも、重[おも]そうですね。"
+    translationVi: "Nhưng trông nặng nhỉ."
+  - key: ja.sentence.n4.u14.l05.p4
+    status: reviewed
+    source: ai
+    text: "ええ、少し持ちにくいです。もっと軽い商品もありました。"
+    reading: "ええ、すこしもちにくいです。もっとかるいしょうひんもありました。"
+    furigana: "ええ、少[すこ]し持[も]ちにくいです。もっと軽[かる]い商品[しょうひん]もありました。"
+    translationVi: "Vâng, hơi khó cầm. Cũng có loại nhẹ hơn."
+words:
+  - key: ja.word.tokkyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1454750"
+    written: 特急
+    reading: とっきゅう
+    meaningsVi: ["tàu tốc hành"]
+    meaningsEn: ["limited express (train for which a limited-express ticket is required)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.zutto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1006380"
+    reading: ずっと
+    meaningsVi: ["hơn hẳn", "suốt"]
+    meaningsEn: ["much (more)", "(by) far", "far and away"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.nedan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1600160"
+    written: 値段
+    reading: ねだん
+    meaningsVi: ["giá tiền"]
+    meaningsEn: ["price", "cost"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.koutsuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1272280"
+    written: 交通
+    reading: こうつう
+    meaningsVi: ["giao thông"]
+    meaningsEn: ["traffic", "transportation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.youshoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1546000"
+    written: 洋食
+    reading: ようしょく
+    meaningsVi: ["món Âu"]
+    meaningsEn: ["Western food", "Western dish", "Western cooking"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.washoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1562130"
+    written: 和食
+    reading: わしょく
+    meaningsVi: ["món Nhật"]
+    meaningsEn: ["Japanese food", "Japanese dish", "Japanese cuisine"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ryouhou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1554010"
+    written: 両方
+    reading: りょうほう
+    meaningsVi: ["cả hai"]
+    meaningsEn: ["both", "both sides", "both parties"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.youfuku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1546020"
+    written: 洋服
+    reading: ようふく
+    meaningsVi: ["quần áo (kiểu Âu)"]
+    meaningsEn: ["Western-style clothes (cf. traditional Japanese clothes)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.jinkou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1367300"
+    written: 人口
+    reading: じんこう
+    meaningsVi: ["dân số"]
+    meaningsEn: ["population"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kokunai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1286930"
+    written: 国内
+    reading: こくない
+    meaningsVi: ["trong nước"]
+    meaningsEn: ["within the country", "inside the country", "domestic"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sekaijuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1753790"
+    written: 世界中
+    reading: せかいじゅう
+    meaningsVi: ["khắp thế giới"]
+    meaningsEn: ["around the world", "throughout the world"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mizuumi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1267280"
+    written: 湖
+    reading: みずうみ
+    meaningsVi: ["hồ"]
+    meaningsEn: ["lake"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.fukai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1362640"
+    written: 深い
+    reading: ふかい
+    meaningsVi: ["sâu"]
+    meaningsEn: ["deep (hole, forest, snow, etc.)"]
+    partOfSpeech: [i-adjective]
+    level: n4
+  - key: ja.word.asai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1390800"
+    written: 浅い
+    reading: あさい
+    meaningsVi: ["nông"]
+    meaningsEn: ["shallow", "superficial"]
+    partOfSpeech: [i-adjective]
+    level: n4
+  - key: ja.word.takasa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1283200"
+    written: 高さ
+    reading: たかさ
+    meaningsVi: ["chiều cao"]
+    meaningsEn: ["height", "altitude", "elevation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hokkaidou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1520810"
+    written: 北海道
+    reading: ほっかいどう
+    meaningsVi: ["Hokkaido"]
+    meaningsEn: ["Hokkaido (island, prefectural-level administrative unit)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shuto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1329340"
+    written: 首都
+    reading: しゅと
+    meaningsVi: ["thủ đô"]
+    meaningsEn: ["(national) capital (city)", "metropolis"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shikke
+    status: reviewed
+    source: jmdict
+    sourceRef: "1320410"
+    written: 湿気
+    reading: しっけ
+    meaningsVi: ["độ ẩm", "hơi ẩm"]
+    meaningsEn: ["moisture", "humidity", "dampness"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sorehodo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1007060"
+    reading: それほど
+    meaningsVi: ["(không) đến mức ấy"]
+    meaningsEn: ["to that degree", "to that extent", "that much"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.nemuru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1529390"
+    written: 眠る
+    reading: ねむる
+    meaningsVi: ["ngủ"]
+    meaningsEn: ["to sleep"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 眠って)."
+  - key: ja.word.taijuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1409540"
+    written: 体重
+    reading: たいじゅう
+    meaningsVi: ["cân nặng"]
+    meaningsEn: ["(body) weight"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shinchou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1365770"
+    written: 身長
+    reading: しんちょう
+    meaningsVi: ["chiều cao (người)"]
+    meaningsEn: ["height (of a person)", "stature"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ryou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1554640"
+    written: 量
+    reading: りょう
+    meaningsVi: ["lượng"]
+    meaningsEn: ["quantity", "amount", "volume"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.chigai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1158870"
+    written: 違い
+    reading: ちがい
+    meaningsVi: ["sự khác nhau"]
+    meaningsEn: ["difference", "distinction", "discrepancy"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hade
+    status: reviewed
+    source: jmdict
+    sourceRef: "1471140"
+    written: 派手
+    reading: はで
+    meaningsVi: ["sặc sỡ", "loè loẹt"]
+    meaningsEn: ["showy", "loud", "flashy"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.jimi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1421490"
+    written: 地味
+    reading: じみ
+    meaningsVi: ["giản dị", "nhạt nhoà"]
+    meaningsEn: ["plain", "simple", "subdued"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.fukuzatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1501350"
+    written: 複雑
+    reading: ふくざつ
+    meaningsVi: ["phức tạp"]
+    meaningsEn: ["complex", "complicated", "intricate"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.gara
+    status: reviewed
+    source: jmdict
+    sourceRef: "1508300"
+    written: 柄
+    reading: がら
+    meaningsVi: ["hoạ tiết", "hoa văn"]
+    meaningsEn: ["pattern", "design"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.nokosu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1600260"
+    written: 残す
+    reading: のこす
+    meaningsVi: ["để lại", "để thừa"]
+    meaningsEn: ["to leave (undone)", "to not finish"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 残して)."
+  - key: ja.word.sorenara
+    status: reviewed
+    source: jmdict
+    sourceRef: "1406070"
+    reading: それなら
+    meaningsVi: ["nếu vậy"]
+    meaningsEn: ["if that's the case ...", "if so ...", "that being the case ..."]
+    partOfSpeech: [conjunction]
+    level: n4
+  - key: ja.word.hangaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1479050"
+    written: 半額
+    reading: はんがく
+    meaningsVi: ["nửa giá"]
+    meaningsEn: ["half the amount (of money)", "half price", "half fare"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shoppai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1178620"
+    reading: しょっぱい
+    meaningsVi: ["mặn"]
+    meaningsEn: ["salty"]
+    partOfSpeech: [i-adjective]
+    level: n4
+  - key: ja.word.sode
+    status: reviewed
+    source: jmdict
+    sourceRef: "1406000"
+    written: 袖
+    reading: そで
+    meaningsVi: ["tay áo"]
+    meaningsEn: ["sleeve"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.gamen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1197610"
+    written: 画面
+    reading: がめん
+    meaningsVi: ["màn hình"]
+    meaningsEn: ["screen (of a TV, computer, etc.)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.suberu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1208640"
+    written: 滑る
+    reading: すべる
+    meaningsVi: ["trơn", "trượt"]
+    meaningsEn: ["to slip", "to skid"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 dù đuôi る (thể て: 滑って)."
+  - key: ja.word.sousa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1400050"
+    written: 操作
+    reading: そうさ
+    meaningsVi: ["việc thao tác"]
+    meaningsEn: ["operation", "management", "handling"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.dezain
+    status: reviewed
+    source: jmdict
+    sourceRef: "1082900"
+    reading: デザイン
+    meaningsVi: ["thiết kế", "kiểu dáng"]
+    meaningsEn: ["design"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.insatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1168190"
+    written: 印刷
+    reading: いんさつ
+    meaningsVi: ["việc in"]
+    meaningsEn: ["printing"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shouhin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1347310"
+    written: 商品
+    reading: しょうひん
+    meaningsVi: ["sản phẩm", "hàng"]
+    meaningsEn: ["commodity", "article of commerce", "goods"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.fuben
+    status: reviewed
+    source: jmdict
+    sourceRef: "1494860"
+    written: 不便
+    reading: ふべん
+    meaningsVi: ["bất tiện"]
+    meaningsEn: ["inconvenience", "inexpediency", "unhandiness"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u14.l01
+    lesson: ja.n4.u14.l01
+    kind: dialogue
+    title: "Đi bằng gì?"
+    gist:
+      - "Hai người so sánh cách đi Osaka"
+      - "Hai người mua vé máy bay"
+      - "Hai người vừa từ Osaka về"
+    question: "Vì sao Shinkansen nhanh hơn?"
+    answers:
+      - "Vì sân bay xa"
+      - "Vì máy bay hay trễ"
+      - "Vì ga ở gần nhà Mai"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u14.l01.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u14.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u14.l01.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u14.l01.p4 }
+  - key: ja.passage.n4.u14.l02
+    lesson: ja.n4.u14.l02
+    kind: reading
+    title: "Tokyo và Hokkaido"
+    gist:
+      - "So sánh hai nơi ở Nhật"
+      - "Kế hoạch đi Hokkaido mùa đông"
+      - "Cuộc sống bận rộn ở Tokyo"
+    question: "Người viết thích Hokkaido nhất vào mùa nào?"
+    answers:
+      - "Mùa hè"
+      - "Mùa đông"
+      - "Mùa xuân"
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.n4.u14.l02.p1 }
+      - { sentence: ja.sentence.n4.u14.l02.p2 }
+      - { sentence: ja.sentence.n4.u14.l02.p3 }
+      - { sentence: ja.sentence.n4.u14.l02.p4 }
+  - key: ja.passage.n4.u14.l03
+    lesson: ja.n4.u14.l03
+    kind: dialogue
+    title: "Mùa hè ở Nhật"
+    gist:
+      - "Mai so sánh mùa hè hai nước"
+      - "Mai kể về một ngày mưa to"
+      - "Tanaka sắp đi Việt Nam"
+    question: "Theo Mai, nơi nào nóng hơn?"
+    answers:
+      - "Việt Nam"
+      - "Nhật Bản"
+      - "Hai nơi như nhau"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u14.l03.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u14.l03.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u14.l03.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u14.l03.p4 }
+  - key: ja.passage.n4.u14.l04
+    lesson: ja.n4.u14.l04
+    kind: dialogue
+    title: "Chọn áo sơ mi"
+    gist:
+      - "Mai chọn áo sơ mi ở cửa hàng"
+      - "Mai đi sửa áo"
+      - "Mai bán lại chiếc áo cũ"
+    question: "Chiếc áo đầu tiên có vấn đề gì?"
+    answers:
+      - "Tay áo dài quá"
+      - "Giá đắt quá"
+      - "Màu sặc sỡ quá"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u14.l04.p1 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u14.l04.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u14.l04.p3 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u14.l04.p4 }
+  - key: ja.passage.n4.u14.l05
+    lesson: ja.n4.u14.l05
+    kind: dialogue
+    title: "Chiếc điện thoại mới"
+    gist:
+      - "Tanaka nhận xét điện thoại mới"
+      - "Tanaka sửa màn hình điện thoại"
+      - "Mai mua điện thoại cũ của Tanaka"
+    question: "Điện thoại mới có điểm gì chưa tốt?"
+    answers:
+      - "Khó cầm"
+      - "Khó nhìn"
+      - "Kiểu dáng xấu"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u14.l05.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u14.l05.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u14.l05.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u14.l05.p4 }

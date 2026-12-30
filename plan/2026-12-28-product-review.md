@@ -48,7 +48,7 @@ Nội dung hiện có **[Thấy]**:
 |---|---|---|---|
 | Tiếng Nhật: Kana | 40 | – | – |
 | Tiếng Nhật: N5 | 45 | 193 | 33 |
-| Tiếng Nhật: N4 | 4 | 6 | 3 |
+| Tiếng Nhật: N4 (cập nhật 2026-12-29, D120) | 80 | 633 | 119 |
 | Tiếng Anh: A1 | 78 | 365 | 37 |
 | Tiếng Anh: A2 | 106 | 329 | 30 |
 | Tiếng Trung: HSK 1 | 30 | 150 | 16 |

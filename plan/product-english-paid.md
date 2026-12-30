@@ -42,7 +42,7 @@ nội dung đã được người bản ngữ/giáo viên duyệt** và **AI đ�
 | Ôn tập SRS, sổ lỗi, nhắc học | Đầy đủ | Đầy đủ |
 | Lượt AI | 30/tuần | 200/tuần, mô hình mạnh hơn |
 
-Không quảng cáo "AI không giới hạn". Bán cho người học tiếng Anh trước, vì N4 mới có 1 unit và chưa có HSK 2.
+Không quảng cáo "AI không giới hạn". Bán cho người học tiếng Anh trước, vì N4 mới viết xong (D120) nhưng chưa có người biết tiếng Nhật duyệt, và chưa có HSK 2.
 
 **Ước tính chi phí AI** (chưa đo thật): ~22đ/lượt với `gpt-oss-120b` trả phí trên Groq ($0,33/$0,71 cho 1 triệu token
 vào/ra, 1.500 token vào + 500 token ra, tỷ giá 26.000đ/USD). Dùng hết lượt cả tháng: Pro ~19.000đ/người, miễn phí

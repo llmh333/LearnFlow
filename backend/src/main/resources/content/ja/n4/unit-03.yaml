@@ -1,0 +1,886 @@
+# N4 unit 3. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u03
+    course: ja.course.n4
+    position: 3
+    title: "Sức khoẻ và quy tắc"
+    description: "Thể ない: nhờ đừng làm, nói việc phải làm và việc không cần làm."
+    canDo:
+      - "Nhờ người khác đừng làm gì được: 「ここに入らないでください」."
+      - "Nói được việc phải làm và không cần làm: 「薬を飲まなければなりません」「明日は来なくてもいいです」."
+      - "Nói được hạn chót: 「五時までに帰ります」."
+    task:
+      steps:
+        - "Bạn bị cảm. Nói với bạn cùng phòng rằng hôm nay bạn phải uống thuốc."
+        - "Bạn cùng phòng định mở cửa sổ. Bạn lạnh. Nhờ bạn ấy đừng mở."
+        - "Nói rằng ngày mai là Chủ nhật nên bạn không cần đi làm."
+      model:
+        - ja.sentence.task.n4.u03.1
+        - ja.sentence.task.n4.u03.2
+        - ja.sentence.task.n4.u03.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u03.l01
+        title: "Xin đừng…"
+        status: reviewed
+        items:
+          - ja.word.shinpai
+          - ja.word.muri
+          - ja.word.chikara
+          - ja.word.ugoku
+          - ja.word.enryo
+          - ja.word.taoreru
+          - ja.word.kega
+          - ja.kanji.力
+          - ja.kanji.心
+          - ja.kanji.昼
+          - ja.grammar.nai-form
+          - ja.grammar.naide-kudasai
+          - ja.sentence.n4.u03.l01.1
+          - ja.sentence.n4.u03.l01.2
+          - ja.sentence.n4.u03.l01.3
+          - ja.sentence.n4.u03.l01.4
+          - ja.sentence.n4.u03.l01.5
+          - ja.sentence.n4.u03.l01.6
+          - ja.sentence.n4.u03.l01.7
+      - key: ja.n4.u03.l02
+        title: "Phải làm"
+        status: reviewed
+        items:
+          - ja.word.nyuuin
+          - ja.word.taiin
+          - ja.word.omimai
+          - ja.word.chuusha-2
+          - ja.word.naoru
+          - ja.word.soudan
+          - ja.word.guai
+          - ja.word.hitsuyou
+          - ja.word.shorui
+          - ja.kanji.注
+          - ja.kanji.病
+          - ja.kanji.早
+          - ja.grammar.nakereba-narimasen
+          - ja.sentence.n4.u03.l02.1
+          - ja.sentence.n4.u03.l02.2
+          - ja.sentence.n4.u03.l02.3
+          - ja.sentence.n4.u03.l02.4
+          - ja.sentence.n4.u03.l02.5
+          - ja.sentence.n4.u03.l02.6
+          - ja.sentence.n4.u03.l02.7
+      - key: ja.n4.u03.l03
+        title: "Không cần làm"
+        status: reviewed
+        items:
+          - ja.word.kyuuni
+          - ja.word.naraberu
+          - ja.word.katadukeru
+          - ja.word.zangyou
+          - ja.word.youi
+          - ja.kanji.用
+          - ja.kanji.意
+          - ja.kanji.業
+          - ja.grammar.nakute-mo-ii
+          - ja.sentence.n4.u03.l03.1
+          - ja.sentence.n4.u03.l03.2
+          - ja.sentence.n4.u03.l03.3
+          - ja.sentence.n4.u03.l03.4
+          - ja.sentence.n4.u03.l03.5
+          - ja.sentence.n4.u03.l03.6
+      - key: ja.n4.u03.l04
+        title: "Không ăn sáng mà đi học"
+        status: reviewed
+        items:
+          - ja.word.asanebou
+          - ja.word.okureru
+          - ja.word.maniau
+          - ja.word.kyuukou
+          - ja.word.shimekiri
+          - ja.word.repooto
+          - ja.word.shuppatsu
+          - ja.word.touchaku
+          - ja.kanji.乗
+          - ja.kanji.発
+          - ja.kanji.飯
+          - ja.grammar.naide-v
+          - ja.grammar.made-ni
+          - ja.sentence.n4.u03.l04.1
+          - ja.sentence.n4.u03.l04.2
+          - ja.sentence.n4.u03.l04.3
+          - ja.sentence.n4.u03.l04.4
+          - ja.sentence.n4.u03.l04.5
+          - ja.sentence.n4.u03.l04.6
+grammar:
+  - key: ja.grammar.nai-form
+    status: reviewed
+    source: ai
+    pattern: "V ない (cách chia thể ない)"
+    meaningVi: "không V (thể ngắn)"
+    explanationVi: "Nhóm 1: âm cuối u đổi sang a + ない (飲む → 飲まない, 書く → 書かない); đuôi う đổi thành わ (買う → 買わない). Nhóm 2: bỏ る + ない (食べない). Bất quy tắc: する → しない, 来る → 来ない (こない). Riêng ある → ない."
+    level: n4
+    examples:
+      - ja.sentence.n4.u03.l01.1
+      - ja.sentence.n4.u03.l01.2
+      - ja.sentence.n4.u03.l01.3
+  - key: ja.grammar.naide-kudasai
+    status: reviewed
+    source: ai
+    pattern: "V ない で ください"
+    meaningVi: "xin đừng V"
+    explanationVi: "Thể ない + でください: 心配しないでください。 Dùng để nhờ hoặc dặn, mềm hơn 〜てはいけません."
+    level: n4
+    examples:
+      - ja.sentence.n4.u03.l01.1
+      - ja.sentence.n4.u03.l01.2
+      - ja.sentence.n4.u03.l01.3
+  - key: ja.grammar.nakereba-narimasen
+    status: reviewed
+    source: ai
+    pattern: "V ない → ～なければ なりません"
+    meaningVi: "phải V"
+    explanationVi: "Bỏ い của thể ない, thêm ければなりません: 飲まない → 飲まなければなりません. Nói việc bắt buộc. Trong hội thoại còn nghe 〜なくてはいけません, nghĩa giống nhau."
+    level: n4
+    examples:
+      - ja.sentence.n4.u03.l02.1
+      - ja.sentence.n4.u03.l02.2
+      - ja.sentence.n4.u03.l02.3
+  - key: ja.grammar.nakute-mo-ii
+    status: reviewed
+    source: ai
+    pattern: "V ない → ～なくても いいです"
+    meaningVi: "không cần V"
+    explanationVi: "Bỏ い của thể ない, thêm くてもいいです: 来ない → 来なくてもいいです. Ngược nghĩa với 〜なければなりません. Khác 〜てはいけません (cấm): 来なくてもいい là đến cũng được, không đến cũng được."
+    level: n4
+    examples:
+      - ja.sentence.n4.u03.l03.1
+      - ja.sentence.n4.u03.l03.2
+      - ja.sentence.n4.u03.l03.3
+  - key: ja.grammar.naide-v
+    status: reviewed
+    source: ai
+    pattern: "V1 ない で V2"
+    meaningVi: "V2 mà không V1"
+    explanationVi: "Nói làm V2 trong tình trạng không làm V1: 朝ご飯を食べないで、学校へ行きました。 Trong bài viết còn gặp dạng 〜ずに: 食べずに."
+    level: n4
+    examples:
+      - ja.sentence.n4.u03.l04.1
+      - ja.sentence.n4.u03.l04.2
+  - key: ja.grammar.made-ni
+    status: reviewed
+    source: ai
+    pattern: "N まで に V"
+    meaningVi: "V chậm nhất là N (hạn chót)"
+    explanationVi: "までに nêu hạn chót: 五時までに帰ります (về trước hoặc đúng năm giờ). Khác まで: 五時まで働きます (làm liên tục đến năm giờ)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u03.l04.3
+      - ja.sentence.n4.u03.l04.4
+sentences:
+  - key: ja.sentence.task.n4.u03.1
+    status: reviewed
+    source: ai
+    text: "今日は薬を飲まなければなりません。"
+    reading: "きょうはくすりをのまなければなりません。"
+    furigana: "今日[きょう]は薬[くすり]を飲[の]まなければなりません。"
+    translationVi: "Hôm nay tôi phải uống thuốc."
+  - key: ja.sentence.task.n4.u03.2
+    status: reviewed
+    source: ai
+    text: "寒いですから、窓を開けないでください。"
+    reading: "さむいですから、まどをあけないでください。"
+    furigana: "寒[さむ]いですから、窓[まど]を開[あ]けないでください。"
+    translationVi: "Vì lạnh nên xin đừng mở cửa sổ."
+  - key: ja.sentence.task.n4.u03.3
+    status: reviewed
+    source: ai
+    text: "明日は日曜日ですから、会社へ行かなくてもいいです。"
+    reading: "あしたはにちようびですから、かいしゃへいかなくてもいいです。"
+    furigana: "明日[あした]は日曜日[にちようび]ですから、会社[かいしゃ]へ行[い]かなくてもいいです。"
+    translationVi: "Mai là Chủ nhật nên tôi không cần đến công ty."
+  - key: ja.sentence.n4.u03.l01.1
+    status: reviewed
+    source: ai
+    text: "心配しないでください。"
+    reading: "しんぱいしないでください。"
+    furigana: "心配[しんぱい]しないでください。"
+    translationVi: "Xin đừng lo."
+  - key: ja.sentence.n4.u03.l01.2
+    status: reviewed
+    source: ai
+    text: "ここに車を止めないでください。"
+    reading: "ここにくるまをとめないでください。"
+    furigana: "ここに車[くるま]を止[と]めないでください。"
+    translationVi: "Xin đừng đỗ xe ở đây."
+  - key: ja.sentence.n4.u03.l01.3
+    status: reviewed
+    source: ai
+    text: "無理をしないでください。"
+    reading: "むりをしないでください。"
+    furigana: "無理[むり]をしないでください。"
+    translationVi: "Đừng làm quá sức nhé."
+  - key: ja.sentence.n4.u03.l01.4
+    status: reviewed
+    source: ai
+    text: "遠慮しないで、食べてください。"
+    reading: "えんりょしないで、たべてください。"
+    furigana: "遠慮[えんりょ]しないで、食[た]べてください。"
+    translationVi: "Xin cứ tự nhiên ăn đi, đừng khách sáo."
+  - key: ja.sentence.n4.u03.l01.5
+    status: reviewed
+    source: ai
+    text: "手に力を入れてください。"
+    reading: "てにちからをいれてください。"
+    furigana: "手[て]に力[ちから]を入[い]れてください。"
+    translationVi: "Hãy dùng sức ở tay."
+  - key: ja.sentence.n4.u03.l01.6
+    status: reviewed
+    source: ai
+    text: "弟は足にけがをしました。"
+    reading: "おとうとはあしにけがをしました。"
+    furigana: "弟[おとうと]は足[あし]にけがをしました。"
+    translationVi: "Em trai tôi bị thương ở chân."
+  - key: ja.sentence.n4.u03.l01.7
+    status: reviewed
+    source: ai
+    text: "学校で友達が倒れました。"
+    reading: "がっこうでともだちがたおれました。"
+    furigana: "学校[がっこう]で友達[ともだち]が倒[たお]れました。"
+    translationVi: "Ở trường, bạn tôi bị ngất."
+  - key: ja.sentence.n4.u03.l01.p1
+    status: reviewed
+    source: ai
+    text: "足を見ます。動かないでください。"
+    reading: "あしをみます。うごかないでください。"
+    furigana: "足[あし]を見[み]ます。動[うご]かないでください。"
+    translationVi: "Tôi xem chân nhé. Đừng cử động."
+  - key: ja.sentence.n4.u03.l01.p2
+    status: reviewed
+    source: ai
+    text: "はい。先生、大丈夫ですか。"
+    reading: "はい。せんせい、だいじょうぶですか。"
+    furigana: "はい。先生[せんせい]、大丈夫[だいじょうぶ]ですか。"
+    translationVi: "Vâng. Bác sĩ ơi, có sao không ạ?"
+  - key: ja.sentence.n4.u03.l01.p3
+    status: reviewed
+    source: ai
+    text: "心配しないでください。小さいけがです。"
+    reading: "しんぱいしないでください。ちいさいけがです。"
+    furigana: "心配[しんぱい]しないでください。小[ちい]さいけがです。"
+    translationVi: "Đừng lo. Vết thương nhỏ thôi."
+  - key: ja.sentence.n4.u03.l01.p4
+    status: reviewed
+    source: ai
+    text: "今日、お風呂に入ってもいいですか。"
+    reading: "きょう、おふろにはいってもいいですか。"
+    furigana: "今日[きょう]、お風呂[ふろ]に入[はい]ってもいいですか。"
+    translationVi: "Hôm nay tôi tắm bồn được không?"
+  - key: ja.sentence.n4.u03.l01.p5
+    status: reviewed
+    source: ai
+    text: "いいえ、今日は入らないでください。"
+    reading: "いいえ、きょうははいらないでください。"
+    furigana: "いいえ、今日[きょう]は入[はい]らないでください。"
+    translationVi: "Không, hôm nay đừng tắm bồn."
+  - key: ja.sentence.n4.u03.l02.1
+    status: reviewed
+    source: ai
+    text: "毎日薬を飲まなければなりません。"
+    reading: "まいにちくすりをのまなければなりません。"
+    furigana: "毎日[まいにち]薬[くすり]を飲[の]まなければなりません。"
+    translationVi: "Tôi phải uống thuốc mỗi ngày."
+  - key: ja.sentence.n4.u03.l02.2
+    status: reviewed
+    source: ai
+    text: "母は来週、入院しなければなりません。"
+    reading: "はははらいしゅう、にゅういんしなければなりません。"
+    furigana: "母[はは]は来週[らいしゅう]、入院[にゅういん]しなければなりません。"
+    translationVi: "Tuần sau mẹ tôi phải nhập viện."
+  - key: ja.sentence.n4.u03.l02.3
+    status: reviewed
+    source: ai
+    text: "明日、早く起きなければなりません。"
+    reading: "あした、はやくおきなければなりません。"
+    furigana: "明日[あした]、早[はや]く起[お]きなければなりません。"
+    translationVi: "Ngày mai tôi phải dậy sớm."
+  - key: ja.sentence.n4.u03.l02.4
+    status: reviewed
+    source: ai
+    text: "病気が治りました。"
+    reading: "びょうきがなおりました。"
+    furigana: "病気[びょうき]が治[なお]りました。"
+    translationVi: "Tôi đã khỏi bệnh."
+  - key: ja.sentence.n4.u03.l02.5
+    status: reviewed
+    source: ai
+    text: "先生に相談してください。"
+    reading: "せんせいにそうだんしてください。"
+    furigana: "先生[せんせい]に相談[そうだん]してください。"
+    translationVi: "Hãy hỏi ý kiến thầy cô."
+  - key: ja.sentence.n4.u03.l02.6
+    status: reviewed
+    source: ai
+    text: "この書類は必要ですか。"
+    reading: "このしょるいはひつようですか。"
+    furigana: "この書類[しょるい]は必要[ひつよう]ですか。"
+    translationVi: "Giấy tờ này có cần không?"
+  - key: ja.sentence.n4.u03.l02.7
+    status: reviewed
+    source: ai
+    text: "友達のお見舞いに行きました。"
+    reading: "ともだちのおみまいにいきました。"
+    furigana: "友達[ともだち]のお見舞[みま]いに行[い]きました。"
+    translationVi: "Tôi đã đi thăm bạn ốm."
+  - key: ja.sentence.n4.u03.l02.p1
+    status: reviewed
+    source: ai
+    text: "田中さん、具合はどうですか。"
+    reading: "たなかさん、ぐあいはどうですか。"
+    furigana: "田中[たなか]さん、具合[ぐあい]はどうですか。"
+    translationVi: "Tanaka ơi, bạn thấy trong người thế nào?"
+  - key: ja.sentence.n4.u03.l02.p2
+    status: reviewed
+    source: ai
+    text: "もう大丈夫です。土曜日に退院します。"
+    reading: "もうだいじょうぶです。どようびにたいいんします。"
+    furigana: "もう大丈夫[だいじょうぶ]です。土曜日[どようび]に退院[たいいん]します。"
+    translationVi: "Tôi ổn rồi. Thứ Bảy tôi xuất viện."
+  - key: ja.sentence.n4.u03.l02.p3
+    status: reviewed
+    source: ai
+    text: "よかったですね。毎日、注射をしますか。"
+    reading: "よかったですね。まいにち、ちゅうしゃをしますか。"
+    furigana: "よかったですね。毎日[まいにち]、注射[ちゅうしゃ]をしますか。"
+    translationVi: "Tốt quá. Ngày nào bạn cũng tiêm à?"
+  - key: ja.sentence.n4.u03.l02.p4
+    status: reviewed
+    source: ai
+    text: "いいえ。でも、薬を飲まなければなりません。"
+    reading: "いいえ。でも、くすりをのまなければなりません。"
+    furigana: "いいえ。でも、薬[くすり]を飲[の]まなければなりません。"
+    translationVi: "Không. Nhưng tôi phải uống thuốc."
+  - key: ja.sentence.n4.u03.l03.1
+    status: reviewed
+    source: ai
+    text: "明日は来なくてもいいです。"
+    reading: "あしたはこなくてもいいです。"
+    furigana: "明日[あした]は来[こ]なくてもいいです。"
+    translationVi: "Ngày mai không cần đến."
+  - key: ja.sentence.n4.u03.l03.2
+    status: reviewed
+    source: ai
+    text: "靴を脱がなくてもいいです。"
+    reading: "くつをぬがなくてもいいです。"
+    furigana: "靴[くつ]を脱[ぬ]がなくてもいいです。"
+    translationVi: "Không cần cởi giày."
+  - key: ja.sentence.n4.u03.l03.3
+    status: reviewed
+    source: ai
+    text: "今日は残業しなくてもいいです。"
+    reading: "きょうはざんぎょうしなくてもいいです。"
+    furigana: "今日[きょう]は残業[ざんぎょう]しなくてもいいです。"
+    translationVi: "Hôm nay không cần làm thêm giờ."
+  - key: ja.sentence.n4.u03.l03.4
+    status: reviewed
+    source: ai
+    text: "いすを並べてください。"
+    reading: "いすをならべてください。"
+    furigana: "いすを並[なら]べてください。"
+    translationVi: "Hãy xếp ghế."
+  - key: ja.sentence.n4.u03.l03.5
+    status: reviewed
+    source: ai
+    text: "部屋を片付けてから、出かけます。"
+    reading: "へやをかたづけてから、でかけます。"
+    furigana: "部屋[へや]を片付[かたづ]けてから、出[で]かけます。"
+    translationVi: "Tôi dọn phòng xong rồi mới đi."
+  - key: ja.sentence.n4.u03.l03.6
+    status: reviewed
+    source: ai
+    text: "急に雨が降りました。"
+    reading: "きゅうにあめがふりました。"
+    furigana: "急[きゅう]に雨[あめ]が降[ふ]りました。"
+    translationVi: "Trời đột nhiên đổ mưa."
+  - key: ja.sentence.n4.u03.l03.p1
+    status: reviewed
+    source: ai
+    text: "会議の書類を用意しました。"
+    reading: "かいぎのしょるいをよういしました。"
+    furigana: "会議[かいぎ]の書類[しょるい]を用意[ようい]しました。"
+    translationVi: "Tôi đã chuẩn bị giấy tờ cho cuộc họp."
+  - key: ja.sentence.n4.u03.l03.p2
+    status: reviewed
+    source: ai
+    text: "ありがとうございます。いすも並べましたか。"
+    reading: "ありがとうございます。いすもならべましたか。"
+    furigana: "ありがとうございます。いすも並[なら]べましたか。"
+    translationVi: "Cảm ơn bạn. Bạn đã xếp ghế chưa?"
+  - key: ja.sentence.n4.u03.l03.p3
+    status: reviewed
+    source: ai
+    text: "いいえ、まだです。十、並べなければなりませんか。"
+    reading: "いいえ、まだです。とお、ならべなければなりませんか。"
+    furigana: "いいえ、まだです。十[とお]、並[なら]べなければなりませんか。"
+    translationVi: "Chưa. Có phải xếp mười cái không?"
+  - key: ja.sentence.n4.u03.l03.p4
+    status: reviewed
+    source: ai
+    text: "いいえ、十並べなくてもいいです。六つ並べてください。"
+    reading: "いいえ、とおならべなくてもいいです。むっつならべてください。"
+    furigana: "いいえ、十[とお]並[なら]べなくてもいいです。六[むっ]つ並[なら]べてください。"
+    translationVi: "Không, không cần xếp mười cái. Hãy xếp sáu cái."
+  - key: ja.sentence.n4.u03.l04.1
+    status: reviewed
+    source: ai
+    text: "朝ご飯を食べないで、学校へ行きました。"
+    reading: "あさごはんをたべないで、がっこうへいきました。"
+    furigana: "朝[あさ]ご飯[はん]を食[た]べないで、学校[がっこう]へ行[い]きました。"
+    translationVi: "Tôi không ăn sáng mà đi học luôn."
+  - key: ja.sentence.n4.u03.l04.2
+    status: reviewed
+    source: ai
+    text: "昨日、電気を消さないで寝ました。"
+    reading: "きのう、でんきをけさないでねました。"
+    furigana: "昨日[きのう]、電気[でんき]を消[け]さないで寝[ね]ました。"
+    translationVi: "Hôm qua tôi đi ngủ mà không tắt đèn."
+  - key: ja.sentence.n4.u03.l04.3
+    status: reviewed
+    source: ai
+    text: "金曜日までにレポートを出してください。"
+    reading: "きんようびまでにレポートをだしてください。"
+    furigana: "金曜日[きんようび]までにレポートを出[だ]してください。"
+    translationVi: "Hãy nộp báo cáo chậm nhất là thứ Sáu."
+  - key: ja.sentence.n4.u03.l04.4
+    status: reviewed
+    source: ai
+    text: "九時までに駅に着かなければなりません。"
+    reading: "くじまでにえきにつかなければなりません。"
+    furigana: "九時[くじ]までに駅[えき]に着[つ]かなければなりません。"
+    translationVi: "Tôi phải đến ga trước chín giờ."
+  - key: ja.sentence.n4.u03.l04.5
+    status: reviewed
+    source: ai
+    text: "飛行機は八時に出発して、十時に到着します。"
+    reading: "ひこうきははちじにしゅっぱつして、じゅうじにとうちゃくします。"
+    furigana: "飛行機[ひこうき]は八時[はちじ]に出発[しゅっぱつ]して、十時[じゅうじ]に到着[とうちゃく]します。"
+    translationVi: "Máy bay khởi hành lúc tám giờ và đến nơi lúc mười giờ."
+  - key: ja.sentence.n4.u03.l04.6
+    status: reviewed
+    source: ai
+    text: "授業に遅れないでください。"
+    reading: "じゅぎょうにおくれないでください。"
+    furigana: "授業[じゅぎょう]に遅[おく]れないでください。"
+    translationVi: "Đừng đến muộn giờ học."
+  - key: ja.sentence.n4.u03.l04.p1
+    status: reviewed
+    source: ai
+    text: "マイさん、おはようございます。朝ご飯は食べましたか。"
+    reading: "マイさん、おはようございます。あさごはんはたべましたか。"
+    furigana: "マイさん、おはようございます。朝[あさ]ご飯[はん]は食[た]べましたか。"
+    translationVi: "Chào Mai. Bạn ăn sáng chưa?"
+  - key: ja.sentence.n4.u03.l04.p2
+    status: reviewed
+    source: ai
+    text: "いいえ。朝寝坊をして、食べないで来ました。"
+    reading: "いいえ。あさねぼうをして、たべないできました。"
+    furigana: "いいえ。朝寝坊[あさねぼう]をして、食[た]べないで来[き]ました。"
+    translationVi: "Chưa. Tôi dậy muộn nên đến luôn mà chưa ăn."
+  - key: ja.sentence.n4.u03.l04.p3
+    status: reviewed
+    source: ai
+    text: "授業に間に合いましたか。"
+    reading: "じゅぎょうにまにあいましたか。"
+    furigana: "授業[じゅぎょう]に間[ま]に合[あ]いましたか。"
+    translationVi: "Bạn có kịp giờ học không?"
+  - key: ja.sentence.n4.u03.l04.p4
+    status: reviewed
+    source: ai
+    text: "はい、急行に乗って、間に合いました。"
+    reading: "はい、きゅうこうにのって、まにあいました。"
+    furigana: "はい、急行[きゅうこう]に乗[の]って、間[ま]に合[あ]いました。"
+    translationVi: "Có, tôi đi tàu nhanh nên kịp."
+  - key: ja.sentence.n4.u03.l04.p5
+    status: reviewed
+    source: ai
+    text: "レポートの締め切りは今日ですよ。五時までに出してください。"
+    reading: "レポートのしめきりはきょうですよ。ごじまでにだしてください。"
+    furigana: "レポートの締[し]め切[き]りは今日[きょう]ですよ。五時[ごじ]までに出[だ]してください。"
+    translationVi: "Hạn nộp báo cáo là hôm nay đấy. Hãy nộp trước năm giờ."
+words:
+  - key: ja.word.shinpai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1360930"
+    written: 心配
+    reading: しんぱい
+    meaningsVi: ["lo lắng", "nỗi lo"]
+    meaningsEn: ["worry", "concern", "anxiety"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.muri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1530970"
+    written: 無理
+    reading: むり
+    meaningsVi: ["quá sức", "không thể"]
+    meaningsEn: ["excessive (work, effort)", "impossible"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.chikara
+    status: reviewed
+    source: jmdict
+    sourceRef: "1554820"
+    written: 力
+    reading: ちから
+    meaningsVi: ["sức lực", "sức mạnh"]
+    meaningsEn: ["force", "strength", "might"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ugoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1451210"
+    written: 動く
+    reading: うごく
+    meaningsVi: ["cử động", "chuyển động"]
+    meaningsEn: ["to move", "to stir", "to shift"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 動いて)."
+  - key: ja.word.enryo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1178450"
+    written: 遠慮
+    reading: えんりょ
+    meaningsVi: ["sự khách sáo", "sự giữ ý"]
+    meaningsEn: ["reserve", "constraint", "restraint"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.taoreru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1445790"
+    written: 倒れる
+    reading: たおれる
+    meaningsVi: ["ngã", "đổ", "ngất"]
+    meaningsEn: ["to fall (over, down)", "to collapse", "to take a fall"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 倒れて)."
+  - key: ja.word.kega
+    status: reviewed
+    source: jmdict
+    sourceRef: "1200220"
+    reading: けが
+    meaningsVi: ["vết thương", "bị thương"]
+    meaningsEn: ["injury", "wound"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.nyuuin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1465720"
+    written: 入院
+    reading: にゅういん
+    meaningsVi: ["việc nhập viện"]
+    meaningsEn: ["hospitalization", "hospitalisation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.taiin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1411300"
+    written: 退院
+    reading: たいいん
+    meaningsVi: ["việc xuất viện"]
+    meaningsEn: ["leaving hospital", "discharge from hospital"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.omimai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1001870"
+    written: お見舞い
+    reading: おみまい
+    meaningsVi: ["việc đi thăm người ốm"]
+    meaningsEn: ["visit (to someone affected by illness or misfortune)", "call", "inquiry (about someone's health)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.chuusha-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1426590"
+    written: 注射
+    reading: ちゅうしゃ
+    meaningsVi: ["việc tiêm"]
+    meaningsEn: ["injection", "jab", "shot"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.naoru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1599400"
+    written: 治る
+    reading: なおる
+    meaningsVi: ["khỏi (bệnh)"]
+    meaningsEn: ["to get better", "to get well", "to recover (from an illness)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 治って)."
+  - key: ja.word.soudan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1401210"
+    written: 相談
+    reading: そうだん
+    meaningsVi: ["việc bàn bạc", "việc hỏi ý kiến"]
+    meaningsEn: ["consultation", "discussion", "discussing"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.guai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1592500"
+    written: 具合
+    reading: ぐあい
+    meaningsVi: ["tình trạng (sức khoẻ, máy móc)"]
+    meaningsEn: ["condition", "state"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hitsuyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1487660"
+    written: 必要
+    reading: ひつよう
+    meaningsVi: ["cần thiết"]
+    meaningsEn: ["necessary", "needed", "essential"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.shorui
+    status: reviewed
+    source: jmdict
+    sourceRef: "1344200"
+    written: 書類
+    reading: しょるい
+    meaningsVi: ["giấy tờ", "tài liệu"]
+    meaningsEn: ["document", "papers"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kyuuni
+    status: reviewed
+    source: jmdict
+    sourceRef: "2269050"
+    written: 急に
+    reading: きゅうに
+    meaningsVi: ["đột nhiên", "gấp"]
+    meaningsEn: ["suddenly", "abruptly", "unexpectedly"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.naraberu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1508390"
+    written: 並べる
+    reading: ならべる
+    meaningsVi: ["xếp thành hàng", "bày ra"]
+    meaningsEn: ["to line up", "to set up", "to arrange in a line"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 並べて). Có người bày: いすを並べる. Tự xếp hàng: 人が並ぶ."
+  - key: ja.word.katadukeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1511790"
+    written: 片付ける
+    reading: かたづける
+    meaningsVi: ["dọn dẹp", "cất gọn"]
+    meaningsEn: ["to put in order", "to tidy up", "to clean up"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 片付けて)."
+  - key: ja.word.zangyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1304560"
+    written: 残業
+    reading: ざんぎょう
+    meaningsVi: ["việc làm thêm giờ"]
+    meaningsEn: ["overtime (work)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.youi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1546220"
+    written: 用意
+    reading: ようい
+    meaningsVi: ["việc chuẩn bị (sẵn đồ)"]
+    meaningsEn: ["preparation", "arrangements", "provision"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.asanebou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1428410"
+    written: 朝寝坊
+    reading: あさねぼう
+    meaningsVi: ["việc ngủ dậy muộn", "người hay dậy muộn"]
+    meaningsEn: ["sleeping late in the morning", "sleeping in", "lie-in"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.okureru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1589040"
+    written: 遅れる
+    reading: おくれる
+    meaningsVi: ["muộn", "trễ"]
+    meaningsEn: ["to be late", "to be delayed", "to fall behind schedule"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 遅れて). Đi với に: 授業に遅れる (muộn giờ học)."
+  - key: ja.word.maniau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1215260"
+    written: 間に合う
+    reading: まにあう
+    meaningsVi: ["kịp giờ"]
+    meaningsEn: ["to be in time (for)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 間に合って). Đi với に: 電車に間に合う (kịp chuyến tàu)."
+  - key: ja.word.kyuukou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1228690"
+    written: 急行
+    reading: きゅうこう
+    meaningsVi: ["tàu nhanh"]
+    meaningsEn: ["express (train)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shimekiri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1594590"
+    written: 締め切り
+    reading: しめきり
+    meaningsVi: ["hạn chót"]
+    meaningsEn: ["deadline", "closing", "cut-off"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.repooto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1145990"
+    reading: レポート
+    meaningsVi: ["bài báo cáo"]
+    meaningsEn: ["report", "paper"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shuppatsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1340000"
+    written: 出発
+    reading: しゅっぱつ
+    meaningsVi: ["việc xuất phát"]
+    meaningsEn: ["departure", "leaving", "setting off"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.touchaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1449870"
+    written: 到着
+    reading: とうちゃく
+    meaningsVi: ["việc đến nơi"]
+    meaningsEn: ["arrival"]
+    partOfSpeech: [noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u03.l01
+    lesson: ja.n4.u03.l01
+    kind: dialogue
+    title: "Ở phòng khám"
+    gist:
+      - "Mai đi khám vết thương ở chân"
+      - "Mai đi mua thuốc cảm"
+      - "Mai thăm bạn nằm viện"
+    question: "Bác sĩ dặn Mai đừng làm gì hôm nay?"
+    answers:
+      - "Tắm bồn"
+      - "Đi học"
+      - "Ăn cơm"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Bác sĩ", sentence: ja.sentence.n4.u03.l01.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u03.l01.p2 }
+      - { speaker: "Bác sĩ", sentence: ja.sentence.n4.u03.l01.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u03.l01.p4 }
+      - { speaker: "Bác sĩ", sentence: ja.sentence.n4.u03.l01.p5 }
+  - key: ja.passage.n4.u03.l02
+    lesson: ja.n4.u03.l02
+    kind: dialogue
+    title: "Thăm bạn trong viện"
+    gist:
+      - "Mai vào viện thăm Tanaka"
+      - "Tanaka đưa Mai đi khám"
+      - "Mai làm việc ở bệnh viện"
+    question: "Thứ Bảy Tanaka làm gì?"
+    answers:
+      - "Xuất viện"
+      - "Đi tiêm"
+      - "Nhập viện"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u03.l02.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u03.l02.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u03.l02.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u03.l02.p4 }
+  - key: ja.passage.n4.u03.l03
+    lesson: ja.n4.u03.l03
+    kind: dialogue
+    title: "Chuẩn bị cuộc họp"
+    gist:
+      - "Hai người chuẩn bị cho cuộc họp"
+      - "Hai người mua ghế mới"
+      - "Hai người tìm giấy tờ bị mất"
+    question: "Cần xếp mấy cái ghế?"
+    answers:
+      - "Sáu"
+      - "Mười"
+      - "Bốn"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u03.l03.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u03.l03.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u03.l03.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u03.l03.p4 }
+  - key: ja.passage.n4.u03.l04
+    lesson: ja.n4.u03.l04
+    kind: dialogue
+    title: "Dậy muộn"
+    gist:
+      - "Mai dậy muộn nhưng vẫn kịp giờ"
+      - "Mai lỡ chuyến tàu nhanh"
+      - "Tanaka mời Mai ăn sáng"
+    question: "Mai phải nộp báo cáo khi nào?"
+    answers:
+      - "Trước năm giờ hôm nay"
+      - "Sáng mai"
+      - "Trước thứ Sáu"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u03.l04.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u03.l04.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u03.l04.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u03.l04.p4 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u03.l04.p5 }

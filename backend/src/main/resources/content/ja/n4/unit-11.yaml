@@ -1,0 +1,935 @@
+# N4 unit 11. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u11
+    course: ja.course.n4
+    position: 11
+    title: "Dự định tương lai"
+    description: "Thể ý chí, dự định, kế hoạch và thử làm."
+    canDo:
+      - "Rủ bạn thân được: 「一緒に食べよう」."
+      - "Nói được dự định của mình: 「日本で働こうと思っています」「来年結婚するつもりです」."
+      - "Nói được mình thử làm gì: 「着てみます」."
+    task:
+      steps:
+        - "Bạn thân đang mệt. Rủ bạn ấy nghỉ một chút (thể ý chí)."
+        - "Thầy giáo hỏi kế hoạch sau khi tốt nghiệp. Nói bạn định làm việc ở Nhật."
+        - "Ở cửa hàng, nói bạn muốn thử mặc chiếc áo khoác này."
+      model:
+        - ja.sentence.task.n4.u11.1
+        - ja.sentence.task.n4.u11.2
+        - ja.sentence.task.n4.u11.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u11.l01
+        title: "Đi thôi!"
+        status: reviewed
+        items:
+          - ja.word.dame
+          - ja.word.hanabi
+          - ja.word.omatsuri
+          - ja.word.yatai
+          - ja.word.komu
+          - ja.word.suku
+          - ja.word.mukau
+          - ja.word.yukata
+          - ja.word.yuuhan
+          - ja.word.odori
+          - ja.kanji.夕
+          - ja.kanji.着
+          - ja.grammar.ikoukei
+          - ja.sentence.n4.u11.l01.1
+          - ja.sentence.n4.u11.l01.2
+          - ja.sentence.n4.u11.l01.3
+          - ja.sentence.n4.u11.l01.4
+          - ja.sentence.n4.u11.l01.5
+          - ja.sentence.n4.u11.l01.6
+          - ja.sentence.n4.u11.l01.7
+      - key: ja.n4.u11.l02
+        title: "Tôi đang định"
+        status: reviewed
+        items:
+          - ja.word.shourai
+          - ja.word.kenkyuu
+          - ja.word.igaku
+          - ja.word.kagaku
+          - ja.word.ryuugaku
+          - ja.word.susumu
+          - ja.word.daigakuin
+          - ja.word.shuushoku
+          - ja.word.kimaru
+          - ja.kanji.研
+          - ja.kanji.究
+          - ja.kanji.進
+          - ja.grammar.you-to-omotte-imasu
+          - ja.sentence.n4.u11.l02.1
+          - ja.sentence.n4.u11.l02.2
+          - ja.sentence.n4.u11.l02.3
+          - ja.sentence.n4.u11.l02.4
+          - ja.sentence.n4.u11.l02.5
+      - key: ja.n4.u11.l03
+        title: "Kế hoạch của tôi"
+        status: reviewed
+        items:
+          - ja.word.oosaka
+          - ja.word.sakan
+          - ja.word.modoru
+          - ja.word.keizai
+          - ja.word.tenkin
+          - ja.word.shiten
+          - ja.word.honsha
+          - ja.word.shutchou
+          - ja.word.kougyou
+          - ja.word.sangyou
+          - ja.word.boueki
+          - ja.kanji.働
+          - ja.kanji.工
+          - ja.grammar.tsumori
+          - ja.grammar.yotei
+          - ja.grammar.koto-ni-narimashita
+          - ja.sentence.n4.u11.l03.1
+          - ja.sentence.n4.u11.l03.2
+          - ja.sentence.n4.u11.l03.3
+          - ja.sentence.n4.u11.l03.4
+          - ja.sentence.n4.u11.l03.5
+          - ja.sentence.n4.u11.l03.6
+          - ja.sentence.n4.u11.l03.7
+          - ja.sentence.n4.u11.l03.8
+      - key: ja.n4.u11.l04
+        title: "Thử xem"
+        status: reviewed
+        items:
+          - ja.word.tamesu
+          - ja.word.niau
+          - ja.word.haku-2
+          - ja.word.saizu
+          - ja.word.yawarakai
+          - ja.word.katai
+          - ja.kanji.試
+          - ja.kanji.画
+          - ja.grammar.te-mimasu
+          - ja.sentence.n4.u11.l04.1
+          - ja.sentence.n4.u11.l04.2
+          - ja.sentence.n4.u11.l04.3
+          - ja.sentence.n4.u11.l04.4
+          - ja.sentence.n4.u11.l04.5
+grammar:
+  - key: ja.grammar.ikoukei
+    status: reviewed
+    source: ai
+    pattern: "V よう／V おう (thể ý chí)"
+    meaningVi: "V đi! ／ cùng V nào"
+    explanationVi: "Dạng thân mật của ましょう. Nhóm 1: u → ô dài (行く → 行こう, 飲む → 飲もう); nhóm 2: bỏ る + よう (食べよう); する → しよう, 来る → 来よう (こよう)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u11.l01.1
+      - ja.sentence.n4.u11.l01.2
+      - ja.sentence.n4.u11.l01.3
+  - key: ja.grammar.you-to-omotte-imasu
+    status: reviewed
+    source: ai
+    pattern: "V よう と 思っています"
+    meaningVi: "đang định V"
+    explanationVi: "Thể ý chí + と思っています: dự định đã có một thời gian. と思います: vừa nghĩ ra lúc này. と思っています cũng dùng được cho dự định của người khác: 兄は日本で働こうと思っています. と思います thì chỉ dùng cho chính mình."
+    level: n4
+    examples:
+      - ja.sentence.n4.u11.l02.1
+      - ja.sentence.n4.u11.l02.2
+      - ja.sentence.n4.u11.l02.3
+  - key: ja.grammar.tsumori
+    status: reviewed
+    source: ai
+    pattern: "V る／V ない つもりです"
+    meaningVi: "định V ／ định không V"
+    explanationVi: "Ý định rõ ràng của người nói: 来年結婚するつもりです。 Không hỏi người trên bằng つもりですか vì nghe thiếu lịch sự; hãy hỏi 〜予定ですか."
+    level: n4
+    examples:
+      - ja.sentence.n4.u11.l03.1
+      - ja.sentence.n4.u11.l03.2
+  - key: ja.grammar.yotei
+    status: reviewed
+    source: ai
+    pattern: "V る 予定です ・ N の 予定です"
+    meaningVi: "theo kế hoạch sẽ V"
+    explanationVi: "Lịch đã được sắp, thường không chỉ do mình quyết: 飛行機は九時に着く予定です。"
+    level: n4
+    examples:
+      - ja.sentence.n4.u11.l03.3
+      - ja.sentence.n4.u11.l03.4
+  - key: ja.grammar.koto-ni-narimashita
+    status: reviewed
+    source: ai
+    pattern: "V る こと に なりました"
+    meaningVi: "(được) quyết định là V"
+    explanationVi: "Việc do công ty, hoàn cảnh quyết định, không nhấn vào ý mình: 転勤することになりました. Tự mình quyết thì dùng ことにしました."
+    level: n4
+    examples:
+      - ja.sentence.n4.u11.l03.5
+  - key: ja.grammar.te-mimasu
+    status: reviewed
+    source: ai
+    pattern: "V て みます"
+    meaningVi: "thử V"
+    explanationVi: "Làm để biết kết quả thế nào: 食べてみます (ăn thử xem). みる viết bằng kana. Rủ thử: 食べてみてください; muốn thử: 食べてみたいです."
+    level: n4
+    examples:
+      - ja.sentence.n4.u11.l04.1
+      - ja.sentence.n4.u11.l04.2
+      - ja.sentence.n4.u11.l04.3
+sentences:
+  - key: ja.sentence.task.n4.u11.1
+    status: reviewed
+    source: ai
+    text: "少し休もう。"
+    reading: "すこしやすもう。"
+    furigana: "少[すこ]し休[やす]もう。"
+    translationVi: "Nghỉ một chút đi."
+  - key: ja.sentence.task.n4.u11.2
+    status: reviewed
+    source: ai
+    text: "卒業したら、日本で働こうと思っています。"
+    reading: "そつぎょうしたら、にほんではたらこうとおもっています。"
+    furigana: "卒業[そつぎょう]したら、日本[にほん]で働[はたら]こうと思[おも]っています。"
+    translationVi: "Tốt nghiệp xong em định làm việc ở Nhật."
+  - key: ja.sentence.task.n4.u11.3
+    status: reviewed
+    source: ai
+    text: "このコートを着てみたいです。"
+    reading: "このコートをきてみたいです。"
+    furigana: "このコートを着[き]てみたいです。"
+    translationVi: "Tôi muốn thử mặc chiếc áo khoác này."
+  - key: ja.sentence.n4.u11.l01.1
+    status: reviewed
+    source: ai
+    text: "早く行こう。"
+    reading: "はやくいこう。"
+    furigana: "早[はや]く行[い]こう。"
+    translationVi: "Đi nhanh thôi."
+  - key: ja.sentence.n4.u11.l01.2
+    status: reviewed
+    source: ai
+    text: "お腹が空いたね。何か食べよう。"
+    reading: "おなかがすいたね。なにかたべよう。"
+    furigana: "お腹[なか]が空[す]いたね。何[なに]か食[た]べよう。"
+    translationVi: "Đói bụng nhỉ. Ăn gì đi."
+  - key: ja.sentence.n4.u11.l01.3
+    status: reviewed
+    source: ai
+    text: "花火を見に行こうよ。"
+    reading: "はなびをみにいこうよ。"
+    furigana: "花火[はなび]を見[み]に行[い]こうよ。"
+    translationVi: "Đi xem pháo hoa đi."
+  - key: ja.sentence.n4.u11.l01.4
+    status: reviewed
+    source: ai
+    text: "この道はいつも混んでいます。"
+    reading: "このみちはいつもこんでいます。"
+    furigana: "この道[みち]はいつも混[こ]んでいます。"
+    translationVi: "Con đường này lúc nào cũng đông."
+  - key: ja.sentence.n4.u11.l01.5
+    status: reviewed
+    source: ai
+    text: "もう時間がない。今日はだめだ。"
+    reading: "もうじかんがない。きょうはだめだ。"
+    furigana: "もう時間[じかん]がない。今日[きょう]はだめだ。"
+    translationVi: "Hết thời gian rồi. Hôm nay không được đâu."
+  - key: ja.sentence.n4.u11.l01.6
+    status: reviewed
+    source: ai
+    text: "子供たちは学校へ向かっています。"
+    reading: "こどもたちはがっこうへむかっています。"
+    furigana: "子供[こども]たちは学校[がっこう]へ向[む]かっています。"
+    translationVi: "Bọn trẻ đang đi đến trường."
+  - key: ja.sentence.n4.u11.l01.7
+    status: reviewed
+    source: ai
+    text: "屋台で夕飯を買いました。"
+    reading: "やたいでゆうはんをかいました。"
+    furigana: "屋台[やたい]で夕飯[ゆうはん]を買[か]いました。"
+    translationVi: "Tôi đã mua bữa tối ở quầy hàng rong."
+  - key: ja.sentence.n4.u11.l01.p1
+    status: reviewed
+    source: ai
+    text: "マイさん、今晩、お祭りに行こう。"
+    reading: "マイさん、こんばん、おまつりにいこう。"
+    furigana: "マイさん、今晩[こんばん]、お祭[まつ]りに行[い]こう。"
+    translationVi: "Mai, tối nay đi lễ hội đi."
+  - key: ja.sentence.n4.u11.l01.p2
+    status: reviewed
+    source: ai
+    text: "いいね。浴衣を着て行こう。"
+    reading: "いいね。ゆかたをきていこう。"
+    furigana: "いいね。浴衣[ゆかた]を着[き]て行[い]こう。"
+    translationVi: "Hay đấy. Mặc yukata đi."
+  - key: ja.sentence.n4.u11.l01.p3
+    status: reviewed
+    source: ai
+    text: "踊りは七時からだよ。道が混むから、早く出よう。"
+    reading: "おどりはしちじからだよ。みちがこむから、はやくでよう。"
+    furigana: "踊[おど]りは七時[しちじ]からだよ。道[みち]が混[こ]むから、早[はや]く出[で]よう。"
+    translationVi: "Bảy giờ bắt đầu múa đấy. Đường đông nên đi sớm nhé."
+  - key: ja.sentence.n4.u11.l01.p4
+    status: reviewed
+    source: ai
+    text: "うん。屋台で何か食べようね。"
+    reading: "うん。やたいでなにかたべようね。"
+    furigana: "うん。屋台[やたい]で何[なに]か食[た]べようね。"
+    translationVi: "Ừ. Mình ăn gì đó ở quầy hàng rong nhé."
+  - key: ja.sentence.n4.u11.l02.1
+    status: reviewed
+    source: ai
+    text: "日本へ留学しようと思っています。"
+    reading: "にほんへりゅうがくしようとおもっています。"
+    furigana: "日本[にほん]へ留学[りゅうがく]しようと思[おも]っています。"
+    translationVi: "Tôi đang định đi du học Nhật."
+  - key: ja.sentence.n4.u11.l02.2
+    status: reviewed
+    source: ai
+    text: "将来、医学を研究しようと思っています。"
+    reading: "しょうらい、いがくをけんきゅうしようとおもっています。"
+    furigana: "将来[しょうらい]、医学[いがく]を研究[けんきゅう]しようと思[おも]っています。"
+    translationVi: "Sau này tôi định nghiên cứu y học."
+  - key: ja.sentence.n4.u11.l02.3
+    status: reviewed
+    source: ai
+    text: "来年、大学院に進もうと思っています。"
+    reading: "らいねん、だいがくいんにすすもうとおもっています。"
+    furigana: "来年[らいねん]、大学院[だいがくいん]に進[すす]もうと思[おも]っています。"
+    translationVi: "Sang năm tôi định học lên cao học."
+  - key: ja.sentence.n4.u11.l02.4
+    status: reviewed
+    source: ai
+    text: "兄の就職が決まりました。"
+    reading: "あにのしゅうしょくがきまりました。"
+    furigana: "兄[あに]の就職[しゅうしょく]が決[き]まりました。"
+    translationVi: "Anh tôi đã tìm được việc."
+  - key: ja.sentence.n4.u11.l02.5
+    status: reviewed
+    source: ai
+    text: "弟は科学の本が好きです。"
+    reading: "おとうとはかがくのほんがすきです。"
+    furigana: "弟[おとうと]は科学[かがく]の本[ほん]が好[す]きです。"
+    translationVi: "Em trai tôi thích sách khoa học."
+  - key: ja.sentence.n4.u11.l02.p1
+    status: reviewed
+    source: ai
+    text: "卒業したら、どうしますか。"
+    reading: "そつぎょうしたら、どうしますか。"
+    furigana: "卒業[そつぎょう]したら、どうしますか。"
+    translationVi: "Tốt nghiệp xong bạn làm gì?"
+  - key: ja.sentence.n4.u11.l02.p2
+    status: reviewed
+    source: ai
+    text: "大学院に進もうと思っています。"
+    reading: "だいがくいんにすすもうとおもっています。"
+    furigana: "大学院[だいがくいん]に進[すす]もうと思[おも]っています。"
+    translationVi: "Tôi đang định học lên cao học."
+  - key: ja.sentence.n4.u11.l02.p3
+    status: reviewed
+    source: ai
+    text: "何を研究したいんですか。"
+    reading: "なにをけんきゅうしたいんですか。"
+    furigana: "何[なに]を研究[けんきゅう]したいんですか。"
+    translationVi: "Bạn muốn nghiên cứu gì?"
+  - key: ja.sentence.n4.u11.l02.p4
+    status: reviewed
+    source: ai
+    text: "日本の歴史です。佐藤さんは就職が決まったと言っていました。"
+    reading: "にほんのれきしです。さとうさんはしゅうしょくがきまったといっていました。"
+    furigana: "日本[にほん]の歴史[れきし]です。佐藤[さとう]さんは就職[しゅうしょく]が決[き]まったと言[い]っていました。"
+    translationVi: "Lịch sử Nhật Bản. Sato thì nói là đã tìm được việc rồi."
+  - key: ja.sentence.n4.u11.l03.1
+    status: reviewed
+    source: ai
+    text: "大学で経済を勉強するつもりです。"
+    reading: "だいがくでけいざいをべんきょうするつもりです。"
+    furigana: "大学[だいがく]で経済[けいざい]を勉強[べんきょう]するつもりです。"
+    translationVi: "Tôi định học kinh tế ở đại học."
+  - key: ja.sentence.n4.u11.l03.2
+    status: reviewed
+    source: ai
+    text: "今年は国へ帰らないつもりです。"
+    reading: "ことしはくにへかえらないつもりです。"
+    furigana: "今年[ことし]は国[くに]へ帰[かえ]らないつもりです。"
+    translationVi: "Năm nay tôi định không về nước."
+  - key: ja.sentence.n4.u11.l03.3
+    status: reviewed
+    source: ai
+    text: "明日、大阪へ出張する予定です。"
+    reading: "あした、おおさかへしゅっちょうするよていです。"
+    furigana: "明日[あした]、大阪[おおさか]へ出張[しゅっちょう]する予定[よてい]です。"
+    translationVi: "Theo lịch ngày mai tôi đi công tác Osaka."
+  - key: ja.sentence.n4.u11.l03.4
+    status: reviewed
+    source: ai
+    text: "会議は三時からの予定です。"
+    reading: "かいぎはさんじからのよていです。"
+    furigana: "会議[かいぎ]は三時[さんじ]からの予定[よてい]です。"
+    translationVi: "Cuộc họp dự kiến từ ba giờ."
+  - key: ja.sentence.n4.u11.l03.5
+    status: reviewed
+    source: ai
+    text: "来月、転勤することになりました。"
+    reading: "らいげつ、てんきんすることになりました。"
+    furigana: "来月[らいげつ]、転勤[てんきん]することになりました。"
+    translationVi: "Tháng sau tôi sẽ chuyển nơi làm (theo quyết định của công ty)."
+  - key: ja.sentence.n4.u11.l03.6
+    status: reviewed
+    source: ai
+    text: "貿易の会社で働いています。"
+    reading: "ぼうえきのかいしゃではたらいています。"
+    furigana: "貿易[ぼうえき]の会社[かいしゃ]で働[はたら]いています。"
+    translationVi: "Tôi làm ở một công ty thương mại quốc tế."
+  - key: ja.sentence.n4.u11.l03.7
+    status: reviewed
+    source: ai
+    text: "この町は工業が盛んです。"
+    reading: "このまちはこうぎょうがさかんです。"
+    furigana: "この町[まち]は工業[こうぎょう]が盛[さか]んです。"
+    translationVi: "Thành phố này công nghiệp phát triển."
+  - key: ja.sentence.n4.u11.l03.8
+    status: reviewed
+    source: ai
+    text: "車は大切な産業です。"
+    reading: "くるまはたいせつなさんぎょうです。"
+    furigana: "車[くるま]は大切[たいせつ]な産業[さんぎょう]です。"
+    translationVi: "Ô tô là một ngành công nghiệp quan trọng."
+  - key: ja.sentence.n4.u11.l03.p1
+    status: reviewed
+    source: ai
+    text: "来月から、大阪の支店で働くことになりました。"
+    reading: "らいげつから、おおさかのしてんではたらくことになりました。"
+    furigana: "来月[らいげつ]から、大阪[おおさか]の支店[してん]で働[はたら]くことになりました。"
+    translationVi: "Từ tháng sau tôi sẽ làm ở chi nhánh Osaka."
+  - key: ja.sentence.n4.u11.l03.p2
+    status: reviewed
+    source: ai
+    text: "え、転勤ですか。いつ引っ越す予定ですか。"
+    reading: "え、てんきんですか。いつひっこすよていですか。"
+    furigana: "え、転勤[てんきん]ですか。いつ引[ひ]っ越[こ]す予定[よてい]ですか。"
+    translationVi: "Ơ, bạn chuyển chỗ làm à? Dự kiến khi nào chuyển nhà?"
+  - key: ja.sentence.n4.u11.l03.p3
+    status: reviewed
+    source: ai
+    text: "家族は東京に残る予定です。"
+    reading: "かぞくはとうきょうにのこるよていです。"
+    furigana: "家族[かぞく]は東京[とうきょう]に残[のこ]る予定[よてい]です。"
+    translationVi: "Gia đình tôi dự kiến ở lại Tokyo."
+  - key: ja.sentence.n4.u11.l03.p4
+    status: reviewed
+    source: ai
+    text: "本社に戻ったら、また一緒に食事をしましょう。"
+    reading: "ほんしゃにもどったら、またいっしょにしょくじをしましょう。"
+    furigana: "本社[ほんしゃ]に戻[もど]ったら、また一緒[いっしょ]に食事[しょくじ]をしましょう。"
+    translationVi: "Khi nào về trụ sở chính, chúng ta lại đi ăn nhé."
+  - key: ja.sentence.n4.u11.l04.1
+    status: reviewed
+    source: ai
+    text: "このケーキを食べてみてください。"
+    reading: "このケーキをたべてみてください。"
+    furigana: "このケーキを食[た]べてみてください。"
+    translationVi: "Bạn ăn thử cái bánh này đi."
+  - key: ja.sentence.n4.u11.l04.2
+    status: reviewed
+    source: ai
+    text: "日本の映画を見てみたいです。"
+    reading: "にほんのえいがをみてみたいです。"
+    furigana: "日本[にほん]の映画[えいが]を見[み]てみたいです。"
+    translationVi: "Tôi muốn xem thử phim Nhật."
+  - key: ja.sentence.n4.u11.l04.3
+    status: reviewed
+    source: ai
+    text: "新しい店へ行ってみました。"
+    reading: "あたらしいみせへいってみました。"
+    furigana: "新[あたら]しい店[みせ]へ行[い]ってみました。"
+    translationVi: "Tôi đã đến thử quán mới."
+  - key: ja.sentence.n4.u11.l04.4
+    status: reviewed
+    source: ai
+    text: "このパンは外は硬いですが、中は柔らかいです。"
+    reading: "このパンはそとはかたいですが、なかはやわらかいです。"
+    furigana: "このパンは外[そと]は硬[かた]いですが、中[なか]は柔[やわ]らかいです。"
+    translationVi: "Bánh mì này bên ngoài cứng nhưng bên trong mềm."
+  - key: ja.sentence.n4.u11.l04.5
+    status: reviewed
+    source: ai
+    text: "新しい薬を試しました。"
+    reading: "あたらしいくすりをためしました。"
+    furigana: "新[あたら]しい薬[くすり]を試[ため]しました。"
+    translationVi: "Tôi đã thử loại thuốc mới."
+  - key: ja.sentence.n4.u11.l04.p1
+    status: reviewed
+    source: ai
+    text: "すみません、この靴を履いてみてもいいですか。"
+    reading: "すみません、このくつをはいてみてもいいですか。"
+    furigana: "すみません、この靴[くつ]を履[は]いてみてもいいですか。"
+    translationVi: "Xin lỗi, tôi đi thử đôi giày này được không?"
+  - key: ja.sentence.n4.u11.l04.p2
+    status: reviewed
+    source: ai
+    text: "はい、どうぞ。サイズはいかがですか。"
+    reading: "はい、どうぞ。サイズはいかがですか。"
+    translationVi: "Vâng, mời quý khách. Cỡ có vừa không ạ?"
+  - key: ja.sentence.n4.u11.l04.p3
+    status: reviewed
+    source: ai
+    text: "少し小さいです。もう少し大きいのはありますか。"
+    reading: "すこしちいさいです。もうすこしおおきいのはありますか。"
+    furigana: "少[すこ]し小[ちい]さいです。もう少[すこ]し大[おお]きいのはありますか。"
+    translationVi: "Hơi nhỏ. Có đôi to hơn không?"
+  - key: ja.sentence.n4.u11.l04.p4
+    status: reviewed
+    source: ai
+    text: "はい。これも履いてみてください。よく似合いますよ。"
+    reading: "はい。これもはいてみてください。よくにあいますよ。"
+    furigana: "はい。これも履[は]いてみてください。よく似合[にあ]いますよ。"
+    translationVi: "Có ạ. Mời quý khách thử cả đôi này. Hợp với quý khách lắm."
+words:
+  - key: ja.word.dame
+    status: reviewed
+    source: jmdict
+    sourceRef: "1409110"
+    reading: だめ
+    meaningsVi: ["không được", "hỏng"]
+    meaningsEn: ["no good", "not serving its purpose", "useless"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.hanabi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1194580"
+    written: 花火
+    reading: はなび
+    meaningsVi: ["pháo hoa"]
+    meaningsEn: ["fireworks"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.omatsuri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1604135"
+    written: お祭り
+    reading: おまつり
+    meaningsVi: ["lễ hội"]
+    meaningsEn: ["festival", "feast", "carnival"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yatai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1182720"
+    written: 屋台
+    reading: やたい
+    meaningsVi: ["quầy hàng rong"]
+    meaningsEn: ["cart (esp. a food cart)", "stall", "stand"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.komu
+    status: reviewed
+    source: jmdict
+    sourceRef: "2849867"
+    written: 混む
+    reading: こむ
+    meaningsVi: ["đông", "tắc"]
+    meaningsEn: ["to be crowded", "to be packed", "to be congested"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 混んで)."
+  - key: ja.word.suku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1586265"
+    written: 空く
+    reading: すく
+    meaningsVi: ["vắng", "trống"]
+    meaningsEn: ["to become less crowded", "to thin out", "to get empty"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 空いて). お腹が空く: đói bụng."
+  - key: ja.word.mukau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1604800"
+    written: 向かう
+    reading: むかう
+    meaningsVi: ["hướng đến", "đi về phía"]
+    meaningsEn: ["to head towards", "to go towards"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 向かって)."
+  - key: ja.word.yukata
+    status: reviewed
+    source: jmdict
+    sourceRef: "1584990"
+    written: 浴衣
+    reading: ゆかた
+    meaningsVi: ["áo yukata"]
+    meaningsEn: ["yukata", "light cotton kimono worn in the summer or used as a bathrobe"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yuuhan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1584910"
+    written: 夕飯
+    reading: ゆうはん
+    meaningsVi: ["bữa tối"]
+    meaningsEn: ["evening meal", "dinner", "supper"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.odori
+    status: reviewed
+    source: jmdict
+    sourceRef: "1546880"
+    written: 踊り
+    reading: おどり
+    meaningsVi: ["điệu múa"]
+    meaningsEn: ["dancing", "dance"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shourai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1347710"
+    written: 将来
+    reading: しょうらい
+    meaningsVi: ["tương lai"]
+    meaningsEn: ["future", "(future) prospects"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kenkyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1258520"
+    written: 研究
+    reading: けんきゅう
+    meaningsVi: ["việc nghiên cứu"]
+    meaningsEn: ["research", "study", "investigation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.igaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1159810"
+    written: 医学
+    reading: いがく
+    meaningsVi: ["y học"]
+    meaningsEn: ["medicine", "medical science"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kagaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1192700"
+    written: 科学
+    reading: かがく
+    meaningsVi: ["khoa học"]
+    meaningsEn: ["science"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ryuugaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1552740"
+    written: 留学
+    reading: りゅうがく
+    meaningsVi: ["việc du học"]
+    meaningsEn: ["studying abroad"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.susumu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1365980"
+    written: 進む
+    reading: すすむ
+    meaningsVi: ["tiến lên", "học lên"]
+    meaningsEn: ["to advance", "to go forward", "to go on (to a higher school)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 進んで)."
+  - key: ja.word.daigakuin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1413250"
+    written: 大学院
+    reading: だいがくいん
+    meaningsVi: ["cao học"]
+    meaningsEn: ["graduate school"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shuushoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1331670"
+    written: 就職
+    reading: しゅうしょく
+    meaningsVi: ["việc đi làm", "việc tìm được việc"]
+    meaningsEn: ["finding employment", "getting a job"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kimaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1591420"
+    written: 決まる
+    reading: きまる
+    meaningsVi: ["được quyết định"]
+    meaningsEn: ["to be decided", "to be settled", "to be fixed"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 決まって)."
+  - key: ja.word.oosaka
+    status: reviewed
+    source: jmdict
+    sourceRef: "2078800"
+    written: 大阪
+    reading: おおさか
+    meaningsVi: ["Osaka"]
+    meaningsEn: ["Osaka (city, prefecture)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sakan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1379750"
+    written: 盛ん
+    reading: さかん
+    meaningsVi: ["phát triển", "sôi nổi"]
+    meaningsEn: ["prosperous", "flourishing", "thriving"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.modoru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1535880"
+    written: 戻る
+    reading: もどる
+    meaningsVi: ["quay lại"]
+    meaningsEn: ["to return", "to go back"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 戻って)."
+  - key: ja.word.keizai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1251320"
+    written: 経済
+    reading: けいざい
+    meaningsVi: ["kinh tế"]
+    meaningsEn: ["economy", "economics"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tenkin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1441120"
+    written: 転勤
+    reading: てんきん
+    meaningsVi: ["việc chuyển nơi làm"]
+    meaningsEn: ["job transfer", "job relocation", "intra-company transfer"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shiten
+    status: reviewed
+    source: jmdict
+    sourceRef: "1310230"
+    written: 支店
+    reading: してん
+    meaningsVi: ["chi nhánh"]
+    meaningsEn: ["branch office", "branch store"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.honsha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1522630"
+    written: 本社
+    reading: ほんしゃ
+    meaningsVi: ["trụ sở chính"]
+    meaningsEn: ["head office", "main office", "headquarters"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shutchou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1339660"
+    written: 出張
+    reading: しゅっちょう
+    meaningsVi: ["việc đi công tác"]
+    meaningsEn: ["business trip", "official trip"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kougyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1278040"
+    written: 工業
+    reading: こうぎょう
+    meaningsVi: ["công nghiệp"]
+    meaningsEn: ["(manufacturing) industry"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sangyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1303770"
+    written: 産業
+    reading: さんぎょう
+    meaningsVi: ["ngành sản xuất", "công nghiệp"]
+    meaningsEn: ["industry"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.boueki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1520120"
+    written: 貿易
+    reading: ぼうえき
+    meaningsVi: ["thương mại quốc tế"]
+    meaningsEn: ["(foreign) trade", "(international) commerce", "importing and exporting"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tamesu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1312260"
+    written: 試す
+    reading: ためす
+    meaningsVi: ["thử"]
+    meaningsEn: ["to try (out)", "to have a try (at)", "to test"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 試して)."
+  - key: ja.word.niau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1314680"
+    written: 似合う
+    reading: にあう
+    meaningsVi: ["hợp (với người mặc)"]
+    meaningsEn: ["to suit", "to match", "to become"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 似合って)."
+  - key: ja.word.haku-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1607260"
+    written: 履く
+    reading: はく
+    meaningsVi: ["đi (giày)", "mặc (quần)"]
+    meaningsEn: ["to put on (lower-body clothing, e.g. pants, skirt, footwear)", "to wear"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 履いて)."
+  - key: ja.word.saizu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1055780"
+    reading: サイズ
+    meaningsVi: ["cỡ"]
+    meaningsEn: ["size"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.yawarakai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1605630"
+    written: 柔らかい
+    reading: やわらかい
+    meaningsVi: ["mềm"]
+    meaningsEn: ["soft", "tender", "supple"]
+    partOfSpeech: [i-adjective]
+    level: n4
+  - key: ja.word.katai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1257110"
+    written: 硬い
+    reading: かたい
+    meaningsVi: ["cứng"]
+    meaningsEn: ["hard", "solid", "tough"]
+    partOfSpeech: [i-adjective]
+    level: n4
+passages:
+  - key: ja.passage.n4.u11.l01
+    lesson: ja.n4.u11.l01
+    kind: dialogue
+    title: "Đi lễ hội"
+    gist:
+      - "Hai người rủ nhau đi lễ hội"
+      - "Hai người đi mua áo yukata"
+      - "Hai người học múa"
+    question: "Vì sao họ muốn đi sớm?"
+    answers:
+      - "Vì đường đông"
+      - "Vì trời sắp mưa"
+      - "Vì quầy hàng đóng cửa sớm"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u11.l01.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u11.l01.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u11.l01.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u11.l01.p4 }
+  - key: ja.passage.n4.u11.l02
+    lesson: ja.n4.u11.l02
+    kind: dialogue
+    title: "Sau khi tốt nghiệp"
+    gist:
+      - "Mai nói về dự định sau tốt nghiệp"
+      - "Mai xin việc ở trường đại học"
+      - "Mai kể về bài học lịch sử"
+    question: "Mai định làm gì?"
+    answers:
+      - "Học cao học"
+      - "Đi làm"
+      - "Về nước"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u11.l02.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u11.l02.p2 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u11.l02.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u11.l02.p4 }
+  - key: ja.passage.n4.u11.l03
+    lesson: ja.n4.u11.l03
+    kind: dialogue
+    title: "Chuyển nơi làm"
+    gist:
+      - "Tanaka báo tin chuyển nơi làm"
+      - "Tanaka xin nghỉ việc"
+      - "Cả nhà Tanaka chuyển đến Osaka"
+    question: "Gia đình Tanaka sẽ ở đâu?"
+    answers:
+      - "Tokyo"
+      - "Osaka"
+      - "Kyoto"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u11.l03.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u11.l03.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u11.l03.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u11.l03.p4 }
+  - key: ja.passage.n4.u11.l04
+    lesson: ja.n4.u11.l04
+    kind: dialogue
+    title: "Thử giày"
+    gist:
+      - "Mai đi thử giày ở cửa hàng"
+      - "Mai mang giày đi đổi"
+      - "Mai mua áo cho bạn"
+    question: "Đôi giày đầu tiên thế nào?"
+    answers:
+      - "Hơi nhỏ"
+      - "Hơi to"
+      - "Quá cứng"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u11.l04.p1 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u11.l04.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u11.l04.p3 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u11.l04.p4 }

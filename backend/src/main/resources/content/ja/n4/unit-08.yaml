@@ -1,0 +1,898 @@
+# N4 unit 8. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u08
+    course: ja.course.n4
+    position: 8
+    title: "Làm được gì"
+    description: "Thể khả năng, nhìn thấy và nghe thấy, sự thay đổi về khả năng, \"chỉ có\"."
+    canDo:
+      - "Nói được mình làm được gì bằng thể khả năng: 「漢字が読めます」."
+      - "Nói được điều mình đã dần làm được: 「日本語が話せるようになりました」."
+      - "Nói được số lượng ít: 「百円しかありません」."
+    task:
+      steps:
+        - "Bạn gọi điện cho bạn của mình. Hỏi bạn ấy ngày mai có đến được không."
+        - "Nói rằng từ phòng khách sạn của bạn nhìn thấy biển."
+        - "Bạn chỉ còn một nghìn yên. Nói ra điều đó."
+      model:
+        - ja.sentence.task.n4.u08.1
+        - ja.sentence.task.n4.u08.2
+        - ja.sentence.task.n4.u08.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u08.l01
+        title: "Đọc được, viết được"
+        status: reviewed
+        items:
+          - ja.word.shinbunsha
+          - ja.word.kiji
+          - ja.word.honyaku
+          - ja.word.tsuuyaku
+          - ja.word.jiyuu
+          - ja.word.senmon
+          - ja.word.kokusai
+          - ja.word.kisha
+          - ja.kanji.英
+          - ja.kanji.門
+          - ja.kanji.館
+          - ja.grammar.kanoukei
+          - ja.sentence.n4.u08.l01.1
+          - ja.sentence.n4.u08.l01.2
+          - ja.sentence.n4.u08.l01.3
+          - ja.sentence.n4.u08.l01.4
+          - ja.sentence.n4.u08.l01.5
+          - ja.sentence.n4.u08.l01.6
+      - key: ja.n4.u08.l02
+        title: "Nhìn thấy, nghe thấy"
+        status: reviewed
+        items:
+          - ja.word.mieru
+          - ja.word.kikoeru
+          - ja.word.oto
+          - ja.word.nami
+          - ja.word.okujou
+          - ja.word.tooku
+          - ja.word.hayashi
+          - ja.word.mori
+          - ja.kanji.森
+          - ja.kanji.鳥
+          - ja.grammar.miemasu-kikoemasu
+          - ja.sentence.n4.u08.l02.1
+          - ja.sentence.n4.u08.l02.2
+          - ja.sentence.n4.u08.l02.3
+          - ja.sentence.n4.u08.l02.4
+          - ja.sentence.n4.u08.l02.5
+          - ja.sentence.n4.u08.l02.6
+      - key: ja.n4.u08.l03
+        title: "Đã nói được"
+        status: reviewed
+        items:
+          - ja.word.agaru
+          - ja.word.sagaru
+          - ja.word.seiseki
+          - ja.word.nareru
+          - ja.word.saisho
+          - ja.word.saikin
+          - ja.word.hotondo
+          - ja.word.ganbaru
+          - ja.kanji.字
+          - ja.kanji.近
+          - ja.grammar.you-ni-narimashita
+          - ja.sentence.n4.u08.l03.1
+          - ja.sentence.n4.u08.l03.2
+          - ja.sentence.n4.u08.l03.3
+          - ja.sentence.n4.u08.l03.4
+          - ja.sentence.n4.u08.l03.5
+          - ja.sentence.n4.u08.l03.6
+      - key: ja.n4.u08.l04
+        title: "Chỉ còn một"
+        status: reviewed
+        items:
+          - ja.word.nokoru
+          - ja.word.tariru
+          - ja.word.komakai
+          - ja.word.otsuri
+          - ja.word.shokuryouhin
+          - ja.word.uriba
+          - ja.word.shinamono
+          - ja.word.reji
+          - ja.kanji.売
+          - ja.kanji.持
+          - ja.kanji.料
+          - ja.grammar.shika
+          - ja.grammar.dake
+          - ja.sentence.n4.u08.l04.1
+          - ja.sentence.n4.u08.l04.2
+          - ja.sentence.n4.u08.l04.3
+          - ja.sentence.n4.u08.l04.4
+          - ja.sentence.n4.u08.l04.5
+          - ja.sentence.n4.u08.l04.6
+          - ja.sentence.n4.u08.l04.7
+grammar:
+  - key: ja.grammar.kanoukei
+    status: reviewed
+    source: ai
+    pattern: "V る → ～える ・ ～られる"
+    meaningVi: "có thể V"
+    explanationVi: "Nhóm 1: đuôi u → e + る (読む → 読める, 話す → 話せる). Nhóm 2: bỏ る + られる (食べられる). 来る → 来られる (こられる), する → できる. Tân ngữ thường đổi を thành が: 漢字が読めます. Nghĩa giống ことができます nhưng hay dùng hơn khi nói."
+    level: n4
+    examples:
+      - ja.sentence.n4.u08.l01.1
+      - ja.sentence.n4.u08.l01.2
+      - ja.sentence.n4.u08.l01.3
+  - key: ja.grammar.miemasu-kikoemasu
+    status: reviewed
+    source: ai
+    pattern: "N が 見えます／聞こえます"
+    meaningVi: "nhìn thấy ／ nghe thấy N"
+    explanationVi: "Tự nhiên lọt vào mắt, tai: 窓から山が見えます。 Khác 見られます／聞けます (có điều kiện để xem, nghe): このスマホで映画が見られます。"
+    level: n4
+    examples:
+      - ja.sentence.n4.u08.l02.1
+      - ja.sentence.n4.u08.l02.2
+      - ja.sentence.n4.u08.l02.3
+  - key: ja.grammar.you-ni-narimashita
+    status: reviewed
+    source: ai
+    pattern: "V る よう に なりました"
+    meaningVi: "đã (dần) V được ／ bắt đầu có thói quen V"
+    explanationVi: "Nói sự thay đổi từ không sang có, hay đi với thể khả năng: 泳げるようになりました (đã bơi được). Từ có sang không: V なくなりました: 最近、お酒を飲まなくなりました。 Tính từ thì dùng くなる／になる."
+    level: n4
+    examples:
+      - ja.sentence.n4.u08.l03.1
+      - ja.sentence.n4.u08.l03.2
+      - ja.sentence.n4.u08.l03.3
+  - key: ja.grammar.shika
+    status: reviewed
+    source: ai
+    pattern: "N しか V ない"
+    meaningVi: "chỉ có N"
+    explanationVi: "しか luôn đi với phủ định và cho thấy người nói thấy ít: 百円しかありません (chỉ có trăm yên thôi). しか thay cho が, を."
+    level: n4
+    examples:
+      - ja.sentence.n4.u08.l04.1
+      - ja.sentence.n4.u08.l04.2
+      - ja.sentence.n4.u08.l04.3
+  - key: ja.grammar.dake
+    status: reviewed
+    source: ai
+    pattern: "N だけ"
+    meaningVi: "chỉ N"
+    explanationVi: "だけ nêu giới hạn, không chê ít, đi với cả khẳng định: 一つだけ買いました. So sánh: 三人だけ来ました (chỉ ba người đến) và 三人しか来ませんでした (mới có ba người, ít quá)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u08.l04.4
+      - ja.sentence.n4.u08.l04.5
+sentences:
+  - key: ja.sentence.task.n4.u08.1
+    status: reviewed
+    source: ai
+    text: "明日、来られますか。"
+    reading: "あした、こられますか。"
+    furigana: "明日[あした]、来[こ]られますか。"
+    translationVi: "Ngày mai bạn đến được không?"
+  - key: ja.sentence.task.n4.u08.2
+    status: reviewed
+    source: ai
+    text: "ホテルの部屋から海が見えます。"
+    reading: "ホテルのへやからうみがみえます。"
+    furigana: "ホテルの部屋[へや]から海[うみ]が見[み]えます。"
+    translationVi: "Từ phòng khách sạn nhìn thấy biển."
+  - key: ja.sentence.task.n4.u08.3
+    status: reviewed
+    source: ai
+    text: "千円しかありません。"
+    reading: "せんえんしかありません。"
+    furigana: "千円[せんえん]しかありません。"
+    translationVi: "Tôi chỉ có một nghìn yên."
+  - key: ja.sentence.n4.u08.l01.1
+    status: reviewed
+    source: ai
+    text: "私は漢字が少し読めます。"
+    reading: "わたしはかんじがすこしよめます。"
+    furigana: "私[わたし]は漢字[かんじ]が少[すこ]し読[よ]めます。"
+    translationVi: "Tôi đọc được một chút chữ Hán."
+  - key: ja.sentence.n4.u08.l01.2
+    status: reviewed
+    source: ai
+    text: "弟は五百メートル泳げます。"
+    reading: "おとうとはごひゃくメートルおよげます。"
+    furigana: "弟[おとうと]は五百[ごひゃく]メートル泳[およ]げます。"
+    translationVi: "Em trai tôi bơi được năm trăm mét."
+  - key: ja.sentence.n4.u08.l01.3
+    status: reviewed
+    source: ai
+    text: "明日は早く来られません。"
+    reading: "あしたははやくこられません。"
+    furigana: "明日[あした]は早[はや]く来[こ]られません。"
+    translationVi: "Ngày mai tôi không đến sớm được."
+  - key: ja.sentence.n4.u08.l01.4
+    status: reviewed
+    source: ai
+    text: "この記事を翻訳してください。"
+    reading: "このきじをほんやくしてください。"
+    furigana: "この記事[きじ]を翻訳[ほんやく]してください。"
+    translationVi: "Hãy dịch bài báo này."
+  - key: ja.sentence.n4.u08.l01.5
+    status: reviewed
+    source: ai
+    text: "図書館のパソコンは自由に使えます。"
+    reading: "としょかんのパソコンはじゆうにつかえます。"
+    furigana: "図書館[としょかん]のパソコンは自由[じゆう]に使[つか]えます。"
+    translationVi: "Máy tính ở thư viện dùng tự do được."
+  - key: ja.sentence.n4.u08.l01.6
+    status: reviewed
+    source: ai
+    text: "大学の専門は国際政治です。"
+    reading: "だいがくのせんもんはこくさいせいじです。"
+    furigana: "大学[だいがく]の専門[せんもん]は国際[こくさい]政治[せいじ]です。"
+    translationVi: "Chuyên ngành đại học của tôi là chính trị quốc tế."
+  - key: ja.sentence.n4.u08.l01.p1
+    status: reviewed
+    source: ai
+    text: "マイさんは何語が話せますか。"
+    reading: "マイさんはなにごがはなせますか。"
+    furigana: "マイさんは何語[なにご]が話[はな]せますか。"
+    translationVi: "Mai nói được tiếng gì?"
+  - key: ja.sentence.n4.u08.l01.p2
+    status: reviewed
+    source: ai
+    text: "ベトナム語と英語と日本語が話せます。"
+    reading: "ベトナムごとえいごとにほんごがはなせます。"
+    furigana: "ベトナム語[ご]と英語[えいご]と日本語[にほんご]が話[はな]せます。"
+    translationVi: "Tôi nói được tiếng Việt, tiếng Anh và tiếng Nhật."
+  - key: ja.sentence.n4.u08.l01.p3
+    status: reviewed
+    source: ai
+    text: "通訳の経験がありますか。"
+    reading: "つうやくのけいけんがありますか。"
+    furigana: "通訳[つうやく]の経験[けいけん]がありますか。"
+    translationVi: "Bạn có kinh nghiệm phiên dịch không?"
+  - key: ja.sentence.n4.u08.l01.p4
+    status: reviewed
+    source: ai
+    text: "いいえ。でも、新聞社で翻訳の仕事をしたことがあります。"
+    reading: "いいえ。でも、しんぶんしゃでほんやくのしごとをしたことがあります。"
+    furigana: "いいえ。でも、新聞社[しんぶんしゃ]で翻訳[ほんやく]の仕事[しごと]をしたことがあります。"
+    translationVi: "Không. Nhưng tôi từng làm dịch thuật ở một toà soạn báo."
+  - key: ja.sentence.n4.u08.l01.p5
+    status: reviewed
+    source: ai
+    text: "いいですね。ここの記者はみんな英語が読めます。"
+    reading: "いいですね。ここのきしゃはみんなえいごがよめます。"
+    furigana: "いいですね。ここの記者[きしゃ]はみんな英語[えいご]が読[よ]めます。"
+    translationVi: "Tốt đấy. Phóng viên ở đây ai cũng đọc được tiếng Anh."
+  - key: ja.sentence.n4.u08.l02.1
+    status: reviewed
+    source: ai
+    text: "窓から山が見えます。"
+    reading: "まどからやまがみえます。"
+    furigana: "窓[まど]から山[やま]が見[み]えます。"
+    translationVi: "Từ cửa sổ nhìn thấy núi."
+  - key: ja.sentence.n4.u08.l02.2
+    status: reviewed
+    source: ai
+    text: "隣の部屋から音楽が聞こえます。"
+    reading: "となりのへやからおんがくがきこえます。"
+    furigana: "隣[となり]の部屋[へや]から音楽[おんがく]が聞[き]こえます。"
+    translationVi: "Nghe thấy tiếng nhạc từ phòng bên."
+  - key: ja.sentence.n4.u08.l02.3
+    status: reviewed
+    source: ai
+    text: "暗くて、何も見えません。"
+    reading: "くらくて、なにもみえません。"
+    furigana: "暗[くら]くて、何[なに]も見[み]えません。"
+    translationVi: "Tối quá, không nhìn thấy gì cả."
+  - key: ja.sentence.n4.u08.l02.4
+    status: reviewed
+    source: ai
+    text: "夜、車の音がうるさいです。"
+    reading: "よる、くるまのおとがうるさいです。"
+    furigana: "夜[よる]、車[くるま]の音[おと]がうるさいです。"
+    translationVi: "Buổi tối tiếng ô tô ồn ào."
+  - key: ja.sentence.n4.u08.l02.5
+    status: reviewed
+    source: ai
+    text: "森の中に小さい家があります。"
+    reading: "もりのなかにちいさいいえがあります。"
+    furigana: "森[もり]の中[なか]に小[ちい]さい家[いえ]があります。"
+    translationVi: "Trong rừng có một ngôi nhà nhỏ."
+  - key: ja.sentence.n4.u08.l02.6
+    status: reviewed
+    source: ai
+    text: "林の道を散歩します。"
+    reading: "はやしのみちをさんぽします。"
+    furigana: "林[はやし]の道[みち]を散歩[さんぽ]します。"
+    translationVi: "Tôi đi dạo trên con đường qua rừng."
+  - key: ja.sentence.n4.u08.l02.p1
+    status: reviewed
+    source: ai
+    text: "わあ、屋上から海が見えますね。"
+    reading: "わあ、おくじょうからうみがみえますね。"
+    furigana: "わあ、屋上[おくじょう]から海[うみ]が見[み]えますね。"
+    translationVi: "Ôi, từ sân thượng nhìn thấy biển nhỉ."
+  - key: ja.sentence.n4.u08.l02.p2
+    status: reviewed
+    source: ai
+    text: "ええ。遠くに富士山も見えますよ。"
+    reading: "ええ。とおくにふじさんもみえますよ。"
+    furigana: "ええ。遠[とお]くに富士山[ふじさん]も見[み]えますよ。"
+    translationVi: "Vâng. Đằng xa còn thấy cả núi Phú Sĩ nữa."
+  - key: ja.sentence.n4.u08.l02.p3
+    status: reviewed
+    source: ai
+    text: "本当ですね。波の音も聞こえます。"
+    reading: "ほんとうですね。なみのおともきこえます。"
+    furigana: "本当[ほんとう]ですね。波[なみ]の音[おと]も聞[き]こえます。"
+    translationVi: "Đúng thật. Còn nghe thấy cả tiếng sóng."
+  - key: ja.sentence.n4.u08.l02.p4
+    status: reviewed
+    source: ai
+    text: "鳥の声も聞こえますね。"
+    reading: "とりのこえもきこえますね。"
+    furigana: "鳥[とり]の声[こえ]も聞[き]こえますね。"
+    translationVi: "Nghe thấy cả tiếng chim nữa nhỉ."
+  - key: ja.sentence.n4.u08.l03.1
+    status: reviewed
+    source: ai
+    text: "日本語が話せるようになりました。"
+    reading: "にほんごがはなせるようになりました。"
+    furigana: "日本語[にほんご]が話[はな]せるようになりました。"
+    translationVi: "Tôi đã nói được tiếng Nhật."
+  - key: ja.sentence.n4.u08.l03.2
+    status: reviewed
+    source: ai
+    text: "息子は一人で服が着られるようになりました。"
+    reading: "むすこはひとりでふくがきられるようになりました。"
+    furigana: "息子[むすこ]は一人[ひとり]で服[ふく]が着[き]られるようになりました。"
+    translationVi: "Con trai tôi đã tự mặc được quần áo."
+  - key: ja.sentence.n4.u08.l03.3
+    status: reviewed
+    source: ai
+    text: "最近、母は毎朝散歩するようになりました。"
+    reading: "さいきん、はははまいあささんぽするようになりました。"
+    furigana: "最近[さいきん]、母[はは]は毎朝[まいあさ]散歩[さんぽ]するようになりました。"
+    translationVi: "Gần đây mẹ tôi bắt đầu đi dạo mỗi sáng."
+  - key: ja.sentence.n4.u08.l03.4
+    status: reviewed
+    source: ai
+    text: "成績が上がりました。"
+    reading: "せいせきがあがりました。"
+    furigana: "成績[せいせき]が上[あ]がりました。"
+    translationVi: "Kết quả học đã lên."
+  - key: ja.sentence.n4.u08.l03.5
+    status: reviewed
+    source: ai
+    text: "薬を飲んで、熱が下がりました。"
+    reading: "くすりをのんで、ねつがさがりました。"
+    furigana: "薬[くすり]を飲[の]んで、熱[ねつ]が下[さ]がりました。"
+    translationVi: "Uống thuốc xong, cơn sốt đã hạ."
+  - key: ja.sentence.n4.u08.l03.6
+    status: reviewed
+    source: ai
+    text: "日本の生活に慣れました。"
+    reading: "にほんのせいかつになれました。"
+    furigana: "日本[にほん]の生活[せいかつ]に慣[な]れました。"
+    translationVi: "Tôi đã quen với cuộc sống ở Nhật."
+  - key: ja.sentence.n4.u08.l03.p1
+    status: reviewed
+    source: ai
+    text: "最初、私は日本語がほとんど分かりませんでした。"
+    reading: "さいしょ、わたしはにほんごがほとんどわかりませんでした。"
+    furigana: "最初[さいしょ]、私[わたし]は日本語[にほんご]がほとんど分[わ]かりませんでした。"
+    translationVi: "Lúc đầu tôi hầu như không hiểu tiếng Nhật."
+  - key: ja.sentence.n4.u08.l03.p2
+    status: reviewed
+    source: ai
+    text: "毎日、頑張って勉強しました。"
+    reading: "まいにち、がんばってべんきょうしました。"
+    furigana: "毎日[まいにち]、頑張[がんば]って勉強[べんきょう]しました。"
+    translationVi: "Ngày nào tôi cũng cố gắng học."
+  - key: ja.sentence.n4.u08.l03.p3
+    status: reviewed
+    source: ai
+    text: "今は、友達と電話で話せるようになりました。"
+    reading: "いまは、ともだちとでんわではなせるようになりました。"
+    furigana: "今[いま]は、友達[ともだち]と電話[でんわ]で話[はな]せるようになりました。"
+    translationVi: "Bây giờ tôi đã nói chuyện điện thoại với bạn được."
+  - key: ja.sentence.n4.u08.l03.p4
+    status: reviewed
+    source: ai
+    text: "漢字も三百字、読めるようになりました。"
+    reading: "かんじもさんびゃくじ、よめるようになりました。"
+    furigana: "漢字[かんじ]も三百字[さんびゃくじ]、読[よ]めるようになりました。"
+    translationVi: "Tôi cũng đã đọc được ba trăm chữ Hán."
+  - key: ja.sentence.n4.u08.l04.1
+    status: reviewed
+    source: ai
+    text: "財布に百円しかありません。"
+    reading: "さいふにひゃくえんしかありません。"
+    furigana: "財布[さいふ]に百円[ひゃくえん]しかありません。"
+    translationVi: "Trong ví chỉ có một trăm yên."
+  - key: ja.sentence.n4.u08.l04.2
+    status: reviewed
+    source: ai
+    text: "昨日は三時間しか寝ませんでした。"
+    reading: "きのうはさんじかんしかねませんでした。"
+    furigana: "昨日[きのう]は三時間[さんじかん]しか寝[ね]ませんでした。"
+    translationVi: "Hôm qua tôi chỉ ngủ có ba tiếng."
+  - key: ja.sentence.n4.u08.l04.3
+    status: reviewed
+    source: ai
+    text: "席は一つしか残っていません。"
+    reading: "せきはひとつしかのこっていません。"
+    furigana: "席[せき]は一[ひと]つしか残[のこ]っていません。"
+    translationVi: "Chỉ còn lại một chỗ."
+  - key: ja.sentence.n4.u08.l04.4
+    status: reviewed
+    source: ai
+    text: "これだけください。"
+    reading: "これだけください。"
+    translationVi: "Chỉ lấy cái này thôi ạ."
+  - key: ja.sentence.n4.u08.l04.5
+    status: reviewed
+    source: ai
+    text: "日曜日だけ休みます。"
+    reading: "にちようびだけやすみます。"
+    furigana: "日曜日[にちようび]だけ休[やす]みます。"
+    translationVi: "Tôi chỉ nghỉ Chủ nhật."
+  - key: ja.sentence.n4.u08.l04.6
+    status: reviewed
+    source: ai
+    text: "食料品売り場は一階です。"
+    reading: "しょくりょうひんうりばはいっかいです。"
+    furigana: "食料品[しょくりょうひん]売[う]り場[ば]は一階[いっかい]です。"
+    translationVi: "Quầy thực phẩm ở tầng một."
+  - key: ja.sentence.n4.u08.l04.7
+    status: reviewed
+    source: ai
+    text: "この品物をレジへ持って行ってください。"
+    reading: "このしなものをレジへもっていってください。"
+    furigana: "この品物[しなもの]をレジへ持[も]って行[い]ってください。"
+    translationVi: "Hãy mang hàng này ra quầy thu ngân."
+  - key: ja.sentence.n4.u08.l04.p1
+    status: reviewed
+    source: ai
+    text: "全部で千二百円です。"
+    reading: "ぜんぶでせんにひゃくえんです。"
+    furigana: "全部[ぜんぶ]で千二百円[せんにひゃくえん]です。"
+    translationVi: "Tất cả là một nghìn hai trăm yên ạ."
+  - key: ja.sentence.n4.u08.l04.p2
+    status: reviewed
+    source: ai
+    text: "あ、千円しかありません。足りませんね。"
+    reading: "あ、せんえんしかありません。たりませんね。"
+    furigana: "あ、千円[せんえん]しかありません。足[た]りませんね。"
+    translationVi: "A, tôi chỉ có một nghìn yên. Không đủ rồi."
+  - key: ja.sentence.n4.u08.l04.p3
+    status: reviewed
+    source: ai
+    text: "カードも使えますよ。"
+    reading: "カードもつかえますよ。"
+    furigana: "カードも使[つか]えますよ。"
+    translationVi: "Dùng thẻ cũng được ạ."
+  - key: ja.sentence.n4.u08.l04.p4
+    status: reviewed
+    source: ai
+    text: "すみません、カードはありません。細かいお金もありません。りんごは買いません。"
+    reading: "すみません、カードはありません。こまかいおかねもありません。りんごはかいません。"
+    furigana: "すみません、カードはありません。細[こま]かいお金[かね]もありません。りんごは買[か]いません。"
+    translationVi: "Xin lỗi, tôi không có thẻ. Cũng không có tiền lẻ. Tôi không mua táo nữa."
+  - key: ja.sentence.n4.u08.l04.p5
+    status: reviewed
+    source: ai
+    text: "では、九百円です。百円のお釣りです。"
+    reading: "では、きゅうひゃくえんです。ひゃくえんのおつりです。"
+    furigana: "では、九百円[きゅうひゃくえん]です。百円[ひゃくえん]のお釣[つ]りです。"
+    translationVi: "Vậy là chín trăm yên. Đây là một trăm yên tiền thừa ạ."
+words:
+  - key: ja.word.shinbunsha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1362400"
+    written: 新聞社
+    reading: しんぶんしゃ
+    meaningsVi: ["toà soạn báo"]
+    meaningsEn: ["newspaper company"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kiji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1223240"
+    written: 記事
+    reading: きじ
+    meaningsVi: ["bài báo"]
+    meaningsEn: ["article", "news story", "report"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.honyaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1523400"
+    written: 翻訳
+    reading: ほんやく
+    meaningsVi: ["việc dịch (viết)"]
+    meaningsEn: ["translation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tsuuyaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1433560"
+    written: 通訳
+    reading: つうやく
+    meaningsVi: ["việc phiên dịch", "người phiên dịch"]
+    meaningsEn: ["interpretation (i.e. oral translation)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.jiyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1318720"
+    written: 自由
+    reading: じゆう
+    meaningsVi: ["tự do"]
+    meaningsEn: ["freedom", "liberty"]
+    partOfSpeech: [na-adjective, noun]
+    level: n4
+  - key: ja.word.senmon
+    status: reviewed
+    source: jmdict
+    sourceRef: "1389880"
+    written: 専門
+    reading: せんもん
+    meaningsVi: ["chuyên môn", "chuyên ngành"]
+    meaningsEn: ["speciality", "specialty", "special subject of study"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kokusai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1286400"
+    written: 国際
+    reading: こくさい
+    meaningsVi: ["quốc tế"]
+    meaningsEn: ["international"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kisha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1223250"
+    written: 記者
+    reading: きしゃ
+    meaningsVi: ["nhà báo", "phóng viên"]
+    meaningsEn: ["reporter", "journalist"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mieru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1259140"
+    written: 見える
+    reading: みえる
+    meaningsVi: ["nhìn thấy (tự lọt vào mắt)"]
+    meaningsEn: ["to be seen", "to be visible", "to be in sight"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 見えて)."
+  - key: ja.word.kikoeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1591150"
+    written: 聞こえる
+    reading: きこえる
+    meaningsVi: ["nghe thấy (tự lọt vào tai)"]
+    meaningsEn: ["to be heard", "to be audible", "to reach one's ears"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 聞こえて)."
+  - key: ja.word.oto
+    status: reviewed
+    source: jmdict
+    sourceRef: "1576900"
+    written: 音
+    reading: おと
+    meaningsVi: ["âm thanh", "tiếng (đồ vật)"]
+    meaningsEn: ["sound", "noise"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.nami
+    status: reviewed
+    source: jmdict
+    sourceRef: "1470970"
+    written: 波
+    reading: なみ
+    meaningsVi: ["sóng"]
+    meaningsEn: ["wave", "billow", "ripple"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.okujou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1182710"
+    written: 屋上
+    reading: おくじょう
+    meaningsVi: ["sân thượng"]
+    meaningsEn: ["rooftop"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tooku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1177820"
+    written: 遠く
+    reading: とおく
+    meaningsVi: ["chỗ xa", "đằng xa"]
+    meaningsEn: ["far away", "distant place", "a (great) distance"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hayashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1555440"
+    written: 林
+    reading: はやし
+    meaningsVi: ["rừng thưa"]
+    meaningsEn: ["wood", "woods", "forest"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mori
+    status: reviewed
+    source: jmdict
+    sourceRef: "1362490"
+    written: 森
+    reading: もり
+    meaningsVi: ["rừng"]
+    meaningsEn: ["forest"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.agaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1352290"
+    written: 上がる
+    reading: あがる
+    meaningsVi: ["tăng lên", "đi lên"]
+    meaningsEn: ["to rise", "to go up", "to come up"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 上がって)."
+  - key: ja.word.sagaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1184160"
+    written: 下がる
+    reading: さがる
+    meaningsVi: ["giảm xuống", "hạ xuống"]
+    meaningsEn: ["to come down", "to go down", "to fall"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 下がって)."
+  - key: ja.word.seiseki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1375760"
+    written: 成績
+    reading: せいせき
+    meaningsVi: ["thành tích", "kết quả học"]
+    meaningsEn: ["results", "record", "grades"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.nareru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1212670"
+    written: 慣れる
+    reading: なれる
+    meaningsVi: ["quen"]
+    meaningsEn: ["to get used to", "to grow accustomed to", "to become familiar with"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 慣れて). Đi với に: 生活に慣れる (quen với cuộc sống)."
+  - key: ja.word.saisho
+    status: reviewed
+    source: jmdict
+    sourceRef: "1293990"
+    written: 最初
+    reading: さいしょ
+    meaningsVi: ["lúc đầu", "đầu tiên"]
+    meaningsEn: ["beginning", "outset", "first"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.saikin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1293780"
+    written: 最近
+    reading: さいきん
+    meaningsVi: ["gần đây"]
+    meaningsEn: ["recently", "lately", "these days"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hotondo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1522050"
+    reading: ほとんど
+    meaningsVi: ["hầu hết", "hầu như (không)"]
+    meaningsEn: ["almost", "nearly", "mostly"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.ganbaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1217700"
+    written: 頑張る
+    reading: がんばる
+    meaningsVi: ["cố gắng"]
+    meaningsEn: ["to persevere", "to persist", "to keep at it"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 頑張って)."
+  - key: ja.word.nokoru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1304510"
+    written: 残る
+    reading: のこる
+    meaningsVi: ["còn lại", "ở lại"]
+    meaningsEn: ["to remain", "to be left", "to stay"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 残って)."
+  - key: ja.word.tariru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1404740"
+    written: 足りる
+    reading: たりる
+    meaningsVi: ["đủ"]
+    meaningsEn: ["to be sufficient", "to be enough"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 足りて)."
+  - key: ja.word.komakai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1295530"
+    written: 細かい
+    reading: こまかい
+    meaningsVi: ["nhỏ", "lẻ (tiền)", "chi tiết"]
+    meaningsEn: ["small", "fine", "detailed"]
+    partOfSpeech: [i-adjective]
+    level: n4
+  - key: ja.word.otsuri
+    status: reviewed
+    source: jmdict
+    sourceRef: "1270550"
+    written: お釣り
+    reading: おつり
+    meaningsVi: ["tiền thừa"]
+    meaningsEn: ["change (for a purchase)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shokuryouhin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1358680"
+    written: 食料品
+    reading: しょくりょうひん
+    meaningsVi: ["đồ ăn", "thực phẩm"]
+    meaningsEn: ["foodstuff", "groceries"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.uriba
+    status: reviewed
+    source: jmdict
+    sourceRef: "1588550"
+    written: 売り場
+    reading: うりば
+    meaningsVi: ["quầy bán hàng"]
+    meaningsEn: ["selling area", "counter", "section"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shinamono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1490670"
+    written: 品物
+    reading: しなもの
+    meaningsVi: ["hàng hoá"]
+    meaningsEn: ["article", "item", "thing"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.reji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1145130"
+    reading: レジ
+    meaningsVi: ["quầy thu ngân"]
+    meaningsEn: ["(cash) register"]
+    partOfSpeech: [noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u08.l01
+    lesson: ja.n4.u08.l01
+    kind: dialogue
+    title: "Xin việc ở toà soạn"
+    gist:
+      - "Mai đi phỏng vấn xin việc"
+      - "Mai đọc báo cùng Suzuki"
+      - "Mai học thêm tiếng Anh"
+    question: "Mai đã từng làm việc gì?"
+    answers:
+      - "Dịch thuật"
+      - "Phiên dịch"
+      - "Phóng viên"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u08.l01.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u08.l01.p2 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u08.l01.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u08.l01.p4 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u08.l01.p5 }
+  - key: ja.passage.n4.u08.l02
+    lesson: ja.n4.u08.l02
+    kind: dialogue
+    title: "Trên sân thượng"
+    gist:
+      - "Hai người ngắm cảnh từ trên cao"
+      - "Hai người leo núi Phú Sĩ"
+      - "Hai người bơi ở biển"
+    question: "Ở đằng xa có gì?"
+    answers:
+      - "Núi Phú Sĩ"
+      - "Một khu rừng"
+      - "Một hòn đảo"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u08.l02.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u08.l02.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u08.l02.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u08.l02.p4 }
+  - key: ja.passage.n4.u08.l03
+    lesson: ja.n4.u08.l03
+    kind: reading
+    title: "Tiếng Nhật của tôi"
+    gist:
+      - "Một người kể mình tiến bộ thế nào"
+      - "Một người tìm thầy dạy tiếng Nhật"
+      - "Một người khuyên bạn cách học"
+    question: "Lúc đầu người này thế nào?"
+    answers:
+      - "Hầu như không hiểu tiếng Nhật"
+      - "Đọc được ba trăm chữ"
+      - "Nói được qua điện thoại"
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.n4.u08.l03.p1 }
+      - { sentence: ja.sentence.n4.u08.l03.p2 }
+      - { sentence: ja.sentence.n4.u08.l03.p3 }
+      - { sentence: ja.sentence.n4.u08.l03.p4 }
+  - key: ja.passage.n4.u08.l04
+    lesson: ja.n4.u08.l04
+    kind: dialogue
+    title: "Ở quầy thu ngân"
+    gist:
+      - "Mai không mang đủ tiền"
+      - "Mai trả lại hàng bị hỏng"
+      - "Mai để quên thẻ ở quầy"
+    question: "Cuối cùng Mai bỏ lại thứ gì?"
+    answers:
+      - "Táo"
+      - "Bánh mì"
+      - "Sữa"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u08.l04.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u08.l04.p2 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u08.l04.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u08.l04.p4 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u08.l04.p5 }

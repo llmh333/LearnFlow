@@ -15,7 +15,7 @@ courses:
   - key: ja.course.n4
     language: ja
     level: n4
-    title: Làm quen N4
-    description: Hai bài mở đầu về thể て, chưa phải toàn bộ N4.
+    title: Sơ cấp N4
+    description: "Mười chín chương tiếp nối N5: các thể động từ, kính ngữ và hơn 170 chữ Kanji."
     position: 3
     status: reviewed
