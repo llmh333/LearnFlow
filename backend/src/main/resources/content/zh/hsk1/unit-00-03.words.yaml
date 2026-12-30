@@ -550,7 +550,7 @@ words:
     written: '和'
     reading: 'hé'
     meaningsVi: ['và']
-    note: "Nối danh từ hoặc đại từ: 爸爸和妈妈. Không dùng 和 để nối hai câu như \"và\" tiếng Việt: 我有狗，我没有猫."
+    note: "Nối danh từ hoặc đại từ: 爸爸和妈妈. Không dùng 和 để nối hai câu như \"và\" tiếng Việt: 我爸爸是医生，我妈妈是老师."
     meaningsEn: ['and']
     partOfSpeech: ['conjunction']
     level: hsk1

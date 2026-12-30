@@ -4,10 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.learnflow.backend.curriculum.engine.ContentBundle.ContentFile;
+import com.learnflow.backend.curriculum.engine.ContentDocument.PassageDef;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
@@ -581,6 +584,31 @@ class ContentBundleTest {
                     assertThat(p.answers()).as(p.key()).hasSizeGreaterThan(2);
                 });
         ContentBundle.load(files, false);
+
+        // In no course does picking the longest option beat chance by more than ten points.
+        Map<String, List<List<String>>> options = new TreeMap<>();
+        for (PassageDef p : bundle.passages()) {
+            String course = p.lesson().replaceFirst("\\.u\\d.*", "");
+            options.computeIfAbsent(course + " gist", k -> new ArrayList<>()).add(p.gist());
+            options.computeIfAbsent(course + " answers", k -> new ArrayList<>()).add(p.answers());
+        }
+        assertThat(options)
+                .allSatisfy((name, questions) -> {
+                    double advantage =
+                            questions.stream()
+                                    .mapToDouble(ContentBundleTest::longestAdvantage)
+                                    .average()
+                                    .orElseThrow();
+                    assertThat(advantage).as(name).isLessThan(0.1);
+                });
+    }
+
+    /** How often picking the longest option finds the first, right one, less picking blindly. */
+    private static double longestAdvantage(List<String> options) {
+        int longest = options.stream().mapToInt(String::length).max().orElseThrow();
+        long ties = options.stream().filter(o -> o.length() == longest).count();
+        double hit = options.getFirst().length() == longest ? 1.0 / ties : 0;
+        return hit - 1.0 / options.size();
     }
 
     @Test
