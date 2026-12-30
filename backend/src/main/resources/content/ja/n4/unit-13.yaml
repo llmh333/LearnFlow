@@ -518,14 +518,14 @@ sentences:
     text: "テーブルの上に花が飾ってあります。"
     reading: "テーブルのうえにはながかざってあります。"
     furigana: "テーブルの上[うえ]に花[はな]が飾[かざ]ってあります。"
-    translationVi: "Trên bàn có hoa đã được trang trí sẵn."
+    translationVi: "Trên bàn có bày sẵn hoa."
   - key: ja.sentence.task.n4.u13.5
     status: reviewed
     source: ai
-    text: "窓が開いています。"
-    reading: "まどがあいています。"
-    furigana: "窓[まど]が開[あ]いています。"
-    translationVi: "Cửa sổ đang mở."
+    text: "ドアが閉まっています。"
+    reading: "ドアがしまっています。"
+    furigana: "ドアが閉[し]まっています。"
+    translationVi: "Cửa ra vào đang đóng."
 words:
   - key: ja.word.wareru
     status: reviewed

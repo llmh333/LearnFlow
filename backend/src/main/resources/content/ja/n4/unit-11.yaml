@@ -503,10 +503,10 @@ sentences:
   - key: ja.sentence.task.n4.u11.4
     status: reviewed
     source: ai
-    text: "来月、大阪の支店で働くことになりました。日本語の勉強は続けるつもりです。"
-    reading: "らいげつ、おおさかのしてんではたらくことになりました。にほんごのべんきょうはつづけるつもりです。"
-    furigana: "来月[らいげつ]、大阪[おおさか]の支店[してん]で働[はたら]くことになりました。日本語[にほんご]の勉強[べんきょう]は続[つづ]けるつもりです。"
-    translationVi: "Tháng sau tôi được chuyển đến làm ở chi nhánh Osaka. Việc học tiếng Nhật thì tôi định vẫn tiếp tục."
+    text: "来週、東京へ出張することになりました。仕事の後で、友達に会うつもりです。"
+    reading: "らいしゅう、とうきょうへしゅっちょうすることになりました。しごとのあとで、ともだちにあうつもりです。"
+    furigana: "来週[らいしゅう]、東京[とうきょう]へ出張[しゅっちょう]することになりました。仕事[しごと]の後[あと]で、友達[ともだち]に会[あ]うつもりです。"
+    translationVi: "Tuần sau tôi được cử đi công tác Tokyo. Xong việc tôi định gặp bạn."
 words:
   - key: ja.word.dame
     status: reviewed

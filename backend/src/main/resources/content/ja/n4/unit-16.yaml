@@ -494,10 +494,10 @@ sentences:
   - key: ja.sentence.task.n4.u16.4
     status: reviewed
     source: ai
-    text: "電車で足を踏まれました。かばんも盗まれました。"
-    reading: "でんしゃであしをふまれました。かばんもぬすまれました。"
-    furigana: "電車[でんしゃ]で足[あし]を踏[ふ]まれました。かばんも盗[ぬす]まれました。"
-    translationVi: "Trên tàu tôi bị giẫm vào chân. Tôi còn bị mất trộm cặp."
+    text: "弟に日記を読まれました。母にも叱られました。"
+    reading: "おとうとににっきをよまれました。ははにもしかられました。"
+    furigana: "弟[おとうと]に日記[にっき]を読[よ]まれました。母[はは]にも叱[しか]られました。"
+    translationVi: "Tôi bị em trai đọc trộm nhật ký. Tôi còn bị mẹ mắng."
 words:
   - key: ja.word.shikaru
     status: reviewed

@@ -12,7 +12,7 @@ units:
       - "Hỏi gián tiếp được: 「何時に始まるか、教えてください」."
     task:
       steps:
-        - "Một người bạn gọi điện hỏi bạn đang ở đâu. Nói rằng bạn vừa mới đến ga."
+        - "Một người bạn gọi điện hỏi bạn đang ở đâu. Nói rằng bạn vừa mới xuống xe buýt."
         - "Bạn không chắc Tanaka có đến không. Nói ra điều đó."
         - "Nhờ nhân viên cho biết chuyến tàu cuối chạy lúc mấy giờ."
         - "Nghe thông báo ở ga. Bây giờ là 5 giờ 10. Tàu 5 giờ đã đi chưa? Còn phải đợi bao lâu?"
@@ -257,10 +257,10 @@ sentences:
   - key: ja.sentence.task.n4.u19.1
     status: reviewed
     source: ai
-    text: "今、駅に着いたところです。"
-    reading: "いま、えきについたところです。"
-    furigana: "今[いま]、駅[えき]に着[つ]いたところです。"
-    translationVi: "Tôi vừa mới đến ga."
+    text: "今、バスを降りたところです。"
+    reading: "いま、バスをおりたところです。"
+    furigana: "今[いま]、バスを降[お]りたところです。"
+    translationVi: "Tôi vừa mới xuống xe buýt."
   - key: ja.sentence.task.n4.u19.2
     status: reviewed
     source: ai
@@ -663,10 +663,10 @@ sentences:
   - key: ja.sentence.n4.u19.l02.k1
     status: reviewed
     source: ai
-    text: "弟は体が弱いので、運動を始めたばかりです。"
-    reading: "おとうとはからだがよわいので、うんどうをはじめたばかりです。"
-    furigana: "弟[おとうと]は体[からだ]が弱[よわ]いので、運動[うんどう]を始[はじ]めたばかりです。"
-    translationVi: "Em trai tôi yếu người nên vừa mới bắt đầu tập thể dục."
+    text: "体が弱い弟は、運動を始めたばかりです。"
+    reading: "からだがよわいおとうとは、うんどうをはじめたばかりです。"
+    furigana: "体[からだ]が弱[よわ]い弟[おとうと]は、運動[うんどう]を始[はじ]めたばかりです。"
+    translationVi: "Em trai tôi vốn yếu người, vừa mới bắt đầu tập thể dục."
   - key: ja.sentence.n4.u19.l05.k1
     status: reviewed
     source: ai

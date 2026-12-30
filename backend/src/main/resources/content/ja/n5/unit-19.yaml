@@ -405,10 +405,10 @@ sentences:
   - key: ja.sentence.task.n5.u19.6
     status: reviewed
     source: ai
-    text: "午後の仕事がいいです。電車は十時からですから。"
-    reading: "ごごのしごとがいいです。でんしゃはじゅうじからですから。"
-    furigana: "午後[ごご]の仕事[しごと]がいいです。電車[でんしゃ]は十時[じゅうじ]からですから。"
-    translationVi: "Tôi muốn ca chiều. Vì mười giờ mới có tàu."
+    text: "電車は十時からですから、午後の仕事がいいです。"
+    reading: "でんしゃはじゅうじからですから、ごごのしごとがいいです。"
+    furigana: "電車[でんしゃ]は十時[じゅうじ]からですから、午後[ごご]の仕事[しごと]がいいです。"
+    translationVi: "Mười giờ mới có tàu nên tôi muốn làm ca chiều."
   - key: ja.sentence.task.n5.u19.7
     status: reviewed
     source: ai

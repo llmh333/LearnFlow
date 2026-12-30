@@ -453,14 +453,14 @@ sentences:
     text: "この部屋は静かです。きれいじゃありません。"
     reading: "このへやはしずかです。きれいじゃありません。"
     furigana: "この部屋[へや]は静[しず]かです。きれいじゃありません。"
-    translationVi: "Căn phòng này yên tĩnh. Nó không sạch."
+    translationVi: "Căn phòng này yên tĩnh. Phòng không sạch."
   - key: ja.sentence.task.n5.u06.7
     status: reviewed
     source: ai
     text: "あの部屋はきれいです。静かじゃありません。"
     reading: "あのへやはきれいです。しずかじゃありません。"
     furigana: "あの部屋[へや]はきれいです。静[しず]かじゃありません。"
-    translationVi: "Căn phòng kia sạch. Nó không yên tĩnh."
+    translationVi: "Căn phòng kia sạch. Phòng không yên tĩnh."
   - key: ja.sentence.kono-hon-wa-yasashii-desu
     status: reviewed
     source: ai

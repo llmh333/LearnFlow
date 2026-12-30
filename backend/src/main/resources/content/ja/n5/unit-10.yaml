@@ -200,7 +200,7 @@ sentences:
     text: '明日、友達と映画を見たいです。'
     reading: 'あした、ともだちとえいがをみたいです。'
     furigana: '明日[あした]、友達[ともだち]と映画[えいが]を見[み]たいです。'
-    translationVi: "Ngày mai tôi muốn xem phim với bạn bè."
+    translationVi: "Ngày mai tôi muốn xem phim với bạn tôi."
   - key: ja.sentence.review-u10-6
     status: reviewed
     source: ai

@@ -649,17 +649,17 @@ sentences:
   - key: ja.sentence.task.n4.u12.4
     status: reviewed
     source: ai
-    text: "鈴木さんは今日休みだそうです。"
-    reading: "すずきさんはきょうやすみだそうです。"
-    furigana: "鈴木[すずき]さんは今日[きょう]休[やす]みだそうです。"
-    translationVi: "Nghe nói hôm nay Suzuki nghỉ."
+    text: "鈴木さんは会社をやめるそうです。"
+    reading: "すずきさんはかいしゃをやめるそうです。"
+    furigana: "鈴木[すずき]さんは会社[かいしゃ]をやめるそうです。"
+    translationVi: "Nghe nói Suzuki sắp nghỉ việc."
   - key: ja.sentence.task.n4.u12.5
     status: reviewed
     source: ai
-    text: "風邪をひいたようです。"
-    reading: "かぜをひいたようです。"
-    furigana: "風邪[かぜ]をひいたようです。"
-    translationVi: "Hình như bạn ấy bị cảm."
+    text: "仕事が大変だったようです。"
+    reading: "しごとがたいへんだったようです。"
+    furigana: "仕事[しごと]が大変[たいへん]だったようです。"
+    translationVi: "Hình như công việc vất vả quá."
 words:
   - key: ja.word.shippai
     status: reviewed

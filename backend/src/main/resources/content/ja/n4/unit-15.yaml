@@ -44,6 +44,7 @@ units:
           - ja.sentence.n4.u15.l01.4
           - ja.sentence.n4.u15.l01.5
           - ja.sentence.n4.u15.l01.6
+          - ja.sentence.n4.u15.l01.k1
       - key: ja.n4.u15.l02
         title: "Thế mà…"
         status: reviewed
@@ -663,6 +664,13 @@ sentences:
     reading: "でんしゃがおくれたので、かいぎにまにあいませんでした。すみません。"
     furigana: "電車[でんしゃ]が遅[おく]れたので、会議[かいぎ]に間[ま]に合[あ]いませんでした。すみません。"
     translationVi: "Vì tàu trễ nên tôi không kịp cuộc họp. Xin lỗi."
+  - key: ja.sentence.n4.u15.l01.k1
+    status: reviewed
+    source: ai
+    text: "急用ができたので、今から出かけます。"
+    reading: "きゅうようができたので、いまからでかけます。"
+    furigana: "急用[きゅうよう]ができたので、今[いま]から出[で]かけます。"
+    translationVi: "Tôi có việc gấp nên giờ phải ra ngoài."
 words:
   - key: ja.word.soutai
     status: reviewed

@@ -497,10 +497,10 @@ sentences:
   - key: ja.sentence.task.n4.u08.4
     status: reviewed
     source: ai
-    text: "全部で千二百円です。"
-    reading: "ぜんぶでせんにひゃくえんです。"
-    furigana: "全部[ぜんぶ]で千二百円[せんにひゃくえん]です。"
-    translationVi: "Tất cả là 1.200 yên."
+    text: "全部で千五百円です。"
+    reading: "ぜんぶでせんごひゃくえんです。"
+    furigana: "全部[ぜんぶ]で千五百円[せんごひゃくえん]です。"
+    translationVi: "Tất cả là 1.500 yên."
   - key: ja.sentence.task.n4.u08.5
     status: reviewed
     source: ai

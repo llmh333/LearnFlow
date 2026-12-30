@@ -546,10 +546,10 @@ sentences:
   - key: ja.sentence.task.n4.u18.4
     status: reviewed
     source: ai
-    text: "お荷物は私がお持ちします。こちらでお待ちください。"
-    reading: "おにもつはわたしがおもちします。こちらでおまちください。"
-    furigana: "お荷物[にもつ]は私[わたし]がお持[も]ちします。こちらでお待[ま]ちください。"
-    translationVi: "Hành lý để tôi xách ạ. Mời quý khách đợi ở đây."
+    text: "お茶は私がお入れします。こちらでお待ちください。"
+    reading: "おちゃはわたしがおいれします。こちらでおまちください。"
+    furigana: "お茶[ちゃ]は私[わたし]がお入[い]れします。こちらでお待[ま]ちください。"
+    translationVi: "Trà để tôi pha ạ. Mời quý khách đợi ở đây."
 words:
   - key: ja.word.kaigishitsu
     status: reviewed

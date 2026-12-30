@@ -70,7 +70,7 @@ units:
           - ja.sentence.kore-wa-eigo-no-hon-desu
           - ja.sentence.tatoeba-164225
           - ja.sentence.tatoeba-229642
-          - ja.sentence.tatoeba-8389362
+          - ja.sentence.kore-wa-boorupen-desu
           - ja.sentence.kono-kasa-wa-watashi-no-desu
           - ja.sentence.ano-kaban-wa-dare-no-desu-ka
           - ja.sentence.kore-wa-watashi-no-kagi-desu
@@ -126,7 +126,7 @@ units:
           - ja.sentence.toire-wa-asoko-desu
           - ja.sentence.erebeetaa-wa-doko-desu-ka
           - ja.sentence.tatoeba-145793
-          - ja.sentence.tatoeba-11052427
+          - ja.sentence.sensei-wa-asoko-desu
       - key: ja.n5.u03.l02
         title: Trong thành phố
         status: reviewed
@@ -145,7 +145,7 @@ units:
           - ja.sentence.soko-mo-byouin-desu
           - ja.sentence.tatoeba-143866
           - ja.sentence.tatoeba-79171
-          - ja.sentence.tatoeba-145180
+          - ja.sentence.shinbun-wa-doko-desu-ka
       - key: ja.n5.u03.l03
         title: 'Chữ Hán: nơi chốn'
         status: reviewed

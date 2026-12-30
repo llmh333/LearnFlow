@@ -11,7 +11,7 @@ units:
       steps:
         - "Hôm qua bạn đi vào thị trấn cùng bạn bè, về lúc 5 giờ và không xem phim. Kể lại."
         - "Hỏi một người bạn hôm qua về lúc mấy giờ và đi cùng ai."
-        - "Nghe một người trả lời hai câu hỏi đó. Họ đi với ai, về lúc mấy giờ, và đó là khi nào?"
+        - "Nghe một người khác kể về một lần đi chơi. Họ đi khi nào, đi với ai, về lúc mấy giờ?"
       listen:
         - ja.sentence.task.n5.u09.4
       model:

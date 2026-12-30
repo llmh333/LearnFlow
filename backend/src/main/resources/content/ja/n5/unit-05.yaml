@@ -115,7 +115,7 @@ grammar:
     source: ai
     pattern: V ます ・ V ません ・ V ますか
     meaningVi: V (khẳng định lịch sự) ・ không V ・ có V không?
-    explanationVi: "ます là đuôi lịch sự của động từ cho thói quen và việc sẽ làm: 食べます. Phủ định thay ます bằng ません: 食べません. Hỏi thêm か: 食べますか. Động từ không đổi theo ngôi (私は食べます／田中さんは食べます đều dùng 食べます), chủ ngữ thường được bỏ khi đã rõ từ ngữ cảnh. ます dùng cho thói quen (毎日食べます) và tương lai (明日行きます), không dùng cho quá khứ. も cũng thay được cho を: 本を読みます → 本も読みます (đọc cả sách nữa); không nói をも."
+    explanationVi: "ます là đuôi lịch sự của động từ cho thói quen và việc sẽ làm: 食べます. Phủ định thay ます bằng ません: 食べません. Hỏi thêm か: 食べますか. Động từ không đổi theo ngôi (私は食べます／田中さんは食べます đều dùng 食べます), chủ ngữ thường được bỏ khi đã rõ từ ngữ cảnh. ます dùng cho thói quen (毎日食べます) và tương lai (明日行きます), không dùng cho quá khứ. も cũng thay được cho を: 本を読みます → 本も読みます (đọc cả sách nữa); khi nói không dùng をも."
     level: n5
     examples:
       - ja.sentence.watashi-wa-pan-wo-tabemasen
@@ -353,7 +353,7 @@ sentences:
     text: "六時に起きます。八時に会社へ行きます。"
     reading: "ろくじにおきます。はちじにかいしゃへいきます。"
     furigana: "六時[ろくじ]に起[お]きます。八時[はちじ]に会社[かいしゃ]へ行[い]きます。"
-    translationVi: "Tôi dậy lúc sáu giờ. Tôi đến công ty lúc tám giờ."
+    translationVi: "Tôi dậy lúc sáu giờ. Tôi đi đến công ty lúc tám giờ."
   - key: ja.sentence.task.n5.u05.7
     status: reviewed
     source: ai

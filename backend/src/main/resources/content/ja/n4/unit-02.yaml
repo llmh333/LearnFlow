@@ -494,10 +494,10 @@ sentences:
   - key: ja.sentence.task.n4.u02.4
     status: reviewed
     source: ai
-    text: "ここで電話をかけてはいけません。外でかけてもいいです。"
-    reading: "ここででんわをかけてはいけません。そとでかけてもいいです。"
-    furigana: "ここで電話[でんわ]をかけてはいけません。外[そと]でかけてもいいです。"
-    translationVi: "Không được gọi điện thoại ở đây. Gọi ở bên ngoài thì được."
+    text: "ここで電話をかけてはいけません。外でかけてください。"
+    reading: "ここででんわをかけてはいけません。そとでかけてください。"
+    furigana: "ここで電話[でんわ]をかけてはいけません。外[そと]でかけてください。"
+    translationVi: "Không được gọi điện thoại ở đây. Hãy ra bên ngoài gọi."
 words:
   - key: ja.word.seki
     status: reviewed

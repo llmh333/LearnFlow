@@ -489,10 +489,10 @@ sentences:
   - key: ja.sentence.task.n4.u05.4
     status: reviewed
     source: ai
-    text: "京都へ行ったことがありません。写真を撮ったり、お寺を見たりしたいです。"
-    reading: "きょうとへいったことがありません。しゃしんをとったり、おてらをみたりしたいです。"
-    furigana: "京都[きょうと]へ行[い]ったことがありません。写真[しゃしん]を撮[と]ったり、お寺[てら]を見[み]たりしたいです。"
-    translationVi: "Tôi chưa từng đến Kyoto. Tôi muốn chụp ảnh, xem chùa, đại loại vậy."
+    text: "京都へ行ったことがありません。写真を撮ったり、おいしい料理を食べたりしたいです。"
+    reading: "きょうとへいったことがありません。しゃしんをとったり、おいしいりょうりをたべたりしたいです。"
+    furigana: "京都[きょうと]へ行[い]ったことがありません。写真[しゃしん]を撮[と]ったり、おいしい料理[りょうり]を食[た]べたりしたいです。"
+    translationVi: "Tôi chưa từng đến Kyoto. Tôi muốn chụp ảnh, ăn món ngon, đại loại vậy."
 words:
   - key: ja.word.keiken
     status: reviewed

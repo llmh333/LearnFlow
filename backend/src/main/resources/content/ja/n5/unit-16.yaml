@@ -12,8 +12,8 @@ units:
         - "Nghe nhân viên giới thiệu món và giá, ghi lại. Che phần dịch."
         - "Bạn nghe chưa rõ. Nhờ nói lại."
         - "Gọi một phần tempura và hai ly trà, rồi đổi thành ba ly."
-        - "Ăn xong, hỏi tổng số tiền."
         - "Nghe nhân viên đọc lại món. Chỗ nào nhầm so với món bạn đã đổi? Sửa lại."
+        - "Ăn xong, hỏi tổng số tiền."
       listen:
         - ja.sentence.task.n5.u16.1
         - ja.sentence.task.n5.u16.2
@@ -22,8 +22,8 @@ units:
         - ja.sentence.sumimasen-mouichido-onegaishimasu
         - ja.sentence.task.n5.u16.4
         - ja.sentence.task.n5.u16.5
-        - ja.sentence.task.n5.u16.6
         - ja.sentence.task.n5.u16.8
+        - ja.sentence.task.n5.u16.6
     status: reviewed
     lessons:
       - key: ja.n5.u16.l01

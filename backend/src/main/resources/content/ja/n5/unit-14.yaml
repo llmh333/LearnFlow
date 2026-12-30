@@ -11,7 +11,7 @@ units:
       steps:
         - "Quán A: gần, hẹp, yên tĩnh. Quán B: xa, rộng, đông người."
         - "So sánh hai quán, rồi nói bạn thích quán nào và vì sao."
-        - "Nói bạn không đến quán B vì xa. Rồi giữ nguyên lý do xa nhưng đổi quyết định: xa mà bạn vẫn đến."
+        - "Nói bạn không đến quán B vì xa. Sau đó đổi ý: quán xa nhưng bạn vẫn đến."
       model:
         - ja.sentence.task.n5.u14.1
         - ja.sentence.task.n5.u14.2
@@ -608,7 +608,7 @@ sentences:
     text: "その映画は悲しかったです。"
     reading: "そのえいがはかなしかったです。"
     furigana: "その映画[えいが]は悲[かな]しかったです。"
-    translationVi: "Bộ phim đó (tôi đã xem) buồn."
+    translationVi: "Bộ phim hôm đó buồn."
   - key: ja.sentence.kono-hon-wa-tsumaranai-desu
     status: reviewed
     source: learnflow
