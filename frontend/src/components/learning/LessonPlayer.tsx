@@ -145,7 +145,14 @@ export function LessonPlayer({
     )
   }
 
-  const { score, done } = phase
+  const { done } = phase
+  // A lesson that teaches nothing new is an assessment: its score is that of its skill parts, and a
+  // skipped one counts as zero, except speaking, which needs a microphone (D123).
+  const counted = done.flatMap((d) => d.score ?? (d.skill === 'SPEAKING' ? [] : 0))
+  const assessed = intro.length === 0 && questions.length === 0
+  const score = !assessed
+    ? phase.score
+    : Math.round(counted.reduce((sum, s) => sum + s, 0) / Math.max(1, counted.length))
   const weak = done.filter((d) => d.score !== null && d.score < WEAK_BELOW)
   const low = score < REDO_BELOW
   return (
@@ -161,7 +168,7 @@ export function LessonPlayer({
       ) : (
         <ul className="w-full max-w-md text-base text-slate-700 dark:text-slate-200">
           {[
-            { label: 'Nhận biết', value: `${score}%` },
+            { label: assessed ? 'Điểm chung' : 'Nhận biết', value: `${score}%` },
             ...done.map((d) => ({
               label: SKILL_LABELS[d.skill],
               value: d.score === null ? 'Đã bỏ qua' : `${d.score}%`,
@@ -175,6 +182,11 @@ export function LessonPlayer({
             </li>
           ))}
         </ul>
+      )}
+      {assessed && done.some((d) => d.score === null && d.skill !== 'SPEAKING') && (
+        <p className="text-center text-base text-slate-600 dark:text-slate-300">
+          Phần bỏ qua tính 0 điểm, trừ phần Nói.
+        </p>
       )}
       {weak.length > 0 && (
         <p className="text-center text-base text-slate-600 dark:text-slate-300">
@@ -192,9 +204,7 @@ export function LessonPlayer({
             variant="primary"
             className="w-full max-w-md"
             disabled={saving}
-            onClick={() =>
-              setPhase(intro.length > 0 ? { kind: 'intro', index: 0 } : { kind: 'quiz' })
-            }
+            onClick={() => setPhase(intro.length > 0 ? { kind: 'intro', index: 0 } : afterIntro())}
           >
             Học lại bài này
           </Button>

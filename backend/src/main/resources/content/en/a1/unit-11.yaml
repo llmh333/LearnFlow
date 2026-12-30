@@ -1,0 +1,291 @@
+# A1 Unit 11 — Đánh giá cuối khoá.
+# Closing assessment (D123): texts and recordings that appear nowhere else in the course, and nothing new to learn.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: en.a1.u11
+    course: en.course.a1
+    position: 11
+    title: "Đánh giá cuối khoá"
+    description: "Không có từ mới: nghe và đọc những nội dung bạn chưa gặp, rồi tự xử lý một tình huống."
+    canDo:
+      - "Nghe được giờ, giá và chỗ trong một thông báo ngắn: \"Apples are two dollars today.\""
+      - "Đọc được một tin chỉ đường: \"Go straight and turn left at the second corner.\""
+    task:
+      steps:
+        - "Nghe lời nhắn của Mark. Ghi lại ngày, giờ và phương tiện."
+        - "Nhắn lại: sáng thứ Sáu bạn đi làm, một giờ thì gặp được."
+        - "Chỉ đường từ ga: đi thẳng, rẽ phải ở ngân hàng."
+        - "Rủ Mark ăn trưa ở nhà hàng gần công viên, rồi hỏi bạn ấy có thích cá không."
+      listen:
+        - en.sentence.task.a1.u11.1
+        - en.sentence.task.a1.u11.2
+      model:
+        - en.sentence.task.a1.u11.3
+        - en.sentence.task.a1.u11.4
+        - en.sentence.task.a1.u11.5
+        - en.sentence.task.a1.u11.6
+    status: reviewed
+    lessons:
+      - key: en.a1.u11.l01
+        title: "Nghe: Thông báo"
+        status: reviewed
+        items: []
+      - key: en.a1.u11.l02
+        title: "Nghe: Lời nhắn điện thoại"
+        status: reviewed
+        items: []
+      - key: en.a1.u11.l03
+        title: "Đọc: Tờ thông báo"
+        status: reviewed
+        items: []
+      - key: en.a1.u11.l04
+        title: "Đọc: Tin nhắn"
+        status: reviewed
+        items: []
+sentences:
+  - key: en.sentence.task.a1.u11.1
+    status: reviewed
+    source: ai
+    text: "Hello, this is Mark. I want to visit you on Friday."
+    translationVi: "Xin chào, Mark đây. Tôi muốn đến thăm bạn vào thứ Sáu."
+  - key: en.sentence.task.a1.u11.2
+    status: reviewed
+    source: ai
+    text: "My train is at ten o'clock in the morning."
+    translationVi: "Chuyến tàu của tôi lúc mười giờ sáng."
+  - key: en.sentence.task.a1.u11.3
+    status: reviewed
+    source: ai
+    text: "I work on Friday morning, but I can meet you at one o'clock."
+    translationVi: "Sáng thứ Sáu tôi đi làm, nhưng một giờ tôi gặp bạn được."
+  - key: en.sentence.task.a1.u11.4
+    status: reviewed
+    source: ai
+    text: "Go straight from the station and turn right at the bank."
+    translationVi: "Từ ga đi thẳng rồi rẽ phải ở ngân hàng."
+  - key: en.sentence.task.a1.u11.5
+    status: reviewed
+    source: ai
+    text: "We can have lunch at the restaurant near the park."
+    translationVi: "Chúng ta có thể ăn trưa ở nhà hàng gần công viên."
+  - key: en.sentence.task.a1.u11.6
+    status: reviewed
+    source: ai
+    text: "Do you like fish?"
+    translationVi: "Bạn có thích cá không?"
+  - key: en.sentence.final.a1.l01.1
+    status: reviewed
+    source: ai
+    text: "Good morning! This is the supermarket near the station."
+    translationVi: "Xin chào! Đây là siêu thị gần ga."
+  - key: en.sentence.final.a1.l01.2
+    status: reviewed
+    source: ai
+    text: "Our fruit is cheap today."
+    translationVi: "Hôm nay trái cây của chúng tôi rẻ."
+  - key: en.sentence.final.a1.l01.3
+    status: reviewed
+    source: ai
+    text: "Apples are two dollars, and oranges are three dollars."
+    translationVi: "Táo hai đô la, còn cam ba đô la."
+  - key: en.sentence.final.a1.l01.4
+    status: reviewed
+    source: ai
+    text: "We do not have any fish today, but we have a lot of chicken."
+    translationVi: "Hôm nay chúng tôi không có cá, nhưng có nhiều thịt gà."
+  - key: en.sentence.final.a1.l01.5
+    status: reviewed
+    source: ai
+    text: "There is hot soup and coffee on the second floor."
+    translationVi: "Ở tầng hai có súp nóng và cà phê."
+  - key: en.sentence.final.a1.l01.6
+    status: reviewed
+    source: ai
+    text: "Please come before half past eight."
+    translationVi: "Mời bạn đến trước tám giờ rưỡi."
+  - key: en.sentence.final.a1.l02.1
+    status: reviewed
+    source: ai
+    text: "Hi, Lan! This is Anna."
+    translationVi: "Chào Lan! Anna đây."
+  - key: en.sentence.final.a1.l02.2
+    status: reviewed
+    source: ai
+    text: "I am at work now, and I am very busy."
+    translationVi: "Bây giờ tôi đang ở chỗ làm và rất bận."
+  - key: en.sentence.final.a1.l02.3
+    status: reviewed
+    source: ai
+    text: "I cannot come to your house at six o'clock."
+    translationVi: "Tôi không đến nhà bạn lúc sáu giờ được."
+  - key: en.sentence.final.a1.l02.4
+    status: reviewed
+    source: ai
+    text: "I can come at half past seven."
+    translationVi: "Tôi có thể đến lúc bảy giờ rưỡi."
+  - key: en.sentence.final.a1.l02.5
+    status: reviewed
+    source: ai
+    text: "I want to come by bus. Where is the bus station?"
+    translationVi: "Tôi muốn đi xe buýt đến. Bến xe buýt ở đâu?"
+  - key: en.sentence.final.a1.l02.6
+    status: reviewed
+    source: ai
+    text: "Please call me before five o'clock."
+    translationVi: "Hãy gọi cho tôi trước năm giờ nhé."
+  - key: en.sentence.final.a1.l03.1
+    status: reviewed
+    source: ai
+    text: "Come to the park this weekend!"
+    translationVi: "Hãy đến công viên cuối tuần này!"
+  - key: en.sentence.final.a1.l03.2
+    status: reviewed
+    source: ai
+    text: "On Saturday morning, children can swim at nine o'clock."
+    translationVi: "Sáng thứ Bảy, trẻ em có thể bơi lúc chín giờ."
+  - key: en.sentence.final.a1.l03.3
+    status: reviewed
+    source: ai
+    text: "On Saturday afternoon, there is music in the garden."
+    translationVi: "Chiều thứ Bảy có nhạc ở trong vườn."
+  - key: en.sentence.final.a1.l03.4
+    status: reviewed
+    source: ai
+    text: "On Sunday morning, we walk to the museum."
+    translationVi: "Sáng Chủ nhật, chúng ta đi bộ đến viện bảo tàng."
+  - key: en.sentence.final.a1.l03.5
+    status: reviewed
+    source: ai
+    text: "Is it rainy? Then we sing and dance in the library."
+    translationVi: "Trời mưa à? Vậy thì chúng ta hát và nhảy ở thư viện."
+  - key: en.sentence.final.a1.l03.6
+    status: reviewed
+    source: ai
+    text: "Lunch is ten dollars, but it is five dollars for children."
+    translationVi: "Bữa trưa mười đô la, nhưng trẻ em thì năm đô la."
+  - key: en.sentence.final.a1.l03.7
+    status: reviewed
+    source: ai
+    text: "Please wear good shoes and a hat."
+    translationVi: "Hãy đi giày tốt và đội mũ."
+  - key: en.sentence.final.a1.l04.1
+    status: reviewed
+    source: ai
+    text: "Hi, Mark! Please come to my new house on Sunday."
+    translationVi: "Chào Mark! Chủ nhật mời bạn đến nhà mới của tôi."
+  - key: en.sentence.final.a1.l04.2
+    status: reviewed
+    source: ai
+    text: "Take the number ten bus and stop at the hospital."
+    translationVi: "Đi xe buýt số mười và xuống ở bệnh viện."
+  - key: en.sentence.final.a1.l04.3
+    status: reviewed
+    source: ai
+    text: "Go straight and turn left at the second corner."
+    translationVi: "Đi thẳng rồi rẽ trái ở góc đường thứ hai."
+  - key: en.sentence.final.a1.l04.4
+    status: reviewed
+    source: ai
+    text: "My house is between the park and a restaurant."
+    translationVi: "Nhà tôi ở giữa công viên và một nhà hàng."
+  - key: en.sentence.final.a1.l04.5
+    status: reviewed
+    source: ai
+    text: "It is small, but it has a big red door."
+    translationVi: "Nhà nhỏ nhưng có cánh cửa lớn màu đỏ."
+  - key: en.sentence.final.a1.l04.6
+    status: reviewed
+    source: ai
+    text: "My brother is a good cook. We eat lunch at twelve."
+    translationVi: "Anh trai tôi nấu ăn giỏi. Chúng tôi ăn trưa lúc mười hai giờ."
+  - key: en.sentence.final.a1.l04.7
+    status: reviewed
+    source: ai
+    text: "You can call me from the station."
+    translationVi: "Bạn có thể gọi cho tôi khi ở ga."
+passages:
+  - key: en.passage.a1.u11.l01
+    lesson: en.a1.u11.l01
+    kind: listening
+    title: "Thông báo"
+    gist:
+      - "Món đang rẻ và món đã hết hôm nay"
+      - "Siêu thị cần thêm người làm việc cuối tuần"
+      - "Hôm nay siêu thị không mở cửa vì trời mưa"
+      - "Siêu thị chuyển sang một toà nhà gần ga"
+    question: "Hôm nay ở đó không có món gì?"
+    answers: ["Cá", "Cam", "Súp nóng"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.final.a1.l01.1 }
+      - { sentence: en.sentence.final.a1.l01.2 }
+      - { sentence: en.sentence.final.a1.l01.3 }
+      - { sentence: en.sentence.final.a1.l01.4 }
+      - { sentence: en.sentence.final.a1.l01.5 }
+      - { sentence: en.sentence.final.a1.l01.6 }
+  - key: en.passage.a1.u11.l02
+    lesson: en.a1.u11.l02
+    kind: listening
+    title: "Lời nhắn điện thoại"
+    gist:
+      - "Anna xin đến muộn hơn"
+      - "Anna mời Lan đến nhà ăn tối cùng gia đình"
+      - "Anna đã đến nơi và đang đứng đợi Lan"
+      - "Anna muốn mua vé xe buýt cho hai người"
+    question: "Anna muốn Lan gọi lại khi nào?"
+    answers: ["Trước năm giờ", "Sau sáu giờ tối", "Lúc bảy giờ rưỡi"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.final.a1.l02.1 }
+      - { sentence: en.sentence.final.a1.l02.2 }
+      - { sentence: en.sentence.final.a1.l02.3 }
+      - { sentence: en.sentence.final.a1.l02.4 }
+      - { sentence: en.sentence.final.a1.l02.5 }
+      - { sentence: en.sentence.final.a1.l02.6 }
+  - key: en.passage.a1.u11.l03
+    lesson: en.a1.u11.l03
+    kind: reading
+    title: "Tờ thông báo"
+    gist:
+      - "Các hoạt động ở công viên cuối tuần này"
+      - "Lý do công viên không mở cửa vào Chủ nhật"
+      - "Giá vé vào công viên cho trẻ em và bố mẹ"
+      - "Cách đi xe buýt từ ga đến công viên"
+    question: "Sáng Chủ nhật trời mưa thì làm gì?"
+    answers: ["Hát và nhảy ở thư viện", "Đi bộ đến viện bảo tàng", "Bơi từ lúc chín giờ sáng"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.final.a1.l03.1 }
+      - { sentence: en.sentence.final.a1.l03.2 }
+      - { sentence: en.sentence.final.a1.l03.3 }
+      - { sentence: en.sentence.final.a1.l03.4 }
+      - { sentence: en.sentence.final.a1.l03.5 }
+      - { sentence: en.sentence.final.a1.l03.6 }
+      - { sentence: en.sentence.final.a1.l03.7 }
+  - key: en.passage.a1.u11.l04
+    lesson: en.a1.u11.l04
+    kind: reading
+    title: "Tin nhắn"
+    gist:
+      - "Cách đi đến nhà mới của người viết"
+      - "Cách nấu bữa trưa Chủ nhật cho cả gia đình"
+      - "Vì sao người viết không thích căn nhà mới"
+      - "Giờ xe buýt chạy vào ngày Chủ nhật"
+    question: "Nhà mới ở đâu?"
+    answers:
+      - "Giữa công viên và nhà hàng"
+      - "Bên cạnh bệnh viện, gần trạm xe buýt"
+      - "Ở góc đường đầu tiên bên trái"
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.final.a1.l04.1 }
+      - { sentence: en.sentence.final.a1.l04.2 }
+      - { sentence: en.sentence.final.a1.l04.3 }
+      - { sentence: en.sentence.final.a1.l04.4 }
+      - { sentence: en.sentence.final.a1.l04.5 }
+      - { sentence: en.sentence.final.a1.l04.6 }
+      - { sentence: en.sentence.final.a1.l04.7 }

@@ -1,0 +1,304 @@
+# A2 Unit 11 — Đánh giá cuối khoá.
+# Closing assessment (D123): texts and recordings that appear nowhere else in the course, and nothing new to learn.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: en.a2.u11
+    course: en.course.a2
+    position: 11
+    title: "Đánh giá cuối khoá"
+    description: "Không có từ mới: nghe và đọc những nội dung bạn chưa gặp, rồi tự xử lý một tình huống."
+    canDo:
+      - "Nghe được việc thay đổi và việc mình phải làm: \"Please call me before four o'clock.\""
+      - "Làm theo được một hướng dẫn nhiều bước: \"Do not wash the clothes before you return them.\""
+    task:
+      steps:
+        - "Nghe lời nhắn của Tom. Bạn ấy gặp chuyện gì và nhờ bạn việc gì?"
+        - "Nói bạn lấy làm tiếc, rồi khuyên Tom đi khám."
+        - "Nhận lời giúp: nói tám giờ bạn đến và sẽ xách vali."
+        - "Đề nghị đi taxi thay vì xe buýt và nêu lý do."
+        - "Nói Tom gọi cho bạn nếu tối nay tay bị đau."
+      listen:
+        - en.sentence.task.a2.u11.1
+        - en.sentence.task.a2.u11.2
+      model:
+        - en.sentence.task.a2.u11.3
+        - en.sentence.task.a2.u11.4
+        - en.sentence.task.a2.u11.5
+        - en.sentence.task.a2.u11.6
+    status: reviewed
+    lessons:
+      - key: en.a2.u11.l01
+        title: "Nghe: Thông báo"
+        status: reviewed
+        items: []
+      - key: en.a2.u11.l02
+        title: "Nghe: Lời nhắn điện thoại"
+        status: reviewed
+        items: []
+      - key: en.a2.u11.l03
+        title: "Đọc: Tờ thông báo"
+        status: reviewed
+        items: []
+      - key: en.a2.u11.l04
+        title: "Đọc: Bài hướng dẫn"
+        status: reviewed
+        items: []
+sentences:
+  - key: en.sentence.task.a2.u11.1
+    status: reviewed
+    source: ai
+    text: "Hi, it is Tom. I was riding my bike when I fell, and I hurt my arm."
+    translationVi: "Chào bạn, Tom đây. Tôi đang đi xe đạp thì ngã và bị đau tay."
+  - key: en.sentence.task.a2.u11.2
+    status: reviewed
+    source: ai
+    text: "My flight is tomorrow, but I cannot carry my suitcase. Could you help me?"
+    translationVi: "Ngày mai tôi bay, nhưng tôi không xách được vali. Bạn giúp tôi được không?"
+  - key: en.sentence.task.a2.u11.3
+    status: reviewed
+    source: ai
+    text: "I am sorry to hear that. You should see a doctor."
+    translationVi: "Tôi rất tiếc khi nghe vậy. Bạn nên đi khám bác sĩ."
+  - key: en.sentence.task.a2.u11.4
+    status: reviewed
+    source: ai
+    text: "I will come at eight o'clock and carry your suitcase."
+    translationVi: "Tám giờ tôi sẽ đến và xách vali cho bạn."
+  - key: en.sentence.task.a2.u11.5
+    status: reviewed
+    source: ai
+    text: "We should take a taxi because it is faster than the bus."
+    translationVi: "Chúng ta nên đi taxi vì nó nhanh hơn xe buýt."
+  - key: en.sentence.task.a2.u11.6
+    status: reviewed
+    source: ai
+    text: "If your arm hurts tonight, call me."
+    translationVi: "Nếu tối nay tay bạn đau thì gọi cho tôi nhé."
+  - key: en.sentence.final.a2.l01.1
+    status: reviewed
+    source: ai
+    text: "This message is for everyone who is waiting for the five o'clock train."
+    translationVi: "Đây là thông báo cho tất cả những ai đang đợi chuyến tàu năm giờ."
+  - key: en.sentence.final.a2.l01.2
+    status: reviewed
+    source: ai
+    text: "There was a big storm this morning, so the train will be forty minutes late."
+    translationVi: "Sáng nay có bão lớn nên tàu sẽ trễ bốn mươi phút."
+  - key: en.sentence.final.a2.l01.3
+    status: reviewed
+    source: ai
+    text: "If you do not want to wait, you can take the bus near the station."
+    translationVi: "Nếu không muốn đợi, bạn có thể đi xe buýt gần ga."
+  - key: en.sentence.final.a2.l01.4
+    status: reviewed
+    source: ai
+    text: "The bus is slower than the train, but you do not have to buy a ticket."
+    translationVi: "Xe buýt chậm hơn tàu, nhưng bạn không phải mua vé."
+  - key: en.sentence.final.a2.l01.5
+    status: reviewed
+    source: ai
+    text: "Show your train ticket to the driver."
+    translationVi: "Hãy đưa vé tàu cho tài xế xem."
+  - key: en.sentence.final.a2.l01.6
+    status: reviewed
+    source: ai
+    text: "We are sorry about this problem."
+    translationVi: "Chúng tôi xin lỗi về sự cố này."
+  - key: en.sentence.final.a2.l02.1
+    status: reviewed
+    source: ai
+    text: "Hello, Lan. This is Anna from the hospital."
+    translationVi: "Chào Lan. Tôi là Anna ở bệnh viện."
+  - key: en.sentence.final.a2.l02.2
+    status: reviewed
+    source: ai
+    text: "You have an appointment with the doctor at nine on Tuesday."
+    translationVi: "Bạn có hẹn với bác sĩ lúc chín giờ thứ Ba."
+  - key: en.sentence.final.a2.l02.3
+    status: reviewed
+    source: ai
+    text: "I am sorry, but the doctor has to go to a meeting that morning."
+    translationVi: "Rất tiếc là sáng hôm đó bác sĩ phải đi họp."
+  - key: en.sentence.final.a2.l02.4
+    status: reviewed
+    source: ai
+    text: "Could you come at half past ten on Wednesday?"
+    translationVi: "Bạn đến lúc mười rưỡi thứ Tư được không?"
+  - key: en.sentence.final.a2.l02.5
+    status: reviewed
+    source: ai
+    text: "If that is not possible, please call me before four o'clock today."
+    translationVi: "Nếu không được, hãy gọi cho tôi trước bốn giờ chiều nay."
+  - key: en.sentence.final.a2.l02.6
+    status: reviewed
+    source: ai
+    text: "Please bring the medicine which you are taking now."
+    translationVi: "Hãy mang theo thuốc mà bạn đang uống."
+  - key: en.sentence.final.a2.l02.7
+    status: reviewed
+    source: ai
+    text: "You should not eat breakfast before you come."
+    translationVi: "Bạn không nên ăn sáng trước khi đến."
+  - key: en.sentence.final.a2.l03.1
+    status: reviewed
+    source: ai
+    text: "Our restaurant near the castle needs two part-time waiters."
+    translationVi: "Nhà hàng của chúng tôi gần lâu đài cần hai người phục vụ bán thời gian."
+  - key: en.sentence.final.a2.l03.2
+    status: reviewed
+    source: ai
+    text: "You do not need any experience, but you should be polite."
+    translationVi: "Bạn không cần có kinh nghiệm, nhưng nên lịch sự."
+  - key: en.sentence.final.a2.l03.3
+    status: reviewed
+    source: ai
+    text: "You will work four days a week, after five o'clock."
+    translationVi: "Bạn sẽ làm bốn ngày một tuần, sau năm giờ."
+  - key: en.sentence.final.a2.l03.4
+    status: reviewed
+    source: ai
+    text: "Saturday is our busiest day, so everyone has to work then."
+    translationVi: "Thứ Bảy là ngày đông khách nhất nên hôm đó ai cũng phải làm."
+  - key: en.sentence.final.a2.l03.5
+    status: reviewed
+    source: ai
+    text: "We will give you a uniform and a free dinner."
+    translationVi: "Chúng tôi sẽ phát đồng phục và cho bạn ăn tối miễn phí."
+  - key: en.sentence.final.a2.l03.6
+    status: reviewed
+    source: ai
+    text: "If you want to join us, send an email to the manager before Friday."
+    translationVi: "Nếu muốn làm cùng chúng tôi, hãy gửi email cho quản lý trước thứ Sáu."
+  - key: en.sentence.final.a2.l03.7
+    status: reviewed
+    source: ai
+    text: "Please write about a job which you have done."
+    translationVi: "Hãy viết về một công việc bạn từng làm."
+  - key: en.sentence.final.a2.l04.1
+    status: reviewed
+    source: ai
+    text: "Are your new clothes too big or too small? You can return them."
+    translationVi: "Quần áo mới của bạn quá rộng hay quá chật? Bạn có thể trả lại."
+  - key: en.sentence.final.a2.l04.2
+    status: reviewed
+    source: ai
+    text: "First, find the number in the email which we sent you."
+    translationVi: "Đầu tiên, hãy tìm mã số trong email chúng tôi đã gửi."
+  - key: en.sentence.final.a2.l04.3
+    status: reviewed
+    source: ai
+    text: "Put the clothes in a bag and write the number on it."
+    translationVi: "Cho quần áo vào túi rồi viết mã số đó lên túi."
+  - key: en.sentence.final.a2.l04.4
+    status: reviewed
+    source: ai
+    text: "Do not wash the clothes before you return them."
+    translationVi: "Đừng giặt quần áo trước khi trả lại."
+  - key: en.sentence.final.a2.l04.5
+    status: reviewed
+    source: ai
+    text: "Then take the bag to one of our stores."
+    translationVi: "Sau đó mang túi đến một cửa hàng của chúng tôi."
+  - key: en.sentence.final.a2.l04.6
+    status: reviewed
+    source: ai
+    text: "You will have your money after seven days."
+    translationVi: "Bạn sẽ nhận được tiền sau bảy ngày."
+  - key: en.sentence.final.a2.l04.7
+    status: reviewed
+    source: ai
+    text: "If you do not have it after ten days, call us."
+    translationVi: "Nếu sau mười ngày chưa có, hãy gọi cho chúng tôi."
+  - key: en.sentence.final.a2.l04.8
+    status: reviewed
+    source: ai
+    text: "Sorry, but you cannot return sale items."
+    translationVi: "Rất tiếc, bạn không thể trả lại đồ giảm giá."
+passages:
+  - key: en.passage.a2.u11.l01
+    lesson: en.a2.u11.l01
+    kind: listening
+    title: "Thông báo"
+    gist:
+      - "Tàu trễ và một cách đi khác"
+      - "Tàu bị huỷ, mọi người phải mua vé cho ngày mai"
+      - "Xe buýt đến ga muộn vì đường quá đông"
+      - "Ga đóng cửa vì bão nên mọi người phải về nhà"
+    question: "Muốn đi xe buýt thì cần làm gì?"
+    answers: ["Đưa vé tàu cho tài xế xem", "Mua thêm một vé xe buýt", "Đợi thêm bốn mươi phút"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.final.a2.l01.1 }
+      - { sentence: en.sentence.final.a2.l01.2 }
+      - { sentence: en.sentence.final.a2.l01.3 }
+      - { sentence: en.sentence.final.a2.l01.4 }
+      - { sentence: en.sentence.final.a2.l01.5 }
+      - { sentence: en.sentence.final.a2.l01.6 }
+  - key: en.passage.a2.u11.l02
+    lesson: en.a2.u11.l02
+    kind: listening
+    title: "Lời nhắn điện thoại"
+    gist:
+      - "Bệnh viện xin đổi lịch khám"
+      - "Bệnh viện báo kết quả khám và dặn uống thuốc"
+      - "Bệnh viện nhắc Lan trả tiền khám lần trước"
+      - "Y tá hỏi Lan đã hết sốt và hết ho chưa"
+    question: "Nếu thứ Tư Lan không đến được thì phải làm gì?"
+    answers:
+      - "Gọi lại trước bốn giờ chiều nay"
+      - "Vẫn đến vào chín giờ sáng thứ Ba"
+      - "Đợi bệnh viện gọi lại vào hôm sau"
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.final.a2.l02.1 }
+      - { sentence: en.sentence.final.a2.l02.2 }
+      - { sentence: en.sentence.final.a2.l02.3 }
+      - { sentence: en.sentence.final.a2.l02.4 }
+      - { sentence: en.sentence.final.a2.l02.5 }
+      - { sentence: en.sentence.final.a2.l02.6 }
+      - { sentence: en.sentence.final.a2.l02.7 }
+  - key: en.passage.a2.u11.l03
+    lesson: en.a2.u11.l03
+    kind: reading
+    title: "Tờ thông báo"
+    gist:
+      - "Tuyển người phục vụ làm bán thời gian"
+      - "Mời khách đến ăn tối miễn phí vào thứ Bảy"
+      - "Nhà hàng cần một quản lý có nhiều kinh nghiệm"
+      - "Nhà hàng sắp chuyển đến một toà lâu đài cổ"
+    question: "Ngày nào ai cũng phải đi làm?"
+    answers: ["Thứ Bảy", "Thứ Sáu", "Chủ nhật"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.final.a2.l03.1 }
+      - { sentence: en.sentence.final.a2.l03.2 }
+      - { sentence: en.sentence.final.a2.l03.3 }
+      - { sentence: en.sentence.final.a2.l03.4 }
+      - { sentence: en.sentence.final.a2.l03.5 }
+      - { sentence: en.sentence.final.a2.l03.6 }
+      - { sentence: en.sentence.final.a2.l03.7 }
+  - key: en.passage.a2.u11.l04
+    lesson: en.a2.u11.l04
+    kind: reading
+    title: "Bài hướng dẫn"
+    gist:
+      - "Cách trả lại quần áo đã mua"
+      - "Cách giặt quần áo để không bị rộng ra"
+      - "Lý do cửa hàng ngừng bán quần áo trên mạng"
+      - "Cách chọn cỡ quần áo khi mua trên mạng"
+    question: "Món nào không trả lại được?"
+    answers: ["Đồ giảm giá", "Quần áo quá rộng", "Quần áo quá chật"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: en.sentence.final.a2.l04.1 }
+      - { sentence: en.sentence.final.a2.l04.2 }
+      - { sentence: en.sentence.final.a2.l04.3 }
+      - { sentence: en.sentence.final.a2.l04.4 }
+      - { sentence: en.sentence.final.a2.l04.5 }
+      - { sentence: en.sentence.final.a2.l04.6 }
+      - { sentence: en.sentence.final.a2.l04.7 }
+      - { sentence: en.sentence.final.a2.l04.8 }

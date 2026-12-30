@@ -1,0 +1,306 @@
+# HSK 1 unit 6.
+# Closing assessment (D123): texts and recordings that appear nowhere else in the course, and nothing new to learn.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: zh.hsk1.u06
+    course: zh.course.hsk1
+    position: 7
+    title: "Đánh giá cuối khoá"
+    description: "Không có từ mới: nghe và đọc những nội dung bạn chưa gặp, rồi tự xử lý một tình huống."
+    canDo:
+      - "Nghe được lý do và giờ hẹn mới trong một lời nhắn: 你们下午三点来，好吗？"
+      - "Đọc được giá và lời mời không cần nhìn Pinyin: 两个苹果五块。"
+    task:
+      steps:
+        - "Nghe điện thoại của Vương Minh. Thứ mấy bạn ấy đến Bắc Kinh, và hỏi bạn hai điều gì?"
+        - "Trả lời: bây giờ Bắc Kinh rất lạnh."
+        - "Nói thứ Tư bạn làm việc nên không đến ga được. Mời bạn ấy đi taxi đến nhà bạn."
+        - "Hỏi mấy giờ bạn ấy đến."
+      listen:
+        - zh.sentence.task.hsk1.u06.1
+        - zh.sentence.task.hsk1.u06.2
+      model:
+        - zh.sentence.task.hsk1.u06.3
+        - zh.sentence.task.hsk1.u06.4
+        - zh.sentence.task.hsk1.u06.5
+        - zh.sentence.task.hsk1.u06.6
+    status: reviewed
+    lessons:
+      - key: zh.hsk1.u06.l01
+        title: "Nghe: Lời nhắn điện thoại"
+        status: reviewed
+        items: []
+      - key: zh.hsk1.u06.l02
+        title: "Nghe: Lời kể"
+        status: reviewed
+        items: []
+      - key: zh.hsk1.u06.l03
+        title: "Đọc: Tờ thông báo"
+        status: reviewed
+        items: []
+      - key: zh.hsk1.u06.l04
+        title: "Đọc: Tin nhắn"
+        status: reviewed
+        items: []
+sentences:
+  - key: zh.sentence.task.hsk1.u06.1
+    status: reviewed
+    source: ai
+    text: "你好！我是王明。星期三我去北京。"
+    reading: "Nǐ hǎo! Wǒ shì Wáng Míng. Xīngqī sān wǒ qù Běijīng."
+    translationVi: "Xin chào! Tôi là Vương Minh. Thứ Tư tôi đi Bắc Kinh."
+  - key: zh.sentence.task.hsk1.u06.2
+    status: reviewed
+    source: ai
+    text: "北京天气怎么样？你能来火车站吗？"
+    reading: "Běijīng tiānqì zěnmeyàng? Nǐ néng lái huǒchēzhàn ma?"
+    translationVi: "Thời tiết Bắc Kinh thế nào? Bạn đến ga được không?"
+  - key: zh.sentence.task.hsk1.u06.3
+    status: reviewed
+    source: ai
+    text: "北京现在很冷。"
+    reading: "Běijīng xiànzài hěn lěng."
+    translationVi: "Bây giờ Bắc Kinh rất lạnh."
+  - key: zh.sentence.task.hsk1.u06.4
+    status: reviewed
+    source: ai
+    text: "星期三我工作，不能去火车站。"
+    reading: "Xīngqī sān wǒ gōngzuò, bù néng qù huǒchēzhàn."
+    translationVi: "Thứ Tư tôi làm việc, không đến ga được."
+  - key: zh.sentence.task.hsk1.u06.5
+    status: reviewed
+    source: ai
+    text: "你坐出租车来我家，好吗？"
+    reading: "Nǐ zuò chūzūchē lái wǒ jiā, hǎo ma?"
+    translationVi: "Bạn đi taxi đến nhà tôi nhé?"
+  - key: zh.sentence.task.hsk1.u06.6
+    status: reviewed
+    source: ai
+    text: "你几点来？"
+    reading: "Nǐ jǐ diǎn lái?"
+    translationVi: "Mấy giờ bạn đến?"
+  - key: zh.sentence.final.hsk1.l01.1
+    status: reviewed
+    source: ai
+    text: "喂，你好！我是王老师。"
+    reading: "Wéi, nǐ hǎo! Wǒ shì Wáng lǎoshī."
+    translationVi: "A lô, chào em! Cô là cô Vương."
+  - key: zh.sentence.final.hsk1.l01.2
+    status: reviewed
+    source: ai
+    text: "明天上午我不能去学校。"
+    reading: "Míngtiān shàngwǔ wǒ bù néng qù xuéxiào."
+    translationVi: "Sáng mai cô không đến trường được."
+  - key: zh.sentence.final.hsk1.l01.3
+    status: reviewed
+    source: ai
+    text: "我女儿在医院。"
+    reading: "Wǒ nǚ'ér zài yīyuàn."
+    translationVi: "Con gái cô đang ở bệnh viện."
+  - key: zh.sentence.final.hsk1.l01.4
+    status: reviewed
+    source: ai
+    text: "你们下午三点来，好吗？"
+    reading: "Nǐmen xiàwǔ sān diǎn lái, hǎo ma?"
+    translationVi: "Các em đến lúc ba giờ chiều, được không?"
+  - key: zh.sentence.final.hsk1.l01.5
+    status: reviewed
+    source: ai
+    text: "今天请写二十个字。"
+    reading: "Jīntiān qǐng xiě èrshí gè zì."
+    translationVi: "Hôm nay các em hãy viết hai mươi chữ."
+  - key: zh.sentence.final.hsk1.l01.6
+    status: reviewed
+    source: ai
+    text: "谢谢，明天见！"
+    reading: "Xièxie, míngtiān jiàn!"
+    translationVi: "Cảm ơn em, mai gặp nhé!"
+  - key: zh.sentence.final.hsk1.l02.1
+    status: reviewed
+    source: ai
+    text: "今天星期六，天气很冷。"
+    reading: "Jīntiān xīngqī liù, tiānqì hěn lěng."
+    translationVi: "Hôm nay thứ Bảy, trời rất lạnh."
+  - key: zh.sentence.final.hsk1.l02.2
+    status: reviewed
+    source: ai
+    text: "上午我在家看书。"
+    reading: "Shàngwǔ wǒ zài jiā kàn shū."
+    translationVi: "Buổi sáng tôi ở nhà đọc sách."
+  - key: zh.sentence.final.hsk1.l02.3
+    status: reviewed
+    source: ai
+    text: "中午我和朋友去了一个饭馆。"
+    reading: "Zhōngwǔ wǒ hé péngyou qù le yī gè fànguǎn."
+    translationVi: "Buổi trưa tôi và bạn đã đến một quán ăn."
+  - key: zh.sentence.final.hsk1.l02.4
+    status: reviewed
+    source: ai
+    text: "那个饭馆在火车站后面。"
+    reading: "Nà gè fànguǎn zài huǒchēzhàn hòumian."
+    translationVi: "Quán ăn đó ở phía sau ga tàu hoả."
+  - key: zh.sentence.final.hsk1.l02.5
+    status: reviewed
+    source: ai
+    text: "下午下雨，我们没去商店。"
+    reading: "Xiàwǔ xià yǔ, wǒmen méi qù shāngdiàn."
+    translationVi: "Buổi chiều trời mưa, chúng tôi không đi cửa hàng."
+  - key: zh.sentence.final.hsk1.l02.6
+    status: reviewed
+    source: ai
+    text: "我们坐出租车回家了。"
+    reading: "Wǒmen zuò chūzūchē huí jiā le."
+    translationVi: "Chúng tôi đi taxi về nhà rồi."
+  - key: zh.sentence.final.hsk1.l03.1
+    status: reviewed
+    source: ai
+    text: "我们的商店在学校前面。"
+    reading: "Wǒmen de shāngdiàn zài xuéxiào qiánmian."
+    translationVi: "Cửa hàng của chúng tôi ở phía trước trường học."
+  - key: zh.sentence.final.hsk1.l03.2
+    status: reviewed
+    source: ai
+    text: "一本书十五块，一个杯子八块。"
+    reading: "Yī běn shū shíwǔ kuài, yī gè bēizi bā kuài."
+    translationVi: "Một quyển sách mười lăm tệ, một cái cốc tám tệ."
+  - key: zh.sentence.final.hsk1.l03.3
+    status: reviewed
+    source: ai
+    text: "一个苹果三块，两个苹果五块。"
+    reading: "Yī gè píngguǒ sān kuài, liǎng gè píngguǒ wǔ kuài."
+    translationVi: "Một quả táo ba tệ, hai quả táo năm tệ."
+  - key: zh.sentence.final.hsk1.l03.4
+    status: reviewed
+    source: ai
+    text: "桌子和椅子在商店后面。"
+    reading: "Zhuōzi hé yǐzi zài shāngdiàn hòumian."
+    translationVi: "Bàn và ghế ở phía sau cửa hàng."
+  - key: zh.sentence.final.hsk1.l03.5
+    status: reviewed
+    source: ai
+    text: "今天没有茶，明天有。"
+    reading: "Jīntiān méiyǒu chá, míngtiān yǒu."
+    translationVi: "Hôm nay không có trà, ngày mai có."
+  - key: zh.sentence.final.hsk1.l03.6
+    status: reviewed
+    source: ai
+    text: "星期天我们不工作。"
+    reading: "Xīngqī tiān wǒmen bù gōngzuò."
+    translationVi: "Chủ nhật chúng tôi không làm việc."
+  - key: zh.sentence.final.hsk1.l04.1
+    status: reviewed
+    source: ai
+    text: "小明，你好！星期天你来我家，好吗？"
+    reading: "Xiǎo Míng, nǐ hǎo! Xīngqī tiān nǐ lái wǒ jiā, hǎo ma?"
+    translationVi: "Chào Tiểu Minh! Chủ nhật bạn đến nhà tôi nhé?"
+  - key: zh.sentence.final.hsk1.l04.2
+    status: reviewed
+    source: ai
+    text: "我家在北京医院后面。"
+    reading: "Wǒ jiā zài Běijīng Yīyuàn hòumian."
+    translationVi: "Nhà tôi ở phía sau Bệnh viện Bắc Kinh."
+  - key: zh.sentence.final.hsk1.l04.3
+    status: reviewed
+    source: ai
+    text: "你坐出租车来，二十分钟。"
+    reading: "Nǐ zuò chūzūchē lái, èrshí fēnzhōng."
+    translationVi: "Bạn đi taxi đến, hai mươi phút."
+  - key: zh.sentence.final.hsk1.l04.4
+    status: reviewed
+    source: ai
+    text: "我爸爸会做很多中国菜。"
+    reading: "Wǒ bàba huì zuò hěn duō Zhōngguó cài."
+    translationVi: "Bố tôi biết nấu nhiều món Trung Quốc."
+  - key: zh.sentence.final.hsk1.l04.5
+    status: reviewed
+    source: ai
+    text: "我妈妈很想认识你。"
+    reading: "Wǒ māma hěn xiǎng rènshi nǐ."
+    translationVi: "Mẹ tôi rất muốn làm quen với bạn."
+  - key: zh.sentence.final.hsk1.l04.6
+    status: reviewed
+    source: ai
+    text: "你能来吗？请打电话，谢谢！"
+    reading: "Nǐ néng lái ma? Qǐng dǎ diànhuà, xièxie!"
+    translationVi: "Bạn đến được không? Gọi điện nhé, cảm ơn!"
+passages:
+  - key: zh.passage.hsk1.u06.l01
+    lesson: zh.hsk1.u06.l01
+    kind: listening
+    title: "Lời nhắn điện thoại"
+    gist:
+      - "Cô giáo đổi giờ học"
+      - "Cô giáo hỏi đường đến bệnh viện"
+      - "Cô giáo mời học sinh đến nhà ăn cơm"
+      - "Cô giáo giới thiệu con gái với học sinh"
+    question: "Vì sao sáng mai cô giáo không đến trường được?"
+    answers: ["Con gái đang ở bệnh viện", "Trời mưa rất to", "Phải đi Bắc Kinh"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: zh.sentence.final.hsk1.l01.1 }
+      - { sentence: zh.sentence.final.hsk1.l01.2 }
+      - { sentence: zh.sentence.final.hsk1.l01.3 }
+      - { sentence: zh.sentence.final.hsk1.l01.4 }
+      - { sentence: zh.sentence.final.hsk1.l01.5 }
+      - { sentence: zh.sentence.final.hsk1.l01.6 }
+  - key: zh.passage.hsk1.u06.l02
+    lesson: zh.hsk1.u06.l02
+    kind: listening
+    title: "Lời kể"
+    gist:
+      - "Một ngày cuối tuần của người nói"
+      - "Người nói chỉ đường đến nhà ga"
+      - "Người nói gọi món trong quán ăn"
+      - "Người nói tả ngôi nhà của mình"
+    question: "Vì sao buổi chiều họ không đi cửa hàng?"
+    answers: ["Trời mưa", "Họ hết tiền", "Họ ngủ trưa"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: zh.sentence.final.hsk1.l02.1 }
+      - { sentence: zh.sentence.final.hsk1.l02.2 }
+      - { sentence: zh.sentence.final.hsk1.l02.3 }
+      - { sentence: zh.sentence.final.hsk1.l02.4 }
+      - { sentence: zh.sentence.final.hsk1.l02.5 }
+      - { sentence: zh.sentence.final.hsk1.l02.6 }
+  - key: zh.passage.hsk1.u06.l03
+    lesson: zh.hsk1.u06.l03
+    kind: reading
+    title: "Tờ thông báo"
+    gist:
+      - "Chỗ của cửa hàng và giá đồ"
+      - "Giờ học của trường và tên giáo viên"
+      - "Cửa hàng tìm người biết tiếng Trung"
+      - "Người viết kể hôm qua đã mua gì"
+    question: "Mua hai quả táo hết bao nhiêu?"
+    answers: ["Năm tệ", "Sáu tệ", "Ba tệ"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: zh.sentence.final.hsk1.l03.1 }
+      - { sentence: zh.sentence.final.hsk1.l03.2 }
+      - { sentence: zh.sentence.final.hsk1.l03.3 }
+      - { sentence: zh.sentence.final.hsk1.l03.4 }
+      - { sentence: zh.sentence.final.hsk1.l03.5 }
+      - { sentence: zh.sentence.final.hsk1.l03.6 }
+  - key: zh.passage.hsk1.u06.l04
+    lesson: zh.hsk1.u06.l04
+    kind: reading
+    title: "Tin nhắn"
+    gist:
+      - "Mời Tiểu Minh đến nhà"
+      - "Hỏi Tiểu Minh về thời tiết ở Bắc Kinh"
+      - "Kể với Tiểu Minh về một quán ăn đắt"
+      - "Nhờ Tiểu Minh dạy nấu món Trung Quốc"
+    question: "Ở nhà người viết, ai biết nấu nhiều món?"
+    answers: ["Bố", "Mẹ", "Người viết"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: zh.sentence.final.hsk1.l04.1 }
+      - { sentence: zh.sentence.final.hsk1.l04.2 }
+      - { sentence: zh.sentence.final.hsk1.l04.3 }
+      - { sentence: zh.sentence.final.hsk1.l04.4 }
+      - { sentence: zh.sentence.final.hsk1.l04.5 }
+      - { sentence: zh.sentence.final.hsk1.l04.6 }

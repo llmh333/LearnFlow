@@ -1,0 +1,417 @@
+# N4 unit 20.
+# Closing assessment (D123): texts and recordings that appear nowhere else in the course, and nothing new to learn.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: ja.n4.u20
+    course: ja.course.n4
+    position: 20
+    title: "Đánh giá cuối khoá"
+    description: "Không có từ mới: nghe và đọc những nội dung bạn chưa gặp, rồi tự xử lý một tình huống."
+    canDo:
+      - "Nghe được việc phải làm và điều kiện kèm theo: 「ベルが鳴ったら、階段で降りてください。」"
+      - "Đọc được một thông báo nhiều quy định và một lá thư dài: 「大きい物を捨てたい場合は、市役所に電話してください。」"
+    task:
+      steps:
+        - "Nghe điện thoại của Sato. Chủ nhật có việc gì, đang thiếu gì?"
+        - "Trả lời: Chủ nhật bạn có việc, nhưng nếu từ mười một giờ thì giúp được."
+        - "Đề nghị mang thùng đến cho Sato."
+        - "Dự báo thời tiết nói buổi chiều có mưa. Báo cho Sato biết."
+        - "Khuyên nên chở đồ lớn trước khi mưa."
+      listen:
+        - ja.sentence.task.n4.u20.1
+        - ja.sentence.task.n4.u20.2
+      model:
+        - ja.sentence.task.n4.u20.3
+        - ja.sentence.task.n4.u20.4
+        - ja.sentence.task.n4.u20.5
+        - ja.sentence.task.n4.u20.6
+    status: reviewed
+    lessons:
+      - key: ja.n4.u20.l01
+        title: "Nghe: Thông báo"
+        status: reviewed
+        items: []
+      - key: ja.n4.u20.l02
+        title: "Nghe: Lời nhắn điện thoại"
+        status: reviewed
+        items: []
+      - key: ja.n4.u20.l03
+        title: "Đọc: Tờ thông báo"
+        status: reviewed
+        items: []
+      - key: ja.n4.u20.l04
+        title: "Đọc: Lá thư"
+        status: reviewed
+        items: []
+sentences:
+  - key: ja.sentence.task.n4.u20.1
+    status: reviewed
+    source: ai
+    text: "もしもし、佐藤です。日曜日に引っ越すことになりました。"
+    reading: "もしもし、さとうです。にちようびにひっこすことになりました。"
+    furigana: "もしもし、佐藤[さとう]です。日曜日[にちようび]に引[ひ]っ越[こ]すことになりました。"
+    translationVi: "A lô, Sato đây. Chủ nhật này mình chuyển nhà."
+  - key: ja.sentence.task.n4.u20.2
+    status: reviewed
+    source: ai
+    text: "友達が車を貸してくれましたが、手伝ってくれる人が足りないんです。"
+    reading: "ともだちがくるまをかしてくれましたが、てつだってくれるひとがたりないんです。"
+    furigana: "友達[ともだち]が車[くるま]を貸[か]してくれましたが、手伝[てつだ]ってくれる人[ひと]が足[た]りないんです。"
+    translationVi: "Bạn mình đã cho mượn xe, nhưng thiếu người giúp."
+  - key: ja.sentence.task.n4.u20.3
+    status: reviewed
+    source: ai
+    text: "日曜日は用事がありますが、十一時からなら手伝えます。"
+    reading: "にちようびはようじがありますが、じゅういちじからならてつだえます。"
+    furigana: "日曜日[にちようび]は用事[ようじ]がありますが、十一時[じゅういちじ]からなら手伝[てつだ]えます。"
+    translationVi: "Chủ nhật mình có việc, nhưng nếu từ mười một giờ thì giúp được."
+  - key: ja.sentence.task.n4.u20.4
+    status: reviewed
+    source: ai
+    text: "箱を持って行きましょうか。"
+    reading: "はこをもっていきましょうか。"
+    furigana: "箱[はこ]を持[も]って行[い]きましょうか。"
+    translationVi: "Mình mang thùng đến nhé?"
+  - key: ja.sentence.task.n4.u20.5
+    status: reviewed
+    source: ai
+    text: "天気予報によると、午後は雨が降るそうです。"
+    reading: "てんきよほうによると、ごごはあめがふるそうです。"
+    furigana: "天気予報[てんきよほう]によると、午後[ごご]は雨[あめ]が降[ふ]るそうです。"
+    translationVi: "Theo dự báo thời tiết thì buổi chiều có mưa."
+  - key: ja.sentence.task.n4.u20.6
+    status: reviewed
+    source: ai
+    text: "雨が降る前に、大きい荷物を運んだほうがいいです。"
+    reading: "あめがふるまえに、おおきいにもつをはこんだほうがいいです。"
+    furigana: "雨[あめ]が降[ふ]る前[まえ]に、大[おお]きい荷物[にもつ]を運[はこ]んだほうがいいです。"
+    translationVi: "Nên chở đồ lớn trước khi mưa."
+  - key: ja.sentence.final.n4.l01.1
+    status: reviewed
+    source: ai
+    text: "明日の午前十時から、このビルで地震の時の練習をします。"
+    reading: "あしたのごぜんじゅうじから、このビルでじしんのときのれんしゅうをします。"
+    furigana: "明日[あした]の午前[ごぜん]十時[じゅうじ]から、このビルで地震[じしん]の時[とき]の練習[れんしゅう]をします。"
+    translationVi: "Từ mười giờ sáng mai, toà nhà này sẽ tập ứng phó khi có động đất."
+  - key: ja.sentence.final.n4.l01.2
+    status: reviewed
+    source: ai
+    text: "ベルが鳴ったら、すぐに仕事をとめてください。"
+    reading: "ベルがなったら、すぐにしごとをとめてください。"
+    furigana: "ベルが鳴[な]ったら、すぐに仕事[しごと]をとめてください。"
+    translationVi: "Khi chuông kêu, hãy dừng làm việc ngay."
+  - key: ja.sentence.final.n4.l01.3
+    status: reviewed
+    source: ai
+    text: "エレベーターは使えないので、階段で降りてください。"
+    reading: "エレベーターはつかえないので、かいだんでおりてください。"
+    furigana: "エレベーターは使[つか]えないので、階段[かいだん]で降[お]りてください。"
+    translationVi: "Không dùng được thang máy nên hãy xuống bằng cầu thang bộ."
+  - key: ja.sentence.final.n4.l01.4
+    status: reviewed
+    source: ai
+    text: "荷物は机の上に置いたまま、外に出てください。"
+    reading: "にもつはつくえのうえにおいたまま、そとにでてください。"
+    furigana: "荷物[にもつ]は机[つくえ]の上[うえ]に置[お]いたまま、外[そと]に出[で]てください。"
+    translationVi: "Hãy để nguyên đồ trên bàn mà ra ngoài."
+  - key: ja.sentence.final.n4.l01.5
+    status: reviewed
+    source: ai
+    text: "外に出たら、駐車場で待っていてください。"
+    reading: "そとにでたら、ちゅうしゃじょうでまっていてください。"
+    furigana: "外[そと]に出[で]たら、駐車場[ちゅうしゃじょう]で待[ま]っていてください。"
+    translationVi: "Ra ngoài rồi thì đợi ở bãi đỗ xe."
+  - key: ja.sentence.final.n4.l01.6
+    status: reviewed
+    source: ai
+    text: "三十分で終わるはずです。"
+    reading: "さんじゅっぷんでおわるはずです。"
+    furigana: "三十分[さんじゅっぷん]で終[お]わるはずです。"
+    translationVi: "Chắc là ba mươi phút sẽ xong."
+  - key: ja.sentence.final.n4.l01.7
+    status: reviewed
+    source: ai
+    text: "雨が降っても、練習はします。"
+    reading: "あめがふっても、れんしゅうはします。"
+    furigana: "雨[あめ]が降[ふ]っても、練習[れんしゅう]はします。"
+    translationVi: "Dù trời mưa vẫn tập."
+  - key: ja.sentence.final.n4.l01.8
+    status: reviewed
+    source: ai
+    text: "来られない人は、今日の五時までに受付に言ってください。"
+    reading: "こられないひとは、きょうのごじまでにうけつけにいってください。"
+    furigana: "来[こ]られない人[ひと]は、今日[きょう]の五時[ごじ]までに受付[うけつけ]に言[い]ってください。"
+    translationVi: "Ai không đến được thì báo cho lễ tân chậm nhất năm giờ hôm nay."
+  - key: ja.sentence.final.n4.l02.1
+    status: reviewed
+    source: ai
+    text: "もしもし、鈴木です。今、大阪の駅にいます。"
+    reading: "もしもし、すずきです。いま、おおさかのえきにいます。"
+    furigana: "もしもし、鈴木[すずき]です。今[いま]、大阪[おおさか]の駅[えき]にいます。"
+    translationVi: "A lô, Suzuki đây. Bây giờ tôi đang ở ga Osaka."
+  - key: ja.sentence.final.n4.l02.2
+    status: reviewed
+    source: ai
+    text: "事故があって、新幹線が止まってしまいました。"
+    reading: "じこがあって、しんかんせんがとまってしまいました。"
+    furigana: "事故[じこ]があって、新幹線[しんかんせん]が止[と]まってしまいました。"
+    translationVi: "Có tai nạn nên tàu cao tốc dừng mất rồi."
+  - key: ja.sentence.final.n4.l02.3
+    status: reviewed
+    source: ai
+    text: "いつ動くか、まだ分かりません。"
+    reading: "いつうごくか、まだわかりません。"
+    furigana: "いつ動[うご]くか、まだ分[わ]かりません。"
+    translationVi: "Vẫn chưa biết khi nào tàu chạy."
+  - key: ja.sentence.final.n4.l02.4
+    status: reviewed
+    source: ai
+    text: "二時の会議に間に合わないかもしれません。"
+    reading: "にじのかいぎにまにあわないかもしれません。"
+    furigana: "二時[にじ]の会議[かいぎ]に間[ま]に合[あ]わないかもしれません。"
+    translationVi: "Có thể tôi không kịp cuộc họp lúc hai giờ."
+  - key: ja.sentence.final.n4.l02.5
+    status: reviewed
+    source: ai
+    text: "すみませんが、会議の時間を四時に変えていただけませんか。"
+    reading: "すみませんが、かいぎのじかんをよじにかえていただけませんか。"
+    furigana: "すみませんが、会議[かいぎ]の時間[じかん]を四時[よじ]に変[か]えていただけませんか。"
+    translationVi: "Xin lỗi, anh/chị đổi giờ họp sang bốn giờ giúp tôi được không?"
+  - key: ja.sentence.final.n4.l02.6
+    status: reviewed
+    source: ai
+    text: "会議の書類は、私の机の上に置いてあります。"
+    reading: "かいぎのしょるいは、わたしのつくえのうえにおいてあります。"
+    furigana: "会議[かいぎ]の書類[しょるい]は、私[わたし]の机[つくえ]の上[うえ]に置[お]いてあります。"
+    translationVi: "Tài liệu cho cuộc họp tôi đã để sẵn trên bàn của tôi."
+  - key: ja.sentence.final.n4.l02.7
+    status: reviewed
+    source: ai
+    text: "それを十枚コピーしておいてください。"
+    reading: "それをじゅうまいコピーしておいてください。"
+    furigana: "それを十枚[じゅうまい]コピーしておいてください。"
+    translationVi: "Nhờ anh/chị sao sẵn mười bản."
+  - key: ja.sentence.final.n4.l02.8
+    status: reviewed
+    source: ai
+    text: "新幹線に乗れたら、また電話します。"
+    reading: "しんかんせんにのれたら、またでんわします。"
+    furigana: "新幹線[しんかんせん]に乗[の]れたら、また電話[でんわ]します。"
+    translationVi: "Lên được tàu rồi tôi sẽ gọi lại."
+  - key: ja.sentence.final.n4.l03.1
+    status: reviewed
+    source: ai
+    text: "来月から、このアパートのごみの出し方が変わります。"
+    reading: "らいげつから、このアパートのごみのだしかたがかわります。"
+    furigana: "来月[らいげつ]から、このアパートのごみの出[だ]し方[かた]が変[か]わります。"
+    translationVi: "Từ tháng sau, cách đổ rác của khu nhà này sẽ thay đổi."
+  - key: ja.sentence.final.n4.l03.2
+    status: reviewed
+    source: ai
+    text: "台所のごみは、月曜日と木曜日の朝八時までに出してください。"
+    reading: "だいどころのごみは、げつようびともくようびのあさはちじまでにだしてください。"
+    furigana: "台所[だいどころ]のごみは、月曜日[げつようび]と木曜日[もくようび]の朝[あさ]八時[はちじ]までに出[だ]してください。"
+    translationVi: "Rác nhà bếp thì đổ chậm nhất tám giờ sáng thứ Hai và thứ Năm."
+  - key: ja.sentence.final.n4.l03.3
+    status: reviewed
+    source: ai
+    text: "前の日の夜に出してはいけません。"
+    reading: "まえのひのよるにだしてはいけません。"
+    furigana: "前[まえ]の日[ひ]の夜[よる]に出[だ]してはいけません。"
+    translationVi: "Không được đổ từ tối hôm trước."
+  - key: ja.sentence.final.n4.l03.4
+    status: reviewed
+    source: ai
+    text: "猫や鳥が袋を開けて、道が汚れてしまうからです。"
+    reading: "ねこやとりがふくろをあけて、みちがよごれてしまうからです。"
+    furigana: "猫[ねこ]や鳥[とり]が袋[ふくろ]を開[あ]けて、道[みち]が汚[よご]れてしまうからです。"
+    translationVi: "Vì mèo và chim sẽ làm rách túi, bẩn hết đường."
+  - key: ja.sentence.final.n4.l03.5
+    status: reviewed
+    source: ai
+    text: "瓶は水曜日です。洗ってから出してください。"
+    reading: "びんはすいようびです。あらってからだしてください。"
+    furigana: "瓶[びん]は水曜日[すいようび]です。洗[あら]ってから出[だ]してください。"
+    translationVi: "Chai lọ thì vào thứ Tư. Hãy rửa rồi mới bỏ ra."
+  - key: ja.sentence.final.n4.l03.6
+    status: reviewed
+    source: ai
+    text: "新聞や雑誌は、ほかのごみと一緒に出さないでください。"
+    reading: "しんぶんやざっしは、ほかのごみといっしょにださないでください。"
+    furigana: "新聞[しんぶん]や雑誌[ざっし]は、ほかのごみと一緒[いっしょ]に出[だ]さないでください。"
+    translationVi: "Đừng bỏ báo và tạp chí chung với rác khác."
+  - key: ja.sentence.final.n4.l03.7
+    status: reviewed
+    source: ai
+    text: "大きい物を捨てたい場合は、先に市役所に電話しなければなりません。"
+    reading: "おおきいものをすてたいばあいは、さきにしやくしょにでんわしなければなりません。"
+    furigana: "大[おお]きい物[もの]を捨[す]てたい場合[ばあい]は、先[さき]に市役所[しやくしょ]に電話[でんわ]しなければなりません。"
+    translationVi: "Trường hợp muốn bỏ đồ lớn thì phải gọi điện đến toà thị chính trước."
+  - key: ja.sentence.final.n4.l03.8
+    status: reviewed
+    source: ai
+    text: "電話をすると、いくらかかるか教えてくれます。"
+    reading: "でんわをすると、いくらかかるかおしえてくれます。"
+    furigana: "電話[でんわ]をすると、いくらかかるか教[おし]えてくれます。"
+    translationVi: "Gọi đến thì họ sẽ cho biết hết bao nhiêu tiền."
+  - key: ja.sentence.final.n4.l03.9
+    status: reviewed
+    source: ai
+    text: "分からないことがあれば、いつでも受付に聞いてください。"
+    reading: "わからないことがあれば、いつでもうけつけにきいてください。"
+    furigana: "分[わ]からないことがあれば、いつでも受付[うけつけ]に聞[き]いてください。"
+    translationVi: "Nếu có điều gì không rõ, cứ hỏi quầy lễ tân bất cứ lúc nào."
+  - key: ja.sentence.final.n4.l04.1
+    status: reviewed
+    source: ai
+    text: "先生、お元気ですか。日本に来て、もう六か月になりました。"
+    reading: "せんせい、おげんきですか。にほんにきて、もうろっかげつになりました。"
+    furigana: "先生[せんせい]、お元気[げんき]ですか。日本[にほん]に来[き]て、もう六[ろっ]か月[げつ]になりました。"
+    translationVi: "Cô có khoẻ không ạ? Em sang Nhật đã được sáu tháng rồi."
+  - key: ja.sentence.final.n4.l04.2
+    status: reviewed
+    source: ai
+    text: "初めは、店員の話が速すぎて、何を言っているか分かりませんでした。"
+    reading: "はじめは、てんいんのはなしがはやすぎて、なにをいっているかわかりませんでした。"
+    furigana: "初[はじ]めは、店員[てんいん]の話[はなし]が速[はや]すぎて、何[なに]を言[い]っているか分[わ]かりませんでした。"
+    translationVi: "Lúc đầu nhân viên cửa hàng nói nhanh quá, em không hiểu họ nói gì."
+  - key: ja.sentence.final.n4.l04.3
+    status: reviewed
+    source: ai
+    text: "でも、毎日ニュースを聞くようにしていたら、だんだん分かるようになりました。"
+    reading: "でも、まいにちニュースをきくようにしていたら、だんだんわかるようになりました。"
+    furigana: "でも、毎日[まいにち]ニュースを聞[き]くようにしていたら、だんだん分[わ]かるようになりました。"
+    translationVi: "Nhưng ngày nào em cũng cố nghe tin tức nên dần dần đã hiểu được."
+  - key: ja.sentence.final.n4.l04.4
+    status: reviewed
+    source: ai
+    text: "今は、駅の近くの喫茶店で働いています。"
+    reading: "いまは、えきのちかくのきっさてんではたらいています。"
+    furigana: "今[いま]は、駅[えき]の近[ちか]くの喫茶店[きっさてん]で働[はたら]いています。"
+    translationVi: "Bây giờ em đang làm ở quán cà phê gần ga."
+  - key: ja.sentence.final.n4.l04.5
+    status: reviewed
+    source: ai
+    text: "先週、外国人のお客さんに道を聞かれて、日本語で教えることができました。"
+    reading: "せんしゅう、がいこくじんのおきゃくさんにみちをきかれて、にほんごでおしえることができました。"
+    furigana: "先週[せんしゅう]、外国人[がいこくじん]のお客[きゃく]さんに道[みち]を聞[き]かれて、日本語[にほんご]で教[おし]えることができました。"
+    translationVi: "Tuần trước em được một vị khách nước ngoài hỏi đường và đã chỉ được bằng tiếng Nhật."
+  - key: ja.sentence.final.n4.l04.6
+    status: reviewed
+    source: ai
+    text: "とてもうれしかったので、国の母にすぐ電話しました。"
+    reading: "とてもうれしかったので、くにのははにすぐでんわしました。"
+    furigana: "とてもうれしかったので、国[くに]の母[はは]にすぐ電話[でんわ]しました。"
+    translationVi: "Em vui quá nên gọi ngay cho mẹ ở quê."
+  - key: ja.sentence.final.n4.l04.7
+    status: reviewed
+    source: ai
+    text: "来年の三月に、大学の試験を受けるつもりです。"
+    reading: "らいねんのさんがつに、だいがくのしけんをうけるつもりです。"
+    furigana: "来年[らいねん]の三月[さんがつ]に、大学[だいがく]の試験[しけん]を受[う]けるつもりです。"
+    translationVi: "Tháng Ba sang năm em định thi vào đại học."
+  - key: ja.sentence.final.n4.l04.8
+    status: reviewed
+    source: ai
+    text: "漢字はまだ難しいので、寝る前に十個覚えることにしています。"
+    reading: "かんじはまだむずかしいので、ねるまえにじゅっこおぼえることにしています。"
+    furigana: "漢字[かんじ]はまだ難[むずか]しいので、寝[ね]る前[まえ]に十個[じゅっこ]覚[おぼ]えることにしています。"
+    translationVi: "Chữ Hán với em vẫn còn khó nên em đặt lệ trước khi ngủ học thuộc mười chữ."
+  - key: ja.sentence.final.n4.l04.9
+    status: reviewed
+    source: ai
+    text: "夏休みに国へ帰ったら、先生に会いに行ってもいいですか。"
+    reading: "なつやすみにくにへかえったら、せんせいにあいにいってもいいですか。"
+    furigana: "夏休[なつやす]みに国[くに]へ帰[かえ]ったら、先生[せんせい]に会[あ]いに行[い]ってもいいですか。"
+    translationVi: "Nghỉ hè về nước, em đến thăm cô được không ạ?"
+passages:
+  - key: ja.passage.n4.u20.l01
+    lesson: ja.n4.u20.l01
+    kind: listening
+    title: "Thông báo"
+    gist:
+      - "Thông báo về một buổi tập ứng phó động đất"
+      - "Báo tin vừa có động đất và yêu cầu mọi người về nhà"
+      - "Hướng dẫn cách dùng thang máy mới của toà nhà"
+      - "Thông báo bãi đỗ xe đóng cửa để sửa chữa"
+    question: "Khi chuông kêu thì ra ngoài bằng cách nào?"
+    answers: ["Đi cầu thang bộ", "Đi thang máy gần nhất", "Đợi có người đến đón"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.final.n4.l01.1 }
+      - { sentence: ja.sentence.final.n4.l01.2 }
+      - { sentence: ja.sentence.final.n4.l01.3 }
+      - { sentence: ja.sentence.final.n4.l01.4 }
+      - { sentence: ja.sentence.final.n4.l01.5 }
+      - { sentence: ja.sentence.final.n4.l01.6 }
+      - { sentence: ja.sentence.final.n4.l01.7 }
+      - { sentence: ja.sentence.final.n4.l01.8 }
+  - key: ja.passage.n4.u20.l02
+    lesson: ja.n4.u20.l02
+    kind: listening
+    title: "Lời nhắn điện thoại"
+    gist:
+      - "Suzuki bị kẹt tàu và nhờ đồng nghiệp giúp"
+      - "Suzuki kể chuyến du lịch Osaka với đồng nghiệp"
+      - "Suzuki xin nghỉ làm vì bị tai nạn ở Osaka"
+      - "Suzuki báo cuộc họp hôm nay đã xong sớm"
+    question: "Người nghe cần chuẩn bị gì cho cuộc họp?"
+    answers: ["Mười bản sao tài liệu", "Một vé tàu cao tốc mới", "Phòng họp ở gần nhà ga"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.final.n4.l02.1 }
+      - { sentence: ja.sentence.final.n4.l02.2 }
+      - { sentence: ja.sentence.final.n4.l02.3 }
+      - { sentence: ja.sentence.final.n4.l02.4 }
+      - { sentence: ja.sentence.final.n4.l02.5 }
+      - { sentence: ja.sentence.final.n4.l02.6 }
+      - { sentence: ja.sentence.final.n4.l02.7 }
+      - { sentence: ja.sentence.final.n4.l02.8 }
+  - key: ja.passage.n4.u20.l03
+    lesson: ja.n4.u20.l03
+    kind: reading
+    title: "Tờ thông báo"
+    gist:
+      - "Quy định mới về việc đổ rác"
+      - "Cách nuôi mèo và chim trong khu nhà"
+      - "Lịch dọn dẹp chung của những người trong khu nhà"
+      - "Lý do khu nhà không nhận báo và tạp chí cũ"
+    question: "Muốn bỏ một cái bàn lớn thì trước tiên phải làm gì?"
+    answers: ["Gọi điện đến toà thị chính", "Để ra ngoài từ tối hôm trước", "Rửa sạch rồi để ra vào thứ Tư"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.final.n4.l03.1 }
+      - { sentence: ja.sentence.final.n4.l03.2 }
+      - { sentence: ja.sentence.final.n4.l03.3 }
+      - { sentence: ja.sentence.final.n4.l03.4 }
+      - { sentence: ja.sentence.final.n4.l03.5 }
+      - { sentence: ja.sentence.final.n4.l03.6 }
+      - { sentence: ja.sentence.final.n4.l03.7 }
+      - { sentence: ja.sentence.final.n4.l03.8 }
+      - { sentence: ja.sentence.final.n4.l03.9 }
+  - key: ja.passage.n4.u20.l04
+    lesson: ja.n4.u20.l04
+    kind: reading
+    title: "Lá thư"
+    gist:
+      - "Kể cuộc sống ở Nhật và dự định sắp tới"
+      - "Xin cô giáo viết thư giới thiệu vào đại học"
+      - "Kể một ngày làm việc vất vả ở quán cà phê"
+      - "Mời cô giáo sang Nhật chơi vào kỳ nghỉ hè"
+    question: "Nhờ đâu người viết nghe hiểu tốt hơn?"
+    answers: ["Ngày nào cũng nghe tin tức", "Hay gọi điện cho mẹ ở quê", "Học chữ Hán trước khi ngủ"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: ja.sentence.final.n4.l04.1 }
+      - { sentence: ja.sentence.final.n4.l04.2 }
+      - { sentence: ja.sentence.final.n4.l04.3 }
+      - { sentence: ja.sentence.final.n4.l04.4 }
+      - { sentence: ja.sentence.final.n4.l04.5 }
+      - { sentence: ja.sentence.final.n4.l04.6 }
+      - { sentence: ja.sentence.final.n4.l04.7 }
+      - { sentence: ja.sentence.final.n4.l04.8 }
+      - { sentence: ja.sentence.final.n4.l04.9 }

@@ -257,7 +257,13 @@ public class LearningService {
         int newCards = 0;
         if (!state.isDone()) {
             int limit = accountService.getProfile(userId).dailyNewItems();
-            if (srsService.newCardsToday(userId) >= limit) {
+            // A review or an assessment adds nothing to the reviews, so the limit does not hold it.
+            boolean teaches =
+                    !(lesson.kana().isEmpty()
+                            && lesson.words().isEmpty()
+                            && lesson.characters().isEmpty()
+                            && lesson.grammar().isEmpty());
+            if (teaches && srsService.newCardsToday(userId) >= limit) {
                 throw new ConflictException(
                         "Daily new-item limit reached (" + limit + "); come back tomorrow");
             }
