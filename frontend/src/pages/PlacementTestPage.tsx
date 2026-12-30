@@ -68,7 +68,7 @@ export function PlacementTestPage() {
                 : 'Tốt lắm, bạn bỏ qua khoá này và học khoá tiếp theo.'
               : isKana
                 ? 'Mình bắt đầu từ khoá Kana nhé. Phần đã biết bạn sẽ qua rất nhanh.'
-                : 'Mình bắt đầu từ đầu nhé. Phần đã biết bạn sẽ qua rất nhanh.'}
+                : 'Mình bắt đầu từ đầu nhé. Chương nào đã biết, bạn làm bài kiểm tra của chương đó để bỏ qua.'}
           </p>
           <ul className="w-full text-base text-slate-700 dark:text-slate-200">
             {done?.parts.map((p) => (

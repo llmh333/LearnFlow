@@ -345,6 +345,8 @@ public class LearningService {
                                     new ArrayList<>(
                                             u.lessons().stream()
                                                     .filter(l -> unfinished.contains(l.id()))
+                                                    // A closing assessment (D123) stays unseen.
+                                                    .filter(l -> l.itemCount() > 0)
                                                     .toList());
                             Collections.shuffle(left, random);
                             return left.stream().limit(COURSE_TEST_LESSONS_PER_UNIT);
@@ -360,11 +362,35 @@ public class LearningService {
                         lessons.stream().flatMap(l -> l.grammar().stream()).toList()));
     }
 
-    /** Skips every unfinished lesson of a course after a passed placement test (D32). */
+    /**
+     * Skips every unfinished lesson of a course after a passed placement test (D32), and of the
+     * courses before it, or Today would send the learner back there (D124).
+     */
     public TestOutResponse testOutCourse(
             Long userId, String courseKey, int score, Integer durationSeconds) {
         Loaded loaded = load(userId, curriculumService.getCourse(courseKey));
-        return testOut(userId, loaded, unfinishedLessons(loaded), score, durationSeconds);
+        TestOutResponse result =
+                testOut(userId, loaded, unfinishedLessons(loaded), score, durationSeconds);
+        if (result.passed()) {
+            curriculumService.listCourses(loaded.course().language()).stream()
+                    .takeWhile(c -> !c.key().equals(courseKey))
+                    .forEach(earlier -> skipWithoutCards(userId, earlier, score));
+        }
+        return result;
+    }
+
+    /** The test did not ask about these lessons one by one, so they add nothing to the reviews. */
+    private void skipWithoutCards(Long userId, CourseResponse course, int score) {
+        Instant now = Instant.now(clock);
+        Loaded loaded = load(userId, course);
+        course.units().stream()
+                .flatMap(u -> u.lessons().stream())
+                .filter(l -> !loaded.states().get(l.id()).isDone())
+                .forEach(l -> {
+                    LessonProgress progress = findOrStart(userId, l.id(), now);
+                    progress.testOut(score, now);
+                    progressRepository.save(progress);
+                });
     }
 
     /** Lessons of the course not completed or tested out yet; 409 when there are none. */

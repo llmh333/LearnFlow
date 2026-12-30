@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { OnboardingPage } from './OnboardingPage'
 import { useUiStore } from '@/stores/uiStore'
@@ -24,10 +24,9 @@ vi.mock('@/hooks/useLanguages', () => ({
   useLanguages: () => ({ data: enabled }),
 }))
 
-let n5Units: unknown[] = []
-vi.mock('@/hooks/useLearning', () => ({
-  useCourseProgress: () => ({ data: { units: n5Units } }),
-}))
+function PlacementStub() {
+  return <div>Placement page{useLocation().search}</div>
+}
 
 function renderOnboarding() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -37,7 +36,7 @@ function renderOnboarding() {
         <Routes>
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/today" element={<div>Today page</div>} />
-          <Route path="/placement" element={<div>Placement page</div>} />
+          <Route path="/placement" element={<PlacementStub />} />
         </Routes>
       </MemoryRouter>
     </QueryClientProvider>,
@@ -59,7 +58,6 @@ describe('OnboardingPage', () => {
     mutate.mockClear()
     useUiStore.setState({ isOnboarded: false })
     enabled = [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }]
-    n5Units = []
   })
 
   it('offers only enabled languages; English and Chinese are coming soon', () => {
@@ -116,17 +114,16 @@ describe('OnboardingPage', () => {
     expect(screen.getByText('Today page')).toBeInTheDocument()
   })
 
-  it('offers the N5 check only once N5 has all its units', () => {
-    renderOnboarding()
-    next()
-    expect(screen.getByRole('button', { name: /đã đọc được kana/i })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /đã học n5/i })).toBeNull()
-  })
-
   it('sends a learner who knows N5 to the N5 placement test', () => {
-    n5Units = new Array(11).fill({})
     renderOnboarding()
     answer(/đã học n5/i, /^5 phút/i)
-    expect(screen.getByText('Placement page')).toBeInTheDocument()
+    expect(screen.getByText('Placement page?course=ja.course.n5')).toBeInTheDocument()
+  })
+
+  it('sends a learner who knows A1 to the A1 placement test', () => {
+    enabled = [{ id: 4, code: 'en', name: 'English', speechLocale: 'en-US' }]
+    renderOnboarding()
+    answer(/đã học a1/i, /^5 phút/i)
+    expect(screen.getByText('Placement page?course=en.course.a1')).toBeInTheDocument()
   })
 })

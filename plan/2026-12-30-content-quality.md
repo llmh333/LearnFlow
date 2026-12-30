@@ -49,6 +49,7 @@
 - [x] Nghe từ dễ nhầm cho cả từ có dạng viết Kanji khi chúng khác nhau ở độ dài hoặc âm ngắt.
 - [x] Đoạn nghe trước khi đọc: ẩn chữ tới khi trả lời xong.
 - [x] Xếp lớp và bài kiểm tra: ghi rõ kỹ năng chưa đánh giá khi tắt phần Nghe.
+- [x] Xếp lớp A1 cho người đã học tiếng Anh, không lấy câu của chương đánh giá cuối khoá vào đề xếp lớp (D124).
 - [x] Phương án đúng không dài nhất quá mức ngẫu nhiên: test CI theo khoá.
 - [x] Nhiệm vụ cuối chương: ẩn dữ kiện chỉ được xem sau khi nghe.
 - [x] Từ đơn lẻ trong bài (作る ở N5 U10 L02, bài A1 U06 L03) vẫn có câu hỏi: câu điền khuyết viết sẵn chứa từ đó (Q4); lần ôn
@@ -96,7 +97,7 @@ Mỗi khoá một PR: duyệt lại mọi unit (kể cả 17 unit "Giữ"), làm
 
 ### Kết quả (2026-12-30)
 
-PR: #236, #237, #238, #239, #240, #241, #242, #243. Khoá học nay có 76 chương, 353 bài, 3.693 câu mẫu, 292 đoạn.
+PR: #236, #237, #238, #239, #240, #241, #242, #243, và PR xếp lớp (D124). Khoá học nay có 76 chương, 353 bài, 3.693 câu mẫu, 292 đoạn.
 
 **NO-GO cho việc mở bán gói 59.000đ.** Lỗi học liệu và lỗi chấm trong báo cáo đã xử lý xong, nhưng còn ba việc chặn:
 
