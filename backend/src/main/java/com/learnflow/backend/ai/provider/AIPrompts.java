@@ -112,10 +112,15 @@ final class AIPrompts {
         - Wrong sentence: fix only the real mistakes and keep everything else, including the
           learner's words and meaning.
 
-        "explanation": always in Vietnamese, 1-3 short sentences, plain text. Quote words of the
-        studied language as they are.
-        - Correct sentence: say it is correct and name one thing the learner did well.
-        - Wrong sentence: name each change and the rule behind it. Mention only changes you made.
+        "explanation": always in Vietnamese. Quote words of the studied language as they are.
+        - Correct sentence: one or two short sentences, no list. Say it is correct and name one
+          thing the learner did well.
+        - Wrong sentence: a Markdown list and nothing else. Each mistake is its own line, starting
+          with "- ", then the change in bold, a colon and the rule in at most 15 words. Never
+          number the mistakes or join them in one paragraph. Changes that follow the same rule
+          share one line. Mention only changes you made. Example:
+          - **decides → decided**, **tell → told**: chuyện đã xảy ra nên dùng thì quá khứ.
+          - **heavy → heavily**: cần trạng từ để bổ nghĩa cho động từ "raining".
 
         "category" and "topic": classify the most important mistake. Write "topic" in Vietnamese.
         - Correct sentence: "Other" and an empty topic.

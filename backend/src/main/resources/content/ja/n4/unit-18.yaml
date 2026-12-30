@@ -1,0 +1,962 @@
+# N4 unit 18. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u18
+    course: ja.course.n4
+    position: 18
+    title: "Kính ngữ"
+    description: "Nói tôn trọng người nghe và nói khiêm nhường về mình trong công ty, cửa hàng."
+    canDo:
+      - "Hiểu được lời nhân viên: 「何になさいますか」「こちらでお待ちください」."
+      - "Nói tôn trọng về người trên được: 「社長はもうお帰りになりました」."
+      - "Giới thiệu được mình một cách khiêm nhường: 「マイと申します。ベトナムから参りました」."
+    task:
+      steps:
+        - "Bạn gặp khách hàng lần đầu. Chào khiêm nhường: tên và nước bạn đến."
+        - "Đồng nghiệp hỏi giám đốc còn ở công ty không. Nói giám đốc đã về rồi (tôn trọng)."
+        - "Đề nghị xách hành lý giúp khách."
+      model:
+        - ja.sentence.task.n4.u18.1
+        - ja.sentence.task.n4.u18.2
+        - ja.sentence.task.n4.u18.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u18.l01
+        title: "Mời quý khách dùng"
+        status: reviewed
+        items:
+          - ja.word.kaigishitsu
+          - ja.word.irassharu
+          - ja.word.meshiagaru
+          - ja.word.ossharu
+          - ja.word.nasaru
+          - ja.word.goranninaru
+          - ja.word.sama
+          - ja.word.gozonji
+          - ja.word.keigo
+          - ja.kanji.室
+          - ja.kanji.品
+          - ja.grammar.sonkeigo-toku
+          - ja.sentence.n4.u18.l01.1
+          - ja.sentence.n4.u18.l01.2
+          - ja.sentence.n4.u18.l01.3
+          - ja.sentence.n4.u18.l01.4
+          - ja.sentence.n4.u18.l01.5
+          - ja.sentence.n4.u18.l01.6
+          - ja.sentence.n4.u18.l01.7
+      - key: ja.n4.u18.l02
+        title: "Xin quý khách đợi"
+        status: reviewed
+        items:
+          - ja.word.youshi
+          - ja.word.kinyuu
+          - ja.word.riyou
+          - ja.word.shoushou
+          - ja.word.kakunin
+          - ja.word.heiten
+          - ja.word.kaiten
+          - ja.kanji.堂
+          - ja.kanji.待
+          - ja.grammar.o-ni-narimasu
+          - ja.grammar.o-kudasai
+          - ja.sentence.n4.u18.l02.1
+          - ja.sentence.n4.u18.l02.2
+          - ja.sentence.n4.u18.l02.3
+          - ja.sentence.n4.u18.l02.4
+          - ja.sentence.n4.u18.l02.5
+          - ja.sentence.n4.u18.l02.6
+          - ja.sentence.n4.u18.l02.7
+      - key: ja.n4.u18.l03
+        title: "Tôi tên là…"
+        status: reviewed
+        items:
+          - ja.word.mousu
+          - ja.word.mairu
+          - ja.word.itasu
+          - ja.word.oru
+          - ja.word.haiken
+          - ja.word.ukagau
+          - ja.word.itadaku
+          - ja.word.omenikakaru
+          - ja.kanji.京
+          - ja.kanji.明
+          - ja.grammar.kenjougo-toku
+          - ja.sentence.n4.u18.l03.1
+          - ja.sentence.n4.u18.l03.2
+          - ja.sentence.n4.u18.l03.3
+          - ja.sentence.n4.u18.l03.4
+          - ja.sentence.n4.u18.l03.5
+          - ja.sentence.n4.u18.l03.6
+          - ja.sentence.n4.u18.l03.7
+      - key: ja.n4.u18.l04
+        title: "Để tôi giúp ạ"
+        status: reviewed
+        items:
+          - ja.word.mono-2
+          - ja.word.robii
+          - ja.word.nittei
+          - ja.word.kakari
+          - ja.word.shiharai
+          - ja.word.genkin
+          - ja.word.ryoushuusho
+          - ja.word.ojigi
+          - ja.word.moushiwakearimasen
+          - ja.word.gozaimasu
+          - ja.kanji.場
+          - ja.kanji.死
+          - ja.grammar.o-shimasu
+          - ja.grammar.de-gozaimasu
+          - ja.sentence.n4.u18.l04.1
+          - ja.sentence.n4.u18.l04.2
+          - ja.sentence.n4.u18.l04.3
+          - ja.sentence.n4.u18.l04.4
+          - ja.sentence.n4.u18.l04.5
+          - ja.sentence.n4.u18.l04.6
+          - ja.sentence.n4.u18.l04.7
+grammar:
+  - key: ja.grammar.sonkeigo-toku
+    status: reviewed
+    source: ai
+    pattern: "いらっしゃいます／召し上がります／おっしゃいます／なさいます／ご覧になります"
+    meaningVi: "(động từ tôn trọng đặc biệt)"
+    explanationVi: "Dùng cho việc làm của người nghe hoặc người trên, không dùng cho mình: いる・行く・来る → いらっしゃいます; 食べる・飲む → 召し上がります; 言う → おっしゃいます; する → なさいます; 見る → ご覧になります; 知っている → ご存じです."
+    level: n4
+    examples:
+      - ja.sentence.n4.u18.l01.1
+      - ja.sentence.n4.u18.l01.2
+      - ja.sentence.n4.u18.l01.3
+      - ja.sentence.n4.u18.l01.4
+  - key: ja.grammar.o-ni-narimasu
+    status: reviewed
+    source: ai
+    pattern: "お V ます-bỏ に なります"
+    meaningVi: "(người trên) V"
+    explanationVi: "Cách tôn trọng chung cho hầu hết động từ: 帰る → お帰りになります, 読む → お読みになります. Động từ đã có dạng đặc biệt (行く, 食べる, する…) thì dùng dạng đặc biệt. Thể bị động cũng có thể mang nghĩa tôn trọng: 読まれます."
+    level: n4
+    examples:
+      - ja.sentence.n4.u18.l02.1
+      - ja.sentence.n4.u18.l02.2
+  - key: ja.grammar.o-kudasai
+    status: reviewed
+    source: ai
+    pattern: "お V ます-bỏ ください ・ ご N ください"
+    meaningVi: "xin mời V"
+    explanationVi: "Lịch sự hơn 〜てください, hay gặp ở cửa hàng, nhà ga: お待ちください, お座りください. Danh từ + する gốc Hán: ご記入ください, ご利用ください."
+    level: n4
+    examples:
+      - ja.sentence.n4.u18.l02.3
+      - ja.sentence.n4.u18.l02.4
+      - ja.sentence.n4.u18.l02.5
+  - key: ja.grammar.kenjougo-toku
+    status: reviewed
+    source: ai
+    pattern: "申します／参ります／いたします／おります／伺います／いただきます／拝見します"
+    meaningVi: "(động từ khiêm nhường đặc biệt)"
+    explanationVi: "Hạ mình xuống, dùng cho việc của mình hoặc người phe mình (kể cả sếp mình khi nói với khách): 言う → 申します; 行く・来る → 参ります; する → いたします; いる → おります; 聞く, đến thăm → 伺います; 食べる・もらう → いただきます; 見る → 拝見します."
+    level: n4
+    examples:
+      - ja.sentence.n4.u18.l03.1
+      - ja.sentence.n4.u18.l03.3
+      - ja.sentence.n4.u18.l03.4
+      - ja.sentence.n4.u18.l03.5
+  - key: ja.grammar.o-shimasu
+    status: reviewed
+    source: ai
+    pattern: "お V ます-bỏ します ・ ご N します"
+    meaningVi: "(tôi) xin V giúp ạ"
+    explanationVi: "Việc mình làm cho người nghe: お持ちします, お送りします, ご案内します, ご説明します. Chỉ dùng khi việc đó có liên quan tới người nghe; 毎朝お起きします là sai. Càng lịch sự: お持ちいたします."
+    level: n4
+    examples:
+      - ja.sentence.n4.u18.l04.1
+      - ja.sentence.n4.u18.l04.2
+      - ja.sentence.n4.u18.l04.3
+  - key: ja.grammar.de-gozaimasu
+    status: reviewed
+    source: ai
+    pattern: "N で ございます ・ N が ございます"
+    meaningVi: "là N ạ ／ có N ạ"
+    explanationVi: "Cách nói rất lịch sự của です và あります, nhân viên hay dùng với khách: 受付でございます, 二階にございます."
+    level: n4
+    examples:
+      - ja.sentence.n4.u18.l04.4
+      - ja.sentence.n4.u18.l04.5
+sentences:
+  - key: ja.sentence.task.n4.u18.1
+    status: reviewed
+    source: ai
+    text: "マイと申します。ベトナムから参りました。"
+    reading: "マイともうします。ベトナムからまいりました。"
+    furigana: "マイと申[もう]します。ベトナムから参[まい]りました。"
+    translationVi: "Tôi tên là Mai. Tôi đến từ Việt Nam."
+  - key: ja.sentence.task.n4.u18.2
+    status: reviewed
+    source: ai
+    text: "社長はもうお帰りになりました。"
+    reading: "しゃちょうはもうおかえりになりました。"
+    furigana: "社長[しゃちょう]はもうお帰[かえ]りになりました。"
+    translationVi: "Giám đốc đã về rồi ạ."
+  - key: ja.sentence.task.n4.u18.3
+    status: reviewed
+    source: ai
+    text: "お荷物をお持ちします。"
+    reading: "おにもつをおもちします。"
+    furigana: "お荷物[にもつ]をお持[も]ちします。"
+    translationVi: "Để tôi xách hành lý ạ."
+  - key: ja.sentence.n4.u18.l01.1
+    status: reviewed
+    source: ai
+    text: "社長は会議室にいらっしゃいます。"
+    reading: "しゃちょうはかいぎしつにいらっしゃいます。"
+    furigana: "社長[しゃちょう]は会議室[かいぎしつ]にいらっしゃいます。"
+    translationVi: "Giám đốc đang ở phòng họp ạ."
+  - key: ja.sentence.n4.u18.l01.2
+    status: reviewed
+    source: ai
+    text: "何を召し上がりますか。"
+    reading: "なにをめしあがりますか。"
+    furigana: "何[なに]を召[め]し上[あ]がりますか。"
+    translationVi: "Quý khách dùng gì ạ?"
+  - key: ja.sentence.n4.u18.l01.3
+    status: reviewed
+    source: ai
+    text: "先生は明日休みだとおっしゃいました。"
+    reading: "せんせいはあしたやすみだとおっしゃいました。"
+    furigana: "先生[せんせい]は明日[あした]休[やす]みだとおっしゃいました。"
+    translationVi: "Thầy nói ngày mai nghỉ ạ."
+  - key: ja.sentence.n4.u18.l01.4
+    status: reviewed
+    source: ai
+    text: "週末は何をなさいますか。"
+    reading: "しゅうまつはなにをなさいますか。"
+    furigana: "週末[しゅうまつ]は何[なに]をなさいますか。"
+    translationVi: "Cuối tuần anh chị làm gì ạ?"
+  - key: ja.sentence.n4.u18.l01.5
+    status: reviewed
+    source: ai
+    text: "この映画をご覧になりましたか。"
+    reading: "このえいがをごらんになりましたか。"
+    furigana: "この映画[えいが]をご覧[らん]になりましたか。"
+    translationVi: "Anh chị đã xem bộ phim này chưa ạ?"
+  - key: ja.sentence.n4.u18.l01.6
+    status: reviewed
+    source: ai
+    text: "この店をご存じですか。"
+    reading: "このみせをごぞんじですか。"
+    furigana: "この店[みせ]をご存[ぞん]じですか。"
+    translationVi: "Anh chị có biết quán này không ạ?"
+  - key: ja.sentence.n4.u18.l01.7
+    status: reviewed
+    source: ai
+    text: "敬語は難しいですが、大切です。"
+    reading: "けいごはむずかしいですが、たいせつです。"
+    furigana: "敬語[けいご]は難[むずか]しいですが、大切[たいせつ]です。"
+    translationVi: "Kính ngữ khó nhưng quan trọng."
+  - key: ja.sentence.n4.u18.l01.p1
+    status: reviewed
+    source: ai
+    text: "山田様、コーヒーを召し上がりますか。"
+    reading: "やまださま、コーヒーをめしあがりますか。"
+    furigana: "山田様[やまださま]、コーヒーを召[め]し上[あ]がりますか。"
+    translationVi: "Ngài Yamada có dùng cà phê không ạ?"
+  - key: ja.sentence.n4.u18.l01.p2
+    status: reviewed
+    source: ai
+    text: "ありがとうございます。鈴木さんはいらっしゃいますか。"
+    reading: "ありがとうございます。すずきさんはいらっしゃいますか。"
+    furigana: "ありがとうございます。鈴木[すずき]さんはいらっしゃいますか。"
+    translationVi: "Cảm ơn cô. Suzuki có ở đây không ạ?"
+  - key: ja.sentence.n4.u18.l01.p3
+    status: reviewed
+    source: ai
+    text: "はい、もうすぐ来ます。新しい商品をご覧になりましたか。"
+    reading: "はい、もうすぐきます。あたらしいしょうひんをごらんになりましたか。"
+    furigana: "はい、もうすぐ来[き]ます。新[あたら]しい商品[しょうひん]をご覧[らん]になりましたか。"
+    translationVi: "Vâng, sắp đến rồi ạ. Ngài đã xem sản phẩm mới chưa ạ?"
+  - key: ja.sentence.n4.u18.l01.p4
+    status: reviewed
+    source: ai
+    text: "いいえ、まだです。見せてください。"
+    reading: "いいえ、まだです。みせてください。"
+    furigana: "いいえ、まだです。見[み]せてください。"
+    translationVi: "Chưa. Cho tôi xem nhé."
+  - key: ja.sentence.n4.u18.l02.1
+    status: reviewed
+    source: ai
+    text: "部長はもうお帰りになりました。"
+    reading: "ぶちょうはもうおかえりになりました。"
+    furigana: "部長[ぶちょう]はもうお帰[かえ]りになりました。"
+    translationVi: "Trưởng phòng đã về rồi ạ."
+  - key: ja.sentence.n4.u18.l02.2
+    status: reviewed
+    source: ai
+    text: "この新聞をお読みになりますか。"
+    reading: "このしんぶんをおよみになりますか。"
+    furigana: "この新聞[しんぶん]をお読[よ]みになりますか。"
+    translationVi: "Anh chị có đọc tờ báo này không ạ?"
+  - key: ja.sentence.n4.u18.l02.3
+    status: reviewed
+    source: ai
+    text: "少々お待ちください。"
+    reading: "しょうしょうおまちください。"
+    furigana: "少々[しょうしょう]お待[ま]ちください。"
+    translationVi: "Xin quý khách đợi một chút."
+  - key: ja.sentence.n4.u18.l02.4
+    status: reviewed
+    source: ai
+    text: "この用紙にお名前をご記入ください。"
+    reading: "このようしにおなまえをごきにゅうください。"
+    furigana: "この用紙[ようし]にお名前[なまえ]をご記入[きにゅう]ください。"
+    translationVi: "Xin điền tên vào mẫu này ạ."
+  - key: ja.sentence.n4.u18.l02.5
+    status: reviewed
+    source: ai
+    text: "エレベーターをご利用ください。"
+    reading: "エレベーターをごりようください。"
+    furigana: "エレベーターをご利用[りよう]ください。"
+    translationVi: "Xin mời dùng thang máy."
+  - key: ja.sentence.n4.u18.l02.6
+    status: reviewed
+    source: ai
+    text: "この店は十時に開店して、九時に閉店します。"
+    reading: "このみせはじゅうじにかいてんして、くじにへいてんします。"
+    furigana: "この店[みせ]は十時[じゅうじ]に開店[かいてん]して、九時[くじ]に閉店[へいてん]します。"
+    translationVi: "Cửa hàng này mở lúc mười giờ và đóng lúc chín giờ."
+  - key: ja.sentence.n4.u18.l02.7
+    status: reviewed
+    source: ai
+    text: "もう一度、時間を確認してください。"
+    reading: "もういちど、じかんをかくにんしてください。"
+    furigana: "もう一度[いちど]、時間[じかん]を確認[かくにん]してください。"
+    translationVi: "Hãy kiểm tra lại giờ một lần nữa."
+  - key: ja.sentence.n4.u18.l02.p1
+    status: reviewed
+    source: ai
+    text: "お名前をこちらにご記入ください。"
+    reading: "おなまえをこちらにごきにゅうください。"
+    furigana: "お名前[なまえ]をこちらにご記入[きにゅう]ください。"
+    translationVi: "Xin quý khách điền tên vào đây ạ."
+  - key: ja.sentence.n4.u18.l02.p2
+    status: reviewed
+    source: ai
+    text: "はい。朝ご飯は何時からですか。"
+    reading: "はい。あさごはんはなんじからですか。"
+    furigana: "はい。朝[あさ]ご飯[はん]は何時[なんじ]からですか。"
+    translationVi: "Vâng. Bữa sáng bắt đầu từ mấy giờ?"
+  - key: ja.sentence.n4.u18.l02.p3
+    status: reviewed
+    source: ai
+    text: "七時からです。一階の食堂をご利用ください。"
+    reading: "しちじからです。いっかいのしょくどうをごりようください。"
+    furigana: "七時[しちじ]からです。一階[いっかい]の食堂[しょくどう]をご利用[りよう]ください。"
+    translationVi: "Từ bảy giờ ạ. Mời quý khách dùng nhà ăn ở tầng một."
+  - key: ja.sentence.n4.u18.l02.p4
+    status: reviewed
+    source: ai
+    text: "分かりました。部屋の鍵は？"
+    reading: "わかりました。へやのかぎは？"
+    furigana: "分[わ]かりました。部屋[へや]の鍵[かぎ]は？"
+    translationVi: "Tôi hiểu rồi. Còn chìa khoá phòng?"
+  - key: ja.sentence.n4.u18.l02.p5
+    status: reviewed
+    source: ai
+    text: "すぐ用意します。あちらにお座りになって、少々お待ちください。"
+    reading: "すぐよういします。あちらにおすわりになって、しょうしょうおまちください。"
+    furigana: "すぐ用意[ようい]します。あちらにお座[すわ]りになって、少々[しょうしょう]お待[ま]ちください。"
+    translationVi: "Tôi chuẩn bị ngay ạ. Mời quý khách ngồi đằng kia và đợi một chút."
+  - key: ja.sentence.n4.u18.l03.1
+    status: reviewed
+    source: ai
+    text: "ベトナムから参りました、マイと申します。"
+    reading: "ベトナムからまいりました、マイともうします。"
+    furigana: "ベトナムから参[まい]りました、マイと申[もう]します。"
+    translationVi: "Tôi là Mai, đến từ Việt Nam."
+  - key: ja.sentence.n4.u18.l03.2
+    status: reviewed
+    source: ai
+    text: "明日、三時に伺います。"
+    reading: "あした、さんじにうかがいます。"
+    furigana: "明日[あした]、三時[さんじ]に伺[うかが]います。"
+    translationVi: "Ngày mai tôi sẽ đến lúc ba giờ ạ."
+  - key: ja.sentence.n4.u18.l03.3
+    status: reviewed
+    source: ai
+    text: "後で私が連絡いたします。"
+    reading: "あとでわたしがれんらくいたします。"
+    furigana: "後[あと]で私[わたし]が連絡[れんらく]いたします。"
+    translationVi: "Lát nữa tôi sẽ liên lạc ạ."
+  - key: ja.sentence.n4.u18.l03.4
+    status: reviewed
+    source: ai
+    text: "お手紙を拝見しました。"
+    reading: "おてがみをはいけんしました。"
+    furigana: "お手紙[てがみ]を拝見[はいけん]しました。"
+    translationVi: "Tôi đã đọc thư của anh chị ạ."
+  - key: ja.sentence.n4.u18.l03.5
+    status: reviewed
+    source: ai
+    text: "父は今、大阪におります。"
+    reading: "ちちはいま、おおさかにおります。"
+    furigana: "父[ちち]は今[いま]、大阪[おおさか]におります。"
+    translationVi: "Bố tôi hiện ở Osaka ạ."
+  - key: ja.sentence.n4.u18.l03.6
+    status: reviewed
+    source: ai
+    text: "お目にかかれて、うれしいです。"
+    reading: "おめにかかれて、うれしいです。"
+    furigana: "お目[め]にかかれて、うれしいです。"
+    translationVi: "Rất vui được gặp anh chị."
+  - key: ja.sentence.n4.u18.l03.7
+    status: reviewed
+    source: ai
+    text: "先生に本をいただきました。"
+    reading: "せんせいにほんをいただきました。"
+    furigana: "先生[せんせい]に本[ほん]をいただきました。"
+    translationVi: "Tôi được thầy tặng sách."
+  - key: ja.sentence.n4.u18.l03.p1
+    status: reviewed
+    source: ai
+    text: "はじめまして。マイと申します。"
+    reading: "はじめまして。マイともうします。"
+    furigana: "はじめまして。マイと申[もう]します。"
+    translationVi: "Rất hân hạnh. Tôi tên là Mai."
+  - key: ja.sentence.n4.u18.l03.p2
+    status: reviewed
+    source: ai
+    text: "山田です。マイさんはいつ日本へいらっしゃいましたか。"
+    reading: "やまだです。マイさんはいつにほんへいらっしゃいましたか。"
+    furigana: "山田[やまだ]です。マイさんはいつ日本[にほん]へいらっしゃいましたか。"
+    translationVi: "Tôi là Yamada. Cô Mai đến Nhật khi nào?"
+  - key: ja.sentence.n4.u18.l03.p3
+    status: reviewed
+    source: ai
+    text: "二年前に参りました。今、東京に住んでおります。"
+    reading: "にねんまえにまいりました。いま、とうきょうにすんでおります。"
+    furigana: "二年[にねん]前[まえ]に参[まい]りました。今[いま]、東京[とうきょう]に住[す]んでおります。"
+    translationVi: "Tôi đến hai năm trước ạ. Hiện tôi sống ở Tokyo."
+  - key: ja.sentence.n4.u18.l03.p4
+    status: reviewed
+    source: ai
+    text: "日本語がお上手ですね。"
+    reading: "にほんごがおじょうずですね。"
+    furigana: "日本語[にほんご]がお上手[じょうず]ですね。"
+    translationVi: "Cô nói tiếng Nhật giỏi quá."
+  - key: ja.sentence.n4.u18.l03.p5
+    status: reviewed
+    source: ai
+    text: "ありがとうございます。来週、また伺います。"
+    reading: "ありがとうございます。らいしゅう、またうかがいます。"
+    furigana: "ありがとうございます。来週[らいしゅう]、また伺[うかが]います。"
+    translationVi: "Cảm ơn ngài. Tuần sau tôi sẽ lại đến ạ."
+  - key: ja.sentence.n4.u18.l04.1
+    status: reviewed
+    source: ai
+    text: "駅までお送りします。"
+    reading: "えきまでおおくりします。"
+    furigana: "駅[えき]までお送[おく]りします。"
+    translationVi: "Để tôi đưa anh chị ra ga ạ."
+  - key: ja.sentence.n4.u18.l04.2
+    status: reviewed
+    source: ai
+    text: "会場をご案内します。"
+    reading: "かいじょうをごあんないします。"
+    furigana: "会場[かいじょう]をご案内[あんない]します。"
+    translationVi: "Tôi xin dẫn quý khách xem hội trường."
+  - key: ja.sentence.n4.u18.l04.3
+    status: reviewed
+    source: ai
+    text: "日程はメールでお知らせします。"
+    reading: "にっていはメールでおしらせします。"
+    furigana: "日程[にってい]はメールでお知[し]らせします。"
+    translationVi: "Tôi sẽ báo lịch trình qua email ạ."
+  - key: ja.sentence.n4.u18.l04.4
+    status: reviewed
+    source: ai
+    text: "トイレは二階にございます。"
+    reading: "トイレはにかいにございます。"
+    furigana: "トイレは二階[にかい]にございます。"
+    translationVi: "Nhà vệ sinh ở tầng hai ạ."
+  - key: ja.sentence.n4.u18.l04.5
+    status: reviewed
+    source: ai
+    text: "こちらが領収書でございます。"
+    reading: "こちらがりょうしゅうしょでございます。"
+    furigana: "こちらが領収書[りょうしゅうしょ]でございます。"
+    translationVi: "Đây là biên lai ạ."
+  - key: ja.sentence.n4.u18.l04.6
+    status: reviewed
+    source: ai
+    text: "申し訳ありません。係の者を呼びます。"
+    reading: "もうしわけありません。かかりのものをよびます。"
+    furigana: "申[もう]し訳[わけ]ありません。係[かかり]の者[もの]を呼[よ]びます。"
+    translationVi: "Thành thật xin lỗi. Tôi sẽ gọi người phụ trách ạ."
+  - key: ja.sentence.n4.u18.l04.7
+    status: reviewed
+    source: ai
+    text: "日本人は挨拶の時、お辞儀をします。"
+    reading: "にほんじんはあいさつのとき、おじぎをします。"
+    furigana: "日本人[にほんじん]は挨拶[あいさつ]の時[とき]、お辞儀[じぎ]をします。"
+    translationVi: "Người Nhật cúi chào khi chào hỏi."
+  - key: ja.sentence.n4.u18.l04.p1
+    status: reviewed
+    source: ai
+    text: "お支払いは現金でなさいますか。"
+    reading: "おしはらいはげんきんでなさいますか。"
+    furigana: "お支払[しはら]いは現金[げんきん]でなさいますか。"
+    translationVi: "Quý khách thanh toán bằng tiền mặt ạ?"
+  - key: ja.sentence.n4.u18.l04.p2
+    status: reviewed
+    source: ai
+    text: "いいえ、カードでお願いします。"
+    reading: "いいえ、カードでおねがいします。"
+    furigana: "いいえ、カードでお願[ねが]いします。"
+    translationVi: "Không, tôi trả bằng thẻ."
+  - key: ja.sentence.n4.u18.l04.p3
+    status: reviewed
+    source: ai
+    text: "ありがとうございます。こちらが領収書でございます。"
+    reading: "ありがとうございます。こちらがりょうしゅうしょでございます。"
+    furigana: "ありがとうございます。こちらが領収書[りょうしゅうしょ]でございます。"
+    translationVi: "Cảm ơn quý khách. Đây là biên lai ạ."
+  - key: ja.sentence.n4.u18.l04.p4
+    status: reviewed
+    source: ai
+    text: "タクシーを呼んでいただけませんか。"
+    reading: "タクシーをよんでいただけませんか。"
+    furigana: "タクシーを呼[よ]んでいただけませんか。"
+    translationVi: "Gọi giúp tôi tắc xi được không?"
+  - key: ja.sentence.n4.u18.l04.p5
+    status: reviewed
+    source: ai
+    text: "はい、お呼びします。ロビーでお待ちください。"
+    reading: "はい、およびします。ロビーでおまちください。"
+    furigana: "はい、お呼[よ]びします。ロビーでお待[ま]ちください。"
+    translationVi: "Vâng, tôi gọi ngay ạ. Mời quý khách đợi ở sảnh."
+words:
+  - key: ja.word.kaigishitsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1198380"
+    written: 会議室
+    reading: かいぎしつ
+    meaningsVi: ["phòng họp"]
+    meaningsEn: ["conference room", "council room"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.irassharu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1000940"
+    reading: いらっしゃる
+    meaningsVi: ["có mặt, đi, đến (tôn trọng)"]
+    meaningsEn: ["to come", "to go", "to be (somewhere)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: いらっしゃって; thể ます đặc biệt: いらっしゃいます)."
+  - key: ja.word.meshiagaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1346370"
+    written: 召し上がる
+    reading: めしあがる
+    meaningsVi: ["ăn, uống (tôn trọng)"]
+    meaningsEn: ["to eat", "to drink"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 召し上がって)."
+  - key: ja.word.ossharu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1238840"
+    reading: おっしゃる
+    meaningsVi: ["nói (tôn trọng)"]
+    meaningsEn: ["to say", "to speak", "to tell"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: おっしゃって; thể ます đặc biệt: おっしゃいます)."
+  - key: ja.word.nasaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1157090"
+    reading: なさる
+    meaningsVi: ["làm (tôn trọng)"]
+    meaningsEn: ["to do"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: なさって; thể ます đặc biệt: なさいます)."
+  - key: ja.word.goranninaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "2217040"
+    written: ご覧になる
+    reading: ごらんになる
+    meaningsVi: ["xem (tôn trọng)"]
+    meaningsEn: ["to see", "to look", "to watch"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: ご覧になって)."
+  - key: ja.word.sama
+    status: reviewed
+    source: jmdict
+    sourceRef: "1545790"
+    written: ～様
+    reading: さま
+    meaningsVi: ["ngài", "quý ông, quý bà"]
+    meaningsEn: ["Mr", "Mrs", "Miss"]
+    partOfSpeech: [counter]
+    level: n4
+  - key: ja.word.gozonji
+    status: reviewed
+    source: jmdict
+    sourceRef: "1593570"
+    written: ご存じ
+    reading: ごぞんじ
+    meaningsVi: ["biết (tôn trọng)"]
+    meaningsEn: ["knowing", "being aware (of)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.keigo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1250750"
+    written: 敬語
+    reading: けいご
+    meaningsVi: ["kính ngữ"]
+    meaningsEn: ["honorific", "term of respect", "polite expression"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.youshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1546290"
+    written: 用紙
+    reading: ようし
+    meaningsVi: ["mẫu giấy", "tờ đơn"]
+    meaningsEn: ["blank form"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kinyuu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1223330"
+    written: 記入
+    reading: きにゅう
+    meaningsVi: ["việc điền vào"]
+    meaningsEn: ["entry (in a form, register, diary, etc.)", "filling in", "filling out"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.riyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1549660"
+    written: 利用
+    reading: りよう
+    meaningsVi: ["việc sử dụng"]
+    meaningsEn: ["use", "utilization", "utilisation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shoushou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1594930"
+    written: 少々
+    reading: しょうしょう
+    meaningsVi: ["một chút (lịch sự)"]
+    meaningsEn: ["a little", "a bit", "a small amount"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.kakunin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1205900"
+    written: 確認
+    reading: かくにん
+    meaningsVi: ["việc xác nhận", "việc kiểm tra lại"]
+    meaningsEn: ["confirmation", "verification", "validation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.heiten
+    status: reviewed
+    source: jmdict
+    sourceRef: "1508720"
+    written: 閉店
+    reading: へいてん
+    meaningsVi: ["việc đóng cửa hàng"]
+    meaningsEn: ["closing up shop (for the day)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kaiten
+    status: reviewed
+    source: jmdict
+    sourceRef: "1202870"
+    written: 開店
+    reading: かいてん
+    meaningsVi: ["việc mở cửa hàng"]
+    meaningsEn: ["opening a shop (for the day)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mousu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1363090"
+    written: 申す
+    reading: もうす
+    meaningsVi: ["nói, tên là (khiêm nhường)"]
+    meaningsEn: ["to say", "to be called"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 申して)."
+  - key: ja.word.mairu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1302070"
+    written: 参る
+    reading: まいる
+    meaningsVi: ["đi, đến (khiêm nhường)"]
+    meaningsEn: ["to go", "to come"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 dù đuôi る (thể て: 参って)."
+  - key: ja.word.itasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1421900"
+    reading: いたす
+    meaningsVi: ["làm (khiêm nhường)"]
+    meaningsEn: ["to do"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: いたして)."
+  - key: ja.word.oru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1577985"
+    reading: おる
+    meaningsVi: ["có mặt, ở (khiêm nhường)"]
+    meaningsEn: ["to be (animate)", "to be", "to exist"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: おって)."
+  - key: ja.word.haiken
+    status: reviewed
+    source: jmdict
+    sourceRef: "1472270"
+    written: 拝見
+    reading: はいけん
+    meaningsVi: ["xem (khiêm nhường)"]
+    meaningsEn: ["seeing", "looking at"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ukagau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1305700"
+    written: 伺う
+    reading: うかがう
+    meaningsVi: ["hỏi, đến thăm (khiêm nhường)"]
+    meaningsEn: ["to ask", "to call on someone", "to pay a visit"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 伺って)."
+  - key: ja.word.itadaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1587290"
+    reading: いただく
+    meaningsVi: ["nhận, ăn, uống (khiêm nhường)"]
+    meaningsEn: ["to receive", "to get", "to accept"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: いただいて)."
+  - key: ja.word.omenikakaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1535140"
+    written: お目にかかる
+    reading: おめにかかる
+    meaningsVi: ["gặp (khiêm nhường)"]
+    meaningsEn: ["to meet (someone of higher status)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: お目にかかって)."
+  - key: ja.word.mono-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1322990"
+    written: 者
+    reading: もの
+    meaningsVi: ["người (khiêm nhường)"]
+    meaningsEn: ["person"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.robii
+    status: reviewed
+    source: jmdict
+    sourceRef: "1147800"
+    reading: ロビー
+    meaningsVi: ["sảnh"]
+    meaningsEn: ["lobby", "lounge"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.nittei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1464300"
+    written: 日程
+    reading: にってい
+    meaningsVi: ["lịch trình"]
+    meaningsEn: ["schedule", "program", "programme"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kakari
+    status: reviewed
+    source: jmdict
+    sourceRef: "1589840"
+    written: 係
+    reading: かかり
+    meaningsVi: ["người phụ trách"]
+    meaningsEn: ["person in charge", "charge", "duty"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shiharai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1594480"
+    written: 支払い
+    reading: しはらい
+    meaningsVi: ["việc thanh toán"]
+    meaningsEn: ["payment"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.genkin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1263550"
+    written: 現金
+    reading: げんきん
+    meaningsVi: ["tiền mặt"]
+    meaningsEn: ["cash", "ready money", "money on hand"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ryoushuusho
+    status: reviewed
+    source: jmdict
+    sourceRef: "1554760"
+    written: 領収書
+    reading: りょうしゅうしょ
+    meaningsVi: ["biên lai"]
+    meaningsEn: ["formal receipt (of payment; oft. hand-written)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ojigi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1002030"
+    written: お辞儀
+    reading: おじぎ
+    meaningsVi: ["việc cúi chào"]
+    meaningsEn: ["bow", "bowing"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.moushiwakearimasen
+    status: reviewed
+    source: jmdict
+    sourceRef: "1612030"
+    written: 申し訳ありません
+    reading: もうしわけありません
+    meaningsVi: ["thành thật xin lỗi"]
+    meaningsEn: ["I'm sorry", "(it's) inexcusable"]
+    partOfSpeech: [expression]
+    level: n4
+  - key: ja.word.gozaimasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1612690"
+    reading: ございます
+    meaningsVi: ["có (rất lịch sự)"]
+    meaningsEn: ["to be", "to exist"]
+    partOfSpeech: [expression]
+    level: n4
+passages:
+  - key: ja.passage.n4.u18.l01
+    lesson: ja.n4.u18.l01
+    kind: dialogue
+    title: "Khách đến công ty"
+    gist:
+      - "Mai tiếp khách của công ty"
+      - "Mai đi thăm công ty khác"
+      - "Mai bán cà phê"
+    question: "Khách muốn gặp ai?"
+    answers:
+      - "Suzuki"
+      - "Giám đốc"
+      - "Tanaka"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u18.l01.p1 }
+      - { speaker: "Khách", sentence: ja.sentence.n4.u18.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u18.l01.p3 }
+      - { speaker: "Khách", sentence: ja.sentence.n4.u18.l01.p4 }
+  - key: ja.passage.n4.u18.l02
+    lesson: ja.n4.u18.l02
+    kind: dialogue
+    title: "Ở quầy lễ tân khách sạn"
+    gist:
+      - "Mai làm thủ tục nhận phòng"
+      - "Mai trả phòng khách sạn"
+      - "Mai đặt phòng qua điện thoại"
+    question: "Bữa sáng ăn ở đâu?"
+    answers:
+      - "Nhà ăn tầng một"
+      - "Trong phòng"
+      - "Quán cạnh khách sạn"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u18.l02.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u18.l02.p2 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u18.l02.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u18.l02.p4 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u18.l02.p5 }
+  - key: ja.passage.n4.u18.l03
+    lesson: ja.n4.u18.l03
+    kind: dialogue
+    title: "Lần đầu gặp khách"
+    gist:
+      - "Mai chào khách hàng lần đầu"
+      - "Mai xin học tiếng Nhật"
+      - "Mai mời khách đến nhà"
+    question: "Mai đến Nhật từ khi nào?"
+    answers:
+      - "Hai năm trước"
+      - "Tuần trước"
+      - "Một năm trước"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u18.l03.p1 }
+      - { speaker: "Khách", sentence: ja.sentence.n4.u18.l03.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u18.l03.p3 }
+      - { speaker: "Khách", sentence: ja.sentence.n4.u18.l03.p4 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u18.l03.p5 }
+  - key: ja.passage.n4.u18.l04
+    lesson: ja.n4.u18.l04
+    kind: dialogue
+    title: "Trả phòng"
+    gist:
+      - "Mai trả phòng và nhờ gọi taxi"
+      - "Mai hỏi đường ra ga"
+      - "Mai đổi tiền ở khách sạn"
+    question: "Mai thanh toán bằng gì?"
+    answers:
+      - "Thẻ"
+      - "Tiền mặt"
+      - "Điện thoại"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u18.l04.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u18.l04.p2 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u18.l04.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u18.l04.p4 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u18.l04.p5 }

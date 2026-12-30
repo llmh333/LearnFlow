@@ -1,0 +1,1993 @@
+# N4 kanji: the KANJIDIC2 entries of old JLPT level 3. Vietnamese meanings and Han-Viet readings drafted by AI.
+characters:
+  - key: ja.kanji.悪
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+60AA"
+    character: 悪
+    hanViet: ["ÁC"]
+    meaningsVi: ["xấu", "ác"]
+    meaningsEn: ["bad", "evil", "wrong"]
+    readings: {on: ["アク", "オ"], kun: ["わる(い)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.暗
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6697"
+    character: 暗
+    hanViet: ["ÁM"]
+    meaningsVi: ["tối"]
+    meaningsEn: ["darkness", "shade", "grow dark", "be blinded"]
+    readings: {on: ["アン"], kun: ["くら(い)"]}
+    strokeCount: 13
+    level: n4
+  - key: ja.kanji.以
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4EE5"
+    character: 以
+    hanViet: ["DĨ"]
+    meaningsVi: ["từ (mốc)", "lấy làm mốc"]
+    meaningsEn: ["by means of", "because", "in view of", "compared with"]
+    readings: {on: ["イ"], kun: []}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.意
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+610F"
+    character: 意
+    hanViet: ["Ý"]
+    meaningsVi: ["ý", "ý nghĩa"]
+    meaningsEn: ["idea", "mind", "heart", "taste"]
+    readings: {on: ["イ"], kun: []}
+    strokeCount: 13
+    level: n4
+  - key: ja.kanji.医
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+533B"
+    character: 医
+    hanViet: ["Y"]
+    meaningsVi: ["y học", "chữa bệnh"]
+    meaningsEn: ["doctor", "medicine"]
+    readings: {on: ["イ"], kun: []}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.員
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+54E1"
+    character: 員
+    hanViet: ["VIÊN"]
+    meaningsVi: ["nhân viên", "thành viên"]
+    meaningsEn: ["employee", "member", "number", "the one in charge"]
+    readings: {on: ["イン"], kun: []}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.引
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5F15"
+    character: 引
+    hanViet: ["DẪN"]
+    meaningsVi: ["kéo", "dẫn"]
+    meaningsEn: ["pull", "tug", "jerk", "admit"]
+    readings: {on: ["イン"], kun: ["ひ(く)", "ひ(ける)"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.院
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9662"
+    character: 院
+    hanViet: ["VIỆN"]
+    meaningsVi: ["viện"]
+    meaningsEn: ["Inst.", "institution", "temple", "mansion"]
+    readings: {on: ["イン"], kun: []}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.運
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+904B"
+    character: 運
+    hanViet: ["VẬN"]
+    meaningsVi: ["chở", "vận may"]
+    meaningsEn: ["carry", "luck", "destiny", "fate"]
+    readings: {on: ["ウン"], kun: ["はこ(ぶ)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.映
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6620"
+    character: 映
+    hanViet: ["ÁNH"]
+    meaningsVi: ["chiếu", "phản chiếu"]
+    meaningsEn: ["reflect", "reflection", "projection"]
+    readings: {on: ["エイ"], kun: ["うつ(る)", "うつ(す)", "は(える)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.英
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+82F1"
+    character: 英
+    hanViet: ["ANH"]
+    meaningsVi: ["nước Anh", "xuất sắc"]
+    meaningsEn: ["England", "English", "hero", "outstanding"]
+    readings: {on: ["エイ"], kun: []}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.遠
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9060"
+    character: 遠
+    hanViet: ["VIỄN"]
+    meaningsVi: ["xa"]
+    meaningsEn: ["distant", "far"]
+    readings: {on: ["エン", "オン"], kun: ["とお(い)"]}
+    strokeCount: 13
+    level: n4
+  - key: ja.kanji.屋
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5C4B"
+    character: 屋
+    hanViet: ["ỐC"]
+    meaningsVi: ["cửa hàng", "mái nhà"]
+    meaningsEn: ["roof", "house", "shop", "dealer"]
+    readings: {on: ["オク"], kun: ["や"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.音
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+97F3"
+    character: 音
+    hanViet: ["ÂM"]
+    meaningsVi: ["âm thanh"]
+    meaningsEn: ["sound", "noise"]
+    readings: {on: ["オン", "イン"], kun: ["おと", "ね"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.夏
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+590F"
+    character: 夏
+    hanViet: ["HẠ"]
+    meaningsVi: ["mùa hè"]
+    meaningsEn: ["summer"]
+    readings: {on: ["カ", "ゲ"], kun: ["なつ"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.家
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5BB6"
+    character: 家
+    hanViet: ["GIA"]
+    meaningsVi: ["nhà", "chuyên gia"]
+    meaningsEn: ["house", "home", "family", "professional"]
+    readings: {on: ["カ", "ケ"], kun: ["いえ", "や", "うち"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.歌
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6B4C"
+    character: 歌
+    hanViet: ["CA"]
+    meaningsVi: ["bài hát", "hát"]
+    meaningsEn: ["song", "sing"]
+    readings: {on: ["カ"], kun: ["うた", "うた(う)"]}
+    strokeCount: 14
+    level: n4
+  - key: ja.kanji.画
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+753B"
+    character: 画
+    hanViet: ["HỌA", "HOẠCH"]
+    meaningsVi: ["tranh", "nét vẽ", "kế hoạch"]
+    meaningsEn: ["brush-stroke", "picture"]
+    readings: {on: ["ガ", "カク"], kun: []}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.回
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+56DE"
+    character: 回
+    hanViet: ["HỒI"]
+    meaningsVi: ["lần", "quay"]
+    meaningsEn: ["-times", "round", "game", "revolve"]
+    readings: {on: ["カイ"], kun: ["まわ(る)", "まわ(す)"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.海
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6D77"
+    character: 海
+    hanViet: ["HẢI"]
+    meaningsVi: ["biển"]
+    meaningsEn: ["sea", "ocean"]
+    readings: {on: ["カイ"], kun: ["うみ"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.界
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+754C"
+    character: 界
+    hanViet: ["GIỚI"]
+    meaningsVi: ["giới", "thế giới"]
+    meaningsEn: ["world", "boundary"]
+    readings: {on: ["カイ"], kun: []}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.開
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+958B"
+    character: 開
+    hanViet: ["KHAI"]
+    meaningsVi: ["mở"]
+    meaningsEn: ["open", "unfold", "unseal"]
+    readings: {on: ["カイ"], kun: ["あ(ける)", "あ(く)", "ひら(く)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.楽
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+697D"
+    character: 楽
+    hanViet: ["LẠC", "NHẠC"]
+    meaningsVi: ["vui", "nhạc"]
+    meaningsEn: ["music", "comfort", "ease"]
+    readings: {on: ["ガク", "ラク"], kun: ["たの(しい)", "たの(しむ)"]}
+    strokeCount: 13
+    level: n4
+  - key: ja.kanji.寒
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5BD2"
+    character: 寒
+    hanViet: ["HÀN"]
+    meaningsVi: ["lạnh"]
+    meaningsEn: ["cold"]
+    readings: {on: ["カン"], kun: ["さむ(い)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.漢
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6F22"
+    character: 漢
+    hanViet: ["HÁN"]
+    meaningsVi: ["Hán", "Trung Quốc"]
+    meaningsEn: ["Sino-", "China"]
+    readings: {on: ["カン"], kun: []}
+    strokeCount: 13
+    level: n4
+  - key: ja.kanji.館
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9928"
+    character: 館
+    hanViet: ["QUÁN"]
+    meaningsVi: ["toà nhà lớn", "quán"]
+    meaningsEn: ["building", "mansion", "large building", "palace"]
+    readings: {on: ["カン"], kun: []}
+    strokeCount: 16
+    level: n4
+  - key: ja.kanji.顔
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9854"
+    character: 顔
+    hanViet: ["NHAN"]
+    meaningsVi: ["mặt"]
+    meaningsEn: ["face", "expression"]
+    readings: {on: ["ガン"], kun: ["かお"]}
+    strokeCount: 18
+    level: n4
+  - key: ja.kanji.帰
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5E30"
+    character: 帰
+    hanViet: ["QUY"]
+    meaningsVi: ["về"]
+    meaningsEn: ["homecoming", "arrive at", "lead to", "result in"]
+    readings: {on: ["キ"], kun: ["かえ(る)", "かえ(す)"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.起
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8D77"
+    character: 起
+    hanViet: ["KHỞI"]
+    meaningsVi: ["dậy", "xảy ra"]
+    meaningsEn: ["rouse", "wake up", "get up"]
+    readings: {on: ["キ"], kun: ["お(きる)", "お(こる)", "お(こす)"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.急
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6025"
+    character: 急
+    hanViet: ["CẤP"]
+    meaningsVi: ["gấp", "vội"]
+    meaningsEn: ["hurry", "emergency", "sudden", "steep"]
+    readings: {on: ["キュウ"], kun: ["いそ(ぐ)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.究
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7A76"
+    character: 究
+    hanViet: ["CỨU"]
+    meaningsVi: ["nghiên cứu", "đi tới cùng"]
+    meaningsEn: ["research", "study"]
+    readings: {on: ["キュウ", "ク"], kun: ["きわ(める)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.牛
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+725B"
+    character: 牛
+    hanViet: ["NGƯU"]
+    meaningsVi: ["con bò"]
+    meaningsEn: ["cow"]
+    readings: {on: ["ギュウ"], kun: ["うし"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.去
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+53BB"
+    character: 去
+    hanViet: ["KHỨ"]
+    meaningsVi: ["rời đi", "đã qua"]
+    meaningsEn: ["gone", "past", "quit", "leave"]
+    readings: {on: ["キョ", "コ"], kun: ["さ(る)"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.京
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4EAC"
+    character: 京
+    hanViet: ["KINH"]
+    meaningsVi: ["kinh đô"]
+    meaningsEn: ["capital"]
+    readings: {on: ["キョウ", "ケイ"], kun: []}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.強
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5F37"
+    character: 強
+    hanViet: ["CƯỜNG"]
+    meaningsVi: ["mạnh"]
+    meaningsEn: ["strong"]
+    readings: {on: ["キョウ", "ゴウ"], kun: ["つよ(い)", "つよ(まる)", "つよ(める)", "し(いる)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.教
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6559"
+    character: 教
+    hanViet: ["GIÁO"]
+    meaningsVi: ["dạy"]
+    meaningsEn: ["teach", "faith", "doctrine"]
+    readings: {on: ["キョウ"], kun: ["おし(える)", "おそ(わる)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.業
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+696D"
+    character: 業
+    hanViet: ["NGHIỆP"]
+    meaningsVi: ["nghề", "công việc"]
+    meaningsEn: ["business", "vocation", "arts", "performance"]
+    readings: {on: ["ギョウ", "ゴウ"], kun: ["わざ"]}
+    strokeCount: 13
+    level: n4
+  - key: ja.kanji.近
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8FD1"
+    character: 近
+    hanViet: ["CẬN"]
+    meaningsVi: ["gần"]
+    meaningsEn: ["near", "early"]
+    readings: {on: ["キン", "コン"], kun: ["ちか(い)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.銀
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9280"
+    character: 銀
+    hanViet: ["NGÂN"]
+    meaningsVi: ["bạc"]
+    meaningsEn: ["silver"]
+    readings: {on: ["ギン"], kun: []}
+    strokeCount: 14
+    level: n4
+  - key: ja.kanji.区
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+533A"
+    character: 区
+    hanViet: ["KHU"]
+    meaningsVi: ["quận", "khu"]
+    meaningsEn: ["ward", "district"]
+    readings: {on: ["ク"], kun: []}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.兄
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5144"
+    character: 兄
+    hanViet: ["HUYNH"]
+    meaningsVi: ["anh trai"]
+    meaningsEn: ["elder brother", "big brother"]
+    readings: {on: ["ケイ", "キョウ"], kun: ["あに"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.計
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8A08"
+    character: 計
+    hanViet: ["KẾ"]
+    meaningsVi: ["đo", "tính", "kế hoạch"]
+    meaningsEn: ["plan", "measure"]
+    readings: {on: ["ケイ"], kun: ["はか(る)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.軽
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8EFD"
+    character: 軽
+    hanViet: ["KHINH"]
+    meaningsVi: ["nhẹ"]
+    meaningsEn: ["lightly"]
+    readings: {on: ["ケイ"], kun: ["かる(い)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.建
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5EFA"
+    character: 建
+    hanViet: ["KIẾN"]
+    meaningsVi: ["xây dựng"]
+    meaningsEn: ["build"]
+    readings: {on: ["ケン"], kun: ["た(てる)", "た(つ)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.犬
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+72AC"
+    character: 犬
+    hanViet: ["KHUYỂN"]
+    meaningsVi: ["con chó"]
+    meaningsEn: ["dog"]
+    readings: {on: ["ケン"], kun: ["いぬ"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.研
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7814"
+    character: 研
+    hanViet: ["NGHIÊN"]
+    meaningsVi: ["mài", "nghiên cứu"]
+    meaningsEn: ["polish", "study of", "sharpen"]
+    readings: {on: ["ケン"], kun: ["と(ぐ)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.県
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+770C"
+    character: 県
+    hanViet: ["HUYỆN"]
+    meaningsVi: ["tỉnh"]
+    meaningsEn: ["prefecture"]
+    readings: {on: ["ケン"], kun: []}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.験
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9A13"
+    character: 験
+    hanViet: ["NGHIỆM"]
+    meaningsVi: ["kiểm tra", "trải nghiệm"]
+    meaningsEn: ["verification", "effect", "testing"]
+    readings: {on: ["ケン"], kun: []}
+    strokeCount: 18
+    level: n4
+  - key: ja.kanji.元
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5143"
+    character: 元
+    hanViet: ["NGUYÊN"]
+    meaningsVi: ["gốc", "ban đầu"]
+    meaningsEn: ["beginning", "former time", "origin"]
+    readings: {on: ["ゲン", "ガン"], kun: ["もと"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.光
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5149"
+    character: 光
+    hanViet: ["QUANG"]
+    meaningsVi: ["ánh sáng"]
+    meaningsEn: ["ray", "light"]
+    readings: {on: ["コウ"], kun: ["ひか(る)", "ひかり"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.好
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+597D"
+    character: 好
+    hanViet: ["HẢO", "HIẾU"]
+    meaningsVi: ["thích", "tốt"]
+    meaningsEn: ["fond", "pleasing", "like something"]
+    readings: {on: ["コウ"], kun: ["す(く)", "この(む)"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.工
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5DE5"
+    character: 工
+    hanViet: ["CÔNG"]
+    meaningsVi: ["chế tạo", "công nghiệp"]
+    meaningsEn: ["craft", "construction"]
+    readings: {on: ["コウ", "ク"], kun: []}
+    strokeCount: 3
+    level: n4
+  - key: ja.kanji.広
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5E83"
+    character: 広
+    hanViet: ["QUẢNG"]
+    meaningsVi: ["rộng"]
+    meaningsEn: ["wide", "broad", "spacious"]
+    readings: {on: ["コウ"], kun: ["ひろ(い)", "ひろ(まる)", "ひろ(める)", "ひろ(がる)"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.考
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8003"
+    character: 考
+    hanViet: ["KHẢO"]
+    meaningsVi: ["suy nghĩ"]
+    meaningsEn: ["consider", "think over"]
+    readings: {on: ["コウ"], kun: ["かんが(える)", "かんが(え)"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.合
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5408"
+    character: 合
+    hanViet: ["HỢP"]
+    meaningsVi: ["hợp", "khớp"]
+    meaningsEn: ["fit", "suit", "join"]
+    readings: {on: ["ゴウ", "ガッ", "カッ"], kun: ["あ(う)", "あ(わせる)"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.黒
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9ED2"
+    character: 黒
+    hanViet: ["HẮC"]
+    meaningsVi: ["màu đen"]
+    meaningsEn: ["black"]
+    readings: {on: ["コク"], kun: ["くろ", "くろ(い)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.菜
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+83DC"
+    character: 菜
+    hanViet: ["THÁI"]
+    meaningsVi: ["rau"]
+    meaningsEn: ["vegetable", "side dish", "greens"]
+    readings: {on: ["サイ"], kun: ["な"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.作
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4F5C"
+    character: 作
+    hanViet: ["TÁC"]
+    meaningsVi: ["làm", "tạo ra"]
+    meaningsEn: ["make", "production", "prepare", "build"]
+    readings: {on: ["サク", "サ"], kun: ["つく(る)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.産
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7523"
+    character: 産
+    hanViet: ["SẢN"]
+    meaningsVi: ["sinh ra", "sản xuất"]
+    meaningsEn: ["products", "bear", "give birth", "yield"]
+    readings: {on: ["サン"], kun: ["う(む)", "う(まれる)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.仕
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4ED5"
+    character: 仕
+    hanViet: ["SĨ"]
+    meaningsVi: ["phục vụ", "làm việc"]
+    meaningsEn: ["attend", "doing", "official", "serve"]
+    readings: {on: ["シ"], kun: ["つか(える)"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.使
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4F7F"
+    character: 使
+    hanViet: ["SỬ", "SỨ"]
+    meaningsVi: ["dùng", "sứ giả"]
+    meaningsEn: ["use", "send on a mission", "order", "messenger"]
+    readings: {on: ["シ"], kun: ["つか(う)"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.始
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+59CB"
+    character: 始
+    hanViet: ["THỦY"]
+    meaningsVi: ["bắt đầu"]
+    meaningsEn: ["commence", "begin"]
+    readings: {on: ["シ"], kun: ["はじ(める)", "はじ(まる)"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.姉
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+59C9"
+    character: 姉
+    hanViet: ["TỶ"]
+    meaningsVi: ["chị gái"]
+    meaningsEn: ["elder sister"]
+    readings: {on: ["シ"], kun: ["あね"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.市
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5E02"
+    character: 市
+    hanViet: ["THỊ"]
+    meaningsVi: ["thành phố", "chợ"]
+    meaningsEn: ["market", "city", "town"]
+    readings: {on: ["シ"], kun: ["いち"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.思
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+601D"
+    character: 思
+    hanViet: ["TƯ"]
+    meaningsVi: ["nghĩ"]
+    meaningsEn: ["think"]
+    readings: {on: ["シ"], kun: ["おも(う)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.止
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6B62"
+    character: 止
+    hanViet: ["CHỈ"]
+    meaningsVi: ["dừng"]
+    meaningsEn: ["stop", "halt"]
+    readings: {on: ["シ"], kun: ["と(まる)", "と(める)"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.死
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6B7B"
+    character: 死
+    hanViet: ["TỬ"]
+    meaningsVi: ["chết"]
+    meaningsEn: ["death", "die"]
+    readings: {on: ["シ"], kun: ["し(ぬ)"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.私
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+79C1"
+    character: 私
+    hanViet: ["TƯ"]
+    meaningsVi: ["tôi", "riêng tư"]
+    meaningsEn: ["private", "I", "me"]
+    readings: {on: ["シ"], kun: ["わたくし", "わたし"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.紙
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7D19"
+    character: 紙
+    hanViet: ["CHỈ"]
+    meaningsVi: ["giấy"]
+    meaningsEn: ["paper"]
+    readings: {on: ["シ"], kun: ["かみ"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.試
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8A66"
+    character: 試
+    hanViet: ["THÍ"]
+    meaningsVi: ["thử"]
+    meaningsEn: ["test", "try", "attempt", "experiment"]
+    readings: {on: ["シ"], kun: ["こころ(みる)", "ため(す)"]}
+    strokeCount: 13
+    level: n4
+  - key: ja.kanji.事
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4E8B"
+    character: 事
+    hanViet: ["SỰ"]
+    meaningsVi: ["việc"]
+    meaningsEn: ["matter", "thing", "fact", "business"]
+    readings: {on: ["ジ"], kun: ["こと"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.字
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5B57"
+    character: 字
+    hanViet: ["TỰ"]
+    meaningsVi: ["chữ"]
+    meaningsEn: ["character", "letter", "word"]
+    readings: {on: ["ジ"], kun: []}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.持
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6301"
+    character: 持
+    hanViet: ["TRÌ"]
+    meaningsVi: ["cầm", "có"]
+    meaningsEn: ["hold", "have"]
+    readings: {on: ["ジ"], kun: ["も(つ)", "も(てる)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.自
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+81EA"
+    character: 自
+    hanViet: ["TỰ"]
+    meaningsVi: ["tự mình"]
+    meaningsEn: ["oneself"]
+    readings: {on: ["ジ", "シ"], kun: ["みずか(ら)"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.室
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5BA4"
+    character: 室
+    hanViet: ["THẤT"]
+    meaningsVi: ["phòng"]
+    meaningsEn: ["room", "apartment", "chamber", "greenhouse"]
+    readings: {on: ["シツ"], kun: []}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.質
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8CEA"
+    character: 質
+    hanViet: ["CHẤT"]
+    meaningsVi: ["chất lượng", "hỏi"]
+    meaningsEn: ["substance", "quality", "matter", "temperament"]
+    readings: {on: ["シツ", "シチ"], kun: []}
+    strokeCount: 15
+    level: n4
+  - key: ja.kanji.写
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5199"
+    character: 写
+    hanViet: ["TẢ"]
+    meaningsVi: ["chép", "chụp"]
+    meaningsEn: ["copy", "be photographed", "describe"]
+    readings: {on: ["シャ"], kun: ["うつ(す)", "うつ(る)"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.者
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8005"
+    character: 者
+    hanViet: ["GIẢ"]
+    meaningsVi: ["người"]
+    meaningsEn: ["someone", "person"]
+    readings: {on: ["シャ"], kun: ["もの"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.借
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+501F"
+    character: 借
+    hanViet: ["TÁ"]
+    meaningsVi: ["vay", "mượn"]
+    meaningsEn: ["borrow", "rent"]
+    readings: {on: ["シャク"], kun: ["か(りる)"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.弱
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5F31"
+    character: 弱
+    hanViet: ["NHƯỢC"]
+    meaningsVi: ["yếu"]
+    meaningsEn: ["weak", "frail"]
+    readings: {on: ["ジャク"], kun: ["よわ(い)", "よわ(る)", "よわ(まる)", "よわ(める)"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.主
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4E3B"
+    character: 主
+    hanViet: ["CHỦ"]
+    meaningsVi: ["chủ", "chính"]
+    meaningsEn: ["lord", "chief", "master", "main thing"]
+    readings: {on: ["シュ"], kun: ["ぬし", "おも"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.首
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9996"
+    character: 首
+    hanViet: ["THỦ"]
+    meaningsVi: ["cổ", "đứng đầu"]
+    meaningsEn: ["neck", "counter for songs and poems"]
+    readings: {on: ["シュ"], kun: ["くび"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.秋
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+79CB"
+    character: 秋
+    hanViet: ["THU"]
+    meaningsVi: ["mùa thu"]
+    meaningsEn: ["autumn"]
+    readings: {on: ["シュウ"], kun: ["あき"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.終
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7D42"
+    character: 終
+    hanViet: ["CHUNG"]
+    meaningsVi: ["kết thúc"]
+    meaningsEn: ["end", "finish"]
+    readings: {on: ["シュウ"], kun: ["お(わる)", "お(える)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.習
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7FD2"
+    character: 習
+    hanViet: ["TẬP"]
+    meaningsVi: ["học", "tập"]
+    meaningsEn: ["learn"]
+    readings: {on: ["シュウ"], kun: ["なら(う)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.集
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+96C6"
+    character: 集
+    hanViet: ["TẬP"]
+    meaningsVi: ["tập hợp", "sưu tầm"]
+    meaningsEn: ["gather", "meet", "congregate", "flock"]
+    readings: {on: ["シュウ"], kun: ["あつ(まる)", "あつ(める)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.住
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4F4F"
+    character: 住
+    hanViet: ["TRÚ", "TRỤ"]
+    meaningsVi: ["sống", "ở"]
+    meaningsEn: ["dwell", "reside", "live", "inhabit"]
+    readings: {on: ["ジュウ"], kun: ["す(む)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.重
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+91CD"
+    character: 重
+    hanViet: ["TRỌNG", "TRÙNG"]
+    meaningsVi: ["nặng", "chồng lên"]
+    meaningsEn: ["heavy", "important", "esteem", "respect"]
+    readings: {on: ["ジュウ", "チョウ"], kun: ["おも(い)", "かさ(ねる)", "かさ(なる)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.春
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6625"
+    character: 春
+    hanViet: ["XUÂN"]
+    meaningsVi: ["mùa xuân"]
+    meaningsEn: ["springtime", "spring (season)"]
+    readings: {on: ["シュン"], kun: ["はる"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.所
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6240"
+    character: 所
+    hanViet: ["SỞ"]
+    meaningsVi: ["nơi", "chỗ"]
+    meaningsEn: ["place", "extent"]
+    readings: {on: ["ショ"], kun: ["ところ"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.暑
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6691"
+    character: 暑
+    hanViet: ["THỬ"]
+    meaningsVi: ["nóng (thời tiết)"]
+    meaningsEn: ["sultry", "hot", "summer heat"]
+    readings: {on: ["ショ"], kun: ["あつ(い)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.乗
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4E57"
+    character: 乗
+    hanViet: ["THỪA"]
+    meaningsVi: ["lên xe", "cưỡi"]
+    meaningsEn: ["ride", "power", "multiplication", "record"]
+    readings: {on: ["ジョウ"], kun: ["の(る)", "の(せる)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.場
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5834"
+    character: 場
+    hanViet: ["TRƯỜNG"]
+    meaningsVi: ["nơi", "bãi"]
+    meaningsEn: ["location", "place"]
+    readings: {on: ["ジョウ"], kun: ["ば"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.色
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8272"
+    character: 色
+    hanViet: ["SẮC"]
+    meaningsVi: ["màu sắc"]
+    meaningsEn: ["color"]
+    readings: {on: ["ショク", "シキ"], kun: ["いろ"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.心
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5FC3"
+    character: 心
+    hanViet: ["TÂM"]
+    meaningsVi: ["trái tim", "tấm lòng"]
+    meaningsEn: ["heart", "mind", "spirit"]
+    readings: {on: ["シン"], kun: ["こころ"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.森
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+68EE"
+    character: 森
+    hanViet: ["SÂM"]
+    meaningsVi: ["rừng"]
+    meaningsEn: ["forest", "woods"]
+    readings: {on: ["シン"], kun: ["もり"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.真
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+771F"
+    character: 真
+    hanViet: ["CHÂN"]
+    meaningsVi: ["thật"]
+    meaningsEn: ["true", "reality"]
+    readings: {on: ["シン"], kun: ["ま"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.親
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+89AA"
+    character: 親
+    hanViet: ["THÂN"]
+    meaningsVi: ["cha mẹ", "thân thiết"]
+    meaningsEn: ["parent", "intimacy", "relative", "familiarity"]
+    readings: {on: ["シン"], kun: ["おや", "した(しい)", "した(しむ)"]}
+    strokeCount: 16
+    level: n4
+  - key: ja.kanji.進
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9032"
+    character: 進
+    hanViet: ["TIẾN", "TẤN"]
+    meaningsVi: ["tiến lên"]
+    meaningsEn: ["advance", "proceed", "progress", "promote"]
+    readings: {on: ["シン"], kun: ["すす(む)", "すす(める)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.図
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+56F3"
+    character: 図
+    hanViet: ["ĐỒ"]
+    meaningsVi: ["hình vẽ", "bản đồ"]
+    meaningsEn: ["map", "drawing", "plan", "audacious"]
+    readings: {on: ["ズ", "ト"], kun: ["はか(る)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.世
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4E16"
+    character: 世
+    hanViet: ["THẾ"]
+    meaningsVi: ["thế giới", "đời"]
+    meaningsEn: ["generation", "world", "society", "public"]
+    readings: {on: ["セイ", "セ"], kun: ["よ"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.正
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6B63"
+    character: 正
+    hanViet: ["CHÍNH"]
+    meaningsVi: ["đúng"]
+    meaningsEn: ["correct", "justice", "righteous"]
+    readings: {on: ["セイ", "ショウ"], kun: ["ただ(しい)", "ただ(す)", "まさ(に)"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.声
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+58F0"
+    character: 声
+    hanViet: ["THANH"]
+    meaningsVi: ["giọng nói"]
+    meaningsEn: ["voice"]
+    readings: {on: ["セイ"], kun: ["こえ"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.青
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9752"
+    character: 青
+    hanViet: ["THANH"]
+    meaningsVi: ["màu xanh"]
+    meaningsEn: ["blue", "green"]
+    readings: {on: ["セイ", "ショウ"], kun: ["あお", "あお(い)"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.赤
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8D64"
+    character: 赤
+    hanViet: ["XÍCH"]
+    meaningsVi: ["màu đỏ"]
+    meaningsEn: ["red"]
+    readings: {on: ["セキ"], kun: ["あか", "あか(い)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.切
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5207"
+    character: 切
+    hanViet: ["THIẾT"]
+    meaningsVi: ["cắt"]
+    meaningsEn: ["cut", "cutoff", "be sharp"]
+    readings: {on: ["セツ", "サイ"], kun: ["き(る)", "き(れる)"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.説
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8AAC"
+    character: 説
+    hanViet: ["THUYẾT"]
+    meaningsVi: ["giải thích", "thuyết"]
+    meaningsEn: ["opinion", "theory", "explanation", "rumor"]
+    readings: {on: ["セツ", "ゼイ"], kun: ["と(く)"]}
+    strokeCount: 14
+    level: n4
+  - key: ja.kanji.洗
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6D17"
+    character: 洗
+    hanViet: ["TẨY"]
+    meaningsVi: ["rửa"]
+    meaningsEn: ["wash", "inquire into", "probe"]
+    readings: {on: ["セン"], kun: ["あら(う)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.早
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+65E9"
+    character: 早
+    hanViet: ["TẢO"]
+    meaningsVi: ["sớm"]
+    meaningsEn: ["early", "fast"]
+    readings: {on: ["ソウ"], kun: ["はや(い)"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.走
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8D70"
+    character: 走
+    hanViet: ["TẨU"]
+    meaningsVi: ["chạy"]
+    meaningsEn: ["run"]
+    readings: {on: ["ソウ"], kun: ["はし(る)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.送
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9001"
+    character: 送
+    hanViet: ["TỐNG"]
+    meaningsVi: ["gửi", "tiễn"]
+    meaningsEn: ["escort", "send"]
+    readings: {on: ["ソウ"], kun: ["おく(る)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.族
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+65CF"
+    character: 族
+    hanViet: ["TỘC"]
+    meaningsVi: ["gia tộc", "nhóm người"]
+    meaningsEn: ["tribe", "family"]
+    readings: {on: ["ゾク"], kun: []}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.村
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6751"
+    character: 村
+    hanViet: ["THÔN"]
+    meaningsVi: ["làng"]
+    meaningsEn: ["village", "town"]
+    readings: {on: ["ソン"], kun: ["むら"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.太
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+592A"
+    character: 太
+    hanViet: ["THÁI"]
+    meaningsVi: ["to", "béo"]
+    meaningsEn: ["plump", "thick", "big around"]
+    readings: {on: ["タイ", "タ"], kun: ["ふと(い)", "ふと(る)"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.体
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4F53"
+    character: 体
+    hanViet: ["THỂ"]
+    meaningsVi: ["cơ thể"]
+    meaningsEn: ["body", "substance", "object", "reality"]
+    readings: {on: ["タイ", "テイ"], kun: ["からだ"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.待
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5F85"
+    character: 待
+    hanViet: ["ĐÃI"]
+    meaningsVi: ["đợi"]
+    meaningsEn: ["wait", "depend on"]
+    readings: {on: ["タイ"], kun: ["ま(つ)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.貸
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8CB8"
+    character: 貸
+    hanViet: ["THẢI"]
+    meaningsVi: ["cho mượn"]
+    meaningsEn: ["lend"]
+    readings: {on: ["タイ"], kun: ["か(す)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.代
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4EE3"
+    character: 代
+    hanViet: ["ĐẠI"]
+    meaningsVi: ["thời đại", "thay thế"]
+    meaningsEn: ["substitute", "change", "convert", "replace"]
+    readings: {on: ["ダイ", "タイ"], kun: ["か(わる)", "か(える)", "よ"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.台
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+53F0"
+    character: 台
+    hanViet: ["ĐÀI"]
+    meaningsVi: ["bệ", "(đếm máy móc)"]
+    meaningsEn: ["pedestal", "a stand", "counter for machines and vehicles"]
+    readings: {on: ["ダイ", "タイ"], kun: []}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.題
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+984C"
+    character: 題
+    hanViet: ["ĐỀ"]
+    meaningsVi: ["đề tài", "tựa đề"]
+    meaningsEn: ["topic", "subject"]
+    readings: {on: ["ダイ"], kun: []}
+    strokeCount: 18
+    level: n4
+  - key: ja.kanji.短
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+77ED"
+    character: 短
+    hanViet: ["ĐOẢN"]
+    meaningsVi: ["ngắn"]
+    meaningsEn: ["short", "brevity", "fault", "defect"]
+    readings: {on: ["タン"], kun: ["みじか(い)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.知
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+77E5"
+    character: 知
+    hanViet: ["TRI"]
+    meaningsVi: ["biết"]
+    meaningsEn: ["know", "wisdom"]
+    readings: {on: ["チ"], kun: ["し(る)"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.地
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5730"
+    character: 地
+    hanViet: ["ĐỊA"]
+    meaningsVi: ["đất"]
+    meaningsEn: ["ground", "earth"]
+    readings: {on: ["チ", "ジ"], kun: []}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.池
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6C60"
+    character: 池
+    hanViet: ["TRÌ"]
+    meaningsVi: ["ao"]
+    meaningsEn: ["pond", "cistern", "pool", "reservoir"]
+    readings: {on: ["チ"], kun: ["いけ"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.茶
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8336"
+    character: 茶
+    hanViet: ["TRÀ"]
+    meaningsVi: ["trà"]
+    meaningsEn: ["tea"]
+    readings: {on: ["チャ", "サ"], kun: []}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.着
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7740"
+    character: 着
+    hanViet: ["TRƯỚC"]
+    meaningsVi: ["mặc", "đến nơi"]
+    meaningsEn: ["don", "arrive", "wear", "counter for suits of clothing"]
+    readings: {on: ["チャク"], kun: ["き(る)", "き(せる)", "つ(く)", "つ(ける)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.昼
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+663C"
+    character: 昼
+    hanViet: ["TRÚ"]
+    meaningsVi: ["buổi trưa", "ban ngày"]
+    meaningsEn: ["daytime", "noon"]
+    readings: {on: ["チュウ"], kun: ["ひる"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.注
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6CE8"
+    character: 注
+    hanViet: ["CHÚ"]
+    meaningsVi: ["rót", "chú ý"]
+    meaningsEn: ["pour", "irrigate", "shed (tears)", "flow into"]
+    readings: {on: ["チュウ"], kun: ["そそ(ぐ)"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.朝
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+671D"
+    character: 朝
+    hanViet: ["TRIỀU", "TRIÊU"]
+    meaningsVi: ["buổi sáng"]
+    meaningsEn: ["morning", "dynasty", "regime", "epoch"]
+    readings: {on: ["チョウ"], kun: ["あさ"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.町
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+753A"
+    character: 町
+    hanViet: ["ĐINH"]
+    meaningsVi: ["thị trấn", "khu phố"]
+    meaningsEn: ["town", "village", "block", "street"]
+    readings: {on: ["チョウ"], kun: ["まち"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.鳥
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9CE5"
+    character: 鳥
+    hanViet: ["ĐIỂU"]
+    meaningsVi: ["con chim"]
+    meaningsEn: ["bird", "chicken"]
+    readings: {on: ["チョウ"], kun: ["とり"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.通
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+901A"
+    character: 通
+    hanViet: ["THÔNG"]
+    meaningsVi: ["đi qua", "thông"]
+    meaningsEn: ["traffic", "pass through", "avenue", "commute"]
+    readings: {on: ["ツウ"], kun: ["とお(る)", "とお(す)", "かよ(う)"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.低
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4F4E"
+    character: 低
+    hanViet: ["ĐÊ"]
+    meaningsVi: ["thấp"]
+    meaningsEn: ["lower", "short", "humble"]
+    readings: {on: ["テイ"], kun: ["ひく(い)", "ひく(める)", "ひく(まる)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.弟
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5F1F"
+    character: 弟
+    hanViet: ["ĐỆ"]
+    meaningsVi: ["em trai"]
+    meaningsEn: ["younger brother"]
+    readings: {on: ["テイ", "ダイ"], kun: ["おとうと"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.転
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8EE2"
+    character: 転
+    hanViet: ["CHUYỂN"]
+    meaningsVi: ["lăn", "xoay", "chuyển"]
+    meaningsEn: ["revolve", "turn around", "change"]
+    readings: {on: ["テン"], kun: ["ころ(ぶ)", "ころ(がる)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.田
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7530"
+    character: 田
+    hanViet: ["ĐIỀN"]
+    meaningsVi: ["ruộng"]
+    meaningsEn: ["rice field", "rice paddy"]
+    readings: {on: ["デン"], kun: ["た"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.都
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+90FD"
+    character: 都
+    hanViet: ["ĐÔ"]
+    meaningsVi: ["thủ đô", "đô thị"]
+    meaningsEn: ["metropolis", "capital", "all", "everything"]
+    readings: {on: ["ト", "ツ"], kun: ["みやこ"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.度
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5EA6"
+    character: 度
+    hanViet: ["ĐỘ"]
+    meaningsVi: ["độ", "lần"]
+    meaningsEn: ["degrees", "occurrence", "time", "counter for occurrences"]
+    readings: {on: ["ド"], kun: ["たび"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.冬
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+51AC"
+    character: 冬
+    hanViet: ["ĐÔNG"]
+    meaningsVi: ["mùa đông"]
+    meaningsEn: ["winter"]
+    readings: {on: ["トウ"], kun: ["ふゆ"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.答
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7B54"
+    character: 答
+    hanViet: ["ĐÁP"]
+    meaningsVi: ["trả lời"]
+    meaningsEn: ["solution", "answer"]
+    readings: {on: ["トウ"], kun: ["こた(える)", "こた(え)"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.頭
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+982D"
+    character: 頭
+    hanViet: ["ĐẦU"]
+    meaningsVi: ["cái đầu"]
+    meaningsEn: ["head", "counter for large animals"]
+    readings: {on: ["トウ", "ズ"], kun: ["あたま"]}
+    strokeCount: 16
+    level: n4
+  - key: ja.kanji.働
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+50CD"
+    character: 働
+    hanViet: ["ĐỘNG"]
+    meaningsVi: ["làm việc"]
+    meaningsEn: ["work"]
+    readings: {on: ["ドウ"], kun: ["はたら(く)"]}
+    strokeCount: 13
+    level: n4
+  - key: ja.kanji.動
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+52D5"
+    character: 動
+    hanViet: ["ĐỘNG"]
+    meaningsVi: ["chuyển động"]
+    meaningsEn: ["move", "motion", "change", "confusion"]
+    readings: {on: ["ドウ"], kun: ["うご(く)", "うご(かす)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.同
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+540C"
+    character: 同
+    hanViet: ["ĐỒNG"]
+    meaningsVi: ["giống nhau"]
+    meaningsEn: ["same", "agree", "equal"]
+    readings: {on: ["ドウ"], kun: ["おな(じ)"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.堂
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5802"
+    character: 堂
+    hanViet: ["ĐƯỜNG"]
+    meaningsVi: ["sảnh", "nhà lớn"]
+    meaningsEn: ["public chamber", "hall"]
+    readings: {on: ["ドウ"], kun: []}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.特
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7279"
+    character: 特
+    hanViet: ["ĐẶC"]
+    meaningsVi: ["đặc biệt"]
+    meaningsEn: ["special"]
+    readings: {on: ["トク"], kun: []}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.肉
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+8089"
+    character: 肉
+    hanViet: ["NHỤC"]
+    meaningsVi: ["thịt"]
+    meaningsEn: ["meat"]
+    readings: {on: ["ニク"], kun: []}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.売
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+58F2"
+    character: 売
+    hanViet: ["MẠI"]
+    meaningsVi: ["bán"]
+    meaningsEn: ["sell"]
+    readings: {on: ["バイ"], kun: ["う(る)", "う(れる)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.発
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+767A"
+    character: 発
+    hanViet: ["PHÁT"]
+    meaningsVi: ["xuất phát", "phát ra"]
+    meaningsEn: ["departure", "discharge", "publish", "emit"]
+    readings: {on: ["ハツ"], kun: []}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.飯
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+98EF"
+    character: 飯
+    hanViet: ["PHẠN"]
+    meaningsVi: ["cơm", "bữa ăn"]
+    meaningsEn: ["meal", "boiled rice"]
+    readings: {on: ["ハン"], kun: ["めし"]}
+    strokeCount: 12
+    level: n4
+  - key: ja.kanji.病
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+75C5"
+    character: 病
+    hanViet: ["BỆNH"]
+    meaningsVi: ["bệnh"]
+    meaningsEn: ["ill", "sick"]
+    readings: {on: ["ビョウ"], kun: ["やまい"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.品
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+54C1"
+    character: 品
+    hanViet: ["PHẨM"]
+    meaningsVi: ["hàng hoá", "phẩm chất"]
+    meaningsEn: ["goods", "refinement", "dignity", "article"]
+    readings: {on: ["ヒン"], kun: ["しな"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.不
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4E0D"
+    character: 不
+    hanViet: ["BẤT"]
+    meaningsVi: ["không"]
+    meaningsEn: ["negative", "non-", "bad", "clumsy"]
+    readings: {on: ["フ", "ブ"], kun: []}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.風
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+98A8"
+    character: 風
+    hanViet: ["PHONG"]
+    meaningsVi: ["gió", "phong cách"]
+    meaningsEn: ["wind", "air", "style", "manner"]
+    readings: {on: ["フウ", "フ"], kun: ["かぜ"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.服
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+670D"
+    character: 服
+    hanViet: ["PHỤC"]
+    meaningsVi: ["quần áo"]
+    meaningsEn: ["clothing", "admit", "obey", "discharge"]
+    readings: {on: ["フク"], kun: []}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.物
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7269"
+    character: 物
+    hanViet: ["VẬT"]
+    meaningsVi: ["đồ vật"]
+    meaningsEn: ["thing", "object", "matter"]
+    readings: {on: ["ブツ", "モツ"], kun: ["もの"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.文
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6587"
+    character: 文
+    hanViet: ["VĂN"]
+    meaningsVi: ["câu văn", "văn hoá"]
+    meaningsEn: ["sentence", "literature", "style", "art"]
+    readings: {on: ["ブン", "モン"], kun: ["ふみ"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.別
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5225"
+    character: 別
+    hanViet: ["BIỆT"]
+    meaningsVi: ["chia", "riêng"]
+    meaningsEn: ["separate", "branch off", "diverge", "fork"]
+    readings: {on: ["ベツ"], kun: ["わか(れる)", "わ(ける)"]}
+    strokeCount: 7
+    level: n4
+  - key: ja.kanji.便
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+4FBF"
+    character: 便
+    hanViet: ["TIỆN"]
+    meaningsVi: ["tiện lợi", "thư từ"]
+    meaningsEn: ["convenience", "facility", "letter", "chance"]
+    readings: {on: ["ベン", "ビン"], kun: ["たよ(り)"]}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.勉
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+52C9"
+    character: 勉
+    hanViet: ["MIỄN"]
+    meaningsVi: ["cố gắng"]
+    meaningsEn: ["exertion", "endeavour", "encourage", "strive"]
+    readings: {on: ["ベン"], kun: []}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.歩
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6B69"
+    character: 歩
+    hanViet: ["BỘ"]
+    meaningsVi: ["đi bộ"]
+    meaningsEn: ["walk", "counter for steps"]
+    readings: {on: ["ホ"], kun: ["ある(く)", "あゆ(む)"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.方
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+65B9"
+    character: 方
+    hanViet: ["PHƯƠNG"]
+    meaningsVi: ["hướng", "cách"]
+    meaningsEn: ["direction", "person", "alternative"]
+    readings: {on: ["ホウ"], kun: ["かた"]}
+    strokeCount: 4
+    level: n4
+  - key: ja.kanji.妹
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+59B9"
+    character: 妹
+    hanViet: ["MUỘI"]
+    meaningsVi: ["em gái"]
+    meaningsEn: ["younger sister"]
+    readings: {on: ["マイ"], kun: ["いもうと"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.味
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5473"
+    character: 味
+    hanViet: ["VỊ"]
+    meaningsVi: ["vị"]
+    meaningsEn: ["flavor", "taste"]
+    readings: {on: ["ミ"], kun: ["あじ", "あじ(わう)"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.民
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6C11"
+    character: 民
+    hanViet: ["DÂN"]
+    meaningsVi: ["người dân"]
+    meaningsEn: ["people", "nation", "subjects"]
+    readings: {on: ["ミン"], kun: ["たみ"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.明
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+660E"
+    character: 明
+    hanViet: ["MINH"]
+    meaningsVi: ["sáng", "rõ"]
+    meaningsEn: ["bright", "light"]
+    readings: {on: ["メイ", "ミョウ"], kun: ["あか(るい)", "あ(かり)", "あ(ける)"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.問
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+554F"
+    character: 問
+    hanViet: ["VẤN"]
+    meaningsVi: ["hỏi"]
+    meaningsEn: ["question", "ask", "problem"]
+    readings: {on: ["モン"], kun: ["と(う)", "と(い)"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.門
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+9580"
+    character: 門
+    hanViet: ["MÔN"]
+    meaningsVi: ["cổng"]
+    meaningsEn: ["gate"]
+    readings: {on: ["モン"], kun: ["かど"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.夜
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+591C"
+    character: 夜
+    hanViet: ["DẠ"]
+    meaningsVi: ["ban đêm"]
+    meaningsEn: ["night", "evening"]
+    readings: {on: ["ヤ"], kun: ["よ", "よる"]}
+    strokeCount: 8
+    level: n4
+  - key: ja.kanji.野
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+91CE"
+    character: 野
+    hanViet: ["DÃ"]
+    meaningsVi: ["đồng", "hoang dã"]
+    meaningsEn: ["plains", "field", "rustic"]
+    readings: {on: ["ヤ"], kun: ["の"]}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.薬
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+85AC"
+    character: 薬
+    hanViet: ["DƯỢC"]
+    meaningsVi: ["thuốc"]
+    meaningsEn: ["medicine", "chemical", "benefit"]
+    readings: {on: ["ヤク"], kun: ["くすり"]}
+    strokeCount: 16
+    level: n4
+  - key: ja.kanji.有
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6709"
+    character: 有
+    hanViet: ["HỮU"]
+    meaningsVi: ["có"]
+    meaningsEn: ["possess", "have", "exist", "happen"]
+    readings: {on: ["ユウ"], kun: ["あ(る)"]}
+    strokeCount: 6
+    level: n4
+  - key: ja.kanji.夕
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+5915"
+    character: 夕
+    hanViet: ["TỊCH"]
+    meaningsVi: ["chiều tối"]
+    meaningsEn: ["evening"]
+    readings: {on: ["セキ"], kun: ["ゆう"]}
+    strokeCount: 3
+    level: n4
+  - key: ja.kanji.曜
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+66DC"
+    character: 曜
+    hanViet: ["DIỆU"]
+    meaningsVi: ["ngày trong tuần"]
+    meaningsEn: ["weekday"]
+    readings: {on: ["ヨウ"], kun: []}
+    strokeCount: 18
+    level: n4
+  - key: ja.kanji.洋
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6D0B"
+    character: 洋
+    hanViet: ["DƯƠNG"]
+    meaningsVi: ["đại dương", "phương Tây"]
+    meaningsEn: ["ocean", "sea", "foreign", "Western style"]
+    readings: {on: ["ヨウ"], kun: []}
+    strokeCount: 9
+    level: n4
+  - key: ja.kanji.用
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7528"
+    character: 用
+    hanViet: ["DỤNG"]
+    meaningsVi: ["dùng", "việc"]
+    meaningsEn: ["utilize", "business", "service", "use"]
+    readings: {on: ["ヨウ"], kun: ["もち(いる)"]}
+    strokeCount: 5
+    level: n4
+  - key: ja.kanji.理
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+7406"
+    character: 理
+    hanViet: ["LÝ"]
+    meaningsVi: ["lý lẽ", "sắp xếp"]
+    meaningsEn: ["logic", "arrangement", "reason", "justice"]
+    readings: {on: ["リ"], kun: []}
+    strokeCount: 11
+    level: n4
+  - key: ja.kanji.旅
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+65C5"
+    character: 旅
+    hanViet: ["LỮ"]
+    meaningsVi: ["chuyến đi"]
+    meaningsEn: ["trip", "travel"]
+    readings: {on: ["リョ"], kun: ["たび"]}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.料
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6599"
+    character: 料
+    hanViet: ["LIỆU"]
+    meaningsVi: ["nguyên liệu", "phí"]
+    meaningsEn: ["fee", "materials"]
+    readings: {on: ["リョウ"], kun: []}
+    strokeCount: 10
+    level: n4
+  - key: ja.kanji.力
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+529B"
+    character: 力
+    hanViet: ["LỰC"]
+    meaningsVi: ["sức"]
+    meaningsEn: ["power", "strength", "strong", "strain"]
+    readings: {on: ["リョク", "リキ"], kun: ["ちから"]}
+    strokeCount: 2
+    level: n4
+  - key: ja.kanji.林
+    status: reviewed
+    source: kanjidic2
+    sourceRef: "U+6797"
+    character: 林
+    hanViet: ["LÂM"]
+    meaningsVi: ["rừng thưa"]
+    meaningsEn: ["grove", "forest"]
+    readings: {on: ["リン"], kun: ["はやし"]}
+    strokeCount: 8
+    level: n4

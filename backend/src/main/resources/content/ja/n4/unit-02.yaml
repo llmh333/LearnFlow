@@ -1,0 +1,884 @@
+# N4 unit 2. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u02
+    course: ja.course.n4
+    position: 2
+    title: "Quy định và trình tự"
+    description: "Xin phép, nói điều cấm, kể các việc theo thứ tự và nói về trạng thái: 〜てもいいです, 〜てはいけません, 〜てから."
+    canDo:
+      - "Xin phép và nói điều không được làm: 「ここで写真を撮ってもいいですか」「ここに車を止めてはいけません」."
+      - "Kể được nhiều việc theo thứ tự: 「朝起きて、顔を洗って、ご飯を食べます」."
+      - "Nói được mình sống ở đâu, đã kết hôn chưa: 「東京に住んでいます」."
+    task:
+      steps:
+        - "Bạn đang ở thư viện. Hỏi nhân viên xem có được uống nước ở đây không."
+        - "Nhân viên nói ở đây không được ăn. Nói lại quy định đó cho bạn của bạn."
+        - "Kể ba việc bạn làm tối nay theo thứ tự: về nhà, tắm vòi sen, ngủ."
+      model:
+        - ja.sentence.task.n4.u02.1
+        - ja.sentence.task.n4.u02.2
+        - ja.sentence.task.n4.u02.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u02.l01
+        title: "Có được không?"
+        status: reviewed
+        items:
+          - ja.word.seki
+          - ja.word.sawaru
+          - ja.word.yoyaku
+          - ja.word.setsumei
+          - ja.word.annai
+          - ja.word.tokubetsu
+          - ja.word.kaijou
+          - ja.word.sakuhin
+          - ja.kanji.別
+          - ja.kanji.特
+          - ja.kanji.作
+          - ja.grammar.te-mo-ii
+          - ja.sentence.n4.u02.l01.1
+          - ja.sentence.n4.u02.l01.2
+          - ja.sentence.n4.u02.l01.3
+          - ja.sentence.n4.u02.l01.4
+          - ja.sentence.n4.u02.l01.5
+          - ja.sentence.n4.u02.l01.6
+      - key: ja.n4.u02.l02
+        title: "Không được làm"
+        status: reviewed
+        items:
+          - ja.word.kisoku
+          - ja.word.chuusha
+          - ja.word.kinshi
+          - ja.word.rouka
+          - ja.word.sawagu
+          - ja.word.suteru
+          - ja.word.mamoru
+          - ja.word.unten
+          - ja.kanji.走
+          - ja.kanji.建
+          - ja.kanji.運
+          - ja.grammar.te-wa-ikemasen
+          - ja.sentence.n4.u02.l02.1
+          - ja.sentence.n4.u02.l02.2
+          - ja.sentence.n4.u02.l02.3
+          - ja.sentence.n4.u02.l02.4
+          - ja.sentence.n4.u02.l02.5
+      - key: ja.n4.u02.l03
+        title: "Rồi sau đó"
+        status: reviewed
+        items:
+          - ja.word.norikaeru
+          - ja.word.kaado
+          - ja.word.botan
+          - ja.word.mazu
+          - ja.word.anshoubangou
+          - ja.word.kikai
+          - ja.word.erabu
+          - ja.word.haisha
+          - ja.word.junbi
+          - ja.kanji.暗
+          - ja.kanji.顔
+          - ja.kanji.起
+          - ja.grammar.te-te
+          - ja.grammar.te-kara
+          - ja.sentence.n4.u02.l03.1
+          - ja.sentence.n4.u02.l03.2
+          - ja.sentence.n4.u02.l03.3
+          - ja.sentence.n4.u02.l03.4
+          - ja.sentence.n4.u02.l03.5
+      - key: ja.n4.u02.l04
+        title: "Tôi sống ở Tokyo"
+        status: reviewed
+        items:
+          - ja.word.dokushin
+          - ja.word.shinseki
+          - ja.word.shiyakusho
+          - ja.word.tsutomeru
+          - ja.word.inaka
+          - ja.word.toukyou
+          - ja.word.majime
+          - ja.kanji.銀
+          - ja.kanji.市
+          - ja.kanji.族
+          - ja.grammar.te-imasu-joutai
+          - ja.grammar.kute-de
+          - ja.sentence.n4.u02.l04.1
+          - ja.sentence.n4.u02.l04.2
+          - ja.sentence.n4.u02.l04.3
+          - ja.sentence.n4.u02.l04.4
+          - ja.sentence.n4.u02.l04.5
+          - ja.sentence.n4.u02.l04.6
+          - ja.sentence.n4.u02.l04.7
+grammar:
+  - key: ja.grammar.te-mo-ii
+    status: reviewed
+    source: ai
+    pattern: "V て も いいです／いいですか"
+    meaningVi: "được phép V"
+    explanationVi: "Thể て + もいいです: cho phép làm. Thêm か để xin phép: 写真を撮ってもいいですか。 Đồng ý: はい、どうぞ。 Từ chối nhẹ nhàng: すみません、ちょっと…。"
+    level: n4
+    examples:
+      - ja.sentence.n4.u02.l01.1
+      - ja.sentence.n4.u02.l01.2
+      - ja.sentence.n4.u02.l01.3
+  - key: ja.grammar.te-wa-ikemasen
+    status: reviewed
+    source: ai
+    pattern: "V て は いけません"
+    meaningVi: "không được V"
+    explanationVi: "Thể て + はいけません: cấm. Đây là quy định hoặc lời của người trên (cha mẹ, thầy cô, biển báo), không dùng để nói với người trên. Trả lời \"không\" cho câu xin phép: いいえ、いけません。"
+    level: n4
+    examples:
+      - ja.sentence.n4.u02.l02.1
+      - ja.sentence.n4.u02.l02.2
+      - ja.sentence.n4.u02.l02.3
+  - key: ja.grammar.te-te
+    status: reviewed
+    source: ai
+    pattern: "V1 て、V2 て、V3 ます"
+    meaningVi: "V1, rồi V2, rồi V3"
+    explanationVi: "Nối các việc theo thứ tự bằng thể て; thì của cả câu nằm ở động từ cuối: 朝起きて、顔を洗って、出かけました。 Không cần thêm そして giữa các việc."
+    level: n4
+    examples:
+      - ja.sentence.n4.u02.l03.1
+      - ja.sentence.n4.u02.l03.2
+  - key: ja.grammar.te-kara
+    status: reviewed
+    source: ai
+    pattern: "V1 て から、V2"
+    meaningVi: "sau khi V1 thì V2"
+    explanationVi: "Nhấn mạnh V1 xong rồi mới đến V2: 手を洗ってから、食べます。 Trong một câu chỉ dùng てから một lần. Khác S から (vì): 食べますから là \"vì ăn\"."
+    level: n4
+    examples:
+      - ja.sentence.n4.u02.l03.3
+      - ja.sentence.n4.u02.l03.4
+  - key: ja.grammar.te-imasu-joutai
+    status: reviewed
+    source: ai
+    pattern: "V て います"
+    meaningVi: "(trạng thái) đang ở, đã kết hôn, biết …"
+    explanationVi: "Ngoài nghĩa \"đang làm\", ています còn nói một trạng thái còn kéo dài: 住んでいます (đang sống), 結婚しています (đã kết hôn), 知っています (biết), 勤めています (làm ở). \"Không biết\" là 知りません, không nói 知っていません."
+    level: n4
+    examples:
+      - ja.sentence.n4.u02.l04.1
+      - ja.sentence.n4.u02.l04.2
+      - ja.sentence.n4.u02.l04.3
+  - key: ja.grammar.kute-de
+    status: reviewed
+    source: ai
+    pattern: "Adj-い → ～くて ・ Adj-な／N で"
+    meaningVi: "… và …"
+    explanationVi: "Nối tính từ hoặc danh từ. Tính từ い: bỏ い thêm くて (安くて、おいしい); いい thành よくて. Tính từ な và danh từ: thêm で (静かで、きれい). Hai ý phải cùng chiều khen hoặc chê; trái chiều thì dùng が."
+    level: n4
+    examples:
+      - ja.sentence.n4.u02.l04.4
+      - ja.sentence.n4.u02.l04.5
+sentences:
+  - key: ja.sentence.task.n4.u02.1
+    status: reviewed
+    source: ai
+    text: "ここで水を飲んでもいいですか。"
+    reading: "ここでみずをのんでもいいですか。"
+    furigana: "ここで水[みず]を飲[の]んでもいいですか。"
+    translationVi: "Tôi uống nước ở đây được không?"
+  - key: ja.sentence.task.n4.u02.2
+    status: reviewed
+    source: ai
+    text: "ここで食べてはいけません。"
+    reading: "ここでたべてはいけません。"
+    furigana: "ここで食[た]べてはいけません。"
+    translationVi: "Không được ăn ở đây."
+  - key: ja.sentence.task.n4.u02.3
+    status: reviewed
+    source: ai
+    text: "今晩、うちへ帰って、シャワーを浴びて、寝ます。"
+    reading: "こんばん、うちへかえって、シャワーをあびて、ねます。"
+    furigana: "今晩[こんばん]、うちへ帰[かえ]って、シャワーを浴[あ]びて、寝[ね]ます。"
+    translationVi: "Tối nay tôi về nhà, tắm vòi sen rồi đi ngủ."
+  - key: ja.sentence.n4.u02.l01.1
+    status: reviewed
+    source: ai
+    text: "ここで写真を撮ってもいいですか。"
+    reading: "ここでしゃしんをとってもいいですか。"
+    furigana: "ここで写真[しゃしん]を撮[と]ってもいいですか。"
+    translationVi: "Tôi chụp ảnh ở đây được không?"
+  - key: ja.sentence.n4.u02.l01.2
+    status: reviewed
+    source: ai
+    text: "この席に座ってもいいですか。"
+    reading: "このせきにすわってもいいですか。"
+    furigana: "この席[せき]に座[すわ]ってもいいですか。"
+    translationVi: "Tôi ngồi ghế này được không?"
+  - key: ja.sentence.n4.u02.l01.3
+    status: reviewed
+    source: ai
+    text: "会場で水を飲んでもいいです。"
+    reading: "かいじょうでみずをのんでもいいです。"
+    furigana: "会場[かいじょう]で水[みず]を飲[の]んでもいいです。"
+    translationVi: "Trong hội trường được uống nước."
+  - key: ja.sentence.n4.u02.l01.4
+    status: reviewed
+    source: ai
+    text: "私が町を案内します。"
+    reading: "わたしがまちをあんないします。"
+    furigana: "私[わたし]が町[まち]を案内[あんない]します。"
+    translationVi: "Tôi sẽ dẫn bạn đi xem thành phố."
+  - key: ja.sentence.n4.u02.l01.5
+    status: reviewed
+    source: ai
+    text: "先生の説明を聞いてください。"
+    reading: "せんせいのせつめいをきいてください。"
+    furigana: "先生[せんせい]の説明[せつめい]を聞[き]いてください。"
+    translationVi: "Hãy nghe thầy cô giải thích."
+  - key: ja.sentence.n4.u02.l01.6
+    status: reviewed
+    source: ai
+    text: "今日は特別な日です。"
+    reading: "きょうはとくべつなひです。"
+    furigana: "今日[きょう]は特別[とくべつ]な日[ひ]です。"
+    translationVi: "Hôm nay là một ngày đặc biệt."
+  - key: ja.sentence.n4.u02.l01.p1
+    status: reviewed
+    source: ai
+    text: "すみません、写真を撮ってもいいですか。"
+    reading: "すみません、しゃしんをとってもいいですか。"
+    furigana: "すみません、写真[しゃしん]を撮[と]ってもいいですか。"
+    translationVi: "Xin lỗi, tôi chụp ảnh được không?"
+  - key: ja.sentence.n4.u02.l01.p2
+    status: reviewed
+    source: ai
+    text: "はい、撮ってもいいです。この作品は、触ってもいいですよ。"
+    reading: "はい、とってもいいです。このさくひんは、さわってもいいですよ。"
+    furigana: "はい、撮[と]ってもいいです。この作品[さくひん]は、触[さわ]ってもいいですよ。"
+    translationVi: "Vâng, chụp được. Tác phẩm này thì chạm vào cũng được đấy."
+  - key: ja.sentence.n4.u02.l01.p3
+    status: reviewed
+    source: ai
+    text: "分かりました。この席に座ってもいいですか。"
+    reading: "わかりました。このせきにすわってもいいですか。"
+    furigana: "分[わ]かりました。この席[せき]に座[すわ]ってもいいですか。"
+    translationVi: "Tôi hiểu rồi. Tôi ngồi ghế này được không?"
+  - key: ja.sentence.n4.u02.l01.p4
+    status: reviewed
+    source: ai
+    text: "すみません、そこは予約の席です。"
+    reading: "すみません、そこはよやくのせきです。"
+    furigana: "すみません、そこは予約[よやく]の席[せき]です。"
+    translationVi: "Xin lỗi, đó là chỗ đã đặt trước."
+  - key: ja.sentence.n4.u02.l02.1
+    status: reviewed
+    source: ai
+    text: "ここにごみを捨ててはいけません。"
+    reading: "ここにごみをすててはいけません。"
+    furigana: "ここにごみを捨[す]ててはいけません。"
+    translationVi: "Không được vứt rác ở đây."
+  - key: ja.sentence.n4.u02.l02.2
+    status: reviewed
+    source: ai
+    text: "廊下を走ってはいけません。"
+    reading: "ろうかをはしってはいけません。"
+    furigana: "廊下[ろうか]を走[はし]ってはいけません。"
+    translationVi: "Không được chạy ở hành lang."
+  - key: ja.sentence.n4.u02.l02.3
+    status: reviewed
+    source: ai
+    text: "お酒を飲んで、車を運転してはいけません。"
+    reading: "おさけをのんで、くるまをうんてんしてはいけません。"
+    furigana: "お酒[さけ]を飲[の]んで、車[くるま]を運転[うんてん]してはいけません。"
+    translationVi: "Không được uống rượu rồi lái xe."
+  - key: ja.sentence.n4.u02.l02.4
+    status: reviewed
+    source: ai
+    text: "学校の規則を守ってください。"
+    reading: "がっこうのきそくをまもってください。"
+    furigana: "学校[がっこう]の規則[きそく]を守[まも]ってください。"
+    translationVi: "Hãy tuân thủ nội quy của trường."
+  - key: ja.sentence.n4.u02.l02.5
+    status: reviewed
+    source: ai
+    text: "ここは駐車禁止です。"
+    reading: "ここはちゅうしゃきんしです。"
+    furigana: "ここは駐車[ちゅうしゃ]禁止[きんし]です。"
+    translationVi: "Ở đây cấm đỗ xe."
+  - key: ja.sentence.n4.u02.l02.p1
+    status: reviewed
+    source: ai
+    text: "すみません、ここに自転車を止めてもいいですか。"
+    reading: "すみません、ここにじてんしゃをとめてもいいですか。"
+    furigana: "すみません、ここに自転車[じてんしゃ]を止[と]めてもいいですか。"
+    translationVi: "Xin lỗi, tôi để xe đạp ở đây được không?"
+  - key: ja.sentence.n4.u02.l02.p2
+    status: reviewed
+    source: ai
+    text: "いいえ、ここに止めてはいけません。建物の後ろに止めてください。"
+    reading: "いいえ、ここにとめてはいけません。たてもののうしろにとめてください。"
+    furigana: "いいえ、ここに止[と]めてはいけません。建物[たてもの]の後[うし]ろに止[と]めてください。"
+    translationVi: "Không, không được để ở đây. Hãy để ở sau toà nhà."
+  - key: ja.sentence.n4.u02.l02.p3
+    status: reviewed
+    source: ai
+    text: "分かりました。夜、友達を呼んでもいいですか。"
+    reading: "わかりました。よる、ともだちをよんでもいいですか。"
+    furigana: "分[わ]かりました。夜[よる]、友達[ともだち]を呼[よ]んでもいいですか。"
+    translationVi: "Tôi hiểu rồi. Buổi tối tôi mời bạn đến được không?"
+  - key: ja.sentence.n4.u02.l02.p4
+    status: reviewed
+    source: ai
+    text: "はい。でも、廊下で騒いではいけません。"
+    reading: "はい。でも、ろうかでさわいではいけません。"
+    furigana: "はい。でも、廊下[ろうか]で騒[さわ]いではいけません。"
+    translationVi: "Được. Nhưng không được làm ồn ở hành lang."
+  - key: ja.sentence.n4.u02.l03.1
+    status: reviewed
+    source: ai
+    text: "朝起きて、顔を洗って、ご飯を食べます。"
+    reading: "あさおきて、かおをあらって、ごはんをたべます。"
+    furigana: "朝[あさ]起[お]きて、顔[かお]を洗[あら]って、ご飯[はん]を食[た]べます。"
+    translationVi: "Buổi sáng tôi dậy, rửa mặt rồi ăn cơm."
+  - key: ja.sentence.n4.u02.l03.2
+    status: reviewed
+    source: ai
+    text: "駅で降りて、バスに乗り換えます。"
+    reading: "えきでおりて、バスにのりかえます。"
+    furigana: "駅[えき]で降[お]りて、バスに乗[の]り換[か]えます。"
+    translationVi: "Tôi xuống ở ga rồi đổi sang xe buýt."
+  - key: ja.sentence.n4.u02.l03.3
+    status: reviewed
+    source: ai
+    text: "手を洗ってから、ご飯を食べてください。"
+    reading: "てをあらってから、ごはんをたべてください。"
+    furigana: "手[て]を洗[あら]ってから、ご飯[はん]を食[た]べてください。"
+    translationVi: "Hãy rửa tay rồi hãy ăn cơm."
+  - key: ja.sentence.n4.u02.l03.4
+    status: reviewed
+    source: ai
+    text: "準備をしてから、出かけます。"
+    reading: "じゅんびをしてから、でかけます。"
+    furigana: "準備[じゅんび]をしてから、出[で]かけます。"
+    translationVi: "Tôi chuẩn bị xong rồi mới ra ngoài."
+  - key: ja.sentence.n4.u02.l03.5
+    status: reviewed
+    source: ai
+    text: "歯医者へ行ってから、会社へ行きました。"
+    reading: "はいしゃへいってから、かいしゃへいきました。"
+    furigana: "歯医者[はいしゃ]へ行[い]ってから、会社[かいしゃ]へ行[い]きました。"
+    translationVi: "Tôi đi nha sĩ rồi mới đến công ty."
+  - key: ja.sentence.n4.u02.l03.p1
+    status: reviewed
+    source: ai
+    text: "この機械はどう使いますか。"
+    reading: "このきかいはどうつかいますか。"
+    furigana: "この機械[きかい]はどう使[つか]いますか。"
+    translationVi: "Cái máy này dùng thế nào?"
+  - key: ja.sentence.n4.u02.l03.p2
+    status: reviewed
+    source: ai
+    text: "まず、カードを入れて、ボタンを押してください。"
+    reading: "まず、カードをいれて、ボタンをおしてください。"
+    furigana: "まず、カードを入[い]れて、ボタンを押[お]してください。"
+    translationVi: "Trước hết cho thẻ vào rồi bấm nút."
+  - key: ja.sentence.n4.u02.l03.p3
+    status: reviewed
+    source: ai
+    text: "はい。それから？"
+    reading: "はい。それから？"
+    translationVi: "Vâng. Rồi sao nữa?"
+  - key: ja.sentence.n4.u02.l03.p4
+    status: reviewed
+    source: ai
+    text: "暗証番号を押してから、「一万円」を選んでください。"
+    reading: "あんしょうばんごうをおしてから、「いちまんえん」をえらんでください。"
+    furigana: "暗証番号[あんしょうばんごう]を押[お]してから、「一万円[いちまんえん]」を選[えら]んでください。"
+    translationVi: "Bấm mã PIN xong rồi hãy chọn \"10.000 yên\"."
+  - key: ja.sentence.n4.u02.l03.p5
+    status: reviewed
+    source: ai
+    text: "あ、お金が出ました。ありがとうございます。"
+    reading: "あ、おかねがでました。ありがとうございます。"
+    furigana: "あ、お金[かね]が出[で]ました。ありがとうございます。"
+    translationVi: "A, tiền ra rồi. Cảm ơn bạn."
+  - key: ja.sentence.n4.u02.l04.1
+    status: reviewed
+    source: ai
+    text: "私は東京に住んでいます。"
+    reading: "わたしはとうきょうにすんでいます。"
+    furigana: "私[わたし]は東京[とうきょう]に住[す]んでいます。"
+    translationVi: "Tôi sống ở Tokyo."
+  - key: ja.sentence.n4.u02.l04.2
+    status: reviewed
+    source: ai
+    text: "兄は市役所に勤めています。"
+    reading: "あにはしやくしょにつとめています。"
+    furigana: "兄[あに]は市役所[しやくしょ]に勤[つと]めています。"
+    translationVi: "Anh trai tôi làm ở toà thị chính."
+  - key: ja.sentence.n4.u02.l04.3
+    status: reviewed
+    source: ai
+    text: "姉は結婚しています。"
+    reading: "あねはけっこんしています。"
+    furigana: "姉[あね]は結婚[けっこん]しています。"
+    translationVi: "Chị gái tôi đã kết hôn."
+  - key: ja.sentence.n4.u02.l04.4
+    status: reviewed
+    source: ai
+    text: "この店は安くて、おいしいです。"
+    reading: "このみせはやすくて、おいしいです。"
+    furigana: "この店[みせ]は安[やす]くて、おいしいです。"
+    translationVi: "Quán này vừa rẻ vừa ngon."
+  - key: ja.sentence.n4.u02.l04.5
+    status: reviewed
+    source: ai
+    text: "田中さんは真面目で、親切です。"
+    reading: "たなかさんはまじめで、しんせつです。"
+    furigana: "田中[たなか]さんは真面目[まじめ]で、親切[しんせつ]です。"
+    translationVi: "Tanaka chăm chỉ và tốt bụng."
+  - key: ja.sentence.n4.u02.l04.6
+    status: reviewed
+    source: ai
+    text: "この人を知っていますか。"
+    reading: "このひとをしっていますか。"
+    furigana: "この人[ひと]を知[し]っていますか。"
+    translationVi: "Bạn có biết người này không?"
+  - key: ja.sentence.n4.u02.l04.7
+    status: reviewed
+    source: ai
+    text: "親戚は田舎に住んでいます。"
+    reading: "しんせきはいなかにすんでいます。"
+    furigana: "親戚[しんせき]は田舎[いなか]に住[す]んでいます。"
+    translationVi: "Họ hàng tôi sống ở quê."
+  - key: ja.sentence.n4.u02.l04.p1
+    status: reviewed
+    source: ai
+    text: "マイさんの家族はどこに住んでいますか。"
+    reading: "マイさんのかぞくはどこにすんでいますか。"
+    furigana: "マイさんの家族[かぞく]はどこに住[す]んでいますか。"
+    translationVi: "Gia đình Mai sống ở đâu?"
+  - key: ja.sentence.n4.u02.l04.p2
+    status: reviewed
+    source: ai
+    text: "田舎に住んでいます。静かで、きれいな所です。"
+    reading: "いなかにすんでいます。しずかで、きれいなところです。"
+    furigana: "田舎[いなか]に住[す]んでいます。静[しず]かで、きれいな所[ところ]です。"
+    translationVi: "Sống ở quê. Đó là một nơi yên tĩnh và đẹp."
+  - key: ja.sentence.n4.u02.l04.p3
+    status: reviewed
+    source: ai
+    text: "お姉さんは結婚していますか。"
+    reading: "おねえさんはけっこんしていますか。"
+    furigana: "お姉[ねえ]さんは結婚[けっこん]していますか。"
+    translationVi: "Chị gái bạn đã kết hôn chưa?"
+  - key: ja.sentence.n4.u02.l04.p4
+    status: reviewed
+    source: ai
+    text: "いいえ、姉は独身です。銀行に勤めています。"
+    reading: "いいえ、あねはどくしんです。ぎんこうにつとめています。"
+    furigana: "いいえ、姉[あね]は独身[どくしん]です。銀行[ぎんこう]に勤[つと]めています。"
+    translationVi: "Chưa, chị tôi độc thân. Chị làm ở ngân hàng."
+words:
+  - key: ja.word.seki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1382250"
+    written: 席
+    reading: せき
+    meaningsVi: ["chỗ ngồi", "ghế"]
+    meaningsEn: ["seat"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sawaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1357980"
+    written: 触る
+    reading: さわる
+    meaningsVi: ["chạm vào", "sờ"]
+    meaningsEn: ["to touch", "to feel", "to handle"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 触って). Đi với に: 絵に触る (chạm vào tranh)."
+  - key: ja.word.yoyaku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1543750"
+    written: 予約
+    reading: よやく
+    meaningsVi: ["việc đặt trước"]
+    meaningsEn: ["reservation", "appointment", "booking"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.setsumei
+    status: reviewed
+    source: jmdict
+    sourceRef: "1386460"
+    written: 説明
+    reading: せつめい
+    meaningsVi: ["việc giải thích", "lời giải thích"]
+    meaningsEn: ["explanation", "exposition", "description"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.annai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1154860"
+    written: 案内
+    reading: あんない
+    meaningsVi: ["việc hướng dẫn", "việc dẫn đường"]
+    meaningsEn: ["guidance", "leading (the way)", "showing around"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tokubetsu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1455280"
+    written: 特別
+    reading: とくべつ
+    meaningsVi: ["đặc biệt"]
+    meaningsEn: ["special", "particular", "extraordinary"]
+    partOfSpeech: [na-adjective]
+    level: n4
+  - key: ja.word.kaijou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1198660"
+    written: 会場
+    reading: かいじょう
+    meaningsVi: ["hội trường", "nơi tổ chức"]
+    meaningsEn: ["assembly hall", "meeting place", "venue"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sakuhin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1297910"
+    written: 作品
+    reading: さくひん
+    meaningsVi: ["tác phẩm"]
+    meaningsEn: ["work (e.g. book, film, painting, composition)", "piece", "production"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kisoku
+    status: reviewed
+    source: jmdict
+    sourceRef: "1223021"
+    written: 規則
+    reading: きそく
+    meaningsVi: ["quy tắc", "nội quy"]
+    meaningsEn: ["rule", "regulation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.chuusha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1426910"
+    written: 駐車
+    reading: ちゅうしゃ
+    meaningsVi: ["việc đỗ xe"]
+    meaningsEn: ["parking (a vehicle)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kinshi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1241550"
+    written: 禁止
+    reading: きんし
+    meaningsVi: ["cấm", "sự cấm"]
+    meaningsEn: ["prohibition", "inhibition", "ban"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.rouka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1560670"
+    written: 廊下
+    reading: ろうか
+    meaningsVi: ["hành lang"]
+    meaningsEn: ["corridor", "hallway", "passageway"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sawagu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1403040"
+    written: 騒ぐ
+    reading: さわぐ
+    meaningsVi: ["làm ồn"]
+    meaningsEn: ["to make noise", "to make racket", "to be noisy"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 騒いで)."
+  - key: ja.word.suteru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1322320"
+    written: 捨てる
+    reading: すてる
+    meaningsVi: ["vứt", "bỏ đi"]
+    meaningsEn: ["to throw away", "to cast away", "to dump"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 捨てて)."
+  - key: ja.word.mamoru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1327120"
+    written: 守る
+    reading: まもる
+    meaningsVi: ["giữ", "tuân thủ", "bảo vệ"]
+    meaningsEn: ["to keep (a promise)", "to obey (rules)", "to protect"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 守って)."
+  - key: ja.word.unten
+    status: reviewed
+    source: jmdict
+    sourceRef: "1172830"
+    written: 運転
+    reading: うんてん
+    meaningsVi: ["việc lái xe"]
+    meaningsEn: ["driving (a vehicle)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.norikaeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1600470"
+    written: 乗り換える
+    reading: のりかえる
+    meaningsVi: ["đổi tàu, xe"]
+    meaningsEn: ["to transfer (trains)", "to change (bus, train)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 乗り換えて). Đi với に: バスに乗り換える (đổi sang xe buýt)."
+  - key: ja.word.kaado
+    status: reviewed
+    source: jmdict
+    sourceRef: "1036400"
+    reading: カード
+    meaningsVi: ["thẻ"]
+    meaningsEn: ["card (information, filing, etc.)"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.botan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1123880"
+    reading: ボタン
+    meaningsVi: ["nút bấm", "cúc áo"]
+    meaningsEn: ["push-button", "button"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mazu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1387240"
+    reading: まず
+    meaningsVi: ["trước hết"]
+    meaningsEn: ["first (of all)", "firstly", "to begin with"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.anshoubangou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1154610"
+    written: 暗証番号
+    reading: あんしょうばんごう
+    meaningsVi: ["mã PIN", "mật mã"]
+    meaningsEn: ["personal identification number", "PIN", "password number"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kikai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1220810"
+    written: 機械
+    reading: きかい
+    meaningsVi: ["máy móc"]
+    meaningsEn: ["machine", "mechanism"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.erabu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1588730"
+    written: 選ぶ
+    reading: えらぶ
+    meaningsVi: ["chọn"]
+    meaningsEn: ["to choose", "to select", "to pick (out)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 選んで)."
+  - key: ja.word.haisha
+    status: reviewed
+    source: jmdict
+    sourceRef: "1313080"
+    written: 歯医者
+    reading: はいしゃ
+    meaningsVi: ["nha sĩ", "phòng khám răng"]
+    meaningsEn: ["dentist"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.junbi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1341670"
+    written: 準備
+    reading: じゅんび
+    meaningsVi: ["việc chuẩn bị"]
+    meaningsEn: ["preparation", "arrangements", "getting ready"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.dokushin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1455850"
+    written: 独身
+    reading: どくしん
+    meaningsVi: ["độc thân"]
+    meaningsEn: ["unmarried", "single"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shinseki
+    status: reviewed
+    source: jmdict
+    sourceRef: "1365230"
+    written: 親戚
+    reading: しんせき
+    meaningsVi: ["họ hàng"]
+    meaningsEn: ["relative", "relation", "kin"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shiyakusho
+    status: reviewed
+    source: jmdict
+    sourceRef: "1308760"
+    written: 市役所
+    reading: しやくしょ
+    meaningsVi: ["toà thị chính", "uỷ ban thành phố"]
+    meaningsEn: ["municipal office", "council", "city hall"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tsutomeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1240825"
+    written: 勤める
+    reading: つとめる
+    meaningsVi: ["làm việc ở"]
+    meaningsEn: ["to work (for, at, in)", "to be employed (at)", "to serve (as)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 勤めて). Đi với に: 銀行に勤めています (tôi làm ở ngân hàng)."
+  - key: ja.word.inaka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1442750"
+    written: 田舎
+    reading: いなか
+    meaningsVi: ["quê", "nông thôn"]
+    meaningsEn: ["rural area", "countryside", "the sticks"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.toukyou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1447690"
+    written: 東京
+    reading: とうきょう
+    meaningsVi: ["Tokyo"]
+    meaningsEn: ["Tokyo"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.majime
+    status: reviewed
+    source: jmdict
+    sourceRef: "1364360"
+    written: 真面目
+    reading: まじめ
+    meaningsVi: ["chăm chỉ", "nghiêm túc"]
+    meaningsEn: ["serious", "earnest", "sober"]
+    partOfSpeech: [na-adjective]
+    level: n4
+passages:
+  - key: ja.passage.n4.u02.l01
+    lesson: ja.n4.u02.l01
+    kind: dialogue
+    title: "Ở bảo tàng mỹ thuật"
+    gist:
+      - "Mai hỏi những việc được làm ở bảo tàng"
+      - "Mai mua vé vào bảo tàng"
+      - "Mai hỏi giá một bức tranh"
+    question: "Vì sao Mai không ngồi ghế đó?"
+    answers:
+      - "Ghế đã có người đặt"
+      - "Ghế bị hỏng"
+      - "Ghế đắt quá"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u02.l01.p1 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u02.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u02.l01.p3 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u02.l01.p4 }
+  - key: ja.passage.n4.u02.l02
+    lesson: ja.n4.u02.l02
+    kind: dialogue
+    title: "Quy định của ký túc"
+    gist:
+      - "Mai hỏi về quy định của toà nhà"
+      - "Mai báo mất xe đạp"
+      - "Mai rủ bạn đi chơi buổi tối"
+    question: "Mai phải để xe đạp ở đâu?"
+    answers:
+      - "Sau toà nhà"
+      - "Trước cổng"
+      - "Ở hành lang"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u02.l02.p1 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u02.l02.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u02.l02.p3 }
+      - { speaker: "Nhân viên", sentence: ja.sentence.n4.u02.l02.p4 }
+  - key: ja.passage.n4.u02.l03
+    lesson: ja.n4.u02.l03
+    kind: dialogue
+    title: "Rút tiền ở máy"
+    gist:
+      - "Tanaka chỉ Mai cách rút tiền"
+      - "Mai đổi tiền ở sân bay"
+      - "Tanaka cho Mai mượn tiền"
+    question: "Mai chọn số tiền khi nào?"
+    answers:
+      - "Sau khi bấm mã PIN"
+      - "Trước khi cho thẻ vào"
+      - "Sau khi lấy tiền"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u02.l03.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u02.l03.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u02.l03.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u02.l03.p4 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u02.l03.p5 }
+  - key: ja.passage.n4.u02.l04
+    lesson: ja.n4.u02.l04
+    kind: dialogue
+    title: "Hỏi thăm gia đình"
+    gist:
+      - "Mai kể về gia đình mình"
+      - "Mai tìm nhà để thuê"
+      - "Tanaka kể về công việc"
+    question: "Chị của Mai làm ở đâu?"
+    answers:
+      - "Ngân hàng"
+      - "Toà thị chính"
+      - "Trường học"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u02.l04.p1 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u02.l04.p2 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u02.l04.p3 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u02.l04.p4 }

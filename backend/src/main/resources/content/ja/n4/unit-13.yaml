@@ -1,0 +1,981 @@
+# N4 unit 13. Words chosen by LearnFlow by topic and looked up in JMdict (D111); the level is an estimate.
+# Sentences, grammar notes and passages drafted by AI.
+units:
+  - key: ja.n4.u13
+    course: ja.course.n4
+    position: 13
+    title: "Chuẩn bị và trạng thái"
+    description: "Đồ vật đang ở trạng thái nào, làm sẵn từ trước, lỡ làm mất."
+    canDo:
+      - "Tả được trạng thái của đồ vật: 「窓が開いています」「壁に絵が掛けてあります」."
+      - "Nói được việc làm sẵn từ trước: 「飲み物を買っておきます」."
+      - "Nói được việc lỡ xảy ra: 「財布を忘れてしまいました」."
+    task:
+      steps:
+        - "Tối mai bạn mở tiệc. Nói bạn sẽ mua sẵn đồ uống."
+        - "Bạn nhìn thấy đèn trong phòng đang sáng. Nói điều đó với bạn cùng nhà."
+        - "Bạn để quên điện thoại trên xe buýt. Báo với nhân viên."
+      model:
+        - ja.sentence.task.n4.u13.1
+        - ja.sentence.task.n4.u13.2
+        - ja.sentence.task.n4.u13.3
+    status: reviewed
+    lessons:
+      - key: ja.n4.u13.l01
+        title: "Cửa đang mở"
+        status: reviewed
+        items:
+          - ja.word.wareru
+          - ja.word.yogoreru
+          - ja.word.yabureru
+          - ja.word.garasu
+          - ja.word.fukuro
+          - ja.word.hazureru
+          - ja.word.naru-2
+          - ja.word.narasu
+          - ja.word.beru
+          - ja.kanji.牛
+          - ja.kanji.黒
+          - ja.grammar.jidoushi-teiru
+          - ja.sentence.n4.u13.l01.1
+          - ja.sentence.n4.u13.l01.2
+          - ja.sentence.n4.u13.l01.3
+          - ja.sentence.n4.u13.l01.4
+          - ja.sentence.n4.u13.l01.5
+          - ja.sentence.n4.u13.l01.6
+      - key: ja.n4.u13.l02
+        title: "Có treo tranh"
+        status: reviewed
+        items:
+          - ja.word.hasami
+          - ja.word.kabe
+          - ja.word.tana
+          - ja.word.kazaru
+          - ja.word.haru-2
+          - ja.word.keijiban
+          - ja.word.hikidashi
+          - ja.word.mannaka
+          - ja.word.shimau
+          - ja.word.posutaa
+          - ja.kanji.真
+          - ja.kanji.使
+          - ja.grammar.te-arimasu
+          - ja.sentence.n4.u13.l02.1
+          - ja.sentence.n4.u13.l02.2
+          - ja.sentence.n4.u13.l02.3
+          - ja.sentence.n4.u13.l02.4
+          - ja.sentence.n4.u13.l02.5
+          - ja.sentence.n4.u13.l02.6
+      - key: ja.n4.u13.l03
+        title: "Làm sẵn đi"
+        status: reviewed
+        items:
+          - ja.word.hiyasu
+          - ja.word.hieru
+          - ja.word.danbou
+          - ja.word.reibou
+          - ja.word.atatameru
+          - ja.word.shoutai
+          - ja.word.saraarai
+          - ja.word.sonomama
+          - ja.word.yosan
+          - ja.kanji.暑
+          - ja.kanji.体
+          - ja.grammar.te-okimasu
+          - ja.sentence.n4.u13.l03.1
+          - ja.sentence.n4.u13.l03.2
+          - ja.sentence.n4.u13.l03.3
+          - ja.sentence.n4.u13.l03.4
+          - ja.sentence.n4.u13.l03.5
+          - ja.sentence.n4.u13.l03.6
+          - ja.sentence.n4.u13.l03.7
+      - key: ja.n4.u13.l04
+        title: "Lỡ mất rồi"
+        status: reviewed
+        items:
+          - ja.word.saigo
+          - ja.word.ekiin
+          - ja.word.azukaru
+          - ja.word.otosu
+          - ja.word.waru
+          - ja.word.yogosu
+          - ja.word.korobu
+          - ja.word.butsukaru
+          - ja.word.machigaeru
+          - ja.word.sukkari
+          - ja.word.awateru
+          - ja.word.otoshimono
+          - ja.kanji.員
+          - ja.kanji.題
+          - ja.grammar.te-shimaimashita
+          - ja.grammar.mama
+          - ja.sentence.n4.u13.l04.1
+          - ja.sentence.n4.u13.l04.2
+          - ja.sentence.n4.u13.l04.3
+          - ja.sentence.n4.u13.l04.4
+          - ja.sentence.n4.u13.l04.5
+          - ja.sentence.n4.u13.l04.6
+          - ja.sentence.n4.u13.l04.7
+grammar:
+  - key: ja.grammar.jidoushi-teiru
+    status: reviewed
+    source: ai
+    pattern: "N が V て います"
+    meaningVi: "N đang (ở trạng thái) V"
+    explanationVi: "Kết quả còn thấy trước mắt, dùng nội động từ (không có を): 窓が開いています (cửa sổ đang mở), 電気が消えています (đèn đang tắt). So sánh 窓を開けています: ai đó đang mở cửa sổ."
+    level: n4
+    examples:
+      - ja.sentence.n4.u13.l01.1
+      - ja.sentence.n4.u13.l01.2
+      - ja.sentence.n4.u13.l01.3
+  - key: ja.grammar.te-arimasu
+    status: reviewed
+    source: ai
+    pattern: "N が V て あります"
+    meaningVi: "N đã được V sẵn"
+    explanationVi: "Trạng thái do ai đó làm có mục đích, dùng ngoại động từ: 壁に絵が掛けてあります (có người đã treo). So với ています: 窓が開いています chỉ tả cửa mở; 窓が開けてあります nói có người mở sẵn."
+    level: n4
+    examples:
+      - ja.sentence.n4.u13.l02.1
+      - ja.sentence.n4.u13.l02.2
+      - ja.sentence.n4.u13.l02.3
+  - key: ja.grammar.te-okimasu
+    status: reviewed
+    source: ai
+    pattern: "V て おきます"
+    meaningVi: "V sẵn ／ cứ để V"
+    explanationVi: "Làm trước để chuẩn bị: ビールを冷やしておきます. Hoặc giữ nguyên trạng thái: 窓を開けておいてください (cứ để cửa mở). Nói nhanh: 〜とく (買っとく)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u13.l03.1
+      - ja.sentence.n4.u13.l03.2
+      - ja.sentence.n4.u13.l03.3
+  - key: ja.grammar.te-shimaimashita
+    status: reviewed
+    source: ai
+    pattern: "V て しまいました"
+    meaningVi: "lỡ V mất rồi ／ V xong hết"
+    explanationVi: "Tiếc vì việc đã lỡ: 財布を落としてしまいました. Hoặc làm xong hẳn: 本を全部読んでしまいました. Nói thân mật: 〜ちゃった (落としちゃった)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u13.l04.1
+      - ja.sentence.n4.u13.l04.2
+      - ja.sentence.n4.u13.l04.3
+  - key: ja.grammar.mama
+    status: reviewed
+    source: ai
+    pattern: "V た まま、～ ・ N の まま"
+    meaningVi: "để nguyên (trạng thái) mà …"
+    explanationVi: "Giữ nguyên tình trạng rồi làm việc khác, thường là bất thường: 電気をつけたまま寝ました. Gần nghĩa với 〜ないで: 電気を消さないで寝ました (ngủ mà không tắt đèn)."
+    level: n4
+    examples:
+      - ja.sentence.n4.u13.l04.4
+sentences:
+  - key: ja.sentence.task.n4.u13.1
+    status: reviewed
+    source: ai
+    text: "パーティーの前に、飲み物を買っておきます。"
+    reading: "パーティーのまえに、のみものをかっておきます。"
+    furigana: "パーティーの前[まえ]に、飲[の]み物[もの]を買[か]っておきます。"
+    translationVi: "Trước bữa tiệc tôi sẽ mua sẵn đồ uống."
+  - key: ja.sentence.task.n4.u13.2
+    status: reviewed
+    source: ai
+    text: "部屋の電気がついていますよ。"
+    reading: "へやのでんきがついていますよ。"
+    furigana: "部屋[へや]の電気[でんき]がついていますよ。"
+    translationVi: "Đèn trong phòng đang sáng đấy."
+  - key: ja.sentence.task.n4.u13.3
+    status: reviewed
+    source: ai
+    text: "バスにスマホを忘れてしまいました。"
+    reading: "バスにスマホをわすれてしまいました。"
+    furigana: "バスにスマホを忘[わす]れてしまいました。"
+    translationVi: "Tôi để quên điện thoại trên xe buýt mất rồi."
+  - key: ja.sentence.n4.u13.l01.1
+    status: reviewed
+    source: ai
+    text: "窓が開いています。"
+    reading: "まどがあいています。"
+    furigana: "窓[まど]が開[あ]いています。"
+    translationVi: "Cửa sổ đang mở."
+  - key: ja.sentence.n4.u13.l01.2
+    status: reviewed
+    source: ai
+    text: "この袋は破れています。"
+    reading: "このふくろはやぶれています。"
+    furigana: "この袋[ふくろ]は破[やぶ]れています。"
+    translationVi: "Cái túi này bị rách."
+  - key: ja.sentence.n4.u13.l01.3
+    status: reviewed
+    source: ai
+    text: "ガラスが割れています。危ないですよ。"
+    reading: "ガラスがわれています。あぶないですよ。"
+    furigana: "ガラスが割[わ]れています。危[あぶ]ないですよ。"
+    translationVi: "Kính bị vỡ. Nguy hiểm đấy."
+  - key: ja.sentence.n4.u13.l01.4
+    status: reviewed
+    source: ai
+    text: "シャツのボタンが外れていますよ。"
+    reading: "シャツのボタンがはずれていますよ。"
+    furigana: "シャツのボタンが外[はず]れていますよ。"
+    translationVi: "Cúc áo sơ mi của bạn bị tuột kìa."
+  - key: ja.sentence.n4.u13.l01.5
+    status: reviewed
+    source: ai
+    text: "靴が汚れています。"
+    reading: "くつがよごれています。"
+    furigana: "靴[くつ]が汚[よご]れています。"
+    translationVi: "Giày đang bẩn."
+  - key: ja.sentence.n4.u13.l01.6
+    status: reviewed
+    source: ai
+    text: "玄関のベルが鳴っています。"
+    reading: "げんかんのベルがなっています。"
+    furigana: "玄関[げんかん]のベルが鳴[な]っています。"
+    translationVi: "Chuông cửa đang reo."
+  - key: ja.sentence.n4.u13.l01.p1
+    status: reviewed
+    source: ai
+    text: "田中さんの部屋、電気がついていますね。"
+    reading: "たなかさんのへや、でんきがついていますね。"
+    furigana: "田中[たなか]さんの部屋[へや]、電気[でんき]がついていますね。"
+    translationVi: "Phòng Tanaka đèn đang sáng nhỉ."
+  - key: ja.sentence.n4.u13.l01.p2
+    status: reviewed
+    source: ai
+    text: "ええ。でも、ベルを鳴らしても出ません。"
+    reading: "ええ。でも、ベルをならしてもでません。"
+    furigana: "ええ。でも、ベルを鳴[な]らしても出[で]ません。"
+    translationVi: "Vâng. Nhưng bấm chuông mà không ra."
+  - key: ja.sentence.n4.u13.l01.p3
+    status: reviewed
+    source: ai
+    text: "あ、窓も開いています。寝ているんでしょうか。"
+    reading: "あ、まどもあいています。ねているんでしょうか。"
+    furigana: "あ、窓[まど]も開[あ]いています。寝[ね]ているんでしょうか。"
+    translationVi: "A, cửa sổ cũng đang mở. Hay là đang ngủ?"
+  - key: ja.sentence.n4.u13.l01.p4
+    status: reviewed
+    source: ai
+    text: "そうかもしれませんね。電話してみましょう。"
+    reading: "そうかもしれませんね。でんわしてみましょう。"
+    furigana: "そうかもしれませんね。電話[でんわ]してみましょう。"
+    translationVi: "Có thể là vậy. Thử gọi điện xem."
+  - key: ja.sentence.n4.u13.l02.1
+    status: reviewed
+    source: ai
+    text: "壁にポスターが貼ってあります。"
+    reading: "かべにポスターがはってあります。"
+    furigana: "壁[かべ]にポスターが貼[は]ってあります。"
+    translationVi: "Trên tường có dán áp phích."
+  - key: ja.sentence.n4.u13.l02.2
+    status: reviewed
+    source: ai
+    text: "玄関に花が飾ってあります。"
+    reading: "げんかんにはながかざってあります。"
+    furigana: "玄関[げんかん]に花[はな]が飾[かざ]ってあります。"
+    translationVi: "Ở lối vào có bày hoa."
+  - key: ja.sentence.n4.u13.l02.3
+    status: reviewed
+    source: ai
+    text: "掲示板に予定が書いてあります。"
+    reading: "けいじばんによていがかいてあります。"
+    furigana: "掲示板[けいじばん]に予定[よてい]が書[か]いてあります。"
+    translationVi: "Trên bảng thông báo có ghi lịch."
+  - key: ja.sentence.n4.u13.l02.4
+    status: reviewed
+    source: ai
+    text: "はさみは引き出しにしまってください。"
+    reading: "はさみはひきだしにしまってください。"
+    furigana: "はさみは引[ひ]き出[だ]しにしまってください。"
+    translationVi: "Hãy cất kéo vào ngăn kéo."
+  - key: ja.sentence.n4.u13.l02.5
+    status: reviewed
+    source: ai
+    text: "部屋の真ん中にテーブルがあります。"
+    reading: "へやのまんなかにテーブルがあります。"
+    furigana: "部屋[へや]の真[ま]ん中[なか]にテーブルがあります。"
+    translationVi: "Giữa phòng có cái bàn."
+  - key: ja.sentence.n4.u13.l02.6
+    status: reviewed
+    source: ai
+    text: "棚の上に人形が置いてあります。"
+    reading: "たなのうえににんぎょうがおいてあります。"
+    furigana: "棚[たな]の上[うえ]に人形[にんぎょう]が置[お]いてあります。"
+    translationVi: "Trên kệ có để búp bê."
+  - key: ja.sentence.n4.u13.l02.p1
+    status: reviewed
+    source: ai
+    text: "すみません、はさみはどこですか。"
+    reading: "すみません、はさみはどこですか。"
+    translationVi: "Xin lỗi, kéo ở đâu nhỉ?"
+  - key: ja.sentence.n4.u13.l02.p2
+    status: reviewed
+    source: ai
+    text: "引き出しにしまってありますよ。"
+    reading: "ひきだしにしまってありますよ。"
+    furigana: "引[ひ]き出[だ]しにしまってありますよ。"
+    translationVi: "Cất trong ngăn kéo đấy."
+  - key: ja.sentence.n4.u13.l02.p3
+    status: reviewed
+    source: ai
+    text: "ありませんね。あ、棚の上に置いてありました。"
+    reading: "ありませんね。あ、たなのうえにおいてありました。"
+    furigana: "ありませんね。あ、棚[たな]の上[うえ]に置[お]いてありました。"
+    translationVi: "Không có. A, nó để trên kệ."
+  - key: ja.sentence.n4.u13.l02.p4
+    status: reviewed
+    source: ai
+    text: "すみません、さっき、私がポスターを切る時に使ったんです。"
+    reading: "すみません、さっき、わたしがポスターをきるときにつかったんです。"
+    furigana: "すみません、さっき、私[わたし]がポスターを切[き]る時[とき]に使[つか]ったんです。"
+    translationVi: "Xin lỗi, lúc nãy tôi dùng để cắt áp phích."
+  - key: ja.sentence.n4.u13.l03.1
+    status: reviewed
+    source: ai
+    text: "友達が来る前に、部屋を掃除しておきます。"
+    reading: "ともだちがくるまえに、へやをそうじしておきます。"
+    furigana: "友達[ともだち]が来[く]る前[まえ]に、部屋[へや]を掃除[そうじ]しておきます。"
+    translationVi: "Trước khi bạn đến tôi dọn sẵn phòng."
+  - key: ja.sentence.n4.u13.l03.2
+    status: reviewed
+    source: ai
+    text: "ビールを冷やしておいてください。"
+    reading: "ビールをひやしておいてください。"
+    furigana: "ビールを冷[ひ]やしておいてください。"
+    translationVi: "Hãy ướp lạnh bia sẵn đi."
+  - key: ja.sentence.n4.u13.l03.3
+    status: reviewed
+    source: ai
+    text: "暑いですから、冷房をつけておきましょう。"
+    reading: "あついですから、れいぼうをつけておきましょう。"
+    furigana: "暑[あつ]いですから、冷房[れいぼう]をつけておきましょう。"
+    translationVi: "Vì nóng nên bật sẵn máy lạnh nhé."
+  - key: ja.sentence.n4.u13.l03.4
+    status: reviewed
+    source: ai
+    text: "椅子はそのままにしておいてください。"
+    reading: "いすはそのままにしておいてください。"
+    furigana: "椅子[いす]はそのままにしておいてください。"
+    translationVi: "Cứ để ghế nguyên như vậy."
+  - key: ja.sentence.n4.u13.l03.5
+    status: reviewed
+    source: ai
+    text: "スープを温めました。"
+    reading: "スープをあたためました。"
+    furigana: "スープを温[あたた]めました。"
+    translationVi: "Tôi đã hâm nóng súp."
+  - key: ja.sentence.n4.u13.l03.6
+    status: reviewed
+    source: ai
+    text: "体が冷えましたね。暖房をつけましょう。"
+    reading: "からだがひえましたね。だんぼうをつけましょう。"
+    furigana: "体[からだ]が冷[ひ]えましたね。暖房[だんぼう]をつけましょう。"
+    translationVi: "Người lạnh rồi nhỉ. Bật máy sưởi nào."
+  - key: ja.sentence.n4.u13.l03.7
+    status: reviewed
+    source: ai
+    text: "皿洗いは私がします。"
+    reading: "さらあらいはわたしがします。"
+    furigana: "皿洗[さらあら]いは私[わたし]がします。"
+    translationVi: "Việc rửa bát để tôi làm."
+  - key: ja.sentence.n4.u13.l03.p1
+    status: reviewed
+    source: ai
+    text: "土曜日のパーティーに何人招待しましたか。"
+    reading: "どようびのパーティーになんにんしょうたいしましたか。"
+    furigana: "土曜日[どようび]のパーティーに何人[なんにん]招待[しょうたい]しましたか。"
+    translationVi: "Bạn mời mấy người đến tiệc thứ Bảy?"
+  - key: ja.sentence.n4.u13.l03.p2
+    status: reviewed
+    source: ai
+    text: "八人です。飲み物は私が買っておきます。"
+    reading: "はちにんです。のみものはわたしがかっておきます。"
+    furigana: "八人[はちにん]です。飲[の]み物[もの]は私[わたし]が買[か]っておきます。"
+    translationVi: "Tám người. Đồ uống tôi sẽ mua sẵn."
+  - key: ja.sentence.n4.u13.l03.p3
+    status: reviewed
+    source: ai
+    text: "じゃあ、私はケーキを作っておきます。予算は？"
+    reading: "じゃあ、わたしはケーキをつくっておきます。よさんは？"
+    furigana: "じゃあ、私[わたし]はケーキを作[つく]っておきます。予算[よさん]は？"
+    translationVi: "Vậy tôi sẽ làm sẵn bánh. Còn ngân sách?"
+  - key: ja.sentence.n4.u13.l03.p4
+    status: reviewed
+    source: ai
+    text: "一万円です。飲み物は前の日から冷やしておきましょう。"
+    reading: "いちまんえんです。のみものはまえのひからひやしておきましょう。"
+    furigana: "一万円[いちまんえん]です。飲[の]み物[もの]は前[まえ]の日[ひ]から冷[ひ]やしておきましょう。"
+    translationVi: "Mười nghìn yên. Đồ uống thì ướp lạnh từ hôm trước nhé."
+  - key: ja.sentence.n4.u13.l04.1
+    status: reviewed
+    source: ai
+    text: "お皿を割ってしまいました。"
+    reading: "おさらをわってしまいました。"
+    furigana: "お皿[さら]を割[わ]ってしまいました。"
+    translationVi: "Tôi lỡ làm vỡ đĩa mất rồi."
+  - key: ja.sentence.n4.u13.l04.2
+    status: reviewed
+    source: ai
+    text: "電車を間違えてしまいました。"
+    reading: "でんしゃをまちがえてしまいました。"
+    furigana: "電車[でんしゃ]を間違[まちが]えてしまいました。"
+    translationVi: "Tôi lỡ đi nhầm tàu."
+  - key: ja.sentence.n4.u13.l04.3
+    status: reviewed
+    source: ai
+    text: "宿題は全部やってしまいました。"
+    reading: "しゅくだいはぜんぶやってしまいました。"
+    furigana: "宿題[しゅくだい]は全部[ぜんぶ]やってしまいました。"
+    translationVi: "Bài tập tôi làm xong hết rồi."
+  - key: ja.sentence.n4.u13.l04.4
+    status: reviewed
+    source: ai
+    text: "テレビをつけたまま、寝てしまいました。"
+    reading: "テレビをつけたまま、ねてしまいました。"
+    furigana: "テレビをつけたまま、寝[ね]てしまいました。"
+    translationVi: "Tôi ngủ quên mà vẫn để ti vi bật."
+  - key: ja.sentence.n4.u13.l04.5
+    status: reviewed
+    source: ai
+    text: "約束をすっかり忘れていました。"
+    reading: "やくそくをすっかりわすれていました。"
+    furigana: "約束[やくそく]をすっかり忘[わす]れていました。"
+    translationVi: "Tôi quên bẵng cuộc hẹn."
+  - key: ja.sentence.n4.u13.l04.6
+    status: reviewed
+    source: ai
+    text: "自転車にぶつかって、転びました。"
+    reading: "じてんしゃにぶつかって、ころびました。"
+    furigana: "自転車[じてんしゃ]にぶつかって、転[ころ]びました。"
+    translationVi: "Tôi va phải xe đạp rồi ngã."
+  - key: ja.sentence.n4.u13.l04.7
+    status: reviewed
+    source: ai
+    text: "服を汚してしまいました。"
+    reading: "ふくをよごしてしまいました。"
+    furigana: "服[ふく]を汚[よご]してしまいました。"
+    translationVi: "Tôi lỡ làm bẩn quần áo."
+  - key: ja.sentence.n4.u13.l04.p1
+    status: reviewed
+    source: ai
+    text: "どうしよう。財布を落としてしまいました。"
+    reading: "どうしよう。さいふをおとしてしまいました。"
+    furigana: "どうしよう。財布[さいふ]を落[お]としてしまいました。"
+    translationVi: "Làm sao đây. Tôi đánh rơi ví mất rồi."
+  - key: ja.sentence.n4.u13.l04.p2
+    status: reviewed
+    source: ai
+    text: "慌てないでください。最後に使ったのはどこですか。"
+    reading: "あわてないでください。さいごにつかったのはどこですか。"
+    furigana: "慌[あわ]てないでください。最後[さいご]に使[つか]ったのはどこですか。"
+    translationVi: "Đừng cuống. Lần cuối bạn dùng ở đâu?"
+  - key: ja.sentence.n4.u13.l04.p3
+    status: reviewed
+    source: ai
+    text: "駅のコンビニです。"
+    reading: "えきのコンビニです。"
+    furigana: "駅[えき]のコンビニです。"
+    translationVi: "Ở cửa hàng tiện lợi trong ga."
+  - key: ja.sentence.n4.u13.l04.p4
+    status: reviewed
+    source: ai
+    text: "じゃあ、駅に聞いてみましょう。落とし物は駅員が預かっているはずです。"
+    reading: "じゃあ、えきにきいてみましょう。おとしものはえきいんがあずかっているはずです。"
+    furigana: "じゃあ、駅[えき]に聞[き]いてみましょう。落[お]とし物[もの]は駅員[えきいん]が預[あず]かっているはずです。"
+    translationVi: "Vậy thử hỏi ga xem. Đồ đánh rơi chắc nhân viên ga đang giữ."
+words:
+  - key: ja.word.wareru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1208020"
+    written: 割れる
+    reading: われる
+    meaningsVi: ["vỡ"]
+    meaningsEn: ["to break", "to be smashed"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 割れて)."
+  - key: ja.word.yogoreru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1179005"
+    written: 汚れる
+    reading: よごれる
+    meaningsVi: ["bị bẩn"]
+    meaningsEn: ["to get dirty", "to become dirty"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 汚れて)."
+  - key: ja.word.yabureru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1471210"
+    written: 破れる
+    reading: やぶれる
+    meaningsVi: ["rách"]
+    meaningsEn: ["to get torn", "to tear", "to rip"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 破れて)."
+  - key: ja.word.garasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1040380"
+    reading: ガラス
+    meaningsVi: ["kính", "thuỷ tinh"]
+    meaningsEn: ["glass", "pane"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.fukuro
+    status: reviewed
+    source: jmdict
+    sourceRef: "1411070"
+    written: 袋
+    reading: ふくろ
+    meaningsVi: ["túi (giấy, ni lông)"]
+    meaningsEn: ["bag", "sack", "pouch"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hazureru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1203310"
+    written: 外れる
+    reading: はずれる
+    meaningsVi: ["tuột ra", "trật"]
+    meaningsEn: ["to be disconnected", "to get out of place", "to be off"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 外れて)."
+  - key: ja.word.naru-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1532910"
+    written: 鳴る
+    reading: なる
+    meaningsVi: ["kêu", "reo"]
+    meaningsEn: ["to sound", "to ring", "to resound"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 鳴って)."
+  - key: ja.word.narasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1532880"
+    written: 鳴らす
+    reading: ならす
+    meaningsVi: ["làm kêu", "bấm (chuông)"]
+    meaningsEn: ["to ring", "to sound", "to chime"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 鳴らして)."
+  - key: ja.word.beru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1120010"
+    reading: ベル
+    meaningsVi: ["chuông"]
+    meaningsEn: ["bell"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hasami
+    status: reviewed
+    source: jmdict
+    sourceRef: "1573820"
+    reading: はさみ
+    meaningsVi: ["cái kéo"]
+    meaningsEn: ["scissors", "shears", "clippers"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kabe
+    status: reviewed
+    source: jmdict
+    sourceRef: "1509290"
+    written: 壁
+    reading: かべ
+    meaningsVi: ["bức tường"]
+    meaningsEn: ["wall", "partition"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.tana
+    status: reviewed
+    source: jmdict
+    sourceRef: "1416700"
+    written: 棚
+    reading: たな
+    meaningsVi: ["kệ", "giá"]
+    meaningsEn: ["shelf", "ledge", "rack"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.kazaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1357210"
+    written: 飾る
+    reading: かざる
+    meaningsVi: ["trang trí", "trưng bày"]
+    meaningsEn: ["to decorate", "to ornament", "to adorn"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 飾って)."
+  - key: ja.word.haru-2
+    status: reviewed
+    source: jmdict
+    sourceRef: "1427900"
+    written: 貼る
+    reading: はる
+    meaningsVi: ["dán"]
+    meaningsEn: ["to stick", "to paste", "to affix"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 貼って)."
+  - key: ja.word.keijiban
+    status: reviewed
+    source: jmdict
+    sourceRef: "1250630"
+    written: 掲示板
+    reading: けいじばん
+    meaningsVi: ["bảng thông báo"]
+    meaningsEn: ["bulletin board", "display board", "notice board"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hikidashi
+    status: reviewed
+    source: jmdict
+    sourceRef: "1601650"
+    written: 引き出し
+    reading: ひきだし
+    meaningsVi: ["ngăn kéo"]
+    meaningsEn: ["drawer"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.mannaka
+    status: reviewed
+    source: jmdict
+    sourceRef: "1604350"
+    written: 真ん中
+    reading: まんなか
+    meaningsVi: ["chính giữa"]
+    meaningsEn: ["middle", "centre", "center"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.shimau
+    status: reviewed
+    source: jmdict
+    sourceRef: "1305380"
+    reading: しまう
+    meaningsVi: ["cất đi"]
+    meaningsEn: ["to put away", "to put back", "to keep"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: しまって)."
+  - key: ja.word.posutaa
+    status: reviewed
+    source: jmdict
+    sourceRef: "1125110"
+    reading: ポスター
+    meaningsVi: ["áp phích"]
+    meaningsEn: ["poster"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.hiyasu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1556770"
+    written: 冷やす
+    reading: ひやす
+    meaningsVi: ["làm lạnh"]
+    meaningsEn: ["to cool", "to chill", "to refrigerate"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 冷やして)."
+  - key: ja.word.hieru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1556630"
+    written: 冷える
+    reading: ひえる
+    meaningsVi: ["lạnh đi", "nguội lạnh"]
+    meaningsEn: ["to grow cold", "to get chilly", "to cool down"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 冷えて)."
+  - key: ja.word.danbou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1419860"
+    written: 暖房
+    reading: だんぼう
+    meaningsVi: ["máy sưởi", "hệ thống sưởi"]
+    meaningsEn: ["(indoor) heating"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.reibou
+    status: reviewed
+    source: jmdict
+    sourceRef: "1557290"
+    written: 冷房
+    reading: れいぼう
+    meaningsVi: ["máy lạnh"]
+    meaningsEn: ["air conditioning", "air cooling"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.atatameru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1586440"
+    written: 温める
+    reading: あたためる
+    meaningsVi: ["hâm nóng", "làm ấm"]
+    meaningsEn: ["to warm (up)", "to heat (up)"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 温めて)."
+  - key: ja.word.shoutai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1349610"
+    written: 招待
+    reading: しょうたい
+    meaningsVi: ["việc mời"]
+    meaningsEn: ["invitation"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.saraarai
+    status: reviewed
+    source: jmdict
+    sourceRef: "1299690"
+    written: 皿洗い
+    reading: さらあらい
+    meaningsVi: ["việc rửa bát"]
+    meaningsEn: ["washing-up", "dish-washing"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.sonomama
+    status: reviewed
+    source: jmdict
+    sourceRef: "1406030"
+    reading: そのまま
+    meaningsVi: ["cứ để nguyên như thế"]
+    meaningsEn: ["without change", "as is"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.yosan
+    status: reviewed
+    source: jmdict
+    sourceRef: "1543000"
+    written: 予算
+    reading: よさん
+    meaningsVi: ["ngân sách"]
+    meaningsEn: ["estimate (of costs)", "budget"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.saigo
+    status: reviewed
+    source: jmdict
+    sourceRef: "1293810"
+    written: 最後
+    reading: さいご
+    meaningsVi: ["cuối cùng"]
+    meaningsEn: ["end", "conclusion"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.ekiin
+    status: reviewed
+    source: jmdict
+    sourceRef: "1175150"
+    written: 駅員
+    reading: えきいん
+    meaningsVi: ["nhân viên nhà ga"]
+    meaningsEn: ["(train) station attendant", "station employee", "station staff"]
+    partOfSpeech: [noun]
+    level: n4
+  - key: ja.word.azukaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1544970"
+    written: 預かる
+    reading: あずかる
+    meaningsVi: ["giữ hộ"]
+    meaningsEn: ["to look after", "to take care of", "to keep"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 預かって)."
+  - key: ja.word.otosu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1589260"
+    written: 落とす
+    reading: おとす
+    meaningsVi: ["đánh rơi"]
+    meaningsEn: ["to drop", "to lose", "to let fall"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 落として)."
+  - key: ja.word.waru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1208000"
+    written: 割る
+    reading: わる
+    meaningsVi: ["làm vỡ"]
+    meaningsEn: ["to break", "to crack", "to smash"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 割って)."
+  - key: ja.word.yogosu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1178960"
+    written: 汚す
+    reading: よごす
+    meaningsVi: ["làm bẩn"]
+    meaningsEn: ["to make dirty", "to pollute", "to contaminate"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 汚して)."
+  - key: ja.word.korobu
+    status: reviewed
+    source: jmdict
+    sourceRef: "1582130"
+    written: 転ぶ
+    reading: ころぶ
+    meaningsVi: ["ngã"]
+    meaningsEn: ["to fall down", "to fall over"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: 転んで)."
+  - key: ja.word.butsukaru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1011180"
+    reading: ぶつかる
+    meaningsVi: ["va phải"]
+    meaningsEn: ["to bump into", "to run into", "to collide with"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 1 (thể て: ぶつかって)."
+  - key: ja.word.machigaeru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1215330"
+    written: 間違える
+    reading: まちがえる
+    meaningsVi: ["nhầm"]
+    meaningsEn: ["to make a mistake (in)", "to commit an error", "to get wrong"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 間違えて)."
+  - key: ja.word.sukkari
+    status: reviewed
+    source: jmdict
+    sourceRef: "1006110"
+    reading: すっかり
+    meaningsVi: ["hoàn toàn", "hết cả"]
+    meaningsEn: ["all", "completely", "totally"]
+    partOfSpeech: [adverb]
+    level: n4
+  - key: ja.word.awateru
+    status: reviewed
+    source: jmdict
+    sourceRef: "1278830"
+    written: 慌てる
+    reading: あわてる
+    meaningsVi: ["cuống", "vội vàng"]
+    meaningsEn: ["to become confused (disconcerted, disorganized, disorganised)", "to be flustered", "to panic"]
+    partOfSpeech: [verb]
+    level: n4
+    note: "Nhóm 2 (thể て: 慌てて)."
+  - key: ja.word.otoshimono
+    status: reviewed
+    source: jmdict
+    sourceRef: "1589250"
+    written: 落とし物
+    reading: おとしもの
+    meaningsVi: ["đồ đánh rơi"]
+    meaningsEn: ["lost property", "something dropped and left behind"]
+    partOfSpeech: [noun]
+    level: n4
+passages:
+  - key: ja.passage.n4.u13.l01
+    lesson: ja.n4.u13.l01
+    kind: dialogue
+    title: "Có ai ở nhà không?"
+    gist:
+      - "Hai người đến nhà Tanaka mà không ai ra"
+      - "Hai người giúp Tanaka sửa cửa sổ"
+      - "Hai người quên tắt đèn"
+    question: "Cửa sổ phòng Tanaka thế nào?"
+    answers:
+      - "Đang mở"
+      - "Đang đóng"
+      - "Bị vỡ"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u13.l01.p1 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u13.l01.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u13.l01.p3 }
+      - { speaker: "Suzuki", sentence: ja.sentence.n4.u13.l01.p4 }
+  - key: ja.passage.n4.u13.l02
+    lesson: ja.n4.u13.l02
+    kind: dialogue
+    title: "Kéo ở đâu?"
+    gist:
+      - "Mai tìm cái kéo"
+      - "Mai dán áp phích lên tường"
+      - "Tanaka mua kéo mới"
+    question: "Cái kéo ở đâu?"
+    answers:
+      - "Trên kệ"
+      - "Trong ngăn kéo"
+      - "Trên tường"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u13.l02.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u13.l02.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u13.l02.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u13.l02.p4 }
+  - key: ja.passage.n4.u13.l03
+    lesson: ja.n4.u13.l03
+    kind: dialogue
+    title: "Chuẩn bị tiệc"
+    gist:
+      - "Hai người chia việc chuẩn bị tiệc"
+      - "Hai người dọn dẹp sau tiệc"
+      - "Hai người được mời đi tiệc"
+    question: "Mai chuẩn bị gì?"
+    answers:
+      - "Bánh"
+      - "Đồ uống"
+      - "Bàn ghế"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u13.l03.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u13.l03.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u13.l03.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u13.l03.p4 }
+  - key: ja.passage.n4.u13.l04
+    lesson: ja.n4.u13.l04
+    kind: dialogue
+    title: "Mất ví"
+    gist:
+      - "Mai đánh rơi ví"
+      - "Mai nhặt được ví"
+      - "Mai mua ví mới"
+    question: "Lần cuối Mai dùng ví ở đâu?"
+    answers:
+      - "Ở cửa hàng tiện lợi trong ga"
+      - "Ở trường"
+      - "Trên tàu"
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Mai", sentence: ja.sentence.n4.u13.l04.p1 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u13.l04.p2 }
+      - { speaker: "Mai", sentence: ja.sentence.n4.u13.l04.p3 }
+      - { speaker: "Tanaka", sentence: ja.sentence.n4.u13.l04.p4 }

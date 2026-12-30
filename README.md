@@ -4,7 +4,7 @@
 
 **A guided language-learning web app: follow a path, review on time, practise with an AI tutor.**
 
-English • 中文 • 日本語 — Japanese is available today, from Kana to JLPT N5.
+English • 中文 • 日本語 — Japanese is available today, from Kana to JLPT N4.
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
@@ -58,7 +58,7 @@ teacher has checked them.
 
 ### 📚 Learning
 
-- **Learning path:** Kana course (hiragana and katakana row by row), then the JLPT N5 course,
+- **Learning path:** Kana course (hiragana and katakana row by row), then the JLPT N5 and N4 courses,
   each split into units and lessons with can-do goals.
 - **Lesson player:** introduce → practise → check, with audio (Web Speech), stroke-order
   diagrams and example sentences.

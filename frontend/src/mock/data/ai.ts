@@ -57,7 +57,7 @@ export const MOCK_GRAMMAR_EXPLANATIONS: Record<string, string> = {
 export const MOCK_SENTENCE_CORRECTION: SentenceCorrectionResult = {
   corrected: 'Yesterday, I went out for dinner with my close friends.',
   explanation:
-    'Chuyện đã xảy ra hôm qua nên "go" đổi thành "went". Người bản ngữ nói "go out for dinner" khi đi ăn tối bên ngoài.',
+    '- **go → went**: chuyện đã xảy ra hôm qua nên dùng thì quá khứ.\n- **go to dinner → go out for dinner**: cách nói quen dùng khi đi ăn tối bên ngoài.',
   suggestedCategory: 'Grammar',
   suggestedTopic: 'Thì quá khứ',
 }
