@@ -49,7 +49,7 @@
 - [x] Nghe từ dễ nhầm cho cả từ có dạng viết Kanji khi chúng khác nhau ở độ dài hoặc âm ngắt.
 - [x] Đoạn nghe trước khi đọc: ẩn chữ tới khi trả lời xong.
 - [x] Xếp lớp và bài kiểm tra: ghi rõ kỹ năng chưa đánh giá khi tắt phần Nghe.
-- [ ] Phương án đúng không dài nhất quá mức ngẫu nhiên: test CI theo khoá.
+- [x] Phương án đúng không dài nhất quá mức ngẫu nhiên: test CI theo khoá.
 - [x] Nhiệm vụ cuối chương: ẩn dữ kiện chỉ được xem sau khi nghe.
 - [x] Từ đơn lẻ trong bài (作る ở N5 U10 L02, bài A1 U06 L03) vẫn có câu hỏi: câu điền khuyết viết sẵn chứa từ đó (Q4); lần ôn
       đầu tiên đã hỏi nghĩa với phương án lấy từ cả cấp.
@@ -77,7 +77,8 @@ Mỗi khoá một PR: duyệt lại mọi unit (kể cả 17 unit "Giữ"), làm
 - [x] U01, U04, U05, U07, U09, U10, U12, U13, U16, U19 (Củng cố); U08 (Giữ); đọc lại toàn bộ 18 chương mới.
 ### HSK 1
 - [x] Ghi rõ HSK 2.0; U01: tên Xiao Ming; U02: ví dụ đầu của 的; U03: 分钟, 每天; U04: 五块 là giá nào; U05: 能／了.
-- [x] 6 mẫu chưa có câu điền; hỏi đáp thiếu thông tin; bài đọc không hiện Pinyin ngay.
+- [x] 6 mẫu chưa có câu điền.
+- [ ] Hỏi đáp thiếu thông tin; bài đọc không hiện Pinyin ngay (làm trong chương cuối khoá, Q5).
 
 ## Q5. Đánh giá cuối khoá và đa dạng hoá
 
