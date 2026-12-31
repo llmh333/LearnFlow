@@ -29,6 +29,16 @@ const SENTENCE: SentenceItem = {
 }
 
 describe('DictationExercise', () => {
+  it('speaks once on show, then only when tapped', async () => {
+    speak.mockClear()
+    renderIn('ja', <DictationExercise sentence={SENTENCE} onDone={vi.fn()} />)
+    expect(speak).toHaveBeenCalledExactlyOnceWith('これは何ですか。', 'ja')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Nghe câu' }))
+    })
+    expect(speak).toHaveBeenCalledTimes(2)
+  })
+
   it('plays the sentence at the chosen speed', async () => {
     renderIn('ja', <DictationExercise sentence={SENTENCE} onDone={vi.fn()} />)
     fireEvent.click(screen.getByText('Chậm'))

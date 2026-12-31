@@ -10,12 +10,14 @@ vi.mock('@/hooks/useReviews', () => ({
   useAddWordToReview: () => ({ mutate: vi.fn(), isPending: false }),
 }))
 
+let playedAll = 0
 let canSpeak = true
 vi.mock('@/lib/speech', async (original) => ({
   ...(await original<typeof import('@/lib/speech')>()),
   isSpeechSupported: () => canSpeak,
   speak: () => Promise.resolve('no-voice'),
   speakAll: (_: string[], __: string, handlers: { onEnd: (result: string) => void }) => {
+    playedAll++
     handlers.onEnd('no-voice')
     return () => {}
   },
@@ -245,9 +247,20 @@ describe('LessonPlayer', () => {
     expect(listening).not.toHaveTextContent('Đã bỏ qua')
   })
 
+  it('plays a passage once, not again for its second question', () => {
+    playedAll = 0
+    render(<LessonPlayer lesson={heardAssessment()} onComplete={vi.fn()} />)
+    expect(playedAll).toBe(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Báo giờ tàu' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
+    expect(screen.getByText(/Tàu chạy lúc nào/)).toBeInTheDocument()
+    expect(playedAll).toBe(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Nghe cả đoạn' }))
+    expect(playedAll).toBe(2)
+  })
+
   it('says why a passage makes no sound', () => {
     render(<LessonPlayer lesson={heardAssessment()} onComplete={vi.fn()} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Nghe cả đoạn' }))
     expect(screen.getByText(/chưa có giọng đọc/)).toBeInTheDocument()
   })
 
