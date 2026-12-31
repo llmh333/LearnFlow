@@ -26,13 +26,18 @@ export function GrantProDialog({ user, onClose, onDone }: GrantProDialogProps) {
   const isUsedReference = grantPro.error instanceof ApiError && grantPro.error.status === 409
 
   return (
-    <Dialog open onClose={onClose} title="Mở gói Pro" className="max-w-md">
+    <Dialog
+      open
+      onClose={onClose}
+      title={user.proUntil ? 'Gia hạn gói Pro' : 'Kích hoạt gói Pro'}
+      className="max-w-md"
+    >
       <p className="mb-4 text-sm break-words">
         <b>{user.email}</b>
         <br />
         {user.proUntil
           ? `Đang có Pro tới ${day(user.proUntil)}. Các tháng mới được nối tiếp vào đó.`
-          : 'Gói bắt đầu ngay khi bạn bấm Mở gói.'}
+          : 'Gói bắt đầu ngay khi bạn bấm Kích hoạt.'}
       </p>
       <Form
         form={form}
@@ -71,7 +76,7 @@ export function GrantProDialog({ user, onClose, onDone }: GrantProDialogProps) {
         <Form.Item
           name="reference"
           label="Mã giao dịch"
-          extra="Mỗi mã chỉ dùng được một lần, để một khoản tiền không mở gói hai lần."
+          extra="Mỗi mã chỉ dùng được một lần, để một khoản tiền không kích hoạt gói hai lần."
           validateStatus={isUsedReference ? 'error' : undefined}
           help={isUsedReference ? 'Mã này đã dùng rồi.' : undefined}
           rules={[{ required: true, whitespace: true, message: 'Bạn nhập mã giao dịch nhé.' }]}
@@ -83,11 +88,11 @@ export function GrantProDialog({ user, onClose, onDone }: GrantProDialogProps) {
             type="error"
             showIcon
             className="mb-4"
-            title="Chưa mở được gói. Bạn thử lại nhé."
+            title="Chưa kích hoạt được. Bạn thử lại nhé."
           />
         )}
         <Button type="primary" htmlType="submit" size="large" block loading={grantPro.isPending}>
-          Mở gói
+          {user.proUntil ? 'Gia hạn' : 'Kích hoạt'}
         </Button>
       </Form>
     </Dialog>

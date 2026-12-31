@@ -34,3 +34,26 @@ export function axisTicks(max: number): number[] {
   const step = Math.max([1, 2, 5, 10].find((n) => n * power * 4 >= top)! * power, 1)
   return Array.from({ length: Math.ceil(top / step) + 1 }, (_, i) => i * step)
 }
+
+export const percent = (part: number, whole: number) =>
+  whole > 0 ? Math.round((part / whole) * 100) : 0
+
+/** The total at the end of each day, from today's total and the sign-ups per day. */
+export function runningTotal(today: number, added: number[]): number[] {
+  const totals = [today]
+  for (const n of added.slice(1).reverse()) totals.unshift(totals[0] - n)
+  return totals
+}
+
+/** This month against the last one, for a stat card. */
+export function revenueTrend(months: { revenueVnd: number }[]): {
+  note: string
+  trend?: 'up' | 'down'
+} {
+  const [last, current] = months.slice(-2).map((m) => m.revenueVnd)
+  if (last === 0 || current === last) return { note: `Tháng trước ${vnd(last)}` }
+  const change = Math.round((Math.abs(current - last) / last) * 100)
+  return current > last
+    ? { note: `Tăng ${change}% so với tháng trước`, trend: 'up' }
+    : { note: `Giảm ${change}% so với tháng trước`, trend: 'down' }
+}

@@ -61,8 +61,7 @@ describe('AdminUsersPage', () => {
   it('deletes only once the email is typed', async () => {
     vi.mocked(adminApi.deleteUser).mockResolvedValue()
     await renderPage()
-    fireEvent.click(screen.getByRole('button', { name: 'Khoá hoặc xoá lan@example.com' }))
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'Xoá tài khoản' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Xoá lan@example.com' }))
 
     const dialog = within(await screen.findByRole('dialog'))
     const confirm = dialog.getByRole('button', { name: 'Xoá hẳn' })
@@ -77,17 +76,18 @@ describe('AdminUsersPage', () => {
   it('does not offer to lock or delete an admin', async () => {
     await renderPage()
 
-    expect(screen.queryByRole('button', { name: 'Khoá hoặc xoá owner@example.com' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Khoá owner@example.com' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Xoá owner@example.com' })).toBeNull()
   })
 
   it('grants Pro at the monthly price and says when the payment was used before', async () => {
     vi.mocked(adminApi.grantPro).mockRejectedValue(new ApiError(409, 'Payment already used'))
     await renderPage()
-    fireEvent.click(screen.getByRole('button', { name: 'Mở gói Pro cho lan@example.com' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Kích hoạt Pro cho lan@example.com' }))
 
     fireEvent.change(await screen.findByLabelText(/Số tháng/), { target: { value: '3' } })
     fireEvent.change(screen.getByLabelText('Mã giao dịch'), { target: { value: 'FT1' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Mở gói' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Kích hoạt' }))
 
     await waitFor(() =>
       expect(vi.mocked(adminApi.grantPro).mock.calls[0][0]).toEqual({
