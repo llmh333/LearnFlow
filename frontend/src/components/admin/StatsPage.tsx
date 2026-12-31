@@ -14,7 +14,7 @@ export function StatsPage({
 }) {
   const { data, isError, refetch, isFetching, dataUpdatedAt } = useAdminStats()
   return (
-    <Flex vertical gap={20}>
+    <Flex vertical gap={20} className="animate-fade-in">
       <Flex align="center" justify="space-between" gap={12}>
         <div>
           <h1 className="text-2xl font-bold">{title}</h1>

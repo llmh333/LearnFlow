@@ -170,6 +170,38 @@
   animation: wiggle 0.4s ease-in-out;
 }
 
+/* Charts draw themselves once: bars rise from the axis, lines and shares run from the left. */
+@keyframes growUp {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(-8px 100% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+
+.animate-grow-up {
+  transform-origin: bottom;
+  animation: growUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-reveal {
+  animation: reveal 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-grow-up,
+  .animate-reveal {
+    animation: none;
+  }
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
