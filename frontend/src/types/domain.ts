@@ -646,3 +646,78 @@ export interface AdminStats {
     endsAt: string
   }[]
 }
+
+/** GET /api/v1/exams (D127): a mock exam of the language being studied. */
+export interface ExamSummary {
+  key: string
+  title: string
+  minutes: number
+  questions: number
+  /** Part of the Pro plan for this learner. */
+  locked: boolean
+  last: ExamAttempt | null
+}
+
+/** A finished mock exam; the scores are estimates. */
+export interface ExamAttempt {
+  id: number
+  /** Option numbers from 1 in question order, 0 for a question left blank. */
+  answers: number[]
+  /** 0–120 */
+  languageScore: number
+  /** 0–60; null, like `passed`, when the listening part was left out. */
+  listeningScore: number | null
+  passed: boolean | null
+  durationSeconds: number
+  finishedAt: string
+}
+
+/** Japanese text has furigana in brackets, `漢字[かんじ]`; the tested word is in braces. */
+export interface ExamQuestion {
+  text: string | null
+  /** What is heard; empty outside the listening part. */
+  script: { who: 'narrator' | 'man' | 'woman'; text: string }[]
+  options: string[]
+  /** The right option, from 1. */
+  answer: number
+  why: string
+}
+
+/** Questions of one type, sometimes about one text. */
+export interface ExamGroup {
+  name: string
+  ask: string
+  tip: string
+  text: string | null
+  /** The options are only heard. */
+  spoken: boolean
+  questions: ExamQuestion[]
+}
+
+export interface ExamSection {
+  name: string
+  minutes: number
+  listening: boolean
+  groups: ExamGroup[]
+}
+
+export interface ExamPaper {
+  key: string
+  course: string
+  title: string
+  pass: number
+  sections: ExamSection[]
+}
+
+/** GET /api/v1/exams/{key}: attempts are newest first. */
+export interface Exam {
+  paper: ExamPaper
+  attempts: ExamAttempt[]
+}
+
+/** POST /api/v1/exams/{key}/attempts */
+export interface ExamAnswers {
+  answers: number[]
+  listening: boolean
+  durationSeconds: number
+}

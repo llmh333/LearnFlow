@@ -1,0 +1,487 @@
+# Mock JLPT N5 exam 1 (D127). Written for LearnFlow, not copied from any paper; the parts follow the official
+# "Composition of test items". Drafted and checked by AI; no teacher or native speaker has read it yet.
+# Format: .claude/rules/content.md, "Đề thi thử".
+key: ja.exam.n5.1
+course: ja.course.n5
+title: Đề thi thử N5 số 1
+# Total needed out of 180; the minimum of each part is the same for N5 and N4.
+pass: 80
+sections:
+  - name: Chữ và từ vựng
+    minutes: 20
+    groups:
+      - name: "Đọc Kanji"
+        ask: "Chọn cách đọc của từ được gạch chân."
+        tip: "Vào Ôn tập và chú ý các thẻ Kanji: đọc to từ trước khi lật thẻ."
+        questions:
+          - text: "この　{新聞}は　だれのですか。"
+            options: ["しんふん", "しんぷん", "しんぶん", "しぶん"]
+            answer: 3
+            why: "新聞 đọc là しんぶん: báo."
+          - text: "あの　{店}は　とても　安いです。"
+            options: ["へや", "みせ", "いえ", "えき"]
+            answer: 2
+            why: "店 đọc là みせ: cửa hàng."
+          - text: "まいあさ　{九時}に　うちを　出ます。"
+            options: ["くうじ", "ここのじ", "きゅうじ", "くじ"]
+            answer: 4
+            why: "Số 9 khi nói giờ đọc là く: 九時 là くじ, không phải きゅうじ."
+          - text: "かばんは　いすの　{下}に　あります。"
+            options: ["した", "うえ", "なか", "そと"]
+            answer: 1
+            why: "下 đọc là した: bên dưới."
+          - text: "この　川は　とても　{長い}です。"
+            options: ["たかい", "ながい", "とおい", "ひろい"]
+            answer: 2
+            why: "長い đọc là ながい: dài."
+          - text: "{来週}　テストが　あります。"
+            options: ["らいしゅ", "こんしゅう", "らいしゅう", "らいじゅう"]
+            answer: 3
+            why: "来週 đọc là らいしゅう: tuần sau. Âm しゅう có trường âm."
+          - text: "この　みかんは　{八百円}です。"
+            options: ["はっぴゃくえん", "はっびゃくえん", "はちひゃくえん", "はちびゃくえん"]
+            answer: 1
+            why: "八百 biến âm thành はっぴゃく."
+      - name: "Viết bằng Kanji, Katakana"
+        ask: "Chọn cách viết đúng của từ được gạch chân."
+        tip: "Mở trang chữ Kanji trong bài học và luyện viết theo nét."
+        questions:
+          - text: "わたしは　{でんしゃ}で　学校へ　行きます。"
+            options: ["電東", "雷車", "電車", "雷東"]
+            answer: 3
+            why: "でんしゃ (tàu điện) là 電車. 東 trông giống 車 nhưng nghĩa là phía đông."
+          - text: "あさ、{しゃわー}を　あびます。"
+            options: ["シャワー", "ツャワー", "ツャウー", "シャウー"]
+            answer: 1
+            why: "Chú ý シ và ツ, ワ và ウ: しゃわー là シャワー."
+          - text: "{あたらしい}　くつを　買いました。"
+            options: ["古しい", "親しい", "今しい", "新しい"]
+            answer: 4
+            why: "あたらしい (mới) là 新しい. 親しい là từ khác, nghĩa là thân thiết."
+          - text: "駅の　{まえ}で　会いましょう。"
+            options: ["後", "前", "外", "間"]
+            answer: 2
+            why: "まえ (phía trước) là 前."
+          - text: "つめたい　水を　{のみました}。"
+            options: ["食みました", "飯みました", "飲みました", "館みました"]
+            answer: 3
+            why: "のみます (uống) là 飲みます."
+      - name: "Từ hợp ngữ cảnh"
+        ask: "Chọn từ thích hợp cho chỗ trống."
+        tip: "Vào Từ vựng, xem lại các từ N5 theo chủ đề."
+        questions:
+          - text: "さむいですから、まどを　（　　　）。"
+            options: ["けしました", "はきました", "かぶりました", "しめました"]
+            answer: 4
+            why: "Trời lạnh nên đóng cửa sổ: まどを しめます."
+          - text: "としょかんで　本を　三（　　　）　かりました。"
+            options: ["さつ", "だい", "まい", "ひき"]
+            answer: 1
+            why: "Đếm sách, vở dùng ～冊（さつ）. まい đếm vật mỏng, だい đếm máy móc, ひき đếm con vật nhỏ."
+          - text: "（　　　）が　いたいですから、きょうは　学校を　休みます。"
+            options: ["ぼうし", "あたま", "めがね", "つくえ"]
+            answer: 2
+            why: "あたまが いたい: đau đầu. Ba từ còn lại là đồ vật."
+          - text: "わたしの　うちは　駅から　とおいです。まいにち　（　　　）で　駅へ　行きます。"
+            options: ["こうさてん", "しんごう", "じてんしゃ", "かいだん"]
+            answer: 3
+            why: "Phương tiện + で 行きます. じてんしゃ là xe đạp."
+          - text: "この　コーヒーは　さとうが　たくさん　入って　いますから、（　　　）です。"
+            options: ["からい", "まるい", "あまい", "わかい"]
+            answer: 3
+            why: "Có nhiều đường nên ngọt: あまい."
+          - text: "あした　テストが　ありますから、こんばん　（　　　）を　します。"
+            options: ["べんきょう", "けっこん", "かいもの", "りょこう"]
+            answer: 1
+            why: "Mai có bài kiểm tra nên tối nay học: べんきょう."
+      - name: "Câu gần nghĩa"
+        ask: "Chọn câu có nghĩa gần giống câu đã cho."
+        tip: "Khi học từ mới, học luôn từ trái nghĩa và cách nói khác."
+        questions:
+          - text: "けさ　新聞を　読みました。"
+            options: ["きのうの　あさ、新聞を　読みました。", "きょうの　あさ、新聞を　読みました。", "まいあさ、新聞を　読みます。", "きょうの　よる、新聞を　読みました。"]
+            answer: 2
+            why: "けさ = きょうの あさ: sáng nay."
+          - text: "この　へやは　くらいです。"
+            options: ["この　へやは　きれいじゃ　ありません。", "この　へやは　ひろくないです。", "この　へやは　あつくないです。", "この　へやは　あかるくないです。"]
+            answer: 4
+            why: "くらい (tối) = あかるくない (không sáng)."
+          - text: "わたしは　リーさんに　ペンを　もらいました。"
+            options: ["わたしは　リーさんに　ペンを　かえしました。", "リーさんは　わたしに　ペンを　かりました。", "リーさんは　わたしに　ペンを　くれました。", "わたしは　リーさんに　ペンを　あげました。"]
+            answer: 3
+            why: "Tôi nhận từ Lee = Lee cho tôi: もらいます đổi thành くれます."
+  - name: Ngữ pháp và đọc
+    minutes: 40
+    groups:
+      - name: "Chọn ngữ pháp"
+        ask: "Chọn phần thích hợp cho chỗ trống."
+        tip: "Mở Sổ ngữ pháp, xem lại trợ từ và cách chia."
+        questions:
+          - text: "わたしは　まいあさ　７時（　　　）　おきます。"
+            options: ["に", "が", "へ", "を"]
+            answer: 1
+            why: "Giờ cụ thể + に."
+          - text: "つくえの　上（　　　）　かぎが　あります。"
+            options: ["を", "に", "で", "へ"]
+            answer: 2
+            why: "Nơi có đồ vật (あります) dùng に, không dùng で."
+          - text: "きのう　わたしは　あに（　　　）　テニスを　しました。"
+            options: ["の", "を", "と", "へ"]
+            answer: 3
+            why: "Làm cùng ai đó: người + と."
+          - text: "ねこは　いぬ（　　　）　小さいです。"
+            options: ["を", "まで", "から", "より"]
+            answer: 4
+            why: "N1 は N2 より Adj: N1 (hơn) so với N2."
+          - text: "きのうの　テストは　（　　　）。"
+            options: ["むずかしいでした", "むずかしかったです", "むずかしいだったです", "むずかしいです"]
+            answer: 2
+            why: "Tính từ い ở quá khứ: bỏ い, thêm かったです."
+          - text: |-
+              Ａ「いっしょに　ひるごはんを　（　　　）。」
+              Ｂ「いいですね。どこで　食べますか。」
+            options: ["食べませんでしたか", "食べて　いますか", "食べませんか", "食べましたか"]
+            answer: 3
+            why: "Rủ người khác làm cùng: V ませんか."
+          - text: "ここで　しゃしんを　（　　　）　ください。"
+            options: ["とらないで", "とらなくて", "とらない", "とりません"]
+            answer: 1
+            why: "Yêu cầu đừng làm: V ないで ください. Mẫu này LearnFlow dạy ở khoá N4."
+          - text: |-
+              Ａ「リーさんは　いま　何を　して　いますか。」
+              Ｂ「へやで　本を　（　　　）　います。」
+            options: ["読みて", "読って", "読む", "読んで"]
+            answer: 4
+            why: "Đang làm: V て います. 読む chia thành 読んで. Mẫu này LearnFlow dạy ở khoá N4."
+          - text: "あたたかく　（　　　）ね。もう　はるです。"
+            options: ["いました", "ありました", "しました", "なりました"]
+            answer: 4
+            why: "Trở nên ấm: bỏ い, thêm く なりました."
+      - name: "Ghép câu"
+        ask: "Sắp bốn phần vào chỗ trống thành câu đúng, rồi chọn phần nằm ở ★."
+        tip: "Luyện viết: sắp từ thành câu trong mục Luyện tập."
+        questions:
+          - text: "東京[とうきょう]は　わたしの　まち　____　____　__★__　____　です。"
+            options: ["が", "人", "より", "多い"]
+            answer: 1
+            why: "東京は わたしの まち より 人 が 多い です: Tokyo đông người hơn thành phố của tôi."
+          - text: "あの　____　____　__★__　____　ですか。"
+            options: ["かばん", "だれの", "は", "大きい"]
+            answer: 3
+            why: "あの 大きい かばん は だれの ですか: Cái cặp to kia là của ai?"
+          - text: "日よう日に　ともだち　____　____　__★__　____　行きます。"
+            options: ["見に", "と", "えいが", "を"]
+            answer: 4
+            why: "ともだち と えいが を 見に 行きます: Đi xem phim với bạn."
+          - text: "さむい　____　____　__★__　____　ください。"
+            options: ["から", "まどを", "しめて", "です"]
+            answer: 2
+            why: "さむい です から まどを しめて ください: Lạnh nên làm ơn đóng cửa sổ. Mẫu ～て ください LearnFlow dạy ở khoá N4."
+      - name: "Ngữ pháp trong đoạn văn"
+        ask: "Đọc đoạn văn và chọn phần thích hợp cho từng chỗ trống."
+        tip: "Đọc cả câu trước và câu sau chỗ trống, chú ý thời gian: まいにち, 先週, 来週."
+        text: |-
+          リンさんは　「わたしの　日よう日」の　さくぶんを　書きました。
+
+          わたしは　日よう日も　はやく　おきます。こうえんで　一時間　はしります。（１）　あさごはんを　食べます。
+          先週の　日よう日は　雨でした。ですから、こうえん（２）　行きませんでした。うちで　日本の　えいがを　見ました。とても　（３）。
+          来週の　日よう日は　ともだちが　うちへ　来ます。いっしょに　ベトナムの　りょうりを　（４）。
+        questions:
+          - text: "（１）"
+            options: ["どうして", "もっと", "でも", "それから"]
+            answer: 4
+            why: "Kể việc nối tiếp nhau: それから (sau đó)."
+          - text: "（２）"
+            options: ["へ", "が", "を", "より"]
+            answer: 1
+            why: "Đi tới một nơi: nơi chốn + へ 行きます."
+          - text: "（３）"
+            options: ["おもしろくないです", "おもしろかったです", "おもしろく　なります", "おもしろいでした"]
+            answer: 2
+            why: "Bộ phim đã xem tuần trước nên dùng quá khứ, và とても đi với câu khẳng định."
+          - text: "（４）"
+            options: ["つくりませんでした", "つくって　いました", "つくりたいです", "つくりました"]
+            answer: 3
+            why: "来週 là việc chưa xảy ra, nên nói mong muốn: つくりたいです."
+      - name: "Đọc đoạn ngắn: tin nhắn"
+        ask: "Đọc tin nhắn rồi trả lời."
+        tip: "Đọc câu hỏi trước, rồi mới tìm trong bài."
+        text: |-
+          リーさん
+
+          きょうの　かいぎは　３時からです。２時半に　２かいの　へやに　来て　ください。えんぴつと　ノートを　もって　来て　ください。コピーは　わたしが　します。
+
+          田中[たなか]
+        questions:
+          - text: "リーさんは　何を　もって　行きますか。"
+            options: ["コピー", "えんぴつと　ノート", "えんぴつと　コピー", "ノートと　コピー"]
+            answer: 2
+            why: "「えんぴつと ノートを もって 来て ください」. コピー do Tanaka làm."
+      - name: "Đọc đoạn ngắn: căn hộ mới"
+        ask: "Đọc đoạn văn rồi trả lời."
+        tip: "Chú ý でも: ý quan trọng thường nằm sau từ này."
+        text: "わたしは　先月から　あたらしい　アパートに　すんで　います。へやは　まえの　アパートより　せまいです。でも、駅に　ちかいです。となりに　スーパーも　ありますから、とても　べんりです。"
+        questions:
+          - text: "あたらしい　アパートは　どうですか。"
+            options: ["せまいですが、やすいです。", "ひろいです。そして、べんりです。", "ひろいですが、べんりじゃ　ありません。", "せまいですが、べんりです。"]
+            answer: 4
+            why: "まえの アパートより せまいです, でも… とても べんりです: chật hơn nhưng tiện. Bài không nói về giá."
+      - name: "Đọc đoạn vừa"
+        ask: "Đọc bài rồi trả lời hai câu hỏi."
+        tip: "Với câu hỏi どうして, tìm câu nằm ngay trước hoặc sau ý được hỏi."
+        text: |-
+          先週の　土よう日、わたしは　ともだちの　ミンさんと　うみへ　行きました。あさ　８時に　駅で　会いました。そして、電車に　のりました。電車の　中に　人が　たくさん　いました。わたしたちは　二時間　立って　いました。とても　つかれました。
+          １０時に　うみに　つきました。天気が　よかったですから、たくさん　およぎました。ひるごはんは　ミンさんの　おべんとうでした。ミンさんの　お母さんが　つくりました。とても　おいしかったです。
+          午後は　さんぽを　しました。小さい　店で　母の　おみやげを　買いました。きれいな　コップです。
+          ４時に　電車に　のりました。ミンさんは　電車の　中で　ねました。わたしは　本を　読みました。
+          よる、母に　おみやげを　あげました。母は　「ありがとう」と　言いました。来年は　母と　いっしょに　うみへ　行きたいです。
+        questions:
+          - text: "「わたし」は　どうして　つかれましたか。"
+            options: ["電車の　中で　二時間　立って　いましたから。", "あさ　はやく　おきましたから。", "うみで　たくさん　およぎましたから。", "午後　さんぽを　しましたから。"]
+            answer: 1
+            why: "「二時間 立って いました。とても つかれました。」: mệt vì đứng hai tiếng trên tàu."
+          - text: "「わたし」は　小さい　店で　何を　しましたか。"
+            options: ["ミンさんの　おみやげを　買いました。", "ミンさんに　コップを　もらいました。", "お母さんと　ひるごはんを　食べました。", "お母さんの　おみやげを　買いました。"]
+            answer: 4
+            why: "「小さい 店で 母の おみやげを 買いました。」 Món quà là một cái cốc."
+      - name: "Tìm thông tin"
+        ask: "Đọc thông báo và tìm thông tin cần thiết."
+        tip: "Ghi ra các điều kiện trong câu hỏi, rồi loại dần từng dòng."
+        text: |-
+          日本語きょうしつの　おしらせ
+
+          Ａ　ひらがなの　クラス
+          月よう日　１０時～１１時半　５００円
+
+          Ｂ　かいわの　クラス
+          火よう日　１９時～２０時半　８００円
+
+          Ｃ　かんじの　クラス
+          土よう日　１０時～１２時　６００円
+
+          Ｄ　かいわの　クラス
+          日よう日　１４時～１５時半　７００円
+
+          ＊　お金は　１かいの　お金です。
+        questions:
+          - text: "ハンさんは　かいわを　べんきょうしたいです。月よう日から　金よう日まで、９時から　６時まで　しごとを　します。お金は　７５０円までです。ハンさんは　どの　クラスに　行きますか。"
+            options: ["Ａ", "Ｂ", "Ｃ", "Ｄ"]
+            answer: 4
+            why: "Lớp hội thoại là Ｂ và Ｄ. Cả hai đều ngoài giờ làm, nhưng Ｂ giá ８００円, quá ７５０円, nên chọn Ｄ (Chủ nhật, ７００円)."
+  - name: Nghe
+    minutes: 30
+    listening: true
+    groups:
+      - name: "Nghe để biết phải làm gì"
+        ask: "Nghe hội thoại rồi chọn câu trả lời. Mỗi câu nghe một lần."
+        tip: "Nghe kỹ câu hỏi ở đầu, và chú ý chỗ người nói đổi ý: じゃあ, いいえ."
+        questions:
+          - script:
+              - { who: narrator, text: "女[おんな]の人[ひと]と男[おとこ]の人[ひと]が話[はな]しています。男[おとこ]の人[ひと]は何[なに]を買[か]いますか。" }
+              - { who: woman, text: "すみません、スーパーで牛乳[ぎゅうにゅう]と卵[たまご]を買[か]って来[き]てください。" }
+              - { who: man, text: "はい。パンは？" }
+              - { who: woman, text: "パンは昨日[きのう]買[か]いました。あ、りんごもお願[ねが]いします。" }
+              - { who: man, text: "分[わ]かりました。あ、卵[たまご]は冷蔵庫[れいぞうこ]にたくさんありますよ。" }
+              - { who: woman, text: "そうですか。じゃあ、卵[たまご]はいいです。" }
+              - { who: narrator, text: "男[おとこ]の人[ひと]は何[なに]を買[か]いますか。" }
+            options: ["たまごと　りんご", "パンと　りんご", "ぎゅうにゅうと　たまご", "ぎゅうにゅうと　りんご"]
+            answer: 4
+            why: "Trứng còn nhiều trong tủ lạnh, bánh mì mua hôm qua rồi, nên chỉ mua sữa và táo."
+          - script:
+              - { who: narrator, text: "先生[せんせい]と学生[がくせい]が話[はな]しています。学生[がくせい]は明日[あした]何時[なんじ]に来[き]ますか。" }
+              - { who: woman, text: "明日[あした]はテストです。テストは九時[くじ]に始[はじ]まります。" }
+              - { who: man, text: "じゃあ、九時[くじ]に来[き]ます。" }
+              - { who: woman, text: "いいえ、テストの二十分[にじゅっぷん]前[まえ]に来[き]てください。" }
+              - { who: man, text: "はい、分[わ]かりました。" }
+              - { who: narrator, text: "学生[がくせい]は明日[あした]何時[なんじ]に来[き]ますか。" }
+            options: ["８時２０分", "８時４０分", "９時", "９時２０分"]
+            answer: 2
+            why: "Bài thi bắt đầu lúc 9 giờ, đến trước 20 phút: 8 giờ 40."
+          - script:
+              - { who: narrator, text: "男[おとこ]の人[ひと]と女[おんな]の人[ひと]が話[はな]しています。男[おとこ]の人[ひと]はどうやって美術館[びじゅつかん]へ行[い]きますか。" }
+              - { who: man, text: "すみません。美術館[びじゅつかん]は近[ちか]いですか。" }
+              - { who: woman, text: "いいえ、ここから遠[とお]いですよ。" }
+              - { who: man, text: "そうですか。じゃあ、バスで行[い]きます。" }
+              - { who: woman, text: "今日[きょう]は日曜日[にちようび]ですから、バスが少[すく]ないです。電車[でんしゃ]がいいですよ。" }
+              - { who: man, text: "じゃあ、そうします。ありがとうございます。" }
+              - { who: narrator, text: "男[おとこ]の人[ひと]はどうやって美術館[びじゅつかん]へ行[い]きますか。" }
+            options: ["でんしゃで　行きます。", "タクシーで　行きます。", "バスで　行きます。", "あるいて　行きます。"]
+            answer: 1
+            why: "Xe buýt ngày Chủ nhật ít chuyến nên người đàn ông chọn tàu điện."
+          - script:
+              - { who: narrator, text: "レストランで、店[みせ]の人[ひと]と女[おんな]の人[ひと]が話[はな]しています。女[おんな]の人[ひと]は何[なに]を飲[の]みますか。" }
+              - { who: man, text: "飲[の]み物[もの]は何[なに]がいいですか。" }
+              - { who: woman, text: "熱[あつ]いコーヒーをください。" }
+              - { who: man, text: "すみません、今日[きょう]はコーヒーがありません。紅茶[こうちゃ]とジュースがあります。" }
+              - { who: woman, text: "じゃあ、紅茶[こうちゃ]をください。冷[つめ]たい紅茶[こうちゃ]をお願[ねが]いします。" }
+              - { who: narrator, text: "女[おんな]の人[ひと]は何[なに]を飲[の]みますか。" }
+            options: ["つめたい　ジュース", "あつい　こうちゃ", "つめたい　こうちゃ", "あつい　コーヒー"]
+            answer: 3
+            why: "Hôm nay không có cà phê, nên khách gọi trà lạnh."
+          - script:
+              - { who: narrator, text: "お母[かあ]さんと男[おとこ]の子[こ]が話[はな]しています。男[おとこ]の子[こ]は初[はじ]めに何[なに]をしますか。" }
+              - { who: woman, text: "宿題[しゅくだい]は終[お]わりましたか。" }
+              - { who: man, text: "まだです。今[いま]からします。" }
+              - { who: woman, text: "じゃあ、宿題[しゅくだい]の前[まえ]に、部屋[へや]を掃除[そうじ]してください。" }
+              - { who: man, text: "はい。手[て]も洗[あら]いますか。" }
+              - { who: woman, text: "手[て]は掃除[そうじ]の後[あと]で洗[あら]ってください。" }
+              - { who: narrator, text: "男[おとこ]の子[こ]は初[はじ]めに何[なに]をしますか。" }
+            options: ["しゅくだいを　します。", "へやを　そうじします。", "ごはんを　食べます。", "手を　あらいます。"]
+            answer: 2
+            why: "Mẹ bảo dọn phòng trước khi làm bài tập, và rửa tay sau khi dọn."
+          - script:
+              - { who: narrator, text: "会社[かいしゃ]で、男[おとこ]の人[ひと]と女[おんな]の人[ひと]が話[はな]しています。男[おとこ]の人[ひと]はいつ会議[かいぎ]に行[い]きますか。" }
+              - { who: man, text: "会議[かいぎ]は水曜日[すいようび]ですね。" }
+              - { who: woman, text: "いいえ、木曜日[もくようび]になりました。" }
+              - { who: man, text: "そうですか。木曜日[もくようび]の午前[ごぜん]ですか。" }
+              - { who: woman, text: "いいえ、午後[ごご]二時[にじ]からです。" }
+              - { who: man, text: "分[わ]かりました。" }
+              - { who: narrator, text: "男[おとこ]の人[ひと]はいつ会議[かいぎ]に行[い]きますか。" }
+            options: ["水よう日の　午後", "木よう日の　午後", "水よう日の　午前", "木よう日の　午前"]
+            answer: 2
+            why: "Thứ Tư đổi sang thứ Năm, và bắt đầu lúc 2 giờ chiều."
+          - script:
+              - { who: narrator, text: "花屋[はなや]で、女[おんな]の人[ひと]と店[みせ]の人[ひと]が話[はな]しています。女[おんな]の人[ひと]はいくら払[はら]いますか。" }
+              - { who: woman, text: "すみません、この花[はな]はいくらですか。" }
+              - { who: man, text: "赤[あか]い花[はな]は一本[いっぽん]二百円[にひゃくえん]です。白[しろ]い花[はな]は一本[いっぽん]百円[ひゃくえん]です。" }
+              - { who: woman, text: "じゃあ、赤[あか]い花[はな]を二本[にほん]と、白[しろ]い花[はな]を三本[さんぼん]ください。" }
+              - { who: man, text: "はい、ありがとうございます。" }
+              - { who: narrator, text: "女[おんな]の人[ひと]はいくら払[はら]いますか。" }
+            options: ["４００円", "５００円", "７００円", "８００円"]
+            answer: 3
+            why: "Hai bông đỏ 400 yên, ba bông trắng 300 yên: tất cả 700 yên."
+      - name: "Nghe ý chính"
+        ask: "Nghe hội thoại rồi chọn câu trả lời. Mỗi câu nghe một lần."
+        tip: "Nhớ từ để hỏi trong câu hỏi: いつ, どうして, 何人. Chỉ cần nghe đúng thông tin đó."
+        questions:
+          - script:
+              - { who: narrator, text: "男[おとこ]の人[ひと]と女[おんな]の人[ひと]が話[はな]しています。女[おんな]の人[ひと]はどうしてパーティーに行[い]きませんでしたか。" }
+              - { who: man, text: "昨日[きのう]のパーティー、どうして来[き]ませんでしたか。仕事[しごと]ですか。" }
+              - { who: woman, text: "いいえ、仕事[しごと]は五時[ごじ]に終[お]わりました。でも、頭[あたま]が痛[いた]かったです。" }
+              - { who: man, text: "そうですか。今日[きょう]は大丈夫[だいじょうぶ]ですか。" }
+              - { who: woman, text: "はい、もう元気[げんき]です。" }
+              - { who: narrator, text: "女[おんな]の人[ひと]はどうしてパーティーに行[い]きませんでしたか。" }
+            options: ["うちが　とおいですから。", "しごとが　いそがしかったですから。", "パーティーが　きらいですから。", "あたまが　いたかったですから。"]
+            answer: 4
+            why: "「頭が痛かったです」. Người nam hỏi về công việc nhưng cô ấy nói đã xong rồi."
+          - script:
+              - { who: narrator, text: "女[おんな]の人[ひと]と男[おとこ]の人[ひと]が話[はな]しています。男[おとこ]の人[ひと]は妹[いもうと]が何人[なんにん]いますか。" }
+              - { who: woman, text: "兄弟[きょうだい]がいますか。" }
+              - { who: man, text: "はい、兄[あに]が一人[ひとり]と、妹[いもうと]が二人[ふたり]います。" }
+              - { who: woman, text: "弟[おとうと]さんもいますか。" }
+              - { who: man, text: "いいえ、弟[おとうと]はいません。" }
+              - { who: narrator, text: "男[おとこ]の人[ひと]は妹[いもうと]が何人[なんにん]いますか。" }
+            options: ["一人", "二人", "三人", "四人"]
+            answer: 2
+            why: "Anh ấy có một anh trai và hai em gái, không có em trai."
+          - script:
+              - { who: narrator, text: "男[おとこ]の人[ひと]と女[おんな]の人[ひと]が話[はな]しています。女[おんな]の人[ひと]の誕生日[たんじょうび]はいつですか。" }
+              - { who: man, text: "誕生日[たんじょうび]は四月[しがつ]ですか。" }
+              - { who: woman, text: "いいえ、四月[しがつ]は母[はは]の誕生日[たんじょうび]です。私[わたし]は七月[しちがつ]ようかです。" }
+              - { who: man, text: "七月[しちがつ]よっかですか。" }
+              - { who: woman, text: "いいえ、ようかです。" }
+              - { who: narrator, text: "女[おんな]の人[ひと]の誕生日[たんじょうび]はいつですか。" }
+            options: ["７月４日", "７月８日", "４月４日", "４月８日"]
+            answer: 2
+            why: "Ngày 8 là ようか, ngày 4 là よっか: hai từ dễ nghe nhầm. Tháng Tư là sinh nhật của mẹ."
+          - script:
+              - { who: narrator, text: "女[おんな]の人[ひと]と男[おとこ]の人[ひと]が話[はな]しています。男[おとこ]の人[ひと]は夏休[なつやす]みに何[なに]をしましたか。" }
+              - { who: woman, text: "夏休[なつやす]みは国[くに]へ帰[かえ]りましたか。" }
+              - { who: man, text: "いいえ、今年[ことし]は帰[かえ]りませんでした。" }
+              - { who: woman, text: "じゃあ、旅行[りょこう]をしましたか。" }
+              - { who: man, text: "旅行[りょこう]はお金[かね]がかかります。毎日[まいにち]レストランで働[はたら]きました。" }
+              - { who: narrator, text: "男[おとこ]の人[ひと]は夏休[なつやす]みに何[なに]をしましたか。" }
+            options: ["アルバイトを　しました。", "うちで　休みました。", "りょこうを　しました。", "国へ　かえりました。"]
+            answer: 1
+            why: "Anh ấy không về nước, và không đi du lịch vì tốn tiền. Ngày nào anh ấy cũng làm ở nhà hàng, tức là アルバイト (làm thêm)."
+          - script:
+              - { who: narrator, text: "女[おんな]の人[ひと]と図書館[としょかん]の人[ひと]が話[はな]しています。図書館[としょかん]の休[やす]みは何曜日[なんようび]ですか。" }
+              - { who: woman, text: "すみません、図書館[としょかん]は月曜日[げつようび]が休[やす]みですか。" }
+              - { who: man, text: "いいえ、月曜日[げつようび]は五時[ごじ]までです。休[やす]みは火曜日[かようび]です。" }
+              - { who: woman, text: "日曜日[にちようび]も休[やす]みですか。" }
+              - { who: man, text: "いいえ、日曜日[にちようび]は十二時[じゅうにじ]までです。" }
+              - { who: narrator, text: "図書館[としょかん]の休[やす]みは何曜日[なんようび]ですか。" }
+            options: ["土よう日", "日よう日", "火よう日", "月よう日"]
+            answer: 3
+            why: "Thứ Hai mở tới 5 giờ, Chủ nhật tới 12 giờ, nghỉ vào thứ Ba."
+          - script:
+              - { who: narrator, text: "駅[えき]で、女[おんな]の人[ひと]と駅[えき]の人[ひと]が話[はな]しています。女[おんな]の人[ひと]の傘[かさ]はどれですか。" }
+              - { who: woman, text: "すみません、昨日[きのう]電車[でんしゃ]に傘[かさ]を忘[わす]れました。" }
+              - { who: man, text: "どんな傘[かさ]ですか。黒[くろ]い傘[かさ]ですか。" }
+              - { who: woman, text: "いいえ、赤[あか]い傘[かさ]です。" }
+              - { who: man, text: "じゃあ、この長[なが]い傘[かさ]ですか。" }
+              - { who: woman, text: "いいえ、もっと短[みじか]いです。あ、それです。ありがとうございます。" }
+              - { who: narrator, text: "女[おんな]の人[ひと]の傘[かさ]はどれですか。" }
+            options: ["あかくて　みじかい　かさ", "あかくて　ながい　かさ", "くろくて　みじかい　かさ", "くろくて　ながい　かさ"]
+            answer: 1
+            why: "Cô ấy nói ô màu đỏ, và ngắn hơn chiếc ô dài mà nhân viên đưa ra."
+      - name: "Chọn câu nên nói"
+        ask: "Đọc tình huống, nghe ba câu rồi chọn câu nên nói. Mỗi câu nghe một lần."
+        tip: "Học thuộc câu nói cho từng tình huống trong các bài về chào hỏi, mua sắm."
+        spoken: true
+        questions:
+          - text: "Buổi sáng, bạn gặp cô giáo ở trường."
+            script:
+              - { who: narrator, text: "朝[あさ]、学校[がっこう]で先生[せんせい]に会[あ]いました。何[なん]と言[い]いますか。" }
+            options: ["おはようございます。", "おやすみなさい。", "いただきます。"]
+            answer: 1
+            why: "Chào buổi sáng: おはようございます. おやすみなさい là chúc ngủ ngon."
+          - text: "Bạn quên cục tẩy và muốn mượn của bạn bên cạnh."
+            script:
+              - { who: narrator, text: "友達[ともだち]の消[け]しゴムを使[つか]いたいです。何[なん]と言[い]いますか。" }
+            options: ["消[け]しゴムを借[か]りてください。", "消[け]しゴムを返[かえ]してください。", "消[け]しゴムを貸[か]してください。"]
+            answer: 3
+            why: "Nhờ người khác cho mượn: 貸して ください. 借ります là mình đi mượn, 返します là trả lại."
+          - text: "Ở cửa hàng, bạn muốn hỏi giá đôi giày."
+            script:
+              - { who: narrator, text: "店[みせ]で、靴[くつ]を買[か]いたいです。何[なん]と言[い]いますか。" }
+            options: ["この靴[くつ]はどこですか。", "この靴[くつ]はいくらですか。", "この靴[くつ]はいくつですか。"]
+            answer: 2
+            why: "Hỏi giá: いくら. いくつ hỏi số lượng."
+          - text: "Hôm nay là sinh nhật của bạn mình."
+            script:
+              - { who: narrator, text: "今日[きょう]は友達[ともだち]の誕生日[たんじょうび]です。何[なん]と言[い]いますか。" }
+            options: ["お誕生日[たんじょうび]お願[ねが]いします。", "お誕生日[たんじょうび]ありがとうございます。", "お誕生日[たんじょうび]おめでとうございます。"]
+            answer: 3
+            why: "Chúc mừng: おめでとうございます."
+          - text: "Bạn bước vào phòng giáo viên."
+            script:
+              - { who: narrator, text: "先生[せんせい]の部屋[へや]に入[はい]ります。何[なん]と言[い]いますか。" }
+            options: ["ただいま。", "失礼[しつれい]します。", "いってきます。"]
+            answer: 2
+            why: "Vào phòng người khác nói 失礼します. ただいま nói khi về tới nhà mình."
+      - name: "Đáp lại ngay"
+        ask: "Nghe một câu và ba câu đáp, rồi chọn câu đáp đúng. Mỗi câu nghe một lần."
+        tip: "Luyện phần Nghe và đóng vai hội thoại để phản xạ nhanh hơn."
+        spoken: true
+        questions:
+          - script:
+              - { who: man, text: "お国[くに]はどちらですか。" }
+            options: ["あちらです。", "はい、国[くに]です。", "ベトナムです。"]
+            answer: 3
+            why: "お国は どちらですか hỏi bạn là người nước nào."
+          - script:
+              - { who: woman, text: "明日[あした]、一緒[いっしょ]にテニスをしませんか。" }
+            options: ["いいですね。しましょう。", "いいえ、テニスです。", "はい、しました。"]
+            answer: 1
+            why: "Được rủ với ～ませんか, nhận lời bằng いいですね, ～ましょう."
+          - script:
+              - { who: man, text: "昨日[きのう]、何時[なんじ]に寝[ね]ましたか。" }
+            options: ["十一時[じゅういちじ]に寝[ね]ます。", "十一時[じゅういちじ]に寝[ね]ました。", "十一時間[じゅういちじかん]寝[ね]ました。"]
+            answer: 2
+            why: "Hỏi mấy giờ, ở quá khứ. 十一時間 là mười một tiếng, 寝ます là hiện tại."
+          - script:
+              - { who: woman, text: "お茶[ちゃ]をどうぞ。" }
+            options: ["いってらっしゃい。", "どういたしまして。", "ありがとうございます。いただきます。"]
+            answer: 3
+            why: "Được mời uống: cảm ơn rồi nói いただきます."
+          - script:
+              - { who: man, text: "日本語[にほんご]の勉強[べんきょう]は難[むずか]しいですか。" }
+            options: ["はい、あまり難[むずか]しいです。", "いいえ、あまり難[むずか]しくないです。", "いいえ、とても難[むずか]しいです。"]
+            answer: 2
+            why: "あまり đi với phủ định: あまり 難しくないです. Đã nói いいえ thì không nói tiếp là とても 難しいです."
+          - script:
+              - { who: woman, text: "日本[にほん]へ何[なに]をしに来[き]ましたか。" }
+            options: ["友達[ともだち]に会[あ]いに来[き]ました。", "去年[きょねん]来[き]ました。", "飛行機[ひこうき]で来[き]ました。"]
+            answer: 1
+            why: "何を しに hỏi mục đích: V に 来ました."

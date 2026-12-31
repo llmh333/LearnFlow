@@ -141,6 +141,15 @@ public final class ApiPaths {
             private Mistakes() {}
         }
 
+        /** Mock exams (D127). */
+        public static final class Exams {
+            public static final String BASE = V1.ROOT + "/exams";
+            public static final String EXAM = "/{examKey}";
+            public static final String ATTEMPTS = "/{examKey}/attempts";
+
+            private Exams() {}
+        }
+
         public static final class Feedback {
             public static final String BASE = V1.ROOT + "/feedback";
 
