@@ -332,7 +332,8 @@ flowchart LR
   `RETENTION_DAYS` days and optionally copied off-site with rclone. `scripts/restore-check.sh`
   proves the newest one restores.
 - `scripts/metrics.sql` prints sign-ups, retention, AI cost and feedback; how to run it is in the file.
-- `scripts/grant-pro.sql` gives an account paid Pro months; how to run it is in the file.
+- The admin site (numbers, accounts, Pro) is `admin.<DOMAIN>`; setting it up is in
+  [`plan/phase-r15-admin.md`](./plan/phase-r15-admin.md).
 
 The full low-cost deployment guide (Cloudflare origin certificates, server sizing, backups) is in
 [`plan/2026-12-05-deploy-low-cost.md`](./plan/2026-12-05-deploy-low-cost.md).
@@ -441,7 +442,6 @@ LearnFlow/
 │   ├── content/                     # content pipeline: import and AI enrichment scripts
 │   ├── backup.sh                    # PostgreSQL backup for cron
 │   ├── restore-check.sh             # Restores the newest backup into a throwaway container
-│   ├── grant-pro.sql                # Gives an account paid Pro months
 │   └── metrics.sql                  # Sign-ups, retention, AI cost, feedback (read-only)
 ├── plan/                            # product plan, decision log, per-phase checklists
 ├── .github/workflows/               # ci.yml, deploy.yml

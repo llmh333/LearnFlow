@@ -598,3 +598,51 @@ export interface GrammarPointDetail {
   lessons: { key: string; title: string; unitTitle: string; state: LessonState }[]
   openMistakes: number
 }
+
+/** Row of GET /api/v1/admin/users (D126) */
+export interface AdminUser {
+  id: number
+  email: string
+  displayName: string
+  admin: boolean
+  emailVerified: boolean
+  createdAt: string
+  /** Null when the account may be used. */
+  lockedAt: string | null
+  languageCode: string | null
+  lastStudiedOn: string | null
+  lessonsDone: number
+  proUntil: string | null
+  paidVnd: number
+}
+
+export type AdminUserFilter = 'ALL' | 'PRO' | 'LOCKED'
+
+/** GET /api/v1/admin/stats (D126); days and months are oldest first. */
+export interface AdminStats {
+  totals: {
+    users: number
+    newLast7Days: number
+    newLast30Days: number
+    verified: number
+    locked: number
+    pro: number
+    activeToday: number
+    activeLast7Days: number
+    activeLast30Days: number
+    revenueVnd: number
+  }
+  days: { date: string; signUps: number; activeLearners: number; aiCalls: number }[]
+  months: { month: string; revenueVnd: number; payments: number }[]
+  languages: { code: string; learners: number }[]
+  retention: { day: number; learners: number; cameBack: number }[]
+  /** `email` is null once the account is deleted. */
+  payments: {
+    id: number
+    email: string | null
+    amountVnd: number
+    reference: string
+    paidAt: string
+    endsAt: string
+  }[]
+}

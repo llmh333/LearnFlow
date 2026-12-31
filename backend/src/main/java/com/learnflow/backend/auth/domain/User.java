@@ -37,6 +37,14 @@ public class User {
     @Column(name = "email_verified_at")
     private Instant emailVerifiedAt;
 
+    /** May use the admin site; set with SQL only. */
+    @Column(nullable = false)
+    private boolean admin;
+
+    /** Since when the account may not be used; null when it may. */
+    @Column(name = "locked_at")
+    private Instant lockedAt;
+
     public User(String email, String passwordHash, String displayName, Instant createdAt) {
         this.email = email;
         this.passwordHash = passwordHash;
@@ -52,5 +60,15 @@ public class User {
         if (emailVerifiedAt == null) {
             emailVerifiedAt = now;
         }
+    }
+
+    public void lock(Instant now) {
+        if (lockedAt == null) {
+            lockedAt = now;
+        }
+    }
+
+    public void unlock() {
+        lockedAt = null;
     }
 }

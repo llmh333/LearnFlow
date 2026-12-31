@@ -6,9 +6,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -18,14 +18,19 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * authenticated principal to the user id (a {@code Long}) so controllers can bind it with
  * {@code @AuthenticationPrincipal Long userId}. Invalid/missing tokens simply leave the security
  * context empty — {@code SecurityConfig} is what actually rejects unauthenticated requests.
+ *
+ * <p>The account is read on every request (one primary-key lookup), so locking or deleting it takes
+ * effect at once instead of when its token expires.
  */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
+    private final UserRepository userRepository;
 
-    public JwtAuthenticationFilter(JwtService jwtService) {
+    public JwtAuthenticationFilter(JwtService jwtService, UserRepository userRepository) {
         this.jwtService = jwtService;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -38,11 +43,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith("Bearer ")) {
             String token = header.substring("Bearer ".length());
-            Optional<Long> userId = jwtService.parseUserId(token);
-            userId.ifPresent(
-                    id -> {
+            jwtService
+                    .parseUserId(token)
+                    .flatMap(userRepository::findById)
+                    .filter(user -> user.getLockedAt() == null)
+                    .ifPresent(user -> {
                         var authentication =
-                                new UsernamePasswordAuthenticationToken(id, null, List.of());
+                                new UsernamePasswordAuthenticationToken(
+                                        user.getId(),
+                                        null,
+                                        user.isAdmin()
+                                                ? AuthorityUtils.createAuthorityList("ROLE_ADMIN")
+                                                : List.of());
                         SecurityContextHolder.getContext().setAuthentication(authentication);
                     });
         }

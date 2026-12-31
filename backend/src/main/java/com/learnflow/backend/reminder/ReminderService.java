@@ -54,6 +54,9 @@ public class ReminderService {
         for (Long userId : accountService.remindersDue(pushUserIds)) {
             try {
                 accountService.markReminderHandled(userId);
+                if (authService.isLocked(userId)) {
+                    continue;
+                }
                 TodayResponse today = progressService.today(userId);
                 if (isWorthSending(today) && send(userId, today, pushUserIds.contains(userId))) {
                     sent++;
