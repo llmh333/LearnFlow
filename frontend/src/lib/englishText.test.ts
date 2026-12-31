@@ -13,6 +13,9 @@ describe('sameWords', () => {
     expect(sameWords("I'd like tea", 'I would like tea.')).toBe(true)
     expect(sameWords('It is 6 o’clock', "It's six o'clock.")).toBe(true)
     expect(sameWords("I wouldn't like tea", 'I would like tea.')).toBe(false)
+    expect(sameWords('The book is $30.', 'The book is thirty dollars.')).toBe(true)
+    expect(sameWords('Let us go', "Let's go.")).toBe(true)
+    expect(sameWords('It us a new bag.', "It's a new bag.")).toBe(false)
   })
 })
 

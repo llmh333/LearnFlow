@@ -7,10 +7,11 @@ import { SkillPartRunner } from './SkillPartRunner'
 import { introItems, type IntroItem } from '@/lib/lessonItems'
 import { buildLessonQuiz } from '@/lib/lessonQuiz'
 import { scorePercent } from '@/lib/kanaQuiz'
+import { isSpeechSupported } from '@/lib/speech'
 import { buildSkillParts, SKILL_LABELS, WEAK_BELOW } from '@/lib/skillExercises'
 import type { LessonDetail, Skill, SkillAttempt } from '@/types/domain'
 
-/** How a skill part went: the average of what was tried, null when all of it was skipped. */
+/** How a skill part went: its average, null when all of it was skipped or could not be heard. */
 interface SkillResult {
   skill: Skill
   score: number | null
@@ -62,6 +63,13 @@ export function LessonPlayer({
   const [phase, setPhase] = useState<Phase>(() =>
     intro.length > 0 ? { kind: 'intro', index: 0 } : afterIntro(),
   )
+
+  // A lesson that teaches nothing new is an assessment: its score is that of its skill parts, and
+  // what is skipped counts as zero, except speaking, which needs a microphone (D123), and listening
+  // in a browser that cannot speak.
+  const assessed = intro.length === 0 && questions.length === 0
+  const unheard = (skill: Skill) => skill === 'LISTENING' && !isSpeechSupported()
+  const counts = (skill: Skill) => skill !== 'SPEAKING' && !unheard(skill)
 
   const finishIntro = () => setPhase(afterIntro())
 
@@ -125,14 +133,15 @@ export function LessonPlayer({
             )
           }
           const tried = results.flatMap((r) => (r.score === null ? [] : [r.score]))
+          const outOf = assessed && counts(part.skill) ? results.length : tried.length
           const done = [
             ...phase.done,
             {
               skill: part.skill,
               score:
-                tried.length === 0
+                tried.length === 0 || (assessed && unheard(part.skill))
                   ? null
-                  : Math.round(tried.reduce((sum, s) => sum + s, 0) / tried.length),
+                  : Math.round(tried.reduce((sum, s) => sum + s, 0) / outOf),
             },
           ]
           setPhase(
@@ -146,10 +155,7 @@ export function LessonPlayer({
   }
 
   const { done } = phase
-  // A lesson that teaches nothing new is an assessment: its score is that of its skill parts, and a
-  // skipped one counts as zero, except speaking, which needs a microphone (D123).
-  const counted = done.flatMap((d) => d.score ?? (d.skill === 'SPEAKING' ? [] : 0))
-  const assessed = intro.length === 0 && questions.length === 0
+  const counted = done.flatMap((d) => d.score ?? (counts(d.skill) ? 0 : []))
   const score = !assessed
     ? phase.score
     : Math.round(counted.reduce((sum, s) => sum + s, 0) / Math.max(1, counted.length))
@@ -171,7 +177,8 @@ export function LessonPlayer({
             { label: assessed ? 'Điểm chung' : 'Nhận biết', value: `${score}%` },
             ...done.map((d) => ({
               label: SKILL_LABELS[d.skill],
-              value: d.score === null ? 'Đã bỏ qua' : `${d.score}%`,
+              value:
+                d.score !== null ? `${d.score}%` : unheard(d.skill) ? 'Chưa đo được' : 'Đã bỏ qua',
             })),
           ].map(({ label, value }) => (
             <li key={label} className="py-1">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Flex } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { useStudyLanguage } from '@/hooks/useLanguages'
+import { speechProblem } from '@/hooks/usePronunciation'
 import { isSpeechSupported, speakAll } from '@/lib/speech'
 import type { Passage } from '@/types/domain'
 
@@ -12,6 +13,7 @@ import type { Passage } from '@/types/domain'
 export function PlayAllButton({ passage, label }: { passage: Passage; label: string }) {
   const study = useStudyLanguage()
   const [line, setLine] = useState<number | null>(null)
+  const [problem, setProblem] = useState<string | null>(null)
   const stop = useRef<(() => void) | null>(null)
 
   useEffect(() => () => stop.current?.(), [])
@@ -30,16 +32,31 @@ export function PlayAllButton({ passage, label }: { passage: Passage; label: str
             return
           }
           setLine(0)
+          setProblem(null)
           stop.current = speakAll(
             passage.lines.map((l) => l.sentence.text),
             study.code,
-            { onLine: setLine, onEnd: () => setLine(null) },
+            {
+              onLine: setLine,
+              onEnd: (result) => {
+                setLine(null)
+                setProblem(speechProblem(result, study.code))
+              },
+            },
           )
         }}
       >
         {line === null ? label : 'Dừng'}
       </Button>
       {speaker && <span className="text-sm font-bold text-slate-500">{speaker} đang nói</span>}
+      {problem && (
+        <p
+          role="status"
+          className="max-w-xs text-center text-sm text-amber-700 dark:text-amber-300"
+        >
+          {problem}
+        </p>
+      )}
     </Flex>
   )
 }
