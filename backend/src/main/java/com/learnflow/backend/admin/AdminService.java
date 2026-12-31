@@ -46,7 +46,6 @@ public class AdminService {
         return new AdminStatsResponse(
                 reports.totals(now),
                 reports.days(now),
-                reports.learners(now),
                 reports.months(now),
                 reports.languages(),
                 reports.retention(now),
