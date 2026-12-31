@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CourseSwitcher } from './CourseSwitcher'
 
 const changeLanguage = vi.fn()
+const onNavigate = vi.fn()
 let enabled = [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }]
 
 vi.mock('@/hooks/useLanguages', () => ({
@@ -23,7 +24,7 @@ function renderComponent() {
   return render(
     <MemoryRouter initialEntries={['/']}>
       <Routes>
-        <Route path="/" element={<CourseSwitcher />} />
+        <Route path="/" element={<CourseSwitcher onNavigate={onNavigate} />} />
         <Route path="/onboarding" element={<div>Onboarding Wizard Page</div>} />
         <Route path="/courses" element={<div>Learning Path Page</div>} />
       </Routes>
@@ -37,6 +38,7 @@ const open = () =>
 describe('CourseSwitcher', () => {
   beforeEach(() => {
     changeLanguage.mockClear()
+    onNavigate.mockClear()
     enabled = [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }]
   })
 
@@ -61,7 +63,7 @@ describe('CourseSwitcher', () => {
     expect(screen.getByRole('radio', { name: /tiếng anh/i })).toBeDisabled()
   })
 
-  it('switches the study language on the server and closes once that succeeded', () => {
+  it('switches the study language on the server, then opens its learning path', () => {
     enabled = [...enabled, { id: 4, code: 'en', name: 'English', speechLocale: 'en-US' }]
     renderComponent()
     open()
@@ -71,8 +73,10 @@ describe('CourseSwitcher', () => {
     expect(changeLanguage).toHaveBeenCalledWith('en', expect.anything())
     const trigger = screen.getByRole('button', { name: /khoá đang học: tiếng nhật/i })
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    expect(onNavigate).not.toHaveBeenCalled()
     act(() => changeLanguage.mock.calls[0][1].onSuccess())
-    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(onNavigate).toHaveBeenCalled()
+    expect(screen.getByText('Learning Path Page')).toBeInTheDocument()
   })
 
   it('shows the current course and opens the learning path', () => {

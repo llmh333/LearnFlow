@@ -17,9 +17,11 @@ import { cn } from '@/lib/cn'
 
 interface CourseSwitcherProps {
   className?: string
+  /** Called when the switcher opens another page, e.g. to close the menu it is in. */
+  onNavigate?: () => void
 }
 
-export function CourseSwitcher({ className }: CourseSwitcherProps) {
+export function CourseSwitcher({ className, onNavigate }: CourseSwitcherProps) {
   const [isOpen, setIsOpen] = useState(false)
   const navigate = useNavigate()
 
@@ -48,11 +50,13 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
 
   function handleOpenOnboarding() {
     setIsOpen(false)
+    onNavigate?.()
     navigate('/onboarding')
   }
 
   function handleOpenPath() {
     setIsOpen(false)
+    onNavigate?.()
     navigate('/courses')
   }
 
@@ -91,7 +95,8 @@ export function CourseSwitcher({ className }: CourseSwitcherProps) {
         onChange={(event) => {
           const code = event.target.value as string
           if (code !== selectedLanguageCode) {
-            changeLanguage.mutate(code, { onSuccess: () => setIsOpen(false) })
+            // The open page may belong to the previous language, so start from the new one's path.
+            changeLanguage.mutate(code, { onSuccess: handleOpenPath })
           }
         }}
         disabled={changeLanguage.isPending}

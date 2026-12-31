@@ -416,7 +416,7 @@ export function AppLayout() {
         className="dark:!bg-[#1B272C]"
       >
         <Flex vertical gap={16}>
-          <CourseSwitcher className="w-full" />
+          <CourseSwitcher className="w-full" onNavigate={() => setMobileMenuOpen(false)} />
 
           <nav className="flex flex-col gap-2 my-2">
             {NAV_ITEMS.map((item) => (
