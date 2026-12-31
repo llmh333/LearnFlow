@@ -1,0 +1,1583 @@
+# HSK 1 words added by the 2025 syllabus (R17, D128). Headwords from complete-hsk-vocabulary (newest level 1, MIT)
+# and checked against the published syllabus; Pinyin and Vietnamese meanings written by LearnFlow with AI
+# assistance; reviewed by AI only.
+words:
+  - key: zh.word.ge-ge
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:哥哥"
+    written: "哥哥"
+    reading: "gē ge"
+    meaningsVi: ["anh trai"]
+    meaningsEn: ["older brother"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.jie-jie
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:姐姐"
+    written: "姐姐"
+    reading: "jiě jie"
+    meaningsVi: ["chị gái"]
+    meaningsEn: ["older sister"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.di-di
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:弟弟"
+    written: "弟弟"
+    reading: "dì di"
+    meaningsVi: ["em trai"]
+    meaningsEn: ["younger brother"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.mei-mei
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:妹妹"
+    written: "妹妹"
+    reading: "mèi mei"
+    meaningsVi: ["em gái"]
+    meaningsEn: ["younger sister"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.hai-zi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:孩子"
+    written: "孩子"
+    reading: "hái zi"
+    meaningsVi: ["con", "trẻ em"]
+    meaningsEn: ["child"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.jia-ren
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:家人"
+    written: "家人"
+    reading: "jiā rén"
+    meaningsVi: ["người nhà"]
+    meaningsEn: ["family member"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.kou
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:口"
+    written: "口"
+    reading: "kǒu"
+    meaningsVi: ["người (lượng từ đếm người trong nhà)"]
+    meaningsEn: ["measure word for family members"]
+    partOfSpeech: ["measure word"]
+    level: hsk1
+  - key: zh.word.nan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:男"
+    written: "男"
+    reading: "nán"
+    meaningsVi: ["nam"]
+    meaningsEn: ["male"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+    note: "Nói \"người đàn ông\" trong khẩu ngữ là 男的: 那个男的."
+  - key: zh.word.nv
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:女"
+    written: "女"
+    reading: "nǚ"
+    meaningsVi: ["nữ"]
+    meaningsEn: ["female"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+    note: "Nói \"người phụ nữ\" trong khẩu ngữ là 女的: 那个女的."
+  - key: zh.word.ye
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:也"
+    written: "也"
+    reading: "yě"
+    meaningsVi: ["cũng"]
+    meaningsEn: ["also"]
+    partOfSpeech: ["adverb"]
+    level: hsk1
+  - key: zh.word.ni-hao
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:你好"
+    written: "你好"
+    reading: "nǐ hǎo"
+    meaningsVi: ["xin chào"]
+    meaningsEn: ["hello"]
+    partOfSpeech: ["phrase"]
+    level: hsk1
+  - key: zh.word.nin
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:您"
+    written: "您"
+    reading: "nín"
+    meaningsVi: ["ông, bà, anh, chị (cách gọi lịch sự)"]
+    meaningsEn: ["you (polite)"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.ni-men
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:你们"
+    written: "你们"
+    reading: "nǐ men"
+    meaningsVi: ["các bạn"]
+    meaningsEn: ["you (plural)"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.ta-men
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:他们"
+    written: "他们"
+    reading: "tā men"
+    meaningsVi: ["họ"]
+    meaningsEn: ["they"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.ta-men-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:她们"
+    written: "她们"
+    reading: "tā men"
+    meaningsVi: ["họ (toàn là nữ)"]
+    meaningsEn: ["they (female)"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.ta-3
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:它"
+    written: "它"
+    reading: "tā"
+    meaningsVi: ["nó (con vật, đồ vật)"]
+    meaningsEn: ["it"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.ta-men-3
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:它们"
+    written: "它们"
+    reading: "tā men"
+    meaningsVi: ["chúng (con vật, đồ vật)"]
+    meaningsEn: ["they (animals, things)"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.men
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:们"
+    written: "们"
+    reading: "men"
+    meaningsVi: ["(chỉ số nhiều, đứng sau từ chỉ người)"]
+    meaningsEn: ["plural marker for people"]
+    partOfSpeech: ["suffix"]
+    level: hsk1
+  - key: zh.word.da-jia
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:大家"
+    written: "大家"
+    reading: "dà jiā"
+    meaningsVi: ["mọi người"]
+    meaningsEn: ["everyone"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.xiao-peng-you
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:小朋友"
+    written: "小朋友"
+    reading: "xiǎo péng yǒu"
+    meaningsVi: ["bạn nhỏ, em bé"]
+    meaningsEn: ["child"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.nv-shi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:女士"
+    written: "女士"
+    reading: "nǚ shì"
+    meaningsVi: ["bà, cô (cách gọi lịch sự)"]
+    meaningsEn: ["Ms., lady"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+    note: "Đặt sau họ: 王女士. Dùng được cho mọi độ tuổi."
+  - key: zh.word.shang-xue
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:上学"
+    written: "上学"
+    reading: "shàng xué"
+    meaningsVi: ["đi học"]
+    meaningsEn: ["to go to school"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.xiao-xue
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:小学"
+    written: "小学"
+    reading: "xiǎo xué"
+    meaningsVi: ["trường tiểu học"]
+    meaningsEn: ["primary school"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.xiao-xue-sheng
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:小学生"
+    written: "小学生"
+    reading: "xiǎo xué shēng"
+    meaningsVi: ["học sinh tiểu học"]
+    meaningsEn: ["primary school pupil"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.zhong-xue
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:中学"
+    written: "中学"
+    reading: "zhōng xué"
+    meaningsVi: ["trường trung học (cấp 2, cấp 3)"]
+    meaningsEn: ["secondary school"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.zhong-xue-sheng
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:中学生"
+    written: "中学生"
+    reading: "zhōng xué shēng"
+    meaningsVi: ["học sinh trung học"]
+    meaningsEn: ["secondary school student"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.da-xue
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:大学"
+    written: "大学"
+    reading: "dà xué"
+    meaningsVi: ["trường đại học"]
+    meaningsEn: ["university"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.da-xue-sheng
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:大学生"
+    written: "大学生"
+    reading: "dà xué shēng"
+    meaningsVi: ["sinh viên đại học"]
+    meaningsEn: ["university student"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.guo
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:国"
+    written: "国"
+    reading: "guó"
+    meaningsVi: ["nước, quốc gia"]
+    meaningsEn: ["country"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.mei-you
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:没有"
+    written: "没有"
+    reading: "méi yǒu"
+    meaningsVi: ["không có", "chưa"]
+    meaningsEn: ["not have; have not"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.nan-peng-you
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:男朋友"
+    written: "男朋友"
+    reading: "nán péng you"
+    meaningsVi: ["bạn trai"]
+    meaningsEn: ["boyfriend"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.nv-peng-you
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:女朋友"
+    written: "女朋友"
+    reading: "nǚ péng you"
+    meaningsVi: ["bạn gái"]
+    meaningsEn: ["girlfriend"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.zao
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:早"
+    written: "早"
+    reading: "zǎo"
+    meaningsVi: ["sớm", "chào buổi sáng"]
+    meaningsEn: ["early; good morning"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.zao-shang
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:早上"
+    written: "早上"
+    reading: "zǎo shang"
+    meaningsVi: ["buổi sáng (sáng sớm)"]
+    meaningsEn: ["(early) morning"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+    note: "早上 là lúc sáng sớm, 上午 là từ khoảng tám, chín giờ tới trưa."
+  - key: zh.word.qi-chuang
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:起床"
+    written: "起床"
+    reading: "qǐ chuáng"
+    meaningsVi: ["ngủ dậy"]
+    meaningsEn: ["to get up"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.fan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:饭"
+    written: "饭"
+    reading: "fàn"
+    meaningsVi: ["cơm", "bữa ăn"]
+    meaningsEn: ["cooked rice; meal"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.zao-fan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:早饭"
+    written: "早饭"
+    reading: "zǎo fàn"
+    meaningsVi: ["bữa sáng"]
+    meaningsEn: ["breakfast"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.mian-bao
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:面包"
+    written: "面包"
+    reading: "miàn bāo"
+    meaningsVi: ["bánh mì"]
+    meaningsEn: ["bread"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.niu-nai
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:牛奶"
+    written: "牛奶"
+    reading: "niú nǎi"
+    meaningsVi: ["sữa bò"]
+    meaningsEn: ["milk"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.ji-dan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:鸡蛋"
+    written: "鸡蛋"
+    reading: "jī dàn"
+    meaningsVi: ["trứng gà"]
+    meaningsEn: ["chicken egg"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.ban
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:半"
+    written: "半"
+    reading: "bàn"
+    meaningsVi: ["nửa, rưỡi"]
+    meaningsEn: ["half"]
+    partOfSpeech: ["number"]
+    level: hsk1
+  - key: zh.word.fen
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:分"
+    written: "分"
+    reading: "fēn"
+    meaningsVi: ["phút (khi nói giờ)"]
+    meaningsEn: ["minute (of clock time)"]
+    partOfSpeech: ["measure word"]
+    level: hsk1
+  - key: zh.word.shang-ban
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:上班"
+    written: "上班"
+    reading: "shàng bān"
+    meaningsVi: ["đi làm, vào làm"]
+    meaningsEn: ["to go to work"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.xia-ban
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:下班"
+    written: "下班"
+    reading: "xià bān"
+    meaningsVi: ["tan làm"]
+    meaningsEn: ["to get off work"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.shang-ke
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:上课"
+    written: "上课"
+    reading: "shàng kè"
+    meaningsVi: ["vào học, lên lớp"]
+    meaningsEn: ["to have class"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.xia-ke
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:下课"
+    written: "下课"
+    reading: "xià kè"
+    meaningsVi: ["tan học, hết tiết"]
+    meaningsEn: ["to finish class"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.ke
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:课"
+    written: "课"
+    reading: "kè"
+    meaningsVi: ["tiết học, bài học"]
+    meaningsEn: ["class, lesson"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.gong-si
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:公司"
+    written: "公司"
+    reading: "gōng sī"
+    meaningsVi: ["công ty"]
+    meaningsEn: ["company"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.mang
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:忙"
+    written: "忙"
+    reading: "máng"
+    meaningsVi: ["bận"]
+    meaningsEn: ["busy"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.wan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:晚"
+    written: "晚"
+    reading: "wǎn"
+    meaningsVi: ["muộn"]
+    meaningsEn: ["late"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.wan-shang
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:晚上"
+    written: "晚上"
+    reading: "wǎn shang"
+    meaningsVi: ["buổi tối"]
+    meaningsEn: ["evening"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.bai-tian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:白天"
+    written: "白天"
+    reading: "bái tiān"
+    meaningsVi: ["ban ngày"]
+    meaningsEn: ["daytime"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.wu-fan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:午饭"
+    written: "午饭"
+    reading: "wǔ fàn"
+    meaningsVi: ["bữa trưa"]
+    meaningsEn: ["lunch"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.wan-fan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:晚饭"
+    written: "晚饭"
+    reading: "wǎn fàn"
+    meaningsVi: ["bữa tối"]
+    meaningsEn: ["dinner"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.zuo-fan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:做饭"
+    written: "做饭"
+    reading: "zuò fàn"
+    meaningsVi: ["nấu cơm, nấu ăn"]
+    meaningsEn: ["to cook"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.xiu-xi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:休息"
+    written: "休息"
+    reading: "xiū xi"
+    meaningsVi: ["nghỉ, nghỉ ngơi"]
+    meaningsEn: ["to rest"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.shui-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:睡"
+    written: "睡"
+    reading: "shuì"
+    meaningsVi: ["ngủ"]
+    meaningsEn: ["to sleep"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.xiao-shi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:小时"
+    written: "小时"
+    reading: "xiǎo shí"
+    meaningsVi: ["tiếng (khoảng thời gian)"]
+    meaningsEn: ["hour"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.shi-jian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:时间"
+    written: "时间"
+    reading: "shí jiān"
+    meaningsVi: ["thời gian"]
+    meaningsEn: ["time"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.xing-qi-tian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:星期天"
+    written: "星期天"
+    reading: "xīng qī tiān"
+    meaningsVi: ["Chủ nhật"]
+    meaningsEn: ["Sunday"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.xing-qi-ri
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:星期日"
+    written: "星期日"
+    reading: "xīng qī rì"
+    meaningsVi: ["Chủ nhật (thường dùng khi viết)"]
+    meaningsEn: ["Sunday (formal)"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.hao-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:号"
+    written: "号"
+    reading: "hào"
+    meaningsVi: ["ngày (trong tháng)", "số"]
+    meaningsEn: ["day of the month; number"]
+    partOfSpeech: ["measure word"]
+    level: hsk1
+    note: "Khi nói thì dùng 号, khi viết thì hay dùng 日: 十月二十号, 十月二十日."
+  - key: zh.word.jin-nian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:今年"
+    written: "今年"
+    reading: "jīn nián"
+    meaningsVi: ["năm nay"]
+    meaningsEn: ["this year"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.qu-nian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:去年"
+    written: "去年"
+    reading: "qù nián"
+    meaningsVi: ["năm ngoái"]
+    meaningsEn: ["last year"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.ming-nian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:明年"
+    written: "明年"
+    reading: "míng nián"
+    meaningsVi: ["sang năm"]
+    meaningsEn: ["next year"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.tian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:天"
+    written: "天"
+    reading: "tiān"
+    meaningsVi: ["ngày (khoảng thời gian)"]
+    meaningsEn: ["day"]
+    partOfSpeech: ["measure word"]
+    level: hsk1
+    note: "天 không cần lượng từ: 三天, không nói 三个天."
+  - key: zh.word.di
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:第"
+    written: "第"
+    reading: "dì"
+    meaningsVi: ["thứ (đứng trước số thứ tự)"]
+    meaningsEn: ["(ordinal prefix)"]
+    partOfSpeech: ["prefix"]
+    level: hsk1
+  - key: zh.word.qian-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:前"
+    written: "前"
+    reading: "qián"
+    meaningsVi: ["trước"]
+    meaningsEn: ["before; front"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.hou
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:后"
+    written: "后"
+    reading: "hòu"
+    meaningsVi: ["sau"]
+    meaningsEn: ["after; back"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.yao
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:要"
+    written: "要"
+    reading: "yào"
+    meaningsVi: ["muốn, cần", "sẽ"]
+    meaningsEn: ["to want; to need; will"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.ke-yi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:可以"
+    written: "可以"
+    reading: "kě yǐ"
+    meaningsVi: ["được, có thể (được phép)"]
+    meaningsEn: ["may; can"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.wan-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:玩"
+    written: "玩"
+    reading: "wán"
+    meaningsVi: ["chơi"]
+    meaningsEn: ["to play"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.shou-ji
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:手机"
+    written: "手机"
+    reading: "shǒu jī"
+    meaningsVi: ["điện thoại di động"]
+    meaningsEn: ["mobile phone"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.zhao
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:找"
+    written: "找"
+    reading: "zhǎo"
+    meaningsVi: ["tìm"]
+    meaningsEn: ["to look for"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.shi-3
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:事"
+    written: "事"
+    reading: "shì"
+    meaningsVi: ["việc, chuyện"]
+    meaningsEn: ["matter, thing to do"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.mei-shi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:没事"
+    written: "没事"
+    reading: "méi shì"
+    meaningsVi: ["không sao", "không bận gì"]
+    meaningsEn: ["it's nothing; to be free"]
+    partOfSpeech: ["phrase"]
+    level: hsk1
+  - key: zh.word.zai-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:再"
+    written: "再"
+    reading: "zài"
+    meaningsVi: ["lại, thêm lần nữa"]
+    meaningsEn: ["again"]
+    partOfSpeech: ["adverb"]
+    level: hsk1
+    note: "再 dùng cho việc chưa làm: 明天再来 (mai lại đến)."
+  - key: zh.word.ba-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:吧"
+    written: "吧"
+    reading: "ba"
+    meaningsVi: ["nhé, đi (cuối câu rủ rê, đề nghị)"]
+    meaningsEn: ["(suggestion particle)"]
+    partOfSpeech: ["particle"]
+    level: hsk1
+  - key: zh.word.jian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:见"
+    written: "见"
+    reading: "jiàn"
+    meaningsVi: ["gặp"]
+    meaningsEn: ["to meet, to see"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.yi-xia
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:一下"
+    written: "一下"
+    reading: "yī xià"
+    meaningsVi: ["một chút, một lát"]
+    meaningsEn: ["a bit, a moment"]
+    partOfSpeech: ["phrase"]
+    level: hsk1
+    note: "Khi nói đọc là yí xià."
+  - key: zh.word.dao
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:到"
+    written: "到"
+    reading: "dào"
+    meaningsVi: ["đến, tới nơi"]
+    meaningsEn: ["to arrive"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.zhi-dao
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:知道"
+    written: "知道"
+    reading: "zhī dào"
+    meaningsVi: ["biết (thông tin)"]
+    meaningsEn: ["to know"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+    note: "知道 là biết một điều, 认识 là quen một người, 会 là biết làm."
+  - key: zh.word.shuo
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:说"
+    written: "说"
+    reading: "shuō"
+    meaningsVi: ["nói"]
+    meaningsEn: ["to speak, to say"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.dian-hua
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:电话"
+    written: "电话"
+    reading: "diàn huà"
+    meaningsVi: ["điện thoại"]
+    meaningsEn: ["telephone"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.dian-ying-yuan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:电影院"
+    written: "电影院"
+    reading: "diàn yǐng yuàn"
+    meaningsVi: ["rạp chiếu phim"]
+    meaningsEn: ["cinema"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.fan-dian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:饭店"
+    written: "饭店"
+    reading: "fàn diàn"
+    meaningsVi: ["nhà hàng", "khách sạn"]
+    meaningsEn: ["restaurant; hotel"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.bao-zi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:包子"
+    written: "包子"
+    reading: "bāo zi"
+    meaningsVi: ["bánh bao"]
+    meaningsEn: ["steamed stuffed bun"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.jiao-zi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:饺子"
+    written: "饺子"
+    reading: "jiǎo zi"
+    meaningsVi: ["sủi cảo"]
+    meaningsEn: ["dumpling"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.mian-tiaor
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:面条儿"
+    written: "面条儿"
+    reading: "miàn tiáor"
+    meaningsVi: ["mì sợi"]
+    meaningsEn: ["noodles"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.hao-chi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:好吃"
+    written: "好吃"
+    reading: "hǎo chī"
+    meaningsVi: ["ngon"]
+    meaningsEn: ["tasty"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.gei
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:给"
+    written: "给"
+    reading: "gěi"
+    meaningsVi: ["cho, đưa"]
+    meaningsEn: ["to give"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.yi-dianr
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:一点儿"
+    written: "一点儿"
+    reading: "yī diǎnr"
+    meaningsVi: ["một chút, một ít"]
+    meaningsEn: ["a little"]
+    partOfSpeech: ["phrase"]
+    level: hsk1
+    note: "Khi nói đọc là yì diǎnr."
+  - key: zh.word.yi-xie
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:一些"
+    written: "一些"
+    reading: "yī xiē"
+    meaningsVi: ["một ít, một vài"]
+    meaningsEn: ["some, a few"]
+    partOfSpeech: ["phrase"]
+    level: hsk1
+    note: "Khi nói đọc là yì xiē."
+  - key: zh.word.bai
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:百"
+    written: "百"
+    reading: "bǎi"
+    meaningsVi: ["trăm"]
+    meaningsEn: ["hundred"]
+    partOfSpeech: ["number"]
+    level: hsk1
+  - key: zh.word.qian-3
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:千"
+    written: "千"
+    reading: "qiān"
+    meaningsVi: ["nghìn"]
+    meaningsEn: ["thousand"]
+    partOfSpeech: ["number"]
+    level: hsk1
+  - key: zh.word.yuan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:元"
+    written: "元"
+    reading: "yuán"
+    meaningsVi: ["tệ (khi viết giá)"]
+    meaningsEn: ["yuan"]
+    partOfSpeech: ["measure word"]
+    level: hsk1
+    note: "Khi nói thường dùng 块, trên bảng giá viết 元."
+  - key: zh.word.gui
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:贵"
+    written: "贵"
+    reading: "guì"
+    meaningsVi: ["đắt"]
+    meaningsEn: ["expensive"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.pian-yi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:便宜"
+    written: "便宜"
+    reading: "pián yi"
+    meaningsVi: ["rẻ"]
+    meaningsEn: ["cheap"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.mai-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:卖"
+    written: "卖"
+    reading: "mài"
+    meaningsVi: ["bán"]
+    meaningsEn: ["to sell"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+    note: "Dễ nhầm với 买 (mǎi, mua): khác thanh điệu và khác nét trên đầu."
+  - key: zh.word.chao-shi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:超市"
+    written: "超市"
+    reading: "chāo shì"
+    meaningsVi: ["siêu thị"]
+    meaningsEn: ["supermarket"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.dian-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:店"
+    written: "店"
+    reading: "diàn"
+    meaningsVi: ["cửa hàng, tiệm"]
+    meaningsEn: ["shop"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.jian-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:件"
+    written: "件"
+    reading: "jiàn"
+    meaningsVi: ["cái, chiếc (lượng từ của áo, sự việc)"]
+    meaningsEn: ["measure word for clothes, matters"]
+    partOfSpeech: ["measure word"]
+    level: hsk1
+  - key: zh.word.yi-ban
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:一半"
+    written: "一半"
+    reading: "yī bàn"
+    meaningsVi: ["một nửa"]
+    meaningsEn: ["half"]
+    partOfSpeech: ["number"]
+    level: hsk1
+    note: "Khi nói đọc là yí bàn."
+  - key: zh.word.zhe-ge
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:这个"
+    written: "这个"
+    reading: "zhè ge"
+    meaningsVi: ["cái này"]
+    meaningsEn: ["this one"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.na-ge
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:那个"
+    written: "那个"
+    reading: "nà ge"
+    meaningsVi: ["cái kia, cái đó"]
+    meaningsEn: ["that one"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.na-ge-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:哪个"
+    written: "哪个"
+    reading: "nǎ ge"
+    meaningsVi: ["cái nào"]
+    meaningsEn: ["which one"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.zhe-xie
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:这些"
+    written: "这些"
+    reading: "zhè xiē"
+    meaningsVi: ["những … này"]
+    meaningsEn: ["these"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.na-xie
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:那些"
+    written: "那些"
+    reading: "nà xiē"
+    meaningsVi: ["những … kia"]
+    meaningsEn: ["those"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.na-xie-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:哪些"
+    written: "哪些"
+    reading: "nǎ xiē"
+    meaningsVi: ["những … nào"]
+    meaningsEn: ["which (plural)"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.xin
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:新"
+    written: "新"
+    reading: "xīn"
+    meaningsVi: ["mới"]
+    meaningsEn: ["new"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.chuan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:穿"
+    written: "穿"
+    reading: "chuān"
+    meaningsVi: ["mặc, đi (giày)"]
+    meaningsEn: ["to wear"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.hao-kan
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:好看"
+    written: "好看"
+    reading: "hǎo kàn"
+    meaningsVi: ["đẹp, ưa nhìn"]
+    meaningsEn: ["good-looking"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.fei-chang
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:非常"
+    written: "非常"
+    reading: "fēi cháng"
+    meaningsVi: ["vô cùng, rất"]
+    meaningsEn: ["extremely"]
+    partOfSpeech: ["adverb"]
+    level: hsk1
+  - key: zh.word.zhen
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:真"
+    written: "真"
+    reading: "zhēn"
+    meaningsVi: ["thật là, quá"]
+    meaningsEn: ["really"]
+    partOfSpeech: ["adverb"]
+    level: hsk1
+  - key: zh.word.zher
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:这儿"
+    written: "这儿"
+    reading: "zhèr"
+    meaningsVi: ["ở đây, chỗ này"]
+    meaningsEn: ["here"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.nar
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:那儿"
+    written: "那儿"
+    reading: "nàr"
+    meaningsVi: ["ở đó, chỗ kia"]
+    meaningsEn: ["there"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.nar-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:哪儿"
+    written: "哪儿"
+    reading: "nǎr"
+    meaningsVi: ["ở đâu"]
+    meaningsEn: ["where"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.zhe-li
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:这里"
+    written: "这里"
+    reading: "zhè lǐ"
+    meaningsVi: ["ở đây, chỗ này"]
+    meaningsEn: ["here"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.na-li
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:那里"
+    written: "那里"
+    reading: "nà lǐ"
+    meaningsVi: ["ở đó, chỗ kia"]
+    meaningsEn: ["there"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.na-li-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:哪里"
+    written: "哪里"
+    reading: "nǎ lǐ"
+    meaningsVi: ["ở đâu"]
+    meaningsEn: ["where"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+    note: "Khi nói đọc là ná lǐ. Đáp lại lời khen, 哪里哪里 nghĩa là \"không dám đâu\"."
+  - key: zh.word.fang-jian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:房间"
+    written: "房间"
+    reading: "fáng jiān"
+    meaningsVi: ["phòng"]
+    meaningsEn: ["room"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.shu-dian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:书店"
+    written: "书店"
+    reading: "shū diàn"
+    meaningsVi: ["hiệu sách"]
+    meaningsEn: ["bookshop"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.wai
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:外"
+    written: "外"
+    reading: "wài"
+    meaningsVi: ["ngoài"]
+    meaningsEn: ["outside"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.bian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:边"
+    written: "边"
+    reading: "biān"
+    meaningsVi: ["bên, phía"]
+    meaningsEn: ["side"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.zhe-bian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:这边"
+    written: "这边"
+    reading: "zhè biān"
+    meaningsVi: ["bên này"]
+    meaningsEn: ["this side, over here"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.na-bian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:那边"
+    written: "那边"
+    reading: "nà biān"
+    meaningsVi: ["bên kia, đằng kia"]
+    meaningsEn: ["over there"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.wai-bian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:外边"
+    written: "外边"
+    reading: "wài bian"
+    meaningsVi: ["bên ngoài"]
+    meaningsEn: ["outside"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.che
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:车"
+    written: "车"
+    reading: "chē"
+    meaningsVi: ["xe"]
+    meaningsEn: ["car, vehicle"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.kai-che
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:开车"
+    written: "开车"
+    reading: "kāi chē"
+    meaningsVi: ["lái xe"]
+    meaningsEn: ["to drive"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.huo-che
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:火车"
+    written: "火车"
+    reading: "huǒ chē"
+    meaningsVi: ["tàu hoả"]
+    meaningsEn: ["train"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.wen
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:问"
+    written: "问"
+    reading: "wèn"
+    meaningsVi: ["hỏi"]
+    meaningsEn: ["to ask"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.qing-wen
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:请问"
+    written: "请问"
+    reading: "qǐng wèn"
+    meaningsVi: ["xin hỏi, cho hỏi"]
+    meaningsEn: ["excuse me, may I ask"]
+    partOfSpeech: ["phrase"]
+    level: hsk1
+    note: "Đặt ở đầu câu khi hỏi người lạ."
+  - key: zh.word.yu
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:雨"
+    written: "雨"
+    reading: "yǔ"
+    meaningsVi: ["mưa"]
+    meaningsEn: ["rain"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.xue
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:雪"
+    written: "雪"
+    reading: "xuě"
+    meaningsVi: ["tuyết"]
+    meaningsEn: ["snow"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.zhi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:只"
+    written: "只"
+    reading: "zhī"
+    meaningsVi: ["con (lượng từ của động vật)"]
+    meaningsEn: ["measure word for animals"]
+    partOfSpeech: ["measure word"]
+    level: hsk1
+  - key: zh.word.you-dianr
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:有点儿"
+    written: "有点儿"
+    reading: "yǒu diǎnr"
+    meaningsVi: ["hơi, có chút"]
+    meaningsEn: ["a bit, rather"]
+    partOfSpeech: ["adverb"]
+    level: hsk1
+  - key: zh.word.you-de
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:有的"
+    written: "有的"
+    reading: "yǒu de"
+    meaningsVi: ["có (người), có (cái)"]
+    meaningsEn: ["some (of them)"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.you-xie
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:有些"
+    written: "有些"
+    reading: "yǒu xiē"
+    meaningsVi: ["một số"]
+    meaningsEn: ["some"]
+    partOfSpeech: ["pronoun"]
+    level: hsk1
+  - key: zh.word.hao-wanr
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:好玩儿"
+    written: "好玩儿"
+    reading: "hǎo wánr"
+    meaningsVi: ["vui, thú vị"]
+    meaningsEn: ["fun"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.zhong-wen
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:中文"
+    written: "中文"
+    reading: "zhōng wén"
+    meaningsVi: ["tiếng Trung"]
+    meaningsEn: ["Chinese language"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+    note: "中文 và 汉语 đều là tiếng Trung; 中文 gồm cả nói lẫn viết và hay dùng hơn khi nói chuyện."
+  - key: zh.word.han-zi
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:汉字"
+    written: "汉字"
+    reading: "hàn zì"
+    meaningsVi: ["chữ Hán"]
+    meaningsEn: ["Chinese character"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.du-shu
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:读书"
+    written: "读书"
+    reading: "dú shū"
+    meaningsVi: ["đọc sách", "đi học"]
+    meaningsEn: ["to read; to study"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.xue-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:学"
+    written: "学"
+    reading: "xué"
+    meaningsVi: ["học"]
+    meaningsEn: ["to learn"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.dui
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:对"
+    written: "对"
+    reading: "duì"
+    meaningsVi: ["đúng"]
+    meaningsEn: ["right, correct"]
+    partOfSpeech: ["adjective"]
+    level: hsk1
+  - key: zh.word.wen-ti
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:问题"
+    written: "问题"
+    reading: "wèn tí"
+    meaningsVi: ["câu hỏi", "vấn đề"]
+    meaningsEn: ["question; problem"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.hai
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:还"
+    written: "还"
+    reading: "hái"
+    meaningsVi: ["vẫn, còn", "còn … nữa"]
+    meaningsEn: ["still; also"]
+    partOfSpeech: ["adverb"]
+    level: hsk1
+  - key: zh.word.bing
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:病"
+    written: "病"
+    reading: "bìng"
+    meaningsVi: ["bệnh", "ốm"]
+    meaningsEn: ["illness; to be ill"]
+    partOfSpeech: ["noun", "verb"]
+    level: hsk1
+  - key: zh.word.sheng-bing
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:生病"
+    written: "生病"
+    reading: "shēng bìng"
+    meaningsVi: ["bị ốm"]
+    meaningsEn: ["to fall ill"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.kan-bing
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:看病"
+    written: "看病"
+    reading: "kàn bìng"
+    meaningsVi: ["khám bệnh"]
+    meaningsEn: ["to see a doctor"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+    note: "Người bệnh nói 去看病 (đi khám), bác sĩ khám cho người khác cũng là 看病."
+  - key: zh.word.jue-de
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:觉得"
+    written: "觉得"
+    reading: "jué de"
+    meaningsVi: ["thấy, cảm thấy"]
+    meaningsEn: ["to feel, to think"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.bu-yao
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:不要"
+    written: "不要"
+    reading: "bù yào"
+    meaningsVi: ["đừng"]
+    meaningsEn: ["don't"]
+    partOfSpeech: ["adverb"]
+    level: hsk1
+    note: "Khi nói đọc là bú yào."
+  - key: zh.word.zheng-zai
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:正在"
+    written: "正在"
+    reading: "zhèng zài"
+    meaningsVi: ["đang"]
+    meaningsEn: ["(in progress)"]
+    partOfSpeech: ["adverb"]
+    level: hsk1
+  - key: zh.word.ting-jian
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:听见"
+    written: "听见"
+    reading: "tīng jiàn"
+    meaningsVi: ["nghe thấy"]
+    meaningsEn: ["to hear"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.chang
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:唱"
+    written: "唱"
+    reading: "chàng"
+    meaningsVi: ["hát"]
+    meaningsEn: ["to sing"]
+    partOfSpeech: ["verb"]
+    level: hsk1
+  - key: zh.word.ge-2
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:歌"
+    written: "歌"
+    reading: "gē"
+    meaningsVi: ["bài hát"]
+    meaningsEn: ["song"]
+    partOfSpeech: ["noun"]
+    level: hsk1
+  - key: zh.word.hao-ting
+    status: reviewed
+    source: hsk
+    sourceRef: "hsk:好听"
+    written: "好听"
+    reading: "hǎo tīng"
+    meaningsVi: ["hay (nghe hay)"]
+    meaningsEn: ["pleasant to hear"]
+    partOfSpeech: ["adjective"]
+    level: hsk1

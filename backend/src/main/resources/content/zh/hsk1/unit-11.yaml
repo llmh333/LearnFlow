@@ -1,0 +1,530 @@
+# HSK 1 unit 11: words of the 2025 syllabus that HSK 2.0 did not have (R17, D128). Words: unit-07-12.words.yaml.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: zh.hsk1.u11
+    course: zh.course.hsk1
+    position: 11
+    title: "Quanh thành phố"
+    description: "Hỏi chỗ, nói đi bằng gì để làm gì, tả ngoài trời."
+    canDo:
+      - "Hỏi được một nơi ở đâu: 请问，火车站在哪儿？"
+      - "Nói được đi bằng gì, đi để làm gì: 我坐火车去北京。"
+      - "Tả được thời tiết và khen chê nhẹ: 今天有点儿冷。"
+    task:
+      steps:
+        - "Nghe bạn chỉ chỗ hiệu sách. Hiệu sách ở đâu, và bạn ấy đi bằng gì?"
+        - "Hỏi lịch sự một người lạ rạp chiếu phim ở đâu."
+        - "Nói bạn đi tàu hoả đến Bắc Kinh để gặp bạn bè."
+        - "Tả ngoài trời: đang mưa và hơi lạnh."
+      listen:
+        - zh.sentence.task.hsk1.u11.1
+        - zh.sentence.task.hsk1.u11.2
+      model:
+        - zh.sentence.task.hsk1.u11.3
+        - zh.sentence.task.hsk1.u11.4
+        - zh.sentence.task.hsk1.u11.5
+    status: reviewed
+    lessons:
+      - key: zh.hsk1.u11.l01
+        title: "Ở đây, ở đó"
+        status: reviewed
+        items:
+          - zh.word.zher
+          - zh.word.nar
+          - zh.word.nar-2
+          - zh.word.zhe-li
+          - zh.word.na-li
+          - zh.word.na-li-2
+          - zh.word.fang-jian
+          - zh.word.shu-dian
+          - zh.word.wai
+          - zh.grammar.zher-nar
+          - zh.grammar.place-you
+          - zh.sentence.ni-zai-nar
+          - zh.sentence.wo-zai-zher
+          - zh.sentence.shudian-zai-nar
+          - zh.sentence.ni-zhu-zai-nali
+          - zh.sentence.zheli-you-hen-duo-ren
+          - zh.sentence.nali-de-tianqi-zenmeyang
+          - zh.sentence.wo-de-fangjian-hen-xiao
+          - zh.sentence.fangjian-li-you-dianshi-ma
+          - zh.sentence.xuexiao-wai-you-yi-ge-shudian
+          - zh.sentence.fangjian-li-meiyou-ren
+          - zh.sentence.ni-qu-nar
+      - key: zh.hsk1.u11.l02
+        title: "Đi bằng gì, đi làm gì"
+        status: reviewed
+        items:
+          - zh.word.bian
+          - zh.word.zhe-bian
+          - zh.word.na-bian
+          - zh.word.wai-bian
+          - zh.word.che
+          - zh.word.kai-che
+          - zh.word.huo-che
+          - zh.word.wen
+          - zh.word.qing-wen
+          - zh.grammar.liandong
+          - zh.sentence.qingwen-huochezhan-zai-nar
+          - zh.sentence.huochezhan-zai-nabian
+          - zh.sentence.qing-zuo-zhebian
+          - zh.sentence.waibian-hen-leng
+          - zh.sentence.ni-de-che-zai-nabian
+          - zh.sentence.wo-bu-hui-kaiche
+          - zh.sentence.wo-baba-kaiche-qu-gongsi
+          - zh.sentence.wo-zuo-huoche-qu-beijing
+          - zh.sentence.wo-qu-wen-yixia-laoshi
+          - zh.sentence.women-qu-fandian-chi-fan
+          - zh.sentence.xuexiao-nabian-you-yi-ge-chaoshi
+      - key: zh.hsk1.u11.l03
+        title: "Mưa, tuyết và thú vật"
+        status: reviewed
+        items:
+          - zh.word.yu
+          - zh.word.xue
+          - zh.word.zhi
+          - zh.word.you-dianr
+          - zh.word.you-de
+          - zh.word.you-xie
+          - zh.word.hao-wanr
+          - zh.grammar.youdianr
+          - zh.grammar.youde
+          - zh.sentence.jintian-yu-hen-da
+          - zh.sentence.zuotian-beijing-xia-xue-le
+          - zh.sentence.wo-jia-you-liang-zhi-mao
+          - zh.sentence.na-zhi-gou-zhen-da
+          - zh.sentence.jintian-youdianr-leng
+          - zh.sentence.zhe-jian-yifu-youdianr-gui
+          - zh.sentence.youde-tongxue-xihuan-mao-youde-xihuan-gou
+          - zh.sentence.youxie-cai-wo-bu-xihuan
+          - zh.sentence.nar-hen-haowanr
+          - zh.sentence.waibian-yu-tai-da-le-women-zai-jia-kan-dianshi-ba
+
+grammar:
+  - key: zh.grammar.zher-nar
+    status: reviewed
+    source: ai
+    pattern: "S + 在 + 这儿／那儿／哪儿 ・ S + 在 + 这里／那里／哪里"
+    meaningVi: "S ở đây／ở đó／ở đâu"
+    explanationVi: "这儿 và 这里 cùng nghĩa, 那儿 và 那里, 哪儿 và 哪里 cũng vậy; người miền Bắc hay nói 儿. Hỏi chỗ thì đặt 哪儿 đúng vị trí của nơi chốn, không đưa lên đầu câu: 你在哪儿？ 你去哪儿？ Để ý thanh điệu: 那 (nà) là \"kia\", 哪 (nǎ) là \"nào\"."
+    level: hsk1
+    examples:
+      - zh.sentence.ni-zai-nar
+      - zh.sentence.wo-zai-zher
+      - zh.sentence.shudian-zai-nar
+      - zh.sentence.ni-zhu-zai-nali
+  - key: zh.grammar.place-you
+    status: reviewed
+    source: ai
+    pattern: "Place + 有 + N ・ Place + 没有 + N"
+    meaningVi: "Ở … có N ・ Ở … không có N"
+    explanationVi: "Nói ở đâu có gì thì nơi chốn đứng đầu câu, không cần 在: 房间里有电视. Phủ định là 没有. So sánh: 书店在学校外 = hiệu sách ở ngoài trường (nói về hiệu sách), 学校外有一个书店 = ngoài trường có một hiệu sách (nói về ngoài trường)."
+    level: hsk1
+    examples:
+      - zh.sentence.zheli-you-hen-duo-ren
+      - zh.sentence.fangjian-li-you-dianshi-ma
+      - zh.sentence.xuexiao-wai-you-yi-ge-shudian
+      - zh.sentence.fangjian-li-meiyou-ren
+    clozes:
+      - "学校外[有一个书店|一个书店有|在一个书店|一个有书店]。"
+  - key: zh.grammar.liandong
+    status: reviewed
+    source: ai
+    pattern: "S + 去 + Place + V + N ・ S + 坐／开 + N + 去 + Place"
+    meaningVi: "S đi … để V N ・ S đi … bằng N"
+    explanationVi: "Hai động từ nối nhau, việc nào trước nói trước, không cần \"để\" hay \"bằng\". Mục đích đứng sau: 我们去饭店吃饭. Phương tiện đứng trước: 我坐火车去北京, khác tiếng Việt \"đi Bắc Kinh bằng tàu\"."
+    level: hsk1
+    examples:
+      - zh.sentence.wo-baba-kaiche-qu-gongsi
+      - zh.sentence.wo-zuo-huoche-qu-beijing
+      - zh.sentence.women-qu-fandian-chi-fan
+    clozes:
+      - "我们[去饭店吃饭|去吃饭饭店|吃饭饭店去|吃去饭店饭]。"
+      - "我[坐火车去北京|坐去火车北京|去坐火车北京|火车坐去北京]。"
+  - key: zh.grammar.youdianr
+    status: reviewed
+    source: ai
+    pattern: "S + 有点儿 + Adj"
+    meaningVi: "S hơi Adj"
+    explanationVi: "有点儿 đứng trước tính từ, thường để nói điều mình không ưng lắm: 今天有点儿冷, 这件衣服有点儿贵. Đừng nhầm với 一点儿: 一点儿 đứng sau động từ hoặc tính từ (喝一点儿水, 便宜一点儿). Không nói 今天一点儿冷."
+    level: hsk1
+    examples:
+      - zh.sentence.jintian-youdianr-leng
+      - zh.sentence.zhe-jian-yifu-youdianr-gui
+    clozes:
+      - "今天[有点儿|一点儿|一下|一些]冷。"
+      - "这件衣服[有点儿贵|贵有点儿|一点儿贵|是一点儿贵]。"
+  - key: zh.grammar.youde
+    status: reviewed
+    source: ai
+    pattern: "有的 + N + V ・ 有的 + V"
+    meaningVi: "có N thì V, có N thì V"
+    explanationVi: "有的…，有的… chia một nhóm ra từng phần: 有的同学喜欢猫，有的喜欢狗 (có bạn thích mèo, có bạn thích chó). Lần thứ hai có thể bỏ danh từ. 有些 (một số) dùng tương tự nhưng thường chỉ nói một lần. Nhóm này phải đứng trước động từ: 有些菜我不喜欢."
+    level: hsk1
+    examples:
+      - zh.sentence.youde-tongxue-xihuan-mao-youde-xihuan-gou
+      - zh.sentence.youxie-cai-wo-bu-xihuan
+    clozes:
+      - "[有的|有点儿|一点儿|一下]同学喜欢猫，有的喜欢狗。"
+      - "[有些菜我不喜欢|我不喜欢菜有些|有些我菜不喜欢|菜有些不喜欢我]。"
+
+sentences:
+  - key: zh.sentence.ni-zai-nar
+    status: reviewed
+    source: ai
+    text: "你在哪儿？"
+    reading: "Nǐ zài nǎr?"
+    translationVi: "Bạn đang ở đâu?"
+  - key: zh.sentence.wo-zai-zher
+    status: reviewed
+    source: ai
+    text: "我在这儿。"
+    reading: "Wǒ zài zhèr."
+    translationVi: "Tôi ở đây."
+  - key: zh.sentence.shudian-zai-nar
+    status: reviewed
+    source: ai
+    text: "书店在那儿。"
+    reading: "Shūdiàn zài nàr."
+    translationVi: "Hiệu sách ở đằng kia."
+  - key: zh.sentence.ni-zhu-zai-nali
+    status: reviewed
+    source: ai
+    text: "你住在哪里？"
+    reading: "Nǐ zhù zài nǎlǐ?"
+    translationVi: "Bạn sống ở đâu?"
+  - key: zh.sentence.zheli-you-hen-duo-ren
+    status: reviewed
+    source: ai
+    text: "这里有很多人。"
+    reading: "Zhèlǐ yǒu hěn duō rén."
+    translationVi: "Ở đây có rất nhiều người."
+  - key: zh.sentence.nali-de-tianqi-zenmeyang
+    status: reviewed
+    source: ai
+    text: "那里的天气怎么样？"
+    reading: "Nàlǐ de tiānqì zěnmeyàng?"
+    translationVi: "Thời tiết ở đó thế nào?"
+  - key: zh.sentence.wo-de-fangjian-hen-xiao
+    status: reviewed
+    source: ai
+    text: "我的房间很小。"
+    reading: "Wǒ de fángjiān hěn xiǎo."
+    translationVi: "Phòng của tôi nhỏ."
+  - key: zh.sentence.fangjian-li-you-dianshi-ma
+    status: reviewed
+    source: ai
+    text: "房间里有电视吗？"
+    reading: "Fángjiān lǐ yǒu diànshì ma?"
+    translationVi: "Trong phòng có ti vi không?"
+  - key: zh.sentence.xuexiao-wai-you-yi-ge-shudian
+    status: reviewed
+    source: ai
+    text: "学校外有一个书店。"
+    reading: "Xuéxiào wài yǒu yī gè shūdiàn."
+    translationVi: "Ngoài trường có một hiệu sách."
+  - key: zh.sentence.fangjian-li-meiyou-ren
+    status: reviewed
+    source: ai
+    text: "房间里没有人。"
+    reading: "Fángjiān lǐ méiyǒu rén."
+    translationVi: "Trong phòng không có ai."
+  - key: zh.sentence.ni-qu-nar
+    status: reviewed
+    source: ai
+    text: "你去哪儿？"
+    reading: "Nǐ qù nǎr?"
+    translationVi: "Bạn đi đâu đấy?"
+  - key: zh.sentence.wei-ni-zai-nar
+    status: reviewed
+    source: ai
+    text: "喂，你在哪儿？"
+    reading: "Wéi, nǐ zài nǎr?"
+    translationVi: "A lô, bạn đang ở đâu?"
+  - key: zh.sentence.wo-zai-shudian-ni-ne
+    status: reviewed
+    source: ai
+    text: "我在书店。你呢？"
+    reading: "Wǒ zài shūdiàn. Nǐ ne?"
+    translationVi: "Tôi ở hiệu sách. Còn bạn?"
+  - key: zh.sentence.wo-zai-xuexiao-shudian-li-ren-duo-ma
+    status: reviewed
+    source: ai
+    text: "我在学校。书店里人多吗？"
+    reading: "Wǒ zài xuéxiào. Shūdiàn lǐ rén duō ma?"
+    translationVi: "Tôi ở trường. Trong hiệu sách có đông không?"
+  - key: zh.sentence.bu-duo-zheli-you-hen-duo-xin-shu
+    status: reviewed
+    source: ai
+    text: "不多。这里有很多新书。"
+    reading: "Bù duō. Zhèlǐ yǒu hěn duō xīn shū."
+    translationVi: "Không đông. Ở đây có rất nhiều sách mới."
+  - key: zh.sentence.hao-wo-qu-zhao-ni
+    status: reviewed
+    source: ai
+    text: "好，我去找你。"
+    reading: "Hǎo, wǒ qù zhǎo nǐ."
+    translationVi: "Được, tôi đến tìm bạn."
+  - key: zh.sentence.qingwen-huochezhan-zai-nar
+    status: reviewed
+    source: ai
+    text: "请问，火车站在哪儿？"
+    reading: "Qǐngwèn, huǒchēzhàn zài nǎr?"
+    translationVi: "Xin hỏi, ga tàu hoả ở đâu ạ?"
+  - key: zh.sentence.huochezhan-zai-nabian
+    status: reviewed
+    source: ai
+    text: "火车站在那边。"
+    reading: "Huǒchēzhàn zài nàbiān."
+    translationVi: "Ga tàu hoả ở đằng kia."
+  - key: zh.sentence.qing-zuo-zhebian
+    status: reviewed
+    source: ai
+    text: "请坐这边。"
+    reading: "Qǐng zuò zhèbiān."
+    translationVi: "Mời ngồi bên này."
+  - key: zh.sentence.waibian-hen-leng
+    status: reviewed
+    source: ai
+    text: "外边很冷。"
+    reading: "Wàibian hěn lěng."
+    translationVi: "Bên ngoài lạnh."
+  - key: zh.sentence.ni-de-che-zai-nabian
+    status: reviewed
+    source: ai
+    text: "你的车在哪边？"
+    reading: "Nǐ de chē zài nǎbiān?"
+    translationVi: "Xe của bạn ở phía nào?"
+  - key: zh.sentence.wo-bu-hui-kaiche
+    status: reviewed
+    source: ai
+    text: "我不会开车。"
+    reading: "Wǒ bù huì kāichē."
+    translationVi: "Tôi không biết lái xe."
+  - key: zh.sentence.wo-baba-kaiche-qu-gongsi
+    status: reviewed
+    source: ai
+    text: "我爸爸开车去公司。"
+    reading: "Wǒ bàba kāichē qù gōngsī."
+    translationVi: "Bố tôi lái xe đến công ty."
+  - key: zh.sentence.wo-zuo-huoche-qu-beijing
+    status: reviewed
+    source: ai
+    text: "我坐火车去北京。"
+    reading: "Wǒ zuò huǒchē qù Běijīng."
+    translationVi: "Tôi đi Bắc Kinh bằng tàu hoả."
+  - key: zh.sentence.wo-qu-wen-yixia-laoshi
+    status: reviewed
+    source: ai
+    text: "我去问一下老师。"
+    reading: "Wǒ qù wèn yīxià lǎoshī."
+    translationVi: "Tôi đi hỏi cô giáo một chút."
+  - key: zh.sentence.women-qu-fandian-chi-fan
+    status: reviewed
+    source: ai
+    text: "我们去饭店吃饭。"
+    reading: "Wǒmen qù fàndiàn chī fàn."
+    translationVi: "Chúng tôi đi nhà hàng ăn cơm."
+  - key: zh.sentence.xuexiao-nabian-you-yi-ge-chaoshi
+    status: reviewed
+    source: ai
+    text: "学校那边有一个超市。"
+    reading: "Xuéxiào nàbiān yǒu yī gè chāoshì."
+    translationVi: "Phía trường học có một siêu thị."
+  - key: zh.sentence.qingwen-yiyuan-zai-nar
+    status: reviewed
+    source: ai
+    text: "请问，医院在哪儿？"
+    reading: "Qǐngwèn, yīyuàn zài nǎr?"
+    translationVi: "Xin hỏi, bệnh viện ở đâu ạ?"
+  - key: zh.sentence.zai-nabian-huochezhan-houmian
+    status: reviewed
+    source: ai
+    text: "在那边，火车站后面。"
+    reading: "Zài nàbiān, huǒchēzhàn hòumian."
+    translationVi: "Ở đằng kia, phía sau ga tàu hoả."
+  - key: zh.sentence.wo-zenme-qu
+    status: reviewed
+    source: ai
+    text: "我怎么去？"
+    reading: "Wǒ zěnme qù?"
+    translationVi: "Tôi đi bằng cách nào ạ?"
+  - key: zh.sentence.ni-keyi-zuo-chuzuche-qu
+    status: reviewed
+    source: ai
+    text: "你可以坐出租车去。"
+    reading: "Nǐ kěyǐ zuò chūzūchē qù."
+    translationVi: "Bạn có thể đi taxi."
+  - key: zh.sentence.hao-xiexie-nin
+    status: reviewed
+    source: ai
+    text: "好，谢谢您！"
+    reading: "Hǎo, xièxie nín!"
+    translationVi: "Vâng, cảm ơn anh!"
+  - key: zh.sentence.jintian-yu-hen-da
+    status: reviewed
+    source: ai
+    text: "今天雨很大。"
+    reading: "Jīntiān yǔ hěn dà."
+    translationVi: "Hôm nay mưa to."
+  - key: zh.sentence.zuotian-beijing-xia-xue-le
+    status: reviewed
+    source: ai
+    text: "昨天北京下雪了。"
+    reading: "Zuótiān Běijīng xià xuě le."
+    translationVi: "Hôm qua Bắc Kinh có tuyết."
+  - key: zh.sentence.wo-jia-you-liang-zhi-mao
+    status: reviewed
+    source: ai
+    text: "我家有两只猫。"
+    reading: "Wǒ jiā yǒu liǎng zhī māo."
+    translationVi: "Nhà tôi có hai con mèo."
+  - key: zh.sentence.na-zhi-gou-zhen-da
+    status: reviewed
+    source: ai
+    text: "那只狗真大！"
+    reading: "Nà zhī gǒu zhēn dà!"
+    translationVi: "Con chó kia to thật!"
+  - key: zh.sentence.jintian-youdianr-leng
+    status: reviewed
+    source: ai
+    text: "今天有点儿冷。"
+    reading: "Jīntiān yǒudiǎnr lěng."
+    translationVi: "Hôm nay hơi lạnh."
+  - key: zh.sentence.zhe-jian-yifu-youdianr-gui
+    status: reviewed
+    source: ai
+    text: "这件衣服有点儿贵。"
+    reading: "Zhè jiàn yīfu yǒudiǎnr guì."
+    translationVi: "Chiếc áo này hơi đắt."
+  - key: zh.sentence.youde-tongxue-xihuan-mao-youde-xihuan-gou
+    status: reviewed
+    source: ai
+    text: "有的同学喜欢猫，有的喜欢狗。"
+    reading: "Yǒude tóngxué xǐhuan māo, yǒude xǐhuan gǒu."
+    translationVi: "Có bạn thích mèo, có bạn thích chó."
+  - key: zh.sentence.youxie-cai-wo-bu-xihuan
+    status: reviewed
+    source: ai
+    text: "有些菜我不喜欢。"
+    reading: "Yǒuxiē cài wǒ bù xǐhuan."
+    translationVi: "Có một số món tôi không thích."
+  - key: zh.sentence.nar-hen-haowanr
+    status: reviewed
+    source: ai
+    text: "那儿很好玩儿。"
+    reading: "Nàr hěn hǎowánr."
+    translationVi: "Chỗ đó rất vui."
+  - key: zh.sentence.waibian-yu-tai-da-le-women-zai-jia-kan-dianshi-ba
+    status: reviewed
+    source: ai
+    text: "外边雨太大了，我们在家看电视吧。"
+    reading: "Wàibian yǔ tài dà le, wǒmen zài jiā kàn diànshì ba."
+    translationVi: "Bên ngoài mưa to quá, chúng ta ở nhà xem ti vi đi."
+  - key: zh.sentence.wo-jia-you-yi-zhi-mao-he-yi-zhi-gou
+    status: reviewed
+    source: ai
+    text: "我家有一只猫和一只狗。"
+    reading: "Wǒ jiā yǒu yī zhī māo hé yī zhī gǒu."
+    translationVi: "Nhà tôi có một con mèo và một con chó."
+  - key: zh.sentence.mao-hen-xiao-gou-youdianr-da
+    status: reviewed
+    source: ai
+    text: "猫很小，狗有点儿大。"
+    reading: "Māo hěn xiǎo, gǒu yǒudiǎnr dà."
+    translationVi: "Con mèo nhỏ, con chó hơi to."
+  - key: zh.sentence.jintian-xia-xue-waibian-feichang-leng
+    status: reviewed
+    source: ai
+    text: "今天下雪，外边非常冷。"
+    reading: "Jīntiān xià xuě, wàibian fēicháng lěng."
+    translationVi: "Hôm nay tuyết rơi, bên ngoài lạnh vô cùng."
+  - key: zh.sentence.gou-xihuan-xue-ta-zai-waibian-wan
+    status: reviewed
+    source: ai
+    text: "狗喜欢雪，它在外边玩。"
+    reading: "Gǒu xǐhuan xuě, tā zài wàibian wán."
+    translationVi: "Con chó thích tuyết, nó chơi ở bên ngoài."
+  - key: zh.sentence.mao-bu-xihuan-xue-ta-zai-yizi-shang-shuijiao
+    status: reviewed
+    source: ai
+    text: "猫不喜欢雪，它在椅子上睡觉。"
+    reading: "Māo bù xǐhuan xuě, tā zài yǐzi shàng shuìjiào."
+    translationVi: "Con mèo không thích tuyết, nó ngủ trên ghế."
+  - key: zh.sentence.task.hsk1.u11.1
+    status: reviewed
+    source: ai
+    text: "书店在那边，在超市后面。"
+    reading: "Shūdiàn zài nàbiān, zài chāoshì hòumian."
+    translationVi: "Hiệu sách ở đằng kia, phía sau siêu thị."
+  - key: zh.sentence.task.hsk1.u11.2
+    status: reviewed
+    source: ai
+    text: "外边有点儿冷，我开车去。"
+    reading: "Wàibian yǒudiǎnr lěng, wǒ kāichē qù."
+    translationVi: "Bên ngoài hơi lạnh, tôi lái xe đi."
+  - key: zh.sentence.task.hsk1.u11.3
+    status: reviewed
+    source: ai
+    text: "请问，电影院在哪儿？"
+    reading: "Qǐngwèn, diànyǐngyuàn zài nǎr?"
+    translationVi: "Xin hỏi, rạp chiếu phim ở đâu ạ?"
+  - key: zh.sentence.task.hsk1.u11.4
+    status: reviewed
+    source: ai
+    text: "我坐火车去北京见朋友。"
+    reading: "Wǒ zuò huǒchē qù Běijīng jiàn péngyou."
+    translationVi: "Tôi đi tàu hoả đến Bắc Kinh gặp bạn bè."
+  - key: zh.sentence.task.hsk1.u11.5
+    status: reviewed
+    source: ai
+    text: "外边在下雨，有点儿冷。"
+    reading: "Wàibian zài xià yǔ, yǒudiǎnr lěng."
+    translationVi: "Bên ngoài đang mưa, hơi lạnh."
+
+passages:
+  - key: zh.passage.hsk1.u11.l01
+    lesson: zh.hsk1.u11.l01
+    kind: dialogue
+    title: "Bạn đang ở đâu?"
+    gist: ["Wang đi tìm Lan", "Lan tìm sách của mình", "Lan hỏi đường đến trường", "Wang mở một hiệu sách"]
+    question: "Lan đang ở đâu?"
+    answers: ["Ở hiệu sách", "Ở trường", "Ở nhà của Wang"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Wang", sentence: zh.sentence.wei-ni-zai-nar }
+      - { speaker: "Lan", sentence: zh.sentence.wo-zai-shudian-ni-ne }
+      - { speaker: "Wang", sentence: zh.sentence.wo-zai-xuexiao-shudian-li-ren-duo-ma }
+      - { speaker: "Lan", sentence: zh.sentence.bu-duo-zheli-you-hen-duo-xin-shu }
+      - { speaker: "Wang", sentence: zh.sentence.hao-wo-qu-zhao-ni }
+  - key: zh.passage.hsk1.u11.l02
+    lesson: zh.hsk1.u11.l02
+    kind: dialogue
+    title: "Hỏi đường"
+    gist: ["Lan hỏi đường đến bệnh viện", "Lan đi đón bạn ở ga tàu hoả", "Lan đưa một người lạ đến bệnh viện", "Lan tìm xe của mình"]
+    question: "Người kia bảo Lan đi bằng gì?"
+    answers: ["Taxi", "Tàu hoả", "Xe của Lan"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Lan", sentence: zh.sentence.qingwen-yiyuan-zai-nar }
+      - { speaker: "Người đi đường", sentence: zh.sentence.zai-nabian-huochezhan-houmian }
+      - { speaker: "Lan", sentence: zh.sentence.wo-zenme-qu }
+      - { speaker: "Người đi đường", sentence: zh.sentence.ni-keyi-zuo-chuzuche-qu }
+      - { speaker: "Lan", sentence: zh.sentence.hao-xiexie-nin }
+  - key: zh.passage.hsk1.u11.l03
+    lesson: zh.hsk1.u11.l03
+    kind: reading
+    title: "Mèo và chó ngày tuyết"
+    gist: ["Hai con vật trong ngày tuyết", "Người kể đi mua chó", "Thời tiết ở Bắc Kinh năm ngoái", "Con mèo của người kể bị lạc"]
+    question: "Con mèo đang ở đâu?"
+    answers: ["Trên ghế", "Ngoài tuyết", "Dưới cái bàn"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: zh.sentence.wo-jia-you-yi-zhi-mao-he-yi-zhi-gou }
+      - { sentence: zh.sentence.mao-hen-xiao-gou-youdianr-da }
+      - { sentence: zh.sentence.jintian-xia-xue-waibian-feichang-leng }
+      - { sentence: zh.sentence.gou-xihuan-xue-ta-zai-waibian-wan }
+      - { sentence: zh.sentence.mao-bu-xihuan-xue-ta-zai-yizi-shang-shuijiao }

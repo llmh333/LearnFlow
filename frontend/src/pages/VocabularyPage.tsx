@@ -87,6 +87,8 @@ const PART_OF_SPEECH_LABELS: Record<string, string> = {
   numeral: 'Số từ',
   counter: 'Từ đếm',
   'measure word': 'Lượng từ',
+  prefix: 'Tiền tố',
+  suffix: 'Hậu tố',
 }
 
 function getPosLabel(pos: string): string {

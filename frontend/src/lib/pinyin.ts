@@ -40,11 +40,6 @@ function squash(text: string): string {
   return numberedToMarked(text.normalize('NFC')).replace(/[\s\p{P}]+/gu, '')
 }
 
-export function matchesPinyin(typed: string, answer: string): boolean {
-  const t = squash(typed)
-  return t !== '' && t === squash(answer)
-}
-
 /** The tone (1–4) of a marked vowel, 0 for any other letter. */
 function toneOf(letter: string): number {
   for (const marks of Object.values(MARKED)) {
@@ -69,7 +64,7 @@ export function toneVariants(reading: string): string[] {
 }
 
 /**
- * Pinyin typed from hearing a sentence: the dictionary tones, or the tones as they are said in a row
+ * Typed Pinyin, of a word or a whole sentence: the dictionary tones, or the tones as they are said in a row
  * (D114): 3+3 is said 2+3 (nǐ hǎo → ní hǎo), 不 before tone 4 is bú, 一 is yí before tone 4 and yì
  * before the others. Any other tone is still wrong.
  */

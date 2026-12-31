@@ -60,5 +60,5 @@ app:
         free-units: 0
         keep-free-lessons: 43
       "[zh.course.hsk1]":
-        free-units: 3
-        keep-free-lessons: 12
+        free-units: 6
+        keep-free-lessons: 21

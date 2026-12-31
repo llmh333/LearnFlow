@@ -191,7 +191,7 @@ sentences:
     status: reviewed
     source: ai
     text: '我会写这个字。'
-    reading: 'Wǒ huì xiě zhè gè zì.'
+    reading: 'Wǒ huì xiě zhège zì.'
     translationVi: 'Tôi biết viết chữ này.'
   - key: zh.sentence.ta-mei-qu-yiyuan
     status: reviewed

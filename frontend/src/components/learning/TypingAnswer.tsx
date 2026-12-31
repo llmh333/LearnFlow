@@ -4,7 +4,7 @@ import { CheckCircleFilled, CloseCircleFilled } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
 import { matchesSpelling } from '@/lib/englishText'
-import { matchesPinyin, numberedToMarked } from '@/lib/pinyin'
+import { matchesSpokenPinyin, numberedToMarked } from '@/lib/pinyin'
 import { matchesReading, romajiToKana } from '@/lib/romajiToKana'
 
 /**
@@ -18,7 +18,7 @@ export function TypingAnswer({
   answer,
   spelling = false,
   pinyin = false,
-  matches = pinyin ? matchesPinyin : spelling ? matchesSpelling : matchesReading,
+  matches = pinyin ? matchesSpokenPinyin : spelling ? matchesSpelling : matchesReading,
   shownAnswer,
   onAnswer,
 }: {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chinesePieces, matchesPinyin, matchesSpokenPinyin, numberedToMarked } from './pinyin'
+import { chinesePieces, matchesSpokenPinyin, numberedToMarked } from './pinyin'
 
 describe('numberedToMarked', () => {
   it('puts the mark on the right vowel', () => {
@@ -11,17 +11,22 @@ describe('numberedToMarked', () => {
   })
 })
 
-describe('matchesPinyin', () => {
+describe('matchesSpokenPinyin, one word', () => {
   it('accepts marks or numbers, ignoring case and spacing', () => {
-    expect(matchesPinyin('nǐ hǎo', 'nǐ hǎo')).toBe(true)
-    expect(matchesPinyin('ni3hao3', 'nǐ hǎo')).toBe(true)
-    expect(matchesPinyin(' NI3 HAO3 ', 'nǐ hǎo')).toBe(true)
-    expect(matchesPinyin("nv3'er2", "nǚ'ér")).toBe(true)
+    expect(matchesSpokenPinyin('nǐ hǎo', 'nǐ hǎo')).toBe(true)
+    expect(matchesSpokenPinyin('ni3hao3', 'nǐ hǎo')).toBe(true)
+    expect(matchesSpokenPinyin(' NI3 HAO3 ', 'nǐ hǎo')).toBe(true)
+    expect(matchesSpokenPinyin("nv3'er2", "nǚ'ér")).toBe(true)
+  })
+  it('accepts the tone the syllabus prints for 一 and 不', () => {
+    expect(matchesSpokenPinyin('yí xià', 'yī xià')).toBe(true)
+    expect(matchesSpokenPinyin('yi4 dian3r', 'yī diǎnr')).toBe(true)
+    expect(matchesSpokenPinyin('bu2 yao4', 'bù yào')).toBe(true)
   })
   it('rejects a wrong or missing tone and an empty answer', () => {
-    expect(matchesPinyin('ni hao', 'nǐ hǎo')).toBe(false)
-    expect(matchesPinyin('ni2 hao3', 'nǐ hǎo')).toBe(false)
-    expect(matchesPinyin('', 'nǐ hǎo')).toBe(false)
+    expect(matchesSpokenPinyin('ni hao', 'nǐ hǎo')).toBe(false)
+    expect(matchesSpokenPinyin('yi4 xia4', 'yī xià')).toBe(false)
+    expect(matchesSpokenPinyin('', 'nǐ hǎo')).toBe(false)
   })
 })
 
@@ -47,7 +52,7 @@ describe('matchesSpokenPinyin', () => {
 
 describe('whole sentences', () => {
   it('ignores the punctuation of a sentence', () => {
-    expect(matchesPinyin('ni3 hao3 ni3 ne', 'Nǐ hǎo, nǐ ne?')).toBe(true)
+    expect(matchesSpokenPinyin('ni3 hao3 ni3 ne', 'Nǐ hǎo, nǐ ne?')).toBe(true)
   })
   it('cuts Chinese into words, punctuation on the word before, final stop dropped', () => {
     expect(chinesePieces('书在桌子上。')).toEqual(['书', '在', '桌子', '上'])
