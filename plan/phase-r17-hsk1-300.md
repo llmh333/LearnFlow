@@ -40,12 +40,12 @@ chiếu từng từ với bảng từ của đề cương; đề cương có th�
 
 ## Checklist
 
-- [ ] Từ, ngữ pháp, câu, bài đọc, nhiệm vụ cuối chương của unit 7–12
-- [ ] `content-reviewer` đọc toàn bộ, sửa hết lỗi
-- [ ] Nhãn "HSK 2.0" ở trang giới thiệu, chọn khoá, onboarding
-- [ ] Phần miễn phí của HSK 1: unit 0–5
-- [ ] Hình nét chữ cho chữ Hán mới
-- [ ] Cổng kiểm tra xanh, PR vào `dev`
+- [x] Từ, ngữ pháp, câu, bài đọc, nhiệm vụ cuối chương của unit 7–12
+- [x] `content-reviewer` đọc toàn bộ, sửa hết lỗi
+- [x] Nhãn "HSK 2.0" ở trang giới thiệu, chọn khoá, onboarding
+- [x] Phần miễn phí của HSK 1: unit 0–5
+- [x] Hình nét chữ cho chữ Hán mới
+- [x] Cổng kiểm tra xanh, PR vào `dev`
 
 ## Chưa làm
 
