@@ -8,15 +8,44 @@ import type { Passage } from '@/types/domain'
 
 /**
  * Plays a whole passage, line by line, and stops it on a second tap. One voice reads every line, so
- * who is speaking is shown. Renders nothing if the browser cannot speak.
+ * who is speaking is shown. `autoPlay` also plays it once on show. Renders nothing if the browser
+ * cannot speak.
  */
-export function PlayAllButton({ passage, label }: { passage: Passage; label: string }) {
+export function PlayAllButton({
+  passage,
+  label,
+  autoPlay = false,
+}: {
+  passage: Passage
+  label: string
+  autoPlay?: boolean
+}) {
   const study = useStudyLanguage()
   const [line, setLine] = useState<number | null>(null)
   const [problem, setProblem] = useState<string | null>(null)
   const stop = useRef<(() => void) | null>(null)
 
-  useEffect(() => () => stop.current?.(), [])
+  const start = () => {
+    setLine(0)
+    setProblem(null)
+    stop.current = speakAll(
+      passage.lines.map((l) => l.sentence.text),
+      study.code,
+      {
+        onLine: setLine,
+        onEnd: (result) => {
+          setLine(null)
+          setProblem(speechProblem(result, study.code))
+        },
+      },
+    )
+  }
+
+  useEffect(() => {
+    if (autoPlay && isSpeechSupported()) start()
+    return () => stop.current?.()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the button appears
+  }, [])
 
   if (!isSpeechSupported()) return null
   const speaker = line === null ? null : passage.lines[line]?.speaker
@@ -31,19 +60,7 @@ export function PlayAllButton({ passage, label }: { passage: Passage; label: str
             setLine(null)
             return
           }
-          setLine(0)
-          setProblem(null)
-          stop.current = speakAll(
-            passage.lines.map((l) => l.sentence.text),
-            study.code,
-            {
-              onLine: setLine,
-              onEnd: (result) => {
-                setLine(null)
-                setProblem(speechProblem(result, study.code))
-              },
-            },
-          )
+          start()
         }}
       >
         {line === null ? label : 'Dừng'}
