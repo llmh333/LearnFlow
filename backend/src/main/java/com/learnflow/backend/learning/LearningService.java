@@ -561,6 +561,14 @@ public class LearningService {
         }
     }
 
+    /** Whether some of the course is still closed to the learner without Pro (D125). */
+    @Transactional(readOnly = true)
+    public boolean needsPro(Long userId, String courseKey) {
+        return load(userId, curriculumService.getCourse(courseKey))
+                .states()
+                .containsValue(LessonState.PRO);
+    }
+
     private static ForbiddenException needsPro(String key) {
         return new ForbiddenException("Part of the Pro plan: " + key);
     }

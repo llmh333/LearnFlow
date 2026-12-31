@@ -2,6 +2,7 @@
 paths:
   - "backend/src/main/resources/content/**"
   - "scripts/content/**"
+  - "backend/src/main/resources/exam/**"
 ---
 
 # Content rules (nội dung học, đa ngôn ngữ — D18)
@@ -173,6 +174,16 @@ chữ/âm đã dạy tới unit đó (không vượt nội dung unit dạy).
 - `reading` là **Pinyin có dấu thanh**, âm tiết cách nhau một khoảng trắng (`nǐ hǎo`); không có `furigana`/`kana`.
   Chữ Hán đơn dùng key `zh.hanzi.<chữ>`, `readings` có `pinyin`.
 - Nghĩa Việt viết tay hoặc AI nháp, `status: draft` đến khi có người duyệt. Nguồn và giấy phép: bảng §3 của plan chính.
+
+## Đề thi thử (R16, D127)
+
+- Một file một đề ở `backend/src/main/resources/exam/` (không nằm trong `content/`, không import vào database):
+  `sections` (phần, `minutes`, `listening: true` cho phần nghe) → `groups` (dạng bài: `ask`, `tip`, `text` dùng chung) →
+  `questions` (`text`, `script` cho phần nghe, `options`, `answer` đếm từ 1, `why` tiếng Việt). `spoken: true`: lựa chọn chỉ
+  được nghe. `ExamPaper` kiểm cấu trúc lúc khởi động.
+- Furigana dạng `漢字[かんじ]`, phần gạch chân đặt trong `{ }`. Kanji chưa dạy ở N5 phải có furigana hoặc viết bằng kana.
+- Tự viết, không chép đề thật hay sách luyện thi. Đề đã có người thi thì **không thêm, bớt, đổi thứ tự câu** (đáp án lưu theo
+  vị trí); cần đổi thì tạo đề mới.
 
 ## Nguyên tắc
 

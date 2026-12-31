@@ -10,6 +10,7 @@ import { AiTutorPage } from '@/pages/AiTutorPage'
 import { ChangePasswordPage } from '@/pages/ChangePasswordPage'
 import { CoursePage } from '@/pages/CoursePage'
 import { CoursesPage } from '@/pages/CoursesPage'
+import { ExamPage } from '@/pages/ExamPage'
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage'
 import { GrammarPage } from '@/pages/GrammarPage'
 import { GrammarPointPage } from '@/pages/GrammarPointPage'
@@ -89,6 +90,7 @@ export const routes: RouteObject[] = [
       { path: 'practice/roleplay', element: <RoleplayListPage /> },
       { path: 'practice/roleplay/:passageKey', element: <RoleplayPage /> },
       { path: 'practice/:skill', element: <PracticePage /> },
+      { path: 'exams/:examKey', element: <ExamPage /> },
       { path: 'review', element: <ReviewPage /> },
       { path: 'grammar', element: <GrammarPage /> },
       { path: 'grammar/:grammarKey', element: <GrammarPointPage /> },

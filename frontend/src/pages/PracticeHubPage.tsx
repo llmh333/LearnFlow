@@ -2,9 +2,10 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Alert, Flex, Progress, Spin, Tag } from 'antd'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
+import { useExams } from '@/hooks/useExams'
 import { usePracticeOverview } from '@/hooks/usePractice'
 import { SKILL_EMOJI, SKILL_LABELS } from '@/lib/skillExercises'
-import type { PracticeOverview, PracticeSkillCard } from '@/types/domain'
+import type { ExamSummary, PracticeOverview, PracticeSkillCard } from '@/types/domain'
 
 function RoleplayCard({ dialogues }: { dialogues: number }) {
   const navigate = useNavigate()
@@ -67,6 +68,52 @@ function TalkUnitCard({ open }: { open: boolean }) {
           Mở sau bài học đầu tiên.
         </p>
       )}
+    </Flex>
+  )
+}
+
+/** D127: a full mock exam. */
+function ExamCard({ exam }: { exam: ExamSummary }) {
+  const navigate = useNavigate()
+  const { last } = exam
+  return (
+    <Flex
+      vertical
+      gap={12}
+      role="region"
+      aria-label={exam.title}
+      className="rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900"
+    >
+      <Flex align="center" gap={12}>
+        <span className="text-4xl" aria-hidden>
+          📝
+        </span>
+        <Flex vertical>
+          <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">
+            {exam.title}
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            {exam.questions} câu, {exam.minutes} phút.{' '}
+            {last
+              ? last.listeningScore === null
+                ? `Lần gần nhất: ${last.languageScore}/120, chưa thi phần nghe.`
+                : `Lần gần nhất: ${last.languageScore + last.listeningScore}/180.`
+              : 'Biết điểm ước lượng và dạng bài cần luyện thêm.'}
+          </p>
+        </Flex>
+        {exam.locked && (
+          <Tag color="gold" className="ml-auto">
+            Gói Pro
+          </Tag>
+        )}
+      </Flex>
+      <Button
+        type="button"
+        variant="secondary"
+        onClick={() => navigate(`/exams/${encodeURIComponent(exam.key)}`)}
+      >
+        {last ? 'Xem kết quả' : 'Vào thi'}
+      </Button>
     </Flex>
   )
 }
@@ -194,6 +241,7 @@ function Hub({ overview }: { overview: PracticeOverview }) {
 /** The practice page (D53): role-play, mistakes to fix, and one card per skill. */
 export function PracticeHubPage() {
   const overview = usePracticeOverview()
+  const exams = useExams()
   return (
     <Flex vertical gap={20} className="mx-auto w-full max-w-2xl px-4 py-6">
       <Flex vertical gap={4}>
@@ -211,6 +259,9 @@ export function PracticeHubPage() {
       ) : (
         <Hub overview={overview.data} />
       )}
+      {exams.data?.map((exam) => (
+        <ExamCard key={exam.key} exam={exam} />
+      ))}
     </Flex>
   )
 }
