@@ -20,6 +20,8 @@ export interface ConfirmModalProps {
   variant?: ConfirmVariant
   icon?: ConfirmIconType | ReactNode
   isLoading?: boolean
+  /** Keeps the confirm button off until `children` holds what is needed. */
+  confirmDisabled?: boolean
   children?: ReactNode
   className?: string
 }
@@ -39,6 +41,7 @@ export function ConfirmModal({
   variant = 'primary',
   icon = 'mascot',
   isLoading = false,
+  confirmDisabled = false,
   children,
   className,
 }: ConfirmModalProps) {
@@ -154,7 +157,7 @@ export function ConfirmModal({
             type="button"
             variant={buttonVariant}
             onClick={onConfirm}
-            disabled={isLoading}
+            disabled={isLoading || confirmDisabled}
             className="flex-1 py-2.5 text-xs font-extrabold uppercase tracking-wide"
           >
             {isLoading ? 'Đang xử lý…' : confirmText}

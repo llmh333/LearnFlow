@@ -31,7 +31,7 @@
   tiên. Đổi gói giữa tuần thì giữ số lượt đã dùng, chỉ đổi trần. Vẫn chỉ trừ khi AI trả lời hợp lệ (D97).
 - **Bật tắt:** `BILLING_STARTS_AT` là thời điểm mở bán, để trống là tắt. `BILLING_TEST_USER_IDS` áp dụng luật ngay cho vài
   tài khoản thử. Khi tắt, AI vẫn tính theo ngày như hiện nay.
-- **Mở gói bằng tay:** `scripts/grant-pro.sql`, tính theo tháng dương lịch giờ Việt Nam. Gia hạn sớm thì nối vào cuối kỳ
+- **Mở gói bằng tay:** ở trang quản trị (R15, thay `scripts/grant-pro.sql`), tính theo tháng dương lịch giờ Việt Nam. Gia hạn sớm thì nối vào cuối kỳ
   đang dùng. Một mã giao dịch chỉ dùng được một lần.
 
 ## Checklist
@@ -40,7 +40,7 @@
 - [ ] Module `billing`: gói của tài khoản, giới hạn của khoá, hạn mức AI; `GET /api/v1/billing/plan`.
 - [ ] Khoá bài trong `LearningService`, Hôm nay, vị trí học gửi cho AI.
 - [ ] Hạn mức AI theo tuần, 429 nói thời điểm có lại lượt.
-- [ ] `scripts/grant-pro.sql`.
+- [ ] `scripts/grant-pro.sql` (đã bỏ ở R15)
 - [ ] Giao diện: nhãn "Gói Pro" trên bài, thông báo hết phần miễn phí, gói ở trang Cá nhân, lượt AI theo tuần.
 - [ ] Kiểm thử: ranh giới gói, gọi thẳng API, giữ quyền, hết gói, đổi gói giữa tuần, gia hạn cuối tháng.
 

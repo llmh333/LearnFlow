@@ -98,6 +98,10 @@ public class AuthService {
         if (user == null || !matches) {
             throw new BadCredentialsException(INVALID_LOGIN);
         }
+        // Only after the password matched, so it does not reveal which emails have an account.
+        if (user.getLockedAt() != null) {
+            throw new ForbiddenException("Account is locked");
+        }
         return startSession(user);
     }
 
@@ -140,7 +144,7 @@ public class AuthService {
 
     /**
      * Erases the account for good. Every per-user table references {@code app_user} with ON DELETE
-     * CASCADE, so progress, conversations and feedback go with it.
+     * CASCADE, so progress, conversations and feedback go with it; payments stay, tied to nobody.
      */
     public void deleteAccount(Long userId, DeleteAccountRequest request) {
         User user =
@@ -152,6 +156,38 @@ public class AuthService {
             throw new BadRequestException("password", "Password is incorrect");
         }
         userRepository.delete(user);
+    }
+
+    /** Signs the learner out everywhere and keeps them out until {@link #unlockAccount}. */
+    public void lockAccount(Long userId) {
+        learner(userId).lock(Instant.now(clock));
+        refreshTokenService.revokeAll(userId);
+    }
+
+    public void unlockAccount(Long userId) {
+        learner(userId).unlock();
+    }
+
+    /** Like {@link #deleteAccount}, on an admin's word instead of the learner's password. */
+    public void eraseAccount(Long userId) {
+        userRepository.delete(learner(userId));
+    }
+
+    @Transactional(readOnly = true)
+    public boolean isLocked(Long userId) {
+        return userRepository.findById(userId).map(User::getLockedAt).isPresent();
+    }
+
+    /** An admin account is out of reach, so nobody locks themselves out of the admin site. */
+    private User learner(Long userId) {
+        User user =
+                userRepository
+                        .findById(userId)
+                        .orElseThrow(() -> new NotFoundException("User not found: " + userId));
+        if (user.isAdmin()) {
+            throw new ConflictException("An admin account cannot be locked or deleted");
+        }
+        return user;
     }
 
     @Transactional(readOnly = true)

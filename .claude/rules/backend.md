@@ -38,6 +38,8 @@ trình R2–R7 (`srs`, `learning`, `practice`) xem `plan/2026-11-17-japanese-lea
 1. Controller **không bao giờ** inject Repository. Luôn đi qua Service.
 2. Service của module A **không** inject Repository của module B. Chỉ gọi Service public của B
    (hoặc `EntityManager.getReference` khi chỉ cần tham chiếu khoá ngoại).
+   Ngoại lệ duy nhất: `admin/AdminReportRepository` đọc thẳng bảng của mọi module bằng SQL để làm báo cáo, **chỉ đọc**;
+   mọi thao tác ghi của trang quản trị vẫn gọi Service của module đó (D126).
 3. Module `ai` **không** được depend vào bất kỳ repository nào của `srs`. AI không được ghi lịch ôn,
    cũng không quyết định lộ trình học. Chặn cứng bằng `ArchitectureTest`.
 
@@ -59,6 +61,7 @@ Tránh phụ thuộc vòng giữa các Service; nếu cần, lấy dữ liệu �
   `api/v2/dto/request`, `api/v2/dto/response`), giữ v1 chạy song song đến khi frontend chuyển xong.
 - Mọi endpoint yêu cầu `Authorization: Bearer <jwt>`, **trừ** `/api/v1/auth/register`, `/api/v1/auth/login`,
   `/api/v1/auth/refresh`, `/api/v1/auth/logout`, các endpoint quên mật khẩu, `/api/v1/health`.
+  `/api/v1/admin/**` cần thêm quyền quản trị (`app_user.admin`), người khác nhận 403.
 - Resource số nhiều, kebab-case: `/api/v1/vocabulary`, `/api/v1/reviews/due`, `/api/v1/study-sessions`.
 - Request/Response là **java `record`** tên `XxxRequest` / `XxxResponse`. Không trả entity ra ngoài.
 - JSON `camelCase`. Thời gian ISO-8601 UTC (`Instant`).

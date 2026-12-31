@@ -73,7 +73,9 @@ const SECTIONS: LegalSection[] = [
     body: (
       <p>
         Dữ liệu được giữ khi bạn còn tài khoản. Bạn có thể tự xoá tài khoản trong phần Hồ sơ; dữ
-        liệu học và trò chuyện bị xoá ngay, bản sao lưu hết hạn sau khoảng 14 ngày.
+        liệu học và trò chuyện bị xoá ngay, bản sao lưu hết hạn sau khoảng 14 ngày. Nếu bạn từng mua
+        gói Pro, số tiền, ngày và mã giao dịch được giữ lại để đối soát, không còn gắn với tên hay
+        email của bạn.
       </p>
     ),
   },

@@ -1,10 +1,9 @@
 import { StyleProvider } from '@ant-design/cssinjs'
 import { ConfigProvider, theme as antdTheme } from 'antd'
-import { RouterProvider } from 'react-router-dom'
-import { router } from './router'
+import { RouterProvider, type RouterProviderProps } from 'react-router-dom'
 import { useUiStore } from './stores/uiStore'
 
-function App() {
+function App({ router }: Pick<RouterProviderProps, 'router'>) {
   const currentTheme = useUiStore((state) => state.theme)
   const isDark = currentTheme === 'dark'
 

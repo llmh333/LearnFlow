@@ -57,3 +57,29 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run test
+      # A Caddyfile that does not load takes the whole site down, and nothing else runs it.
+      - name: Check what Caddy serves on each domain
+        run: |
+          mkdir certs
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=example.test \
+            -keyout certs/origin.key -out certs/origin.pem 2>/dev/null
+          chmod 644 certs/*
+          docker run -d --name caddy -p 443:443 -e DOMAIN=example.test \
+            --add-host backend:127.0.0.1 -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            -v "$PWD/certs:/certs:ro" -v "$PWD/dist:/srv:ro" caddy:2-alpine
+          sleep 3
+          get() { curl -sk --resolve "$1:443:127.0.0.1" "https://$1$2" "${@:3}"; }
+          status() {
+            code=$(get "$1" "$2" -o /dev/null -w '%{http_code}')
+            echo "$1$2 $code"
+            [ "$code" = "$3" ] || { docker logs caddy; exit 1; }
+          }
+          get example.test / | grep -q 'assets/index-'
+          get example.test /courses | grep -q 'assets/index-'
+          get admin.example.test / | grep -q 'assets/admin-'
+          get admin.example.test /login | grep -q 'assets/admin-'
+          status example.test /admin.html 404
+          status example.test /api/v1/admin/stats 404
+          # 502: passed on to the backend, which does not run here.
+          status example.test /api/v1/health 502
+          status admin.example.test /api/v1/admin/stats 502

@@ -9,9 +9,50 @@
 	}
 }
 
-{$DOMAIN} {
+(site) {
 	tls /certs/origin.pem /certs/origin.key
 	encode zstd gzip
+
+	# Vite puts content hashes in asset file names, so they can be cached for a year.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+}
+
+# The admin site (D126): the same files and API as below, on an origin of its own, so a script
+# running on the learners' site cannot use an admin's session. Needs the DNS record "admin".
+admin.{$DOMAIN} {
+	import site
+	header X-Frame-Options DENY
+	header X-Robots-Tag noindex
+
+	handle /api/* {
+		reverse_proxy backend:8080 {
+			header_up X-Forwarded-For {client_ip}
+			# Without an Origin the backend never adds CORS headers, so no other site, the
+			# learners' included, can read what this one answers.
+			header_up -Origin
+		}
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /admin.html
+		file_server {
+			index admin.html
+		}
+	}
+}
+
+{$DOMAIN} {
+	import site
+
+	# Admin only on its own subdomain.
+	handle /api/v1/admin/* {
+		respond 404
+	}
+	handle /admin.html {
+		respond 404
+	}
 
 	# No Cache-Control here: Spring Security already sends "no-cache, no-store" on every API
 	# response, and setting it in Caddy too sent the header twice.
@@ -22,10 +63,6 @@
 			header_up X-Forwarded-For {client_ip}
 		}
 	}
-
-	# Vite puts content hashes in asset file names, so they can be cached for a year.
-	@assets path /assets/*
-	header @assets Cache-Control "public, max-age=31536000, immutable"
 
 	# The service worker and manifest are not hashed: browsers must re-check them (PWA, R7).
 	@pwa path /sw.js /manifest.webmanifest
