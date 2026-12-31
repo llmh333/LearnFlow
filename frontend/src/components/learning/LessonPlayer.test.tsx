@@ -10,6 +10,17 @@ vi.mock('@/hooks/useReviews', () => ({
   useAddWordToReview: () => ({ mutate: vi.fn(), isPending: false }),
 }))
 
+let canSpeak = true
+vi.mock('@/lib/speech', async (original) => ({
+  ...(await original<typeof import('@/lib/speech')>()),
+  isSpeechSupported: () => canSpeak,
+  speak: () => Promise.resolve('no-voice'),
+  speakAll: (_: string[], __: string, handlers: { onEnd: (result: string) => void }) => {
+    handlers.onEnd('no-voice')
+    return () => {}
+  },
+}))
+
 vi.mock('@/components/review/WordStrokeOrder', () => ({
   WordStrokeOrder: ({ word }: { word: string }) => <div>strokes of {word}</div>,
 }))
@@ -191,5 +202,66 @@ describe('LessonPlayer', () => {
     expect(screen.queryByText(/Nên luyện thêm/)).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Lưu và học tiếp' }))
     expect(onComplete).toHaveBeenCalledWith(0)
+  })
+
+  /** An assessment with one passage to hear, two questions about it. */
+  const heardAssessment = () =>
+    lesson({
+      passage: {
+        key: 'p',
+        kind: 'LISTENING',
+        title: 'Thông báo',
+        gist: ['Báo giờ tàu', 'Báo giá vé'],
+        question: 'Tàu chạy lúc nào?',
+        answers: ['Buổi sáng', 'Buổi tối'],
+        lines: [
+          {
+            speaker: null,
+            sentence: {
+              id: 1,
+              key: 's1',
+              text: 'でんしゃがきます。',
+              reading: 'でんしゃがきます。',
+              furigana: null,
+              translationVi: 'Tàu đến.',
+            },
+          },
+        ],
+      },
+    })
+  const skipRest = () => {
+    for (let skip = screen.queryByText('Bỏ qua'); skip; skip = screen.queryByText('Bỏ qua')) {
+      fireEvent.click(skip)
+    }
+  }
+
+  it('counts what is skipped halfway through an assessment part as zero', () => {
+    render(<LessonPlayer lesson={heardAssessment()} onComplete={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Báo giờ tàu' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
+    skipRest()
+    const listening = screen.getByText(/^Nghe/).closest('li')!
+    expect(listening).not.toHaveTextContent('100%')
+    expect(listening).not.toHaveTextContent('Đã bỏ qua')
+  })
+
+  it('says why a passage makes no sound', () => {
+    render(<LessonPlayer lesson={heardAssessment()} onComplete={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Nghe cả đoạn' }))
+    expect(screen.getByText(/chưa có giọng đọc/)).toBeInTheDocument()
+  })
+
+  it('leaves listening out of the score when the browser cannot speak', () => {
+    canSpeak = false
+    try {
+      render(<LessonPlayer lesson={heardAssessment()} onComplete={vi.fn()} />)
+      expect(screen.getByText(/không tính điểm nghe/)).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: 'Báo giờ tàu' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }))
+      skipRest()
+      expect(screen.getByText(/^Nghe/).closest('li')).toHaveTextContent('Chưa đo được')
+    } finally {
+      canSpeak = true
+    }
   })
 })

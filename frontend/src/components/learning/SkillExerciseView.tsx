@@ -51,26 +51,32 @@ export function SkillExerciseView({
           </Button>
         </Flex>
       )
-    case 'passageChoice':
+    case 'passageChoice': {
+      const listening = exercise.skill === 'LISTENING'
+      // Without a voice the text is shown instead: worth answering, but not a listening score.
+      const heard = listening && isSpeechSupported()
       return (
         <ChoiceQuestion
           prompt={
-            exercise.skill === 'LISTENING' && isSpeechSupported() ? (
+            heard ? (
               <PlayAllButton passage={exercise.passage} label="Nghe cả đoạn" />
             ) : (
               <PassageLines passage={exercise.passage} />
             )
           }
           instruction={
-            exercise.skill === 'LISTENING'
+            heard
               ? `Nghe rồi trả lời. ${exercise.instruction}`
-              : exercise.instruction
+              : listening
+                ? `Trình duyệt này không đọc được thành tiếng, nên bạn đọc đoạn này; câu này không tính điểm nghe. ${exercise.instruction}`
+                : exercise.instruction
           }
           options={exercise.options}
           answer={exercise.answer}
-          onAnswer={scored}
+          onAnswer={listening && !heard ? () => onDone(null) : scored}
         />
       )
+    }
     case 'wordListen':
       return (
         <ChoiceQuestion
