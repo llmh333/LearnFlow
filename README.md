@@ -82,7 +82,8 @@ teacher has checked them.
 - **Session review:** ending a conversation produces a summary of mistakes, new vocabulary and
   better expressions.
 - **Pluggable providers:** Claude, Gemini or Groq, switched with one environment variable.
-- **Fair use:** a per-user daily quota, reset at midnight in the learner's time zone.
+- **Fair use:** a per-user daily quota, reset at midnight in the learner's time zone; 30 (free) or
+  200 (Pro) requests per 7 days once the plans are switched on.
 
 ### 🔐 Platform
 
@@ -331,6 +332,7 @@ flowchart LR
   `RETENTION_DAYS` days and optionally copied off-site with rclone. `scripts/restore-check.sh`
   proves the newest one restores.
 - `scripts/metrics.sql` prints sign-ups, retention, AI cost and feedback; how to run it is in the file.
+- `scripts/grant-pro.sql` gives an account paid Pro months; how to run it is in the file.
 
 The full low-cost deployment guide (Cloudflare origin certificates, server sizing, backups) is in
 [`plan/2026-12-05-deploy-low-cost.md`](./plan/2026-12-05-deploy-low-cost.md).
@@ -382,6 +384,8 @@ MAIL_FROM=LearnFlow <no-reply@example.com>
 | `GEMINI_API_KEY` | backend | — | Needed when `AI_PROVIDER=gemini` |
 | `GROQ_API_KEY` | backend | — | Needed when `AI_PROVIDER=groq` |
 | `AI_DAILY_QUOTA` | backend (prod) | `20` | AI calls per user per local day (local runs use `app.ai.daily-quota`, 50) |
+| `BILLING_STARTS_AT` | backend | — | When the free and Pro plans begin to apply, e.g. `2027-02-01T00:00:00+07:00`. Empty: nobody is limited |
+| `BILLING_TEST_USER_IDS` | backend | — | User ids the plans apply to already, e.g. `12,15` |
 | `REGISTRATION_ENABLED` | backend (prod) | `false` | Allow new sign-ups in production |
 | `DOMAIN` | backend, Caddy (prod) | — | Public domain; also sets the allowed CORS origin |
 | `GHCR_OWNER` | Compose (prod) | `llmh333` | Owner of the `ghcr.io` images |
@@ -409,6 +413,7 @@ LearnFlow/
 │       ├── main/java/com/learnflow/backend/
 │       │   ├── account/             # profile, time zone, daily goals
 │       │   ├── ai/                  # AI tutor, providers, prompts, quota
+│       │   ├── billing/             # free and Pro plans: what an account may study and use
 │       │   ├── auth/                # JWT, refresh tokens, password reset
 │       │   ├── common/              # config, errors (ProblemDetail), ApiPaths, security
 │       │   ├── curriculum/          # courses, lessons, dictionary, content import
@@ -436,6 +441,7 @@ LearnFlow/
 │   ├── content/                     # content pipeline: import and AI enrichment scripts
 │   ├── backup.sh                    # PostgreSQL backup for cron
 │   ├── restore-check.sh             # Restores the newest backup into a throwaway container
+│   ├── grant-pro.sql                # Gives an account paid Pro months
 │   └── metrics.sql                  # Sign-ups, retention, AI cost, feedback (read-only)
 ├── plan/                            # product plan, decision log, per-phase checklists
 ├── .github/workflows/               # ci.yml, deploy.yml

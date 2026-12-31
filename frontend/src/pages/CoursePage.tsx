@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Alert, Flex, Spin } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
+import { ProNotice } from '@/components/billing/ProNotice'
 import { Button } from '@/components/ui/Button'
 import { CourseUnits } from '@/components/learning/CourseUnits'
 import { useCourseProgress } from '@/hooks/useLearning'
@@ -33,7 +34,8 @@ export function CoursePage() {
     )
   }
 
-  const { nextLessonKey } = course.data
+  const { nextLessonKey, units } = course.data
+  const needsPro = units.some((u) => u.lessons.some((l) => l.state === 'PRO'))
   return (
     <Flex vertical gap={24} className="mx-auto w-full max-w-2xl px-4 py-6">
       <Link to="/courses" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
@@ -56,6 +58,8 @@ export function CoursePage() {
         >
           Học tiếp
         </Button>
+      ) : needsPro ? (
+        <ProNotice />
       ) : (
         <Alert type="success" showIcon message="Bạn đã học xong mọi bài của khoá này." />
       )}

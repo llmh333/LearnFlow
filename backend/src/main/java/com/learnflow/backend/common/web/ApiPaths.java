@@ -52,6 +52,13 @@ public final class ApiPaths {
             private Account() {}
         }
 
+        public static final class Billing {
+            public static final String BASE = V1.ROOT + "/billing";
+            public static final String PLAN = "/plan";
+
+            private Billing() {}
+        }
+
         public static final class Languages {
             public static final String BASE = V1.ROOT + "/languages";
 

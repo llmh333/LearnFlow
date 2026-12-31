@@ -1,8 +1,11 @@
 package com.learnflow.backend.learning;
 
 import com.learnflow.backend.account.AccountService;
+import com.learnflow.backend.billing.BillingService;
+import com.learnflow.backend.billing.BillingService.CourseLimit;
 import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.ConflictException;
+import com.learnflow.backend.common.error.ForbiddenException;
 import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.domain.KanaScript;
@@ -45,6 +48,7 @@ import com.learnflow.backend.srs.dto.response.CardStatusResponse;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -72,6 +76,7 @@ public class LearningService {
     private final CurriculumService curriculumService;
     private final SrsService srsService;
     private final AccountService accountService;
+    private final BillingService billingService;
     private final Clock clock;
     private final Random random;
 
@@ -81,6 +86,7 @@ public class LearningService {
             CurriculumService curriculumService,
             SrsService srsService,
             AccountService accountService,
+            BillingService billingService,
             Clock clock,
             Random random) {
         this.progressRepository = progressRepository;
@@ -88,6 +94,7 @@ public class LearningService {
         this.curriculumService = curriculumService;
         this.srsService = srsService;
         this.accountService = accountService;
+        this.billingService = billingService;
         this.clock = clock;
         this.random = random;
     }
@@ -147,8 +154,8 @@ public class LearningService {
 
     /**
      * Where the learner stands in one language (D65): the level of the course being learned and its
-     * current unit. Both are null before any course of the language exists; once every course is
-     * done, the last course and unit.
+     * current unit. Both are null before any course of the language exists; once no lesson is open,
+     * the last unit the learner reached.
      */
     public record Position(String level, String unitKey, String unitTitle) {}
 
@@ -165,6 +172,9 @@ public class LearningService {
         for (CourseResponse tree : curriculumService.listCourses(language)) {
             CourseProgressResponse course = getCourseProgress(userId, tree.key());
             for (UnitProgressResponse unit : course.units()) {
+                if (unit.lessons().stream().anyMatch(l -> l.state() == LessonState.PRO)) {
+                    break;
+                }
                 last = new Position(tree.level(), unit.key(), unit.title());
                 boolean current =
                         unit.lessons().stream()
@@ -224,7 +234,7 @@ public class LearningService {
         return all;
     }
 
-    /** An open lesson; 409 while it is locked. */
+    /** An open lesson; 409 while it is locked, 403 when it needs Pro. */
     @Transactional(readOnly = true)
     public LessonResponse getLesson(Long userId, String lessonKey) {
         LessonContentResponse lesson = curriculumService.getLessonContent(lessonKey);
@@ -285,7 +295,8 @@ public class LearningService {
     }
 
     /**
-     * What the unit teaches, for its placement test (D113); 409 unless the unit can be tested out.
+     * What the unit teaches, for its placement test (D113); 409 unless the unit can be tested out,
+     * 403 when it needs Pro.
      */
     @Transactional(readOnly = true)
     public UnitTestResponse getUnitTest(Long userId, String courseKey, String unitKey) {
@@ -385,7 +396,7 @@ public class LearningService {
         Loaded loaded = load(userId, course);
         course.units().stream()
                 .flatMap(u -> u.lessons().stream())
-                .filter(l -> !loaded.states().get(l.id()).isDone())
+                .filter(l -> loaded.canStudy(l.id()))
                 .forEach(l -> {
                     LessonProgress progress = findOrStart(userId, l.id(), now);
                     progress.testOut(score, now);
@@ -393,14 +404,20 @@ public class LearningService {
                 });
     }
 
-    /** Lessons of the course not completed or tested out yet; 409 when there are none. */
+    /**
+     * Lessons of the course not completed or tested out yet that the learner's plan allows; when
+     * there are none, 403 if the rest needs Pro, else 409.
+     */
     private static List<LessonSummaryResponse> unfinishedLessons(Loaded loaded) {
         List<LessonSummaryResponse> left =
                 loaded.course().units().stream()
                         .flatMap(u -> u.lessons().stream())
-                        .filter(l -> !loaded.states().get(l.id()).isDone())
+                        .filter(l -> loaded.canStudy(l.id()))
                         .toList();
         if (left.isEmpty()) {
+            if (loaded.states().containsValue(LessonState.PRO)) {
+                throw needsPro(loaded.course().key());
+            }
             throw new ConflictException("Course already done: " + loaded.course().key());
         }
         return left;
@@ -488,6 +505,9 @@ public class LearningService {
                 load(userId, curriculumService.getCourse(lesson.courseKey()))
                         .states()
                         .get(lesson.id());
+        if (state == LessonState.PRO) {
+            throw needsPro(lesson.key());
+        }
         if (state == LessonState.LOCKED) {
             throw new ConflictException("Lesson is locked: " + lesson.key());
         }
@@ -532,7 +552,18 @@ public class LearningService {
     private record Loaded(
             CourseResponse course,
             Map<Long, LessonState> states,
-            Map<Long, LessonProgress> progress) {}
+            Map<Long, LessonProgress> progress) {
+
+        /** Not done, and on the learner's plan. */
+        boolean canStudy(Long lessonId) {
+            LessonState state = states.get(lessonId);
+            return !state.isDone() && state != LessonState.PRO;
+        }
+    }
+
+    private static ForbiddenException needsPro(String key) {
+        return new ForbiddenException("Part of the Pro plan: " + key);
+    }
 
     private Loaded load(Long userId, CourseResponse course) {
         List<Long> lessonIds =
@@ -549,7 +580,27 @@ public class LearningService {
                         .collect(
                                 Collectors.toMap(
                                         LessonProgress::getLessonId, LessonProgress::getStatus));
-        return new Loaded(course, LessonUnlocker.states(lessonIds, statuses), progress);
+        Map<Long, LessonState> states = LessonUnlocker.states(lessonIds, statuses);
+        billingService
+                .courseLimit(userId, course.key())
+                .filter(limit -> !keepsCourseFree(limit, progress.values()))
+                .ifPresent(limit ->
+                        course.units().stream()
+                                .skip(limit.freeUnits())
+                                .flatMap(u -> u.lessons().stream())
+                                .filter(l -> !states.get(l.id()).isDone())
+                                .forEach(l -> states.put(l.id(), LessonState.PRO)));
+        return new Loaded(course, states, progress);
+    }
+
+    /** Who studied enough of the course before the sale opened keeps it (D109, D125). */
+    private static boolean keepsCourseFree(CourseLimit limit, Collection<LessonProgress> progress) {
+        return limit.saleStart() != null
+                && progress.stream()
+                                .map(LessonProgress::getCompletedAt)
+                                .filter(done -> done != null && done.isBefore(limit.saleStart()))
+                                .count()
+                        >= limit.keepFreeLessons();
     }
 
     private static UnitResponse findUnit(Loaded loaded, String unitKey) {
@@ -561,6 +612,9 @@ public class LearningService {
 
     private static UnitResponse testableUnit(Loaded loaded, String unitKey) {
         UnitResponse unit = findUnit(loaded, unitKey);
+        if (unit.lessons().stream().anyMatch(l -> loaded.states().get(l.id()) == LessonState.PRO)) {
+            throw needsPro(unitKey);
+        }
         if (!canTestOut(unit, loaded.states())) {
             throw new ConflictException("Unit is locked or already done: " + unitKey);
         }
@@ -573,7 +627,9 @@ public class LearningService {
         }
         boolean firstOpen = states.get(unit.lessons().getFirst().id()) != LessonState.LOCKED;
         boolean anyLeft = unit.lessons().stream().anyMatch(l -> !states.get(l.id()).isDone());
-        return firstOpen && anyLeft;
+        boolean needsPro =
+                unit.lessons().stream().anyMatch(l -> states.get(l.id()) == LessonState.PRO);
+        return firstOpen && anyLeft && !needsPro;
     }
 
     private static LessonProgressResponse lessonProgress(

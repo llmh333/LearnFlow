@@ -8,7 +8,7 @@ public record CourseProgressResponse(
         String key,
         String title,
         String description,
-        /** First lesson the user can study now; null when every lesson is done. */
+        /** First lesson the user can study now; null when all are done or the rest needs Pro. */
         String nextLessonKey,
         List<UnitProgressResponse> units) {
 

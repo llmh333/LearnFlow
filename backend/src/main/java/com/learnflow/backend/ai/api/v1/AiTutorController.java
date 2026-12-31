@@ -58,7 +58,7 @@ public class AiTutorController {
 
     @GetMapping(ApiPaths.V1.Ai.USAGE)
     public AiUsageResponse usage(@AuthenticationPrincipal Long userId) {
-        return aiUsageService.today(userId);
+        return aiUsageService.current(userId);
     }
 
     @PostMapping(ApiPaths.V1.Ai.GRAMMAR_EXPLAIN)

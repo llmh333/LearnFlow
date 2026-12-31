@@ -255,6 +255,10 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
     return MOCK_COURSES as T
   }
 
+  if (path === '/billing/plan') {
+    return { limited: false, proUntil: null } as T
+  }
+
   // 5. AI endpoints
   if (path === '/ai/usage') {
     return { used: mockAiCalls, limit: MOCK_AI_LIMIT } as T

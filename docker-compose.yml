@@ -66,7 +66,7 @@ services:
       APP_AI_ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
       APP_AI_GEMINI_API_KEY: ${GEMINI_API_KEY}
       APP_AI_GROQ_API_KEY: ${GROQ_API_KEY}
-      # D37: AI calls per user per local day.
+      # D37: AI calls per user per local day, until the plans below apply to the user.
       APP_AI_DAILY_QUOTA: ${AI_DAILY_QUOTA:-20}
       APP_CORS_ALLOWED_ORIGINS: https://${DOMAIN}
       # application-prod.yml hardcodes registration-enabled=false (register once, then lock down),
@@ -83,6 +83,9 @@ services:
       VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
       VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      # Free and Pro plans (D125); empty = nobody is limited.
+      BILLING_STARTS_AT: ${BILLING_STARTS_AT:-}
+      BILLING_TEST_USER_IDS: ${BILLING_TEST_USER_IDS:-}
     expose:
       - "8080"
 

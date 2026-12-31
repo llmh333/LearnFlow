@@ -49,10 +49,10 @@ public class LessonProgress {
         this.startedAt = now;
     }
 
-    /** Completing again keeps the best score. */
+    /** Completing again keeps the best score and the first date, which can keep a course free. */
     public void complete(int score, Instant now) {
-        if (status != LessonStatus.COMPLETED) {
-            this.status = LessonStatus.COMPLETED;
+        this.status = LessonStatus.COMPLETED;
+        if (completedAt == null) {
             this.completedAt = now;
         }
         this.score = (short) Math.max(score, this.score == null ? 0 : this.score);
