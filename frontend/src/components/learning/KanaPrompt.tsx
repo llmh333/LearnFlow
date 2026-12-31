@@ -7,13 +7,13 @@ import { speechProblem } from '@/hooks/usePronunciation'
 import { speak } from '@/lib/speech'
 import { RubyText } from './RubyText'
 
-/** The big character shown in a "see the kana" question. */
+/** The big character of a "see the kana" question; the box widens for two (りょ). */
 export function KanaPrompt({ character }: { character: string }) {
   return (
     <Flex
       align="center"
       justify="center"
-      className="h-36 w-36 rounded-3xl border-2 border-b-4 border-slate-200 bg-white text-7xl font-bold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      className="h-36 min-w-36 rounded-3xl border-2 border-b-4 border-slate-200 bg-white px-4 text-7xl font-bold whitespace-nowrap text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
       lang="ja"
     >
       {character}
