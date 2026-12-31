@@ -1,0 +1,487 @@
+# HSK 1 unit 12: words of the 2025 syllabus that HSK 2.0 did not have (R17, D128). Words: unit-07-12.words.yaml.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: zh.hsk1.u12
+    course: zh.course.hsk1
+    position: 12
+    title: "Học tập, sức khoẻ và sở thích"
+    description: "Nói về việc học tiếng Trung, khi bị ốm và việc đang làm."
+    canDo:
+      - "Nói được mình học gì và còn biết gì: 我会说汉语，还会写汉字。"
+      - "Nói được mình không khoẻ và khuyên người khác: 我生病了。不要喝冷水。"
+      - "Nói được đang làm gì: 我正在做饭。"
+    task:
+      steps:
+        - "Nghe điện thoại của một bạn học. Bạn ấy bị sao và đang ở đâu?"
+        - "Khuyên bạn ấy hôm nay đừng học bài, hãy nghỉ ở nhà."
+        - "Bạn đang học bài. Nói điều đó, rồi hỏi bạn ấy có câu hỏi nào không."
+      listen:
+        - zh.sentence.task.hsk1.u12.1
+        - zh.sentence.task.hsk1.u12.2
+      model:
+        - zh.sentence.task.hsk1.u12.3
+        - zh.sentence.task.hsk1.u12.4
+    status: reviewed
+    lessons:
+      - key: zh.hsk1.u12.l01
+        title: "Học tiếng Trung"
+        status: reviewed
+        items:
+          - zh.word.zhong-wen
+          - zh.word.han-zi
+          - zh.word.du-shu
+          - zh.word.xue-2
+          - zh.word.dui
+          - zh.word.wen-ti
+          - zh.word.hai
+          - zh.grammar.hai
+          - zh.sentence.wo-zai-xue-zhongwen
+          - zh.sentence.wo-hui-xie-yixie-hanzi
+          - zh.sentence.ta-zai-daxue-dushu
+          - zh.sentence.dui-wo-shi-zhongguo-ren
+          - zh.sentence.zhege-zi-bu-dui
+          - zh.sentence.laoshi-wo-you-yi-ge-wenti
+          - zh.sentence.ta-hai-zai-xuexiao
+          - zh.sentence.wo-hui-shuo-hanyu-hai-hui-xie-hanzi
+          - zh.sentence.ni-hai-yao-shenme
+          - zh.sentence.xue-zhongwen-hen-haowanr
+      - key: zh.hsk1.u12.l02
+        title: "Không khoẻ"
+        status: reviewed
+        items:
+          - zh.word.bing
+          - zh.word.sheng-bing
+          - zh.word.kan-bing
+          - zh.word.jue-de
+          - zh.word.bu-yao
+          - zh.grammar.le-change
+          - zh.grammar.buyao
+          - zh.sentence.ta-bing-le
+          - zh.sentence.wo-meimei-shengbing-le
+          - zh.sentence.ta-mingtian-qu-yiyuan-kanbing
+          - zh.sentence.wo-juede-youdianr-leng
+          - zh.sentence.ni-juede-zenmeyang
+          - zh.sentence.buyao-shuohua
+          - zh.sentence.buyao-he-leng-shui
+          - zh.sentence.tianqi-leng-le
+          - zh.sentence.wo-bu-xiang-qu-le
+          - zh.sentence.wo-juede-zhongwen-hen-haowanr
+      - key: zh.hsk1.u12.l03
+        title: "Đang làm gì?"
+        status: reviewed
+        items:
+          - zh.word.zheng-zai
+          - zh.word.ting-jian
+          - zh.word.chang
+          - zh.word.ge-2
+          - zh.word.hao-ting
+          - zh.grammar.zhengzai
+          - zh.sentence.ni-zai-zuo-shenme-ne
+          - zh.sentence.wo-zhengzai-zuofan
+          - zh.sentence.tamen-zhengzai-shangke-ne
+          - zh.sentence.ta-xihuan-chang-ge
+          - zh.sentence.zhongwen-ge-hen-haoting
+          - zh.sentence.ni-hui-chang-zhongwen-ge-ma
+          - zh.sentence.ni-tingjian-le-ma
+          - zh.sentence.wo-tingjian-ta-zai-chang-ge
+          - zh.sentence.wo-mei-tingjian
+          - zh.sentence.haizimen-zhengzai-waibian-wan-ne
+
+grammar:
+  - key: zh.grammar.hai
+    status: reviewed
+    source: ai
+    pattern: "S + 还 + V"
+    meaningVi: "S vẫn còn V ・ S còn V nữa"
+    explanationVi: "还 (hái) có hai nghĩa hay gặp. Việc chưa đổi: 他还在学校 (anh ấy vẫn còn ở trường). Thêm một điều nữa: 我会说汉语，还会写汉字 (còn biết viết chữ Hán nữa). Khác 也: 也 là \"cũng\" (người khác hoặc việc khác giống vậy), 还 là \"ngoài ra còn\"."
+    level: hsk1
+    examples:
+      - zh.sentence.ta-hai-zai-xuexiao
+      - zh.sentence.wo-hui-shuo-hanyu-hai-hui-xie-hanzi
+      - zh.sentence.ni-hai-yao-shenme
+    clozes:
+      - "他[还在|在还|很在|还很]学校。"
+      - "我会说汉语，[还会写|会写还|写还会|会还写]汉字。"
+  - key: zh.grammar.le-change
+    status: reviewed
+    source: ai
+    pattern: "S + V + 了 ・ S + Adj + 了 ・ S + 不 + V + 了"
+    meaningVi: "S V rồi ・ S đã Adj rồi ・ S không V nữa"
+    explanationVi: "了 ở cuối câu báo tình hình đã đổi khác trước: 他病了 (trước khoẻ, giờ ốm), 天气冷了 (trời trở lạnh rồi), 我不想去了 (tôi không muốn đi nữa). Khác 了 ngay sau động từ, chỉ việc đã làm xong: 我买了水果. Việc đã xảy ra cũng hay có 了 ở cuối câu: 昨天下雪了."
+    level: hsk1
+    examples:
+      - zh.sentence.ta-bing-le
+      - zh.sentence.tianqi-leng-le
+      - zh.sentence.wo-bu-xiang-qu-le
+  - key: zh.grammar.buyao
+    status: reviewed
+    source: ai
+    pattern: "不要 + V"
+    meaningVi: "đừng V"
+    explanationVi: "不要 (bù yào) đứng trước động từ để bảo người khác đừng làm: 不要说话. Thêm 请 cho lịch sự: 请不要说话. Thêm 你 cũng được: 你不要去. Khác 不想 (không muốn) và 不可以 (không được phép)."
+    level: hsk1
+    examples:
+      - zh.sentence.buyao-shuohua
+      - zh.sentence.buyao-he-leng-shui
+    clozes:
+      - "[不要|不是|不很|不太]说话。"
+      - "不要[喝冷水|冷水喝|喝水冷|冷喝水]。"
+  - key: zh.grammar.zhengzai
+    status: reviewed
+    source: ai
+    pattern: "S + 正在 + V ・ S + 在 + V + 呢"
+    meaningVi: "S đang V"
+    explanationVi: "正在 hoặc 在 trước động từ nói việc đang xảy ra, cuối câu có thể thêm 呢: 我正在做饭, 他们在上课呢. 正在 nhấn mạnh đúng lúc này. Có nơi chốn thì chỉ cần 正在 một lần: 他正在学校上课, không nói 正在在学校."
+    level: hsk1
+    examples:
+      - zh.sentence.ni-zai-zuo-shenme-ne
+      - zh.sentence.wo-zhengzai-zuofan
+      - zh.sentence.tamen-zhengzai-shangke-ne
+      - zh.sentence.haizimen-zhengzai-waibian-wan-ne
+    clozes:
+      - "我[正在做饭|做饭正在|正做在饭|做正在饭]。"
+      - "你在做什么[呢|吗|吧|的]？"
+
+sentences:
+  - key: zh.sentence.wo-zai-xue-zhongwen
+    status: reviewed
+    source: ai
+    text: "我在学中文。"
+    reading: "Wǒ zài xué Zhōngwén."
+    translationVi: "Tôi đang học tiếng Trung."
+  - key: zh.sentence.wo-hui-xie-yixie-hanzi
+    status: reviewed
+    source: ai
+    text: "我会写一些汉字。"
+    reading: "Wǒ huì xiě yīxiē Hànzì."
+    translationVi: "Tôi biết viết một ít chữ Hán."
+  - key: zh.sentence.ta-zai-daxue-dushu
+    status: reviewed
+    source: ai
+    text: "她在大学读书。"
+    reading: "Tā zài dàxué dúshū."
+    translationVi: "Cô ấy học ở trường đại học."
+  - key: zh.sentence.dui-wo-shi-zhongguo-ren
+    status: reviewed
+    source: ai
+    text: "对，我是中国人。"
+    reading: "Duì, wǒ shì Zhōngguó rén."
+    translationVi: "Đúng, tôi là người Trung Quốc."
+  - key: zh.sentence.zhege-zi-bu-dui
+    status: reviewed
+    source: ai
+    text: "这个字不对。"
+    reading: "Zhège zì bù duì."
+    translationVi: "Chữ này không đúng."
+  - key: zh.sentence.laoshi-wo-you-yi-ge-wenti
+    status: reviewed
+    source: ai
+    text: "老师，我有一个问题。"
+    reading: "Lǎoshī, wǒ yǒu yī gè wèntí."
+    translationVi: "Thưa cô, em có một câu hỏi."
+  - key: zh.sentence.ta-hai-zai-xuexiao
+    status: reviewed
+    source: ai
+    text: "他还在学校。"
+    reading: "Tā hái zài xuéxiào."
+    translationVi: "Anh ấy vẫn còn ở trường."
+  - key: zh.sentence.wo-hui-shuo-hanyu-hai-hui-xie-hanzi
+    status: reviewed
+    source: ai
+    text: "我会说汉语，还会写汉字。"
+    reading: "Wǒ huì shuō Hànyǔ, hái huì xiě Hànzì."
+    translationVi: "Tôi biết nói tiếng Trung, còn biết viết chữ Hán nữa."
+  - key: zh.sentence.ni-hai-yao-shenme
+    status: reviewed
+    source: ai
+    text: "你还要什么？"
+    reading: "Nǐ hái yào shénme?"
+    translationVi: "Bạn còn cần gì nữa?"
+  - key: zh.sentence.xue-zhongwen-hen-haowanr
+    status: reviewed
+    source: ai
+    text: "学中文很好玩儿。"
+    reading: "Xué Zhōngwén hěn hǎowánr."
+    translationVi: "Học tiếng Trung rất vui."
+  - key: zh.sentence.ni-zai-xue-zhongwen-ma
+    status: reviewed
+    source: ai
+    text: "你在学中文吗？"
+    reading: "Nǐ zài xué Zhōngwén ma?"
+    translationVi: "Bạn đang học tiếng Trung à?"
+  - key: zh.sentence.dui-wo-zai-daxue-xue-zhongwen
+    status: reviewed
+    source: ai
+    text: "对，我在大学学中文。"
+    reading: "Duì, wǒ zài dàxué xué Zhōngwén."
+    translationVi: "Đúng, tôi học tiếng Trung ở đại học."
+  - key: zh.sentence.ni-hui-xie-hanzi-ma
+    status: reviewed
+    source: ai
+    text: "你会写汉字吗？"
+    reading: "Nǐ huì xiě Hànzì ma?"
+    translationVi: "Bạn biết viết chữ Hán không?"
+  - key: zh.sentence.hui-wo-hui-xie-yibai-ge-hanzi
+    status: reviewed
+    source: ai
+    text: "会。我会写一百个汉字。"
+    reading: "Huì. Wǒ huì xiě yībǎi gè Hànzì."
+    translationVi: "Có. Tôi viết được một trăm chữ Hán."
+  - key: zh.sentence.zhen-hao-ni-you-wenti-keyi-wen-wo
+    status: reviewed
+    source: ai
+    text: "真好！你有问题可以问我。"
+    reading: "Zhēn hǎo! Nǐ yǒu wèntí kěyǐ wèn wǒ."
+    translationVi: "Hay quá! Bạn có câu hỏi thì có thể hỏi tôi."
+  - key: zh.sentence.ta-bing-le
+    status: reviewed
+    source: ai
+    text: "他病了。"
+    reading: "Tā bìng le."
+    translationVi: "Anh ấy ốm rồi."
+  - key: zh.sentence.wo-meimei-shengbing-le
+    status: reviewed
+    source: ai
+    text: "我妹妹生病了。"
+    reading: "Wǒ mèimei shēngbìng le."
+    translationVi: "Em gái tôi bị ốm rồi."
+  - key: zh.sentence.ta-mingtian-qu-yiyuan-kanbing
+    status: reviewed
+    source: ai
+    text: "她明天去医院看病。"
+    reading: "Tā míngtiān qù yīyuàn kànbìng."
+    translationVi: "Ngày mai cô ấy đi bệnh viện khám bệnh."
+  - key: zh.sentence.wo-juede-youdianr-leng
+    status: reviewed
+    source: ai
+    text: "我觉得有点儿冷。"
+    reading: "Wǒ juéde yǒudiǎnr lěng."
+    translationVi: "Tôi thấy hơi lạnh."
+  - key: zh.sentence.ni-juede-zenmeyang
+    status: reviewed
+    source: ai
+    text: "你觉得怎么样？"
+    reading: "Nǐ juéde zěnmeyàng?"
+    translationVi: "Bạn thấy thế nào?"
+  - key: zh.sentence.buyao-shuohua
+    status: reviewed
+    source: ai
+    text: "不要说话。"
+    reading: "Bùyào shuōhuà."
+    translationVi: "Đừng nói chuyện."
+  - key: zh.sentence.buyao-he-leng-shui
+    status: reviewed
+    source: ai
+    text: "不要喝冷水。"
+    reading: "Bùyào hē lěng shuǐ."
+    translationVi: "Đừng uống nước lạnh."
+  - key: zh.sentence.tianqi-leng-le
+    status: reviewed
+    source: ai
+    text: "天气冷了。"
+    reading: "Tiānqì lěng le."
+    translationVi: "Trời trở lạnh rồi."
+  - key: zh.sentence.wo-bu-xiang-qu-le
+    status: reviewed
+    source: ai
+    text: "我不想去了。"
+    reading: "Wǒ bù xiǎng qù le."
+    translationVi: "Tôi không muốn đi nữa."
+  - key: zh.sentence.wo-juede-zhongwen-hen-haowanr
+    status: reviewed
+    source: ai
+    text: "我觉得中文很好玩儿。"
+    reading: "Wǒ juéde Zhōngwén hěn hǎowánr."
+    translationVi: "Tôi thấy tiếng Trung rất thú vị."
+  - key: zh.sentence.wo-juede-feichang-leng-bu-xiang-chi-dongxi
+    status: reviewed
+    source: ai
+    text: "我觉得非常冷，不想吃东西。"
+    reading: "Wǒ juéde fēicháng lěng, bù xiǎng chī dōngxi."
+    translationVi: "Tôi thấy lạnh lắm, không muốn ăn gì."
+  - key: zh.sentence.zuotian-ni-zuo-shenme-le
+    status: reviewed
+    source: ai
+    text: "昨天你做什么了？"
+    reading: "Zuótiān nǐ zuò shénme le?"
+    translationVi: "Hôm qua bạn đã làm gì?"
+  - key: zh.sentence.zuotian-xia-xue-wo-zai-waibian-wan-le-liang-ge-xiaoshi
+    status: reviewed
+    source: ai
+    text: "昨天下雪，我在外边玩了两个小时。"
+    reading: "Zuótiān xià xuě, wǒ zài wàibian wán le liǎng gè xiǎoshí."
+    translationVi: "Hôm qua có tuyết, tôi chơi ở ngoài hai tiếng."
+  - key: zh.sentence.ni-shengbing-le-jintian-buyao-qu-shangke-zai-jia-xiuxi-ba
+    status: reviewed
+    source: ai
+    text: "你生病了。今天不要去上课，在家休息吧。"
+    reading: "Nǐ shēngbìng le. Jīntiān bùyào qù shàngkè, zài jiā xiūxi ba."
+    translationVi: "Bạn ốm rồi. Hôm nay đừng đi học, nghỉ ở nhà nhé."
+  - key: zh.sentence.ni-zai-zuo-shenme-ne
+    status: reviewed
+    source: ai
+    text: "你在做什么呢？"
+    reading: "Nǐ zài zuò shénme ne?"
+    translationVi: "Bạn đang làm gì thế?"
+  - key: zh.sentence.wo-zhengzai-zuofan
+    status: reviewed
+    source: ai
+    text: "我正在做饭。"
+    reading: "Wǒ zhèngzài zuòfàn."
+    translationVi: "Tôi đang nấu cơm."
+  - key: zh.sentence.tamen-zhengzai-shangke-ne
+    status: reviewed
+    source: ai
+    text: "他们正在上课呢。"
+    reading: "Tāmen zhèngzài shàngkè ne."
+    translationVi: "Họ đang học trên lớp."
+  - key: zh.sentence.ta-xihuan-chang-ge
+    status: reviewed
+    source: ai
+    text: "她喜欢唱歌。"
+    reading: "Tā xǐhuan chàng gē."
+    translationVi: "Cô ấy thích hát."
+  - key: zh.sentence.zhongwen-ge-hen-haoting
+    status: reviewed
+    source: ai
+    text: "中文歌很好听。"
+    reading: "Zhōngwén gē hěn hǎotīng."
+    translationVi: "Bài hát tiếng Trung rất hay."
+  - key: zh.sentence.ni-hui-chang-zhongwen-ge-ma
+    status: reviewed
+    source: ai
+    text: "你会唱中文歌吗？"
+    reading: "Nǐ huì chàng Zhōngwén gē ma?"
+    translationVi: "Bạn biết hát bài tiếng Trung không?"
+  - key: zh.sentence.ni-tingjian-le-ma
+    status: reviewed
+    source: ai
+    text: "你听见了吗？"
+    reading: "Nǐ tīngjiàn le ma?"
+    translationVi: "Bạn có nghe thấy không?"
+  - key: zh.sentence.wo-tingjian-ta-zai-chang-ge
+    status: reviewed
+    source: ai
+    text: "我听见她在唱歌。"
+    reading: "Wǒ tīngjiàn tā zài chàng gē."
+    translationVi: "Tôi nghe thấy cô ấy đang hát."
+  - key: zh.sentence.wo-mei-tingjian
+    status: reviewed
+    source: ai
+    text: "我没听见。"
+    reading: "Wǒ méi tīngjiàn."
+    translationVi: "Tôi không nghe thấy."
+  - key: zh.sentence.haizimen-zhengzai-waibian-wan-ne
+    status: reviewed
+    source: ai
+    text: "孩子们正在外边玩呢。"
+    reading: "Háizimen zhèngzài wàibian wán ne."
+    translationVi: "Bọn trẻ đang chơi ở ngoài."
+  - key: zh.sentence.wei-ni-zai-zuo-shenme-ne
+    status: reviewed
+    source: ai
+    text: "喂，你在做什么呢？"
+    reading: "Wéi, nǐ zài zuò shénme ne?"
+    translationVi: "A lô, bạn đang làm gì thế?"
+  - key: zh.sentence.wo-zhengzai-ting-ge
+    status: reviewed
+    source: ai
+    text: "我正在听歌。"
+    reading: "Wǒ zhèngzài tīng gē."
+    translationVi: "Tôi đang nghe nhạc."
+  - key: zh.sentence.ni-ting-shenme-ge
+    status: reviewed
+    source: ai
+    text: "你听什么歌？"
+    reading: "Nǐ tīng shénme gē?"
+    translationVi: "Bạn nghe bài gì?"
+  - key: zh.sentence.zhongwen-ge-feichang-haoting
+    status: reviewed
+    source: ai
+    text: "中文歌，非常好听。"
+    reading: "Zhōngwén gē, fēicháng hǎotīng."
+    translationVi: "Bài tiếng Trung, hay lắm."
+  - key: zh.sentence.ni-hui-chang-ma
+    status: reviewed
+    source: ai
+    text: "你会唱吗？"
+    reading: "Nǐ huì chàng ma?"
+    translationVi: "Bạn hát được không?"
+  - key: zh.sentence.hui-yidianr-wo-chang-ni-ting
+    status: reviewed
+    source: ai
+    text: "会一点儿。我唱，你听！"
+    reading: "Huì yīdiǎnr. Wǒ chàng, nǐ tīng!"
+    translationVi: "Được một chút. Tôi hát, bạn nghe nhé!"
+  - key: zh.sentence.task.hsk1.u12.1
+    status: reviewed
+    source: ai
+    text: "喂，我生病了，今天不能去上课。"
+    reading: "Wéi, wǒ shēngbìng le, jīntiān bù néng qù shàngkè."
+    translationVi: "A lô, tôi ốm rồi, hôm nay không đi học được."
+  - key: zh.sentence.task.hsk1.u12.2
+    status: reviewed
+    source: ai
+    text: "我现在在医院看病呢。"
+    reading: "Wǒ xiànzài zài yīyuàn kànbìng ne."
+    translationVi: "Bây giờ tôi đang khám bệnh ở bệnh viện."
+  - key: zh.sentence.task.hsk1.u12.3
+    status: reviewed
+    source: ai
+    text: "今天不要学习，在家休息吧。"
+    reading: "Jīntiān bùyào xuéxí, zài jiā xiūxi ba."
+    translationVi: "Hôm nay đừng học bài, nghỉ ở nhà đi."
+  - key: zh.sentence.task.hsk1.u12.4
+    status: reviewed
+    source: ai
+    text: "我正在学习呢。你有问题吗？"
+    reading: "Wǒ zhèngzài xuéxí ne. Nǐ yǒu wèntí ma?"
+    translationVi: "Tôi đang học bài. Bạn có câu hỏi gì không?"
+
+passages:
+  - key: zh.passage.hsk1.u12.l01
+    lesson: zh.hsk1.u12.l01
+    kind: dialogue
+    title: "Bạn học tiếng Trung à?"
+    gist: ["Việc học tiếng Trung của Lan", "Wang học viết chữ Hán", "Lan hỏi bài cô giáo", "Wang tìm lớp tiếng Trung cho Lan"]
+    question: "Lan viết được bao nhiêu chữ Hán?"
+    answers: ["Một trăm chữ", "Mười chữ", "Chưa viết được chữ nào"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Wang", sentence: zh.sentence.ni-zai-xue-zhongwen-ma }
+      - { speaker: "Lan", sentence: zh.sentence.dui-wo-zai-daxue-xue-zhongwen }
+      - { speaker: "Wang", sentence: zh.sentence.ni-hui-xie-hanzi-ma }
+      - { speaker: "Lan", sentence: zh.sentence.hui-wo-hui-xie-yibai-ge-hanzi }
+      - { speaker: "Wang", sentence: zh.sentence.zhen-hao-ni-you-wenti-keyi-wen-wo }
+  - key: zh.passage.hsk1.u12.l02
+    lesson: zh.hsk1.u12.l02
+    kind: dialogue
+    title: "Đi khám bệnh"
+    gist: ["Lan đi khám bệnh", "Lan đi học làm bác sĩ", "Bác sĩ rủ Lan đi chơi", "Lan đến bệnh viện thăm bạn"]
+    question: "Bác sĩ khuyên Lan làm gì?"
+    answers: ["Nghỉ ở nhà", "Ăn nhiều hơn", "Uống nhiều nước lạnh"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Bác sĩ", sentence: zh.sentence.ni-juede-zenmeyang }
+      - { speaker: "Lan", sentence: zh.sentence.wo-juede-feichang-leng-bu-xiang-chi-dongxi }
+      - { speaker: "Bác sĩ", sentence: zh.sentence.zuotian-ni-zuo-shenme-le }
+      - { speaker: "Lan", sentence: zh.sentence.zuotian-xia-xue-wo-zai-waibian-wan-le-liang-ge-xiaoshi }
+      - { speaker: "Bác sĩ", sentence: zh.sentence.ni-shengbing-le-jintian-buyao-qu-shangke-zai-jia-xiuxi-ba }
+  - key: zh.passage.hsk1.u12.l03
+    lesson: zh.hsk1.u12.l03
+    kind: dialogue
+    title: "Nghe nhạc"
+    gist: ["Lan nghe nhạc tiếng Trung", "Lan nấu cơm cho Wang", "Wang học hát ở trường", "Hai người hẹn đi xem ca nhạc"]
+    question: "Lan hát được bài đó không?"
+    answers: ["Hát được một chút", "Hát rất hay", "Không hát được câu nào"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Wang", sentence: zh.sentence.wei-ni-zai-zuo-shenme-ne }
+      - { speaker: "Lan", sentence: zh.sentence.wo-zhengzai-ting-ge }
+      - { speaker: "Wang", sentence: zh.sentence.ni-ting-shenme-ge }
+      - { speaker: "Lan", sentence: zh.sentence.zhongwen-ge-feichang-haoting }
+      - { speaker: "Wang", sentence: zh.sentence.ni-hui-chang-ma }
+      - { speaker: "Lan", sentence: zh.sentence.hui-yidianr-wo-chang-ni-ting }

@@ -1,0 +1,553 @@
+# HSK 1 unit 9: words of the 2025 syllabus that HSK 2.0 did not have (R17, D128). Words: unit-07-12.words.yaml.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: zh.hsk1.u09
+    course: zh.course.hsk1
+    position: 9
+    title: "Ngày tháng và hẹn gặp"
+    description: "Nói ngày tháng, nói muốn gì và được làm gì, rồi hẹn bạn bè."
+    canDo:
+      - "Hỏi và nói được ngày tháng: 今天几月几号？"
+      - "Nói được mình muốn gì và xin phép: 我要一杯水。我可以看你的书吗？"
+      - "Rủ và hẹn được giờ gặp: 我们去看电影吧。明天见！"
+    task:
+      steps:
+        - "Nghe điện thoại của Lan. Bạn ấy có đi xem phim ngày mai được không, và muốn gặp lúc nào?"
+        - "Trả lời là không sao và hẹn gặp ở rạp vào lúc đó."
+        - "Rủ Lan hôm đó đi ăn tối lúc sáu giờ rưỡi."
+      listen:
+        - zh.sentence.task.hsk1.u09.1
+        - zh.sentence.task.hsk1.u09.2
+      model:
+        - zh.sentence.task.hsk1.u09.3
+        - zh.sentence.task.hsk1.u09.4
+    status: reviewed
+    lessons:
+      - key: zh.hsk1.u09.l01
+        title: "Năm nay, năm sau"
+        status: reviewed
+        items:
+          - zh.word.hao-2
+          - zh.word.jin-nian
+          - zh.word.qu-nian
+          - zh.word.ming-nian
+          - zh.word.tian
+          - zh.word.di
+          - zh.word.qian-2
+          - zh.word.hou
+          - zh.grammar.date
+          - zh.grammar.di
+          - zh.sentence.jintian-ji-yue-ji-hao
+          - zh.sentence.jintian-shi-yue-ershi-hao
+          - zh.sentence.mingtian-shi-er-ling-er-qi-nian-yi-yue-er-hao
+          - zh.sentence.jintian-bu-shi-ba-hao-shi-jiu-hao
+          - zh.sentence.wo-jinnian-ershi-sui
+          - zh.sentence.qunian-wo-zai-beijing-gongzuo
+          - zh.sentence.mingnian-wo-xiang-qu-zhongguo
+          - zh.sentence.wo-zai-beijing-zhu-le-san-tian
+          - zh.sentence.zhe-shi-wo-di-yi-tian-shangban
+          - zh.sentence.di-er-tian-ta-qu-le-yiyuan
+          - zh.sentence.liang-nian-qian-wo-zhu-zai-beijing
+          - zh.sentence.san-tian-hou-wo-qu-zhongguo
+      - key: zh.hsk1.u09.l02
+        title: "Muốn và được phép"
+        status: reviewed
+        items:
+          - zh.word.yao
+          - zh.word.ke-yi
+          - zh.word.wan-2
+          - zh.word.shou-ji
+          - zh.word.zhao
+          - zh.word.shi-3
+          - zh.word.mei-shi
+          - zh.word.zai-2
+          - zh.grammar.yao
+          - zh.grammar.keyi
+          - zh.sentence.wo-yao-yi-bei-shui
+          - zh.sentence.ni-yao-shenme
+          - zh.sentence.wo-yao-qu-mai-shouji
+          - zh.sentence.wo-keyi-kan-ni-de-shu-ma
+          - zh.sentence.ni-bu-keyi-wan-shouji
+          - zh.sentence.wo-zai-zhao-wo-de-shouji
+          - zh.sentence.ni-zhao-shei
+          - zh.sentence.haizimen-zai-xuexiao-wan
+          - zh.sentence.wo-jintian-you-shi-bu-neng-qu
+          - zh.sentence.meishi-ni-mingtian-zai-lai
+          - zh.sentence.wo-yao-zai-kan-yi-ben-shu
+      - key: zh.hsk1.u09.l03
+        title: "Hẹn nhau"
+        status: reviewed
+        items:
+          - zh.word.ba-2
+          - zh.word.jian
+          - zh.word.yi-xia
+          - zh.word.dao
+          - zh.word.zhi-dao
+          - zh.word.shuo
+          - zh.word.dian-hua
+          - zh.word.dian-ying-yuan
+          - zh.grammar.ba
+          - zh.grammar.yixia
+          - zh.sentence.women-qu-kan-dianying-ba
+          - zh.sentence.women-ji-dian-jian
+          - zh.sentence.mingtian-jian
+          - zh.sentence.ni-kan-yixia
+          - zh.sentence.women-xiuxi-yixia-ba
+          - zh.sentence.ta-ba-dian-dao-xuexiao
+          - zh.sentence.ni-zhidao-ta-de-mingzi-ma
+          - zh.sentence.wo-hui-shuo-hanyu
+          - zh.sentence.laoshi-shuo-shenme
+          - zh.sentence.ni-de-dianhua-shi-duoshao
+          - zh.sentence.dianyingyuan-zai-xuexiao-qianmian
+
+grammar:
+  - key: zh.grammar.date
+    status: reviewed
+    source: ai
+    pattern: "Num + 年 + Num + 月 + Num + 号"
+    meaningVi: "ngày … tháng … năm …"
+    explanationVi: "Ngày tháng nói từ lớn đến nhỏ, ngược với tiếng Việt: năm, tháng, ngày: 二零二七年一月二号. Số năm đọc từng chữ số. Hỏi: 今天几月几号？ Câu nói ngày không cần 是: 今天十月二十号, nhưng phủ định thì phải có: 今天不是八号."
+    level: hsk1
+    examples:
+      - zh.sentence.jintian-ji-yue-ji-hao
+      - zh.sentence.jintian-shi-yue-ershi-hao
+      - zh.sentence.mingtian-shi-er-ling-er-qi-nian-yi-yue-er-hao
+    clozes:
+      - "今天几月几[号|年|天|点]？"
+      - "今天[十月二十号|二十号十月|十月二十天|二十十月]。"
+  - key: zh.grammar.di
+    status: reviewed
+    source: ai
+    pattern: "第 + Num + N"
+    meaningVi: "N thứ …"
+    explanationVi: "第 (dì) đứng trước số để nói thứ tự: 第一天 (ngày đầu tiên), 第三课 (bài ba). Danh từ cần lượng từ thì vẫn giữ: 第一个朋友. \"Thứ hai\" theo thứ tự là 第二, không dùng 两."
+    level: hsk1
+    examples:
+      - zh.sentence.zhe-shi-wo-di-yi-tian-shangban
+      - zh.sentence.di-er-tian-ta-qu-le-yiyuan
+    clozes:
+      - "这是我[第一|一第|一个|第一个]天上班。"
+      - "第[二|两|二个|两个]天他去了医院。"
+  - key: zh.grammar.yao
+    status: reviewed
+    source: ai
+    pattern: "S + 要 + N ・ S + 要 + V"
+    meaningVi: "S muốn, cần N ・ S muốn, sẽ V"
+    explanationVi: "要 (yào) nói mình muốn lấy thứ gì hoặc quyết định làm gì, chắc chắn hơn 想: 我要去 = tôi sẽ đi, 我想去 = tôi muốn đi. Nói \"không muốn làm\" thì dùng 不想, vì 不要 nghĩa là \"đừng\" hoặc \"không lấy\". 一杯水 là một cốc nước: 杯 (bēi) dùng làm lượng từ."
+    level: hsk1
+    examples:
+      - zh.sentence.wo-yao-yi-bei-shui
+      - zh.sentence.wo-yao-qu-mai-shouji
+    clozes:
+      - "我要[去买手机|买去手机|手机去买|去手机买]。"
+      - "我[要|很|太|吗]一杯水。"
+  - key: zh.grammar.keyi
+    status: reviewed
+    source: ai
+    pattern: "S + 可以 + V + 吗 ・ S + 不可以 + V"
+    meaningVi: "S V được không? ・ S không được V"
+    explanationVi: "可以 (kě yǐ) + động từ nói được phép làm: 我可以看你的书吗？ Trả lời: 可以。 Từ chối: 不可以 (không được phép). Ba từ đều dịch là \"có thể, biết\": 会 = biết nhờ học, 能 = làm được, 可以 = được phép."
+    level: hsk1
+    examples:
+      - zh.sentence.wo-keyi-kan-ni-de-shu-ma
+      - zh.sentence.ni-bu-keyi-wan-shouji
+    clozes:
+      - "我[可以看|看可以|可以是看|很可以看]你的书吗？"
+  - key: zh.grammar.ba
+    status: reviewed
+    source: ai
+    pattern: "S + V + N + 吧"
+    meaningVi: "S V N nhé／đi"
+    explanationVi: "吧 (ba) ở cuối câu biến câu thành lời rủ hoặc đề nghị nhẹ nhàng: 我们去看电影吧 (chúng ta đi xem phim đi). So với 我们去看电影吗？ là câu hỏi thật."
+    level: hsk1
+    examples:
+      - zh.sentence.women-qu-kan-dianying-ba
+      - zh.sentence.women-xiuxi-yixia-ba
+  - key: zh.grammar.yixia
+    status: reviewed
+    source: ai
+    pattern: "S + V + 一下"
+    meaningVi: "S V một chút"
+    explanationVi: "一下 đứng sau động từ để nói việc làm nhanh, giọng nhẹ và lịch sự hơn: 你看一下 (bạn xem một chút). Có tân ngữ thì tân ngữ đứng sau 一下: 看一下手机. Khi nói, 一 ở đây đọc thanh 2: yí xià."
+    level: hsk1
+    examples:
+      - zh.sentence.ni-kan-yixia
+      - zh.sentence.women-xiuxi-yixia-ba
+    clozes:
+      - "我们休息[一下|一个|一本|一口]吧。"
+      - "你看[一下|一个|一岁|一点]。"
+
+sentences:
+  - key: zh.sentence.jintian-ji-yue-ji-hao
+    status: reviewed
+    source: ai
+    text: "今天几月几号？"
+    reading: "Jīntiān jǐ yuè jǐ hào?"
+    translationVi: "Hôm nay là ngày mấy tháng mấy?"
+  - key: zh.sentence.jintian-shi-yue-ershi-hao
+    status: reviewed
+    source: ai
+    text: "今天十月二十号。"
+    reading: "Jīntiān shí yuè èrshí hào."
+    translationVi: "Hôm nay là ngày 20 tháng 10."
+  - key: zh.sentence.mingtian-shi-er-ling-er-qi-nian-yi-yue-er-hao
+    status: reviewed
+    source: ai
+    text: "明天是二零二七年一月二号。"
+    reading: "Míngtiān shì èr líng èr qī nián yī yuè èr hào."
+    translationVi: "Ngày mai là ngày 2 tháng 1 năm 2027."
+  - key: zh.sentence.jintian-bu-shi-ba-hao-shi-jiu-hao
+    status: reviewed
+    source: ai
+    text: "今天不是八号，是九号。"
+    reading: "Jīntiān bù shì bā hào, shì jiǔ hào."
+    translationVi: "Hôm nay không phải mùng 8 mà là mùng 9."
+  - key: zh.sentence.wo-jinnian-ershi-sui
+    status: reviewed
+    source: ai
+    text: "我今年二十岁。"
+    reading: "Wǒ jīnnián èrshí suì."
+    translationVi: "Năm nay tôi hai mươi tuổi."
+  - key: zh.sentence.qunian-wo-zai-beijing-gongzuo
+    status: reviewed
+    source: ai
+    text: "去年我在北京工作。"
+    reading: "Qùnián wǒ zài Běijīng gōngzuò."
+    translationVi: "Năm ngoái tôi làm việc ở Bắc Kinh."
+  - key: zh.sentence.mingnian-wo-xiang-qu-zhongguo
+    status: reviewed
+    source: ai
+    text: "明年我想去中国。"
+    reading: "Míngnián wǒ xiǎng qù Zhōngguó."
+    translationVi: "Sang năm tôi muốn đi Trung Quốc."
+  - key: zh.sentence.wo-zai-beijing-zhu-le-san-tian
+    status: reviewed
+    source: ai
+    text: "我在北京住了三天。"
+    reading: "Wǒ zài Běijīng zhù le sān tiān."
+    translationVi: "Tôi đã ở Bắc Kinh ba ngày."
+  - key: zh.sentence.zhe-shi-wo-di-yi-tian-shangban
+    status: reviewed
+    source: ai
+    text: "这是我第一天上班。"
+    reading: "Zhè shì wǒ dì yī tiān shàngbān."
+    translationVi: "Đây là ngày đầu tiên tôi đi làm."
+  - key: zh.sentence.di-er-tian-ta-qu-le-yiyuan
+    status: reviewed
+    source: ai
+    text: "第二天他去了医院。"
+    reading: "Dì èr tiān tā qù le yīyuàn."
+    translationVi: "Ngày hôm sau anh ấy đã đến bệnh viện."
+  - key: zh.sentence.liang-nian-qian-wo-zhu-zai-beijing
+    status: reviewed
+    source: ai
+    text: "两年前我住在北京。"
+    reading: "Liǎng nián qián wǒ zhù zài Běijīng."
+    translationVi: "Hai năm trước tôi sống ở Bắc Kinh."
+  - key: zh.sentence.san-tian-hou-wo-qu-zhongguo
+    status: reviewed
+    source: ai
+    text: "三天后我去中国。"
+    reading: "Sān tiān hòu wǒ qù Zhōngguó."
+    translationVi: "Ba ngày nữa tôi đi Trung Quốc."
+  - key: zh.sentence.ni-shenme-shihou-qu-zhongguo
+    status: reviewed
+    source: ai
+    text: "你什么时候去中国？"
+    reading: "Nǐ shénme shíhou qù Zhōngguó?"
+    translationVi: "Khi nào bạn đi Trung Quốc?"
+  - key: zh.sentence.yi-yue-wu-hao
+    status: reviewed
+    source: ai
+    text: "一月五号。"
+    reading: "Yī yuè wǔ hào."
+    translationVi: "Ngày 5 tháng 1."
+  - key: zh.sentence.ni-qu-ji-tian
+    status: reviewed
+    source: ai
+    text: "你去几天？"
+    reading: "Nǐ qù jǐ tiān?"
+    translationVi: "Bạn đi mấy ngày?"
+  - key: zh.sentence.shi-tian-wo-yi-yue-shiwu-hao-hui-jia
+    status: reviewed
+    source: ai
+    text: "十天。我一月十五号回家。"
+    reading: "Shí tiān. Wǒ yī yuè shíwǔ hào huí jiā."
+    translationVi: "Mười ngày. Ngày 15 tháng 1 tôi về nhà."
+  - key: zh.sentence.ni-qunian-ye-qu-le-ma
+    status: reviewed
+    source: ai
+    text: "你去年也去了吗？"
+    reading: "Nǐ qùnián yě qù le ma?"
+    translationVi: "Năm ngoái bạn cũng đi à?"
+  - key: zh.sentence.meiyou-qunian-wo-hen-mang
+    status: reviewed
+    source: ai
+    text: "没有，去年我很忙。"
+    reading: "Méiyǒu, qùnián wǒ hěn máng."
+    translationVi: "Không, năm ngoái tôi rất bận."
+  - key: zh.sentence.wo-yao-yi-bei-shui
+    status: reviewed
+    source: ai
+    text: "我要一杯水。"
+    reading: "Wǒ yào yī bēi shuǐ."
+    translationVi: "Tôi muốn một cốc nước."
+  - key: zh.sentence.ni-yao-shenme
+    status: reviewed
+    source: ai
+    text: "你要什么？"
+    reading: "Nǐ yào shénme?"
+    translationVi: "Bạn cần gì?"
+  - key: zh.sentence.wo-yao-qu-mai-shouji
+    status: reviewed
+    source: ai
+    text: "我要去买手机。"
+    reading: "Wǒ yào qù mǎi shǒujī."
+    translationVi: "Tôi sẽ đi mua điện thoại."
+  - key: zh.sentence.wo-keyi-kan-ni-de-shu-ma
+    status: reviewed
+    source: ai
+    text: "我可以看你的书吗？"
+    reading: "Wǒ kěyǐ kàn nǐ de shū ma?"
+    translationVi: "Tôi xem sách của bạn được không?"
+  - key: zh.sentence.ni-bu-keyi-wan-shouji
+    status: reviewed
+    source: ai
+    text: "你不可以玩手机。"
+    reading: "Nǐ bù kěyǐ wán shǒujī."
+    translationVi: "Con không được nghịch điện thoại."
+  - key: zh.sentence.wo-zai-zhao-wo-de-shouji
+    status: reviewed
+    source: ai
+    text: "我在找我的手机。"
+    reading: "Wǒ zài zhǎo wǒ de shǒujī."
+    translationVi: "Tôi đang tìm điện thoại của tôi."
+  - key: zh.sentence.ni-zhao-shei
+    status: reviewed
+    source: ai
+    text: "你找谁？"
+    reading: "Nǐ zhǎo shéi?"
+    translationVi: "Bạn tìm ai?"
+  - key: zh.sentence.haizimen-zai-xuexiao-wan
+    status: reviewed
+    source: ai
+    text: "孩子们在学校玩。"
+    reading: "Háizimen zài xuéxiào wán."
+    translationVi: "Bọn trẻ chơi ở trường."
+  - key: zh.sentence.wo-jintian-you-shi-bu-neng-qu
+    status: reviewed
+    source: ai
+    text: "我今天有事，不能去。"
+    reading: "Wǒ jīntiān yǒu shì, bù néng qù."
+    translationVi: "Hôm nay tôi có việc, không đi được."
+  - key: zh.sentence.meishi-ni-mingtian-zai-lai
+    status: reviewed
+    source: ai
+    text: "没事，你明天再来。"
+    reading: "Méishì, nǐ míngtiān zài lái."
+    translationVi: "Không sao, mai bạn lại đến."
+  - key: zh.sentence.wo-yao-zai-kan-yi-ben-shu
+    status: reviewed
+    source: ai
+    text: "我要再看一本书。"
+    reading: "Wǒ yào zài kàn yī běn shū."
+    translationVi: "Tôi sẽ đọc thêm một quyển sách nữa."
+  - key: zh.sentence.ni-zai-zhao-shenme
+    status: reviewed
+    source: ai
+    text: "你在找什么？"
+    reading: "Nǐ zài zhǎo shénme?"
+    translationVi: "Bạn đang tìm gì thế?"
+  - key: zh.sentence.wo-de-shouji-wo-yao-da-dianhua
+    status: reviewed
+    source: ai
+    text: "我的手机。我要打电话。"
+    reading: "Wǒ de shǒujī. Wǒ yào dǎ diànhuà."
+    translationVi: "Điện thoại của tôi. Tôi cần gọi điện."
+  - key: zh.sentence.ni-de-shouji-zai-zhuozi-shang
+    status: reviewed
+    source: ai
+    text: "你的手机在桌子上。"
+    reading: "Nǐ de shǒujī zài zhuōzi shàng."
+    translationVi: "Điện thoại của bạn ở trên bàn kìa."
+  - key: zh.sentence.xiexie-ni-zhao-wo-you-shi-ma
+    status: reviewed
+    source: ai
+    text: "谢谢！你找我有事吗？"
+    reading: "Xièxie! Nǐ zhǎo wǒ yǒu shì ma?"
+    translationVi: "Cảm ơn! Bạn tìm tôi có việc gì à?"
+  - key: zh.sentence.meishi-ni-mang-wo-mingtian-zai-lai
+    status: reviewed
+    source: ai
+    text: "没事。你忙，我明天再来。"
+    reading: "Méishì. Nǐ máng, wǒ míngtiān zài lái."
+    translationVi: "Không có gì. Bạn cứ làm việc đi, mai tôi lại đến."
+  - key: zh.sentence.women-qu-kan-dianying-ba
+    status: reviewed
+    source: ai
+    text: "我们去看电影吧。"
+    reading: "Wǒmen qù kàn diànyǐng ba."
+    translationVi: "Chúng ta đi xem phim đi."
+  - key: zh.sentence.women-ji-dian-jian
+    status: reviewed
+    source: ai
+    text: "我们几点见？"
+    reading: "Wǒmen jǐ diǎn jiàn?"
+    translationVi: "Chúng ta gặp nhau lúc mấy giờ?"
+  - key: zh.sentence.mingtian-jian
+    status: reviewed
+    source: ai
+    text: "明天见！"
+    reading: "Míngtiān jiàn!"
+    translationVi: "Mai gặp nhé!"
+  - key: zh.sentence.ni-kan-yixia
+    status: reviewed
+    source: ai
+    text: "你看一下。"
+    reading: "Nǐ kàn yīxià."
+    translationVi: "Bạn xem một chút đi."
+  - key: zh.sentence.women-xiuxi-yixia-ba
+    status: reviewed
+    source: ai
+    text: "我们休息一下吧。"
+    reading: "Wǒmen xiūxi yīxià ba."
+    translationVi: "Chúng ta nghỉ một lát đi."
+  - key: zh.sentence.ta-ba-dian-dao-xuexiao
+    status: reviewed
+    source: ai
+    text: "他八点到学校。"
+    reading: "Tā bā diǎn dào xuéxiào."
+    translationVi: "Anh ấy đến trường lúc tám giờ."
+  - key: zh.sentence.ni-zhidao-ta-de-mingzi-ma
+    status: reviewed
+    source: ai
+    text: "你知道他的名字吗？"
+    reading: "Nǐ zhīdào tā de míngzi ma?"
+    translationVi: "Bạn có biết tên anh ấy không?"
+  - key: zh.sentence.wo-hui-shuo-hanyu
+    status: reviewed
+    source: ai
+    text: "我会说汉语。"
+    reading: "Wǒ huì shuō Hànyǔ."
+    translationVi: "Tôi biết nói tiếng Trung."
+  - key: zh.sentence.laoshi-shuo-shenme
+    status: reviewed
+    source: ai
+    text: "老师说什么？"
+    reading: "Lǎoshī shuō shénme?"
+    translationVi: "Cô giáo nói gì vậy?"
+  - key: zh.sentence.ni-de-dianhua-shi-duoshao
+    status: reviewed
+    source: ai
+    text: "你的电话是多少？"
+    reading: "Nǐ de diànhuà shì duōshao?"
+    translationVi: "Số điện thoại của bạn là bao nhiêu?"
+  - key: zh.sentence.dianyingyuan-zai-xuexiao-qianmian
+    status: reviewed
+    source: ai
+    text: "电影院在学校前面。"
+    reading: "Diànyǐngyuàn zài xuéxiào qiánmian."
+    translationVi: "Rạp chiếu phim ở phía trước trường học."
+  - key: zh.sentence.wei-mingtian-wanshang-ni-you-shi-ma
+    status: reviewed
+    source: ai
+    text: "喂，明天晚上你有事吗？"
+    reading: "Wéi, míngtiān wǎnshang nǐ yǒu shì ma?"
+    translationVi: "A lô, tối mai bạn có việc gì không?"
+  - key: zh.sentence.meishi
+    status: reviewed
+    source: ai
+    text: "没事。"
+    reading: "Méishì."
+    translationVi: "Tôi không bận gì."
+  - key: zh.sentence.hao-women-ji-dian-jian
+    status: reviewed
+    source: ai
+    text: "好！我们几点见？"
+    reading: "Hǎo! Wǒmen jǐ diǎn jiàn?"
+    translationVi: "Được! Mình gặp nhau lúc mấy giờ?"
+  - key: zh.sentence.qi-dian-ban-zai-dianyingyuan-jian-ba-ni-zhidao-dianyingyuan-zai-na-ma
+    status: reviewed
+    source: ai
+    text: "七点半在电影院见吧。你知道电影院在哪吗？"
+    reading: "Qī diǎn bàn zài diànyǐngyuàn jiàn ba. Nǐ zhīdào diànyǐngyuàn zài nǎ ma?"
+    translationVi: "Bảy rưỡi gặp ở rạp nhé. Bạn biết rạp ở đâu không?"
+  - key: zh.sentence.zhidao-zai-huochezhan-houmian-mingtian-jian
+    status: reviewed
+    source: ai
+    text: "知道，在火车站后面。明天见！"
+    reading: "Zhīdào, zài huǒchēzhàn hòumian. Míngtiān jiàn!"
+    translationVi: "Biết, ở phía sau ga tàu hoả. Mai gặp nhé!"
+  - key: zh.sentence.task.hsk1.u09.1
+    status: reviewed
+    source: ai
+    text: "喂，我是小兰。明天我有事，不能去看电影。"
+    reading: "Wéi, wǒ shì Xiǎo Lán. Míngtiān wǒ yǒu shì, bù néng qù kàn diànyǐng."
+    translationVi: "A lô, tôi là Tiểu Lan đây. Ngày mai tôi có việc, không đi xem phim được."
+  - key: zh.sentence.task.hsk1.u09.2
+    status: reviewed
+    source: ai
+    text: "我们星期天晚上八点见，可以吗？"
+    reading: "Wǒmen xīngqītiān wǎnshang bā diǎn jiàn, kěyǐ ma?"
+    translationVi: "Chúng ta gặp nhau tám giờ tối Chủ nhật, được không?"
+  - key: zh.sentence.task.hsk1.u09.3
+    status: reviewed
+    source: ai
+    text: "没事。星期天晚上八点在电影院见！"
+    reading: "Méishì. Xīngqītiān wǎnshang bā diǎn zài diànyǐngyuàn jiàn!"
+    translationVi: "Không sao. Tám giờ tối Chủ nhật gặp ở rạp nhé!"
+  - key: zh.sentence.task.hsk1.u09.4
+    status: reviewed
+    source: ai
+    text: "我们六点半去吃晚饭吧。"
+    reading: "Wǒmen liù diǎn bàn qù chī wǎnfàn ba."
+    translationVi: "Sáu rưỡi chúng ta đi ăn tối đi."
+
+passages:
+  - key: zh.passage.hsk1.u09.l01
+    lesson: zh.hsk1.u09.l01
+    kind: dialogue
+    title: "Khi nào bạn đi?"
+    gist: ["Chuyến đi Trung Quốc của Wang", "Ngày Lan bắt đầu đi làm", "Wang mời Lan đến Bắc Kinh", "Năm ngoái Lan học ở Trung Quốc"]
+    question: "Wang đi bao nhiêu ngày?"
+    answers: ["Mười ngày", "Năm ngày", "Hai mươi ngày"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Lan", sentence: zh.sentence.ni-shenme-shihou-qu-zhongguo }
+      - { speaker: "Wang", sentence: zh.sentence.yi-yue-wu-hao }
+      - { speaker: "Lan", sentence: zh.sentence.ni-qu-ji-tian }
+      - { speaker: "Wang", sentence: zh.sentence.shi-tian-wo-yi-yue-shiwu-hao-hui-jia }
+      - { speaker: "Lan", sentence: zh.sentence.ni-qunian-ye-qu-le-ma }
+      - { speaker: "Wang", sentence: zh.sentence.meiyou-qunian-wo-hen-mang }
+  - key: zh.passage.hsk1.u09.l02
+    lesson: zh.hsk1.u09.l02
+    kind: dialogue
+    title: "Tìm điện thoại"
+    gist: ["Lan tìm điện thoại", "Lan mua điện thoại mới", "Wang gọi điện cho Lan", "Wang xin mượn điện thoại của Lan"]
+    question: "Điện thoại của Lan ở đâu?"
+    answers: ["Trên bàn", "Trên ghế", "Ở nhà của Wang"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Wang", sentence: zh.sentence.ni-zai-zhao-shenme }
+      - { speaker: "Lan", sentence: zh.sentence.wo-de-shouji-wo-yao-da-dianhua }
+      - { speaker: "Wang", sentence: zh.sentence.ni-de-shouji-zai-zhuozi-shang }
+      - { speaker: "Lan", sentence: zh.sentence.xiexie-ni-zhao-wo-you-shi-ma }
+      - { speaker: "Wang", sentence: zh.sentence.meishi-ni-mang-wo-mingtian-zai-lai }
+  - key: zh.passage.hsk1.u09.l03
+    lesson: zh.hsk1.u09.l03
+    kind: dialogue
+    title: "Hẹn đi xem phim"
+    gist: ["Hẹn nhau đi xem phim", "Hỏi đường đến ga tàu hoả", "Lan kể về bộ phim đã xem", "Wang gọi điện hỏi bài"]
+    question: "Họ gặp nhau lúc mấy giờ?"
+    answers: ["Bảy giờ rưỡi", "Bảy giờ mười", "Tám giờ rưỡi"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Wang", sentence: zh.sentence.wei-mingtian-wanshang-ni-you-shi-ma }
+      - { speaker: "Lan", sentence: zh.sentence.meishi }
+      - { speaker: "Wang", sentence: zh.sentence.women-qu-kan-dianying-ba }
+      - { speaker: "Lan", sentence: zh.sentence.hao-women-ji-dian-jian }
+      - { speaker: "Wang", sentence: zh.sentence.qi-dian-ban-zai-dianyingyuan-jian-ba-ni-zhidao-dianyingyuan-zai-na-ma }
+      - { speaker: "Lan", sentence: zh.sentence.zhidao-zai-huochezhan-houmian-mingtian-jian }

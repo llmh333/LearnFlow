@@ -328,7 +328,7 @@ sentences:
     status: reviewed
     source: ai
     text: '这个人是医生。'
-    reading: 'Zhè gè rén shì yīshēng.'
+    reading: 'Zhège rén shì yīshēng.'
     translationVi: 'Người này là bác sĩ.'
   - key: zh.sentence.ni-you-gou-ma
     status: reviewed
@@ -406,7 +406,7 @@ sentences:
     status: reviewed
     source: ai
     text: '哪个是你的杯子？'
-    reading: 'Nǎ gè shì nǐ de bēizi?'
+    reading: 'Nǎge shì nǐ de bēizi?'
     translationVi: 'Cái nào là cốc của bạn?'
   - key: zh.sentence.zhe-xie-shi-shenme-dongxi
     status: reviewed

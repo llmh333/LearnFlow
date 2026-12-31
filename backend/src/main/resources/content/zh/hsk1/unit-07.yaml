@@ -1,0 +1,531 @@
+# HSK 1 unit 7: words of the 2025 syllabus that HSK 2.0 did not have (R17, D128). Words: unit-07-12.words.yaml.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: zh.hsk1.u07
+    course: zh.course.hsk1
+    position: 7
+    title: "Người quanh tôi"
+    description: "Nói về anh chị em, mọi người xung quanh và việc học của họ."
+    canDo:
+      - "Giới thiệu được nhà có mấy người: 我家有五口人。"
+      - "Chào được cả nhóm và người lớn tuổi: 大家好！您好！"
+      - "Nói được ai đang học cấp nào: 我弟弟是中学生。"
+      - "Hỏi được bằng dạng V不V: 你是不是大学生？"
+    task:
+      steps:
+        - "Nghe một người giới thiệu gia đình. Nhà có mấy người, chị gái đang học hay đi làm?"
+        - "Giới thiệu nhà bạn có ba người và em trai bạn là học sinh tiểu học."
+        - "Hỏi lịch sự một phụ nữ họ Lý có phải người Trung Quốc không, không dùng 吗."
+      listen:
+        - zh.sentence.task.hsk1.u07.1
+        - zh.sentence.task.hsk1.u07.2
+      model:
+        - zh.sentence.task.hsk1.u07.3
+        - zh.sentence.task.hsk1.u07.4
+    status: reviewed
+    lessons:
+      - key: zh.hsk1.u07.l01
+        title: "Anh chị em"
+        status: reviewed
+        items:
+          - zh.word.ge-ge
+          - zh.word.jie-jie
+          - zh.word.di-di
+          - zh.word.mei-mei
+          - zh.word.hai-zi
+          - zh.word.jia-ren
+          - zh.word.kou
+          - zh.word.nan
+          - zh.word.nv
+          - zh.word.ye
+          - zh.grammar.kou
+          - zh.grammar.ye
+          - zh.sentence.wo-jia-you-wu-kou-ren
+          - zh.sentence.ni-jia-you-ji-kou-ren
+          - zh.sentence.wo-you-yi-ge-gege
+          - zh.sentence.wo-meiyou-jiejie
+          - zh.sentence.wo-didi-ye-shi-xuesheng
+          - zh.sentence.wo-ye-xihuan-he-cha
+          - zh.sentence.ta-meimei-ye-hen-piaoliang
+          - zh.sentence.ta-you-liang-ge-haizi
+          - zh.sentence.wo-ai-wo-de-jiaren
+          - zh.sentence.nage-nan-de-shi-shei
+          - zh.sentence.nage-nv-de-shi-wo-jiejie
+      - key: zh.hsk1.u07.l02
+        title: "Các bạn, mọi người"
+        status: reviewed
+        items:
+          - zh.word.ni-hao
+          - zh.word.nin
+          - zh.word.ni-men
+          - zh.word.ta-men
+          - zh.word.ta-men-2
+          - zh.word.ta-3
+          - zh.word.ta-men-3
+          - zh.word.men
+          - zh.word.da-jia
+          - zh.word.xiao-peng-you
+          - zh.word.nv-shi
+          - zh.grammar.men
+          - zh.sentence.ni-hao-ni-shi-xiao-ming-ma
+          - zh.sentence.nin-hao-qing-zuo
+          - zh.sentence.nin-shi-wang-nvshi-ma
+          - zh.sentence.dajia-hao-wo-shi-nimen-de-laoshi
+          - zh.sentence.nimen-shi-tongxue-ma
+          - zh.sentence.tamen-dou-shi-zhongguo-ren
+          - zh.sentence.tamen-shi-wo-de-tongxue
+          - zh.sentence.laoshimen-dou-hen-hao
+          - zh.sentence.xiaopengyou-ni-jiao-shenme-mingzi
+          - zh.sentence.zhe-shi-wo-de-mao-ta-hen-xiao
+          - zh.sentence.wo-you-gou-he-mao-tamen-dou-hen-da
+      - key: zh.hsk1.u07.l03
+        title: "Trường học các cấp"
+        status: reviewed
+        items:
+          - zh.word.shang-xue
+          - zh.word.xiao-xue
+          - zh.word.xiao-xue-sheng
+          - zh.word.zhong-xue
+          - zh.word.zhong-xue-sheng
+          - zh.word.da-xue
+          - zh.word.da-xue-sheng
+          - zh.word.guo
+          - zh.word.mei-you
+          - zh.word.nan-peng-you
+          - zh.word.nv-peng-you
+          - zh.grammar.v-bu-v
+          - zh.sentence.ni-shi-naguo-ren
+          - zh.sentence.wo-nver-shi-xiaoxuesheng
+          - zh.sentence.ta-zai-xiaoxue-gongzuo
+          - zh.sentence.wo-didi-shi-zhongxuesheng
+          - zh.sentence.na-shi-women-de-zhongxue
+          - zh.sentence.ni-shi-bu-shi-daxuesheng
+          - zh.sentence.zhege-daxue-hen-da
+          - zh.sentence.ni-you-meiyou-nvpengyou
+          - zh.sentence.wo-meiyou-nvpengyou
+          - zh.sentence.ta-nanpengyou-shi-beijing-ren
+          - zh.sentence.wo-erzi-ba-dian-shangxue
+          - zh.sentence.ta-mingtian-lai-bu-lai
+
+grammar:
+  - key: zh.grammar.kou
+    status: reviewed
+    source: ai
+    pattern: "S + 有 + Num + 口 + 人"
+    meaningVi: "S có … người"
+    explanationVi: "Khi nói nhà có mấy người, dùng lượng từ 口 (kǒu): 我家有五口人. 口 chỉ dùng cho số người trong một nhà. Đếm người ở chỗ khác vẫn dùng 个: 三个朋友. Hỏi thì thay số bằng 几: 你家有几口人？ Câu 我家有四个人 đã học vẫn đúng, nhưng 口 tự nhiên hơn."
+    level: hsk1
+    examples:
+      - zh.sentence.wo-jia-you-wu-kou-ren
+      - zh.sentence.ni-jia-you-ji-kou-ren
+    clozes:
+      - "我家有五[口|岁|本|点]人。"
+  - key: zh.grammar.ye
+    status: reviewed
+    source: ai
+    pattern: "S + 也 + V ・ S + 也 + 很 + Adj"
+    meaningVi: "S cũng V ・ S cũng Adj"
+    explanationVi: "也 (yě) nghĩa là \"cũng\", luôn đứng sau chủ ngữ và trước động từ, giống tiếng Việt: 我也喜欢喝茶. Khi có 不 hoặc 都 thì 也 đứng trước: 我也不去, 我们也都是学生. Trước tính từ vẫn giữ 很: 她也很漂亮."
+    level: hsk1
+    examples:
+      - zh.sentence.wo-didi-ye-shi-xuesheng
+      - zh.sentence.wo-ye-xihuan-he-cha
+      - zh.sentence.ta-meimei-ye-hen-piaoliang
+    clozes:
+      - "我弟弟[也是|是也|也很|很也]学生。"
+  - key: zh.grammar.men
+    status: reviewed
+    source: ai
+    pattern: "我／你／他／她／它 + 们 ・ N + 们"
+    meaningVi: "chúng tôi／các bạn／họ／chúng ・ các N"
+    explanationVi: "们 (men) chỉ số nhiều. Sau đại từ thì bắt buộc: 你们, 他们. Sau danh từ chỉ người thì để nói cả nhóm: 老师们, 孩子们. Không thêm 们 vào danh từ chỉ đồ vật (nhưng đại từ 它们 thì được), và không dùng khi đã có số: nói 三个老师, không nói 三个老师们."
+    level: hsk1
+    examples:
+      - zh.sentence.dajia-hao-wo-shi-nimen-de-laoshi
+      - zh.sentence.nimen-shi-tongxue-ma
+      - zh.sentence.tamen-dou-shi-zhongguo-ren
+      - zh.sentence.laoshimen-dou-hen-hao
+    clozes:
+      - "[他们|你们|我们|它们]都是中国人。"
+  - key: zh.grammar.v-bu-v
+    status: reviewed
+    source: ai
+    pattern: "S + V + 不 + V ・ S + 有没有 + N"
+    meaningVi: "S có V không? ・ S có N không?"
+    explanationVi: "Cách hỏi thứ hai bên cạnh 吗: nói động từ hai lần, ở giữa là 不: 你是不是大学生？ 他明天来不来？ Với 有 thì ở giữa là 没: 你有没有女朋友？ Tính từ cũng được: 大不大？ Đã hỏi kiểu này thì không thêm 吗 ở cuối câu."
+    level: hsk1
+    examples:
+      - zh.sentence.ni-shi-bu-shi-daxuesheng
+      - zh.sentence.ni-you-meiyou-nvpengyou
+      - zh.sentence.ta-mingtian-lai-bu-lai
+    clozes:
+      - "你[是不是|不是是|是没是|是不]大学生？"
+      - "你[有没有|有不有|没有有|不有]女朋友？"
+
+sentences:
+  - key: zh.sentence.wo-jia-you-wu-kou-ren
+    status: reviewed
+    source: ai
+    text: "我家有五口人。"
+    reading: "Wǒ jiā yǒu wǔ kǒu rén."
+    translationVi: "Nhà tôi có năm người."
+  - key: zh.sentence.ni-jia-you-ji-kou-ren
+    status: reviewed
+    source: ai
+    text: "你家有几口人？"
+    reading: "Nǐ jiā yǒu jǐ kǒu rén?"
+    translationVi: "Nhà bạn có mấy người?"
+  - key: zh.sentence.wo-you-yi-ge-gege
+    status: reviewed
+    source: ai
+    text: "我有一个哥哥。"
+    reading: "Wǒ yǒu yī gè gēge."
+    translationVi: "Tôi có một anh trai."
+  - key: zh.sentence.wo-meiyou-jiejie
+    status: reviewed
+    source: ai
+    text: "我没有姐姐。"
+    reading: "Wǒ méiyǒu jiějie."
+    translationVi: "Tôi không có chị gái."
+  - key: zh.sentence.wo-didi-ye-shi-xuesheng
+    status: reviewed
+    source: ai
+    text: "我弟弟也是学生。"
+    reading: "Wǒ dìdi yě shì xuésheng."
+    translationVi: "Em trai tôi cũng là học sinh."
+  - key: zh.sentence.wo-ye-xihuan-he-cha
+    status: reviewed
+    source: ai
+    text: "我也喜欢喝茶。"
+    reading: "Wǒ yě xǐhuan hē chá."
+    translationVi: "Tôi cũng thích uống trà."
+  - key: zh.sentence.ta-meimei-ye-hen-piaoliang
+    status: reviewed
+    source: ai
+    text: "她妹妹也很漂亮。"
+    reading: "Tā mèimei yě hěn piàoliang."
+    translationVi: "Em gái cô ấy cũng xinh."
+  - key: zh.sentence.ta-you-liang-ge-haizi
+    status: reviewed
+    source: ai
+    text: "他有两个孩子。"
+    reading: "Tā yǒu liǎng gè háizi."
+    translationVi: "Anh ấy có hai con."
+  - key: zh.sentence.wo-ai-wo-de-jiaren
+    status: reviewed
+    source: ai
+    text: "我爱我的家人。"
+    reading: "Wǒ ài wǒ de jiārén."
+    translationVi: "Tôi yêu người nhà của tôi."
+  - key: zh.sentence.nage-nan-de-shi-shei
+    status: reviewed
+    source: ai
+    text: "那个男的是谁？"
+    reading: "Nàge nán de shì shéi?"
+    translationVi: "Người đàn ông kia là ai?"
+  - key: zh.sentence.nage-nv-de-shi-wo-jiejie
+    status: reviewed
+    source: ai
+    text: "那个女的是我姐姐。"
+    reading: "Nàge nǚ de shì wǒ jiějie."
+    translationVi: "Người phụ nữ kia là chị gái tôi."
+  - key: zh.sentence.wu-kou-ren-wo-you-yi-ge-gege-he-yi-ge-meimei
+    status: reviewed
+    source: ai
+    text: "五口人。我有一个哥哥和一个妹妹。"
+    reading: "Wǔ kǒu rén. Wǒ yǒu yī gè gēge hé yī gè mèimei."
+    translationVi: "Năm người. Tôi có một anh trai và một em gái."
+  - key: zh.sentence.ni-gege-ye-shi-xuesheng-ma
+    status: reviewed
+    source: ai
+    text: "你哥哥也是学生吗？"
+    reading: "Nǐ gēge yě shì xuésheng ma?"
+    translationVi: "Anh trai bạn cũng là học sinh à?"
+  - key: zh.sentence.bu-shi-ta-shi-yisheng
+    status: reviewed
+    source: ai
+    text: "不是，他是医生。"
+    reading: "Bù shì, tā shì yīshēng."
+    translationVi: "Không, anh ấy là bác sĩ."
+  - key: zh.sentence.ni-meimei-ji-sui
+    status: reviewed
+    source: ai
+    text: "你妹妹几岁？"
+    reading: "Nǐ mèimei jǐ suì?"
+    translationVi: "Em gái bạn mấy tuổi?"
+  - key: zh.sentence.ta-ba-sui
+    status: reviewed
+    source: ai
+    text: "她八岁。"
+    reading: "Tā bā suì."
+    translationVi: "Em ấy tám tuổi."
+  - key: zh.sentence.ni-hao-ni-shi-xiao-ming-ma
+    status: reviewed
+    source: ai
+    text: "你好，你是小明吗？"
+    reading: "Nǐ hǎo, nǐ shì Xiǎo Míng ma?"
+    translationVi: "Xin chào, bạn là Tiểu Minh phải không?"
+  - key: zh.sentence.nin-hao-qing-zuo
+    status: reviewed
+    source: ai
+    text: "您好！请坐。"
+    reading: "Nín hǎo! Qǐng zuò."
+    translationVi: "Chào ông! Mời ông ngồi."
+  - key: zh.sentence.nin-shi-wang-nvshi-ma
+    status: reviewed
+    source: ai
+    text: "您是王女士吗？"
+    reading: "Nín shì Wáng nǚshì ma?"
+    translationVi: "Cô là cô Vương phải không ạ?"
+  - key: zh.sentence.dajia-hao-wo-shi-nimen-de-laoshi
+    status: reviewed
+    source: ai
+    text: "大家好！我是你们的老师。"
+    reading: "Dàjiā hǎo! Wǒ shì nǐmen de lǎoshī."
+    translationVi: "Chào cả lớp! Tôi là giáo viên của các em."
+  - key: zh.sentence.nimen-shi-tongxue-ma
+    status: reviewed
+    source: ai
+    text: "你们是同学吗？"
+    reading: "Nǐmen shì tóngxué ma?"
+    translationVi: "Các bạn là bạn học à?"
+  - key: zh.sentence.tamen-dou-shi-zhongguo-ren
+    status: reviewed
+    source: ai
+    text: "他们都是中国人。"
+    reading: "Tāmen dōu shì Zhōngguó rén."
+    translationVi: "Họ đều là người Trung Quốc."
+  - key: zh.sentence.tamen-shi-wo-de-tongxue
+    status: reviewed
+    source: ai
+    text: "她们是我的同学。"
+    reading: "Tāmen shì wǒ de tóngxué."
+    translationVi: "Họ là các bạn học của tôi."
+  - key: zh.sentence.laoshimen-dou-hen-hao
+    status: reviewed
+    source: ai
+    text: "老师们都很好。"
+    reading: "Lǎoshīmen dōu hěn hǎo."
+    translationVi: "Các thầy cô đều rất tốt."
+  - key: zh.sentence.xiaopengyou-ni-jiao-shenme-mingzi
+    status: reviewed
+    source: ai
+    text: "小朋友，你叫什么名字？"
+    reading: "Xiǎopéngyǒu, nǐ jiào shénme míngzi?"
+    translationVi: "Bạn nhỏ ơi, cháu tên là gì?"
+  - key: zh.sentence.zhe-shi-wo-de-mao-ta-hen-xiao
+    status: reviewed
+    source: ai
+    text: "这是我的猫，它很小。"
+    reading: "Zhè shì wǒ de māo, tā hěn xiǎo."
+    translationVi: "Đây là con mèo của tôi, nó nhỏ."
+  - key: zh.sentence.wo-you-gou-he-mao-tamen-dou-hen-da
+    status: reviewed
+    source: ai
+    text: "我有狗和猫，它们都很大。"
+    reading: "Wǒ yǒu gǒu hé māo, tāmen dōu hěn dà."
+    translationVi: "Tôi có chó và mèo, chúng đều to."
+  - key: zh.sentence.dajia-hao-wo-shi-wang-laoshi
+    status: reviewed
+    source: ai
+    text: "大家好！我是王老师。"
+    reading: "Dàjiā hǎo! Wǒ shì Wáng lǎoshī."
+    translationVi: "Chào cả lớp! Cô là cô Vương."
+  - key: zh.sentence.laoshi-nin-hao-wo-jiao-xiao-lan
+    status: reviewed
+    source: ai
+    text: "老师，您好！我叫小兰。"
+    reading: "Lǎoshī, nín hǎo! Wǒ jiào Xiǎo Lán."
+    translationVi: "Em chào cô! Em tên là Tiểu Lan."
+  - key: zh.sentence.xiao-lan-tamen-shi-ni-de-pengyou-ma
+    status: reviewed
+    source: ai
+    text: "小兰，他们是你的朋友吗？"
+    reading: "Xiǎo Lán, tāmen shì nǐ de péngyou ma?"
+    translationVi: "Tiểu Lan, họ là bạn của em à?"
+  - key: zh.sentence.shi-tamen-dou-shi-wo-de-pengyou
+    status: reviewed
+    source: ai
+    text: "是，他们都是我的朋友。"
+    reading: "Shì, tāmen dōu shì wǒ de péngyou."
+    translationVi: "Vâng, họ đều là bạn của em ạ."
+  - key: zh.sentence.renshi-nimen-wo-hen-gaoxing
+    status: reviewed
+    source: ai
+    text: "认识你们，我很高兴。"
+    reading: "Rènshi nǐmen, wǒ hěn gāoxìng."
+    translationVi: "Cô rất vui được quen các em."
+  - key: zh.sentence.ni-shi-naguo-ren
+    status: reviewed
+    source: ai
+    text: "你是哪国人？"
+    reading: "Nǐ shì nǎguó rén?"
+    translationVi: "Bạn là người nước nào?"
+  - key: zh.sentence.wo-nver-shi-xiaoxuesheng
+    status: reviewed
+    source: ai
+    text: "我女儿是小学生。"
+    reading: "Wǒ nǚ'ér shì xiǎoxuéshēng."
+    translationVi: "Con gái tôi là học sinh tiểu học."
+  - key: zh.sentence.ta-zai-xiaoxue-gongzuo
+    status: reviewed
+    source: ai
+    text: "她在小学工作。"
+    reading: "Tā zài xiǎoxué gōngzuò."
+    translationVi: "Cô ấy làm việc ở trường tiểu học."
+  - key: zh.sentence.wo-didi-shi-zhongxuesheng
+    status: reviewed
+    source: ai
+    text: "我弟弟是中学生。"
+    reading: "Wǒ dìdi shì zhōngxuéshēng."
+    translationVi: "Em trai tôi là học sinh trung học."
+  - key: zh.sentence.na-shi-women-de-zhongxue
+    status: reviewed
+    source: ai
+    text: "那是我们的中学。"
+    reading: "Nà shì wǒmen de zhōngxué."
+    translationVi: "Kia là trường trung học của chúng tôi."
+  - key: zh.sentence.ni-shi-bu-shi-daxuesheng
+    status: reviewed
+    source: ai
+    text: "你是不是大学生？"
+    reading: "Nǐ shì bù shì dàxuéshēng?"
+    translationVi: "Bạn có phải là sinh viên không?"
+  - key: zh.sentence.zhege-daxue-hen-da
+    status: reviewed
+    source: ai
+    text: "这个大学很大。"
+    reading: "Zhège dàxué hěn dà."
+    translationVi: "Trường đại học này rất lớn."
+  - key: zh.sentence.ni-you-meiyou-nvpengyou
+    status: reviewed
+    source: ai
+    text: "你有没有女朋友？"
+    reading: "Nǐ yǒu méiyǒu nǚpéngyou?"
+    translationVi: "Bạn có bạn gái không?"
+  - key: zh.sentence.wo-meiyou-nvpengyou
+    status: reviewed
+    source: ai
+    text: "我没有女朋友。"
+    reading: "Wǒ méiyǒu nǚpéngyou."
+    translationVi: "Tôi không có bạn gái."
+  - key: zh.sentence.ta-nanpengyou-shi-beijing-ren
+    status: reviewed
+    source: ai
+    text: "她男朋友是北京人。"
+    reading: "Tā nánpéngyou shì Běijīng rén."
+    translationVi: "Bạn trai cô ấy là người Bắc Kinh."
+  - key: zh.sentence.wo-erzi-ba-dian-shangxue
+    status: reviewed
+    source: ai
+    text: "我儿子八点上学。"
+    reading: "Wǒ érzi bā diǎn shàngxué."
+    translationVi: "Con trai tôi đi học lúc tám giờ."
+  - key: zh.sentence.ta-mingtian-lai-bu-lai
+    status: reviewed
+    source: ai
+    text: "他明天来不来？"
+    reading: "Tā míngtiān lái bù lái?"
+    translationVi: "Ngày mai anh ấy có đến không?"
+  - key: zh.sentence.wo-gege-shi-daxuesheng-ta-zai-beijing-shangxue
+    status: reviewed
+    source: ai
+    text: "我哥哥是大学生，他在北京上学。"
+    reading: "Wǒ gēge shì dàxuéshēng, tā zài Běijīng shàngxué."
+    translationVi: "Anh trai tôi là sinh viên, anh ấy đi học ở Bắc Kinh."
+  - key: zh.sentence.ta-you-nvpengyou-ta-ye-shi-daxuesheng
+    status: reviewed
+    source: ai
+    text: "他有女朋友，她也是大学生。"
+    reading: "Tā yǒu nǚpéngyou, tā yě shì dàxuéshēng."
+    translationVi: "Anh ấy có bạn gái, chị ấy cũng là sinh viên."
+  - key: zh.sentence.wo-shi-zhongxuesheng-wo-ai-kan-shu
+    status: reviewed
+    source: ai
+    text: "我是中学生，我爱看书。"
+    reading: "Wǒ shì zhōngxuéshēng, wǒ ài kàn shū."
+    translationVi: "Tôi là học sinh trung học, tôi rất thích đọc sách."
+  - key: zh.sentence.wo-meimei-shi-xiaoxuesheng-ta-qi-sui
+    status: reviewed
+    source: ai
+    text: "我妹妹是小学生，她七岁。"
+    reading: "Wǒ mèimei shì xiǎoxuéshēng, tā qī suì."
+    translationVi: "Em gái tôi là học sinh tiểu học, em ấy bảy tuổi."
+  - key: zh.sentence.wo-he-meimei-ba-dian-shangxue
+    status: reviewed
+    source: ai
+    text: "我和妹妹八点上学。"
+    reading: "Wǒ hé mèimei bā diǎn shàngxué."
+    translationVi: "Tôi và em gái đi học lúc tám giờ."
+  - key: zh.sentence.task.hsk1.u07.1
+    status: reviewed
+    source: ai
+    text: "我家有四口人，爸爸、妈妈、姐姐和我。"
+    reading: "Wǒ jiā yǒu sì kǒu rén, bàba, māma, jiějie hé wǒ."
+    translationVi: "Nhà tôi có bốn người: bố, mẹ, chị gái và tôi."
+  - key: zh.sentence.task.hsk1.u07.2
+    status: reviewed
+    source: ai
+    text: "我姐姐是大学生，她在北京上学。"
+    reading: "Wǒ jiějie shì dàxuéshēng, tā zài Běijīng shàngxué."
+    translationVi: "Chị gái tôi là sinh viên, chị ấy đi học ở Bắc Kinh."
+  - key: zh.sentence.task.hsk1.u07.3
+    status: reviewed
+    source: ai
+    text: "我家有三口人。我弟弟是小学生。"
+    reading: "Wǒ jiā yǒu sān kǒu rén. Wǒ dìdi shì xiǎoxuéshēng."
+    translationVi: "Nhà tôi có ba người. Em trai tôi là học sinh tiểu học."
+  - key: zh.sentence.task.hsk1.u07.4
+    status: reviewed
+    source: ai
+    text: "李女士，您是不是中国人？"
+    reading: "Lǐ nǚshì, nín shì bù shì Zhōngguó rén?"
+    translationVi: "Cô Lý, cô có phải người Trung Quốc không?"
+
+passages:
+  - key: zh.passage.hsk1.u07.l01
+    lesson: zh.hsk1.u07.l01
+    kind: dialogue
+    title: "Nhà bạn có mấy người?"
+    gist: ["Gia đình của Lan", "Gia đình của Wang", "Lan đi khám bác sĩ", "Em gái của Wang đi học"]
+    question: "Anh trai của Lan làm nghề gì?"
+    answers: ["Bác sĩ", "Giáo viên", "Anh ấy còn là sinh viên"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Wang", sentence: zh.sentence.ni-jia-you-ji-kou-ren }
+      - { speaker: "Lan", sentence: zh.sentence.wu-kou-ren-wo-you-yi-ge-gege-he-yi-ge-meimei }
+      - { speaker: "Wang", sentence: zh.sentence.ni-gege-ye-shi-xuesheng-ma }
+      - { speaker: "Lan", sentence: zh.sentence.bu-shi-ta-shi-yisheng }
+      - { speaker: "Wang", sentence: zh.sentence.ni-meimei-ji-sui }
+      - { speaker: "Lan", sentence: zh.sentence.ta-ba-sui }
+  - key: zh.passage.hsk1.u07.l02
+    lesson: zh.hsk1.u07.l02
+    kind: dialogue
+    title: "Lớp học mới"
+    gist: ["Cô giáo làm quen với Lan", "Cô giáo hỏi Lan mấy tuổi", "Lan đi tìm lớp học của mình", "Các bạn đến nhà cô giáo"]
+    question: "Những người kia là ai?"
+    answers: ["Bạn của Lan", "Anh em của Lan", "Các thầy cô của Lan"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Cô Vương", sentence: zh.sentence.dajia-hao-wo-shi-wang-laoshi }
+      - { speaker: "Lan", sentence: zh.sentence.laoshi-nin-hao-wo-jiao-xiao-lan }
+      - { speaker: "Cô Vương", sentence: zh.sentence.xiao-lan-tamen-shi-ni-de-pengyou-ma }
+      - { speaker: "Lan", sentence: zh.sentence.shi-tamen-dou-shi-wo-de-pengyou }
+      - { speaker: "Cô Vương", sentence: zh.sentence.renshi-nimen-wo-hen-gaoxing }
+  - key: zh.passage.hsk1.u07.l03
+    lesson: zh.hsk1.u07.l03
+    kind: reading
+    title: "Ba anh em"
+    gist: ["Việc học của ba anh em", "Công việc của bố mẹ người kể", "Ngày đầu tiên đi học của em gái", "Người kể đến Bắc Kinh chơi"]
+    question: "Ai đi học ở Bắc Kinh?"
+    answers: ["Anh trai", "Em gái", "Người kể"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: zh.sentence.wo-gege-shi-daxuesheng-ta-zai-beijing-shangxue }
+      - { sentence: zh.sentence.ta-you-nvpengyou-ta-ye-shi-daxuesheng }
+      - { sentence: zh.sentence.wo-shi-zhongxuesheng-wo-ai-kan-shu }
+      - { sentence: zh.sentence.wo-meimei-shi-xiaoxuesheng-ta-qi-sui }
+      - { sentence: zh.sentence.wo-he-meimei-ba-dian-shangxue }
