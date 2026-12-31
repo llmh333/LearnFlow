@@ -1,7 +1,8 @@
 import { changesBetween } from './align'
 import { FILLERS, sameWord, wordOverlapScore, wordsOf } from './englishText'
-import { normalizeJapanese, similarity } from './japaneseText'
-import { ENGLISH_NUMBERS, HAN_NUMERALS, spellHanNumbers } from './numbers'
+import { parseFurigana } from './furigana'
+import { levenshtein, normalizeJapanese, similarity } from './japaneseText'
+import { ENGLISH_NUMBERS, HAN_NUMERALS, KANA_DIGITS, spellHanNumbers } from './numbers'
 import type { SentenceItem } from '@/types/domain'
 
 /**
@@ -37,11 +38,18 @@ const EN_FUNCTION = new Set(
     'in on at to from with for of by about before after until since than as and but or so if because'
   ).split(' '),
 )
-/** Verbs of the A1–A2 courses whose past forms are not made with -ed. */
+/** Verbs of the A1–A2 courses whose past forms are not made with -ed, each with its -s and -ing. */
 const EN_IRREGULAR =
-  'go goes went gone,come came,eat ate eaten,see saw seen,buy bought,take took taken,get got,make made,give gave given,meet met,say said,sleep slept,write wrote written,drink drank,run ran,swim swam,lose lost,find found,steal stole stolen,hear heard,feel felt,break broke broken,fall fell,leave left,think thought,tell told,pay paid,send sent,spend spent,win won,build built,catch caught,forget forgot,become became,know knew known,speak spoke,drive drove driven,wear wore,teach taught,bring brought,wake woke,begin began,fly flew flown,ride rode'
+  'do does did done,go goes went gone,come came,eat ate eaten,see saw seen,buy bought,take took taken,get got,make made,give gave given,meet met,say said,sleep slept,write wrote written,drink drank,run ran,swim swam,lose lost,find found,steal stole stolen,hear heard,feel felt,break broke broken,fall fell,leave left,think thought,tell told,pay paid,send sent,spend spent,win won,build built,catch caught,forget forgot,become became,know knew known,speak spoke,drive drove driven,wear wore,teach taught,bring brought,wake woke,begin began,fly flew flown,ride rode'
     .split(',')
     .map((forms) => forms.split(' '))
+    .map(([base, ...past]) => [
+      base,
+      ...past,
+      ...['s', 'es', 'ing', `${base.at(-1)}ing`].map((ending) => base + ending),
+      base.replace(/e$/, 'ing'),
+      base.replace(/y$/, 'ies'),
+    ])
 
 const sameVerb = (a: string, b: string) => {
   const stem = (w: string) =>
@@ -126,6 +134,49 @@ function hanIssue(
   )
 }
 
+/**
+ * Another number said in kana (よっつ for 三つ, read みっつ): the transcript is closer to the sentence
+ * with one digit changed or left out than to the sentence itself. Needs the furigana, which tells
+ * where the number is in the reading; しち and なな are the same number.
+ */
+function numberInKana(heard: string, furigana: string): Change | null {
+  const segments = parseFurigana(furigana) ?? []
+  const said = normalizeJapanese(heard)
+  let same = Infinity
+  let other = { distance: Infinity, change: { expected: '', heard: '' } }
+  for (const [at, { text, reading }] of segments.entries()) {
+    if (!reading) continue
+    const digits = Object.keys(KANA_DIGITS).filter((d) => text.includes(d))
+    for (const inKana of [true, false]) {
+      const distance = (number: string) =>
+        levenshtein(
+          said,
+          normalizeJapanese(
+            segments
+              .map((s, i) => (i === at ? number : inKana ? (s.reading ?? s.text) : s.text))
+              .join(''),
+          ),
+        )
+      if (digits.length > 0) same = Math.min(same, distance(reading))
+      for (const digit of digits) {
+        for (const read of KANA_DIGITS[digit].filter((r) => reading.includes(r))) {
+          for (const [value, readings] of [...Object.entries(KANA_DIGITS), ['', ['']] as const]) {
+            for (const swap of readings) {
+              const number = reading.replace(read, swap)
+              const far = distance(number)
+              if (value === digit) same = Math.min(same, far)
+              else if (far < other.distance) {
+                other = { distance: far, change: { expected: reading, heard: number } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return other.distance < same ? other.change : null
+}
+
 /** Chinese says 他, 她 and 它 alike, so the transcript cannot tell them apart. */
 const foldPronouns = (text: string) => text.replace(/[她它]/gu, '他')
 /** 三時半 is written 3時30分 as well. */
@@ -139,7 +190,7 @@ const foldHalf = (text: string) => text.replace(/時半/gu, '時三十分')
  */
 export function speechScore(
   transcript: string,
-  sentence: Pick<SentenceItem, 'text' | 'reading'>,
+  sentence: Pick<SentenceItem, 'text' | 'reading'> & Partial<Pick<SentenceItem, 'furigana'>>,
   language: { code: string; separatesWords: boolean },
 ): SpeechScore {
   const capped = (score: number, found: Pick<SpeechScore, 'issue' | 'changes'>): SpeechScore => ({
@@ -164,8 +215,13 @@ export function speechScore(
     targets.map((target) => ({ h, target, score: similarity(h, target) })),
   )
   const best = tries.reduce((a, b) => (b.score > a.score ? b : a))
-  return capped(
-    best.score,
-    hanIssue(normalizeJapanese(best.h), normalizeJapanese(best.target), code),
-  )
+  const found = hanIssue(normalizeJapanese(best.h), normalizeJapanese(best.target), code)
+  const number =
+    code === 'ja' &&
+    sentence.furigana &&
+    !HAN_NUMERALS.test(best.h) &&
+    (found.issue === null || found.issue === 'grammar')
+      ? numberInKana(best.h, sentence.furigana)
+      : null
+  return capped(best.score, number ? { issue: 'number', changes: [number] } : found)
 }

@@ -10,13 +10,14 @@ const CONTRACTIONS: Record<string, string[]> = {
   cannot: ['can', 'not'],
   "won't": ['will', 'not'],
   "shan't": ['shall', 'not'],
+  "let's": ['let', 'us'],
 }
 
 /** What an ending can stand for; I'd is "I would" or "I had", and only the sentence tells which. */
 const ENDINGS: Record<string, string[]> = {
   "'m": ['am'],
   "'re": ['are'],
-  "'s": ['is', 'has', 'us'],
+  "'s": ['is', 'has'],
   "'d": ['would', 'had'],
   "'ll": ['will', 'shall'],
   "'ve": ['have'],

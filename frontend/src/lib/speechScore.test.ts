@@ -18,6 +18,32 @@ const OVERTIME = [
 
 describe('speechScore', () => {
   it.each([
+    ['こっぷをよっつください', 'コップを三[みっ]つください。', 'みっ', 'よっ'],
+    ['しちじにおきます', '四時[よじ]に 起[お]きます。', 'よじ', 'しちじ'],
+    ['じゅうじにおきます', '十二時[じゅうにじ]に 起[お]きます。', 'じゅうにじ', 'じゅうじ'],
+  ])('hears another number said in kana: %s', (heard, furigana, expected, said) => {
+    const text = furigana.replace(/\[[^\]]*\]| /g, '')
+    const reading = furigana.replace(/[^\p{sc=Hira}\p{sc=Kana}\p{P}\s]+\[([^\]]*)\]| /gu, '$1')
+    const result = speechScore(heard, { text, reading, furigana }, JA)
+    expect(result).toMatchObject({ issue: 'number', changes: [{ expected, heard: said }] })
+    expect(result.score).toBeLessThanOrEqual(60)
+  })
+
+  it.each(['しちじにおきます', 'ななじにおきます', '七時に起きます', '7時におきます'])(
+    'takes %s for 七時に起きます',
+    (heard) => {
+      const sentence = {
+        text: '七時に起きます。',
+        reading: 'しちじにおきます。',
+        furigana: '七時[しちじ]に起[お]きます。',
+      }
+      const result = speechScore(heard, sentence, JA)
+      expect(result.issue).toBeNull()
+      expect(scoreBand(result.score)).not.toBe('retry')
+    },
+  )
+
+  it.each([
     en('I do not like summer.', 'I like summer.'),
     en('I like summer', "I don't like summer."),
     en("I wouldn't like a bottle of juice.", 'I would like a bottle of juice.'),
@@ -50,6 +76,8 @@ describe('speechScore', () => {
   it.each([
     [en('She work in a big hospital', 'She works in a big hospital.'), 'works', 'work'],
     [en('I go to the market with my mother', 'I went to the market with my mother.'), 'went', 'go'],
+    [en('I am went to stay for three days', 'I am going to stay for three days.'), 'going', 'went'],
+    [en('I am go to stay for three days', 'I am going to stay for three days.'), 'going', 'go'],
     [en('I am going to school by the bus', 'I am going to school by bus.'), '', 'the'],
     [ja('妻が花は好きです', '妻は花が好きです。', 'つまははながすきです。'), 'は', 'が'],
     [

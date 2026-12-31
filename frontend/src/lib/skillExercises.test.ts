@@ -361,6 +361,11 @@ describe('listening to single words (D114)', () => {
     expect(questions.find((e) => e.answer === 'forty')!.options).toContain('fourteen')
     expect(questions.some((e) => e.options.includes('ten'))).toBe(false)
   })
+
+  it('does not make up a number out of a word that only ends like one', () => {
+    const words = ['city', 'party', 'thirty'].map((w, i) => word(i, 'en', w, 'ˈtɛn'))
+    expect(listen(words).map((e) => [...e.options].sort())).toEqual([['thirteen', 'thirty']])
+  })
 })
 
 describe('passage questions (D115)', () => {

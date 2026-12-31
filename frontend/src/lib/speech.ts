@@ -181,22 +181,24 @@ export async function speak(
 
 /**
  * Speaks several texts one after another (a whole dialogue, D57); `onEnd` runs after the last, or
- * as soon as one cannot be spoken. Returns a function that stops it.
+ * as soon as one cannot be spoken, with how it went. Returns a function that stops it.
  */
 export function speakAll(
   texts: string[],
   languageCode: string,
-  handlers?: { onLine?: (index: number) => void; onEnd?: () => void },
+  handlers?: { onLine?: (index: number) => void; onEnd?: (result: SpeechResult) => void },
 ): () => void {
   let stopped = false
   const run = async () => {
+    let result: SpeechResult = 'ended'
     for (let i = 0; i < texts.length && !stopped; i++) {
       if (i > 0) await new Promise((resolve) => setTimeout(resolve, LINE_PAUSE_MS))
       if (stopped) return
       handlers?.onLine?.(i)
-      if ((await speak(texts[i], languageCode)) !== 'ended') break
+      result = await speak(texts[i], languageCode)
+      if (result !== 'ended') break
     }
-    if (!stopped) handlers?.onEnd?.()
+    if (!stopped) handlers?.onEnd?.(result)
   }
   void run()
   return () => {

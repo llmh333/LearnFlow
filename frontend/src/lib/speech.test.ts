@@ -174,4 +174,11 @@ describe('speech', () => {
     expect(spoken).toHaveLength(2)
     expect(onEnd).not.toHaveBeenCalled()
   })
+
+  it('tells why a dialogue ended before its last line', async () => {
+    const onEnd = vi.fn()
+    speakAll(['いち', 'に'], 'xx', { onEnd })
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(onEnd).toHaveBeenCalledExactlyOnceWith('no-voice')
+  })
 })

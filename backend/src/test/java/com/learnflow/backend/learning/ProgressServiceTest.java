@@ -332,6 +332,43 @@ class ProgressServiceTest {
     }
 
     @Test
+    void today_atTheDailyLimit_offersAnAssessmentButNoLessonWithNewItems() {
+        when(srsService.newCardsToday(1L)).thenReturn(10L);
+        assertThat(service().today(1L).steps()).isEmpty();
+
+        CourseResponse course =
+                new CourseResponse(
+                        1L,
+                        "kana",
+                        "ja",
+                        null,
+                        "Kana",
+                        null,
+                        ContentStatus.DRAFT,
+                        List.of(
+                                new UnitResponse(
+                                        10L,
+                                        "k.u1",
+                                        1,
+                                        "U1",
+                                        null,
+                                        List.of(),
+                                        ContentStatus.DRAFT,
+                                        List.of(
+                                                new LessonSummaryResponse(
+                                                        101L,
+                                                        "k.l2",
+                                                        1,
+                                                        "Assessment",
+                                                        ContentStatus.DRAFT,
+                                                        0)))));
+        when(curriculumService.listCourses("ja")).thenReturn(List.of(course));
+        assertThat(service().today(1L).steps())
+                .extracting(TodayResponse.StepResponse::lessonKey)
+                .containsExactly("k.l2");
+    }
+
+    @Test
     void today_reviewsDoNotChangeTheSkillToPractise() {
         finishFirstN5Lesson();
         scores(
