@@ -9,6 +9,9 @@ const BY_STATUS: Record<number, string> = {
 
 /** A sign-in or sign-up failure in the learner's words; the server's messages are in English. */
 export function authErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof ApiError && /account is locked/i.test(error.message)) {
+    return 'Tài khoản này đang bị khoá. Bạn liên hệ LearnFlow để được mở lại.'
+  }
   return (error instanceof ApiError && BY_STATUS[error.status]) || fallback
 }
 

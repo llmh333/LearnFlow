@@ -17,8 +17,8 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
- * Stateless JWT auth: register, login, refresh, logout, health and the licence page are public;
- * everything else requires a valid Bearer access token.
+ * Stateless JWT auth: register, login, refresh, logout, health and the licence page are public; the
+ * admin API needs an admin's Bearer access token, everything else any valid one.
  */
 @Configuration
 public class SecurityConfig {
@@ -52,11 +52,16 @@ public class SecurityConfig {
                                                 + ApiPaths.V1.Auth.PASSWORD_RESET_CONFIRM,
                                         ApiPaths.V1.Health.BASE)
                                 .permitAll()
+                                .requestMatchers(ApiPaths.V1.Admin.BASE + "/**")
+                                .hasRole("ADMIN")
                                 .anyRequest()
                                 .authenticated())
                 .exceptionHandling(ex ->
                         ex.authenticationEntryPoint(
-                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+                                        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+                                // The default forwards to /error, which answers 401.
+                                .accessDeniedHandler((request, response, denied) ->
+                                        response.setStatus(HttpStatus.FORBIDDEN.value())))
                 .addFilterBefore(
                         jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         loginRateLimitFilter.ifAvailable(

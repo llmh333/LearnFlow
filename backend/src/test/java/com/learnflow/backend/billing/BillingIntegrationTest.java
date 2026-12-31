@@ -9,11 +9,9 @@ import com.learnflow.backend.ai.provider.AIProvider;
 import com.learnflow.backend.auth.dto.request.RegisterRequest;
 import com.learnflow.backend.auth.dto.response.AuthResponse;
 import com.learnflow.backend.common.AbstractIntegrationTest;
+import com.learnflow.backend.common.error.ConflictException;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.UnitResponse;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
@@ -24,13 +22,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.client.RestTestClient;
-import org.springframework.transaction.support.TransactionTemplate;
 
 /** The plans while the sale is open, on the shipped content. */
 @TestPropertySource(
@@ -47,7 +43,7 @@ class BillingIntegrationTest extends AbstractIntegrationTest {
     @LocalServerPort private int port;
     @MockitoBean private AIProvider aiProvider;
     @Autowired private JdbcTemplate jdbc;
-    @Autowired private TransactionTemplate tx;
+    @Autowired private BillingService billingService;
     @Autowired private BillingProperties properties;
     @Autowired private CurriculumService curriculumService;
 
@@ -111,20 +107,10 @@ class BillingIntegrationTest extends AbstractIntegrationTest {
                 .getResponseBody();
     }
 
-    /** Runs scripts/grant-pro.sql the way psql does and returns the new period, if any. */
-    private List<Map<String, Object>> grant(String to, int months, String reference)
-            throws IOException {
-        String sql = Files.readString(Path.of("..", "scripts", "grant-pro.sql"));
-        String insert =
-                sql.substring(sql.indexOf("INSERT"), sql.indexOf(";", sql.indexOf("INSERT")))
-                        .replace(":'email'", "'" + to + "'")
-                        .replace(":'months'", "'" + months + "'")
-                        .replace(":'reference'", "'" + reference + "'");
-        assertThat(sql).contains("SET LOCAL timezone = 'Asia/Ho_Chi_Minh';");
-        return tx.execute(status -> {
-            jdbc.execute("SET LOCAL timezone = 'Asia/Ho_Chi_Minh'");
-            return jdbc.queryForList(insert);
-        });
+    private void grant(int months, String reference) {
+        Long userId =
+                jdbc.queryForObject("SELECT id FROM app_user WHERE email = ?", Long.class, email);
+        billingService.grantPro(userId, months, 59_000, reference);
     }
 
     private void ask(int status) {
@@ -140,7 +126,7 @@ class BillingIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void paidLessons_openWithProAndCloseWhenItEnds() throws IOException {
+    void paidLessons_openWithProAndCloseWhenItEnds() {
         assertThat(get("/api/v1/billing/plan").get("proUntil")).isNull();
         expectGet(A2_LESSON, 403);
         expectPost(A2_LESSON + "/complete", Map.of("score", 90), 403);
@@ -151,7 +137,7 @@ class BillingIntegrationTest extends AbstractIntegrationTest {
         // Free units are still open.
         expectGet("/api/v1/learning/lessons/en.a1.u01.l01", 200);
 
-        assertThat(grant(" " + email.toUpperCase(), 1, "FT-" + email)).hasSize(1);
+        grant(1, "FT-" + email);
         assertThat(get("/api/v1/billing/plan").get("proUntil")).isNotNull();
         expectGet(A2_LESSON, 200);
         expectPost(A2_LESSON + "/complete", Map.of("score", 90), 200);
@@ -178,28 +164,26 @@ class BillingIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void aRenewalIsAddedToTheCurrentPeriod_andAPaymentGrantsOnce() throws IOException {
+    void aRenewalIsAddedToTheCurrentPeriod_andAPaymentGrantsOnce() {
         jdbc.update(
-                "INSERT INTO subscription (user_id, starts_at, ends_at, reference, created_at)"
-                        + " SELECT id, now(), '2099-01-31T00:30:00+07:00', ?, now() FROM app_user"
-                        + " WHERE email = ?",
+                "INSERT INTO subscription (user_id, starts_at, ends_at, reference, amount_vnd,"
+                    + " created_at) SELECT id, now(), '2099-01-31T00:30:00+07:00', ?, 0, now() FROM"
+                    + " app_user WHERE email = ?",
                 "FIRST-" + email,
                 email);
 
-        grant(email, 1, "SECOND-" + email);
+        grant(1, "SECOND-" + email);
 
         // The last day of February in Vietnam, not in UTC.
         assertThat(
                         OffsetDateTime.parse((String) get("/api/v1/billing/plan").get("proUntil"))
                                 .toInstant())
                 .isEqualTo(Instant.parse("2099-02-27T17:30:00Z"));
-        assertThatThrownBy(() -> grant(email, 1, "SECOND-" + email))
-                .isInstanceOf(DataIntegrityViolationException.class);
-        assertThat(grant("nobody@example.com", 1, "THIRD-" + email)).isEmpty();
+        assertThatThrownBy(() -> grant(1, "SECOND-" + email)).isInstanceOf(ConflictException.class);
     }
 
     @Test
-    void aiIsCountedPerWeek_andProKeepsTheCount() throws IOException {
+    void aiIsCountedPerWeek_andProKeepsTheCount() {
         assertThat(get("/api/v1/ai/usage").get("resetsAt")).isNull();
         ask(200);
         Object reset = get("/api/v1/ai/usage").get("resetsAt");
@@ -216,7 +200,7 @@ class BillingIntegrationTest extends AbstractIntegrationTest {
                         Instant.now().plus(Duration.ofDays(7)).minusSeconds(60),
                         Instant.now().plus(Duration.ofDays(7)));
 
-        grant(email, 1, "AI-" + email);
+        grant(1, "AI-" + email);
         ask(200);
         ask(429);
 

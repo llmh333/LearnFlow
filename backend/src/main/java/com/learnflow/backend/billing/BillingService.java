@@ -3,9 +3,12 @@ package com.learnflow.backend.billing;
 import com.learnflow.backend.billing.BillingProperties.CourseLimits;
 import com.learnflow.backend.billing.domain.Subscription;
 import com.learnflow.backend.billing.dto.response.PlanResponse;
+import com.learnflow.backend.common.error.ConflictException;
 import java.time.Clock;
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.Optional;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,6 +16,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional(readOnly = true)
 public class BillingService {
+
+    /** The business's calendar: Pro months and revenue are counted in it. */
+    public static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
 
     private final SubscriptionRepository subscriptionRepository;
     private final BillingProperties properties;
@@ -36,6 +42,27 @@ public class BillingService {
                         .findFirstByUserIdAndEndsAtAfterOrderByEndsAtDesc(userId, now)
                         .map(Subscription::getEndsAt)
                         .orElse(null));
+    }
+
+    /**
+     * Adds Pro months for a payment taken by hand. A renewal starts when the current period ends.
+     *
+     * <p>shortcut: a period that ends at a shorter month end keeps that day (31/01, 28/02, 28/03);
+     * add the lost days by hand if a learner asks.
+     *
+     * @param reference the bank transfer; it works only once
+     */
+    @Transactional
+    public void grantPro(Long userId, int months, int amountVnd, String reference) {
+        Instant now = Instant.now(clock);
+        Instant startsAt = Optional.ofNullable(plan(userId).proUntil()).orElse(now);
+        Instant endsAt = startsAt.atZone(ZONE).plusMonths(months).toInstant();
+        try {
+            subscriptionRepository.saveAndFlush(
+                    new Subscription(userId, startsAt, endsAt, reference, amountVnd, now));
+        } catch (DataIntegrityViolationException e) {
+            throw new ConflictException("Payment already used: " + reference);
+        }
     }
 
     /**

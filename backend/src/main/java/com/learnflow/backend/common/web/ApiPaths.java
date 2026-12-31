@@ -59,6 +59,19 @@ public final class ApiPaths {
             private Billing() {}
         }
 
+        /** Caddy serves these on the admin subdomain only. */
+        public static final class Admin {
+            public static final String BASE = V1.ROOT + "/admin";
+            public static final String STATS = "/stats";
+            public static final String USERS = "/users";
+            public static final String USER = "/users/{userId}";
+            public static final String LOCK = "/users/{userId}/lock";
+            public static final String UNLOCK = "/users/{userId}/unlock";
+            public static final String PRO = "/users/{userId}/pro";
+
+            private Admin() {}
+        }
+
         public static final class Languages {
             public static final String BASE = V1.ROOT + "/languages";
 
