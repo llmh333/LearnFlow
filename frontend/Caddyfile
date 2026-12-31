@@ -16,6 +16,9 @@
 	# Vite puts content hashes in asset file names, so they can be cached for a year.
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# The pages name those files, so browsers must re-check them or a release stays unseen.
+	@page path / *.html
 }
 
 # The admin site (D126): the same files and API as below, on an origin of its own, so a script
@@ -34,11 +37,15 @@ admin.{$DOMAIN} {
 		}
 	}
 
+	# "route" keeps this order, so @page sees the page a URL such as /users ends up on.
 	handle {
 		root * /srv
-		try_files {path} /admin.html
-		file_server {
-			index admin.html
+		route {
+			try_files {path} /admin.html
+			header @page Cache-Control "no-cache"
+			file_server {
+				index admin.html
+			}
 		}
 	}
 }
@@ -70,7 +77,10 @@ admin.{$DOMAIN} {
 
 	handle {
 		root * /srv
-		try_files {path} /index.html
-		file_server
+		route {
+			try_files {path} /index.html
+			header @page Cache-Control "no-cache"
+			file_server
+		}
 	}
 }
