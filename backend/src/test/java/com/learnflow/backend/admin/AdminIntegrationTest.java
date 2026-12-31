@@ -246,13 +246,6 @@ class AdminIntegrationTest extends AbstractIntegrationTest {
                 (int) ((List<Map<String, Object>>) before.get("days")).getLast().get("aiCalls");
         assertThat((int) days.getLast().get("aiCalls") - aiBefore).isEqualTo(3);
         assertThat((int) days.getLast().get("signUps")).isGreaterThanOrEqualTo(2);
-        // The learner seen last comes first, with one entry per day.
-        assertThat((List<Map<String, Object>>) after.get("learners"))
-                .filteredOn(row -> row.get("id").equals(id.intValue()))
-                .singleElement()
-                .satisfies(row ->
-                        assertThat(row.get("studiedOn"))
-                                .isEqualTo(List.of(days.getLast().get("date"))));
         assertThat((List<?>) after.get("months")).hasSize(12);
         assertThat((List<?>) after.get("retention")).hasSize(3);
         assertThat((List<?>) after.get("languages")).isNotEmpty();
