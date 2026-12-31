@@ -16,10 +16,11 @@
 | Tiếng Anh A2 | Không | **1 bài** (đang học A2) |
 | Tiếng Nhật N5 | Unit 0–12 (49/99 bài) | 50 bài (quá nửa) |
 | Tiếng Nhật N4 | Không | 43 bài (quá nửa) |
-| HSK 1 | Unit 0–5 (18/40 bài, D128) | 12 bài (quá nửa) |
+| HSK 1 | Unit 0–5 (18/40 bài, D128) | 21 bài (quá nửa) |
 
 - Bảng này nằm ở `app.billing.courses` trong `application.yml`. Khoá không có trong bảng thì miễn phí.
 - Mốc giữ quyền là **số bài cố định**, tính theo khoá ngày 2026-12-31: thêm bài về sau không làm ai mất quyền.
+  Riêng HSK 1 chủ dự án đổi từ 12 lên 21 cùng ngày (D128), khi chưa mở bán.
 - "Đã xong" gồm cả bài bỏ qua nhờ bài kiểm tra.
 
 ## Luật

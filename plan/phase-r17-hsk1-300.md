@@ -24,6 +24,7 @@ chiếu từng từ với bảng từ của đề cương; đề cương có th�
 | 7 từ cũ | Giữ | Người học đã có thẻ ôn, và vẫn là từ thông dụng |
 | Ngữ pháp | Thêm 27 điểm mà đề cương HSK 1 có và khoá chưa dạy | Câu trong đề dùng cả ngữ pháp, không chỉ từ |
 | Phần miễn phí | Unit 0–5 (18/40 bài), trước là unit 0–2 | Chủ dự án chốt; giữ nguyên tắc "gần một nửa" của D109 |
+| Mốc giữ cả khoá miễn phí | 21 bài xong trước ngày mở bán, trước là 12 | Chủ dự án chốt; phải lớn hơn 18 bài miễn phí |
 | Pinyin | Ghi thanh gốc (`yī xià`), chấp nhận cả cách đọc biến điệu (`yí xià`) khi gõ từ | Đề cương in thanh đã biến điệu, khoá thì ghi thanh gốc |
 
 ## Khung bài
