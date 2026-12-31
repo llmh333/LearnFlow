@@ -1,10 +1,11 @@
-import { Alert, Button, Flex, Input, message, Segmented, Table, Tag } from 'antd'
+import { EllipsisOutlined } from '@ant-design/icons'
+import { Alert, Button, Dropdown, Flex, Input, message, Segmented, Table, Tag } from 'antd'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { GrantProDialog } from '@/components/admin/GrantProDialog'
 import { ConfirmModal } from '@/components/common/ConfirmModal'
 import { useAdminActions, useAdminUsers } from '@/hooks/useAdmin'
-import { count, day, vnd } from '@/lib/adminFormat'
+import { count, day, daysAgo, vnd } from '@/lib/adminFormat'
 import { COURSES_BY_CODE } from '@/lib/courses'
 import type { AdminUser, AdminUserFilter } from '@/types/domain'
 
@@ -13,6 +14,14 @@ const FILTERS: { value: AdminUserFilter; label: string }[] = [
   { value: 'PRO', label: 'Gói Pro' },
   { value: 'LOCKED', label: 'Bị khoá' },
 ]
+
+const studying = (user: AdminUser) =>
+  (user.languageCode && COURSES_BY_CODE[user.languageCode]?.name) || 'Chưa chọn ngôn ngữ'
+
+const lastStudied = (user: AdminUser) =>
+  user.lastStudiedOn ? daysAgo(user.lastStudiedOn) : 'Chưa học'
+
+const QUIET = 'text-sm text-slate-600 dark:text-slate-300'
 
 export function AdminUsersPage() {
   const [params, setParams] = useSearchParams()
@@ -38,15 +47,22 @@ export function AdminUsersPage() {
     setDialog({ kind, user })
   }
 
+  function unlockUser(user: AdminUser) {
+    unlock.mutate(user.id, {
+      onSuccess: () => done('Đã mở khoá tài khoản.'),
+      onError: () => void toast.error('Chưa mở khoá được. Bạn thử lại nhé.'),
+    })
+  }
+
   function done(text: string) {
     setDialog(undefined)
     void toast.success(text)
   }
 
   return (
-    <Flex vertical gap={16}>
+    <Flex vertical gap={24}>
       {toastHolder}
-      <h1 className="text-2xl font-extrabold">Người dùng</h1>
+      <h1 className="text-2xl font-bold">Người dùng</h1>
 
       <Flex gap={12} wrap align="center">
         <Input.Search
@@ -76,11 +92,10 @@ export function AdminUsersPage() {
       )}
 
       <Table
-        size="middle"
         rowKey="id"
         loading={users.isFetching}
         dataSource={users.data?.content}
-        scroll={{ x: 'max-content' }}
+        className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-[#2B3940] dark:bg-surface-dark-card [&_.ant-pagination]:px-4"
         locale={{ emptyText: 'Không có người dùng nào khớp.' }}
         pagination={{
           current: page,
@@ -94,11 +109,23 @@ export function AdminUsersPage() {
           {
             title: 'Người dùng',
             render: (_, user) => (
-              <div className="max-w-48 break-words sm:max-w-72">
+              <div className="wrap-anywhere">
                 <div className="font-bold">{user.displayName}</div>
-                <div className="text-xs text-slate-600 dark:text-slate-300">{user.email}</div>
-                <Flex gap={4} wrap className="mt-1 empty:hidden">
-                  {user.admin && <Tag color="purple">Quản trị</Tag>}
+                <div className={QUIET}>{user.email}</div>
+                {/* The columns a phone has no room for. */}
+                <div className={`${QUIET} mt-1 md:hidden`}>
+                  <div>
+                    {studying(user)}, {count(user.lessonsDone)} bài
+                  </div>
+                  <div>Học gần nhất: {lastStudied(user)}</div>
+                </div>
+                <Flex gap={4} wrap className="mt-1.5 empty:hidden">
+                  {user.proUntil && (
+                    <Tag color="green" className="md:hidden">
+                      Pro tới {day(user.proUntil)}
+                    </Tag>
+                  )}
+                  {user.admin && <Tag color="blue">Quản trị</Tag>}
                   {user.lockedAt && <Tag color="red">Khoá từ {day(user.lockedAt)}</Tag>}
                   {!user.emailVerified && <Tag>Chưa xác minh email</Tag>}
                 </Flex>
@@ -106,70 +133,80 @@ export function AdminUsersPage() {
             ),
           },
           {
-            title: 'Thao tác',
+            title: 'Gói',
+            responsive: ['md'],
             render: (_, user) => (
-              <Flex gap={8} className="flex-col sm:flex-row">
+              <>
+                {user.proUntil ? (
+                  <Tag color="green">Pro tới {day(user.proUntil)}</Tag>
+                ) : (
+                  <div>Miễn phí</div>
+                )}
+                {user.paidVnd > 0 && <div className={QUIET}>Đã trả {vnd(user.paidVnd)}</div>}
+              </>
+            ),
+          },
+          {
+            title: 'Đang học',
+            responsive: ['md'],
+            render: (_, user) => (
+              <>
+                <div>{studying(user)}</div>
+                <div className={QUIET}>{count(user.lessonsDone)} bài đã xong</div>
+              </>
+            ),
+          },
+          { title: 'Học gần nhất', responsive: ['md'], render: (_, user) => lastStudied(user) },
+          { title: 'Đăng ký', dataIndex: 'createdAt', responsive: ['lg'], render: day },
+          {
+            title: 'Thao tác',
+            align: 'right',
+            width: 150,
+            render: (_, user) => (
+              <Flex gap={8} justify="end">
                 <Button
-                  type="primary"
                   aria-label={`Mở gói Pro cho ${user.email}`}
                   onClick={() => openDialog('pro', user)}
                 >
                   Mở Pro
                 </Button>
-                {/* The server refuses both for an admin account. */}
+                {/* The server refuses to lock or delete an admin account. */}
                 {!user.admin && (
-                  <>
-                    {user.lockedAt ? (
-                      <Button
-                        aria-label={`Mở khoá ${user.email}`}
-                        loading={unlock.isPending && unlock.variables === user.id}
-                        onClick={() =>
-                          unlock.mutate(user.id, {
-                            onSuccess: () => done('Đã mở khoá tài khoản.'),
-                            onError: () => void toast.error('Chưa mở khoá được. Bạn thử lại nhé.'),
-                          })
-                        }
-                      >
-                        Mở khoá
-                      </Button>
-                    ) : (
-                      <Button
-                        aria-label={`Khoá ${user.email}`}
-                        onClick={() => openDialog('lock', user)}
-                      >
-                        Khoá
-                      </Button>
-                    )}
+                  <Dropdown
+                    trigger={['click']}
+                    placement="bottomRight"
+                    menu={{
+                      items: [
+                        user.lockedAt
+                          ? {
+                              key: 'unlock',
+                              label: 'Mở khoá tài khoản',
+                              onClick: () => unlockUser(user),
+                            }
+                          : {
+                              key: 'lock',
+                              label: 'Khoá tài khoản',
+                              onClick: () => openDialog('lock', user),
+                            },
+                        {
+                          key: 'delete',
+                          label: 'Xoá tài khoản',
+                          danger: true,
+                          onClick: () => openDialog('delete', user),
+                        },
+                      ],
+                    }}
+                  >
                     <Button
-                      danger
-                      aria-label={`Xoá ${user.email}`}
-                      onClick={() => openDialog('delete', user)}
-                    >
-                      Xoá
-                    </Button>
-                  </>
+                      icon={<EllipsisOutlined />}
+                      aria-label={`Khoá hoặc xoá ${user.email}`}
+                      loading={unlock.isPending && unlock.variables === user.id}
+                    />
+                  </Dropdown>
                 )}
               </Flex>
             ),
           },
-          {
-            title: 'Gói',
-            render: (_, user) =>
-              user.proUntil ? <Tag color="gold">Pro tới {day(user.proUntil)}</Tag> : 'Miễn phí',
-          },
-          { title: 'Đã trả', dataIndex: 'paidVnd', align: 'right', render: vnd },
-          {
-            title: 'Đang học',
-            dataIndex: 'languageCode',
-            render: (code: string | null) => (code && COURSES_BY_CODE[code]?.name) ?? '–',
-          },
-          { title: 'Bài đã xong', dataIndex: 'lessonsDone', align: 'right', render: count },
-          {
-            title: 'Học gần nhất',
-            dataIndex: 'lastStudiedOn',
-            render: (date: string | null) => (date ? day(date) : 'Chưa học'),
-          },
-          { title: 'Đăng ký', dataIndex: 'createdAt', render: day },
         ]}
       />
 

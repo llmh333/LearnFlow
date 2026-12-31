@@ -8,12 +8,14 @@ import java.util.List;
  * The owner's numbers.
  *
  * @param days the last 30 days, oldest first
+ * @param learners who studied in those days, the latest first
  * @param months the last 12 months, oldest first
  * @param payments the newest ones
  */
 public record AdminStatsResponse(
         Totals totals,
         List<Day> days,
+        List<Learner> learners,
         List<Month> months,
         List<Language> languages,
         List<Retention> retention,
@@ -33,6 +35,11 @@ public record AdminStatsResponse(
             long revenueVnd) {}
 
     public record Day(LocalDate date, int signUps, int activeLearners, int aiCalls) {}
+
+    /**
+     * @param studiedOn the days they studied, oldest first
+     */
+    public record Learner(Long id, String displayName, String email, List<LocalDate> studiedOn) {}
 
     /**
      * @param month its first day

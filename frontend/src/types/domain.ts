@@ -633,6 +633,8 @@ export interface AdminStats {
     revenueVnd: number
   }
   days: { date: string; signUps: number; activeLearners: number; aiCalls: number }[]
+  /** Who studied in those days, the latest first (at most 12). */
+  learners: { id: number; displayName: string; email: string; studiedOn: string[] }[]
   months: { month: string; revenueVnd: number; payments: number }[]
   languages: { code: string; learners: number }[]
   retention: { day: number; learners: number; cameBack: number }[]
