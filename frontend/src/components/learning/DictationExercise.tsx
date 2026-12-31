@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Flex, message, Segmented } from 'antd'
 import { SoundOutlined } from '@ant-design/icons'
 import { Button } from '@/components/ui/Button'
@@ -6,8 +6,8 @@ import { useStudyLanguage } from '@/hooks/useLanguages'
 import { sameWords } from '@/lib/englishText'
 import { soundsTheSame } from '@/lib/japaneseText'
 import { matchesSpokenPinyin } from '@/lib/pinyin'
-import { usePronunciation } from '@/hooks/usePronunciation'
-import type { SpeechPace } from '@/lib/speech'
+import { speechProblem } from '@/hooks/usePronunciation'
+import { speak, type SpeechPace, type SpeechResult } from '@/lib/speech'
 import { TypingAnswer } from './TypingAnswer'
 import type { SentenceItem } from '@/types/domain'
 
@@ -17,10 +17,24 @@ const PACES: { label: string; value: SpeechPace }[] = [
   { label: 'Chậm', value: 'slow' },
 ]
 
+function warnNoSound(result: SpeechResult, languageCode: string) {
+  const problem = speechProblem(result, languageCode)
+  if (problem) message.warning({ key: 'pronunciation', content: problem })
+}
+
+/** Speaks the text once on show; the button replays it at the chosen pace. */
 export function PlayPrompt({ text }: { text: string }) {
   const study = useStudyLanguage()
   const [pace, setPace] = useState<SpeechPace>('normal')
-  const { play } = usePronunciation(text, study.code)
+  useEffect(() => {
+    let shown = true
+    void speak(text, study.code).then((result) => {
+      if (shown) warnNoSound(result, study.code)
+    })
+    return () => {
+      shown = false
+    }
+  }, [text, study.code])
   return (
     <Flex vertical gap={12} align="center">
       <Button
@@ -29,9 +43,7 @@ export function PlayPrompt({ text }: { text: string }) {
         className="h-20 w-20 rounded-full p-0 text-3xl"
         aria-label="Nghe câu"
         onClick={() =>
-          void play(pace).then((problem) => {
-            if (problem) message.warning({ key: 'pronunciation', content: problem })
-          })
+          void speak(text, study.code, { pace }).then((result) => warnNoSound(result, study.code))
         }
       >
         <SoundOutlined />

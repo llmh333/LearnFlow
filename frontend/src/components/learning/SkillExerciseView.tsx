@@ -59,7 +59,12 @@ export function SkillExerciseView({
         <ChoiceQuestion
           prompt={
             heard ? (
-              <PlayAllButton passage={exercise.passage} label="Nghe cả đoạn" />
+              <PlayAllButton
+                passage={exercise.passage}
+                label="Nghe cả đoạn"
+                // The second question is about the passage just heard: replaying is up to the learner.
+                autoPlay={exercise.instruction !== exercise.passage.question}
+              />
             ) : (
               <PassageLines passage={exercise.passage} />
             )
