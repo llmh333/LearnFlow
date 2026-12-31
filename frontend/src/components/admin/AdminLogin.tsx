@@ -8,10 +8,10 @@ export function AdminLogin() {
   const { login } = useAuth()
   return (
     <Flex align="center" justify="center" className="min-h-screen p-4">
-      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white dark:border-[#2B3940] p-6 dark:bg-surface-dark-card">
+      <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 dark:border-[#2B3940] dark:bg-surface-dark-card">
         <Flex align="center" gap={12} className="mb-6">
           <Flowy size={40} />
-          <h1 className="text-xl font-extrabold">LearnFlow quản trị</h1>
+          <h1 className="text-xl font-bold">LearnFlow quản trị</h1>
         </Flex>
         <Form<LoginPayload>
           layout="vertical"
