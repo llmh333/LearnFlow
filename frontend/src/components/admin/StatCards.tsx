@@ -31,7 +31,7 @@ export function StatCards({ stats }: { stats: Stat[] }) {
               {icon}
             </span>
           </Flex>
-          <dd className="mt-1 text-2xl font-bold break-words sm:text-3xl">{value}</dd>
+          <dd className="mt-1 text-xl font-bold tracking-tight break-words sm:text-3xl">{value}</dd>
           <dd
             className={cn(
               'mt-1 text-sm',

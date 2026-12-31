@@ -1,4 +1,5 @@
-import { Flex, Tooltip } from 'antd'
+import { Flex } from 'antd'
+import { type PointerEvent, useState } from 'react'
 import { TONES, type Tone } from '@/components/admin/tones'
 import { axisTicks } from '@/lib/adminFormat'
 import { cn } from '@/lib/cn'
@@ -30,6 +31,7 @@ export function TrendChart({
   formatTick = format,
   empty,
 }: TrendChartProps) {
+  const [hovered, setHovered] = useState<number>()
   const max = Math.max(...points.map((point) => point.value))
   if (max === 0) {
     return (
@@ -51,6 +53,12 @@ export function TrendChart({
   const labelEvery = Math.ceil(points.length / 6)
   const line = points.map(({ value }, i) => `${i + 0.5},${100 - height(value)}`).join(' ')
 
+  function hover(event: PointerEvent<HTMLDivElement>) {
+    const { left, width } = event.currentTarget.getBoundingClientRect()
+    const at = Math.floor(((event.clientX - left) / width) * points.length)
+    setHovered(Math.min(Math.max(at, 0), points.length - 1))
+  }
+
   return (
     <>
       <Flex gap={10} aria-hidden="true" className="text-xs text-slate-600 dark:text-slate-300">
@@ -66,7 +74,15 @@ export function TrendChart({
           ))}
         </div>
         <div className="min-w-0 flex-1">
-          <div className={cn('relative h-64', TONES[tone].mark)}>
+          <div
+            className={cn('relative h-64', TONES[tone].mark)}
+            onPointerDown={hover}
+            onPointerMove={hover}
+            onPointerLeave={(event) => {
+              // A finger lifts off right after the tap that asked for the value.
+              if (event.pointerType !== 'touch') setHovered(undefined)
+            }}
+          >
             {ticks.map((tick) => (
               <div
                 key={tick}
@@ -78,7 +94,7 @@ export function TrendChart({
               <svg
                 viewBox={`0 0 ${points.length} 100`}
                 preserveAspectRatio="none"
-                className="absolute inset-0 size-full overflow-visible"
+                className="absolute inset-0 size-full animate-reveal overflow-visible"
               >
                 <polygon
                   points={`0.5,100 ${line} ${points.length - 0.5},100`}
@@ -95,25 +111,27 @@ export function TrendChart({
                 />
               </svg>
             )}
-            <Flex className="absolute inset-0">
-              {points.map(({ label, value }) => (
-                <Tooltip key={label} title={`${label}: ${format(value)}`}>
-                  <div className="group relative h-full min-w-0 flex-1 hover:bg-slate-500/10">
-                    {kind === 'bar' ? (
-                      <div
-                        className="absolute bottom-0 left-1/2 w-3/5 max-w-7 -translate-x-1/2 rounded-t bg-current"
-                        style={{ height: `${height(value)}%` }}
-                      />
-                    ) : (
-                      <div
-                        className="absolute left-1/2 size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-current opacity-0 ring-2 ring-white group-hover:opacity-100 dark:ring-surface-dark-card"
-                        style={{ bottom: `${height(value)}%` }}
-                      />
-                    )}
+            {kind === 'bar' && (
+              <Flex className="absolute inset-0">
+                {points.map(({ label, value }, i) => (
+                  <div key={label} className="relative min-w-0 flex-1">
+                    <div
+                      className="absolute bottom-0 left-1/2 w-3/5 max-w-7 -translate-x-1/2 animate-grow-up rounded-t bg-current"
+                      style={{ height: `${height(value)}%`, animationDelay: `${i * 10}ms` }}
+                    />
                   </div>
-                </Tooltip>
-              ))}
-            </Flex>
+                ))}
+              </Flex>
+            )}
+            {hovered !== undefined && (
+              <Readout
+                point={points[hovered]}
+                format={format}
+                x={((hovered + 0.5) / points.length) * 100}
+                y={height(points[hovered].value)}
+                dot={kind === 'area'}
+              />
+            )}
           </div>
           <Flex className="mt-2 h-4">
             {points.map(({ label }, i) => (
@@ -141,5 +159,51 @@ export function TrendChart({
         </table>
       </div>
     </>
+  )
+}
+
+/**
+ * The hovered value. One layer as big as the plot, moved by transforms alone, so it glides from
+ * point to point; the box shifts by its own width to stay inside the plot at both ends. Clipped, as
+ * the moved layer would widen the page, with room at the sides for the last dot.
+ */
+function Readout({
+  point,
+  format,
+  x,
+  y,
+  dot,
+}: {
+  point: Point
+  format: (n: number) => string
+  x: number
+  y: number
+  dot: boolean
+}) {
+  const glide = 'transition-transform duration-150 ease-out motion-reduce:transition-none'
+  return (
+    <div className="pointer-events-none absolute -inset-x-2 inset-y-0 overflow-x-clip px-2">
+      <div className={cn('relative h-full', glide)} style={{ transform: `translateX(${x}%)` }}>
+        <div className="absolute inset-y-0 left-0 w-px bg-slate-400 dark:bg-slate-500" />
+        {dot && (
+          <div
+            className={cn('absolute inset-0', glide)}
+            style={{ transform: `translateY(${100 - y}%)` }}
+          >
+            <div className="absolute size-3 -translate-1/2 rounded-full bg-current ring-2 ring-white dark:ring-surface-dark-card" />
+          </div>
+        )}
+        <div
+          className={cn(
+            'absolute -top-2 left-0 rounded-lg bg-slate-900 px-3 py-2 whitespace-nowrap text-white shadow-lg dark:bg-slate-100 dark:text-slate-900',
+            glide,
+          )}
+          style={{ transform: `translateX(${-x}%)` }}
+        >
+          <div className="text-sm font-bold">{format(point.value)}</div>
+          <div>{point.label}</div>
+        </div>
+      </div>
+    </div>
   )
 }
