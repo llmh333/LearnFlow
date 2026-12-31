@@ -99,20 +99,22 @@ public class ProgressService {
                         .flatMap(c -> c.units().stream())
                         .flatMap(u -> u.lessons().stream())
                         .collect(Collectors.toMap(LessonSummaryResponse::id, Function.identity()));
-        Map<String, String> titles =
-                lessonsById.values().stream()
-                        .collect(
-                                Collectors.toMap(
-                                        LessonSummaryResponse::key, LessonSummaryResponse::title));
 
         // D32: the course being learned is the first one with a lesson still open.
         CourseProgressResponse current =
                 courses.stream().filter(c -> c.nextLessonKey() != null).findFirst().orElse(null);
-        NextLesson next =
+        LessonSummaryResponse next =
                 current == null
                         ? null
-                        : new NextLesson(
-                                current.nextLessonKey(), titles.get(current.nextLessonKey()));
+                        : lessonsById.values().stream()
+                                .filter(l -> l.key().equals(current.nextLessonKey()))
+                                .findFirst()
+                                .orElse(null);
+        // An assessment teaches nothing new, so the daily limit does not hold it back (D123).
+        boolean limitReached =
+                next != null
+                        && next.itemCount() > 0
+                        && srsService.newCardsToday(userId) >= profile.dailyNewItems();
         List<DoneLesson> doneToday =
                 activityRepository
                         .findByUserIdAndLocalDateAndActivityType(userId, today, ActivityType.LESSON)
@@ -133,8 +135,8 @@ public class ProgressService {
                                 srsService.dueCount(userId),
                                 srsService.reviewsOn(userId, today),
                                 doneToday,
-                                next,
-                                srsService.newCardsToday(userId) >= profile.dailyNewItems(),
+                                next == null ? null : new NextLesson(next.key(), next.title()),
+                                limitReached,
                                 !open.isEmpty(),
                                 SkillScorer.weakest(
                                         skillService.scores(userId, today, WEAKEST_SKILL_DAYS),
