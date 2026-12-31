@@ -24,7 +24,7 @@ export const COURSES: CourseDefinition[] = [
     name: 'Tiếng Trung',
     nativeName: '中文 (普通话)',
     flag: '🇨🇳',
-    tagline: 'Pinyin • Chữ Hán • HSK 1 (2.0)',
+    tagline: 'Pinyin • Chữ Hán • HSK 1 (300 từ)',
     description: 'Bắt đầu từ Pinyin và thanh điệu, rồi tới chào hỏi và gia đình.',
     defaultLevel: 'HSK 1',
   },

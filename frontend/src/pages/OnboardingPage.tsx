@@ -94,7 +94,7 @@ const ZH_START_OPTIONS: typeof START_OPTIONS = [
     ...SPACED_START_OPTIONS[0],
     code: 'HSK 1',
     description:
-      'Học từ unit 0 của khoá HSK 1 (theo HSK 2.0): Pinyin, thanh điệu, rồi chào hỏi và gia đình.',
+      'Học từ unit 0 của khoá HSK 1 (300 từ, chuẩn mới): Pinyin, thanh điệu, rồi chào hỏi và gia đình.',
   },
 ]
 

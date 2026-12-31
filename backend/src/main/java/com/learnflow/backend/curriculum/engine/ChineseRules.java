@@ -80,11 +80,12 @@ public final class ChineseRules implements LanguageRules {
 
     /**
      * Options the translation cannot tell apart: 不 and 没 both translate to "not", and 他 / 她 / 它 are
-     * all "he / she / it" in speech.
+     * all "he / she / it" in speech. 吧 also makes a question of a statement, as 吗 does.
      */
     @Override
     public Map<String, Set<String>> grammarClozeExclusions() {
         return Map.of(
+                "吗", Set.of("吧"),
                 "不", Set.of("没"),
                 "没", Set.of("不"),
                 "他", Set.of("她", "它"),
