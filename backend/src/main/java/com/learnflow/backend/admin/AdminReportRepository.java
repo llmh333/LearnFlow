@@ -2,16 +2,19 @@ package com.learnflow.backend.admin;
 
 import com.learnflow.backend.admin.dto.response.AdminStatsResponse.Day;
 import com.learnflow.backend.admin.dto.response.AdminStatsResponse.Language;
+import com.learnflow.backend.admin.dto.response.AdminStatsResponse.Learner;
 import com.learnflow.backend.admin.dto.response.AdminStatsResponse.Month;
 import com.learnflow.backend.admin.dto.response.AdminStatsResponse.Payment;
 import com.learnflow.backend.admin.dto.response.AdminStatsResponse.Retention;
 import com.learnflow.backend.admin.dto.response.AdminStatsResponse.Totals;
 import com.learnflow.backend.admin.dto.response.AdminUserResponse;
 import com.learnflow.backend.billing.BillingService;
+import java.sql.Date;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.stream.Stream;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -95,6 +98,30 @@ public class AdminReportRepository {
                 .param("today", today(now))
                 .param("zone", BillingService.ZONE.getId())
                 .query(Day.class)
+                .list();
+    }
+
+    /** The learners seen last, with the days they studied. */
+    public List<Learner> learners(Instant now) {
+        return jdbc.sql(
+                        STUDIED
+                                + """
+                                SELECT u.id, u.display_name, u.email,
+                                       array_agg(s.local_date ORDER BY s.local_date) AS studied_on
+                                FROM studied s JOIN app_user u ON u.id = s.user_id
+                                GROUP BY u.id
+                                ORDER BY max(s.local_date) DESC, count(*) DESC, u.id
+                                LIMIT 12
+                                """)
+                .param("today", today(now))
+                .query((row, n) ->
+                        new Learner(
+                                row.getLong("id"),
+                                row.getString("display_name"),
+                                row.getString("email"),
+                                Stream.of((Date[]) row.getArray("studied_on").getArray())
+                                        .map(Date::toLocalDate)
+                                        .toList()))
                 .list();
     }
 

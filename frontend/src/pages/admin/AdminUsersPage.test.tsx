@@ -61,7 +61,8 @@ describe('AdminUsersPage', () => {
   it('deletes only once the email is typed', async () => {
     vi.mocked(adminApi.deleteUser).mockResolvedValue()
     await renderPage()
-    fireEvent.click(screen.getByRole('button', { name: 'Xoá lan@example.com' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Khoá hoặc xoá lan@example.com' }))
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Xoá tài khoản' }))
 
     const dialog = within(await screen.findByRole('dialog'))
     const confirm = dialog.getByRole('button', { name: 'Xoá hẳn' })
@@ -76,8 +77,7 @@ describe('AdminUsersPage', () => {
   it('does not offer to lock or delete an admin', async () => {
     await renderPage()
 
-    expect(screen.queryByRole('button', { name: 'Khoá owner@example.com' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Xoá owner@example.com' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Khoá hoặc xoá owner@example.com' })).toBeNull()
   })
 
   it('grants Pro at the monthly price and says when the payment was used before', async () => {
