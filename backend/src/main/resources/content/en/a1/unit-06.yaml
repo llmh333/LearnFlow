@@ -13,16 +13,20 @@ units:
       - 'Gọi món lịch sự: "I would like some soup, please."'
     task:
       steps:
-        - 'Thực đơn: súp 4 đô la, cơm gà 6 đô la, trà 2 đô la, nước 1 đô la.'
-        - 'Gọi một bát súp và một tách trà. Hỏi giá súp. Hỏi quán còn sữa không.'
-        - 'Người bán mời đường, bạn từ chối.'
-        - 'Bạn đổi ý, gọi cơm gà và hai chai nước.'
+        - "Thực đơn: súp 4 đô la, cơm gà 6 đô la, trà 2 đô la, nước 1 đô la."
+        - "Gọi một bát súp và một tách trà. Hỏi giá súp. Hỏi quán còn sữa không."
+        - "Người bán mời đường, bạn từ chối."
+        - "Bạn đổi ý, gọi cơm gà và hai chai nước."
+        - "Nghe người bán đọc lại đơn hàng của bạn. Món nào bị nhầm? Nói lại cho đúng."
+      listen:
+        - en.sentence.task.a1.u06.6
       model:
         - en.sentence.task.a1.u06.1
         - en.sentence.task.a1.u06.2
         - en.sentence.task.a1.u06.3
         - en.sentence.no-sugar-thank-you
         - en.sentence.task.a1.u06.5
+        - en.sentence.task.a1.u06.7
     status: reviewed
     lessons:
       - key: en.a1.u06.l01
@@ -46,6 +50,8 @@ units:
           - en.sentence.i-want-an-orange
           - en.sentence.he-likes-chicken
           - en.sentence.she-eats-a-banana-every-day
+          - en.sentence.i-like-meat-and-potatoes
+          - en.sentence.this-is-vietnamese-food
       - key: en.a1.u06.l05
         title: 'Đồ uống, món ăn và cảm giác'
         status: reviewed
@@ -72,6 +78,7 @@ units:
           - en.sentence.the-food-is-delicious
           - en.sentence.i-am-hungry
           - en.sentence.are-you-thirsty
+          - en.sentence.i-want-a-cup-of-coffee
       - key: en.a1.u06.l06
         title: 'Có một ít, không có'
         status: reviewed
@@ -132,7 +139,7 @@ units:
           - en.sentence.i-have-a-lot-of-water
           - en.sentence.i-want-a-lot-of-fruit
           - en.sentence.good-morning-can-i-help-you
-          - en.sentence.i-would-like-some-bananas-please
+          - en.sentence.some-bananas-please
           - en.sentence.how-many-do-you-want
           - en.sentence.six-please-how-much-are-they
           - en.sentence.they-are-four-dollars
@@ -176,12 +183,7 @@ grammar:
     source: ai
     pattern: S + have／has + some + N ・ S + do／does + not + have + any + N ・ do／does + S + have + any + N
     meaningVi: có một ít N ・ không có N nào ・ có N nào không?
-    explanationVi: >-
-      Some và any đứng trước danh từ số nhiều hoặc không đếm được. Some dùng trong câu khẳng định: I have
-      some bread. Any dùng trong câu phủ định và trong câu hỏi có hay không: I do not have any sugar. Do
-      you have any rice? Không phải câu hỏi nào cũng dùng any: khi mời hoặc đề nghị, ta giữ some: Would
-      you like some tea? Danh từ không đếm được (rice, water, milk, money) không thêm -s và không dùng
-      a／an; muốn đếm thì dùng đơn vị: a glass of water, a bowl of rice.
+    explanationVi: "Some và any đứng trước danh từ số nhiều hoặc không đếm được. Some dùng trong câu khẳng định: I have some bread. Any dùng trong câu phủ định và trong câu hỏi có hay không: I do not have any sugar. Do you have any rice? Không phải câu hỏi nào cũng dùng any: khi mời hoặc đề nghị, ta giữ some: Would you like some tea? Danh từ không đếm được (rice, water, milk, money) không thêm -s và không dùng a／an; muốn đếm thì dùng đơn vị: a glass of water, a bowl of rice. Riêng khi gọi đồ uống, vẫn nói được a coffee (một ly cà phê)."
     level: a1
     examples:
       - en.sentence.i-have-some-bread
@@ -202,6 +204,9 @@ grammar:
       - en.sentence.how-much-is-the-bread
       - en.sentence.how-much-are-the-bananas
       - en.sentence.how-many-eggs-do-you-want
+    clozes:
+      - "How [many|much|more|old] eggs do you want?"
+      - "How [much|many|more|old] is the bread?"
   - key: en.grammar.would-like
     status: reviewed
     source: ai
@@ -498,7 +503,7 @@ sentences:
     status: reviewed
     source: ai
     text: Yes, please.
-    translationVi: Vâng, làm ơn.
+    translationVi: "Vâng, cho tôi xin."
   - key: en.sentence.no-thank-you
     status: reviewed
     source: ai
@@ -549,6 +554,11 @@ sentences:
     source: ai
     text: I would like some bananas, please.
     translationVi: Cho tôi một ít chuối.
+  - key: en.sentence.some-bananas-please
+    status: reviewed
+    source: ai
+    text: "Some bananas, please."
+    translationVi: "Cho tôi một ít chuối."
   - key: en.sentence.how-many-do-you-want
     status: reviewed
     source: ai
@@ -568,7 +578,7 @@ sentences:
     status: reviewed
     source: ai
     text: Here you are.
-    translationVi: Của bạn đây.
+    translationVi: "Đây, gửi bạn."
   - key: en.sentence.thank-you-goodbye
     status: reviewed
     source: ai
@@ -594,6 +604,31 @@ sentences:
     source: ai
     text: The soup is delicious.
     translationVi: Món súp rất ngon.
+  - key: en.sentence.i-like-meat-and-potatoes
+    status: reviewed
+    source: ai
+    text: "I like meat and potatoes."
+    translationVi: "Tôi thích thịt và khoai tây."
+  - key: en.sentence.this-is-vietnamese-food
+    status: reviewed
+    source: ai
+    text: "This is Vietnamese food."
+    translationVi: "Đây là đồ ăn Việt Nam."
+  - key: en.sentence.i-want-a-cup-of-coffee
+    status: reviewed
+    source: ai
+    text: "I want a cup of coffee."
+    translationVi: "Tôi muốn một tách cà phê."
+  - key: en.sentence.task.a1.u06.6
+    status: reviewed
+    source: ai
+    text: "You want rice with chicken and one bottle of water."
+    translationVi: "Bạn gọi cơm gà và một chai nước."
+  - key: en.sentence.task.a1.u06.7
+    status: reviewed
+    source: ai
+    text: "No, I would like two bottles of water, please."
+    translationVi: "Không, cho tôi hai chai nước."
 
 passages:
   - key: en.passage.a1.u06.l01
@@ -702,7 +737,7 @@ passages:
     source: ai
     lines:
       - { speaker: 'Lan', sentence: en.sentence.good-morning-can-i-help-you }
-      - { speaker: 'Mark', sentence: en.sentence.i-would-like-some-bananas-please }
+      - { speaker: 'Mark', sentence: en.sentence.some-bananas-please }
       - { speaker: 'Lan', sentence: en.sentence.how-many-do-you-want }
       - { speaker: 'Mark', sentence: en.sentence.six-please-how-much-are-they }
       - { speaker: 'Lan', sentence: en.sentence.they-are-four-dollars }

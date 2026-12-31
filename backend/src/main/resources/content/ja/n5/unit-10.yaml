@@ -9,13 +9,17 @@ units:
       - "Rủ và nhận lời rủ được: 「一緒に映画を見ませんか」「見ましょう」."
     task:
       steps:
-        - 'Rủ một người bạn ngày mai cùng uống trà. Người đó nhận lời.'
-        - 'Rủ lại lần nữa. Lần này người đó từ chối khéo và nói lý do.'
+        - "Rủ một người bạn ngày mai cùng uống trà. Người đó nhận lời."
+        - "Rủ lại lần nữa. Lần này người đó từ chối khéo và nói lý do."
+        - "Nghe một lời rủ khác. Người đó rủ làm gì, khi nào? Trả lời theo ý bạn."
+      listen:
+        - ja.sentence.task.n5.u10.5
       model:
         - ja.sentence.task.n5.u10.1
         - ja.sentence.task.n5.u10.2
         - ja.sentence.task.n5.u10.3
         - ja.sentence.task.n5.u10.4
+        - ja.sentence.task.n5.u10.6
     status: reviewed
     lessons:
       - key: ja.n5.u10.l01
@@ -74,6 +78,9 @@ units:
           - ja.kanji.車
           - ja.kanji.電
           - ja.kanji.道
+          - ja.sentence.atarashii-kuruma
+          - ja.sentence.hana-wa-kirei
+          - ja.sentence.ashita-wa-yasumi-desu-ka
       - key: ja.n5.u10.l04
         title: 'Ôn tập: Ngày nghỉ của Mai'
         status: reviewed
@@ -94,6 +101,10 @@ grammar:
       - ja.sentence.ocha-wo-nomitai-desu
       - ja.sentence.pan-ga-tabetai-desu
       - ja.sentence.mizu-wo-nomitaku-nai-desu
+    clozes:
+      - "お茶を[飲みたい|飲みますたい|飲むたい|飲みました]です。"
+      - "パンが[食べたい|食べますたい|食べるたい|食べました]です。"
+      - "水を[飲みたくない|飲みたい|飲みません|飲みたいない]です。"
   - key: ja.grammar.hoshii-ga
     status: reviewed
     source: ai
@@ -116,6 +127,10 @@ grammar:
       - ja.sentence.issho-ni-eiga-wo-mimasen-ka
       - ja.sentence.ocha-wo-nomimasen-ka
       - ja.sentence.ashita-issho-ni-eiga-wo-mimasen-ka
+    clozes:
+      - "一緒に映画を[見ませんか|見ました|見ません|見ましたか]。"
+      - "お茶を[飲みませんか|飲みました|飲みません|飲みましたか]。"
+      - "明日、一緒に映画を[見ませんか|見ません|見ました|見ませんでした]。"
   - key: ja.grammar.mashou
     status: reviewed
     source: ai
@@ -128,6 +143,10 @@ grammar:
       - ja.sentence.issho-ni-ikimashou
       - ja.sentence.issho-ni-tabemashou
       - ja.sentence.mimashou
+    clozes:
+      - "一緒に[行きましょう|行きました|行きません|行くましょう]。"
+      - "一緒に[食べましょう|食べました|食べません|食べるましょう]。"
+      - "はい、[見ましょう|見ました|見ません|見るましょう]。"
 sentences:
   - key: ja.sentence.task.n5.u10.1
     status: reviewed
@@ -184,7 +203,7 @@ sentences:
     text: '明日、友達と映画を見たいです。'
     reading: 'あした、ともだちとえいがをみたいです。'
     furigana: '明日[あした]、友達[ともだち]と映画[えいが]を見[み]たいです。'
-    translationVi: 'Ngày mai tôi muốn xem phim với bạn.'
+    translationVi: "Ngày mai tôi muốn xem phim với bạn tôi."
   - key: ja.sentence.review-u10-6
     status: reviewed
     source: ai
@@ -212,7 +231,7 @@ sentences:
     text: '午後、友達と町へ行きました。'
     reading: 'ごご、ともだちとまちへいきました。'
     furigana: '午後[ごご]、友達[ともだち]と町[まち]へ行[い]きました。'
-    translationVi: 'Buổi chiều, tôi đi vào thành phố với bạn.'
+    translationVi: "Buổi chiều, tôi ra phố với một người bạn."
   - key: ja.sentence.review-u10-2
     status: reviewed
     source: ai
@@ -293,24 +312,24 @@ sentences:
   - key: ja.sentence.ashita-wa-yasumi-desu
     status: reviewed
     source: learnflow
-    text: 明日は休みです。
-    reading: あしたはやすみです。
-    furigana: 明日[あした]は休[やす]みです。
-    translationVi: Ngày mai tôi nghỉ.
+    text: "はい、明日は休みです。"
+    reading: "はい、あしたはやすみです。"
+    furigana: "はい、明日[あした]は休[やす]みです。"
+    translationVi: "Vâng, ngày mai tôi nghỉ."
   - key: ja.sentence.nani-wo-mitai-desu-ka
     status: reviewed
     source: learnflow
-    text: 何を見たいですか。
-    reading: なにをみたいですか。
-    furigana: 何[なに]を見[み]たいですか。
-    translationVi: Bạn muốn xem gì?
+    text: "明日、映画を見たいですか。"
+    reading: "あした、えいがをみたいですか。"
+    furigana: "明日[あした]、映画[えいが]を見[み]たいですか。"
+    translationVi: "Ngày mai bạn có muốn xem phim không?"
   - key: ja.sentence.eiga-wo-mitai-desu
     status: reviewed
     source: learnflow
-    text: 映画を見たいです。
-    reading: えいがをみたいです。
-    furigana: 映画[えいが]を見[み]たいです。
-    translationVi: Tôi muốn xem phim.
+    text: "はい、映画を見たいです。"
+    reading: "はい、えいがをみたいです。"
+    furigana: "はい、映画[えいが]を見[み]たいです。"
+    translationVi: "Vâng, tôi muốn xem phim."
   - key: ja.sentence.issho-ni-ikimashou
     status: reviewed
     source: learnflow
@@ -395,6 +414,20 @@ sentences:
     reading: しちじにいきましょう。
     furigana: 七時[しちじ]に行[い]きましょう。
     translationVi: Bảy giờ mình đi nhé.
+  - key: ja.sentence.task.n5.u10.5
+    status: reviewed
+    source: ai
+    text: "日曜日、一緒にパンを作りませんか。"
+    reading: "にちようび、いっしょにパンをつくりませんか。"
+    furigana: "日曜日[にちようび]、一緒[いっしょ]にパンを作[つく]りませんか。"
+    translationVi: "Chủ nhật cùng làm bánh mì nhé?"
+  - key: ja.sentence.task.n5.u10.6
+    status: reviewed
+    source: ai
+    text: "はい、作りましょう。"
+    reading: "はい、つくりましょう。"
+    furigana: "はい、作[つく]りましょう。"
+    translationVi: "Vâng, cùng làm nhé."
 # N5 Unit 10 (muốn và rủ). AI-drafted, content-reviewer checked; reviewed by AI only (D94).
 # Words: JMdict (n5-n4-remaining.words.tsv).
 words:

@@ -15,6 +15,9 @@ units:
         - "Bạn của bạn nói đang đau đầu. Khuyên bạn ấy nên nghỉ hôm nay."
         - "Hỏi bạn ấy đã từng đến bệnh viện của thành phố này chưa."
         - "Kể hai việc bạn đã làm cuối tuần trước: dọn phòng, xem phim (và những việc khác nữa)."
+        - "Nghe một người kể. Người đó đã đến Kyoto chưa, muốn làm những gì ở đó?"
+      listen:
+        - ja.sentence.task.n4.u05.4
       model:
         - ja.sentence.task.n4.u05.1
         - ja.sentence.task.n4.u05.2
@@ -44,6 +47,7 @@ units:
           - ja.sentence.n4.u05.l01.4
           - ja.sentence.n4.u05.l01.5
           - ja.sentence.n4.u05.l01.6
+          - ja.sentence.n4.u05.l01.k1
       - key: ja.n4.u05.l02
         title: "Lúc thì, khi thì"
         status: reviewed
@@ -85,6 +89,7 @@ units:
           - ja.sentence.n4.u05.l03.3
           - ja.sentence.n4.u05.l03.4
           - ja.sentence.n4.u05.l03.5
+          - ja.sentence.n4.u05.l03.k1
       - key: ja.n4.u05.l04
         title: "Bạn nên…"
         status: reviewed
@@ -118,6 +123,9 @@ grammar:
     examples:
       - ja.sentence.n4.u05.l01.1
       - ja.sentence.n4.u05.l01.2
+    clozes:
+      - "富士山に[登った|登りた|登て|登んだ]ことがあります。"
+      - "歌舞伎を[見た|見る|見て|見った]ことがありますか。"
   - key: ja.grammar.ta-koto-ga-arimasu
     status: reviewed
     source: ai
@@ -134,12 +142,16 @@ grammar:
     source: ai
     pattern: "V1 た り、V2 た り します"
     meaningVi: "khi thì V1, khi thì V2; nào là V1, V2"
-    explanationVi: "Nêu vài việc tiêu biểu, không theo thứ tự; còn việc khác không kể. Cuối câu luôn có します／しました. Kể đủ và theo thứ tự thì dùng 〜て、〜て."
+    explanationVi: "Nêu vài việc tiêu biểu, không theo thứ tự; còn việc khác không kể. Sau たり cuối cùng là する, chia theo câu: します, しました, しています. Kể đủ và theo thứ tự thì dùng 〜て、〜て."
     level: n4
     examples:
       - ja.sentence.n4.u05.l02.1
       - ja.sentence.n4.u05.l02.2
       - ja.sentence.n4.u05.l02.3
+    clozes:
+      - "週末は本を[読んだり|読みたり|読むたり|読みだり]、散歩したりします。"
+      - "海岸で[泳いだり|泳いたり|泳ぎたり|泳ぐたり]、写真を撮ったりしました。"
+      - "毎朝、公園で歩いたり[走ったり|走りたり|走るたり|走って]します。"
   - key: ja.grammar.ta-ato-de
     status: reviewed
     source: ai
@@ -162,6 +174,10 @@ grammar:
       - ja.sentence.n4.u05.l04.1
       - ja.sentence.n4.u05.l04.2
       - ja.sentence.n4.u05.l04.3
+    clozes:
+      - "早く[寝た|寝て|寝ない|寝ます]ほうがいいです。"
+      - "薬を[飲んだ|飲んで|飲まない|飲みた]ほうがいいです。"
+      - "甘い物をたくさん[食べない|食べた|食べて|食べなくて]ほうがいいです。"
 sentences:
   - key: ja.sentence.task.n4.u05.1
     status: reviewed
@@ -274,7 +290,7 @@ sentences:
     text: "毎朝、公園で歩いたり走ったりします。"
     reading: "まいあさ、こうえんであるいたりはしったりします。"
     furigana: "毎朝[まいあさ]、公園[こうえん]で歩[ある]いたり走[はし]ったりします。"
-    translationVi: "Mỗi sáng tôi đi bộ rồi lại chạy ở công viên."
+    translationVi: "Mỗi sáng tôi ra công viên, lúc thì đi bộ, lúc thì chạy."
   - key: ja.sentence.n4.u05.l02.4
     status: reviewed
     source: ai
@@ -427,7 +443,7 @@ sentences:
     text: "マイさん、せきが出ますね。大丈夫ですか。"
     reading: "マイさん、せきがでますね。だいじょうぶですか。"
     furigana: "マイさん、せきが出[で]ますね。大丈夫[だいじょうぶ]ですか。"
-    translationVi: "Mai ơi, bạn ho nhỉ. Có sao không?"
+    translationVi: "Mai ơi, bạn bị ho à. Có sao không?"
   - key: ja.sentence.n4.u05.l04.p2
     status: reviewed
     source: ai
@@ -456,6 +472,27 @@ sentences:
     reading: "じゃあ、きょうはかえって、やすんだほうがいいですよ。"
     furigana: "じゃあ、今日[きょう]は帰[かえ]って、休[やす]んだほうがいいですよ。"
     translationVi: "Vậy hôm nay bạn nên về nghỉ đi."
+  - key: ja.sentence.n4.u05.l01.k1
+    status: reviewed
+    source: ai
+    text: "低い山に登ったことがあります。"
+    reading: "ひくいやまにのぼったことがあります。"
+    furigana: "低[ひく]い山[やま]に登[のぼ]ったことがあります。"
+    translationVi: "Tôi đã từng leo núi thấp."
+  - key: ja.sentence.n4.u05.l03.k1
+    status: reviewed
+    source: ai
+    text: "昨日は頭が痛かったです。"
+    reading: "きのうはあたまがいたかったです。"
+    furigana: "昨日[きのう]は頭[あたま]が痛[いた]かったです。"
+    translationVi: "Hôm qua tôi bị đau đầu."
+  - key: ja.sentence.task.n4.u05.4
+    status: reviewed
+    source: ai
+    text: "京都へ行ったことがありません。写真を撮ったり、おいしい料理を食べたりしたいです。"
+    reading: "きょうとへいったことがありません。しゃしんをとったり、おいしいりょうりをたべたりしたいです。"
+    furigana: "京都[きょうと]へ行[い]ったことがありません。写真[しゃしん]を撮[と]ったり、おいしい料理[りょうり]を食[た]べたりしたいです。"
+    translationVi: "Tôi chưa từng đến Kyoto. Tôi muốn chụp ảnh, ăn món ngon, đại loại vậy."
 words:
   - key: ja.word.keiken
     status: reviewed
@@ -795,7 +832,7 @@ passages:
     title: "Cuối tuần của bạn"
     gist:
       - "Hai người kể cách mình nghỉ cuối tuần"
-      - "Hai người hẹn nhau đi bảo tàng"
+      - "Hai người hẹn nhau đi bảo tàng vào cuối tuần"
       - "Hai người học nấu ăn"
     question: "Ngày nghỉ Mai ở đâu?"
     answers:
@@ -813,10 +850,7 @@ passages:
     lesson: ja.n4.u05.l03
     kind: reading
     title: "Cách làm món trứng rán"
-    gist:
-      - "Cách làm một món đơn giản"
-      - "Cách chọn trứng ngon"
-      - "Bữa sáng ở quán ăn"
+    gist: ["Cách làm một món đơn giản", "Cách chọn trứng ngon ở cửa hàng", "Bữa sáng ở quán ăn"]
     question: "Khi nào thì rán trứng?"
     answers:
       - "Sau khi trộn với đường và muối"
@@ -833,10 +867,7 @@ passages:
     lesson: ja.n4.u05.l04
     kind: dialogue
     title: "Bạn bị ho"
-    gist:
-      - "Tanaka khuyên Mai về nghỉ"
-      - "Mai đi mua nhiệt kế"
-      - "Tanaka bị sốt"
+    gist: ["Tanaka khuyên Mai về nghỉ", "Mai đi mua nhiệt kế cho Tanaka", "Tanaka bị sốt"]
     question: "Mai sốt bao nhiêu độ?"
     answers:
       - "Ba mươi tám"

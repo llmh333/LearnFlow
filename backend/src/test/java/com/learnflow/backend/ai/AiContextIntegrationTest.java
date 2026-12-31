@@ -164,7 +164,8 @@ class AiContextIntegrationTest extends AbstractIntegrationTest {
         ArgumentCaptor<ConversationRequest> turn =
                 ArgumentCaptor.forClass(ConversationRequest.class);
         verify(aiProvider).continueConversation(turn.capture());
-        assertThat(turn.getValue().currentLevel()).isEqualTo("N5");
+        // With N5 done the learner stands in N4, though the talk is about an N5 unit (D65, D124).
+        assertThat(turn.getValue().currentLevel()).isEqualTo("N4");
         assertThat(turn.getValue().context())
                 .contains("Unit words:")
                 .contains("Grammar the learner has learned")

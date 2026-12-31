@@ -19,7 +19,7 @@ export interface QuizItem {
 
 /** Questions one lesson practice asks at most (a lesson is about ten minutes). */
 export const MAX_QUESTIONS = 10
-/** How many of them are about the lesson's grammar, when it teaches any (D114). */
+/** How many of them are about the lesson's grammar at least, when it teaches any (D114). */
 const GRAMMAR_QUESTIONS = 3
 
 /** Whether two meanings overlap, e.g. "sách" and "sách, gốc": never offer both. */
@@ -66,8 +66,8 @@ function wordItems(words: WordItem[], random: () => number): QuizItem[] {
 /**
  * The practice of a lesson: recognise every item it teaches (kana → romaji, word → meaning,
  * kanji → meaning, sentence → translation). Distractors come from the same lesson; a question
- * that would offer fewer than two options is left out. Up to three grammar questions ("pick the
- * missing part"), one per point first, always have a place. Mixed and capped at
+ * that would offer fewer than two options is left out. Every grammar point has a question ("pick the
+ * missing part"), three in all when the lesson teaches fewer. Mixed and capped at
  * {@link MAX_QUESTIONS}.
  */
 export function buildLessonQuiz(
@@ -120,7 +120,7 @@ export function buildLessonQuiz(
     ...clozes,
   ]
     .filter((q, i, list) => list.indexOf(q) === i)
-    .slice(0, GRAMMAR_QUESTIONS)
+    .slice(0, Math.max(GRAMMAR_QUESTIONS, asked.size))
     .map((q): QuizItem => ({
       key: `${q.grammarKey}:${q.sentence.key}`,
       kind: 'grammar',

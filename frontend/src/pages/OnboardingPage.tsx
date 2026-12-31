@@ -15,7 +15,6 @@ import {
 import { Button } from '@/components/ui/Button'
 import { useProfile, useUpdateProfile } from '@/hooks/useAccount'
 import { useLanguages } from '@/hooks/useLanguages'
-import { useCourseProgress } from '@/hooks/useLearning'
 import { COURSES, COURSES_BY_CODE, DAILY_TARGET_OPTIONS } from '@/lib/courses'
 import { cn } from '@/lib/cn'
 import { languageTraits } from '@/lib/languages'
@@ -25,7 +24,14 @@ type OnboardingStep = 1 | 2 | 3
 
 const LAST_STEP = 3
 
-type Start = 'NEW' | 'KNOWS_KANA' | 'KNOWS_N5'
+type Start = 'NEW' | 'KNOWS_KANA' | 'KNOWS_N5' | 'KNOWS_A1'
+
+const START_PATHS: Record<Start, string> = {
+  NEW: '/today',
+  KNOWS_KANA: '/placement',
+  KNOWS_N5: '/placement?course=ja.course.n5',
+  KNOWS_A1: '/placement?course=en.course.a1',
+}
 
 /** Where a learner starts (D32): the Kana course, or the kana placement test to skip it. */
 const START_OPTIONS: {
@@ -52,27 +58,18 @@ const START_OPTIONS: {
     pillColor:
       'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700',
   },
+  {
+    value: 'KNOWS_N5',
+    code: 'N4',
+    name: 'Đã học N5',
+    description:
+      'Làm bài kiểm tra 20 câu về từ, chữ Hán, ngữ pháp, nghe và đọc; đạt thì bỏ qua khoá N5 và học tiếp N4.',
+    pillColor:
+      'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-700',
+  },
 ]
 
-/**
- * Languages without kana start at unit 1 of their first course. The English placement test (D77)
- * is added with the A1 units it tests out of.
- */
-/**
- * "Already studied N5" (D32): a 15-question check skips the whole N5 course. Shown only once N5
- * has all its units (0–10) in the catalog, so a test never skips content that is not there.
- */
-const N5_UNITS = 11
-const KNOWS_N5_OPTION: (typeof START_OPTIONS)[number] = {
-  value: 'KNOWS_N5',
-  code: 'N4',
-  name: 'Đã học N5',
-  description:
-    'Làm bài kiểm tra 20 câu về từ, chữ Hán, ngữ pháp, nghe và đọc; đạt thì bỏ qua khoá N5 và học tiếp N4.',
-  pillColor:
-    'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-700',
-}
-
+/** English starts at A1 unit 1, or checks A1 as a whole and goes on to A2 (D124). */
 const SPACED_START_OPTIONS: typeof START_OPTIONS = [
   {
     value: 'NEW',
@@ -81,6 +78,14 @@ const SPACED_START_OPTIONS: typeof START_OPTIONS = [
     description: 'Học từ unit 1 của khoá A1: chào hỏi, giới thiệu bản thân, gia đình.',
     pillColor: START_OPTIONS[0].pillColor,
   },
+  {
+    value: 'KNOWS_A1',
+    code: 'A2',
+    name: 'Đã học A1',
+    description:
+      'Làm bài kiểm tra 20 câu về từ, ngữ pháp, nghe và đọc; đạt thì bỏ qua khoá A1 và học tiếp A2.',
+    pillColor: START_OPTIONS[1].pillColor,
+  },
 ]
 
 /** Chinese has no kana: it starts at HSK 1 unit 0 (Pinyin and tones). */
@@ -88,7 +93,8 @@ const ZH_START_OPTIONS: typeof START_OPTIONS = [
   {
     ...SPACED_START_OPTIONS[0],
     code: 'HSK 1',
-    description: 'Học từ unit 0 của khoá HSK 1: Pinyin, thanh điệu, rồi chào hỏi và gia đình.',
+    description:
+      'Học từ unit 0 của khoá HSK 1 (theo HSK 2.0): Pinyin, thanh điệu, rồi chào hỏi và gia đình.',
   },
 ]
 
@@ -118,16 +124,12 @@ export function OnboardingPage() {
 
   const activeCourse = COURSES_BY_CODE[language] ?? COURSES[0]
 
-  const n5 = useCourseProgress('ja.course.n5')
-  const n5Complete = (n5.data?.units.length ?? 0) >= N5_UNITS
   const startOptions =
-    language === 'ja' && n5Complete
-      ? [...START_OPTIONS, KNOWS_N5_OPTION]
-      : language === 'zh'
-        ? ZH_START_OPTIONS
-        : languageTraits(language).usesKana
-          ? START_OPTIONS
-          : SPACED_START_OPTIONS
+    language === 'zh'
+      ? ZH_START_OPTIONS
+      : languageTraits(language).usesKana
+        ? START_OPTIONS
+        : SPACED_START_OPTIONS
   const startOption = startOptions.find((option) => option.value === start) ?? startOptions[0]
 
   function handleSelectLanguage(code: string) {
@@ -153,14 +155,7 @@ export function OnboardingPage() {
       {
         onSuccess: () => {
           setOnboarded(true)
-          navigate(
-            startOption.value === 'KNOWS_KANA'
-              ? '/placement'
-              : startOption.value === 'KNOWS_N5'
-                ? '/placement?course=ja.course.n5'
-                : '/today',
-            { replace: true },
-          )
+          navigate(START_PATHS[startOption.value], { replace: true })
         },
       },
     )

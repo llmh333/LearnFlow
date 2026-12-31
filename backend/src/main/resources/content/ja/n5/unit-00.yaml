@@ -15,9 +15,9 @@ units:
       - 'Đọc được Katakana mở rộng như ティ, フォ trong từ mượn.'
     task:
       steps:
-        - 'Nghe rồi viết lại từng từ. Mỗi cặp chỉ khác nhau một nhịp.'
-        - 'Vỗ tay theo nhịp: おばさん (4 nhịp), おばあさん (5 nhịp), きて (2 nhịp), きって (3 nhịp).'
-        - 'Đọc to: がっこう, せんせい, パーティー, コーヒー.'
+        - "Nghe rồi viết lại từng từ. Mỗi cặp chỉ khác nhau một nhịp."
+        - "Nghe lại từng từ, vỗ tay theo nhịp và ghi số nhịp bạn đếm được."
+        - "Đọc to: がっこう, せんせい, パーティー, コーヒー."
       listen:
         - ja.sentence.task.n5.u00.1
         - ja.sentence.task.n5.u00.2
@@ -307,37 +307,37 @@ sentences:
     source: ai
     text: 'おばさん'
     reading: 'おばさん'
-    translationVi: 'cô, bác gái'
+    translationVi: "cô, bác gái (4 nhịp)"
   - key: ja.sentence.task.n5.u00.2
     status: reviewed
     source: ai
     text: 'おばあさん'
     reading: 'おばあさん'
-    translationVi: 'bà'
+    translationVi: "bà (5 nhịp)"
   - key: ja.sentence.task.n5.u00.3
     status: reviewed
     source: ai
     text: 'きて'
     reading: 'きて'
-    translationVi: 'hãy đến đây'
+    translationVi: "hãy đến đây (2 nhịp)"
   - key: ja.sentence.task.n5.u00.4
     status: reviewed
     source: ai
     text: 'きって'
     reading: 'きって'
-    translationVi: 'con tem'
+    translationVi: "con tem (3 nhịp)"
   - key: ja.sentence.task.n5.u00.5
     status: reviewed
     source: ai
     text: 'ビル'
     reading: 'ビル'
-    translationVi: 'toà nhà'
+    translationVi: "toà nhà (2 nhịp)"
   - key: ja.sentence.task.n5.u00.6
     status: reviewed
     source: ai
     text: 'ビール'
     reading: 'ビール'
-    translationVi: 'bia'
+    translationVi: "bia (3 nhịp)"
   - key: ja.sentence.task.n5.u00.7
     status: reviewed
     source: ai

@@ -255,6 +255,7 @@ public final class ContentBundle {
         Set<String> lessonKeys =
                 keys(p.units.stream().flatMap(u -> lessonsOf(u).stream()).toList(), LessonDef::key);
 
+        Set<String> assessed = keys(p.passages, PassageDef::lesson);
         for (UnitDef unit : p.units) {
             if (!courseKeys.contains(unit.course())) {
                 errors.add("unit " + unit.key() + ": " + missing + " course " + unit.course());
@@ -269,6 +270,12 @@ public final class ContentBundle {
                                         "unit " + unit.key() + ": " + missing + " sentence " + s));
             }
             for (LessonDef lesson : lessonsOf(unit)) {
+                if (lesson.items().isEmpty() && !assessed.contains(lesson.key())) {
+                    errors.add(
+                            "lesson "
+                                    + lesson.key()
+                                    + ": without items it needs a passage to assess (D123)");
+                }
                 for (String itemKey : lesson.items()) {
                     if (!itemKeys.contains(itemKey)) {
                         errors.add("lesson " + lesson.key() + ": " + missing + " item " + itemKey);
@@ -384,8 +391,8 @@ public final class ContentBundle {
             String lessonWhere = "lesson " + l.key();
             require(errors, lessonWhere, "title", l.title());
             require(errors, lessonWhere, "status", l.status());
-            if (l.items() == null || l.items().isEmpty()) {
-                errors.add(lessonWhere + ": items must not be empty");
+            if (l.items() == null) {
+                errors.add(lessonWhere + ": items is required");
             } else if (new HashSet<>(l.items()).size() != l.items().size()) {
                 errors.add(lessonWhere + ": lists the same item twice");
             }

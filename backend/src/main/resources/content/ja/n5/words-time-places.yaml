@@ -22,7 +22,7 @@ words:
     meaningsEn: ["minute (unit of time)"]
     partOfSpeech: [counter]
     level: n5
-    note: "Đổi âm tuỳ số: いっぷん, にふん, さんぷん, よんぷん."
+    note: "Đổi âm tuỳ số: いっぷん, にふん, さんぷん, よんぷん, ろっぷん, はっぷん, じゅっぷん."
   - key: ja.word.toki
     status: reviewed
     source: jmdict
@@ -287,6 +287,7 @@ words:
     written: ～年
     reading: ねん
     meaningsVi: ["năm …", "… năm"]
+    note: "4 năm đọc là よねん, không đọc よんねん. 9 năm đọc là きゅうねん hoặc くねん."
     meaningsEn: ["year", "counter for years (e.g. of an era), grades (e.g. school)"]
     partOfSpeech: [counter]
     level: n5
@@ -300,7 +301,7 @@ words:
     meaningsEn: ["nth day (of the month)", "counter for days"]
     partOfSpeech: [counter]
     level: n5
-    note: "Có cách đọc riêng: ngày 1–10 (ついたち, ふつか … とおか), 14 (じゅうよっか), 20 (はつか) và 24 (にじゅうよっか). 一日 đọc ついたち là ngày mùng 1, đọc いちにち là một ngày (thời lượng)."
+    note: "Có cách đọc riêng: ngày 1–10 (ついたち, ふつか … とおか), 14 (じゅうよっか), 20 (はつか) và 24 (にじゅうよっか). Ngày 19 và 29 đọc số 9 là く: じゅうくにち, にじゅうくにち. 一日 đọc ついたち là ngày mùng 1, đọc いちにち là một ngày (thời lượng)."
   - key: ja.word.kagetsu
     status: reviewed
     source: jmdict
@@ -308,6 +309,7 @@ words:
     written: ～か月
     reading: かげつ
     meaningsVi: ["… tháng (khoảng thời gian)"]
+    note: "Đổi âm tuỳ số: いっかげつ, ろっかげつ, はっかげつ, じゅっかげつ."
     meaningsEn: ["counter for months"]
     partOfSpeech: [counter]
     level: n5

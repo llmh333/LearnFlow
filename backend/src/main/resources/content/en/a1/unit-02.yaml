@@ -15,10 +15,13 @@ units:
       - 'Nói được mình hoặc người khác có gì với have/has: "I have a brother. She has a cat."'
     task:
       steps:
-        - 'Mark và Anna là hai anh em ruột. Mark là sinh viên. Anna là y tá và có một con mèo.'
-        - 'Giới thiệu Anna, rồi nói về anh trai của cô ấy.'
-        - 'Đổi lại: giới thiệu Mark, rồi nói về em gái của anh ấy.'
-        - 'Nói Anna có con vật gì.'
+        - "Nghe một người giới thiệu người thân. Đó là ai, làm nghề gì, có con vật gì?"
+        - "Mark và Anna là hai anh em ruột. Mark là sinh viên. Anna là y tá và có một con mèo."
+        - "Giới thiệu Anna, rồi nói về anh trai của cô ấy."
+        - "Đổi lại: giới thiệu Mark, rồi nói về em gái của anh ấy."
+        - "Nói Anna có con vật gì."
+      listen:
+        - en.sentence.task.a1.u02.4
       model:
         - en.sentence.task.a1.u02.1
         - en.sentence.task.a1.u02.2
@@ -45,6 +48,8 @@ units:
           - en.sentence.tatoeba-456443
           - en.sentence.tatoeba-1056859
           - en.sentence.my-father-is-a-doctor
+          - en.sentence.this-is-my-grandmother-and-this-is-my-grandfather
+          - en.sentence.this-is-my-son-and-this-is-my-daughter
       - key: en.a1.u02.l02
         title: Đây là bạn tôi
         status: reviewed
@@ -61,6 +66,8 @@ units:
           - en.sentence.tatoeba-555114
           - en.sentence.her-son-is-a-doctor
           - en.sentence.tatoeba-310274
+          - en.sentence.they-are-my-friends
+          - en.sentence.their-teacher-is-from-japan-his-name-is-ken
       - key: en.a1.u02.l03
         title: Họ thế nào?
         status: reviewed
@@ -341,6 +348,31 @@ sentences:
     source: ai
     text: Her husband is a doctor.
     translationVi: Chồng chị ấy là bác sĩ.
+  - key: en.sentence.this-is-my-grandmother-and-this-is-my-grandfather
+    status: reviewed
+    source: ai
+    text: "This is my grandmother, and this is my grandfather."
+    translationVi: "Đây là bà tôi, còn đây là ông tôi."
+  - key: en.sentence.this-is-my-son-and-this-is-my-daughter
+    status: reviewed
+    source: ai
+    text: "This is my son, and this is my daughter."
+    translationVi: "Đây là con trai tôi, còn đây là con gái tôi."
+  - key: en.sentence.they-are-my-friends
+    status: reviewed
+    source: ai
+    text: "They are my friends."
+    translationVi: "Họ là bạn của tôi."
+  - key: en.sentence.their-teacher-is-from-japan-his-name-is-ken
+    status: reviewed
+    source: ai
+    text: "Their teacher is from Japan. His name is Ken."
+    translationVi: "Giáo viên của họ đến từ Nhật Bản. Tên ông ấy là Ken."
+  - key: en.sentence.task.a1.u02.4
+    status: reviewed
+    source: ai
+    text: "This is my daughter. She is a teacher. She has a dog."
+    translationVi: "Đây là con gái tôi. Con bé là giáo viên. Con bé có một con chó."
 
 passages:
   - key: en.passage.a1.u02.l01
@@ -375,10 +407,7 @@ passages:
       - 'Mark giới thiệu gia đình mình'
       - 'Lan làm gì vào các ngày trong tuần'
     question: 'Điều gì đúng về Lan và Nam?'
-    answers:
-      - 'Cả hai là sinh viên'
-      - 'Cả hai là giáo viên'
-      - 'Cả hai đến từ nước Anh'
+    answers: ["Cả hai đang đi học", "Cả hai đang đi dạy", "Cả hai đến từ nước Anh"]
     status: reviewed
     source: ai
     lines:
@@ -418,10 +447,7 @@ passages:
       - 'Lan đưa chị đi khám bác sĩ'
       - 'Hai bạn chào nhau buổi sáng rồi tạm biệt'
     question: 'Ai làm bác sĩ?'
-    answers:
-      - 'Chồng của chị Lan'
-      - 'Chị của Lan'
-      - 'Con của chị Lan'
+    answers: ["Chồng của chị gái Lan", "Chị gái Lan", "Con của chị gái Lan"]
     status: reviewed
     source: ai
     lines:

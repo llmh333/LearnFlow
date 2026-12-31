@@ -13,15 +13,19 @@ units:
       - 'Mô tả được một nơi bằng các tính từ như safe, noisy, crowded, modern.'
     task:
       steps:
-        - 'Ba chuyến tàu. A: 10 đô la, chạy 2 tiếng. B: 10 đô la, chạy 3 tiếng. C: 20 đô la, chạy 1 tiếng.'
-        - 'So sánh giá của A với B, rồi của C với A.'
-        - 'Nói chuyến nào nhanh nhất.'
-        - 'Chọn một chuyến và giải thích bằng hai mẫu so sánh khác nhau.'
+        - "Ba chuyến tàu. A: 10 đô la, chạy 2 tiếng. B: 10 đô la, chạy 3 tiếng. C: 20 đô la, chạy 1 tiếng."
+        - "So sánh giá của A với B, rồi của C với A."
+        - "Nói chuyến nào nhanh nhất."
+        - "Chọn một chuyến và giải thích bằng hai mẫu so sánh khác nhau."
+        - "Nghe về chuyến D. Nếu bạn ít tiền và không vội thì chọn D hay A? Giải thích."
+      listen:
+        - en.sentence.task.a2.u03.5
       model:
         - en.sentence.task.a2.u03.1
         - en.sentence.task.a2.u03.2
         - en.sentence.task.a2.u03.3
         - en.sentence.task.a2.u03.4
+        - en.sentence.task.a2.u03.6
     status: reviewed
     lessons:
       - key: en.a2.u03.l01
@@ -44,6 +48,8 @@ units:
           - en.sentence.mark-has-a-big-room
           - en.sentence.his-room-is-noisier-than-my-room
           - en.sentence.i-like-my-room
+          - en.sentence.the-train-is-quick-but-the-bus-is-slow
+          - en.sentence.the-market-is-noisy
       - key: en.a2.u03.l02
         title: Nơi nào tốt hơn?
         status: reviewed
@@ -60,6 +66,7 @@ units:
           - en.sentence.your-bag-is-better-than-my-bag
           - en.sentence.which-hotel-is-more-comfortable
           - en.sentence.this-one-is-more-convenient
+          - en.sentence.this-city-is-safe
       - key: en.a2.u03.l03
         title: Nhất trong nhóm
         status: reviewed
@@ -123,6 +130,7 @@ units:
           - en.sentence.he-is-not-as-smart-as-my-sister
           - en.sentence.my-sister-is-kind-and-very-shy
           - en.sentence.my-father-is-the-funniest-in-my-family
+          - en.sentence.my-brother-is-tall-and-thin
       - key: en.a2.u03.l06
         title: Tả đồ vật và sự việc
         status: reviewed
@@ -148,6 +156,8 @@ units:
           - en.sentence.no-it-is-not-as-heavy-as-that-bag
           - en.sentence.is-the-road-long
           - en.sentence.yes-it-is-the-longest-road-in-the-village
+          - en.sentence.this-game-is-easy
+          - en.sentence.the-price-is-high-but-the-food-is-good
 
 grammar:
   - key: en.grammar.comparative
@@ -168,6 +178,10 @@ grammar:
       - en.sentence.the-train-is-quicker-than-the-bus
       - en.sentence.my-room-is-quieter-than-your-room
       - en.sentence.this-hotel-is-more-comfortable-than-that-hotel
+    clozes:
+      - "The train is [quicker|quick|quickest|more quick] than the bus."
+      - "My room is quieter [than|as|that|of] your room."
+      - "This hotel is [more comfortable|comfortabler|most comfortable|comfortable] than that hotel."
   - key: en.grammar.superlative
     status: reviewed
     source: ai
@@ -198,6 +212,10 @@ grammar:
       - en.sentence.my-room-is-as-quiet-as-your-room
       - en.sentence.this-street-is-not-as-crowded-as-the-market
       - en.sentence.the-bike-is-as-quick-as-the-bus
+    clozes:
+      - "My room is [as quiet as|quieter than|as quiet than|quiet as] your room."
+      - "This street is [not as crowded as|as crowded as|more crowded than|not crowded than] the market."
+      - "The bike is as [quick|quicker|quickest|more quick] as the bus."
 
 sentences:
   - key: en.sentence.task.a2.u03.1
@@ -293,8 +311,8 @@ sentences:
   - key: en.sentence.the-road-is-more-dangerous-than-the-street
     status: reviewed
     source: ai
-    text: The road is more dangerous than the street.
-    translationVi: Con đường nguy hiểm hơn con phố.
+    text: "This road is more dangerous than that road."
+    translationVi: "Con đường này nguy hiểm hơn con đường kia."
   - key: en.sentence.which-is-more-convenient
     status: reviewed
     source: ai
@@ -354,17 +372,17 @@ sentences:
     status: reviewed
     source: ai
     text: My city is old and modern.
-    translationVi: Thành phố tôi vừa cũ vừa hiện đại.
+    translationVi: "Thành phố tôi vừa cổ kính vừa hiện đại."
   - key: en.sentence.the-market-is-the-most-popular-in-the-city
     status: reviewed
     source: ai
-    text: The market is the most popular in the city.
-    translationVi: Chợ được ưa chuộng nhất thành phố.
+    text: "It has the most popular market in the country."
+    translationVi: "Thành phố có khu chợ được ưa chuộng nhất cả nước."
   - key: en.sentence.the-street-is-the-noisiest
     status: reviewed
     source: ai
-    text: The street is the noisiest.
-    translationVi: Con phố là nơi ồn nhất.
+    text: "The street near the market is the noisiest."
+    translationVi: "Con phố gần chợ là nơi ồn nhất."
   - key: en.sentence.my-room-is-as-quiet-as-your-room
     status: reviewed
     source: ai
@@ -530,6 +548,46 @@ sentences:
     source: ai
     text: Yes. It is the longest road in the village.
     translationVi: Có. Đó là con đường dài nhất trong làng.
+  - key: en.sentence.the-train-is-quick-but-the-bus-is-slow
+    status: reviewed
+    source: ai
+    text: "The train is quick, but the bus is slow."
+    translationVi: "Tàu hỏa nhanh, còn xe buýt thì chậm."
+  - key: en.sentence.the-market-is-noisy
+    status: reviewed
+    source: ai
+    text: "The market is noisy."
+    translationVi: "Khu chợ ồn ào."
+  - key: en.sentence.this-city-is-safe
+    status: reviewed
+    source: ai
+    text: "This city is safe."
+    translationVi: "Thành phố này an toàn."
+  - key: en.sentence.my-brother-is-tall-and-thin
+    status: reviewed
+    source: ai
+    text: "My brother is tall and thin."
+    translationVi: "Anh trai tôi cao và gầy."
+  - key: en.sentence.task.a2.u03.5
+    status: reviewed
+    source: ai
+    text: "Train D is cheaper than train A, but it is slower."
+    translationVi: "Tàu D rẻ hơn tàu A, nhưng chậm hơn."
+  - key: en.sentence.task.a2.u03.6
+    status: reviewed
+    source: ai
+    text: "Train D is slower, but it is cheaper. I want train D."
+    translationVi: "Tàu D chậm hơn nhưng rẻ hơn. Tôi chọn tàu D."
+  - key: en.sentence.the-price-is-high-but-the-food-is-good
+    status: reviewed
+    source: ai
+    text: "The price is high, but the food is good."
+    translationVi: "Giá cao nhưng đồ ăn ngon."
+  - key: en.sentence.this-game-is-easy
+    status: reviewed
+    source: ai
+    text: "This game is easy."
+    translationVi: "Trò chơi này dễ."
 
 passages:
   - key: en.passage.a2.u03.l01

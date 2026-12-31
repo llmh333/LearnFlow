@@ -521,6 +521,29 @@ class LearningIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void passingTheN5PlacementTest_movesTheLearnerToN4_notBackToKana() {
+        String token = register();
+
+        client().post()
+                .uri("/api/v1/learning/courses/ja.course.n5/test-out")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("score", 79))
+                .exchange()
+                .expectStatus()
+                .isOk();
+        assertThat(today(token).courseKey()).isEqualTo("ja.course.kana");
+
+        client().post()
+                .uri("/api/v1/learning/courses/ja.course.n5/test-out")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(Map.of("score", 90))
+                .exchange()
+                .expectStatus()
+                .isOk();
+        assertThat(today(token).courseKey()).isEqualTo("ja.course.n4");
+    }
+
+    @Test
     void passingTheKanaPlacementTest_movesTheLearnerToN5_andShowsKanaCanDo() {
         String token = register();
 

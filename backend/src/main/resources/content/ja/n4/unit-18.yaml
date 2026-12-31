@@ -15,6 +15,9 @@ units:
         - "Bạn gặp khách hàng lần đầu. Chào khiêm nhường: tên và nước bạn đến."
         - "Đồng nghiệp hỏi giám đốc còn ở công ty không. Nói giám đốc đã về rồi (tôn trọng)."
         - "Đề nghị xách hành lý giúp khách."
+        - "Nghe nhân viên khách sạn nói với bạn. Ai làm việc gì?"
+      listen:
+        - ja.sentence.task.n4.u18.4
       model:
         - ja.sentence.task.n4.u18.1
         - ja.sentence.task.n4.u18.2
@@ -103,7 +106,6 @@ units:
           - ja.word.moushiwakearimasen
           - ja.word.gozaimasu
           - ja.kanji.場
-          - ja.kanji.死
           - ja.grammar.o-shimasu
           - ja.grammar.de-gozaimasu
           - ja.sentence.n4.u18.l04.1
@@ -136,6 +138,8 @@ grammar:
     examples:
       - ja.sentence.n4.u18.l02.1
       - ja.sentence.n4.u18.l02.2
+    clozes:
+      - "部長はもうお帰り[になりました|しました|いたしました|にしました]。"
   - key: ja.grammar.o-kudasai
     status: reviewed
     source: ai
@@ -147,6 +151,10 @@ grammar:
       - ja.sentence.n4.u18.l02.3
       - ja.sentence.n4.u18.l02.4
       - ja.sentence.n4.u18.l02.5
+    clozes:
+      - "少々[お待ちください|お待ってください|ご待ちください|お待ちします]。"
+      - "この用紙にお名前を[ご記入ください|お記入ください|ご記入します|ご記入になります]。"
+      - "エレベーターを[ご利用ください|お利用ください|ご利用します|ご利用いたします]。"
   - key: ja.grammar.kenjougo-toku
     status: reviewed
     source: ai
@@ -170,6 +178,10 @@ grammar:
       - ja.sentence.n4.u18.l04.1
       - ja.sentence.n4.u18.l04.2
       - ja.sentence.n4.u18.l04.3
+    clozes:
+      - "駅まで[お送りします|お送りになります|お送りください|送ってくださいます]。"
+      - "会場を[ご案内します|お案内します|ご案内ください|ご案内になります]。"
+      - "日程はメールで[お知らせします|お知らせください|お知らせになります|ご知らせします]。"
   - key: ja.grammar.de-gozaimasu
     status: reviewed
     source: ai
@@ -268,10 +280,10 @@ sentences:
   - key: ja.sentence.n4.u18.l01.p3
     status: reviewed
     source: ai
-    text: "はい、もうすぐ来ます。新しい商品をご覧になりましたか。"
-    reading: "はい、もうすぐきます。あたらしいしょうひんをごらんになりましたか。"
-    furigana: "はい、もうすぐ来[き]ます。新[あたら]しい商品[しょうひん]をご覧[らん]になりましたか。"
-    translationVi: "Vâng, sắp đến rồi ạ. Ngài đã xem sản phẩm mới chưa ạ?"
+    text: "すみません。鈴木はまだ来ていませんが、もうすぐ来ます。新しい商品をご覧になりましたか。"
+    reading: "すみません。すずきはまだきていませんが、もうすぐきます。あたらしいしょうひんをごらんになりましたか。"
+    furigana: "すみません。鈴木[すずき]はまだ来[き]ていませんが、もうすぐ来[き]ます。新[あたら]しい商品[しょうひん]をご覧[らん]になりましたか。"
+    translationVi: "Xin lỗi ngài, Suzuki chưa đến nhưng sắp đến rồi ạ. Ngài đã xem sản phẩm mới chưa ạ?"
   - key: ja.sentence.n4.u18.l01.p4
     status: reviewed
     source: ai
@@ -531,6 +543,13 @@ sentences:
     reading: "はい、およびします。ロビーでおまちください。"
     furigana: "はい、お呼[よ]びします。ロビーでお待[ま]ちください。"
     translationVi: "Vâng, tôi gọi ngay ạ. Mời quý khách đợi ở sảnh."
+  - key: ja.sentence.task.n4.u18.4
+    status: reviewed
+    source: ai
+    text: "お茶は私がお入れします。こちらでお待ちください。"
+    reading: "おちゃはわたしがおいれします。こちらでおまちください。"
+    furigana: "お茶[ちゃ]は私[わたし]がお入[い]れします。こちらでお待[ま]ちください。"
+    translationVi: "Trà để tôi pha ạ. Mời quý khách đợi ở đây."
 words:
   - key: ja.word.kaigishitsu
     status: reviewed
@@ -630,7 +649,7 @@ words:
     sourceRef: "1546290"
     written: 用紙
     reading: ようし
-    meaningsVi: ["mẫu giấy", "tờ đơn"]
+    meaningsVi: ["giấy in sẵn để điền", "tờ đơn"]
     meaningsEn: ["blank form"]
     partOfSpeech: [noun]
     level: n4

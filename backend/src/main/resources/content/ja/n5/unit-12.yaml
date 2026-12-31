@@ -9,10 +9,13 @@ units:
       - "Tự giới thiệu được tên, tuổi và sở thích: 「私の名前はマイです」「二十歳です」."
     task:
       steps:
-        - 'Tự giới thiệu tên và nói bạn học tiếng Nhật ở đâu.'
-        - 'Bạn không hiểu một từ. Hỏi giáo viên nghĩa của từ đó.'
-        - 'Giáo viên nói nhanh quá. Nhờ nói lại lần nữa.'
-        - 'Kể với bạn bè rằng bạn đã hỏi giáo viên.'
+        - "Tự giới thiệu tên và nói bạn học tiếng Nhật ở đâu."
+        - "Bạn không hiểu một từ. Hỏi giáo viên nghĩa của từ đó."
+        - "Giáo viên nói nhanh quá. Nhờ nói lại lần nữa."
+        - "Kể với bạn bè rằng bạn đã hỏi giáo viên."
+        - "Nghe cô giáo báo với lớp. Khi nào kiểm tra, và kiểm tra chữ ở trang nào?"
+      listen:
+        - ja.sentence.task.n5.u12.6
       model:
         - ja.sentence.task.n5.u12.1
         - ja.sentence.task.n5.u12.2
@@ -450,7 +453,7 @@ sentences:
     text: "母に英語を習いました。"
     reading: "ははにえいごをならいました。"
     furigana: "母[はは]に英語[えいご]を習[なら]いました。"
-    translationVi: "Tôi học tiếng Anh từ mẹ."
+    translationVi: "Tôi đã học tiếng Anh từ mẹ."
   - key: ja.sentence.suugaku-no-shukudai-wa-muzukashii-desu
     status: reviewed
     source: learnflow
@@ -654,3 +657,10 @@ sentences:
     reading: "わたしのしゅみはりょこうです。"
     furigana: "私[わたし]の趣味[しゅみ]は旅行[りょこう]です。"
     translationVi: "Sở thích của tôi là du lịch."
+  - key: ja.sentence.task.n5.u12.6
+    status: reviewed
+    source: ai
+    text: "明日は漢字のテストがあります。九十ページの漢字です。"
+    reading: "あしたはかんじのテストがあります。きゅうじゅうページのかんじです。"
+    furigana: "明日[あした]は漢字[かんじ]のテストがあります。九十[きゅうじゅう]ページの漢字[かんじ]です。"
+    translationVi: "Ngày mai có bài kiểm tra chữ Hán. Kiểm tra chữ Hán ở trang chín mươi."

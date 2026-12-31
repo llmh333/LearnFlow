@@ -66,7 +66,7 @@ sentences:
 passages:                         # hội thoại / bài đọc của một bài (D44)
   - key: ja.passage.n5.u02.l01
     lesson: ja.n5.u02.l01         # passage tự trỏ tới bài; mỗi bài tối đa một passage
-    kind: dialogue                # dialogue | reading
+    kind: dialogue                # dialogue | reading | listening (nghe trước, D122)
     title: Trong lớp học
     gist: [Hỏi tên đồ vật, Mua đồ, Hẹn nhau]     # ý chính; đáp án đúng đứng đầu, app tự trộn
     question: Mai hỏi về cái gì?                 # một chi tiết, đi cùng answers
@@ -82,9 +82,9 @@ passages:                         # hội thoại / bài đọc của một bài
 | `kana` | `character` (1–2 chữ đúng bảng), `script` (`hiragana`/`katakana`), `romaji` (a–z), `group` (`basic`/`dakuten`/`handakuten`/`yoon`), `row`, `position` | |
 | `words` | `reading` (đúng luật ngôn ngữ: `ja` chỉ kana), `meaningsVi` (≥ 1) | `written`, `meaningsEn`, `partOfSpeech`, `level` (cấp của ngôn ngữ, viết thường: `n5`), `note`, `examples`, `sourceRef` |
 | `characters` | `character` (đúng 1 chữ Hán: kanji/hán tự), `meaningsVi` (≥ 1) | `hanViet` (âm Hán Việt, viết hoa), `meaningsEn`, `readings` (`{on: [...], kun: [...]}` với `ja`; `pinyin` với `zh`; okurigana trong ngoặc: `まな(ぶ)`), `strokeCount`, `level`, `sourceRef` |
-| `grammar` | `pattern`, `explanationVi` | `meaningVi`, `level`, `examples` |
+| `grammar` | `pattern`, `explanationVi` | `meaningVi`, `level`, `examples`, `clozes` |
 | `sentences` | `text`, `translationVi` | `reading`, `furigana`, `translationEn`, `sourceRef`, `sourceAuthor` (bắt buộc với Tatoeba) |
-| `passages` | `lesson`, `kind`, `title`, `lines` (≥ 1, mỗi dòng có `sentence`; `speaker` bắt buộc với `dialogue`, cấm với `reading`) | |
+| `passages` | `lesson`, `kind`, `title`, `lines` (≥ 1, mỗi dòng có `sentence`; `speaker` bắt buộc với `dialogue`, cấm với `reading`, tuỳ ý với `listening`) | |
 
 **Furigana (D45):** viết cách đọc trong ngoặc vuông ngay sau cụm chữ cần chú thích: `先生[せんせい]はあそこよ。`,
 `食[た]べる`, `CD[シーディー]`. Cụm được chú thích là dãy chữ liền trước `[` không phải kana, khoảng trắng hay dấu câu
@@ -98,6 +98,20 @@ Câu chỉ có kana không cần `furigana`.
 
 **Câu hỏi đọc hiểu (D115):** mọi passage đều có `gist`, `question`, `answers`, viết bằng tiếng Việt (test CI kiểm). Trả
 lời được chỉ từ bài đọc; mỗi phương án sai phải sai rõ ràng theo bài đọc, và đáp án đúng không được luôn dài nhất.
+
+**Câu điền khuyết viết sẵn (D122):** `clozes` của một mẫu ngữ pháp là danh sách câu ví dụ có phần cần giấu trong ngoặc
+vuông, đáp án đúng đứng đầu: `"本を[読んで|読みて|読って|読いて]ください。"`. Bỏ ngoặc phải ra đúng `text` của một câu trong
+`examples` (test CI kiểm); từ 3 phương án trở lên, khác nhau. Câu viết sẵn được dùng thay câu app tự sinh từ `pattern`.
+Bắt buộc khi `pattern` không có phần cố định để giấu; nên viết cho mẫu mà cái khó là chia động từ chứ không phải trợ từ.
+Học viên thấy cả bản dịch, nên phương án sai phải sai ngữ pháp hoặc khác nghĩa rõ ràng so với bản dịch đó.
+
+**Đoạn nghe (D122):** passage `listening` ở phần Nghe của bài: học viên nghe, trả lời `gist` và `question`, rồi mới thấy
+chữ. Dùng cho bài đánh giá, với câu chưa xuất hiện ở đâu khác.
+
+**Chương đánh giá cuối khoá (D123):** chương cuối của mỗi khoá gồm bài có `items: []` và một passage (hai `listening`, hai
+`reading`). Bài không có mục nào chỉ hợp lệ khi có passage; điểm của bài là điểm trung bình các phần kỹ năng. Câu có key
+`<lang>.sentence.final.<cấp>.<bài>.<số>`, không dùng lại ở bài nào khác; chỉ dùng từ và ngữ pháp đã dạy trong khoá. Thêm
+chương mới vào khoá thì đặt trước chương này.
 
 **Nhiệm vụ cuối chương (D115):** mọi unit đều có `task` (test CI kiểm). Tình huống và dữ kiện phải mới, không chép lại
 bài đã học; đủ dữ kiện để làm mà không phải đoán; chỉ dùng từ và ngữ pháp đã dạy tới hết unit. Câu riêng của nhiệm vụ

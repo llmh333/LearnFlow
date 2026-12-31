@@ -247,6 +247,27 @@ class LearningServiceTest {
     }
 
     @Test
+    void completeAssessment_isNotHeldByTheDailyNewItemLimit() {
+        when(srsService.newCardsToday(1L)).thenReturn(10L);
+        when(curriculumService.getLessonContent("l11"))
+                .thenReturn(
+                        new LessonContentResponse(
+                                11L,
+                                "l11",
+                                "l11",
+                                "ja.kana.u01",
+                                COURSE,
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                List.of(),
+                                null));
+
+        assertThat(service().completeLesson(1L, "l11", 90, 60).score()).isEqualTo(90);
+    }
+
+    @Test
     void completeLessonAgain_keepsBestScoreWithoutNewCardsOrLimitCheck() {
         service().completeLesson(1L, "l11", 90, 60);
         when(srsService.newCardsToday(1L)).thenReturn(99L);
@@ -439,6 +460,40 @@ class LearningServiceTest {
         assertThat(service().getCourseTest(1L, COURSE).lessons())
                 .extracting(LessonContentResponse::key)
                 .containsExactly("l12", "l21");
+    }
+
+    @Test
+    void courseTest_keepsTheClosingAssessmentUnseen() {
+        CourseResponse course = curriculumService.getCourse(COURSE);
+        LessonSummaryResponse assessment =
+                new LessonSummaryResponse(31L, "l31", 1, "l31", ContentStatus.DRAFT, 0);
+        List<UnitResponse> units = new ArrayList<>(course.units());
+        units.add(
+                new UnitResponse(
+                        3L,
+                        "ja.kana.u03",
+                        3,
+                        "Unit 3",
+                        null,
+                        List.of(),
+                        ContentStatus.DRAFT,
+                        List.of(assessment)));
+        when(curriculumService.getCourse(COURSE))
+                .thenReturn(
+                        new CourseResponse(
+                                100L,
+                                COURSE,
+                                "ja",
+                                null,
+                                "Kana",
+                                null,
+                                ContentStatus.DRAFT,
+                                units));
+
+        assertThat(service().getCourseTest(1L, COURSE).lessons())
+                .extracting(LessonContentResponse::key)
+                .doesNotContain("l31")
+                .hasSize(3);
     }
 
     @Test

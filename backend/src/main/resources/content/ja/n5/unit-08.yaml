@@ -9,10 +9,14 @@ units:
       - "Hỏi và chỉ được vị trí: 「銀行はどこにありますか」「駅の隣にあります」."
     task:
       steps:
-        - 'Phòng A: con mèo ở trên ghế, chiếc hộp ở dưới bàn.'
-        - 'Phòng B: con mèo ở trong hộp, chiếc hộp ở trên bàn.'
-        - 'Tả từng phòng để người nghe nhận ra đó là phòng nào.'
-        - 'Hỏi ngược lại xem chiếc hộp ở đâu.'
+        - "Phòng A: con mèo ở trên ghế, chiếc hộp ở dưới bàn."
+        - "Phòng B: con mèo ở trong hộp, chiếc hộp ở trên bàn."
+        - "Tả từng phòng để người nghe nhận ra đó là phòng nào."
+        - "Hỏi ngược lại xem chiếc hộp ở đâu."
+        - "Nghe tả phòng C rồi vẽ lại: con mèo và quyển sách ở đâu?"
+      listen:
+        - ja.sentence.task.n5.u08.6
+        - ja.sentence.task.n5.u08.7
       model:
         - ja.sentence.task.n5.u08.1
         - ja.sentence.task.n5.u08.2
@@ -83,14 +87,16 @@ units:
           - ja.kanji.南
           - ja.kanji.北
           - ja.kanji.間
+          - ja.sentence.hako-no-naka-ni-neko-ga-imasu
+          - ja.sentence.tsukue-no-ue-ni-hon-ga-arimasu
+          - ja.sentence.heya-no-soto-ni-inu-ga-imasu
 grammar:
   - key: ja.grammar.aru-iru
     status: reviewed
     source: ai
     pattern: Nơi chốn に N が あります／います
     meaningVi: Ở nơi chốn có N
-    explanationVi: >-
-      Nói "có" một vật hoặc một sinh vật ở một nơi: 机の上に本があります (có sách trên bàn). Với đồ vật và cây cối dùng あります (phủ định ありません); với người và động vật dùng います (phủ định いません). Nơi chốn + に đứng trước, vật được nói đến + が đứng sau. Không dùng một động từ cho cả hai: 猫があります là sai. Hỏi: 部屋に猫がいますか。 Trả lời: 猫がいます／いません.
+    explanationVi: "Nói \"có\" một vật hoặc một sinh vật ở một nơi: 机の上に本があります (có sách trên bàn). Với đồ vật và cây cối dùng あります (phủ định ありません); với người và động vật dùng います (phủ định いません). Nơi chốn + に đứng trước, vật được nói đến + が đứng sau. Không dùng một động từ cho cả hai: 猫があります là sai. Hỏi: 部屋に猫がいますか。 Trả lời: はい、います／いいえ、いません. Câu phủ định thường dùng は thay cho が: 部屋に猫はいません."
     level: n5
     examples:
       - ja.sentence.tsukue-no-ue-ni-hon-ga-arimasu
@@ -180,16 +186,16 @@ sentences:
   - key: ja.sentence.heya-ni-neko-ga-imasen
     status: reviewed
     source: learnflow
-    text: 部屋に猫がいません。
-    reading: へやにねこがいません。
-    furigana: 部屋[へや]に猫[ねこ]がいません。
-    translationVi: Trong phòng không có con mèo.
+    text: "部屋に猫はいません。"
+    reading: "へやにねこはいません。"
+    furigana: "部屋[へや]に猫[ねこ]はいません。"
+    translationVi: "Trong phòng không có mèo."
   - key: ja.sentence.isu-no-ue-ni-kasa-ga-arimasen
     status: reviewed
     source: learnflow
-    text: 椅子の上に傘がありません。
-    reading: いすのうえにかさがありません。
-    furigana: 椅子[いす]の上[うえ]に傘[かさ]がありません。
+    text: "椅子の上に傘はありません。"
+    reading: "いすのうえにかさはありません。"
+    furigana: "椅子[いす]の上[うえ]に傘[かさ]はありません。"
     translationVi: Trên ghế không có ô.
   - key: ja.sentence.kasa-wa-doko-ni-arimasu-ka
     status: reviewed
@@ -229,10 +235,10 @@ sentences:
   - key: ja.sentence.neko-ga-imasu
     status: reviewed
     source: learnflow
-    text: 猫がいます。
-    reading: ねこがいます。
-    furigana: 猫[ねこ]がいます。
-    translationVi: Có một con mèo.
+    text: "はい、猫がいます。"
+    reading: "はい、ねこがいます。"
+    furigana: "はい、猫[ねこ]がいます。"
+    translationVi: "Vâng, có một con mèo."
   - key: ja.sentence.eki-no-mae-ni-mise-ga-arimasu
     status: reviewed
     source: learnflow
@@ -303,6 +309,20 @@ sentences:
     reading: えきのまえにあります。
     furigana: 駅[えき]の前[まえ]にあります。
     translationVi: Ở phía trước ga.
+  - key: ja.sentence.task.n5.u08.6
+    status: reviewed
+    source: ai
+    text: "猫は机の下にいます。"
+    reading: "ねこはつくえのしたにいます。"
+    furigana: "猫[ねこ]は机[つくえ]の下[した]にいます。"
+    translationVi: "Con mèo ở dưới bàn."
+  - key: ja.sentence.task.n5.u08.7
+    status: reviewed
+    source: ai
+    text: "本は椅子の上にあります。"
+    reading: "ほんはいすのうえにあります。"
+    furigana: "本[ほん]は椅子[いす]の上[うえ]にあります。"
+    translationVi: "Quyển sách ở trên ghế."
 # N5 Unit 8 (có, ở và vị trí). AI-drafted, content-reviewer checked; reviewed by AI only (D94).
 # Words: JMdict (n5-n4-remaining.words.tsv).
 words:

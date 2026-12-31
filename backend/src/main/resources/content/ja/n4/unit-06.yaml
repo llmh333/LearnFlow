@@ -15,6 +15,9 @@ units:
         - "Nhắn tin cho bạn thân: hỏi bạn ấy tối nay có rảnh không (thể thường)."
         - "Bạn ấy hỏi vì sao hôm qua bạn không đến. Giải thích rằng bạn bị đau đầu."
         - "Nói với thầy giáo (lịch sự) rằng bạn nghĩ bài kiểm tra khó."
+        - "Nghe bạn thân trả lời lời mời. Bạn ấy có đi không, vì sao?"
+      listen:
+        - ja.sentence.task.n4.u06.4
       model:
         - ja.sentence.task.n4.u06.1
         - ja.sentence.task.n4.u06.2
@@ -113,6 +116,7 @@ units:
           - ja.sentence.n4.u06.l04.3
           - ja.sentence.n4.u06.l04.4
           - ja.sentence.n4.u06.l04.5
+          - ja.sentence.n4.u06.l04.k1
       - key: ja.n4.u06.l05
         title: "Vì sao thế?"
         status: reviewed
@@ -146,6 +150,10 @@ grammar:
       - ja.sentence.n4.u06.l01.1
       - ja.sentence.n4.u06.l01.2
       - ja.sentence.n4.u06.l01.3
+    clozes:
+      - "明日、映画を[見る|見た|見て|見なかった]？"
+      - "昨日、学校へ[行かなかった|行かない|行った|行く]。"
+      - "僕も一緒に[行く|行かない|行った|行かなかった]よ。"
   - key: ja.grammar.futsuukei-adj
     status: reviewed
     source: ai
@@ -157,6 +165,8 @@ grammar:
       - ja.sentence.n4.u06.l02.1
       - ja.sentence.n4.u06.l02.2
       - ja.sentence.n4.u06.l02.3
+    clozes:
+      - "この味、[好きじゃない|好きくない|好きない|好きだった]。"
   - key: ja.grammar.kedo
     status: reviewed
     source: ai
@@ -167,6 +177,9 @@ grammar:
     examples:
       - ja.sentence.n4.u06.l02.4
       - ja.sentence.n4.u06.l02.5
+    clozes:
+      - "この店は高い[けど|から|と|まで]、おいしいよ。"
+      - "行きたい[けど|から|と|まで]、時間がない。"
   - key: ja.grammar.to-omoimasu
     status: reviewed
     source: ai
@@ -188,6 +201,9 @@ grammar:
     examples:
       - ja.sentence.n4.u06.l03.4
       - ja.sentence.n4.u06.l03.5
+    clozes:
+      - "明日は[晴れるでしょう|晴れました|晴れてください|晴れましょう]。"
+      - "山の上は[寒いでしょう|寒かったです|寒くないです|寒いですか]。"
   - key: ja.grammar.to-iimasu-inyou
     status: reviewed
     source: ai
@@ -210,6 +226,10 @@ grammar:
       - ja.sentence.n4.u06.l05.1
       - ja.sentence.n4.u06.l05.2
       - ja.sentence.n4.u06.l05.3
+    clozes:
+      - "どうして[泣いているんですか|泣いてください|泣いていましょうか|泣いてもいいですか]。"
+      - "友達とけんか[したんです|したいんです|するんですか|したなんです]。"
+      - "今日は母の誕生日[なんです|んです|だんです|のんです]。"
 sentences:
   - key: ja.sentence.task.n4.u06.1
     status: reviewed
@@ -602,6 +622,20 @@ sentences:
     reading: "いいえ。でも、あやまったほうがいいですよ。"
     furigana: "いいえ。でも、謝[あやま]ったほうがいいですよ。"
     translationVi: "Không. Nhưng bạn nên xin lỗi."
+  - key: ja.sentence.n4.u06.l04.k1
+    status: reviewed
+    source: ai
+    text: "マイさんは肉を食べないと言っていました。"
+    reading: "マイさんはにくをたべないといっていました。"
+    furigana: "マイさんは肉[にく]を食[た]べないと言[い]っていました。"
+    translationVi: "Mai nói là không ăn thịt."
+  - key: ja.sentence.task.n4.u06.4
+    status: reviewed
+    source: ai
+    text: "明日のパーティーは行かない。仕事があるんだ。"
+    reading: "あしたのパーティーはいかない。しごとがあるんだ。"
+    furigana: "明日[あした]のパーティーは行[い]かない。仕事[しごと]があるんだ。"
+    translationVi: "Tiệc ngày mai mình không đi. Mình có việc phải làm."
 words:
   - key: ja.word.boku
     status: reviewed
@@ -1039,10 +1073,7 @@ passages:
     lesson: ja.n4.u06.l02
     kind: dialogue
     title: "Giấc mơ lạ"
-    gist:
-      - "Mai kể về giấc mơ của mình"
-      - "Mai kể về chuyến bay"
-      - "Mai kể về một bộ phim"
+    gist: ["Mai kể về giấc mơ của mình", "Mai kể về chuyến bay", "Mai kể về một bộ phim mới xem"]
     question: "Mai thấy giấc mơ thế nào?"
     answers:
       - "Vui nhưng hơi sợ"
@@ -1081,13 +1112,10 @@ passages:
     title: "Nhắn lại với giám đốc"
     gist:
       - "Suzuki báo vắng mặt và Mai nhắn lại"
-      - "Giám đốc huỷ cuộc họp"
+      - "Giám đốc huỷ cuộc họp vì Suzuki vắng mặt"
       - "Suzuki xin đổi giờ họp"
-    question: "Ai chưa biết tin này?"
-    answers:
-      - "Giám đốc"
-      - "Tanaka"
-      - "Mai"
+    question: "Mai chưa báo tin Suzuki vắng mặt cho ai?"
+    answers: ["Giám đốc", "Tanaka", "Suzuki"]
     status: reviewed
     source: ai
     lines:

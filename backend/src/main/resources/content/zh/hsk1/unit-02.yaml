@@ -12,10 +12,13 @@ units:
       - 'Hỏi và gọi được tên đồ vật: 这是什么？这是书。'
     task:
       steps:
-        - 'Nhà bạn có hai người, bạn và mẹ. Giới thiệu, chọn đúng 二 hay 两.'
-        - 'Đọc dãy số 1, 2, 3, 2. Lần này chọn 二 hay 两?'
-        - 'Nói bạn không có mèo nhưng có chó.'
-        - 'Hỏi tuổi một em bé, rồi hỏi tuổi bố của một người bạn.'
+        - "Nhà bạn có hai người, bạn và mẹ. Giới thiệu, chọn đúng 二 hay 两."
+        - "Đọc dãy số 1, 2, 3, 2. Lần này chọn 二 hay 两?"
+        - "Nói bạn không có mèo nhưng có chó."
+        - "Hỏi tuổi một em bé, rồi hỏi tuổi bố của một người bạn."
+        - "Nghe một người khác giới thiệu nhà mình. Nhà có mấy người, bố làm nghề gì?"
+      listen:
+        - zh.sentence.task.hsk1.u02.4
       model:
         - zh.sentence.task.hsk1.u02.1
         - zh.sentence.task.hsk1.u02.2
@@ -143,20 +146,15 @@ grammar:
       có thể bỏ 的: 我妈妈, 我家. Câu 这是我的书 có thể rút gọn còn 这是我的 (đây là của tôi).
     level: hsk1
     examples:
-      - zh.sentence.zhe-shi-wo-de-shu
-      - zh.sentence.na-shi-ni-de-beizi-ma
-      - zh.sentence.wo-de-mao-hen-xiao
+      - zh.sentence.ta-shi-wo-de-tongxue
+      - zh.sentence.ta-shi-wo-de-pengyou
+      - zh.sentence.wo-de-jia-hen-da
   - key: zh.grammar.measure-word
     status: reviewed
     source: ai
     pattern: Num + 个 + N ・ 这／那／哪 + 个 + N
     meaningVi: số + lượng từ + N ・ cái N này／đó／nào
-    explanationVi: >-
-      Tiếng Trung cần lượng từ giữa số (hoặc 这, 那, 哪) và danh từ: 一个朋友, 这个人. 个 (gè) là lượng từ thông dụng
-      nhất, dùng cho người và nhiều vật. Học viên Việt hay quên lượng từ: không nói 三朋友 mà phải nói 三个朋友.
-      Số hai có hai chữ: đếm và đọc số dùng 二 (一、二、三), đứng trước lượng từ dùng 两 (liǎng): 两个人 (hai
-      người), 两点 (hai giờ). Chỉ số 2 đứng một mình mới đổi thành 两; số 12 vẫn là 十二: 十二个月. Chú ý cách đọc:
-      一 đứng trước 个 đọc là yí (yí gè), trong khoá này Pinyin vẫn ghi thanh gốc yī.
+    explanationVi: "Tiếng Trung cần lượng từ giữa số (hoặc 这, 那, 哪) và danh từ: 一个朋友, 这个人. 个 (gè) là lượng từ thông dụng nhất, dùng cho người và nhiều vật. Học viên Việt hay quên lượng từ: không nói 三朋友 mà phải nói 三个朋友. Số hai có hai chữ: đếm và đọc số dùng 二 (一、二、三), đứng trước lượng từ dùng 两 (liǎng): 两个人 (hai người), 两点 (hai giờ). Chỉ khi cả con số trước lượng từ là 2 mới dùng 两; số 12 vẫn là 十二: 十二个月. Chú ý cách đọc: 一 đọc là yí trước thanh 4 (yí gè, yí bù), đọc là yì trước thanh 1, 2, 3 (yì nián, yì běn), còn khi đếm số hay đọc ngày tháng vẫn là yī; trong khoá này Pinyin vẫn ghi thanh gốc yī."
     level: hsk1
     examples:
       - zh.sentence.wo-you-san-ge-pengyou
@@ -168,10 +166,7 @@ grammar:
     source: ai
     pattern: S + 几 + 岁 ・ S + 多 + 大 ・ S + Num + 岁
     meaningVi: S mấy tuổi ・ S bao nhiêu tuổi ・ S … tuổi
-    explanationVi: >-
-      Hỏi tuổi trẻ nhỏ thường dùng 几岁. Hỏi người lớn hoặc người cùng tuổi dùng 多大 (bao nhiêu tuổi). Không
-      có mốc tuổi cứng giữa hai cách, chỉ là 几 gợi ra số nhỏ. Trả lời bằng số + 岁: 我八岁。Tiếng Trung không
-      dùng "là" trong câu nói tuổi: nói 我八岁 chứ không nói 我是八岁.
+    explanationVi: "Hỏi tuổi trẻ nhỏ thường dùng 几岁. Hỏi người lớn hoặc người cùng tuổi dùng 多大 (bao nhiêu tuổi). Hỏi trực tiếp người già thì lịch sự hơn là 您多大年纪 (nín duō dà niánjì). Không có mốc tuổi cứng giữa hai cách, chỉ là 几 gợi ra số nhỏ. Trả lời bằng số + 岁: 我八岁。Tiếng Trung không dùng \"là\" trong câu nói tuổi: nói 我八岁 chứ không nói 我是八岁."
     level: hsk1
     examples:
       - zh.sentence.ni-ji-sui
@@ -461,6 +456,12 @@ sentences:
     text: '是。'
     reading: 'Shì.'
     translationVi: 'Vâng.'
+  - key: zh.sentence.task.hsk1.u02.4
+    status: reviewed
+    source: ai
+    text: "我家有三个人。我爸爸是医生。"
+    reading: "Wǒ jiā yǒu sān gè rén. Wǒ bàba shì yīshēng."
+    translationVi: "Nhà tôi có ba người. Bố tôi là bác sĩ."
 
 passages:
   - key: zh.passage.hsk1.u02.l01
@@ -468,10 +469,10 @@ passages:
     kind: reading
     title: Nhà tôi
     gist:
-      - 'Gia đình bốn người của người kể'
-      - 'Trường học của người kể'
-      - 'Một ngày đi khám bệnh'
-      - 'Hai người hỏi về nghề và quê'
+      - "Gia đình bốn người của người kể"
+      - "Trường học của người kể và các bạn"
+      - "Một ngày đi khám bệnh"
+      - "Hai người hỏi về nghề và quê"
     question: 'Ai trong nhà đi làm?'
     answers:
       - 'Cả bố và mẹ'
@@ -488,10 +489,10 @@ passages:
     kind: dialogue
     title: Bạn có thú cưng không?
     gist:
-      - 'Hai người nói về chó và mèo'
-      - 'Hai người đi mua chó'
-      - 'Hai người tìm con mèo lạc'
-      - 'Thời tiết hôm nay và ngày mai'
+      - "Hai người nói về chó và mèo"
+      - "Hai người đi mua chó"
+      - "Hai người đi tìm con mèo lạc"
+      - "Thời tiết hôm nay và ngày mai"
     question: 'Ai có mèo?'
     answers:
       - 'Bạn của Wang'

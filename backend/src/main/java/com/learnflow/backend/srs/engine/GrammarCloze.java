@@ -6,6 +6,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -36,6 +37,40 @@ public final class GrammarCloze {
 
     /** The sentence split around the hidden part, and the options (answer included, shuffled). */
     public record Cloze(String before, String answer, String after, List<String> options) {}
+
+    /**
+     * A written cloze (D122): {@code 本[を|が|に]読む} hides を among the three. Null when it is not one
+     * hidden part with three different options or more. The options keep their order.
+     */
+    public static Cloze parse(String written) {
+        int open = written.indexOf('[');
+        int close = written.indexOf(']');
+        if (open < 0 || close < open) {
+            return null;
+        }
+        List<String> options = List.of(written.substring(open + 1, close).split("\\|"));
+        return options.size() < 3
+                        || Set.copyOf(options).size() != options.size()
+                        || options.stream().anyMatch(String::isBlank)
+                ? null
+                : new Cloze(
+                        written.substring(0, open),
+                        options.getFirst(),
+                        written.substring(close + 1),
+                        options);
+    }
+
+    /** The written cloze of this sentence, its options shuffled; null when it has none. */
+    public static Cloze written(List<String> clozes, String text, Random random) {
+        return clozes.stream()
+                .map(GrammarCloze::parse)
+                .filter(Objects::nonNull)
+                .filter(c -> (c.before() + c.answer() + c.after()).equals(text))
+                .findFirst()
+                .map(c ->
+                        new Cloze(c.before(), c.answer(), c.after(), shuffled(c.options(), random)))
+                .orElse(null);
+    }
 
     /**
      * The fixed parts of a pattern, grouped by alternatives, in pattern order. {@code ・} separates
@@ -108,9 +143,9 @@ public final class GrammarCloze {
         List<String> all = groups.stream().flatMap(List::stream).toList();
         List<String> candidates = new ArrayList<>();
         for (String part : all) {
-            // そこ is not hidden inside あそこ: a longer part holding it must not be in the text.
+            // そこ is not hidden inside あそこ, nor で inside です: no longer part may hold it.
             boolean insideLonger =
-                    all.stream()
+                    Stream.concat(all.stream(), classes.stream().flatMap(List::stream))
                             .anyMatch(o ->
                                     o.length() > part.length()
                                             && overlaps(o, part, wholeWords)

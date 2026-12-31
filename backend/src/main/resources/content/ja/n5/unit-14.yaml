@@ -9,14 +9,17 @@ units:
       - "So sánh và nêu lý do được: 「駅は学校より近いです」「忙しいですから、行きません」."
     task:
       steps:
-        - 'Quán A: gần, hẹp, yên tĩnh. Quán B: xa, rộng, đông người.'
-        - 'So sánh hai quán, rồi nói bạn thích quán nào và vì sao.'
-        - 'Nói bạn không đến quán B vì xa. Sau đó đổi ý, nói quán xa nhưng bạn vẫn muốn đến.'
+        - "Quán A: gần, hẹp, yên tĩnh. Quán B: xa, rộng, đông người."
+        - "So sánh hai quán, rồi nói bạn thích quán nào và vì sao."
+        - "Nói bạn không đến quán B vì xa. Sau đó đổi ý: quán xa nhưng bạn vẫn đến."
+        - "Nghe một người nói về một quán khác. Quán đó thế nào, và vì sao người đó không đến?"
+      listen:
+        - ja.sentence.task.n5.u14.6
       model:
         - ja.sentence.task.n5.u14.1
         - ja.sentence.task.n5.u14.2
         - ja.sentence.task.n5.u14.3
-        - ja.sentence.task.n5.u14.4
+        - ja.sentence.task.n5.u14.5
     status: reviewed
     lessons:
       - key: ja.n5.u14.l01
@@ -203,6 +206,10 @@ grammar:
       - ja.sentence.kinou-no-eiga-wa-yokatta-desu
       - ja.sentence.natsuyasumi-wa-nagakatta-desu
       - ja.sentence.iie-amari-atsukunakatta-desu
+    clozes:
+      - "昨日の映画は[よかった|いかった|いいでした|よくなかった]です。"
+      - "夏休みは[長かった|長いでした|長でした|長くなかった]です。"
+      - "いいえ、あまり[暑くなかった|暑かった|暑いなかった|暑いじゃなかった]です。"
   - key: ja.grammar.wa-ga-adj
     status: reviewed
     source: ai
@@ -234,6 +241,9 @@ grammar:
     examples:
       - ja.sentence.nemui-desu-kara-nemasu
       - ja.sentence.tomodachi-ni-aimashita-kara-ureshii-desu
+    clozes:
+      - "眠いです[から|まで|が|か]、寝ます。"
+      - "友達に会いました[から|まで|が|か]、うれしいです。"
   - key: ja.grammar.ga-kedo
     status: reviewed
     source: ai
@@ -266,13 +276,6 @@ sentences:
     reading: 'あのみせはとおいですから、いきません。'
     furigana: 'あの店[みせ]は遠[とお]いですから、行[い]きません。'
     translationVi: 'Vì quán kia xa nên tôi không đến.'
-  - key: ja.sentence.task.n5.u14.4
-    status: reviewed
-    source: ai
-    text: 'あの店は遠いですが、行きたいです。'
-    reading: 'あのみせはとおいですが、いきたいです。'
-    furigana: 'あの店[みせ]は遠[とお]いですが、行[い]きたいです。'
-    translationVi: 'Quán kia xa nhưng tôi muốn đến.'
   - key: ja.sentence.kinou-no-eiga-wa-yokatta-desu
     status: reviewed
     source: learnflow
@@ -286,7 +289,7 @@ sentences:
     text: "夏休みは長かったです。"
     reading: "なつやすみはながかったです。"
     furigana: "夏休[なつやす]みは長[なが]かったです。"
-    translationVi: "Kỳ nghỉ hè dài."
+    translationVi: "Kỳ nghỉ hè vừa rồi dài."
   - key: ja.sentence.fuyuyasumi-wa-mijikai-desu
     status: reviewed
     source: learnflow
@@ -321,7 +324,7 @@ sentences:
     text: "外は暗かったです。"
     reading: "そとはくらかったです。"
     furigana: "外[そと]は暗[くら]かったです。"
-    translationVi: "Bên ngoài tối."
+    translationVi: "Lúc đó bên ngoài tối."
   - key: ja.sentence.kono-isu-wa-hikui-desu
     status: reviewed
     source: learnflow
@@ -587,7 +590,7 @@ sentences:
     text: "旅行は楽しかったです。"
     reading: "りょこうはたのしかったです。"
     furigana: "旅行[りょこう]は楽[たの]しかったです。"
-    translationVi: "Chuyến du lịch rất vui."
+    translationVi: "Chuyến du lịch vừa rồi vui."
   - key: ja.sentence.nemui-desu-kara-nemasu
     status: reviewed
     source: learnflow
@@ -608,7 +611,7 @@ sentences:
     text: "その映画は悲しかったです。"
     reading: "そのえいがはかなしかったです。"
     furigana: "その映画[えいが]は悲[かな]しかったです。"
-    translationVi: "Bộ phim đó buồn."
+    translationVi: "Bộ phim hôm đó buồn."
   - key: ja.sentence.kono-hon-wa-tsumaranai-desu
     status: reviewed
     source: learnflow
@@ -671,7 +674,7 @@ sentences:
     text: "はい、暇です。明日、見ましょう。"
     reading: "はい、ひまです。あした、みましょう。"
     furigana: "はい、暇[ひま]です。明日[あした]、見[み]ましょう。"
-    translationVi: "Vâng, tôi rảnh. Mai xem nhé."
+    translationVi: "Vâng, tôi rảnh. Ngày mai cùng xem nhé."
   - key: ja.sentence.haha-wa-totemo-yasashii-desu
     status: reviewed
     source: learnflow
@@ -692,7 +695,7 @@ sentences:
     text: "トイレが汚かったです。"
     reading: "トイレがきたなかったです。"
     furigana: "トイレが汚[きたな]かったです。"
-    translationVi: "Nhà vệ sinh bẩn."
+    translationVi: "Lúc đó nhà vệ sinh bẩn."
   - key: ja.sentence.kazoku-wa-taisetsu-desu
     status: reviewed
     source: learnflow
@@ -853,7 +856,7 @@ sentences:
     text: "パンを食べました。それから、学校へ行きました。"
     reading: "パンをたべました。それから、がっこうへいきました。"
     furigana: "パンを食[た]べました。それから、学校[がっこう]へ行[い]きました。"
-    translationVi: "Tôi ăn bánh mì. Sau đó tôi đến trường."
+    translationVi: "Tôi đã ăn bánh mì. Sau đó tôi đã đến trường."
   - key: ja.sentence.kono-machi-wa-shizuka-desu-soshite-kirei-desu
     status: reviewed
     source: learnflow
@@ -938,3 +941,17 @@ sentences:
     reading: "はい、すぐいきます。"
     furigana: "はい、すぐ行[い]きます。"
     translationVi: "Vâng, tôi đi ngay."
+  - key: ja.sentence.task.n5.u14.5
+    status: reviewed
+    source: ai
+    text: "あの店は遠いですが、行きます。"
+    reading: "あのみせはとおいですが、いきます。"
+    furigana: "あの店[みせ]は遠[とお]いですが、行[い]きます。"
+    translationVi: "Quán kia xa nhưng tôi vẫn đến."
+  - key: ja.sentence.task.n5.u14.6
+    status: reviewed
+    source: ai
+    text: "あの店は安いですが、とてもうるさいです。だから、行きません。"
+    reading: "あのみせはやすいですが、とてもうるさいです。だから、いきません。"
+    furigana: "あの店[みせ]は安[やす]いですが、とてもうるさいです。だから、行[い]きません。"
+    translationVi: "Quán đó rẻ nhưng rất ồn. Vì vậy mình không đến."

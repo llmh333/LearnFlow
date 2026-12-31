@@ -13,9 +13,13 @@ units:
       - 'Hứa và dặn được: "I will not forget. Do not worry."'
     task:
       steps:
-        - 'Trời nhiều mây, nhưng chưa chắc tối nay có mưa. Nói dự đoán của bạn.'
-        - 'Hứa tối nay sẽ gọi cho một người bạn.'
-        - 'Bạn đã mua vé xem phim ngày mai. Nói kế hoạch đó.'
+        - "Trời nhiều mây, nhưng chưa chắc tối nay có mưa. Dùng might để nói dự đoán của bạn."
+        - "Hứa tối nay sẽ gọi cho một người bạn."
+        - "Bạn đã mua vé xem phim ngày mai. Nói kế hoạch đó."
+        - "Nghe hai câu. Câu nào là lời hứa, câu nào chỉ là dự đoán?"
+      listen:
+        - en.sentence.task.a2.u04.4
+        - en.sentence.task.a2.u04.5
       model:
         - en.sentence.task.a2.u04.1
         - en.sentence.i-will-call-you-tonight
@@ -163,6 +167,10 @@ grammar:
       - en.sentence.it-might-rain
       - en.sentence.he-might-not-come
       - en.sentence.she-might-stay-at-home
+    clozes:
+      - "It [might|must|is|does] rain."
+      - "He [might not|must not|does not|is not] come."
+      - "She might [stay|stays|to stay|staying] at home."
   - key: en.grammar.will-questions
     status: reviewed
     source: ai
@@ -308,12 +316,12 @@ sentences:
     status: reviewed
     source: ai
     text: Yes, I will.
-    translationVi: Có, tôi sẽ.
+    translationVi: "Có, tôi sẽ làm vậy."
   - key: en.sentence.no-i-will-not
     status: reviewed
     source: ai
     text: No, I will not.
-    translationVi: Không, tôi sẽ không.
+    translationVi: "Không, tôi sẽ không làm vậy."
   - key: en.sentence.what-will-you-do-tomorrow
     status: reviewed
     source: ai
@@ -469,6 +477,16 @@ sentences:
     source: ai
     text: I believe life will be easier.
     translationVi: Tôi tin cuộc sống sẽ dễ dàng hơn.
+  - key: en.sentence.task.a2.u04.4
+    status: reviewed
+    source: ai
+    text: "I will help you tomorrow."
+    translationVi: "Ngày mai tôi sẽ giúp bạn."
+  - key: en.sentence.task.a2.u04.5
+    status: reviewed
+    source: ai
+    text: "They might be late."
+    translationVi: "Có thể họ sẽ đến muộn."
 
 passages:
   - key: en.passage.a2.u04.l01
@@ -567,10 +585,7 @@ passages:
       - 'Cách làm một con robot'
       - 'Hai bạn nói về nghề của chị Lan'
     question: 'Theo bài, việc gì chỉ là "có thể"?'
-    answers:
-      - 'Du hành vào không gian'
-      - 'Học trên mạng'
-      - 'Robot nấu ăn'
+    answers: ["Du hành vào vũ trụ", "Học trên mạng", "Robot nấu ăn"]
     status: reviewed
     source: ai
     lines:

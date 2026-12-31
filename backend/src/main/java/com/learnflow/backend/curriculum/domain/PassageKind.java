@@ -6,6 +6,8 @@ import java.util.Locale;
 /** A lesson's passage (D44): a dialogue between speakers, or a reading text. */
 public enum PassageKind {
     DIALOGUE,
+    /** Heard before its text is shown; with or without speakers (D122). */
+    LISTENING,
     READING;
 
     /** Content YAML writes enum values in lower case. */

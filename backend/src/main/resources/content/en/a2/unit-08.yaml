@@ -13,14 +13,18 @@ units:
       - 'Hỏi được cỡ và nói được về giảm giá: "What size is it? It is on sale."'
     task:
       steps:
-        - 'Bạn nấu ăn cho bốn người. Trong bếp có một quả trứng, một ít sữa và quá nhiều đường.'
-        - 'Nói thứ gì không đủ, thứ gì quá nhiều.'
-        - 'Nói cần mua thêm vài quả cà chua và một ít nước ép, rồi hỏi xem sữa có đủ không.'
+        - "Bạn nấu ăn cho bốn người, mỗi người một quả trứng. Trong bếp có một quả trứng, một ít sữa và quá nhiều đường."
+        - "Nói thứ gì không đủ và cần mua thêm mấy quả trứng, thứ gì quá nhiều."
+        - "Nói cần mua thêm vài quả cà chua và một ít nước ép, rồi hỏi xem sữa có đủ không."
+        - "Bạn có năm đô la. Nghe giá hai món, rồi nói bạn có đủ tiền mua cả hai không."
+      listen:
+        - en.sentence.task.a2.u08.5
       model:
-        - en.sentence.task.a2.u08.1
+        - en.sentence.task.a2.u08.6
         - en.sentence.task.a2.u08.2
         - en.sentence.task.a2.u08.3
         - en.sentence.task.a2.u08.4
+        - en.sentence.task.a2.u08.7
     status: reviewed
     lessons:
       - key: en.a2.u08.l01
@@ -187,11 +191,6 @@ grammar:
       - en.sentence.i-do-not-have-much-money
 
 sentences:
-  - key: en.sentence.task.a2.u08.1
-    status: reviewed
-    source: ai
-    text: 'We do not have enough eggs.'
-    translationVi: 'Chúng ta không có đủ trứng.'
   - key: en.sentence.task.a2.u08.2
     status: reviewed
     source: ai
@@ -260,8 +259,8 @@ sentences:
   - key: en.sentence.this-one-is-not-too-expensive
     status: reviewed
     source: ai
-    text: This one is not too expensive.
-    translationVi: Chiếc này không đắt quá.
+    text: "This one is smaller, and it is not too expensive."
+    translationVi: "Chiếc này nhỏ hơn và không quá đắt."
   - key: en.sentence.i-bought-a-few-bags
     status: reviewed
     source: ai
@@ -477,6 +476,21 @@ sentences:
     source: ai
     text: Good. I will pay in cash.
     translationVi: Tốt. Tôi sẽ trả bằng tiền mặt.
+  - key: en.sentence.task.a2.u08.5
+    status: reviewed
+    source: ai
+    text: "The eggs are two dollars, and the juice is four dollars."
+    translationVi: "Trứng giá hai đô la, nước ép giá bốn đô la."
+  - key: en.sentence.task.a2.u08.6
+    status: reviewed
+    source: ai
+    text: "We do not have enough eggs. We need three more eggs."
+    translationVi: "Chúng ta không có đủ trứng. Chúng ta cần thêm ba quả."
+  - key: en.sentence.task.a2.u08.7
+    status: reviewed
+    source: ai
+    text: "I do not have enough money."
+    translationVi: "Tôi không có đủ tiền."
 
 passages:
   - key: en.passage.a2.u08.l01

@@ -9,17 +9,20 @@ units:
       - "Nói được món mình thích và mùi vị: 「寿司が一番好きです」「カレーは辛いです」."
     task:
       steps:
-        - 'Nghe nhân viên giới thiệu món và giá, ghi lại. Che phần dịch.'
-        - 'Bạn nghe chưa rõ. Nhờ nói lại.'
-        - 'Gọi một phần tempura và hai ly trà, rồi đổi thành ba ly.'
-        - 'Ăn xong, hỏi tổng số tiền.'
+        - "Nghe nhân viên giới thiệu món và giá, ghi lại. Che phần dịch."
+        - "Bạn nghe chưa rõ. Nhờ nói lại."
+        - "Gọi một phần tempura và hai ly trà, rồi đổi thành ba ly."
+        - "Nghe nhân viên đọc lại món. Chỗ nào nhầm so với món bạn đã đổi? Sửa lại."
+        - "Ăn xong, hỏi tổng số tiền."
       listen:
         - ja.sentence.task.n5.u16.1
         - ja.sentence.task.n5.u16.2
+        - ja.sentence.task.n5.u16.7
       model:
         - ja.sentence.sumimasen-mouichido-onegaishimasu
         - ja.sentence.task.n5.u16.4
         - ja.sentence.task.n5.u16.5
+        - ja.sentence.task.n5.u16.8
         - ja.sentence.task.n5.u16.6
     status: reviewed
     lessons:
@@ -115,6 +118,7 @@ units:
           - ja.sentence.chawan-wo-araimashita
           - ja.sentence.naifu-de-niku-wo-kirimasu
           - ja.sentence.nihonjin-wa-hashi-de-gohan-wo-tabemasu
+          - ja.sentence.supuun-to-fooku-wo-kudasai
       - key: ja.n5.u16.l05
         title: "Món ăn"
         status: reviewed
@@ -318,7 +322,7 @@ sentences:
     text: "あの店の料理はまずかったです。"
     reading: "あのみせのりょうりはまずかったです。"
     furigana: "あの店[みせ]の料理[りょうり]はまずかったです。"
-    translationVi: "Món ăn ở quán kia dở."
+    translationVi: "Món ăn hôm đó ở quán kia dở."
   - key: ja.sentence.shokuji-no-jikan-wa-shichiji-kara-desu
     status: reviewed
     source: learnflow
@@ -753,6 +757,26 @@ sentences:
     reading: "カレーをひとつとこうちゃをひとつください。"
     furigana: "カレーを一[ひと]つと紅茶[こうちゃ]を一[ひと]つください。"
     translationVi: "Cho tôi một phần cà ri và một tách hồng trà."
+  - key: ja.sentence.task.n5.u16.7
+    status: reviewed
+    source: ai
+    text: "天ぷらを一つとお茶を二つですね。"
+    reading: "てんぷらをひとつとおちゃをふたつですね。"
+    furigana: "天[てん]ぷらを一[ひと]つとお茶[ちゃ]を二[ふた]つですね。"
+    translationVi: "Một phần tempura và hai ly trà phải không ạ?"
+  - key: ja.sentence.task.n5.u16.8
+    status: reviewed
+    source: ai
+    text: "いいえ、お茶は三つです。"
+    reading: "いいえ、おちゃはみっつです。"
+    furigana: "いいえ、お茶[ちゃ]は三[みっ]つです。"
+    translationVi: "Không, trà là ba ly."
+  - key: ja.sentence.supuun-to-fooku-wo-kudasai
+    status: reviewed
+    source: ai
+    text: "スプーンとフォークをください。"
+    reading: "スプーンとフォークをください。"
+    translationVi: "Cho tôi thìa và nĩa."
 
 passages:
   - key: ja.passage.n5.u16.l07
@@ -765,10 +789,7 @@ passages:
       - 'Sinh nhật của người kể'
       - 'Mai hỏi đường trong toà nhà'
     question: 'Bố tặng em gái cái gì?'
-    answers:
-      - 'Chiếc cặp mới'
-      - 'Hoa'
-      - 'Bức ảnh'
+    answers: ["Chiếc cặp mới", "Hoa", "Bức ảnh cả nhà"]
     status: reviewed
     source: ai
     lines:

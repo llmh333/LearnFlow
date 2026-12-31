@@ -15,6 +15,10 @@ units:
         - "Nhìn cái bánh trong tủ kính, khen trông ngon."
         - "Kể tin nghe được: quán đó ngày mai nghỉ."
         - "Bạn của bạn chưa đến. Nói có thể bạn ấy lỡ tàu (tàu đã đi rồi)."
+        - "Nghe hai câu về Suzuki. Điều nào nghe người khác nói, điều nào người nói tự đoán?"
+      listen:
+        - ja.sentence.task.n4.u12.4
+        - ja.sentence.task.n4.u12.5
       model:
         - ja.sentence.task.n4.u12.1
         - ja.sentence.task.n4.u12.2
@@ -146,6 +150,10 @@ grammar:
       - ja.sentence.n4.u12.l01.1
       - ja.sentence.n4.u12.l01.2
       - ja.sentence.n4.u12.l01.3
+    clozes:
+      - "夜、雪が降る[かもしれません|はずです|つもりです|ことにします]。"
+      - "田中さんは来ない[かもしれません|はずです|つもりです|そうです]。"
+      - "もしかしたら、病気[かもしれません|だかもしれません|つもりです|にします]。"
   - key: ja.grammar.sou-you
     status: reviewed
     source: ai
@@ -157,6 +165,10 @@ grammar:
       - ja.sentence.n4.u12.l02.1
       - ja.sentence.n4.u12.l02.2
       - ja.sentence.n4.u12.l02.3
+    clozes:
+      - "このりんごは[甘そう|甘いそう|甘くそう|甘みたい]です。"
+      - "今にも雨が[降りそうです|降るそうです|降ったそうです|降っています]。"
+      - "祖母は[元気そう|元気だそう|元気なそう|元気よう]でした。"
   - key: ja.grammar.sou-densetsu
     status: reviewed
     source: ai
@@ -168,6 +180,10 @@ grammar:
       - ja.sentence.n4.u12.l03.1
       - ja.sentence.n4.u12.l03.2
       - ja.sentence.n4.u12.l03.3
+    clozes:
+      - "天気予報によると、明日は[雪だそう|雪そう|雪なそう|雪のそう]です。"
+      - "隣の町で火事が[あったそう|ありそう|あっそう|あってそう]です。"
+      - "ニュースによると、警官が泥棒を[捕まえたそう|捕まえそう|捕まえてそう|捕まえるそう]です。"
   - key: ja.grammar.ni-yoru-to
     status: reviewed
     source: ai
@@ -188,6 +204,9 @@ grammar:
     examples:
       - ja.sentence.n4.u12.l04.1
       - ja.sentence.n4.u12.l04.2
+    clozes:
+      - "誰か[来たようです|来てようです|来るつもりです|来てください]。"
+      - "隣の家は[留守みたいです|留守だみたいです|留守なみたいです|留守つもりです]。"
   - key: ja.grammar.you-na
     status: reviewed
     source: ai
@@ -198,6 +217,8 @@ grammar:
     examples:
       - ja.sentence.n4.u12.l04.3
       - ja.sentence.n4.u12.l04.4
+    clozes:
+      - "まるで夢の[ような|そうな|らしい|ように]一日でした。"
   - key: ja.grammar.hazu
     status: reviewed
     source: ai
@@ -209,16 +230,23 @@ grammar:
       - ja.sentence.n4.u12.l05.1
       - ja.sentence.n4.u12.l05.2
       - ja.sentence.n4.u12.l05.3
+    clozes:
+      - "荷物は今日届く[はず|つもり|こと|まま]です。"
+      - "田中さんはこの話を知っている[はず|つもり|ところ|まま]です。"
+      - "あの人がうそを言う[はずがありません|つもりがありません|ことにしました|かもしれません]。"
   - key: ja.grammar.rashii
     status: reviewed
     source: ai
     pattern: "N らしい ・ S らしいです"
     meaningVi: "đúng chất N ／ nghe đâu S"
-    explanationVi: "S らしいです: đoán từ điều nghe được, ít chắc hơn そうです. N らしい N: đúng chất: 春らしい天気 (thời tiết đúng kiểu mùa xuân)."
+    explanationVi: "S らしいです: suy ra từ điều nghe hoặc đọc được ở đâu đó, không khẳng định. S そうです thì kể lại đúng điều đã nghe. N らしい N: đúng chất: 春らしい天気 (thời tiết đúng kiểu mùa xuân)."
     level: n4
     examples:
       - ja.sentence.n4.u12.l05.4
       - ja.sentence.n4.u12.l05.5
+    clozes:
+      - "今日は春[らしい|そうな|のそうな|だそう]天気です。"
+      - "あの店は来月[閉まるらしいです|閉まるつもりです|閉まってください|閉まったことがあります]。"
 sentences:
   - key: ja.sentence.task.n4.u12.1
     status: reviewed
@@ -607,10 +635,10 @@ sentences:
   - key: ja.sentence.n4.u12.l05.p3
     status: reviewed
     source: ai
-    text: "住所は知っていますか。"
-    reading: "じゅうしょはしっていますか。"
-    furigana: "住所[じゅうしょ]は知[し]っていますか。"
-    translationVi: "Bác có biết địa chỉ không?"
+    text: "お母さんはマイさんの住所を知っていますか。"
+    reading: "おかあさんはマイさんのじゅうしょをしっていますか。"
+    furigana: "お母[かあ]さんはマイさんの住所[じゅうしょ]を知[し]っていますか。"
+    translationVi: "Mẹ bạn có biết địa chỉ của bạn không?"
   - key: ja.sentence.n4.u12.l05.p4
     status: reviewed
     source: ai
@@ -618,6 +646,20 @@ sentences:
     reading: "はい、メールでおくりましたから、わかるはずです。ふつうは、いちじかんでこられます。"
     furigana: "はい、メールで送[おく]りましたから、分[わ]かるはずです。普通[ふつう]は、一時間[いちじかん]で来[こ]られます。"
     translationVi: "Có, tôi gửi qua email rồi nên chắc mẹ biết. Bình thường một tiếng là đến được."
+  - key: ja.sentence.task.n4.u12.4
+    status: reviewed
+    source: ai
+    text: "鈴木さんは会社をやめるそうです。"
+    reading: "すずきさんはかいしゃをやめるそうです。"
+    furigana: "鈴木[すずき]さんは会社[かいしゃ]をやめるそうです。"
+    translationVi: "Nghe nói Suzuki sắp nghỉ việc."
+  - key: ja.sentence.task.n4.u12.5
+    status: reviewed
+    source: ai
+    text: "仕事が大変だったようです。"
+    reading: "しごとがたいへんだったようです。"
+    furigana: "仕事[しごと]が大変[たいへん]だったようです。"
+    translationVi: "Hình như công việc vất vả quá."
 words:
   - key: ja.word.shippai
     status: reviewed
@@ -1036,7 +1078,7 @@ passages:
     title: "Động đất"
     gist:
       - "Tanaka chỉ Mai phải làm gì khi động đất"
-      - "Tanaka kể về trận động đất năm ngoái"
+      - "Tanaka kể về trận động đất năm ngoái ở quê mình"
       - "Hai người dọn phòng sau động đất"
     question: "Tanaka bảo Mai đi đâu?"
     answers:
@@ -1096,7 +1138,7 @@ passages:
     title: "Có mùi lạ"
     gist:
       - "Hai người nghi nhà bên bị rò khí ga"
-      - "Hai người nấu ăn bị cháy"
+      - "Hai người nấu ăn bị cháy, khói khắp bếp"
       - "Hai người sang chơi nhà bên"
     question: "Mùi lạ hình như từ đâu ra?"
     answers:

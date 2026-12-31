@@ -12,11 +12,13 @@ units:
       - "Phàn nàn được về mức độ: 「この靴は大きすぎます」「この字は読みにくいです」."
     task:
       steps:
-        - "Bạn của bạn hỏi thích mùa hè hay mùa đông hơn. Nói bạn thích mùa đông hơn."
+        - "Nghe bạn thân hỏi bằng lời thân mật. Trả lời rằng bạn thích mùa đông hơn."
         - "Trong các môn thể thao, nói môn bạn thích nhất là bóng đá."
         - "Thử một chiếc áo len. Nói nó quá nhỏ."
+      listen:
+        - ja.sentence.task.n4.u14.4
       model:
-        - ja.sentence.task.n4.u14.1
+        - ja.sentence.task.n4.u14.5
         - ja.sentence.task.n4.u14.2
         - ja.sentence.task.n4.u14.3
     status: reviewed
@@ -43,6 +45,7 @@ units:
           - ja.sentence.n4.u14.l01.4
           - ja.sentence.n4.u14.l01.5
           - ja.sentence.n4.u14.l01.6
+          - ja.sentence.n4.u14.l01.7
       - key: ja.n4.u14.l02
         title: "Thích nhất"
         status: reviewed
@@ -147,11 +150,9 @@ grammar:
     source: ai
     pattern: "N1 と N2 と どちらが Adj ですか"
     meaningVi: "N1 và N2, cái nào … hơn?"
-    explanationVi: "Hỏi giữa hai thứ luôn dùng どちら (kể cả người, nơi chốn). Trả lời: N1のほうが…。 Bằng nhau: どちらも…。"
+    explanationVi: "Hỏi chọn giữa hai thứ (người, đồ vật, nơi chốn) thì dùng どちら. Đó là cách nói lịch sự; với bạn bè, người ta thường nói どっち: どっちが好き？ Trả lời: N1のほうが…。 Bằng nhau: どちらも…, thân mật là どっちも…."
     level: n4
-    examples:
-      - ja.sentence.n4.u14.l01.3
-      - ja.sentence.n4.u14.l01.4
+    examples: [ja.sentence.n4.u14.l01.3, ja.sentence.n4.u14.l01.4, ja.sentence.n4.u14.l01.7]
   - key: ja.grammar.no-naka-de
     status: reviewed
     source: ai
@@ -173,6 +174,9 @@ grammar:
     examples:
       - ja.sentence.n4.u14.l02.4
       - ja.sentence.n4.u14.l02.5
+    clozes:
+      - "この山の[高さ|高い|高く|高くて]は二千メートルです。"
+      - "荷物の[長さ|長い|長く|長くて]を測ってください。"
   - key: ja.grammar.hodo-nai
     status: reviewed
     source: ai
@@ -203,6 +207,10 @@ grammar:
       - ja.sentence.n4.u14.l04.1
       - ja.sentence.n4.u14.l04.2
       - ja.sentence.n4.u14.l04.3
+    clozes:
+      - "昨日、お酒を[飲みすぎました|飲むすぎました|飲んですぎました|飲みました]。"
+      - "このスープは[しょっぱすぎます|しょっぱいすぎます|しょっぱくすぎます|しょっぱくないです]。"
+      - "この服は[派手すぎます|派手なすぎます|派手だすぎます|派手じゃないです]。"
   - key: ja.grammar.yasui-nikui
     status: reviewed
     source: ai
@@ -215,13 +223,6 @@ grammar:
       - ja.sentence.n4.u14.l05.2
       - ja.sentence.n4.u14.l05.3
 sentences:
-  - key: ja.sentence.task.n4.u14.1
-    status: reviewed
-    source: ai
-    text: "冬のほうが好きです。"
-    reading: "ふゆのほうがすきです。"
-    furigana: "冬[ふゆ]のほうが好[す]きです。"
-    translationVi: "Tôi thích mùa đông hơn."
   - key: ja.sentence.task.n4.u14.2
     status: reviewed
     source: ai
@@ -278,6 +279,13 @@ sentences:
     reading: "このようふくのねだんはいくらですか。"
     furigana: "この洋服[ようふく]の値段[ねだん]はいくらですか。"
     translationVi: "Bộ quần áo này giá bao nhiêu?"
+  - key: ja.sentence.n4.u14.l01.7
+    status: reviewed
+    source: ai
+    text: "コーヒーと紅茶と、どっちが好き？"
+    reading: "コーヒーとこうちゃと、どっちがすき？"
+    furigana: "コーヒーと紅茶[こうちゃ]と、どっちが好[す]き？"
+    translationVi: "Cà phê với hồng trà, cậu thích cái nào hơn?"
   - key: ja.sentence.n4.u14.l01.p1
     status: reviewed
     source: ai
@@ -511,10 +519,10 @@ sentences:
   - key: ja.sentence.n4.u14.l04.p2
     status: reviewed
     source: ai
-    text: "では、こちらはいかがでしょうか。とても安いですよ。"
-    reading: "では、こちらはいかがでしょうか。とてもやすいですよ。"
-    furigana: "では、こちらはいかがでしょうか。とても安[やす]いですよ。"
-    translationVi: "Vậy chiếc này thì sao ạ? Rẻ lắm ạ."
+    text: "では、こちらはいかがでしょうか。こちらのほうが袖が短いですよ。"
+    reading: "では、こちらはいかがでしょうか。こちらのほうがそでがみじかいですよ。"
+    furigana: "では、こちらはいかがでしょうか。こちらのほうが袖[そで]が短[みじか]いですよ。"
+    translationVi: "Vậy chiếc này thì sao ạ? Chiếc này tay ngắn hơn ạ."
   - key: ja.sentence.n4.u14.l04.p3
     status: reviewed
     source: ai
@@ -563,7 +571,7 @@ sentences:
     text: "書類を十枚印刷しました。"
     reading: "しょるいをじゅうまいいんさつしました。"
     furigana: "書類[しょるい]を十枚[じゅうまい]印刷[いんさつ]しました。"
-    translationVi: "Tôi đã in mười trang tài liệu."
+    translationVi: "Tôi đã in mười tờ tài liệu."
   - key: ja.sentence.n4.u14.l05.6
     status: reviewed
     source: ai
@@ -595,10 +603,24 @@ sentences:
   - key: ja.sentence.n4.u14.l05.p4
     status: reviewed
     source: ai
-    text: "ええ、少し持ちにくいです。もっと軽い商品もありました。"
-    reading: "ええ、すこしもちにくいです。もっとかるいしょうひんもありました。"
-    furigana: "ええ、少[すこ]し持[も]ちにくいです。もっと軽[かる]い商品[しょうひん]もありました。"
+    text: "ええ、少し持ちにくいです。もっと軽いのもありました。"
+    reading: "ええ、すこしもちにくいです。もっとかるいのもありました。"
+    furigana: "ええ、少[すこ]し持[も]ちにくいです。もっと軽[かる]いのもありました。"
     translationVi: "Vâng, hơi khó cầm. Cũng có loại nhẹ hơn."
+  - key: ja.sentence.task.n4.u14.4
+    status: reviewed
+    source: ai
+    text: "ねえ、夏と冬とどっちが好き？"
+    reading: "ねえ、なつとふゆとどっちがすき？"
+    furigana: "ねえ、夏[なつ]と冬[ふゆ]とどっちが好[す]き？"
+    translationVi: "Này, cậu thích mùa hè hay mùa đông hơn?"
+  - key: ja.sentence.task.n4.u14.5
+    status: reviewed
+    source: ai
+    text: "冬のほうが好き。"
+    reading: "ふゆのほうがすき。"
+    furigana: "冬[ふゆ]のほうが好[す]き。"
+    translationVi: "Mình thích mùa đông hơn."
 words:
   - key: ja.word.tokkyuu
     status: reviewed
@@ -1063,10 +1085,7 @@ passages:
     lesson: ja.n4.u14.l04
     kind: dialogue
     title: "Chọn áo sơ mi"
-    gist:
-      - "Mai chọn áo sơ mi ở cửa hàng"
-      - "Mai đi sửa áo"
-      - "Mai bán lại chiếc áo cũ"
+    gist: ["Mai chọn áo sơ mi ở cửa hàng", "Mai đi sửa áo", "Mai bán lại chiếc áo cũ của mình"]
     question: "Chiếc áo đầu tiên có vấn đề gì?"
     answers:
       - "Tay áo dài quá"

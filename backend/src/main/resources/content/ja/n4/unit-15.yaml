@@ -15,6 +15,9 @@ units:
         - "Xin về sớm vì bạn có việc. Dùng cách nói mềm."
         - "Than với bạn: đã học nhiều mà vẫn trượt."
         - "Nói mục đích bạn để dành tiền: để mua nhà."
+        - "Nghe đồng nghiệp xin lỗi. Chuyện gì đã xảy ra, vì sao?"
+      listen:
+        - ja.sentence.task.n4.u15.4
       model:
         - ja.sentence.task.n4.u15.1
         - ja.sentence.task.n4.u15.2
@@ -41,6 +44,7 @@ units:
           - ja.sentence.n4.u15.l01.4
           - ja.sentence.n4.u15.l01.5
           - ja.sentence.n4.u15.l01.6
+          - ja.sentence.n4.u15.l01.k1
       - key: ja.n4.u15.l02
         title: "Thế mà…"
         status: reviewed
@@ -121,6 +125,7 @@ units:
           - ja.word.funiki
           - ja.kanji.去
           - ja.kanji.声
+          - ja.kanji.死
           - ja.grammar.te-riyuu
           - ja.grammar.shi
           - ja.sentence.n4.u15.l05.1
@@ -131,6 +136,8 @@ units:
           - ja.sentence.n4.u15.l05.6
           - ja.sentence.n4.u15.l05.7
           - ja.sentence.n4.u15.l05.8
+          - ja.sentence.n4.u15.l05.9
+          - ja.sentence.n4.u15.l05.10
 grammar:
   - key: ja.grammar.node
     status: reviewed
@@ -143,6 +150,10 @@ grammar:
       - ja.sentence.n4.u15.l01.1
       - ja.sentence.n4.u15.l01.2
       - ja.sentence.n4.u15.l01.3
+    clozes:
+      - "熱がある[ので|のに|まで|ながら]、今日は休みます。"
+      - "道が渋滞している[ので|のに|まで|ながら]、少し遅れます。"
+      - "日曜日[なので|ので|だので|なのに]、銀行は休みです。"
   - key: ja.grammar.noni
     status: reviewed
     source: ai
@@ -154,6 +165,10 @@ grammar:
       - ja.sentence.n4.u15.l02.1
       - ja.sentence.n4.u15.l02.2
       - ja.sentence.n4.u15.l02.3
+    clozes:
+      - "薬を飲んだ[のに|ので|から|たら]、熱が下がりません。"
+      - "日曜日[なのに|のに|なので|だから]、仕事があります。"
+      - "一生懸命練習した[のに|ので|から|とき]、負けました。"
   - key: ja.grammar.tame-ni
     status: reviewed
     source: ai
@@ -165,6 +180,8 @@ grammar:
       - ja.sentence.n4.u15.l03.1
       - ja.sentence.n4.u15.l03.2
       - ja.sentence.n4.u15.l03.3
+    clozes:
+      - "健康の[ために|ように|までに|ところに]、毎日歩いています。"
   - key: ja.grammar.you-ni
     status: reviewed
     source: ai
@@ -175,6 +192,9 @@ grammar:
     examples:
       - ja.sentence.n4.u15.l04.1
       - ja.sentence.n4.u15.l04.2
+    clozes:
+      - "[忘れない|忘れる|忘れた|忘れて]ように、メモします。"
+      - "よく聞こえる[ように|ために|のに|まで]、大きい声で話してください。"
   - key: ja.grammar.you-ni-shimasu
     status: reviewed
     source: ai
@@ -185,6 +205,9 @@ grammar:
     examples:
       - ja.sentence.n4.u15.l04.3
       - ja.sentence.n4.u15.l04.4
+    clozes:
+      - "できるだけ野菜を食べる[ようにしています|ようになりました|ことがあります|かもしれません]。"
+      - "授業に[遅れない|遅れる|遅れて|遅れた]ようにしてください。"
   - key: ja.grammar.te-riyuu
     status: reviewed
     source: ai
@@ -196,16 +219,24 @@ grammar:
       - ja.sentence.n4.u15.l05.1
       - ja.sentence.n4.u15.l05.2
       - ja.sentence.n4.u15.l05.3
+      - ja.sentence.n4.u15.l05.10
+    clozes:
+      - "ニュースを[聞いて|聞くて|聞きて|聞いても]、びっくりしました。"
+      - "母の声を[聞いて|聞いても|聞きに|聞くのに]、安心しました。"
+      - "台風[で|に|を|まで]電車が止まりました。"
+      - "犬が[死んで|死にて|死んだら|死んでも]、とても悲しかったです。"
   - key: ja.grammar.shi
     status: reviewed
     source: ai
-    pattern: "S1 し、S2 し、～"
-    meaningVi: "vừa S1, vừa S2, (nên) …"
-    explanationVi: "Kể từ hai lý do trở lên, ngụ ý còn nữa. Trước し là thể thường; tính từ な／danh từ thêm だ: 静かだし. Hay đi với それに."
+    pattern: "S し、～ ・ S1 し、S2 し、～"
+    meaningVi: "vì S (và còn lý do khác nữa) ・ vừa S1, vừa S2, (nên) …"
+    explanationVi: "Nêu lý do, thường ngụ ý còn lý do khác. Có thể kể nhiều lý do: 安いし、おいしいし; cũng có thể chỉ nêu một: もう遅いし、帰りましょう. Trước し là thể thường; tính từ な／danh từ thêm だ: 静かだし. Hay đi với それに."
     level: n4
-    examples:
-      - ja.sentence.n4.u15.l05.4
-      - ja.sentence.n4.u15.l05.5
+    examples: [ja.sentence.n4.u15.l05.4, ja.sentence.n4.u15.l05.5, ja.sentence.n4.u15.l05.9]
+    clozes:
+      - "この店は安い[し|と|だ|まで]、おいしいし、よく来ます。"
+      - "もう遅いし、雨も降っている[し|のに|と|まで]、帰りましょう。"
+      - "もう遅い[し|のに|と|まで]、帰りましょう。"
 sentences:
   - key: ja.sentence.task.n4.u15.1
     status: reviewed
@@ -273,10 +304,10 @@ sentences:
   - key: ja.sentence.n4.u15.l01.p1
     status: reviewed
     source: ai
-    text: "部長、急用ができたので、早退してもいいでしょうか。"
-    reading: "ぶちょう、きゅうようができたので、そうたいしてもいいでしょうか。"
-    furigana: "部長[ぶちょう]、急用[きゅうよう]ができたので、早退[そうたい]してもいいでしょうか。"
-    translationVi: "Trưởng phòng ơi, tôi có việc gấp nên xin về sớm được không ạ?"
+    text: "部長、すみませんが、早退してもいいでしょうか。"
+    reading: "ぶちょう、すみませんが、そうたいしてもいいでしょうか。"
+    furigana: "部長[ぶちょう]、すみませんが、早退[そうたい]してもいいでしょうか。"
+    translationVi: "Trưởng phòng ơi, xin lỗi, tôi xin về sớm được không ạ?"
   - key: ja.sentence.n4.u15.l01.p2
     status: reviewed
     source: ai
@@ -577,6 +608,20 @@ sentences:
     reading: "プレゼントをもらって、こどもはよろこびました。"
     furigana: "プレゼントをもらって、子供[こども]は喜[よろこ]びました。"
     translationVi: "Được tặng quà, đứa bé rất vui."
+  - key: ja.sentence.n4.u15.l05.9
+    status: reviewed
+    source: ai
+    text: "もう遅いし、帰りましょう。"
+    reading: "もうおそいし、かえりましょう。"
+    furigana: "もう遅[おそ]いし、帰[かえ]りましょう。"
+    translationVi: "Cũng muộn rồi, mình về thôi."
+  - key: ja.sentence.n4.u15.l05.10
+    status: reviewed
+    source: ai
+    text: "犬が死んで、とても悲しかったです。"
+    reading: "いぬがしんで、とてもかなしかったです。"
+    furigana: "犬[いぬ]が死[し]んで、とても悲[かな]しかったです。"
+    translationVi: "Con chó của tôi chết nên tôi rất buồn."
   - key: ja.sentence.n4.u15.l05.p1
     status: reviewed
     source: ai
@@ -612,6 +657,20 @@ sentences:
     reading: "はなしをきいて、あんしんしました。"
     furigana: "話[はなし]を聞[き]いて、安心[あんしん]しました。"
     translationVi: "Nghe bạn kể tôi yên tâm rồi."
+  - key: ja.sentence.task.n4.u15.4
+    status: reviewed
+    source: ai
+    text: "電車が遅れたので、会議に間に合いませんでした。すみません。"
+    reading: "でんしゃがおくれたので、かいぎにまにあいませんでした。すみません。"
+    furigana: "電車[でんしゃ]が遅[おく]れたので、会議[かいぎ]に間[ま]に合[あ]いませんでした。すみません。"
+    translationVi: "Vì tàu trễ nên tôi không kịp cuộc họp. Xin lỗi."
+  - key: ja.sentence.n4.u15.l01.k1
+    status: reviewed
+    source: ai
+    text: "急用ができたので、今から出かけます。"
+    reading: "きゅうようができたので、いまからでかけます。"
+    furigana: "急用[きゅうよう]ができたので、今[いま]から出[で]かけます。"
+    translationVi: "Tôi có việc gấp nên giờ phải ra ngoài."
 words:
   - key: ja.word.soutai
     status: reviewed
@@ -660,7 +719,7 @@ words:
     sourceRef: "1227780"
     written: 休講
     reading: きゅうこう
-    meaningsVi: ["việc nghỉ dạy"]
+    meaningsVi: ["buổi học bị huỷ", "lớp được nghỉ buổi đó"]
     meaningsEn: ["cancellation (of a lecture, class, etc.)"]
     partOfSpeech: [noun]
     level: n4
@@ -710,6 +769,7 @@ words:
     sourceRef: "1003170"
     reading: がっかり
     meaningsVi: ["thất vọng"]
+    note: "Dùng với する: がっかりしました (tôi thất vọng)."
     meaningsEn: ["to be disappointed", "to be dejected", "to be downhearted"]
     partOfSpeech: [adverb]
     level: n4
@@ -1020,10 +1080,7 @@ passages:
     lesson: ja.n4.u15.l01
     kind: dialogue
     title: "Xin về sớm"
-    gist:
-      - "Mai xin về sớm để đi khám răng"
-      - "Mai xin nghỉ phép đi du lịch"
-      - "Suzuki bị đau răng"
+    gist: ["Mai xin về sớm để đi khám răng", "Mai xin nghỉ phép để đi du lịch với bạn", "Suzuki bị đau răng"]
     question: "Mai bị làm sao?"
     answers:
       - "Đau răng"
@@ -1064,7 +1121,7 @@ passages:
     gist:
       - "Mai nói về mục đích học tiếng Nhật"
       - "Mai giới thiệu thư viện"
-      - "Tanaka chuẩn bị thuyết trình"
+      - "Tanaka chuẩn bị bài thuyết trình ở trường"
     question: "Mai học tiếng Nhật để làm gì?"
     answers:
       - "Vào đại học ở Nhật"
@@ -1083,7 +1140,7 @@ passages:
     title: "Thói quen của tôi"
     gist:
       - "Một người kể các thói quen tốt của mình"
-      - "Một người than bị mất ngủ"
+      - "Một người than mình bị mất ngủ vì công việc"
       - "Một người chọn mua đồng hồ"
     question: "Vì sao người này không xem điện thoại buổi tối?"
     answers:

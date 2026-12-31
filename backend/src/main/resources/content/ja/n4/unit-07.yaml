@@ -15,10 +15,14 @@ units:
         - "Bạn để quên ô ở quán. Tả với nhân viên: chiếc ô bạn mua ở Kyoto."
         - "Nhân viên hỏi bạn ăn trưa chưa. Nói là chưa."
         - "Nói rằng khi rảnh bạn hay đến quán này."
+        - "Trong ảnh có ba người. Hai người đeo kính: một người đang đọc sách, một người đang uống trà. Nghe rồi chỉ ra Yamada."
+      listen:
+        - ja.sentence.task.n4.u07.4
       model:
         - ja.sentence.task.n4.u07.1
         - ja.sentence.task.n4.u07.2
         - ja.sentence.task.n4.u07.3
+        - ja.sentence.task.n4.u07.5
     status: reviewed
     lessons:
       - key: ja.n4.u07.l01
@@ -118,12 +122,16 @@ grammar:
       - ja.sentence.n4.u07.l01.1
       - ja.sentence.n4.u07.l01.2
       - ja.sentence.n4.u07.l01.3
+    clozes:
+      - "背広を[着ている|着ています|着ているの|着て]人は部長です。"
+      - "これは母が[作った|作りました|作ったの|作って]ケーキです。"
+      - "京都で[撮った|撮りました|撮ったの|撮って]写真を見せてください。"
   - key: ja.grammar.toki
     status: reviewed
     source: ai
     pattern: "S 時、～ ・ N の 時 ・ Adj-な 時"
     meaningVi: "khi …"
-    explanationVi: "Trước 時 là thể thường: 暇な時, 子供の時, 寒い時. Với động từ chuyển động, thể nào cũng có nghĩa: 日本へ行く時、買った (mua trước khi tới); 日本へ行った時、買った (mua khi đã ở Nhật)."
+    explanationVi: "Trước 時 là thể thường: 暇な時, 子供の時, 寒い時. Với động từ chuyển động (行く, 来る, 帰る), chọn thể từ điển hay thể た sẽ đổi nghĩa: 日本へ行く時、買った (mua trước khi tới); 日本へ行った時、買った (mua khi đã ở Nhật)."
     level: n4
     examples:
       - ja.sentence.n4.u07.l02.1
@@ -139,6 +147,8 @@ grammar:
     examples:
       - ja.sentence.n4.u07.l03.1
       - ja.sentence.n4.u07.l03.2
+    clozes:
+      - "私は[歩くのが|歩くが|歩いてのが|歩きのが]好きです。"
   - key: ja.grammar.no-wo
     status: reviewed
     source: ai
@@ -160,6 +170,10 @@ grammar:
       - ja.sentence.n4.u07.l04.1
       - ja.sentence.n4.u07.l04.2
       - ja.sentence.n4.u07.l04.3
+    clozes:
+      - "[もう|まだ|あまり|たまに]申し込みましたか。"
+      - "荷物は[まだ|もう|よく|これから]届いていません。"
+      - "大学の手続きは[もう|まだ|あまり|これから]終わりました。"
 sentences:
   - key: ja.sentence.task.n4.u07.1
     status: reviewed
@@ -462,6 +476,20 @@ sentences:
     reading: "わかりました。いま、でんわします。"
     furigana: "分[わ]かりました。今[いま]、電話[でんわ]します。"
     translationVi: "Tôi hiểu rồi. Tôi gọi ngay đây."
+  - key: ja.sentence.task.n4.u07.4
+    status: reviewed
+    source: ai
+    text: "山田さんは眼鏡をかけています。お茶を飲んでいる人じゃありません。"
+    reading: "やまださんはめがねをかけています。おちゃをのんでいるひとじゃありません。"
+    furigana: "山田[やまだ]さんは眼鏡[めがね]をかけています。お茶[ちゃ]を飲[の]んでいる人[ひと]じゃありません。"
+    translationVi: "Yamada đeo kính. Không phải người đang uống trà."
+  - key: ja.sentence.task.n4.u07.5
+    status: reviewed
+    source: ai
+    text: "本を読んでいる人です。"
+    reading: "ほんをよんでいるひとです。"
+    furigana: "本[ほん]を読[よ]んでいる人[ひと]です。"
+    translationVi: "Là người đang đọc sách."
 words:
   - key: ja.word.kyouto
     status: reviewed
@@ -853,7 +881,7 @@ passages:
       - "Hai người chuẩn bị tiệc chia tay"
       - "Hai người đi dự tiệc sinh nhật"
       - "Hai người huỷ chỗ đã đặt"
-    question: "Việc gì vẫn chưa làm?"
+    question: "Tanaka nói mình vẫn chưa làm việc gì?"
     answers:
       - "Đặt quán"
       - "Đếm số người"

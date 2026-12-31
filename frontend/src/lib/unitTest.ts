@@ -291,10 +291,12 @@ export function buildUnitTest(
   // Grammar: every point is asked, then sentences are built until the part is long enough.
   const points = lessons.flatMap((l) => l.grammar)
   const clozes = points.flatMap((g): TestQuestion[] => {
-    const [question] = shuffle(
-      test.grammarQuestions.filter((q) => q.grammarKey === g.key && !used.has(q.sentence.text)),
+    const own = shuffle(
+      test.grammarQuestions.filter((q) => q.grammarKey === g.key),
       random,
     )
+    // A point is asked even when another one took its sentence.
+    const question = own.find((q) => !used.has(q.sentence.text)) ?? own[0]
     if (!question) return []
     used.add(question.sentence.text)
     return [{ kind: 'cloze', question }]
@@ -322,7 +324,7 @@ export function buildUnitTest(
   // Reading: passages with a line missing, kept aside first; then sentences.
   const gaps = present(
     shuffle(
-      lessons.flatMap((l) => (l.passage ? [l.passage] : [])),
+      lessons.flatMap((l) => (l.passage && l.passage.kind !== 'LISTENING' ? [l.passage] : [])),
       random,
     )
       .slice(0, 2)

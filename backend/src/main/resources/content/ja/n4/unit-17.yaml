@@ -15,6 +15,10 @@ units:
         - "Giải thích cho bạn biển báo 「入るな」 nghĩa là gì."
         - "Kể rằng bác sĩ dặn bạn uống nhiều nước."
         - "Xin trưởng phòng cho bạn nghỉ ngày mai."
+        - "Nghe hai phụ huynh. Ai cho con học vì con muốn, ai bắt con học?"
+      listen:
+        - ja.sentence.task.n4.u17.4
+        - ja.sentence.task.n4.u17.5
       model:
         - ja.sentence.task.n4.u17.1
         - ja.sentence.task.n4.u17.2
@@ -117,11 +121,14 @@ grammar:
     source: ai
     pattern: "V れ／V ろ (thể mệnh lệnh)"
     meaningVi: "V đi! ／ V ngay!"
-    explanationVi: "Nhóm 1: u → e (止まる → 止まれ); nhóm 2: ろ (起きろ); しろ, 来い (こい). Rất mạnh, chỉ thấy ở biển báo, cổ vũ, tình huống khẩn hoặc bố mắng con. Học để hiểu, ít dùng để nói."
+    explanationVi: "Nhóm 1: u → e (止まる → 止まれ); nhóm 2: ろ (起きろ); しろ, 来い (こい). Rất mạnh, thường gặp ở biển báo, lời cổ vũ, tình huống khẩn, khi bố mắng con hoặc giữa con trai thân nhau. Học để hiểu, ít dùng để nói."
     level: n4
     examples:
       - ja.sentence.n4.u17.l01.1
       - ja.sentence.n4.u17.l01.2
+    clozes:
+      - "危ない！[逃げろ|逃げるな|逃げれ|逃げた]！"
+      - "この標識は「[止まれ|止まるな|止まろ|止まった]」という意味です。"
   - key: ja.grammar.kinshi
     status: reviewed
     source: ai
@@ -132,6 +139,9 @@ grammar:
     examples:
       - ja.sentence.n4.u17.l01.3
       - ja.sentence.n4.u17.l01.4
+    clozes:
+      - "ここにごみを[捨てるな|捨てろ|捨てなさい|捨てよう]。"
+      - "池に石を[投げるな|投げろ|投げてな|投げよう]。"
   - key: ja.grammar.nasai
     status: reviewed
     source: ai
@@ -142,6 +152,9 @@ grammar:
     examples:
       - ja.sentence.n4.u17.l02.1
       - ja.sentence.n4.u17.l02.2
+    clozes:
+      - "早く[起きなさい|起きるなさい|起きてなさい|起きるな]。"
+      - "次の質問に[答えなさい|答えるなさい|答えてなさい|答えるな]。"
   - key: ja.grammar.you-ni-iimasu
     status: reviewed
     source: ai
@@ -152,17 +165,24 @@ grammar:
     examples:
       - ja.sentence.n4.u17.l02.3
       - ja.sentence.n4.u17.l02.4
+    clozes:
+      - "弟に部屋を[片付けるように|片付けないように|片付けたように|片付けてように]言いました。"
+      - "医者にたばこを[吸わない|吸う|吸って|吸った]ように言われました。"
   - key: ja.grammar.shieki
     status: reviewed
     source: ai
     pattern: "N に ～を V させます／V せます (thể sai khiến)"
     meaningVi: "bắt N V ／ cho N V"
-    explanationVi: "Nhóm 1: âm a + せる (飲む → 飲ませる); nhóm 2: させる (食べさせる); する → させる, 来る → 来させる. \"Bắt\" hay \"cho phép\" tuỳ ngữ cảnh. Người bị sai đi với に nếu câu đã có を, đi với を nếu động từ không có tân ngữ: 子供を遊ばせます."
+    explanationVi: "Nhóm 1: âm a + せる (飲む → 飲ませる); nhóm 2: させる (食べさせる); する → させる, 来る → 来させる (こさせる). \"Bắt\" hay \"cho phép\" tuỳ ngữ cảnh. Người bị sai đi với に nếu câu đã có を, đi với を nếu động từ không có tân ngữ: 子供を遊ばせます."
     level: n4
     examples:
       - ja.sentence.n4.u17.l03.1
       - ja.sentence.n4.u17.l03.2
       - ja.sentence.n4.u17.l03.3
+    clozes:
+      - "弟は野菜が嫌いですが、母は弟に野菜を[食べさせます|食べられます|食べます|食べたがります]。"
+      - "娘が習いたいと言ったので、娘にピアノを[習わせて|習われて|習って|習いさせて]います。"
+      - "子供を公園で[遊ばせました|遊びました|遊ばれました|遊びさせました]。"
   - key: ja.grammar.garu
     status: reviewed
     source: ai
@@ -173,6 +193,9 @@ grammar:
     examples:
       - ja.sentence.n4.u17.l03.4
       - ja.sentence.n4.u17.l03.5
+    clozes:
+      - "妹は犬を[怖がります|怖いです|怖くなります|怖いがります]。"
+      - "息子は新しいゲームを[欲しがって|欲しくて|欲しいがって|欲しくなって]います。"
   - key: ja.grammar.sasete-kudasai
     status: reviewed
     source: ai
@@ -184,6 +207,10 @@ grammar:
       - ja.sentence.n4.u17.l04.1
       - ja.sentence.n4.u17.l04.2
       - ja.sentence.n4.u17.l04.3
+    clozes:
+      - "自己紹介を[させて|されて|して|させられて]ください。"
+      - "この仕事は私に[やらせて|やって|やられて|やらされて]ください。"
+      - "明日、[休ませて|休んで|休まれて|休まされて]いただけませんか。"
 sentences:
   - key: ja.sentence.task.n4.u17.1
     status: reviewed
@@ -282,7 +309,7 @@ sentences:
     text: "四十キロ以下で運転しろ、という意味です。"
     reading: "よんじゅうキロいかでうんてんしろ、といういみです。"
     furigana: "四十[よんじゅう]キロ以下[いか]で運転[うんてん]しろ、という意味[いみ]です。"
-    translationVi: "Nghĩa là \"Hãy lái xe từ 40 km trở xuống\"."
+    translationVi: "Nghĩa là \"Hãy lái xe với tốc độ không quá 40 km/h\"."
   - key: ja.sentence.n4.u17.l02.1
     status: reviewed
     source: ai
@@ -345,14 +372,14 @@ sentences:
     text: "もう十一時ですよ。夜更かししないで、早く寝なさい。"
     reading: "もうじゅういちじですよ。よふかししないで、はやくねなさい。"
     furigana: "もう十一時[じゅういちじ]ですよ。夜更[よふ]かししないで、早[はや]く寝[ね]なさい。"
-    translationVi: "Mười một giờ rồi đấy. Đừng thức khuya, đi ngủ sớm đi."
+    translationVi: "Mười một giờ rồi đấy. Đừng thức khuya, mau đi ngủ đi."
   - key: ja.sentence.n4.u17.l02.p2
     status: reviewed
     source: ai
     text: "明日、テストがあるから、もう少し勉強するよ。"
     reading: "あした、テストがあるから、もうすこしべんきょうするよ。"
     furigana: "明日[あした]、テストがあるから、もう少[すこ]し勉強[べんきょう]するよ。"
-    translationVi: "Mai con có bài kiểm tra nên con học thêm chút nữa."
+    translationVi: "Ngày mai con có bài kiểm tra nên con học thêm chút nữa."
   - key: ja.sentence.n4.u17.l02.p3
     status: reviewed
     source: ai
@@ -370,17 +397,17 @@ sentences:
   - key: ja.sentence.n4.u17.l03.1
     status: reviewed
     source: ai
-    text: "母は弟に野菜を食べさせます。"
-    reading: "はははおとうとにやさいをたべさせます。"
-    furigana: "母[はは]は弟[おとうと]に野菜[やさい]を食[た]べさせます。"
-    translationVi: "Mẹ bắt em trai ăn rau."
+    text: "弟は野菜が嫌いですが、母は弟に野菜を食べさせます。"
+    reading: "おとうとはやさいがきらいですが、はははおとうとにやさいをたべさせます。"
+    furigana: "弟[おとうと]は野菜[やさい]が嫌[きら]いですが、母[はは]は弟[おとうと]に野菜[やさい]を食[た]べさせます。"
+    translationVi: "Em trai tôi ghét rau nhưng mẹ vẫn bắt nó ăn."
   - key: ja.sentence.n4.u17.l03.2
     status: reviewed
     source: ai
-    text: "娘にピアノを習わせています。"
-    reading: "むすめにピアノをならわせています。"
-    furigana: "娘[むすめ]にピアノを習[なら]わせています。"
-    translationVi: "Tôi cho con gái học piano."
+    text: "娘が習いたいと言ったので、娘にピアノを習わせています。"
+    reading: "むすめがならいたいといったので、むすめにピアノをならわせています。"
+    furigana: "娘[むすめ]が習[なら]いたいと言[い]ったので、娘[むすめ]にピアノを習[なら]わせています。"
+    translationVi: "Con gái tôi nói muốn học piano nên tôi cho cháu học."
   - key: ja.sentence.n4.u17.l03.3
     status: reviewed
     source: ai
@@ -422,7 +449,7 @@ sentences:
     text: "練習して、自信ができました。"
     reading: "れんしゅうして、じしんができました。"
     furigana: "練習[れんしゅう]して、自信[じしん]ができました。"
-    translationVi: "Luyện tập xong tôi đã có tự tin."
+    translationVi: "Nhờ luyện tập, tôi đã tự tin hơn."
   - key: ja.sentence.n4.u17.l03.p1
     status: reviewed
     source: ai
@@ -535,6 +562,20 @@ sentences:
     reading: "じゃあ、マイさんにまかせます。"
     furigana: "じゃあ、マイさんに任[まか]せます。"
     translationVi: "Vậy tôi giao cho Mai."
+  - key: ja.sentence.task.n4.u17.4
+    status: reviewed
+    source: ai
+    text: "息子がやりたいと言ったので、ギターを習わせました。"
+    reading: "むすこがやりたいといったので、ギターをならわせました。"
+    furigana: "息子[むすこ]がやりたいと言[い]ったので、ギターを習[なら]わせました。"
+    translationVi: "Vì con trai nói muốn học nên tôi đã cho cháu học ghi ta."
+  - key: ja.sentence.task.n4.u17.5
+    status: reviewed
+    source: ai
+    text: "娘は嫌がりましたが、漢字を勉強させました。"
+    reading: "むすめはいやがりましたが、かんじをべんきょうさせました。"
+    furigana: "娘[むすめ]は嫌[いや]がりましたが、漢字[かんじ]を勉強[べんきょう]させました。"
+    translationVi: "Con gái tôi không thích nhưng tôi vẫn bắt cháu học chữ Hán."
 words:
   - key: ja.word.hyoushiki
     status: reviewed
@@ -843,10 +884,7 @@ passages:
       - "Tanaka dạy Mai lái xe"
       - "Mai bị phạt vì chạy nhanh"
     question: "Biển ghi \"40\" nghĩa là gì?"
-    answers:
-      - "Chạy từ 40 km trở xuống"
-      - "Cấm vào"
-      - "Còn 40 km nữa là đến"
+    answers: ["Không chạy quá 40 km/h", "Phải chạy trên 40 km/h", "Còn 40 km nữa là đến"]
     status: reviewed
     source: ai
     lines:
@@ -863,10 +901,7 @@ passages:
       - "Mẹ gọi Tanaka dậy"
       - "Mẹ giúp Tanaka học bài"
     question: "Vì sao Tanaka chưa ngủ?"
-    answers:
-      - "Mai có bài kiểm tra"
-      - "Đang xem ti vi"
-      - "Đang đợi bố"
+    answers: ["Ngày mai có bài kiểm tra", "Đang xem ti vi", "Đang đợi bố"]
     status: reviewed
     source: ai
     lines:
@@ -879,7 +914,7 @@ passages:
     kind: dialogue
     title: "Môn học ngoài giờ"
     gist:
-      - "Hai phụ huynh nói về việc học thêm của con"
+      - "Hai phụ huynh nói về môn học ngoài giờ của con"
       - "Hai phụ huynh đi bơi cùng nhau"
       - "Hai phụ huynh chọn trường cho con"
     question: "Con của Sato lúc đầu thấy môn bơi thế nào?"

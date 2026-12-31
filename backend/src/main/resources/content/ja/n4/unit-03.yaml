@@ -15,6 +15,9 @@ units:
         - "Bạn bị cảm. Nói với bạn cùng phòng rằng hôm nay bạn phải uống thuốc."
         - "Bạn cùng phòng định mở cửa sổ. Bạn lạnh. Nhờ bạn ấy đừng mở."
         - "Nói rằng ngày mai là Chủ nhật nên bạn không cần đi làm."
+        - "Nghe trưởng phòng dặn. Ngày mai bạn phải có mặt muộn nhất lúc mấy giờ? Đến lúc 8 giờ 5 phút có được không?"
+      listen:
+        - ja.sentence.task.n4.u03.4
       model:
         - ja.sentence.task.n4.u03.1
         - ja.sentence.task.n4.u03.2
@@ -44,6 +47,7 @@ units:
           - ja.sentence.n4.u03.l01.5
           - ja.sentence.n4.u03.l01.6
           - ja.sentence.n4.u03.l01.7
+          - ja.sentence.n4.u03.l01.k1
       - key: ja.n4.u03.l02
         title: "Phải làm"
         status: reviewed
@@ -122,6 +126,10 @@ grammar:
       - ja.sentence.n4.u03.l01.1
       - ja.sentence.n4.u03.l01.2
       - ja.sentence.n4.u03.l01.3
+    clozes:
+      - "心配[しない|する|した|さない]でください。"
+      - "ここに車を[止めない|止めらない|止めて|止まない]でください。"
+      - "無理を[しない|する|した|さない]でください。"
   - key: ja.grammar.naide-kudasai
     status: reviewed
     source: ai
@@ -144,6 +152,10 @@ grammar:
       - ja.sentence.n4.u03.l02.1
       - ja.sentence.n4.u03.l02.2
       - ja.sentence.n4.u03.l02.3
+    clozes:
+      - "毎日薬を[飲まなければ|飲みなければ|飲めば|飲まなくても]なりません。"
+      - "母は来週、入院[しなければなりません|しなくてもいいです|してもいいです|してはいけません]。"
+      - "明日、早く[起きなければなりません|起きなくてもいいです|起きてはいけません|起きらなければなりません]。"
   - key: ja.grammar.nakute-mo-ii
     status: reviewed
     source: ai
@@ -155,6 +167,10 @@ grammar:
       - ja.sentence.n4.u03.l03.1
       - ja.sentence.n4.u03.l03.2
       - ja.sentence.n4.u03.l03.3
+    clozes:
+      - "明日は[来なくても|来ても|来なければ|来ては]いいです。"
+      - "靴を[脱がなくてもいいです|脱いでもいいです|脱がなければなりません|脱いではいけません]。"
+      - "今日は残業[しなくても|しても|しなければ|しては]いいです。"
   - key: ja.grammar.naide-v
     status: reviewed
     source: ai
@@ -165,6 +181,9 @@ grammar:
     examples:
       - ja.sentence.n4.u03.l04.1
       - ja.sentence.n4.u03.l04.2
+    clozes:
+      - "朝ご飯を[食べないで|食べて|食べなくて|食べないと]、学校へ行きました。"
+      - "昨日、電気を[消さないで|消して|消しないで|消さなくて]寝ました。"
   - key: ja.grammar.made-ni
     status: reviewed
     source: ai
@@ -175,6 +194,8 @@ grammar:
     examples:
       - ja.sentence.n4.u03.l04.3
       - ja.sentence.n4.u03.l04.4
+    clozes:
+      - "金曜日[までに|まで|からに|まえに]レポートを出してください。"
 sentences:
   - key: ja.sentence.task.n4.u03.1
     status: reviewed
@@ -417,16 +438,16 @@ sentences:
   - key: ja.sentence.n4.u03.l03.p3
     status: reviewed
     source: ai
-    text: "いいえ、まだです。十、並べなければなりませんか。"
-    reading: "いいえ、まだです。とお、ならべなければなりませんか。"
-    furigana: "いいえ、まだです。十[とお]、並[なら]べなければなりませんか。"
+    text: "いいえ、まだです。十個、並べなければなりませんか。"
+    reading: "いいえ、まだです。じゅっこ、ならべなければなりませんか。"
+    furigana: "いいえ、まだです。十個[じゅっこ]、並[なら]べなければなりませんか。"
     translationVi: "Chưa. Có phải xếp mười cái không?"
   - key: ja.sentence.n4.u03.l03.p4
     status: reviewed
     source: ai
-    text: "いいえ、十並べなくてもいいです。六つ並べてください。"
-    reading: "いいえ、とおならべなくてもいいです。むっつならべてください。"
-    furigana: "いいえ、十[とお]並[なら]べなくてもいいです。六[むっ]つ並[なら]べてください。"
+    text: "いいえ、十個並べなくてもいいです。六個並べてください。"
+    reading: "いいえ、じゅっこならべなくてもいいです。ろっこならべてください。"
+    furigana: "いいえ、十個[じゅっこ]並[なら]べなくてもいいです。六個[ろっこ]並[なら]べてください。"
     translationVi: "Không, không cần xếp mười cái. Hãy xếp sáu cái."
   - key: ja.sentence.n4.u03.l04.1
     status: reviewed
@@ -455,7 +476,7 @@ sentences:
     text: "九時までに駅に着かなければなりません。"
     reading: "くじまでにえきにつかなければなりません。"
     furigana: "九時[くじ]までに駅[えき]に着[つ]かなければなりません。"
-    translationVi: "Tôi phải đến ga trước chín giờ."
+    translationVi: "Tôi phải đến ga chậm nhất lúc chín giờ."
   - key: ja.sentence.n4.u03.l04.5
     status: reviewed
     source: ai
@@ -504,7 +525,21 @@ sentences:
     text: "レポートの締め切りは今日ですよ。五時までに出してください。"
     reading: "レポートのしめきりはきょうですよ。ごじまでにだしてください。"
     furigana: "レポートの締[し]め切[き]りは今日[きょう]ですよ。五時[ごじ]までに出[だ]してください。"
-    translationVi: "Hạn nộp báo cáo là hôm nay đấy. Hãy nộp trước năm giờ."
+    translationVi: "Hạn nộp báo cáo là hôm nay đấy. Hãy nộp chậm nhất lúc năm giờ."
+  - key: ja.sentence.n4.u03.l01.k1
+    status: reviewed
+    source: ai
+    text: "昼にこの薬を飲んでください。"
+    reading: "ひるにこのくすりをのんでください。"
+    furigana: "昼[ひる]にこの薬[くすり]を飲[の]んでください。"
+    translationVi: "Buổi trưa hãy uống thuốc này."
+  - key: ja.sentence.task.n4.u03.4
+    status: reviewed
+    source: ai
+    text: "明日は八時までに来なければなりません。"
+    reading: "あしたははちじまでにこなければなりません。"
+    furigana: "明日[あした]は八時[はちじ]までに来[こ]なければなりません。"
+    translationVi: "Ngày mai phải đến chậm nhất lúc tám giờ."
 words:
   - key: ja.word.shinpai
     status: reviewed
@@ -806,10 +841,7 @@ passages:
     lesson: ja.n4.u03.l01
     kind: dialogue
     title: "Ở phòng khám"
-    gist:
-      - "Mai đi khám vết thương ở chân"
-      - "Mai đi mua thuốc cảm"
-      - "Mai thăm bạn nằm viện"
+    gist: ["Mai đi khám vết thương ở chân", "Mai đi mua thuốc cảm cho người nhà", "Mai thăm bạn nằm viện"]
     question: "Bác sĩ dặn Mai đừng làm gì hôm nay?"
     answers:
       - "Tắm bồn"
@@ -867,15 +899,9 @@ passages:
     lesson: ja.n4.u03.l04
     kind: dialogue
     title: "Dậy muộn"
-    gist:
-      - "Mai dậy muộn nhưng vẫn kịp giờ"
-      - "Mai lỡ chuyến tàu nhanh"
-      - "Tanaka mời Mai ăn sáng"
+    gist: ["Mai dậy muộn nhưng kịp giờ học", "Mai dậy muộn nên trễ giờ học", "Mai dậy sớm nhưng trễ giờ học"]
     question: "Mai phải nộp báo cáo khi nào?"
-    answers:
-      - "Trước năm giờ hôm nay"
-      - "Sáng mai"
-      - "Trước thứ Sáu"
+    answers: ["Chậm nhất lúc năm giờ hôm nay", "Sáng mai, trước giờ học", "Chậm nhất là tuần sau"]
     status: reviewed
     source: ai
     lines:

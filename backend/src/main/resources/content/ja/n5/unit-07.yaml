@@ -89,14 +89,19 @@ units:
           - ja.kanji.下
           - ja.kanji.買
           - ja.kanji.魚
+          - ja.sentence.gohyaku-en-desu
+          - ja.sentence.are-wa-sen-en-desu
+          - ja.sentence.ano-tokei-wa-ichiman-en-desu
+          - ja.sentence.mittsu-kaimasu
+          - ja.sentence.mise-wa-asoko-desu
+          - ja.sentence.watashi-wa-sakana-ga-kirai
 grammar:
   - key: ja.grammar.en-ikura
     status: reviewed
     source: ai
     pattern: N は Num 円 です ・ N は いくら ですか
     meaningVi: N giá … yên ・ N bao nhiêu tiền?
-    explanationVi: >-
-      Hỏi giá bằng いくら (bao nhiêu tiền), trả lời bằng số + 円 (えん): これは五百円です。 Số lớn: 百 (ひゃく), 千 (せん), 一万 (いちまん, 10.000). Một số đọc biến âm: 三百 さんびゃく, 六百 ろっぴゃく, 三千 さんぜん, 八千 はっせん. Tiếng Nhật đếm theo vạn (万): 10.000 phải nói 一万 (không bỏ 一), 100.000 là 十万 (じゅうまん); còn 100 và 1.000 chỉ cần 百, 千. Thêm: 八百 はっぴゃく.
+    explanationVi: "Hỏi giá bằng いくら (bao nhiêu tiền), trả lời bằng số + 円 (えん): これは五百円です。 Số lớn: 百 (ひゃく), 千 (せん), 一万 (いちまん, 10.000). Một số đọc biến âm: 三百 さんびゃく, 六百 ろっぴゃく, 三千 さんぜん, 八千 はっせん. Tiếng Nhật đếm theo vạn (万): 10.000 phải nói 一万 (không bỏ 一), 100.000 là 十万 (じゅうまん); còn 100 và 1.000 chỉ cần 百, 千. Thêm: 八百 はっぴゃく. Số hàng chục ghép số với 十: 二十 にじゅう (20), 五十 ごじゅう (50). Số ghép đọc từ hàng lớn đến hàng nhỏ: 三百五十円 さんびゃくごじゅうえん (350 yên)."
     level: n5
     examples:
       - ja.sentence.kore-wa-ikura-desu-ka
@@ -284,10 +289,10 @@ sentences:
   - key: ja.sentence.nooto-wo-mittsu-kudasai
     status: reviewed
     source: learnflow
-    text: ノートを三つください。
-    reading: ノートをみっつください。
-    furigana: ノートを三[みっ]つください。
-    translationVi: Cho tôi ba quyển vở.
+    text: "コップを三つください。"
+    reading: "コップをみっつください。"
+    furigana: "コップを三[みっ]つください。"
+    translationVi: "Cho tôi ba cái cốc."
   - key: ja.sentence.watashi-wa-hon-wo-kaimasu
     status: reviewed
     source: learnflow

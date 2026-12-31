@@ -67,6 +67,7 @@ units:
           - ja.sentence.ane-wa-yoku-ongaku-wo-kikimasu
           - ja.sentence.konban-uchi-ni-imasu-ka
           - ja.sentence.doyoubi-no-ban-tomodachi-ga-kimasu
+          - ja.sentence.yuugata-uchi-e-kaerimasu
       - key: ja.n5.u13.l03
         title: "Tuần, tháng, năm"
         status: reviewed
@@ -206,6 +207,9 @@ grammar:
     examples:
       - ja.sentence.jugyou-wa-kuji-kara-juu-ichi-ji-made-desu
       - ja.sentence.juu-ji-kara-juu-ni-ji-made-desu
+    clozes:
+      - "授業は九時[から|まで|に|と]十一時までです。"
+      - "十時から十二時[まで|から|に|と]です。"
   - key: ja.grammar.ga-v
     status: reviewed
     source: ai
@@ -328,10 +332,10 @@ sentences:
   - key: ja.sentence.review-u13-2
     status: reviewed
     source: ai
-    text: '四月に日本へ来ました。'
-    reading: 'しがつににほんへきました。'
-    furigana: '四月[しがつ]に日本[にほん]へ来[き]ました。'
-    translationVi: 'Tôi đến Nhật vào tháng Tư.'
+    text: "今年の四月に日本へ来ました。"
+    reading: "ことしのしがつににほんへきました。"
+    furigana: "今年[ことし]の四月[しがつ]に日本[にほん]へ来[き]ました。"
+    translationVi: "Tháng Tư năm nay tôi đến Nhật."
   - key: ja.sentence.review-u13-1
     status: reviewed
     source: ai
@@ -394,7 +398,7 @@ sentences:
     text: "映画の初めを見ませんでした。"
     reading: "えいがのはじめをみませんでした。"
     furigana: "映画[えいが]の初[はじ]めを見[み]ませんでした。"
-    translationVi: "Tôi không xem được đoạn đầu phim."
+    translationVi: "Tôi đã không xem đoạn đầu phim."
   - key: ja.sentence.hanashi-no-owari-wo-wasuremashita
     status: reviewed
     source: learnflow
@@ -927,6 +931,13 @@ sentences:
     reading: "あきはすずしいです。"
     furigana: "秋[あき]は涼[すず]しいです。"
     translationVi: "Mùa thu mát mẻ."
+  - key: ja.sentence.yuugata-uchi-e-kaerimasu
+    status: reviewed
+    source: ai
+    text: "夕方、うちへ帰ります。"
+    reading: "ゆうがた、うちへかえります。"
+    furigana: "夕方[ゆうがた]、うちへ帰[かえ]ります。"
+    translationVi: "Chiều tối tôi về nhà."
 
 passages:
   - key: ja.passage.n5.u13.l08

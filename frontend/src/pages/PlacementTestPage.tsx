@@ -68,7 +68,7 @@ export function PlacementTestPage() {
                 : 'Tốt lắm, bạn bỏ qua khoá này và học khoá tiếp theo.'
               : isKana
                 ? 'Mình bắt đầu từ khoá Kana nhé. Phần đã biết bạn sẽ qua rất nhanh.'
-                : 'Mình bắt đầu từ đầu nhé. Phần đã biết bạn sẽ qua rất nhanh.'}
+                : 'Mình bắt đầu từ đầu nhé. Chương nào đã biết, bạn làm bài kiểm tra của chương đó để bỏ qua.'}
           </p>
           <ul className="w-full text-base text-slate-700 dark:text-slate-200">
             {done?.parts.map((p) => (
@@ -82,6 +82,11 @@ export function PlacementTestPage() {
               </li>
             ))}
           </ul>
+          {silent && (
+            <p className="text-center text-sm text-slate-600 dark:text-slate-300">
+              Bạn đã tắt phần Nghe nên kết quả này chưa nói gì về khả năng nghe.
+            </p>
+          )}
           {!result.passed && weak.length > 0 && (
             <p className="text-center text-base text-slate-600 dark:text-slate-300">
               Phần nên học kỹ: {weak.join(', ')}.

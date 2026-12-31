@@ -163,5 +163,10 @@ describe('buildLessonQuiz', () => {
     expect(quiz).toHaveLength(10)
     const grammar = quiz.filter((q) => q.kind === 'grammar').map((q) => q.key.split(':')[0])
     expect(grammar.sort()).toEqual(['a', 'a', 'b'])
+
+    // A lesson with more points asks every one of them (D122).
+    const four = ['a', 'b', 'c', 'd'].map((key, i) => cloze(key, 40 + i))
+    const all = buildLessonQuiz({ ...LESSON, words, grammarQuestions: four }, seeded(6))
+    expect(all.filter((q) => q.kind === 'grammar')).toHaveLength(4)
   })
 })

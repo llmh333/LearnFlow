@@ -501,8 +501,13 @@ public class AiTutorService {
         String unitContext = "";
         if (conversation.getUnitKey() != null) {
             DoneUnit unit = learningService.doneUnit(userId, conversation.getUnitKey());
-            scenario = "a short everyday scene using the unit \"" + unit.title() + "\"";
-            unitContext = unitContext(unit);
+            // A closing assessment (D123) teaches nothing of its own: any everyday scene fits it.
+            boolean assessment = unit.words().isEmpty() && unit.grammar().isEmpty();
+            scenario =
+                    assessment
+                            ? "a short everyday scene"
+                            : "a short everyday scene using the unit \"" + unit.title() + "\"";
+            unitContext = assessment ? "" : unitContext(unit);
         }
         return new Turn(
                 conversation.getId(),

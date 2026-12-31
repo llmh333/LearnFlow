@@ -12,12 +12,14 @@ units:
       - 'Nói được việc đã làm và việc có thể làm: 昨天我看了一部电影。我明天能来。'
     task:
       steps:
-        - 'Nghe hai câu và vẽ sơ đồ. Đi từ trường học đến bệnh viện thì qua chỗ nào?'
-        - 'Hỏi một người bạn hôm nay có đến được không. Người đó trả lời là không vì trời mưa.'
-        - 'Kể hôm qua bạn đã đi cửa hàng. Sau đó nói ngược lại, hôm qua bạn không đi cửa hàng.'
+        - "Nghe hai câu và vẽ sơ đồ. Đi từ trường học đến bệnh viện thì qua chỗ nào?"
+        - "Hỏi một người bạn hôm nay có đến được không. Người đó trả lời là không vì trời mưa."
+        - "Kể hôm qua bạn đã đi cửa hàng. Sau đó nói ngược lại, hôm qua bạn không đi cửa hàng."
+        - "Nghe một người kể về hôm qua. Người đó đã làm gì, không làm gì?"
       listen:
         - zh.sentence.task.hsk1.u05.1
         - zh.sentence.task.hsk1.u05.2
+        - zh.sentence.task.hsk1.u05.7
       model:
         - zh.sentence.task.hsk1.u05.3
         - zh.sentence.task.hsk1.u05.4
@@ -38,6 +40,7 @@ units:
           - zh.word.li
           - zh.word.shang
           - zh.word.xia
+          - zh.word.zen-me-yang
           - zh.grammar.fangwei
           - zh.sentence.jintian-tianqi-hen-hao
           - zh.sentence.jintian-hen-re
@@ -61,7 +64,6 @@ units:
           - zh.word.chu-zu-che
           - zh.word.fei-ji
           - zh.word.zen-me
-          - zh.word.zen-me-yang
           - zh.grammar.zenme
           - zh.sentence.ni-zenme-qu-yiyuan
           - zh.sentence.wo-zuo-chuzuche-qu
@@ -115,25 +117,18 @@ grammar:
     source: ai
     pattern: N + 在 + N + 上／下／里／前面／后面
     meaningVi: N ở trên／dưới／trong／phía trước／phía sau N
-    explanationVi: >-
-      Từ chỉ vị trí đứng sau danh từ (ngược với tiếng Việt, nơi giới từ đứng trước): 书在桌子上 = sách ở
-      trên bàn, 杯子里有水 = trong cốc có nước. 上 (trên), 下 (dưới), 里 (trong) đi sau danh từ; 前面 và 后面 chỉ
-      phía trước, phía sau: 医院在火车站前面。Phủ định dùng 不在. Cũng nói theo kiểu nơi chốn + 有／是 + N: 杯子里有水 =
-      trong cốc có nước, 商店后面是饭馆 = phía sau cửa hàng là quán ăn.
+    explanationVi: "Từ chỉ vị trí đứng sau danh từ (ngược với tiếng Việt, nơi giới từ đứng trước): 书在桌子上 = sách ở trên bàn, 杯子里有水 = trong cốc có nước. 上 (trên), 下 (dưới), 里 (trong) đi sau danh từ; 前面 và 后面 chỉ phía trước, phía sau: 饭馆在商店后面 = quán ăn ở phía sau cửa hàng. Phủ định dùng 不在. Cũng nói theo kiểu nơi chốn + 有／是 + N: 杯子里有水 = trong cốc có nước, 商店后面是饭馆 = phía sau cửa hàng là quán ăn."
     level: hsk1
     examples:
       - zh.sentence.shu-zai-zhuozi-shang
       - zh.sentence.beizi-li-you-shui
-      - zh.sentence.yiyuan-zai-huochezhan-qianmian
+      - zh.sentence.wo-jia-qianmian-you-shangdian
   - key: zh.grammar.zenme
     status: reviewed
     source: ai
     pattern: 怎么 + V ・ N + 怎么样
     meaningVi: V như thế nào／bằng cách nào ・ N thế nào
-    explanationVi: >-
-      怎么 + động từ hỏi cách làm: 你怎么去医院？ (bạn đến bệnh viện bằng cách nào?) Trả lời bằng phương tiện:
-      我坐出租车去。Dùng 坐 (zuò, ngồi) cho phương tiện có chỗ ngồi: 坐出租车, 坐飞机. 怎么样 hỏi nhận xét, tình trạng:
-      今天天气怎么样？ (hôm nay thời tiết thế nào?) Trả lời: 很好。
+    explanationVi: "怎么 + động từ hỏi cách làm: 你怎么去医院？ (bạn đến bệnh viện bằng cách nào?) Trả lời bằng phương tiện: 我坐出租车去。Dùng 坐 (zuò, ngồi) khi mình là hành khách: 坐出租车, 坐飞机. Tự đi xe đạp, xe máy thì dùng 骑 (qí): 骑自行车 (qí zìxíngchē), 骑摩托车 (qí mótuōchē). 怎么样 hỏi nhận xét, tình trạng: 今天天气怎么样？ (hôm nay thời tiết thế nào?) Trả lời: 很好。"
     level: hsk1
     examples:
       - zh.sentence.ni-zenme-qu-yiyuan
@@ -151,6 +146,9 @@ grammar:
     examples:
       - zh.sentence.ni-neng-lai-ma
       - zh.sentence.wo-mingtian-neng-lai
+    clozes:
+      - "你[能来|来能|不能|来了]吗？"
+      - "我明天[能|不能|没能|吗]来。"
 
 sentences:
   - key: zh.sentence.task.hsk1.u05.1
@@ -381,6 +379,12 @@ sentences:
     text: '我在家喝茶，看书。'
     reading: 'Wǒ zài jiā hē chá, kàn shū.'
     translationVi: 'Tôi ở nhà uống trà, đọc sách.'
+  - key: zh.sentence.task.hsk1.u05.7
+    status: reviewed
+    source: ai
+    text: "昨天我看了电视。我没看书。"
+    reading: "Zuótiān wǒ kàn le diànshì. Wǒ méi kàn shū."
+    translationVi: "Hôm qua tôi đã xem ti vi. Tôi không đọc sách."
 
 passages:
   - key: zh.passage.hsk1.u05.l01
@@ -393,10 +397,7 @@ passages:
       - 'Mùa hè năm ngoái'
       - 'Hai người nói về chó và mèo'
     question: 'So với hôm nay, ngày mai thế nào?'
-    answers:
-      - 'Lạnh hơn và có mưa'
-      - 'Nóng hơn'
-      - 'Vẫn nóng như hôm nay'
+    answers: ["Lạnh hơn và có mưa", "Nóng hơn và không có mưa", "Vẫn nóng như hôm nay"]
     status: reviewed
     source: ai
     lines:

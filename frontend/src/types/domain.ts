@@ -223,7 +223,8 @@ export interface SentenceItem {
   translationVi: string
 }
 
-export type PassageKind = 'DIALOGUE' | 'READING'
+/** LISTENING: heard before its text is shown (D122). */
+export type PassageKind = 'DIALOGUE' | 'READING' | 'LISTENING'
 
 /** A lesson's dialogue or reading text (D44); `speaker` is null in a reading text. */
 export interface Passage {
