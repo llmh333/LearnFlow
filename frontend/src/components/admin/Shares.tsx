@@ -29,7 +29,10 @@ export function Shares({
             percent={percent(part, whole)}
             showInfo={false}
             strokeColor="currentColor"
-            className={TONES[tone].mark}
+            className={cn(
+              TONES[tone].mark,
+              'motion-safe:[&_.ant-progress-track]:[animation:reveal_0.7s_cubic-bezier(0.65,0,0.35,1)]',
+            )}
             aria-label={label}
           />
         </li>

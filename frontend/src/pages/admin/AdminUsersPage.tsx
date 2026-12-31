@@ -25,7 +25,7 @@ export function AdminUsersPage() {
   }
 
   return (
-    <Flex vertical gap={20}>
+    <Flex vertical gap={20} className="animate-fade-in">
       <div>
         <h1 className="text-2xl font-bold">Người dùng</h1>
         <p className="text-sm text-slate-600 dark:text-slate-300">
