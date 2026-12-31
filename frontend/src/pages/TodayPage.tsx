@@ -9,6 +9,7 @@ import {
   SyncOutlined,
 } from '@ant-design/icons'
 import { VerifyEmailCard } from '@/components/account/VerifyEmailCard'
+import { ProNotice } from '@/components/billing/ProNotice'
 import { PushPrompt } from '@/components/learning/PushPrompt'
 import { Button } from '@/components/ui/Button'
 import { useToday } from '@/hooks/useLearning'
@@ -185,6 +186,8 @@ export function TodayPage() {
       {/* Not on the first day: by the second the account holds something worth keeping. */}
       {plan.streak.current >= 2 && <VerifyEmailCard />}
 
+      {plan.needsPro && <ProNotice />}
+
       {plan.steps.length > 0 ? (
         <Flex vertical gap={8}>
           {plan.steps.map((step, i) => (
@@ -192,12 +195,14 @@ export function TodayPage() {
           ))}
         </Flex>
       ) : (
-        <Alert
-          type="info"
-          showIcon
-          message="Hôm nay chưa có việc nào."
-          description="Không có thẻ tới hạn và không có bài đang mở. Bạn xem lộ trình để chọn bài nhé."
-        />
+        !plan.needsPro && (
+          <Alert
+            type="info"
+            showIcon
+            message="Hôm nay chưa có việc nào."
+            description="Không có thẻ tới hạn và không có bài đang mở. Bạn xem lộ trình để chọn bài nhé."
+          />
+        )
       )}
 
       {next ? (

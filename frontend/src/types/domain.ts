@@ -156,7 +156,8 @@ export interface Kana {
   position: number
 }
 
-export type LessonState = 'LOCKED' | 'AVAILABLE' | 'COMPLETED' | 'TESTED_OUT'
+/** PRO: not done, and outside what the learner's plan allows (D125). */
+export type LessonState = 'LOCKED' | 'PRO' | 'AVAILABLE' | 'COMPLETED' | 'TESTED_OUT'
 export type Mastery = 'NOT_STARTED' | 'LEARNING' | 'FAMILIAR' | 'MASTERED'
 
 export interface LessonProgressItem {
@@ -425,6 +426,16 @@ export interface TodayPlan {
   allDone: boolean
   /** Days since the learner last studied (0 = today); null if they never did. */
   daysAway: number | null
+  /** Nothing is left to learn on the learner's plan, and Pro has more (D125). */
+  needsPro?: boolean
+}
+
+/** GET /api/v1/billing/plan (D125) */
+export interface Plan {
+  /** Whether plans apply to this account yet. */
+  limited: boolean
+  /** End of the paid period; null without one. */
+  proUntil: string | null
 }
 
 /** GET /api/v1/push: the key browsers subscribe with; null while push is off on the server. */

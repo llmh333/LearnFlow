@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Alert, Flex, Spin, message } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
+import { ProNotice } from '@/components/billing/ProNotice'
 import { LessonPlayer } from '@/components/learning/LessonPlayer'
 import { useCompleteLesson, useCreateSkillAttempts, useLesson } from '@/hooks/useLearning'
 import { coursePath } from '@/lib/learningPaths'
@@ -40,17 +41,22 @@ export function LessonPage() {
     )
   }
   if (lesson.isError || !lesson.data) {
-    const locked = lesson.error instanceof ApiError && lesson.error.status === 409
+    const status = lesson.error instanceof ApiError ? lesson.error.status : null
+    const locked = status === 409
     return (
       <Flex vertical gap={16} className="mx-auto w-full max-w-xl px-4 py-6">
         <BackLink />
-        <Alert
-          type={locked ? 'info' : 'error'}
-          showIcon
-          message={
-            locked ? 'Bài này chưa mở. Bạn học xong bài trước nhé.' : 'Chưa tải được bài học này.'
-          }
-        />
+        {status === 403 ? (
+          <ProNotice />
+        ) : (
+          <Alert
+            type={locked ? 'info' : 'error'}
+            showIcon
+            message={
+              locked ? 'Bài này chưa mở. Bạn học xong bài trước nhé.' : 'Chưa tải được bài học này.'
+            }
+          />
+        )}
       </Flex>
     )
   }
@@ -58,6 +64,8 @@ export function LessonPage() {
   const { courseKey } = lesson.data
   const limitError =
     complete.error instanceof ApiError && complete.error.status === 409 ? complete.error : null
+  // The plan ended while the lesson was open.
+  const proEnded = complete.error instanceof ApiError && complete.error.status === 403
 
   return (
     <Flex vertical gap={20} className="mx-auto w-full max-w-xl px-4 py-6">
@@ -76,7 +84,8 @@ export function LessonPage() {
           description="Bài này chưa được lưu. Bạn ôn lại rồi mai học tiếp, hoặc tăng giới hạn trong Cài đặt học tập."
         />
       )}
-      {complete.error && !limitError && (
+      {proEnded && <ProNotice />}
+      {complete.error && !limitError && !proEnded && (
         <Alert type="error" showIcon message="Chưa lưu được bài học. Bạn thử lại nhé." />
       )}
       <LessonPlayer

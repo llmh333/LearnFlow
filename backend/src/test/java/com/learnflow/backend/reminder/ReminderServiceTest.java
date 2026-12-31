@@ -47,7 +47,8 @@ class ReminderServiceTest {
                 null,
                 List.of(),
                 allDone,
-                daysAway);
+                daysAway,
+                false);
     }
 
     @BeforeEach

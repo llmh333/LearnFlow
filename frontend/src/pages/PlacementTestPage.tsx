@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Alert, Checkbox, Flex, Spin } from 'antd'
+import { ApiError } from '@/api/client'
+import { ProNotice } from '@/components/billing/ProNotice'
 import { Button } from '@/components/ui/Button'
 import { UnitTestRunner, type PartResult } from '@/components/learning/UnitTestRunner'
 import { useCourseTest, useTestOutCourse } from '@/hooks/useLearning'
@@ -51,7 +53,11 @@ export function PlacementTestPage() {
       </h1>
       {test.isError || !test.data || (sections.length === 0 && !silent) ? (
         <>
-          <Alert type="info" showIcon message="Bài kiểm tra hiện chưa mở được." />
+          {test.error instanceof ApiError && test.error.status === 403 ? (
+            <ProNotice />
+          ) : (
+            <Alert type="info" showIcon message="Bài kiểm tra hiện chưa mở được." />
+          )}
           <Button type="button" variant="primary" onClick={() => navigate('/today')}>
             Về trang Hôm nay
           </Button>
@@ -65,7 +71,7 @@ export function PlacementTestPage() {
             {result.passed
               ? isKana
                 ? 'Tốt lắm, bạn bỏ qua khoá Kana và vào thẳng N5.'
-                : 'Tốt lắm, bạn bỏ qua khoá này và học khoá tiếp theo.'
+                : 'Tốt lắm, bạn bỏ qua các bài đã kiểm tra và học phần tiếp theo.'
               : isKana
                 ? 'Mình bắt đầu từ khoá Kana nhé. Phần đã biết bạn sẽ qua rất nhanh.'
                 : 'Mình bắt đầu từ đầu nhé. Chương nào đã biết, bạn làm bài kiểm tra của chương đó để bỏ qua.'}

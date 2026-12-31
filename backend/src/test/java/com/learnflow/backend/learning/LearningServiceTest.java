@@ -13,8 +13,11 @@ import static org.mockito.Mockito.when;
 
 import com.learnflow.backend.account.AccountService;
 import com.learnflow.backend.account.dto.response.ProfileResponse;
+import com.learnflow.backend.billing.BillingService;
+import com.learnflow.backend.billing.BillingService.CourseLimit;
 import com.learnflow.backend.common.error.BadRequestException;
 import com.learnflow.backend.common.error.ConflictException;
+import com.learnflow.backend.common.error.ForbiddenException;
 import com.learnflow.backend.common.error.NotFoundException;
 import com.learnflow.backend.curriculum.CurriculumService;
 import com.learnflow.backend.curriculum.domain.ContentStatus;
@@ -46,6 +49,7 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -73,6 +77,7 @@ class LearningServiceTest {
     @Mock private CurriculumService curriculumService;
     @Mock private SrsService srsService;
     @Mock private AccountService accountService;
+    @Mock private BillingService billingService;
 
     /** Progress rows the fake repository holds. */
     private final List<LessonProgress> stored = new ArrayList<>();
@@ -84,6 +89,7 @@ class LearningServiceTest {
                 curriculumService,
                 srsService,
                 accountService,
+                billingService,
                 CLOCK,
                 new Random(1));
     }
@@ -221,6 +227,85 @@ class LearningServiceTest {
         assertThatThrownBy(() -> service().completeLesson(1L, "l12", 90, 60))
                 .isInstanceOf(ConflictException.class);
         verify(srsService, never()).createCards(any(), any(), any(), anyList(), anyBoolean());
+    }
+
+    /** Unit 1 is free; {@code keepFreeLessons} done before {@code saleStart} keep the course. */
+    private void limitToUnit1(int keepFreeLessons, Instant saleStart) {
+        when(billingService.courseLimit(1L, COURSE))
+                .thenReturn(Optional.of(new CourseLimit(1, keepFreeLessons, saleStart)));
+    }
+
+    @Test
+    void lessonsOutsideThePlan_cannotBeReachedAnyWay() {
+        limitToUnit1(3, NOW);
+        LearningService service = service();
+        service.completeLesson(1L, "l11", 90, 60);
+        service.completeLesson(1L, "l12", 90, 60);
+
+        CourseProgressResponse progress = service.getCourseProgress(1L, COURSE);
+
+        assertThat(progress.nextLessonKey()).isNull();
+        assertThat(progress.units().get(1).lessons().getFirst().state()).isEqualTo(LessonState.PRO);
+        assertThat(progress.units().get(1).canTestOut()).isFalse();
+        assertThatThrownBy(() -> service.getLesson(1L, "l21"))
+                .isInstanceOf(ForbiddenException.class);
+        assertThatThrownBy(() -> service.completeLesson(1L, "l21", 90, 60))
+                .isInstanceOf(ForbiddenException.class);
+        assertThatThrownBy(() -> service.getUnitTest(1L, COURSE, "ja.kana.u02"))
+                .isInstanceOf(ForbiddenException.class);
+        assertThatThrownBy(() -> service.testOutUnit(1L, COURSE, "ja.kana.u02", 100, 60))
+                .isInstanceOf(ForbiddenException.class);
+        assertThatThrownBy(() -> service.getCourseTest(1L, COURSE))
+                .isInstanceOf(ForbiddenException.class);
+        assertThatThrownBy(() -> service.testOutCourse(1L, COURSE, 100, 60))
+                .isInstanceOf(ForbiddenException.class);
+    }
+
+    @Test
+    void position_staysInTheLastUnitThePlanAllows() {
+        limitToUnit1(3, NOW);
+        List<CourseResponse> courses = List.of(curriculumService.getCourse(COURSE));
+        when(curriculumService.listCourses("ja")).thenReturn(courses);
+        service().testOutCourse(1L, COURSE, 100, 60);
+
+        assertThat(service().position(1L, "ja").unitKey()).isEqualTo("ja.kana.u01");
+    }
+
+    @Test
+    void courseTest_skipsOnlyWhatThePlanAllows() {
+        limitToUnit1(3, NOW);
+
+        TestOutResponse result = service().testOutCourse(1L, COURSE, 100, 60);
+
+        assertThat(result.testedOutLessonKeys()).containsExactly("l11", "l12");
+        assertThat(service().getCourseProgress(1L, COURSE).units().get(1).lessons().getFirst())
+                .extracting(CourseProgressResponse.LessonProgressResponse::state)
+                .isEqualTo(LessonState.PRO);
+    }
+
+    @Test
+    void doneLessonsStayOpenWhenThePlanEnds() {
+        LearningService service = service();
+        service.testOutCourse(1L, COURSE, 100, 60);
+        limitToUnit1(4, NOW);
+
+        assertThat(service.getLesson(1L, "l21").state()).isEqualTo(LessonState.TESTED_OUT);
+    }
+
+    @Test
+    void courseStudiedEnoughBeforeTheSale_staysFree() {
+        LearningService service = service();
+        service.completeLesson(1L, "l11", 90, 60);
+        service.completeLesson(1L, "l12", 90, 60);
+
+        limitToUnit1(2, NOW.plusSeconds(1));
+        assertThat(service.getCourseProgress(1L, COURSE).nextLessonKey()).isEqualTo("l21");
+
+        // Lessons done once the sale is open do not count, nor does anything while it has no date.
+        limitToUnit1(2, NOW);
+        assertThat(service.getCourseProgress(1L, COURSE).nextLessonKey()).isNull();
+        limitToUnit1(2, null);
+        assertThat(service.getCourseProgress(1L, COURSE).nextLessonKey()).isNull();
     }
 
     @Test

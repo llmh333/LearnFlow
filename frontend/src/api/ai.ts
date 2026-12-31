@@ -3,10 +3,13 @@ import { isMockAvailable, isMockMode, handleMockStream } from '@/mock'
 import { useAuthStore } from '@/stores/authStore'
 import type { Language } from '@/types/domain'
 
-/** AI calls made on the learner's current local day, and how many that day allows (D8). */
+/** AI calls used and allowed: per local day (D8), or per 7 days once plans apply (D99). */
 export interface AiUsage {
   used: number
   limit: number
+  weekly?: boolean
+  /** End of the running 7 days; null when daily, or before the first call. */
+  resetsAt?: string | null
 }
 
 export function fetchAiUsage(): Promise<AiUsage> {

@@ -120,6 +120,15 @@ describe('TodayPage', () => {
     expect(screen.getByText('at /review from today')).toBeInTheDocument()
   })
 
+  it('says that the rest needs Pro instead of sending the learner to the path', async () => {
+    renderToday({ ...BASE, needsPro: true })
+
+    expect(await screen.findByText('Phần tiếp theo thuộc gói Pro')).toBeInTheDocument()
+    expect(screen.queryByText('Hôm nay chưa có việc nào.')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Nhắn để mở gói Pro' }))
+    expect(await screen.findByRole('dialog')).toBeInTheDocument()
+  })
+
   it('celebrates when everything is done', async () => {
     renderToday({
       ...BASE,

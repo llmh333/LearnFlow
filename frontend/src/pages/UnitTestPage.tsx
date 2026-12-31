@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Alert, Checkbox, Flex, Spin } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
+import { ProNotice } from '@/components/billing/ProNotice'
 import { Button } from '@/components/ui/Button'
 import { UnitTestRunner, type PartResult } from '@/components/learning/UnitTestRunner'
 import { useTestOutUnit, useUnitTest } from '@/hooks/useLearning'
@@ -40,19 +41,24 @@ export function UnitTestPage() {
     )
   }
   if (test.isError || !test.data) {
-    const closed = test.error instanceof ApiError && test.error.status === 409
+    const status = test.error instanceof ApiError ? test.error.status : null
+    const closed = status === 409
     return (
       <Flex vertical gap={16} className="mx-auto w-full max-w-xl px-4 py-6">
         {back}
-        <Alert
-          type={closed ? 'info' : 'error'}
-          showIcon
-          message={
-            closed
-              ? 'Chương này đã học xong, hoặc chưa mở vì bạn chưa xong chương trước.'
-              : 'Chưa tải được bài kiểm tra. Bạn thử lại nhé.'
-          }
-        />
+        {status === 403 ? (
+          <ProNotice />
+        ) : (
+          <Alert
+            type={closed ? 'info' : 'error'}
+            showIcon
+            message={
+              closed
+                ? 'Chương này đã học xong, hoặc chưa mở vì bạn chưa xong chương trước.'
+                : 'Chưa tải được bài kiểm tra. Bạn thử lại nhé.'
+            }
+          />
+        )}
       </Flex>
     )
   }
