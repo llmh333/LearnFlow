@@ -474,6 +474,7 @@ export async function handleMockRequest<T>(path: string, init?: RequestInit): Pr
       return mockLesson(parts[3]) as T
     }
     if (p === '/learning/skill-attempts' && method === 'POST') return undefined as T
+    if (p === '/exams' && method === 'GET') return [] as T
     if (p === '/practice' && method === 'GET') return mockPracticeOverview() as T
     if (p === '/practice/dialogues' && method === 'GET') return mockDialogues() as T
     if (p === '/practice/sessions' && method === 'POST') {

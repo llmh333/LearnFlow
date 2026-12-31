@@ -116,6 +116,7 @@ function utter(
   tag: string,
   voice: SpeechSynthesisVoice | undefined,
   pace: SpeechPace,
+  pitch: number,
   onStart?: () => void,
 ): Promise<SpeechResult> {
   return new Promise((resolve) => {
@@ -133,6 +134,7 @@ function utter(
     if (voice) utterance.voice = voice
     utterance.lang = voice?.lang ?? tag
     utterance.rate = RATE[pace]
+    utterance.pitch = pitch
     utterance.onstart = () => {
       clearTimeout(timer)
       onStart?.()
@@ -154,7 +156,7 @@ function utter(
 export async function speak(
   text: string,
   languageCode: string,
-  options: { pace?: SpeechPace; onStart?: () => void } = {},
+  options: { pace?: SpeechPace; pitch?: number; onStart?: () => void } = {},
 ): Promise<SpeechResult> {
   if (!isSpeechSupported()) return 'no-voice'
   const synth = window.speechSynthesis
@@ -173,20 +175,26 @@ export async function speak(
   if (!best && voices.length > 0) return 'no-voice'
   const spoken = utteranceText(text, languageCode)
   const pace = options.pace ?? 'normal'
-  const result = await utter(spoken, tag, best, pace, options.onStart)
+  const pitch = options.pitch ?? 1
+  const result = await utter(spoken, tag, best, pace, pitch, options.onStart)
   const backup = others.find((v) => v.localService)
   if (result !== 'failed' || best?.localService !== false || !backup) return result
-  return turn === latestTurn ? utter(spoken, tag, backup, pace, options.onStart) : 'stopped'
+  return turn === latestTurn ? utter(spoken, tag, backup, pace, pitch, options.onStart) : 'stopped'
 }
 
 /**
  * Speaks several texts one after another (a whole dialogue, D57); `onEnd` runs after the last, or
- * as soon as one cannot be spoken, with how it went. Returns a function that stops it.
+ * as soon as one cannot be spoken, with how it went. `pitch` tells two speakers apart when the
+ * device has a single voice. Returns a function that stops it.
  */
 export function speakAll(
   texts: string[],
   languageCode: string,
-  handlers?: { onLine?: (index: number) => void; onEnd?: (result: SpeechResult) => void },
+  handlers?: {
+    pitch?: (index: number) => number
+    onLine?: (index: number) => void
+    onEnd?: (result: SpeechResult) => void
+  },
 ): () => void {
   let stopped = false
   const run = async () => {
@@ -195,7 +203,7 @@ export function speakAll(
       if (i > 0) await new Promise((resolve) => setTimeout(resolve, LINE_PAUSE_MS))
       if (stopped) return
       handlers?.onLine?.(i)
-      result = await speak(texts[i], languageCode)
+      result = await speak(texts[i], languageCode, { pitch: handlers?.pitch?.(i) })
       if (result !== 'ended') break
     }
     if (!stopped) handlers?.onEnd?.(result)

@@ -3,10 +3,12 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import { PracticeHubPage } from './PracticeHubPage'
-import type { PracticeOverview } from '@/types/domain'
+import type { ExamSummary, PracticeOverview } from '@/types/domain'
 
 let overview: PracticeOverview
 vi.mock('@/api/practice', () => ({ fetchPracticeOverview: () => Promise.resolve(overview) }))
+vi.mock('@/api/exams', () => ({ fetchExams: () => Promise.resolve(exams) }))
+let exams: ExamSummary[] = []
 
 const OPEN: PracticeOverview = {
   skills: [
@@ -44,6 +46,17 @@ describe('PracticeHubPage', () => {
     expect(within(speaking).getByText('Chưa luyện')).toBeInTheDocument()
     const listening = screen.getByRole('region', { name: 'Nghe' })
     expect(within(listening).getByText('8 bài trong 30 ngày')).toBeInTheDocument()
+  })
+
+  it('lists the mock exams with the last score (D127)', async () => {
+    const exam = { key: 'e1', title: 'Đề N5', minutes: 90, questions: 67, locked: true }
+    const last = { languageScore: 70, listeningScore: 30 } as ExamSummary['last']
+    exams = [{ ...exam, last }]
+    renderHub(OPEN)
+    exams = []
+    const card = await screen.findByRole('region', { name: 'Đề N5' })
+    expect(card).toHaveTextContent('Lần gần nhất: 100/180')
+    expect(card).toHaveTextContent('Gói Pro')
   })
 
   it('opens a session of a skill', async () => {
