@@ -7,6 +7,7 @@ import com.learnflow.backend.curriculum.dto.response.CourseResponse;
 import com.learnflow.backend.curriculum.dto.response.CourseResponse.LessonSummaryResponse;
 import com.learnflow.backend.learning.domain.ActivityLog;
 import com.learnflow.backend.learning.domain.ActivityType;
+import com.learnflow.backend.learning.domain.LessonState;
 import com.learnflow.backend.learning.domain.Mastery;
 import com.learnflow.backend.learning.domain.Skill;
 import com.learnflow.backend.learning.dto.response.CourseProgressResponse;
@@ -166,7 +167,12 @@ public class ProgressService {
                 seconds.keySet().stream()
                         .max(Comparator.naturalOrder())
                         .map(last -> (int) ChronoUnit.DAYS.between(last, today))
-                        .orElse(null));
+                        .orElse(null),
+                current == null
+                        && courses.stream()
+                                .flatMap(c -> c.units().stream())
+                                .flatMap(u -> u.lessons().stream())
+                                .anyMatch(l -> l.state() == LessonState.PRO));
     }
 
     public ProgressResponse progress(Long userId) {

@@ -9,6 +9,7 @@ import type { CourseProgress, LessonProgressItem, LessonState } from '@/types/do
 
 const STATE_TAGS: Record<LessonState, { color: string; label: string }> = {
   LOCKED: { color: 'default', label: 'Chưa mở' },
+  PRO: { color: 'gold', label: 'Gói Pro' },
   AVAILABLE: { color: 'processing', label: 'Học được' },
   COMPLETED: { color: 'success', label: 'Xong' },
   TESTED_OUT: { color: 'success', label: 'Đã bỏ qua' },
@@ -16,7 +17,7 @@ const STATE_TAGS: Record<LessonState, { color: string; label: string }> = {
 
 function LessonRow({ lesson }: { lesson: LessonProgressItem }) {
   const study = useStudyLanguage()
-  const locked = lesson.state === 'LOCKED'
+  const locked = lesson.state === 'LOCKED' || lesson.state === 'PRO'
   const tag = STATE_TAGS[lesson.state]
   const body = (
     <Flex
@@ -54,7 +55,10 @@ function LessonRow({ lesson }: { lesson: LessonProgressItem }) {
   )
   if (locked) {
     return (
-      <div aria-disabled="true" aria-label={`${lesson.title} (chưa mở)`}>
+      <div
+        aria-disabled="true"
+        aria-label={`${lesson.title} (${lesson.state === 'PRO' ? 'thuộc gói Pro' : 'chưa mở'})`}
+      >
         {body}
       </div>
     )

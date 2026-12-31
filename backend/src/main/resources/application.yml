@@ -31,5 +31,34 @@ app:
     # apply their own default when app.ai.model is blank), a shared default would silently pick
     # the wrong model name for whichever provider is actually active.
     timeout-seconds: 60
-    # D8: AI calls per user per local day, across all AI features.
+    # D8: AI calls per user per local day, across all AI features; replaced by the weekly limits
+    # below once plans apply to the user.
     daily-quota: 50
+  # Free and Pro plans (D125, plan/phase-r10-subscription.md).
+  billing:
+    # When the plans begin to apply, e.g. 2027-02-01T00:00:00+07:00. Empty: nobody is limited.
+    starts-at: ${BILLING_STARTS_AT:}
+    # Accounts the plans apply to already, e.g. 12,15.
+    test-user-ids: ${BILLING_TEST_USER_IDS:}
+    # D99: valid AI answers per 7 days.
+    free-weekly-ai: 30
+    pro-weekly-ai: 200
+    # A course that is not listed is free. keep-free-lessons: lessons done before starts-at that
+    # keep the whole course free; more than half of it, one for A2. Do not raise these after the
+    # sale opens: learners would lose a course they were promised.
+    courses:
+      "[en.course.a1]":
+        free-units: 5
+        keep-free-lessons: 25
+      "[en.course.a2]":
+        free-units: 0
+        keep-free-lessons: 1
+      "[ja.course.n5]":
+        free-units: 13
+        keep-free-lessons: 50
+      "[ja.course.n4]":
+        free-units: 0
+        keep-free-lessons: 43
+      "[zh.course.hsk1]":
+        free-units: 3
+        keep-free-lessons: 12

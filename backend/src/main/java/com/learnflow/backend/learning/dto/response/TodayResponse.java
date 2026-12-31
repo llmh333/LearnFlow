@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * Today's plan (D31) in the learner's timezone: goal and minutes so far, the streak, the course
- * being learned (null once every course is done) and the steps in order.
+ * being learned (null once no lesson is open) and the steps in order.
  */
 public record TodayResponse(
         LocalDate date,
@@ -19,7 +19,9 @@ public record TodayResponse(
         List<StepResponse> steps,
         boolean allDone,
         /** Days since the learner last studied (0 = today); null if they never did. */
-        Integer daysAway) {
+        Integer daysAway,
+        /** Nothing is left to learn on the learner's plan, and Pro has more (D125). */
+        boolean needsPro) {
 
     /**
      * A review step ({@code cardCount} cards and {@code mistakeCount} mistakes due, D62), a lesson

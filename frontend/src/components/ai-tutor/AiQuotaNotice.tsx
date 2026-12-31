@@ -2,7 +2,10 @@ import { useNavigate } from 'react-router-dom'
 import { Alert, Button, Flex } from 'antd'
 import { ClockCircleOutlined, ThunderboltFilled } from '@ant-design/icons'
 import { ApiError } from '@/api/client'
+import { AskProButton } from '@/components/billing/AskProButton'
 import { useAiUsage } from '@/hooks/useAiTutor'
+import { usePlan } from '@/hooks/useBilling'
+import { resetTime } from '@/lib/resetTime'
 
 interface AiQuotaNoticeProps {
   error: unknown
@@ -11,13 +14,13 @@ interface AiQuotaNoticeProps {
 }
 
 /**
- * Prominently surfaces the daily AI limit error (HTTP 429) per D8 & Phase R0 checklist,
- * explaining the daily limit, midnight reset in the user's timezone, and offering
- * alternative study actions (Vocabulary JLPT, Kanji review) that do not cost quota.
+ * Prominently surfaces the AI limit error (HTTP 429, D8, D99): the limit, when requests come back,
+ * and study actions that do not cost quota (Vocabulary JLPT, Kanji review).
  */
 export function AiQuotaNotice({ error, userTimezone, onOpenProfile }: AiQuotaNoticeProps) {
   const navigate = useNavigate()
   const { data: usage } = useAiUsage()
+  const { data: plan } = usePlan()
   if (!error) return null
 
   const isQuota429 = error instanceof ApiError && error.status === 429
@@ -51,7 +54,7 @@ export function AiQuotaNotice({ error, userTimezone, onOpenProfile }: AiQuotaNot
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <h4 className="text-sm sm:text-base font-black text-amber-900 dark:text-amber-200 flex items-center gap-2">
-              <span>Đã dùng hết lượt AI hôm nay</span>
+              <span>Đã dùng hết lượt AI {usage?.weekly ? 'tuần này' : 'hôm nay'}</span>
               <span className="shrink-0 whitespace-nowrap rounded-full bg-amber-200/90 dark:bg-amber-800/90 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-900 dark:text-amber-100">
                 Hết hạn mức
               </span>
@@ -60,9 +63,24 @@ export function AiQuotaNotice({ error, userTimezone, onOpenProfile }: AiQuotaNot
 
           <p className="text-xs sm:text-sm font-medium text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
             Bạn đã sử dụng hết hạn mức{' '}
-            <strong>{usage ? `${usage.limit} lượt gọi AI` : 'lượt gọi AI'}</strong> của ngày hôm
-            nay. Hạn mức sẽ tự động được làm mới vào lúc <strong>00:00 (nửa đêm)</strong> theo múi
-            giờ tài khoản của bạn{userTimezone ? ` (${userTimezone})` : ''}.
+            <strong>{usage ? `${usage.limit} lượt gọi AI` : 'lượt gọi AI'}</strong>{' '}
+            {usage?.weekly ? (
+              <>
+                của 7 ngày này.
+                {usage.resetsAt && (
+                  <>
+                    {' '}
+                    Bạn có lại lượt lúc <strong>{resetTime(usage.resetsAt)}</strong>.
+                  </>
+                )}
+              </>
+            ) : (
+              <>
+                của ngày hôm nay. Hạn mức sẽ tự động được làm mới vào lúc{' '}
+                <strong>00:00 (nửa đêm)</strong> theo múi giờ tài khoản của bạn
+                {userTimezone ? ` (${userTimezone})` : ''}.
+              </>
+            )}
           </p>
 
           <p className="text-xs font-semibold text-amber-800/80 dark:text-amber-300/80 mt-1">
@@ -80,6 +98,7 @@ export function AiQuotaNotice({ error, userTimezone, onOpenProfile }: AiQuotaNot
             >
               Ôn tập Từ vựng JLPT (Không tốn lượt)
             </Button>
+            {plan?.limited && !plan.proUntil && <AskProButton />}
             {onOpenProfile && (
               <Button
                 type="default"

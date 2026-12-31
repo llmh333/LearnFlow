@@ -438,5 +438,27 @@ class ProgressServiceTest {
         assertThat(today.steps())
                 .extracting(TodayResponse.StepResponse::kind)
                 .containsExactly(StepKind.REVIEW);
+        assertThat(today.needsPro()).isFalse();
+    }
+
+    @Test
+    void today_onlyProLessonsLeft_saysSo() {
+        when(learningService.getCourseProgress(1L, "kana"))
+                .thenReturn(new CourseProgressResponse("kana", "Kana", null, null, List.of()));
+        when(learningService.getCourseProgress(1L, "n5"))
+                .thenReturn(
+                        new CourseProgressResponse(
+                                "n5",
+                                "N5",
+                                null,
+                                null,
+                                List.of(
+                                        unit(
+                                                "n5.u1",
+                                                List.of(),
+                                                LessonState.COMPLETED,
+                                                LessonState.PRO))));
+
+        assertThat(service().today(1L).needsPro()).isTrue();
     }
 }

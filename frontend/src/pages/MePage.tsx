@@ -17,6 +17,7 @@ import {
 import { DeleteAccountDialog } from '@/components/account/DeleteAccountDialog'
 import { ProfileDialog } from '@/components/account/ProfileDialog'
 import { VerifyEmailCard } from '@/components/account/VerifyEmailCard'
+import { PlanCard } from '@/components/billing/PlanCard'
 import { ConfirmModal } from '@/components/common/ConfirmModal'
 import { FeedbackDialog } from '@/components/feedback/FeedbackDialog'
 import { ProgressPanel } from '@/components/learning/ProgressPanel'
@@ -62,6 +63,7 @@ export function MePage() {
       </Flex>
 
       <VerifyEmailCard />
+      <PlanCard />
 
       {progress.isLoading ? (
         <Flex justify="center" className="py-8">

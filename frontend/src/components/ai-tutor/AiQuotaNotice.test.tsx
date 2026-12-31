@@ -4,7 +4,10 @@ import type { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import { AiQuotaNotice } from './AiQuotaNotice'
+import type { AiUsage } from '@/api/ai'
 import { ApiError } from '@/api/client'
+import { resetTime } from '@/lib/resetTime'
+import type { Plan } from '@/types/domain'
 
 const mockNavigate = vi.fn()
 vi.mock('react-router-dom', async () => {
@@ -15,9 +18,10 @@ vi.mock('react-router-dom', async () => {
   }
 })
 
-vi.mock('@/api/ai', () => ({
-  fetchAiUsage: () => Promise.resolve({ used: 20, limit: 20 }),
-}))
+let usage: AiUsage = { used: 20, limit: 20 }
+let plan: Plan = { limited: false, proUntil: null }
+vi.mock('@/api/ai', () => ({ fetchAiUsage: () => Promise.resolve(usage) }))
+vi.mock('@/api/billing', () => ({ fetchPlan: () => Promise.resolve(plan) }))
 
 const Providers = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={new QueryClient()}>
@@ -80,5 +84,23 @@ describe('AiQuotaNotice', () => {
     const profileBtn = screen.getByRole('button', { name: /Xem múi giờ tài khoản/i })
     fireEvent.click(profileBtn)
     expect(onOpenProfile).toHaveBeenCalled()
+    expect(screen.queryByRole('button', { name: 'Nhắn để mở gói Pro' })).not.toBeInTheDocument()
+  })
+
+  it('tells a free learner when the week ends and how to get Pro', async () => {
+    const resetsAt = '2027-01-07T02:30:00Z'
+    usage = { used: 30, limit: 30, weekly: true, resetsAt }
+    plan = { limited: true, proUntil: null }
+
+    render(
+      <Providers>
+        <AiQuotaNotice error={new ApiError(429, 'Weekly AI limit of 30 requests reached.')} />
+      </Providers>,
+    )
+
+    expect(await screen.findByText(/Đã dùng hết lượt AI tuần này/)).toBeInTheDocument()
+    expect(screen.getByText(resetTime(resetsAt))).toBeInTheDocument()
+    expect(screen.queryByText(/00:00/)).not.toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Nhắn để mở gói Pro' })).toBeInTheDocument()
   })
 })
