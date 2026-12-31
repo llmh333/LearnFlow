@@ -39,7 +39,7 @@ const MONTH =
 export function spellEnglishNumbers(text: string): string {
   return text
     .replace(/(\d),(?=\d{3}\b)/g, '$1')
-    .replace(/\$(\d{1,4})(?![\d.])/g, (_, n: string) => `${n} ${n === '1' ? 'dollar' : 'dollars'}`)
+    .replace(/\$(\d{1,4})(?!\.?\d)/g, (_, n: string) => `${n} ${n === '1' ? 'dollar' : 'dollars'}`)
     .replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h: string, m: string) =>
       m === '00' ? `${h} o'clock` : `${h} ${Number(m)}`,
     )
@@ -88,6 +88,20 @@ function hanNumber(n: number, code: 'ja' | 'zh'): string {
     out += (silent ? '' : HAN[digit]) + unit
   }
   return out
+}
+
+/** How 一 to 十 are read in Japanese, alone and before a counter. */
+export const KANA_DIGITS: Record<string, string[]> = {
+  一: ['いち', 'いっ', 'ひと'],
+  二: ['に', 'ふた', 'ふつ'],
+  三: ['さん', 'みっ'],
+  四: ['よん', 'よっ', 'よ', 'し'],
+  五: ['ご', 'いつ'],
+  六: ['ろく', 'ろっ', 'むっ', 'むい'],
+  七: ['なな', 'しち', 'なの'],
+  八: ['はち', 'はっ', 'やっ', 'よう'],
+  九: ['きゅう', 'く', 'ここの'],
+  十: ['じゅう', 'じゅっ', 'じっ', 'とお'],
 }
 
 /** Every han numeral, 两 and 半 aside. */

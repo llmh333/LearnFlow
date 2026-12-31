@@ -3,6 +3,7 @@ import { sentencePieces } from './furigana'
 import { normalizeJapanese } from './japaneseText'
 import { OPTION_COUNT, shuffle } from './kanaQuiz'
 import { introItems } from './lessonItems'
+import { ENGLISH_NUMBERS } from './numbers'
 import { chinesePieces, toneVariants } from './pinyin'
 import type {
   Kana,
@@ -275,7 +276,8 @@ const blurredPinyin = (syllable: string) =>
     .replace(/^([zcs])h/, '$1')
     .replace(/^[jqx]/, 'j')
 
-const NUMBER_ENDING = /(?:teen|ty)$/
+/** A number in -teen or -ty; city and party only end like one. */
+const isTeenOrTy = (word: string) => /(?:teen|ty)$/.test(word) && ENGLISH_NUMBERS.has(word)
 
 /** thirteen ↔ thirty; none for twenty. */
 function numberTwin(word: string): string[] {
@@ -306,8 +308,8 @@ export function wordListen(
   } else if (word.language === 'en') {
     // thirteen / thirty: only the stress and the ending tell them apart.
     answer = word.written ?? ''
-    if (!NUMBER_ENDING.test(answer)) return null
-    const numbers = words.map((w) => w.written ?? '').filter((w) => NUMBER_ENDING.test(w))
+    if (!isTeenOrTy(answer)) return null
+    const numbers = words.map((w) => w.written ?? '').filter(isTeenOrTy)
     others = [...new Set([...numberTwin(answer), ...shuffle(numbers, random)])].filter(
       (w) => w !== answer,
     )
