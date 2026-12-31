@@ -254,7 +254,7 @@ sentences:
     status: reviewed
     source: ai
     text: '这个多少钱？'
-    reading: 'Zhè gè duōshao qián?'
+    reading: 'Zhège duōshao qián?'
     translationVi: 'Cái này bao nhiêu tiền?'
   - key: zh.sentence.wu-kuai
     status: reviewed
@@ -290,7 +290,7 @@ sentences:
     status: reviewed
     source: ai
     text: '这个不太大。'
-    reading: 'Zhè gè bù tài dà.'
+    reading: 'Zhège bù tài dà.'
     translationVi: 'Cái này không to lắm.'
   - key: zh.sentence.wo-meiyou-qian
     status: reviewed
@@ -314,7 +314,7 @@ sentences:
     status: reviewed
     source: ai
     text: '我想买苹果。这个多少钱？'
-    reading: 'Wǒ xiǎng mǎi píngguǒ. Zhè gè duōshao qián?'
+    reading: 'Wǒ xiǎng mǎi píngguǒ. Zhège duōshao qián?'
     translationVi: 'Tôi muốn mua táo. Cái này bao nhiêu tiền?'
   - key: zh.sentence.wo-xiang-mai-san-ge
     status: reviewed

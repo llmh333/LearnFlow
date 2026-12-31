@@ -36,7 +36,7 @@ const COURSES = [
   {
     Flag: ChinaFlagBadge,
     title: 'Tiếng Trung',
-    text: 'HSK 1 (theo HSK 2.0) với Pinyin có dấu thanh, chữ giản thể và hội thoại ngắn.',
+    text: 'HSK 1 theo chuẩn mới (300 từ), với Pinyin có dấu thanh, chữ giản thể và hội thoại ngắn.',
   },
 ]
 

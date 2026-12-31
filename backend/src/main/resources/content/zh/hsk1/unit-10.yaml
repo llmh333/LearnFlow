@@ -1,0 +1,533 @@
+# HSK 1 unit 10: words of the 2025 syllabus that HSK 2.0 did not have (R17, D128). Words: unit-07-12.words.yaml.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: zh.hsk1.u10
+    course: zh.course.hsk1
+    position: 10
+    title: "Ăn ngoài và mua sắm"
+    description: "Gọi món ở nhà hàng, hỏi giá, mặc cả và chọn đồ."
+    canDo:
+      - "Gọi được món: 请给我一杯茶。"
+      - "Hỏi giá và xin bớt được: 太贵了！便宜一点儿吧。"
+      - "Chọn và khen được đồ: 我要那个大的。这个包子真好吃！"
+    task:
+      steps:
+        - "Nghe giá. Ba cái bánh bao và một cốc sữa hết bao nhiêu tiền?"
+        - "Gọi ba cái bánh bao và một cốc sữa."
+        - "Ở cửa hàng quần áo, hỏi giá chiếc áo kia."
+        - "Người bán nói ba trăm tệ. Nói như vậy đắt quá và xin bớt một chút."
+      listen:
+        - zh.sentence.task.hsk1.u10.1
+        - zh.sentence.task.hsk1.u10.2
+      model:
+        - zh.sentence.task.hsk1.u10.3
+        - zh.sentence.task.hsk1.u10.4
+        - zh.sentence.task.hsk1.u10.5
+        - zh.sentence.task.hsk1.u10.6
+    status: reviewed
+    lessons:
+      - key: zh.hsk1.u10.l01
+        title: "Gọi món"
+        status: reviewed
+        items:
+          - zh.word.fan-dian
+          - zh.word.bao-zi
+          - zh.word.jiao-zi
+          - zh.word.mian-tiaor
+          - zh.word.hao-chi
+          - zh.word.gei
+          - zh.word.yi-dianr
+          - zh.word.yi-xie
+          - zh.grammar.gei
+          - zh.grammar.yidianr
+          - zh.sentence.zhege-fandian-de-cai-hen-haochi
+          - zh.sentence.wo-yao-san-ge-baozi
+          - zh.sentence.ni-xihuan-chi-jiaozi-ma
+          - zh.sentence.wo-xiang-chi-miantiaor
+          - zh.sentence.qing-gei-wo-yi-bei-cha
+          - zh.sentence.ta-gei-le-wo-yi-ben-shu
+          - zh.sentence.wo-xiang-he-yidianr-shui
+          - zh.sentence.wo-mai-le-yixie-shuiguo
+          - zh.sentence.mama-de-jiaozi-hen-haochi
+          - zh.sentence.wo-hui-shuo-yidianr-hanyu
+      - key: zh.hsk1.u10.l02
+        title: "Đắt hay rẻ"
+        status: reviewed
+        items:
+          - zh.word.bai
+          - zh.word.qian-3
+          - zh.word.yuan
+          - zh.word.gui
+          - zh.word.pian-yi
+          - zh.word.mai-2
+          - zh.word.chao-shi
+          - zh.word.dian-2
+          - zh.word.jian-2
+          - zh.word.yi-ban
+          - zh.grammar.bai-qian
+          - zh.sentence.zhe-jian-yifu-sanbai-yuan
+          - zh.sentence.zhege-shouji-liangqian-yuan
+          - zh.sentence.tai-gui-le
+          - zh.sentence.pianyi-yidianr-ba
+          - zh.sentence.pingguo-hen-pianyi
+          - zh.sentence.nimen-mai-niunai-ma
+          - zh.sentence.wo-qu-chaoshi-mai-jidan
+          - zh.sentence.nage-dian-mai-shouji
+          - zh.sentence.yiban-shi-wo-de-yiban-shi-ni-de
+          - zh.sentence.yibai-kuai-tai-gui-le-bashi-kuai-ba
+      - key: zh.hsk1.u10.l03
+        title: "Chọn đồ"
+        status: reviewed
+        items:
+          - zh.word.zhe-ge
+          - zh.word.na-ge
+          - zh.word.na-ge-2
+          - zh.word.zhe-xie
+          - zh.word.na-xie
+          - zh.word.na-xie-2
+          - zh.word.xin
+          - zh.word.chuan
+          - zh.word.hao-kan
+          - zh.word.fei-chang
+          - zh.word.zhen
+          - zh.grammar.zhe-xie
+          - zh.grammar.feichang-zhen
+          - zh.sentence.ni-yao-nage
+          - zh.sentence.wo-yao-nage-da-de
+          - zh.sentence.zhege-shi-xin-de
+          - zh.sentence.zhexie-yifu-dou-hen-pianyi
+          - zh.sentence.naxie-shu-shi-shei-de
+          - zh.sentence.ni-xihuan-naxie-cai
+          - zh.sentence.ni-de-xin-shouji-zhen-haokan
+          - zh.sentence.jintian-feichang-leng
+          - zh.sentence.ta-jintian-chuan-le-yi-jian-xin-yifu
+          - zh.sentence.zhege-baozi-zhen-haochi
+
+grammar:
+  - key: zh.grammar.gei
+    status: reviewed
+    source: ai
+    pattern: "S + 给 + N1 + N2"
+    meaningVi: "S cho／đưa N1 cái N2"
+    explanationVi: "给 (gěi) có hai tân ngữ, người nhận đứng trước, đồ vật đứng sau, giống \"cho tôi một cốc trà\": 请给我一杯茶. Việc đã xong thì thêm 了 sau 给: 他给了我一本书."
+    level: hsk1
+    examples:
+      - zh.sentence.qing-gei-wo-yi-bei-cha
+      - zh.sentence.ta-gei-le-wo-yi-ben-shu
+    clozes:
+      - "请[给我一杯茶|给一杯茶我|我一杯茶给|一杯茶我给]。"
+  - key: zh.grammar.yidianr
+    status: reviewed
+    source: ai
+    pattern: "S + V + 一点儿 + N ・ S + V + 一些 + N"
+    meaningVi: "S V một chút N ・ S V vài N"
+    explanationVi: "Cả hai đứng giữa động từ và danh từ. 一点儿 nhấn là lượng nhỏ, hay dùng với thứ không đếm được: 喝一点儿水. 一些 là một lượng không nói rõ, dùng cả với thứ đếm được: 买一些水果. 一点儿 còn đứng sau tính từ để nói \"hơn một chút\": 大一点儿 (to hơn một chút)."
+    level: hsk1
+    examples:
+      - zh.sentence.wo-xiang-he-yidianr-shui
+      - zh.sentence.wo-mai-le-yixie-shuiguo
+      - zh.sentence.wo-hui-shuo-yidianr-hanyu
+    clozes:
+      - "我想喝[一点儿|一个|一本|一岁]水。"
+      - "我买了[一些|一口|一本|一岁]水果。"
+  - key: zh.grammar.bai-qian
+    status: reviewed
+    source: ai
+    pattern: "Num + 百／千 + 元／块"
+    meaningVi: "… trăm／nghìn tệ"
+    explanationVi: "Số tiền nói số, rồi 百 (trăm) hoặc 千 (nghìn), rồi 元 hoặc 块: 三百元. \"Một trăm\" phải có 一: 一百. \"Hai nghìn\" là 两千, \"hai trăm\" là 两百 hoặc 二百. Khi hàng chục là 0 thì thêm 零, giống \"lẻ／linh\" trong tiếng Việt: 一百零五 (105)."
+    level: hsk1
+    examples:
+      - zh.sentence.zhe-jian-yifu-sanbai-yuan
+      - zh.sentence.zhege-shouji-liangqian-yuan
+      - zh.sentence.yibai-kuai-tai-gui-le-bashi-kuai-ba
+    clozes:
+      - "这件衣服三[百|个|本|岁]元。"
+      - "这个手机[两千|千两|二个千|两个千]元。"
+  - key: zh.grammar.zhe-xie
+    status: reviewed
+    source: ai
+    pattern: "这些／那些／哪些 + N"
+    meaningVi: "những N này／kia／nào"
+    explanationVi: "Một thứ thì dùng 这个, 那个, 哪个; từ hai thứ trở lên dùng 这些, 那些, 哪些. 些 đã là lượng từ nên không thêm 个, và danh từ không thêm 们: 这些书, không nói 这些个书们."
+    level: hsk1
+    examples:
+      - zh.sentence.zhexie-yifu-dou-hen-pianyi
+      - zh.sentence.naxie-shu-shi-shei-de
+      - zh.sentence.ni-xihuan-naxie-cai
+  - key: zh.grammar.feichang-zhen
+    status: reviewed
+    source: ai
+    pattern: "S + 非常 + Adj ・ S + 真 + Adj"
+    meaningVi: "S vô cùng Adj ・ S Adj thật"
+    explanationVi: "Ba mức: 很 (thường chỉ để nối), 非常 (vô cùng), 太…了 (quá). 真 dùng để khen hoặc kêu lên theo cảm nhận của mình: 真好看！ Các từ này đều đứng trước tính từ, ngược với \"ngon thật\" trong tiếng Việt."
+    level: hsk1
+    examples:
+      - zh.sentence.ni-de-xin-shouji-zhen-haokan
+      - zh.sentence.jintian-feichang-leng
+      - zh.sentence.zhege-baozi-zhen-haochi
+    clozes:
+      - "今天[非常冷|冷非常|是冷非常|非常是冷]。"
+      - "这个包子[真好吃|好吃真|是真吃|好真吃]！"
+
+sentences:
+  - key: zh.sentence.zhege-fandian-de-cai-hen-haochi
+    status: reviewed
+    source: ai
+    text: "这个饭店的菜很好吃。"
+    reading: "Zhège fàndiàn de cài hěn hǎochī."
+    translationVi: "Món ăn của nhà hàng này rất ngon."
+  - key: zh.sentence.wo-yao-san-ge-baozi
+    status: reviewed
+    source: ai
+    text: "我要三个包子。"
+    reading: "Wǒ yào sān gè bāozi."
+    translationVi: "Cho tôi ba cái bánh bao."
+  - key: zh.sentence.ni-xihuan-chi-jiaozi-ma
+    status: reviewed
+    source: ai
+    text: "你喜欢吃饺子吗？"
+    reading: "Nǐ xǐhuan chī jiǎozi ma?"
+    translationVi: "Bạn có thích ăn sủi cảo không?"
+  - key: zh.sentence.wo-xiang-chi-miantiaor
+    status: reviewed
+    source: ai
+    text: "我想吃面条儿。"
+    reading: "Wǒ xiǎng chī miàntiáor."
+    translationVi: "Tôi muốn ăn mì."
+  - key: zh.sentence.qing-gei-wo-yi-bei-cha
+    status: reviewed
+    source: ai
+    text: "请给我一杯茶。"
+    reading: "Qǐng gěi wǒ yī bēi chá."
+    translationVi: "Cho tôi một cốc trà."
+  - key: zh.sentence.ta-gei-le-wo-yi-ben-shu
+    status: reviewed
+    source: ai
+    text: "他给了我一本书。"
+    reading: "Tā gěi le wǒ yī běn shū."
+    translationVi: "Anh ấy đã cho tôi một quyển sách."
+  - key: zh.sentence.wo-xiang-he-yidianr-shui
+    status: reviewed
+    source: ai
+    text: "我想喝一点儿水。"
+    reading: "Wǒ xiǎng hē yīdiǎnr shuǐ."
+    translationVi: "Tôi muốn uống một chút nước."
+  - key: zh.sentence.wo-mai-le-yixie-shuiguo
+    status: reviewed
+    source: ai
+    text: "我买了一些水果。"
+    reading: "Wǒ mǎi le yīxiē shuǐguǒ."
+    translationVi: "Tôi đã mua một ít trái cây."
+  - key: zh.sentence.mama-de-jiaozi-hen-haochi
+    status: reviewed
+    source: ai
+    text: "妈妈的饺子很好吃。"
+    reading: "Māma de jiǎozi hěn hǎochī."
+    translationVi: "Sủi cảo của mẹ rất ngon."
+  - key: zh.sentence.wo-hui-shuo-yidianr-hanyu
+    status: reviewed
+    source: ai
+    text: "我会说一点儿汉语。"
+    reading: "Wǒ huì shuō yīdiǎnr Hànyǔ."
+    translationVi: "Tôi biết nói một chút tiếng Trung."
+  - key: zh.sentence.nin-hao-nin-yao-chi-shenme
+    status: reviewed
+    source: ai
+    text: "您好！您要吃什么？"
+    reading: "Nín hǎo! Nín yào chī shénme?"
+    translationVi: "Xin chào! Quý khách muốn ăn gì ạ?"
+  - key: zh.sentence.nimen-you-jiaozi-ma
+    status: reviewed
+    source: ai
+    text: "你们有饺子吗？"
+    reading: "Nǐmen yǒu jiǎozi ma?"
+    translationVi: "Quán có sủi cảo không?"
+  - key: zh.sentence.meiyou-women-you-baozi-he-miantiaor
+    status: reviewed
+    source: ai
+    text: "没有。我们有包子和面条儿。"
+    reading: "Méiyǒu. Wǒmen yǒu bāozi hé miàntiáor."
+    translationVi: "Không ạ. Quán có bánh bao và mì."
+  - key: zh.sentence.qing-gei-wo-liang-ge-baozi
+    status: reviewed
+    source: ai
+    text: "请给我两个包子。"
+    reading: "Qǐng gěi wǒ liǎng gè bāozi."
+    translationVi: "Cho tôi hai cái bánh bao."
+  - key: zh.sentence.nin-he-shenme
+    status: reviewed
+    source: ai
+    text: "您喝什么？"
+    reading: "Nín hē shénme?"
+    translationVi: "Quý khách uống gì ạ?"
+  - key: zh.sentence.gei-wo-yi-bei-cha-ba-xiexie
+    status: reviewed
+    source: ai
+    text: "给我一杯茶吧，谢谢。"
+    reading: "Gěi wǒ yī bēi chá ba, xièxie."
+    translationVi: "Cho tôi một cốc trà nhé, cảm ơn."
+  - key: zh.sentence.zhe-jian-yifu-sanbai-yuan
+    status: reviewed
+    source: ai
+    text: "这件衣服三百元。"
+    reading: "Zhè jiàn yīfu sānbǎi yuán."
+    translationVi: "Chiếc áo này ba trăm tệ."
+  - key: zh.sentence.zhege-shouji-liangqian-yuan
+    status: reviewed
+    source: ai
+    text: "这个手机两千元。"
+    reading: "Zhège shǒujī liǎngqiān yuán."
+    translationVi: "Chiếc điện thoại này hai nghìn tệ."
+  - key: zh.sentence.tai-gui-le
+    status: reviewed
+    source: ai
+    text: "太贵了！"
+    reading: "Tài guì le!"
+    translationVi: "Đắt quá!"
+  - key: zh.sentence.pianyi-yidianr-ba
+    status: reviewed
+    source: ai
+    text: "便宜一点儿吧。"
+    reading: "Piányi yīdiǎnr ba."
+    translationVi: "Bớt một chút đi."
+  - key: zh.sentence.pingguo-hen-pianyi
+    status: reviewed
+    source: ai
+    text: "苹果很便宜。"
+    reading: "Píngguǒ hěn piányi."
+    translationVi: "Táo rất rẻ."
+  - key: zh.sentence.nimen-mai-niunai-ma
+    status: reviewed
+    source: ai
+    text: "你们卖牛奶吗？"
+    reading: "Nǐmen mài niúnǎi ma?"
+    translationVi: "Ở đây có bán sữa không?"
+  - key: zh.sentence.wo-qu-chaoshi-mai-jidan
+    status: reviewed
+    source: ai
+    text: "我去超市买鸡蛋。"
+    reading: "Wǒ qù chāoshì mǎi jīdàn."
+    translationVi: "Tôi đi siêu thị mua trứng."
+  - key: zh.sentence.nage-dian-mai-shouji
+    status: reviewed
+    source: ai
+    text: "那个店卖手机。"
+    reading: "Nàge diàn mài shǒujī."
+    translationVi: "Cửa hàng kia bán điện thoại."
+  - key: zh.sentence.yiban-shi-wo-de-yiban-shi-ni-de
+    status: reviewed
+    source: ai
+    text: "一半是我的，一半是你的。"
+    reading: "Yībàn shì wǒ de, yībàn shì nǐ de."
+    translationVi: "Một nửa là của tôi, một nửa là của bạn."
+  - key: zh.sentence.yibai-kuai-tai-gui-le-bashi-kuai-ba
+    status: reviewed
+    source: ai
+    text: "一百块太贵了，八十块吧。"
+    reading: "Yībǎi kuài tài guì le, bāshí kuài ba."
+    translationVi: "Một trăm tệ đắt quá, tám mươi tệ thôi nhé."
+  - key: zh.sentence.ni-hao-zhe-jian-yifu-duoshao-qian
+    status: reviewed
+    source: ai
+    text: "你好，这件衣服多少钱？"
+    reading: "Nǐ hǎo, zhè jiàn yīfu duōshao qián?"
+    translationVi: "Chào chị, chiếc áo này bao nhiêu tiền?"
+  - key: zh.sentence.sanbai-kuai
+    status: reviewed
+    source: ai
+    text: "三百块。"
+    reading: "Sānbǎi kuài."
+    translationVi: "Ba trăm tệ."
+  - key: zh.sentence.tai-gui-le-pianyi-yidianr-ba
+    status: reviewed
+    source: ai
+    text: "太贵了！便宜一点儿吧。"
+    reading: "Tài guì le! Piányi yīdiǎnr ba."
+    translationVi: "Đắt quá! Bớt một chút đi."
+  - key: zh.sentence.liangbai-kuai-keyi-ma
+    status: reviewed
+    source: ai
+    text: "两百块，可以吗？"
+    reading: "Liǎngbǎi kuài, kěyǐ ma?"
+    translationVi: "Hai trăm tệ, được không?"
+  - key: zh.sentence.hao-wo-yao-yi-jian
+    status: reviewed
+    source: ai
+    text: "好，我要一件。"
+    reading: "Hǎo, wǒ yào yī jiàn."
+    translationVi: "Được, tôi lấy một chiếc."
+  - key: zh.sentence.ni-yao-nage
+    status: reviewed
+    source: ai
+    text: "你要哪个？"
+    reading: "Nǐ yào nǎge?"
+    translationVi: "Bạn lấy cái nào?"
+  - key: zh.sentence.wo-yao-nage-da-de
+    status: reviewed
+    source: ai
+    text: "我要那个大的。"
+    reading: "Wǒ yào nàge dà de."
+    translationVi: "Tôi lấy cái to kia."
+  - key: zh.sentence.zhege-shi-xin-de
+    status: reviewed
+    source: ai
+    text: "这个是新的。"
+    reading: "Zhège shì xīn de."
+    translationVi: "Cái này mới."
+  - key: zh.sentence.zhexie-yifu-dou-hen-pianyi
+    status: reviewed
+    source: ai
+    text: "这些衣服都很便宜。"
+    reading: "Zhèxiē yīfu dōu hěn piányi."
+    translationVi: "Những bộ quần áo này đều rẻ."
+  - key: zh.sentence.naxie-shu-shi-shei-de
+    status: reviewed
+    source: ai
+    text: "那些书是谁的？"
+    reading: "Nàxiē shū shì shéi de?"
+    translationVi: "Những quyển sách kia là của ai?"
+  - key: zh.sentence.ni-xihuan-naxie-cai
+    status: reviewed
+    source: ai
+    text: "你喜欢哪些菜？"
+    reading: "Nǐ xǐhuan nǎxiē cài?"
+    translationVi: "Bạn thích những món nào?"
+  - key: zh.sentence.ni-de-xin-shouji-zhen-haokan
+    status: reviewed
+    source: ai
+    text: "你的新手机真好看！"
+    reading: "Nǐ de xīn shǒujī zhēn hǎokàn!"
+    translationVi: "Điện thoại mới của bạn đẹp thật!"
+  - key: zh.sentence.jintian-feichang-leng
+    status: reviewed
+    source: ai
+    text: "今天非常冷。"
+    reading: "Jīntiān fēicháng lěng."
+    translationVi: "Hôm nay lạnh vô cùng."
+  - key: zh.sentence.ta-jintian-chuan-le-yi-jian-xin-yifu
+    status: reviewed
+    source: ai
+    text: "她今天穿了一件新衣服。"
+    reading: "Tā jīntiān chuān le yī jiàn xīn yīfu."
+    translationVi: "Hôm nay cô ấy mặc một chiếc áo mới."
+  - key: zh.sentence.zhege-baozi-zhen-haochi
+    status: reviewed
+    source: ai
+    text: "这个包子真好吃！"
+    reading: "Zhège bāozi zhēn hǎochī!"
+    translationVi: "Cái bánh bao này ngon thật!"
+  - key: zh.sentence.ni-kan-zhexie-yifu-dou-hen-haokan
+    status: reviewed
+    source: ai
+    text: "你看，这些衣服都很好看。"
+    reading: "Nǐ kàn, zhèxiē yīfu dōu hěn hǎokàn."
+    translationVi: "Bạn xem này, mấy chiếc áo này đều đẹp."
+  - key: zh.sentence.ni-xihuan-na-jian
+    status: reviewed
+    source: ai
+    text: "你喜欢哪件？"
+    reading: "Nǐ xǐhuan nǎ jiàn?"
+    translationVi: "Bạn thích chiếc nào?"
+  - key: zh.sentence.wo-xihuan-na-jian-xiao-de
+    status: reviewed
+    source: ai
+    text: "我喜欢那件小的。"
+    reading: "Wǒ xǐhuan nà jiàn xiǎo de."
+    translationVi: "Tôi thích chiếc nhỏ kia."
+  - key: zh.sentence.na-jian-feichang-gui-zhe-jian-ye-hen-haokan-hen-pianyi
+    status: reviewed
+    source: ai
+    text: "那件非常贵。这件也很好看，很便宜。"
+    reading: "Nà jiàn fēicháng guì. Zhè jiàn yě hěn hǎokàn, hěn piányi."
+    translationVi: "Chiếc đó đắt lắm. Chiếc này cũng đẹp mà rẻ."
+  - key: zh.sentence.hao-wo-mai-zhe-jian
+    status: reviewed
+    source: ai
+    text: "好，我买这件。"
+    reading: "Hǎo, wǒ mǎi zhè jiàn."
+    translationVi: "Được, tôi mua chiếc này."
+  - key: zh.sentence.task.hsk1.u10.1
+    status: reviewed
+    source: ai
+    text: "包子两块一个。"
+    reading: "Bāozi liǎng kuài yī gè."
+    translationVi: "Bánh bao hai tệ một cái."
+  - key: zh.sentence.task.hsk1.u10.2
+    status: reviewed
+    source: ai
+    text: "牛奶五块一杯。"
+    reading: "Niúnǎi wǔ kuài yī bēi."
+    translationVi: "Sữa năm tệ một cốc."
+  - key: zh.sentence.task.hsk1.u10.3
+    status: reviewed
+    source: ai
+    text: "十一块。"
+    reading: "Shíyī kuài."
+    translationVi: "Mười một tệ."
+  - key: zh.sentence.task.hsk1.u10.4
+    status: reviewed
+    source: ai
+    text: "请给我三个包子和一杯牛奶。"
+    reading: "Qǐng gěi wǒ sān gè bāozi hé yī bēi niúnǎi."
+    translationVi: "Cho tôi ba cái bánh bao và một cốc sữa."
+  - key: zh.sentence.task.hsk1.u10.5
+    status: reviewed
+    source: ai
+    text: "那件衣服多少钱？"
+    reading: "Nà jiàn yīfu duōshao qián?"
+    translationVi: "Chiếc áo kia bao nhiêu tiền?"
+  - key: zh.sentence.task.hsk1.u10.6
+    status: reviewed
+    source: ai
+    text: "三百块太贵了，便宜一点儿吧。"
+    reading: "Sānbǎi kuài tài guì le, piányi yīdiǎnr ba."
+    translationVi: "Ba trăm tệ đắt quá, bớt một chút đi."
+
+passages:
+  - key: zh.passage.hsk1.u10.l01
+    lesson: zh.hsk1.u10.l01
+    kind: dialogue
+    title: "Ở nhà hàng"
+    gist: ["Lan gọi món", "Lan hỏi giá các món", "Lan làm việc ở nhà hàng", "Lan học nấu món Trung Quốc"]
+    question: "Lan gọi gì?"
+    answers: ["Bánh bao và trà", "Sủi cảo và trà", "Mì, bánh bao và nước"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Phục vụ", sentence: zh.sentence.nin-hao-nin-yao-chi-shenme }
+      - { speaker: "Lan", sentence: zh.sentence.nimen-you-jiaozi-ma }
+      - { speaker: "Phục vụ", sentence: zh.sentence.meiyou-women-you-baozi-he-miantiaor }
+      - { speaker: "Lan", sentence: zh.sentence.qing-gei-wo-liang-ge-baozi }
+      - { speaker: "Phục vụ", sentence: zh.sentence.nin-he-shenme }
+      - { speaker: "Lan", sentence: zh.sentence.gei-wo-yi-bei-cha-ba-xiexie }
+  - key: zh.passage.hsk1.u10.l02
+    lesson: zh.hsk1.u10.l02
+    kind: dialogue
+    title: "Mặc cả"
+    gist: ["Lan mua áo và trả giá", "Lan bán áo cho khách", "Lan mua đồ ăn ở siêu thị", "Lan trả lại chiếc áo cũ"]
+    question: "Lan mua áo với giá bao nhiêu?"
+    answers: ["Hai trăm tệ", "Ba trăm tệ", "Một trăm tệ"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Lan", sentence: zh.sentence.ni-hao-zhe-jian-yifu-duoshao-qian }
+      - { speaker: "Người bán", sentence: zh.sentence.sanbai-kuai }
+      - { speaker: "Lan", sentence: zh.sentence.tai-gui-le-pianyi-yidianr-ba }
+      - { speaker: "Người bán", sentence: zh.sentence.liangbai-kuai-keyi-ma }
+      - { speaker: "Lan", sentence: zh.sentence.hao-wo-yao-yi-jian }
+  - key: zh.passage.hsk1.u10.l03
+    lesson: zh.hsk1.u10.l03
+    kind: dialogue
+    title: "Chiếc nào đẹp?"
+    gist: ["Chọn áo ở cửa hàng", "Khen áo mới của một người bạn", "Hỏi giá điện thoại mới", "Tìm chiếc áo bị mất"]
+    question: "Vì sao Wang không khuyên mua chiếc nhỏ?"
+    answers: ["Vì đắt", "Vì không đẹp", "Vì không phải áo mới"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Lan", sentence: zh.sentence.ni-kan-zhexie-yifu-dou-hen-haokan }
+      - { speaker: "Wang", sentence: zh.sentence.ni-xihuan-na-jian }
+      - { speaker: "Lan", sentence: zh.sentence.wo-xihuan-na-jian-xiao-de }
+      - { speaker: "Wang", sentence: zh.sentence.na-jian-feichang-gui-zhe-jian-ye-hen-haokan-hen-pianyi }
+      - { speaker: "Lan", sentence: zh.sentence.hao-wo-mai-zhe-jian }

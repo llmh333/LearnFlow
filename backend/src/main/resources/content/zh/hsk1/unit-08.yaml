@@ -1,0 +1,502 @@
+# HSK 1 unit 8: words of the 2025 syllabus that HSK 2.0 did not have (R17, D128). Words: unit-07-12.words.yaml.
+# Drafted and checked by AI; no teacher or native speaker has read it yet.
+units:
+  - key: zh.hsk1.u08
+    course: zh.course.hsk1
+    position: 8
+    title: "Một ngày của tôi"
+    description: "Kể một ngày từ lúc ngủ dậy, đi làm, đi học đến buổi tối và ngày nghỉ."
+    canDo:
+      - "Nói được giờ lẻ và giờ rưỡi: 我早上六点半起床。"
+      - "Kể được giờ đi làm, đi học và giờ về: 我下午五点半下班。"
+      - "Nói được làm gì trong mấy tiếng: 我们学习了两个小时。"
+    task:
+      steps:
+        - "Nghe một người kể một ngày của mình. Mấy giờ người đó vào làm, mấy giờ tan làm?"
+        - "Nói bạn ngủ dậy lúc sáu giờ rưỡi và ăn sáng bằng bánh mì."
+        - "Nói tối qua bạn đã ngủ bảy tiếng."
+        - "Hỏi một người bạn Chủ nhật có thời gian không."
+      listen:
+        - zh.sentence.task.hsk1.u08.1
+        - zh.sentence.task.hsk1.u08.2
+      model:
+        - zh.sentence.task.hsk1.u08.3
+        - zh.sentence.task.hsk1.u08.4
+        - zh.sentence.task.hsk1.u08.5
+    status: reviewed
+    lessons:
+      - key: zh.hsk1.u08.l01
+        title: "Buổi sáng"
+        status: reviewed
+        items:
+          - zh.word.zao
+          - zh.word.zao-shang
+          - zh.word.qi-chuang
+          - zh.word.fan
+          - zh.word.zao-fan
+          - zh.word.mian-bao
+          - zh.word.niu-nai
+          - zh.word.ji-dan
+          - zh.word.ban
+          - zh.word.fen
+          - zh.grammar.dian-ban
+          - zh.sentence.wo-zaoshang-liu-dian-ban-qichuang
+          - zh.sentence.xianzai-qi-dian-shi-fen
+          - zh.sentence.ni-zaoshang-ji-dian-qichuang
+          - zh.sentence.xianzai-tai-zao-le
+          - zh.sentence.laoshi-zaoshang-hao
+          - zh.sentence.wo-zaofan-chi-mianbao
+          - zh.sentence.wo-meimei-xihuan-he-niunai
+          - zh.sentence.ta-chi-le-liang-ge-jidan
+          - zh.sentence.ni-chi-fan-le-ma
+          - zh.sentence.women-qi-dian-ban-chi-zaofan
+      - key: zh.hsk1.u08.l02
+        title: "Đi làm, đi học"
+        status: reviewed
+        items:
+          - zh.word.shang-ban
+          - zh.word.xia-ban
+          - zh.word.shang-ke
+          - zh.word.xia-ke
+          - zh.word.ke
+          - zh.word.gong-si
+          - zh.word.mang
+          - zh.word.wan
+          - zh.word.wan-shang
+          - zh.word.bai-tian
+          - zh.grammar.shang-xia-ke
+          - zh.sentence.wo-baba-zai-gongsi-shangban
+          - zh.sentence.ni-ji-dian-xiaban
+          - zh.sentence.wo-xiawu-wu-dian-ban-xiaban
+          - zh.sentence.women-ba-dian-shangke
+          - zh.sentence.nimen-ji-dian-xiake
+          - zh.sentence.jintian-wo-meiyou-ke
+          - zh.sentence.wo-jintian-hen-mang
+          - zh.sentence.ni-mang-bu-mang
+          - zh.sentence.ta-baitian-shuijiao-wanshang-gongzuo
+          - zh.sentence.xianzai-tai-wan-le
+          - zh.sentence.wanshang-wo-zai-jia-kan-dianshi
+      - key: zh.hsk1.u08.l03
+        title: "Buổi tối và ngày nghỉ"
+        status: reviewed
+        items:
+          - zh.word.wu-fan
+          - zh.word.wan-fan
+          - zh.word.zuo-fan
+          - zh.word.xiu-xi
+          - zh.word.shui-2
+          - zh.word.xiao-shi
+          - zh.word.shi-jian
+          - zh.word.xing-qi-tian
+          - zh.word.xing-qi-ri
+          - zh.grammar.xiaoshi
+          - zh.sentence.mama-zai-jia-zuofan
+          - zh.sentence.wo-bu-hui-zuofan
+          - zh.sentence.wo-zai-xuexiao-chi-wufan
+          - zh.sentence.women-liu-dian-chi-wanfan
+          - zh.sentence.xingqitian-wo-bu-shangban
+          - zh.sentence.xingqiri-wo-zai-jia-xiuxi
+          - zh.sentence.wo-shui-ba-ge-xiaoshi
+          - zh.sentence.ta-zuotian-shui-le-liu-ge-xiaoshi
+          - zh.sentence.women-xuexi-le-liang-ge-xiaoshi
+          - zh.sentence.wo-jintian-meiyou-shijian
+          - zh.sentence.wo-xiang-xiuxi-shi-fenzhong
+
+grammar:
+  - key: zh.grammar.dian-ban
+    status: reviewed
+    source: ai
+    pattern: "Num + 点 + 半 ・ Num + 点 + Num + 分"
+    meaningVi: "… giờ rưỡi ・ … giờ … phút"
+    explanationVi: "Giờ rưỡi thêm 半 (bàn) sau 点: 六点半. Giờ lẻ nói số phút rồi thêm 分 (fēn): 七点十分. 分 là mốc trên đồng hồ, còn 分钟 là khoảng thời gian: 七点十分 = bảy giờ mười, 十分钟 = trong mười phút. Từ chỉ giờ đứng trước động từ: 我六点半起床."
+    level: hsk1
+    examples:
+      - zh.sentence.wo-zaoshang-liu-dian-ban-qichuang
+      - zh.sentence.xianzai-qi-dian-shi-fen
+      - zh.sentence.women-qi-dian-ban-chi-zaofan
+    clozes:
+      - "我早上六点[半|个|岁|月]起床。"
+      - "现在七点十[分|分钟|半|点]。"
+  - key: zh.grammar.shang-xia-ke
+    status: reviewed
+    source: ai
+    pattern: "S + Time + 上课／下课／上班／下班"
+    meaningVi: "S vào học／tan học／vào làm／tan làm lúc …"
+    explanationVi: "Bốn từ này đã gồm động từ và tân ngữ (上 + 课, 下 + 班), nên không thêm tân ngữ ở sau. Giờ và nơi chốn đứng trước: 我八点上课, 我在公司上班, không nói 我上班公司. 睡觉, 说话, 起床 cũng là loại từ này."
+    level: hsk1
+    examples:
+      - zh.sentence.wo-baba-zai-gongsi-shangban
+      - zh.sentence.ni-ji-dian-xiaban
+      - zh.sentence.wo-xiawu-wu-dian-ban-xiaban
+      - zh.sentence.women-ba-dian-shangke
+      - zh.sentence.nimen-ji-dian-xiake
+  - key: zh.grammar.xiaoshi
+    status: reviewed
+    source: ai
+    pattern: "S + V + Num + 个小时 ・ S + V + 了 + Num + 个小时"
+    meaningVi: "S V … tiếng ・ S đã V … tiếng"
+    explanationVi: "小时 (xiǎo shí) là \"tiếng\", dùng với 个: 两个小时. Khoảng thời gian đứng sau động từ: 我睡八个小时. Việc đã xong thì thêm 了 ngay sau động từ: 他睡了六个小时. Phân biệt: 两点 = lúc hai giờ, 两个小时 = trong hai tiếng. 分钟 không cần 个: 十分钟."
+    level: hsk1
+    examples:
+      - zh.sentence.wo-shui-ba-ge-xiaoshi
+      - zh.sentence.ta-zuotian-shui-le-liu-ge-xiaoshi
+      - zh.sentence.women-xuexi-le-liang-ge-xiaoshi
+    clozes:
+      - "我睡八个[小时|分钟|点|时候]。"
+      - "我们学习[了两个小时|两个小时吗|两点了|了两点]。"
+
+sentences:
+  - key: zh.sentence.wo-zaoshang-liu-dian-ban-qichuang
+    status: reviewed
+    source: ai
+    text: "我早上六点半起床。"
+    reading: "Wǒ zǎoshang liù diǎn bàn qǐchuáng."
+    translationVi: "Buổi sáng tôi dậy lúc sáu giờ rưỡi."
+  - key: zh.sentence.xianzai-qi-dian-shi-fen
+    status: reviewed
+    source: ai
+    text: "现在七点十分。"
+    reading: "Xiànzài qī diǎn shí fēn."
+    translationVi: "Bây giờ là bảy giờ mười phút."
+  - key: zh.sentence.ni-zaoshang-ji-dian-qichuang
+    status: reviewed
+    source: ai
+    text: "你早上几点起床？"
+    reading: "Nǐ zǎoshang jǐ diǎn qǐchuáng?"
+    translationVi: "Buổi sáng bạn dậy lúc mấy giờ?"
+  - key: zh.sentence.xianzai-tai-zao-le
+    status: reviewed
+    source: ai
+    text: "现在太早了。"
+    reading: "Xiànzài tài zǎo le."
+    translationVi: "Bây giờ còn sớm quá."
+  - key: zh.sentence.laoshi-zaoshang-hao
+    status: reviewed
+    source: ai
+    text: "老师，早上好！"
+    reading: "Lǎoshī, zǎoshang hǎo!"
+    translationVi: "Chào buổi sáng thầy ạ!"
+  - key: zh.sentence.wo-zaofan-chi-mianbao
+    status: reviewed
+    source: ai
+    text: "我早饭吃面包。"
+    reading: "Wǒ zǎofàn chī miànbāo."
+    translationVi: "Bữa sáng tôi ăn bánh mì."
+  - key: zh.sentence.wo-meimei-xihuan-he-niunai
+    status: reviewed
+    source: ai
+    text: "我妹妹喜欢喝牛奶。"
+    reading: "Wǒ mèimei xǐhuan hē niúnǎi."
+    translationVi: "Em gái tôi thích uống sữa."
+  - key: zh.sentence.ta-chi-le-liang-ge-jidan
+    status: reviewed
+    source: ai
+    text: "他吃了两个鸡蛋。"
+    reading: "Tā chī le liǎng gè jīdàn."
+    translationVi: "Anh ấy đã ăn hai quả trứng."
+  - key: zh.sentence.ni-chi-fan-le-ma
+    status: reviewed
+    source: ai
+    text: "你吃饭了吗？"
+    reading: "Nǐ chī fàn le ma?"
+    translationVi: "Bạn ăn cơm chưa?"
+  - key: zh.sentence.women-qi-dian-ban-chi-zaofan
+    status: reviewed
+    source: ai
+    text: "我们七点半吃早饭。"
+    reading: "Wǒmen qī diǎn bàn chī zǎofàn."
+    translationVi: "Chúng tôi ăn sáng lúc bảy giờ rưỡi."
+  - key: zh.sentence.liu-dian-ban-wo-qi-dian-chi-zaofan
+    status: reviewed
+    source: ai
+    text: "六点半。我七点吃早饭。"
+    reading: "Liù diǎn bàn. Wǒ qī diǎn chī zǎofàn."
+    translationVi: "Sáu rưỡi. Bảy giờ tôi ăn sáng."
+  - key: zh.sentence.ni-zaofan-chi-shenme
+    status: reviewed
+    source: ai
+    text: "你早饭吃什么？"
+    reading: "Nǐ zǎofàn chī shénme?"
+    translationVi: "Bữa sáng bạn ăn gì?"
+  - key: zh.sentence.wo-chi-mianbao-he-jidan-he-niunai-ni-ne
+    status: reviewed
+    source: ai
+    text: "我吃面包和鸡蛋，喝牛奶。你呢？"
+    reading: "Wǒ chī miànbāo hé jīdàn, hē niúnǎi. Nǐ ne?"
+    translationVi: "Tôi ăn bánh mì và trứng, uống sữa. Còn bạn?"
+  - key: zh.sentence.wo-bu-chi-zaofan-wo-he-cha
+    status: reviewed
+    source: ai
+    text: "我不吃早饭，我喝茶。"
+    reading: "Wǒ bù chī zǎofàn, wǒ hē chá."
+    translationVi: "Tôi không ăn sáng, tôi uống trà."
+  - key: zh.sentence.wo-baba-zai-gongsi-shangban
+    status: reviewed
+    source: ai
+    text: "我爸爸在公司上班。"
+    reading: "Wǒ bàba zài gōngsī shàngbān."
+    translationVi: "Bố tôi đi làm ở công ty."
+  - key: zh.sentence.ni-ji-dian-xiaban
+    status: reviewed
+    source: ai
+    text: "你几点下班？"
+    reading: "Nǐ jǐ diǎn xiàbān?"
+    translationVi: "Bạn tan làm lúc mấy giờ?"
+  - key: zh.sentence.wo-xiawu-wu-dian-ban-xiaban
+    status: reviewed
+    source: ai
+    text: "我下午五点半下班。"
+    reading: "Wǒ xiàwǔ wǔ diǎn bàn xiàbān."
+    translationVi: "Tôi tan làm lúc năm rưỡi chiều."
+  - key: zh.sentence.women-ba-dian-shangke
+    status: reviewed
+    source: ai
+    text: "我们八点上课。"
+    reading: "Wǒmen bā diǎn shàngkè."
+    translationVi: "Chúng tôi vào học lúc tám giờ."
+  - key: zh.sentence.nimen-ji-dian-xiake
+    status: reviewed
+    source: ai
+    text: "你们几点下课？"
+    reading: "Nǐmen jǐ diǎn xiàkè?"
+    translationVi: "Các bạn tan học lúc mấy giờ?"
+  - key: zh.sentence.jintian-wo-meiyou-ke
+    status: reviewed
+    source: ai
+    text: "今天我没有课。"
+    reading: "Jīntiān wǒ méiyǒu kè."
+    translationVi: "Hôm nay tôi không có tiết học."
+  - key: zh.sentence.wo-jintian-hen-mang
+    status: reviewed
+    source: ai
+    text: "我今天很忙。"
+    reading: "Wǒ jīntiān hěn máng."
+    translationVi: "Hôm nay tôi rất bận."
+  - key: zh.sentence.ni-mang-bu-mang
+    status: reviewed
+    source: ai
+    text: "你忙不忙？"
+    reading: "Nǐ máng bù máng?"
+    translationVi: "Bạn có bận không?"
+  - key: zh.sentence.ta-baitian-shuijiao-wanshang-gongzuo
+    status: reviewed
+    source: ai
+    text: "他白天睡觉，晚上工作。"
+    reading: "Tā báitiān shuìjiào, wǎnshang gōngzuò."
+    translationVi: "Anh ấy ngủ ban ngày, làm việc buổi tối."
+  - key: zh.sentence.xianzai-tai-wan-le
+    status: reviewed
+    source: ai
+    text: "现在太晚了。"
+    reading: "Xiànzài tài wǎn le."
+    translationVi: "Bây giờ muộn quá rồi."
+  - key: zh.sentence.wanshang-wo-zai-jia-kan-dianshi
+    status: reviewed
+    source: ai
+    text: "晚上我在家看电视。"
+    reading: "Wǎnshang wǒ zài jiā kàn diànshì."
+    translationVi: "Buổi tối tôi xem ti vi ở nhà."
+  - key: zh.sentence.ni-jintian-mang-bu-mang
+    status: reviewed
+    source: ai
+    text: "你今天忙不忙？"
+    reading: "Nǐ jīntiān máng bù máng?"
+    translationVi: "Hôm nay bạn có bận không?"
+  - key: zh.sentence.hen-mang-wo-shangwu-shangke-xiawu-shangban
+    status: reviewed
+    source: ai
+    text: "很忙。我上午上课，下午上班。"
+    reading: "Hěn máng. Wǒ shàngwǔ shàngkè, xiàwǔ shàngbān."
+    translationVi: "Bận lắm. Buổi sáng tôi đi học, buổi chiều đi làm."
+  - key: zh.sentence.wo-wu-dian-ban-xiaban
+    status: reviewed
+    source: ai
+    text: "我五点半下班。"
+    reading: "Wǒ wǔ diǎn bàn xiàbān."
+    translationVi: "Tôi tan làm lúc năm rưỡi."
+  - key: zh.sentence.wanshang-women-qu-kan-dianying-hao-ma
+    status: reviewed
+    source: ai
+    text: "晚上我们去看电影，好吗？"
+    reading: "Wǎnshang wǒmen qù kàn diànyǐng, hǎo ma?"
+    translationVi: "Buổi tối chúng ta đi xem phim nhé?"
+  - key: zh.sentence.hao-wanshang-wo-bu-mang
+    status: reviewed
+    source: ai
+    text: "好，晚上我不忙。"
+    reading: "Hǎo, wǎnshang wǒ bù máng."
+    translationVi: "Được, buổi tối tôi không bận."
+  - key: zh.sentence.mama-zai-jia-zuofan
+    status: reviewed
+    source: ai
+    text: "妈妈在家做饭。"
+    reading: "Māma zài jiā zuòfàn."
+    translationVi: "Mẹ nấu cơm ở nhà."
+  - key: zh.sentence.wo-bu-hui-zuofan
+    status: reviewed
+    source: ai
+    text: "我不会做饭。"
+    reading: "Wǒ bù huì zuòfàn."
+    translationVi: "Tôi không biết nấu ăn."
+  - key: zh.sentence.wo-zai-xuexiao-chi-wufan
+    status: reviewed
+    source: ai
+    text: "我在学校吃午饭。"
+    reading: "Wǒ zài xuéxiào chī wǔfàn."
+    translationVi: "Tôi ăn trưa ở trường."
+  - key: zh.sentence.women-liu-dian-chi-wanfan
+    status: reviewed
+    source: ai
+    text: "我们六点吃晚饭。"
+    reading: "Wǒmen liù diǎn chī wǎnfàn."
+    translationVi: "Chúng tôi ăn tối lúc sáu giờ."
+  - key: zh.sentence.xingqitian-wo-bu-shangban
+    status: reviewed
+    source: ai
+    text: "星期天我不上班。"
+    reading: "Xīngqītiān wǒ bù shàngbān."
+    translationVi: "Chủ nhật tôi không đi làm."
+  - key: zh.sentence.xingqiri-wo-zai-jia-xiuxi
+    status: reviewed
+    source: ai
+    text: "星期日我在家休息。"
+    reading: "Xīngqīrì wǒ zài jiā xiūxi."
+    translationVi: "Chủ nhật tôi nghỉ ở nhà."
+  - key: zh.sentence.wo-shui-ba-ge-xiaoshi
+    status: reviewed
+    source: ai
+    text: "我睡八个小时。"
+    reading: "Wǒ shuì bā gè xiǎoshí."
+    translationVi: "Tôi ngủ tám tiếng."
+  - key: zh.sentence.ta-zuotian-shui-le-liu-ge-xiaoshi
+    status: reviewed
+    source: ai
+    text: "他昨天睡了六个小时。"
+    reading: "Tā zuótiān shuì le liù gè xiǎoshí."
+    translationVi: "Hôm qua anh ấy ngủ sáu tiếng."
+  - key: zh.sentence.women-xuexi-le-liang-ge-xiaoshi
+    status: reviewed
+    source: ai
+    text: "我们学习了两个小时。"
+    reading: "Wǒmen xuéxí le liǎng gè xiǎoshí."
+    translationVi: "Chúng tôi đã học hai tiếng."
+  - key: zh.sentence.wo-jintian-meiyou-shijian
+    status: reviewed
+    source: ai
+    text: "我今天没有时间。"
+    reading: "Wǒ jīntiān méiyǒu shíjiān."
+    translationVi: "Hôm nay tôi không có thời gian."
+  - key: zh.sentence.wo-xiang-xiuxi-shi-fenzhong
+    status: reviewed
+    source: ai
+    text: "我想休息十分钟。"
+    reading: "Wǒ xiǎng xiūxi shí fēnzhōng."
+    translationVi: "Tôi muốn nghỉ mười phút."
+  - key: zh.sentence.xingqitian-wo-bu-shangban-jiu-dian-qichuang
+    status: reviewed
+    source: ai
+    text: "星期天我不上班，九点起床。"
+    reading: "Xīngqītiān wǒ bù shàngbān, jiǔ diǎn qǐchuáng."
+    translationVi: "Chủ nhật tôi không đi làm, chín giờ tôi dậy."
+  - key: zh.sentence.shangwu-wo-zai-jia-kan-shu-mama-zuofan
+    status: reviewed
+    source: ai
+    text: "上午我在家看书，妈妈做饭。"
+    reading: "Shàngwǔ wǒ zài jiā kàn shū, māma zuòfàn."
+    translationVi: "Buổi sáng tôi đọc sách ở nhà, mẹ nấu cơm."
+  - key: zh.sentence.women-shier-dian-chi-wufan
+    status: reviewed
+    source: ai
+    text: "我们十二点吃午饭。"
+    reading: "Wǒmen shí'èr diǎn chī wǔfàn."
+    translationVi: "Chúng tôi ăn trưa lúc mười hai giờ."
+  - key: zh.sentence.xiawu-wo-shui-yi-ge-xiaoshi-si-dian-qu-mai-dongxi
+    status: reviewed
+    source: ai
+    text: "下午我睡一个小时，四点去买东西。"
+    reading: "Xiàwǔ wǒ shuì yī gè xiǎoshí, sì diǎn qù mǎi dōngxi."
+    translationVi: "Buổi chiều tôi ngủ một tiếng, bốn giờ đi mua đồ."
+  - key: zh.sentence.wanshang-wo-he-pengyou-qu-kan-dianying
+    status: reviewed
+    source: ai
+    text: "晚上我和朋友去看电影。"
+    reading: "Wǎnshang wǒ hé péngyou qù kàn diànyǐng."
+    translationVi: "Buổi tối tôi đi xem phim với bạn bè."
+  - key: zh.sentence.task.hsk1.u08.1
+    status: reviewed
+    source: ai
+    text: "我早上七点起床，八点半上班。"
+    reading: "Wǒ zǎoshang qī diǎn qǐchuáng, bā diǎn bàn shàngbān."
+    translationVi: "Buổi sáng tôi dậy lúc bảy giờ, tám giờ rưỡi vào làm."
+  - key: zh.sentence.task.hsk1.u08.2
+    status: reviewed
+    source: ai
+    text: "我下午六点下班，晚上在家做饭。"
+    reading: "Wǒ xiàwǔ liù diǎn xiàbān, wǎnshang zài jiā zuòfàn."
+    translationVi: "Sáu giờ chiều tôi tan làm, buổi tối nấu cơm ở nhà."
+  - key: zh.sentence.task.hsk1.u08.3
+    status: reviewed
+    source: ai
+    text: "我六点半起床，早饭吃面包。"
+    reading: "Wǒ liù diǎn bàn qǐchuáng, zǎofàn chī miànbāo."
+    translationVi: "Tôi dậy lúc sáu giờ rưỡi, bữa sáng ăn bánh mì."
+  - key: zh.sentence.task.hsk1.u08.4
+    status: reviewed
+    source: ai
+    text: "昨天晚上我睡了七个小时。"
+    reading: "Zuótiān wǎnshang wǒ shuì le qī gè xiǎoshí."
+    translationVi: "Tối qua tôi đã ngủ bảy tiếng."
+  - key: zh.sentence.task.hsk1.u08.5
+    status: reviewed
+    source: ai
+    text: "星期天你有没有时间？"
+    reading: "Xīngqītiān nǐ yǒu méiyǒu shíjiān?"
+    translationVi: "Chủ nhật bạn có thời gian không?"
+
+passages:
+  - key: zh.passage.hsk1.u08.l01
+    lesson: zh.hsk1.u08.l01
+    kind: dialogue
+    title: "Bữa sáng"
+    gist: ["Bữa sáng của Lan và Wang", "Lan mời Wang ăn sáng ở nhà", "Wang dậy muộn nên không ăn sáng", "Hai người đi mua bánh mì"]
+    question: "Buổi sáng Lan dùng gì?"
+    answers: ["Chỉ uống trà", "Bánh mì và trứng", "Chỉ uống sữa"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Lan", sentence: zh.sentence.ni-zaoshang-ji-dian-qichuang }
+      - { speaker: "Wang", sentence: zh.sentence.liu-dian-ban-wo-qi-dian-chi-zaofan }
+      - { speaker: "Lan", sentence: zh.sentence.ni-zaofan-chi-shenme }
+      - { speaker: "Wang", sentence: zh.sentence.wo-chi-mianbao-he-jidan-he-niunai-ni-ne }
+      - { speaker: "Lan", sentence: zh.sentence.wo-bu-chi-zaofan-wo-he-cha }
+  - key: zh.passage.hsk1.u08.l02
+    lesson: zh.hsk1.u08.l02
+    kind: dialogue
+    title: "Bận không?"
+    gist: ["Wang rủ Lan đi xem phim", "Lan rủ Wang đi học cùng", "Wang tìm việc ở công ty của Lan", "Hai người xem ti vi ở nhà"]
+    question: "Buổi chiều Lan làm gì?"
+    answers: ["Đi làm", "Đi học", "Đi xem phim"]
+    status: reviewed
+    source: ai
+    lines:
+      - { speaker: "Wang", sentence: zh.sentence.ni-jintian-mang-bu-mang }
+      - { speaker: "Lan", sentence: zh.sentence.hen-mang-wo-shangwu-shangke-xiawu-shangban }
+      - { speaker: "Wang", sentence: zh.sentence.ni-ji-dian-xiaban }
+      - { speaker: "Lan", sentence: zh.sentence.wo-wu-dian-ban-xiaban }
+      - { speaker: "Wang", sentence: zh.sentence.wanshang-women-qu-kan-dianying-hao-ma }
+      - { speaker: "Lan", sentence: zh.sentence.hao-wanshang-wo-bu-mang }
+  - key: zh.passage.hsk1.u08.l03
+    lesson: zh.hsk1.u08.l03
+    kind: reading
+    title: "Chủ nhật của tôi"
+    gist: ["Một ngày nghỉ của người kể", "Một ngày đi làm rất bận của người kể", "Mẹ của người kể đi làm xa", "Người kể học nấu ăn"]
+    question: "Buổi chiều người kể ngủ bao lâu?"
+    answers: ["Một tiếng", "Hai tiếng", "Bốn mươi phút"]
+    status: reviewed
+    source: ai
+    lines:
+      - { sentence: zh.sentence.xingqitian-wo-bu-shangban-jiu-dian-qichuang }
+      - { sentence: zh.sentence.shangwu-wo-zai-jia-kan-shu-mama-zuofan }
+      - { sentence: zh.sentence.women-shier-dian-chi-wufan }
+      - { sentence: zh.sentence.xiawu-wo-shui-yi-ge-xiaoshi-si-dian-qu-mai-dongxi }
+      - { sentence: zh.sentence.wanshang-wo-he-pengyou-qu-kan-dianying }

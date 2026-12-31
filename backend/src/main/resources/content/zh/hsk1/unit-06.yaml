@@ -4,7 +4,7 @@
 units:
   - key: zh.hsk1.u06
     course: zh.course.hsk1
-    position: 7
+    position: 13
     title: "Đánh giá cuối khoá"
     description: "Không có từ mới: nghe và đọc những nội dung bạn chưa gặp, rồi tự xử lý một tình huống."
     canDo:
@@ -137,7 +137,7 @@ sentences:
     status: reviewed
     source: ai
     text: "那个饭馆在火车站后面。"
-    reading: "Nà gè fànguǎn zài huǒchēzhàn hòumian."
+    reading: "Nàge fànguǎn zài huǒchēzhàn hòumian."
     translationVi: "Quán ăn đó ở phía sau ga tàu hoả."
   - key: zh.sentence.final.hsk1.l02.5
     status: reviewed
