@@ -37,13 +37,15 @@
 
 ## Checklist
 
-- [ ] V71 bảng `subscription`, V72 bảng `ai_usage_week`.
-- [ ] Module `billing`: gói của tài khoản, giới hạn của khoá, hạn mức AI; `GET /api/v1/billing/plan`.
-- [ ] Khoá bài trong `LearningService`, Hôm nay, vị trí học gửi cho AI.
-- [ ] Hạn mức AI theo tuần, 429 nói thời điểm có lại lượt.
-- [ ] `scripts/grant-pro.sql` (đã bỏ ở R15)
-- [ ] Giao diện: nhãn "Gói Pro" trên bài, thông báo hết phần miễn phí, gói ở trang Cá nhân, lượt AI theo tuần.
-- [ ] Kiểm thử: ranh giới gói, gọi thẳng API, giữ quyền, hết gói, đổi gói giữa tuần, gia hạn cuối tháng.
+Đã lên trang thật ngày 2026-12-31 (#250, #251), luật gói đang tắt.
+
+- [x] V71 bảng `subscription`, V72 bảng `ai_usage_week`.
+- [x] Module `billing`: gói của tài khoản, giới hạn của khoá, hạn mức AI; `GET /api/v1/billing/plan`.
+- [x] Khoá bài trong `LearningService`, Hôm nay, vị trí học gửi cho AI.
+- [x] Hạn mức AI theo tuần, 429 nói thời điểm có lại lượt.
+- [x] `scripts/grant-pro.sql` (đã bỏ ở R15)
+- [x] Giao diện: nhãn "Gói Pro" trên bài, thông báo hết phần miễn phí, gói ở trang Cá nhân, lượt AI theo tuần.
+- [x] Kiểm thử: ranh giới gói, gọi thẳng API, giữ quyền, hết gói, đổi gói giữa tuần, gia hạn cuối tháng.
 
 ## Không làm trong R10
 
