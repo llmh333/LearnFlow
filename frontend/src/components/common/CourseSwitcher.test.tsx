@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CourseSwitcher } from './CourseSwitcher'
 
 const changeLanguage = vi.fn()
+let openPage: () => Promise<void>
 const onNavigate = vi.fn()
 let enabled = [{ id: 3, code: 'ja', name: 'Japanese', speechLocale: 'ja-JP' }]
 
@@ -13,7 +14,10 @@ vi.mock('@/hooks/useLanguages', () => ({
 }))
 
 vi.mock('@/hooks/useAccount', () => ({
-  useChangeStudyLanguage: () => ({ mutate: changeLanguage, isPending: false }),
+  useChangeStudyLanguage: (open: () => Promise<void>) => {
+    openPage = open
+    return { mutate: changeLanguage, isPending: false }
+  },
 }))
 
 vi.mock('@/hooks/useLearning', () => ({
@@ -63,7 +67,7 @@ describe('CourseSwitcher', () => {
     expect(screen.getByRole('radio', { name: /tiếng anh/i })).toBeDisabled()
   })
 
-  it('switches the study language on the server, then opens its learning path', () => {
+  it('switches the study language on the server, then closes and stays on the page', async () => {
     enabled = [...enabled, { id: 4, code: 'en', name: 'English', speechLocale: 'en-US' }]
     renderComponent()
     open()
@@ -74,9 +78,11 @@ describe('CourseSwitcher', () => {
     const trigger = screen.getByRole('button', { name: /khoá đang học: tiếng nhật/i })
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
     expect(onNavigate).not.toHaveBeenCalled()
+    await act(openPage)
     act(() => changeLanguage.mock.calls[0][1].onSuccess())
     expect(onNavigate).toHaveBeenCalled()
-    expect(screen.getByText('Learning Path Page')).toBeInTheDocument()
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText('Learning Path Page')).not.toBeInTheDocument()
   })
 
   it('shows the current course and opens the learning path', () => {

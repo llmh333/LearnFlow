@@ -21,6 +21,7 @@ import { cn } from '@/lib/cn'
 import { useProfile } from '@/hooks/useAccount'
 import { useAuth } from '@/hooks/useAuth'
 import { useHealth } from '@/hooks/useHealth'
+import { useStudyLanguage } from '@/hooks/useLanguages'
 import { useLearnerProgress, useToday } from '@/hooks/useLearning'
 import { isMockAvailable, isMockMode, setMockMode } from '@/mock'
 import { useUiStore } from '@/stores/uiStore'
@@ -42,6 +43,22 @@ const WEEKDAY_LETTERS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
 function weekdayLetter(isoDate: string) {
   const [year, month, day] = isoDate.split('-').map(Number)
   return WEEKDAY_LETTERS[new Date(Date.UTC(year, month - 1, day)).getUTCDay()]
+}
+
+/**
+ * The open page, started afresh when the study language changes: a page kept open would still hold
+ * the card, filter or answers of the previous language.
+ */
+function PageOutlet() {
+  const { code } = useStudyLanguage()
+  const [language, setLanguage] = useState(code)
+  const [switches, setSwitches] = useState(0)
+  if (code !== language) {
+    setLanguage(code)
+    // The code is empty until the profile has loaded, which is not a switch.
+    if (language) setSwitches(switches + 1)
+  }
+  return <Outlet key={switches} />
 }
 
 export function AppLayout() {
@@ -270,7 +287,7 @@ export function AppLayout() {
 
         {/* Column 2: Center Main Workspace Outlet */}
         <main className="min-w-0 flex-1">
-          <Outlet />
+          <PageOutlet />
         </main>
 
         {/* Column 3: Right Quests & Daily Activity Rail (Visible on xl screens) */}

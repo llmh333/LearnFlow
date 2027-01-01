@@ -56,7 +56,7 @@
 
 ### D2. N4 đầy đủ — `phase/r7-n4-course` (D120)
 - [x] Unit 2–19: 78 bài, 627 từ, 116 điểm ngữ pháp, 181 Kanji, 78 hội thoại hoặc bài đọc; `content-reviewer` đã rà, trạng thái `reviewed` (#231)
-- [ ] Hình thứ tự nét cho 181 Kanji mới (`scripts/vendor-stroke-order-svgs.mjs`): đã có 47, còn 134; chưa tải thì trang vẫn lấy từ CDN
+- [x] Hình thứ tự nét cho 181 Kanji mới và mọi chữ Hán trong từ N5, N4 (`scripts/vendor-stroke-order-svgs.mjs`, #271)
 - [ ] Người biết tiếng Nhật duyệt unit 2–19
 
 ### E. Đóng phase

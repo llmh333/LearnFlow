@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Alert,
@@ -160,18 +160,6 @@ export function VocabularyPage() {
   const [page, setPage] = useState(0)
   const [pageSize, setPageSize] = useState(20)
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid')
-
-  // Reset filters when language changes
-  const prevLangRef = useRef(selectedLanguageCode)
-  useEffect(() => {
-    if (prevLangRef.current !== selectedLanguageCode) {
-      prevLangRef.current = selectedLanguageCode
-      setSelectedLevel('ALL')
-      setPage(0)
-      setSearchQuery('')
-      setSearchInputDraft('')
-    }
-  }, [selectedLanguageCode])
 
   // Selected word detail modal state
   const [selectedWordId, setSelectedWordId] = useState<number | null>(null)

@@ -1,6 +1,7 @@
 import { Flex, Popover, Radio } from 'antd'
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { fetchToday } from '@/api/learning'
 import {
   IconCheck,
   IconChevronDown,
@@ -14,20 +15,33 @@ import { useLanguages, useStudyLanguage } from '@/hooks/useLanguages'
 import { useToday } from '@/hooks/useLearning'
 import { COURSES, COURSES_BY_CODE, courseLevelLabel, type CourseDefinition } from '@/lib/courses'
 import { cn } from '@/lib/cn'
+import { isCoursePage, pageAfterSwitch } from '@/lib/languageSwitch'
 
 interface CourseSwitcherProps {
   className?: string
-  /** Called when the switcher opens another page, e.g. to close the menu it is in. */
+  /** Called when the learner leaves the switcher for a page, e.g. to close the menu it is in. */
   onNavigate?: () => void
 }
 
 export function CourseSwitcher({ className, onNavigate }: CourseSwitcherProps) {
   const [isOpen, setIsOpen] = useState(false)
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   const languages = useLanguages()
   const study = useStudyLanguage()
-  const changeLanguage = useChangeStudyLanguage()
+  const changeLanguage = useChangeStudyLanguage(async () => {
+    // The server already answers for the new language here.
+    const courseKey = isCoursePage(pathname)
+      ? await fetchToday().then(
+          (plan) => plan.courseKey,
+          () => null,
+        )
+      : null
+    // Replaces the entry, so Back does not reopen a page of the previous language. At once, because
+    // the router would otherwise draw the old page one more time, already in the new language.
+    await navigate(pageAfterSwitch(pathname, courseKey), { replace: true, flushSync: true })
+  })
   const today = useToday()
 
   // Only languages the backend has enabled can be studied (D3); the others show as coming soon.
@@ -48,15 +62,18 @@ export function CourseSwitcher({ className, onNavigate }: CourseSwitcherProps) {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [isOpen])
 
-  function handleOpenOnboarding() {
+  function close() {
     setIsOpen(false)
     onNavigate?.()
+  }
+
+  function handleOpenOnboarding() {
+    close()
     navigate('/onboarding')
   }
 
   function handleOpenPath() {
-    setIsOpen(false)
-    onNavigate?.()
+    close()
     navigate('/courses')
   }
 
@@ -95,8 +112,7 @@ export function CourseSwitcher({ className, onNavigate }: CourseSwitcherProps) {
         onChange={(event) => {
           const code = event.target.value as string
           if (code !== selectedLanguageCode) {
-            // The open page may belong to the previous language, so start from the new one's path.
-            changeLanguage.mutate(code, { onSuccess: handleOpenPath })
+            changeLanguage.mutate(code, { onSuccess: close })
           }
         }}
         disabled={changeLanguage.isPending}
