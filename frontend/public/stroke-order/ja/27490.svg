@@ -1,0 +1,47 @@
+<!--
+AnimCJK 2016-2026 Copyright FM-SH, https://github.com/parsimonhi/animCJK
+Derived from:
+    MakeMeAHanzi project - https://github.com/skishore/makemeahanzi
+    Arphic PL KaitiM GB font
+    Arphic PL KaitiM Big5 font
+You can redistribute and/or modify this file under the terms of the Arphic Public License
+as published by Arphic Technology Co., Ltd.
+You should have received a copy of this license along with this file.
+If not, see https://ftp.gnu.org/non-gnu/chinese-fonts-truetype/LICENSE.
+-->
+<svg id="z27490" class="acjk" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<style>
+<![CDATA[
+@keyframes zk {
+	to {
+		stroke-dashoffset:0;
+	}
+}
+svg.acjk path[clip-path] {
+	--t:0.8s;
+	animation:zk var(--t) linear forwards var(--d);
+	stroke-dasharray:3337;
+	stroke-dashoffset:3339;
+	stroke-width:128;
+	stroke-linecap:round;
+	fill:none;
+	stroke:#000;
+}
+svg.acjk path[id] {fill:#ccc;}
+]]>
+</style>
+<path id="z27490d1" d="M544 764C546 664 548 567 552 476C553 458 553 458 553 449C557 335 562 246 577 184C579 173 574 161 558 151C531 134 506 129 488 126C463 121 445 135 461 159C484 194 495 223 497 247C503 407 501 601 495 769C495 785 544 780 544 764Z"/>
+<path id="z27490d2" d="M552 476C586 488 619 488 652 480C663 476 803 450 816 439C836 420 805 406 780 402C758 397 736 401 715 410C634 442 577 446 553 449C544 450 544 473 552 476Z"/>
+<path id="z27490d3" d="M347 784C338 646 334 551 339 500C341 473 340 465 299 443C239 412 231 434 243 456C278 523 279 537 302 787C302 802 347 799 347 784Z"/>
+<path id="z27490d4" d="M495 769C476 770 372 782 347 784C317 786 317 786 302 787C279 788 154 797 128 802C111 804 107 811 120 825C142 850 171 857 201 851C399 805 631 790 900 804C930 805 949 787 922 764C881 729 835 721 788 730C723 741 642 753 544 764C511 767 511 767 495 769Z"/>
+<defs>
+	<clipPath id="z27490c1"><use href="#z27490d1"/></clipPath>
+	<clipPath id="z27490c2"><use href="#z27490d2"/></clipPath>
+	<clipPath id="z27490c3"><use href="#z27490d3"/></clipPath>
+	<clipPath id="z27490c4"><use href="#z27490d4"/></clipPath>
+</defs>
+<path style="--d:1s;" pathLength="3333" clip-path="url(#z27490c1)" d="M461 133L533 194L513 777"/>
+<path style="--d:2s;" pathLength="3333" clip-path="url(#z27490c2)" d="M551 458L817 427"/>
+<path style="--d:3s;" pathLength="3333" clip-path="url(#z27490c3)" d="M244 433L302 493L320 795"/>
+<path style="--d:4s;" pathLength="3333" clip-path="url(#z27490c4)" d="M117 811L170 825L818 763L931 782"/>
+</svg>
