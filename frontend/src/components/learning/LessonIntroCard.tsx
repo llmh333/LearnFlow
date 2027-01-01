@@ -62,7 +62,7 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
             </Flex>
           </Flex>
           {KANA_NOTES[k.romaji] && (
-            <p className="w-full max-w-md rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+            <p className="w-full rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
               {KANA_NOTES[k.romaji]}
             </p>
           )}
@@ -107,7 +107,7 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
             </Flex>
           )}
           {w.note && (
-            <p className="w-full max-w-md rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+            <p className="w-full rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
               {w.note}
             </p>
           )}
@@ -144,8 +144,40 @@ export function LessonIntroCard({ intro }: { intro: IntroItem }) {
     case 'grammar':
       return <GrammarIntro grammar={intro.item} />
     case 'sentence':
-      return <Sentence sentence={intro.item} />
+      return <SentenceIntro sentence={intro.item} />
   }
+}
+
+/** A sentence on its own step: centred like the word and character steps, as wide as the button. */
+function SentenceIntro({ sentence: s }: { sentence: SentenceItem }) {
+  const study = useStudyLanguage()
+  return (
+    <Flex
+      vertical
+      gap={8}
+      align="center"
+      className="w-full rounded-3xl border-2 border-b-4 border-slate-200 bg-white px-5 py-6 text-center dark:border-slate-700 dark:bg-slate-900"
+    >
+      <span
+        lang={study.code || undefined}
+        className="text-3xl font-bold text-slate-800 dark:text-slate-100"
+      >
+        {s.text}
+      </span>
+      {s.reading && (
+        <span
+          lang={readingLang(study.code)}
+          className="text-base text-slate-500 dark:text-slate-400"
+        >
+          {s.reading}
+        </span>
+      )}
+      <span className="text-lg font-semibold text-slate-700 dark:text-slate-200">
+        {s.translationVi}
+      </span>
+      <PronounceButton word={s.text} languageCode={study.code} className="mt-2" />
+    </Flex>
+  )
 }
 
 /** A grammar point in a lesson, with a way to the grammar book (D64) and to ask AI (D66). */

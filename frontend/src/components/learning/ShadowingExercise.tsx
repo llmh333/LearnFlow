@@ -212,7 +212,7 @@ export function ShadowingExercise({
       )}
 
       {selfRate ? (
-        <Flex vertical gap={8} className="w-full max-w-md">
+        <Flex vertical gap={8} className="w-full">
           <p className="text-center text-sm text-slate-500">Nói thành tiếng rồi tự chấm.</p>
           {SELF_RATINGS.map((r) => (
             <Button key={r.label} type="button" variant="outline" onClick={() => onDone(r.score)}>
@@ -222,12 +222,7 @@ export function ShadowingExercise({
         </Flex>
       ) : (
         best !== null && (
-          <Button
-            type="button"
-            variant="primary"
-            className="w-full max-w-md"
-            onClick={() => onDone(best)}
-          >
+          <Button type="button" variant="primary" className="w-full" onClick={() => onDone(best)}>
             Tiếp tục
           </Button>
         )

@@ -39,7 +39,7 @@ export function ChoiceQuestion({
     <Flex vertical gap={20} align="center" className="w-full">
       {prompt}
       <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">{instruction}</p>
-      <div className="grid w-full max-w-md grid-cols-2 gap-3">
+      <div className="grid w-full grid-cols-2 gap-3">
         {options.map((option) => {
           const isAnswer = option === answer
           const isPicked = option === picked
@@ -76,7 +76,7 @@ export function ChoiceQuestion({
           align="center"
           role="status"
           className={cn(
-            'w-full max-w-md rounded-2xl p-4',
+            'w-full rounded-2xl p-4',
             correct
               ? 'bg-lime-50 text-lime-700 dark:bg-lime-950 dark:text-lime-300'
               : 'bg-red-50 text-red-600 dark:bg-red-950 dark:text-red-300',

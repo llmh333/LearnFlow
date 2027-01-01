@@ -91,7 +91,7 @@ export function LessonPlayer({
         <Button
           type="button"
           variant="primary"
-          className="w-full max-w-md"
+          className="w-full"
           onClick={() =>
             last ? finishIntro() : setPhase({ kind: 'intro', index: phase.index + 1 })
           }
@@ -172,7 +172,7 @@ export function LessonPlayer({
       {done.length === 0 ? (
         <p className="text-lg font-semibold text-slate-600 dark:text-slate-300">Điểm: {score}%</p>
       ) : (
-        <ul className="w-full max-w-md text-base text-slate-700 dark:text-slate-200">
+        <ul className="w-full text-base text-slate-700 dark:text-slate-200">
           {[
             { label: assessed ? 'Điểm chung' : 'Nhận biết', value: `${score}%` },
             ...done.map((d) => ({
@@ -209,7 +209,7 @@ export function LessonPlayer({
           <Button
             type="button"
             variant="primary"
-            className="w-full max-w-md"
+            className="w-full"
             disabled={saving}
             onClick={() => setPhase(intro.length > 0 ? { kind: 'intro', index: 0 } : afterIntro())}
           >
@@ -220,7 +220,7 @@ export function LessonPlayer({
       <Button
         type="button"
         variant={low ? 'secondary' : 'primary'}
-        className="w-full max-w-md"
+        className="w-full"
         disabled={saving}
         onClick={() => onComplete(score)}
       >

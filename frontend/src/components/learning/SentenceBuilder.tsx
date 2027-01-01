@@ -40,11 +40,11 @@ export function SentenceBuilder({
       >
         {sentence.translationVi}
       </span>
-      <Flex
-        wrap
-        gap={8}
+      {/* A plain div: antd hides an empty Flex, so the box would only appear with the first piece. */}
+      <div
+        role="group"
         aria-label="Câu của bạn"
-        className="min-h-14 w-full max-w-md rounded-2xl border-2 border-dashed border-slate-300 p-2 dark:border-slate-600"
+        className="flex min-h-14 w-full flex-wrap gap-2 rounded-2xl border-2 border-dashed border-slate-300 p-2 dark:border-slate-600"
       >
         {placed.map((i) => (
           <Button
@@ -59,8 +59,8 @@ export function SentenceBuilder({
             {pieces[i]}
           </Button>
         ))}
-      </Flex>
-      <Flex wrap gap={8} justify="center" className="w-full max-w-md" aria-label="Các mảnh">
+      </div>
+      <Flex wrap gap={8} justify="center" className="w-full" aria-label="Các mảnh">
         {pieces.map((piece, i) => (
           <Button
             key={i}
@@ -80,7 +80,7 @@ export function SentenceBuilder({
         <Button
           type="button"
           variant="primary"
-          className="w-full max-w-md"
+          className="w-full"
           disabled={!complete}
           onClick={check}
         >
@@ -93,7 +93,7 @@ export function SentenceBuilder({
           align="center"
           role="status"
           className={cn(
-            'w-full max-w-md rounded-2xl p-4',
+            'w-full rounded-2xl p-4',
             result
               ? 'bg-lime-50 text-lime-700 dark:bg-lime-950 dark:text-lime-300'
               : 'bg-red-50 text-red-600 dark:bg-red-950 dark:text-red-300',

@@ -59,7 +59,7 @@ export function TrialLessonPage() {
             <Button
               type="button"
               size="lg"
-              className="w-full max-w-md"
+              className="w-full"
               onClick={() =>
                 setPhase(
                   phase.index + 1 < total
@@ -136,10 +136,10 @@ function TrialResult({
           ? `Bạn vừa đọc đúng ${correct}/${total} chữ tiếng Nhật`
           : `Mới đúng ${correct}/${total} chữ, xem lại một lượt nhé`}
       </h2>
-      <p className="max-w-md text-base text-slate-600 dark:text-slate-300">
+      <p className="text-base text-slate-600 dark:text-slate-300">
         Tạo tài khoản để lưu bài này. Những chữ vừa học sẽ có trong phần ôn tập của bạn.
       </p>
-      <Flex vertical gap={10} className="w-full max-w-md">
+      <Flex vertical gap={10} className="w-full">
         {good ? [save, retry] : [retry, save]}
       </Flex>
     </Flex>

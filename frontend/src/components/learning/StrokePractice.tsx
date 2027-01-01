@@ -46,7 +46,7 @@ export function StrokePractice({ kana, onRate }: { kana: Kana; onRate: (rating: 
           <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
             Bạn viết thế nào?
           </p>
-          <div className="grid w-full max-w-md grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
             {RATINGS.map(({ rating, label, variant }) => (
               <Button key={rating} type="button" variant={variant} onClick={() => onRate(rating)}>
                 {label}
@@ -58,7 +58,7 @@ export function StrokePractice({ kana, onRate }: { kana: Kana; onRate: (rating: 
         <Button
           type="button"
           variant="secondary"
-          className="w-full max-w-md"
+          className="w-full"
           onClick={() => setRevealed(true)}
         >
           Xem thứ tự nét

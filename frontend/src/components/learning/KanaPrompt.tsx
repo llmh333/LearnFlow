@@ -115,7 +115,7 @@ export function SentencePrompt({ text, reading }: { text: string; reading?: stri
       vertical
       align="center"
       gap={6}
-      className="w-full max-w-md rounded-3xl border-2 border-b-4 border-slate-200 bg-white px-5 py-4 dark:border-slate-700 dark:bg-slate-900"
+      className="w-full rounded-3xl border-2 border-b-4 border-slate-200 bg-white px-5 py-4 dark:border-slate-700 dark:bg-slate-900"
     >
       <span
         lang={study.code || undefined}
@@ -141,7 +141,7 @@ export function MeaningPrompt({ meaning }: { meaning: string }) {
     <Flex
       align="center"
       justify="center"
-      className="min-h-28 w-full max-w-md rounded-3xl border-2 border-b-4 border-amber-200 bg-amber-50 px-6 py-4 text-center text-2xl font-extrabold text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200"
+      className="min-h-28 w-full rounded-3xl border-2 border-b-4 border-amber-200 bg-amber-50 px-6 py-4 text-center text-2xl font-extrabold text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200"
     >
       {meaning}
     </Flex>
