@@ -26,11 +26,13 @@
 
 ## Checklist
 
-- [ ] V73 quyền quản trị và khoá ở `app_user`; V74 số tiền và giữ khoản thu ở `subscription`.
-- [ ] Khoá có hiệu lực ngay ở `JwtAuthenticationFilter`; đăng nhập báo tài khoản bị khoá.
-- [ ] `GET /admin/stats`, `GET /admin/users`, khoá, mở khoá, xoá, mở gói Pro.
-- [ ] Bốn trang Tổng quan, Người dùng, Doanh thu, Học tập, dùng được ở 375px.
-- [ ] Caddy: tên miền `admin.`, chặn đường quản trị ở tên miền chính; CI chạy thử Caddyfile.
+Đã lên trang thật ngày 2026-12-31 (#254–#261).
+
+- [x] V73 quyền quản trị và khoá ở `app_user`; V74 số tiền và giữ khoản thu ở `subscription`.
+- [x] Khoá có hiệu lực ngay ở `JwtAuthenticationFilter`; đăng nhập báo tài khoản bị khoá.
+- [x] `GET /admin/stats`, `GET /admin/users`, khoá, mở khoá, xoá, mở gói Pro.
+- [x] Bốn trang Tổng quan, Người dùng, Doanh thu, Học tập, dùng được ở 375px.
+- [x] Caddy: tên miền `admin.`, chặn đường quản trị ở tên miền chính; CI chạy thử Caddyfile.
 
 ## Việc làm tay để mở trang (một lần)
 

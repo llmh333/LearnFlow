@@ -34,12 +34,14 @@ Số câu mỗi dạng là **ước chừng**: JLPT chỉ công bố số gần 
 
 ## Checklist
 
-- [ ] V75 `exam_attempt`.
-- [ ] Đề số 1 (67 câu) có giải thích tiếng Việt, qua `content-reviewer`.
-- [ ] `GET /exams`, `GET /exams/{key}`, `POST /exams/{key}/attempts`.
-- [ ] Trang thi: ba phần có đồng hồ, giữ bài khi tải lại, nghe một lần, bỏ phần nghe được.
-- [ ] Kết quả: điểm ước lượng, đạt hay chưa, đúng sai theo dạng bài kèm cách luyện, xem lại từng câu.
-- [ ] Thẻ đề thi ở trang Luyện tập.
+Đã lên trang thật ngày 2026-12-31 (#264, #265). Mọi lượt duyệt đề do AI làm.
+
+- [x] V75 `exam_attempt`.
+- [x] Đề số 1 (67 câu) có giải thích tiếng Việt, qua `content-reviewer`.
+- [x] `GET /exams`, `GET /exams/{key}`, `POST /exams/{key}/attempts`.
+- [x] Trang thi: ba phần có đồng hồ, giữ bài khi tải lại, nghe một lần, bỏ phần nghe được.
+- [x] Kết quả: điểm ước lượng, đạt hay chưa, đúng sai theo dạng bài kèm cách luyện, xem lại từng câu.
+- [x] Thẻ đề thi ở trang Luyện tập.
 
 ## Không làm trong R16
 
